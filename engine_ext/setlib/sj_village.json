@@ -1,0 +1,10 @@
+{
+  "use": "Korean mountain village square (dirt madang, thatched/tiled houses, stone walls, zelkova shrine tree, stone altar, jangseung, terraced paddies, stream). The mountain behind (-y) is left open for the sanjigi monster.",
+  "look": "sj_dawn",
+  "surface": "dirt",
+  "ambience": null,
+  "stage": [-20, -14, 20, 14],
+  "regions": [[[-23, -17, 23, 17], "dirt"]],
+  "lanes": [[-40, 6, 40, 6], [0, -60, 0, 60]],
+  "spots": [[-12, 8, 200], [12, 8, 160], [-16, -2, 220], [16, -4, 140]]
+}

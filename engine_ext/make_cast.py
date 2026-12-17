@@ -76,6 +76,9 @@ def paint_body(parts, spec):
         k = kingdom_color(part, p, n, spec)
         if k is not None:
             return k
+        k = hanbok_color(part, p, n, spec)
+        if k is not None:
+            return k
         if part == "Torso":
             if sh["style"] == "overall":
                 if y < -0.2 or (front and abs(x) < 0.55 and y < 0.55):
@@ -310,13 +313,17 @@ def build(engine, name, spec):
 
 
 from kingdom_cast import KINGDOM_CAST, kingdom_color  # noqa: E402  (왕국 의상, 2026-12 전투 영상)
+from sanjigi_cast import SANJIGI_CAST, hanbok_color  # noqa: E402  (한복 의상, 4편 산지기)
 
 ALL = dict(CAST, **KINGDOM_CAST)
+ALL.update(SANJIGI_CAST)
 
 if __name__ == "__main__":
     eng = sys.argv[1]
     only = sys.argv[2:] or list(CAST)
     if only == ["kingdom"]:
         only = list(KINGDOM_CAST)
+    if only == ["sanjigi"]:
+        only = list(SANJIGI_CAST)
     for n in only:
         build(eng, n, ALL[n])

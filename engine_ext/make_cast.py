@@ -46,6 +46,8 @@ CAST = {
                       sleeves="long", pants=dict(color="#5B4632", shoes="#2B2B2B"), hair=dict(style="ponytail", color="#6B3B1E")),
     "k_man":     dict(skin="#E2AE84", height=1.15, shirt=dict(style="stripes", color="#2C3E66", accent="#DDE4F0"),
                       sleeves="long", pants=dict(color="#6B6255", shoes="#2B2B2B"), hair=dict(style="slick", color="#555555")),
+    "k_mom":     dict(skin="#F5D2B0", height=1.1, shirt=dict(style="cardigan", color="#E8708F", accent="#FFF3E6"),
+                      sleeves="long", pants=dict(color="#3B3F5C", shoes="#2B2B2B"), hair=dict(style="long", color="#1C1412")),
 }
 
 
@@ -254,6 +256,13 @@ def hair_boxes(style):
         B.append((0, 0.52, -0.64, 1.2, 0.2, 0.1))
         B.append((0, 0.45, 0.82, 0.3, 0.3, 0.3))
         B.append((0, 0.05, 0.86, 0.26, 0.7, 0.24))
+    elif style == "long":                      # long straight hair to the shoulders, side-swept fringe
+        top(0.24)
+        B.append((0, -0.25, 0.64, 1.36, 1.8, 0.18))
+        for sx in (-0.68, 0.68):
+            B.append((sx, -0.2, 0.12, 0.16, 1.7, 1.2))
+        B.append((-0.22, 0.5, -0.65, 0.86, 0.26, 0.1))
+        B.append((0.42, 0.44, -0.65, 0.44, 0.36, 0.1))
     elif style == "buzz":
         top(0.1)
         B.append((0, 0.35, 0.61, 1.24, 0.5, 0.08))

@@ -76,6 +76,172 @@ index 22d0662..851b184 100644
          if name in BELLY:
              g = st.get("girth", 0.0)
              BELLY[name].hide_render = (not vis) or g < 0.03
+diff --git a/bounce/render/sets.py b/bounce/render/sets.py
+index 07ab880..d4470f4 100644
+--- a/bounce/render/sets.py
++++ b/bounce/render/sets.py
+@@ -1223,7 +1223,7 @@ def _sign(p, fps):
+     bpy.context.scene.collection.objects.link(root)
+     txt = str(p["text"])
+     w = max(2.0, 0.85 * len(txt) * sz + 1.0)
+-    pan = box("sign_panel", (0, 0, 0), (w, 0.25, 1.7 * sz), emit_mat("sign_panel", "#111827", 1.0), bevel=0.35)
++    pan = box("sign_panel", (0, 0, 0), (w, 0.25, 1.7 * sz), emit_mat("sign_panel", p.get("panel", "#111827"), 1.0), bevel=0.35)
+     pan.parent = root
+     rim = box("sign_rim", (0, -0.03, 0), (w + 0.3, 0.2, 1.7 * sz + 0.3), emit_mat("sign_rim", p.get("color", "#facc15"), 1.5),
+               bevel=0.4)
+@@ -1356,6 +1356,125 @@ def _ease_out(u):
+     return 1 - (1 - u) ** 3
+ 
+ 
++_GEM_ME = {}
++_GEM_MAT = {}
++
++
++def _gem_mesh(name="gem_cut", sides=8):
++    """Brilliant-cut gem: flat table on top, crown, girdle, pointed pavilion (height ~1, width ~1)."""
++    if name in _GEM_ME:
++        return _GEM_ME[name]
++    v, f = [], []
++    rt, rg = 0.32, 0.5
++    for i in range(sides):
++        a = 2 * math.pi * i / sides
++        v.append((rt * math.cos(a), rt * math.sin(a), 0.62))
++    for i in range(sides):
++        a = 2 * math.pi * (i + 0.5) / sides
++        v.append((rg * math.cos(a), rg * math.sin(a), 0.42))
++    v.append((0, 0, -0.38))
++    f.append(tuple(range(sides - 1, -1, -1)))
++    for i in range(sides):
++        j = (i + 1) % sides
++        f.append((i, j, sides + i))
++        f.append((j, sides + j, sides + i))
++        f.append((sides + i, sides + j, 2 * sides))
++    me = bpy.data.meshes.new(name)
++    me.from_pydata(v, [], f)
++    me.validate()
++    for p_ in me.polygons:
++        p_.use_smooth = False
++    _GEM_ME[name] = me
++    return me
++
++
++def _gem_mat(color, rainbow=False):
++    key = "rainbow" if rainbow else color
++    if key in _GEM_MAT:
++        return _GEM_MAT[key]
++    m = bpy.data.materials.new("gem_" + key.strip("#"))
++    m.use_nodes = True
++    nt = m.node_tree
++    b = nt.nodes["Principled BSDF"]
++    b.inputs["Roughness"].default_value = 0.08
++    try:
++        b.inputs["Specular IOR Level"].default_value = 1.0
++        b.inputs["Coat Weight"].default_value = 0.6
++    except KeyError:
++        pass
++    if rainbow:
++        tc = nt.nodes.new("ShaderNodeTexCoord")
++        sep = nt.nodes.new("ShaderNodeSeparateXYZ")
++        ramp = nt.nodes.new("ShaderNodeValToRGB")
++        cols = ["#ff5a5a", "#ffb340", "#fff45a", "#5aff7a", "#4fc3ff", "#8a6bff", "#ff6be0"]
++        cr = ramp.color_ramp
++        cr.elements[0].position, cr.elements[0].color = 0.0, hexcol(cols[0])
++        cr.elements[1].position, cr.elements[1].color = 1.0, hexcol(cols[-1])
++        for k_, c_ in enumerate(cols[1:-1]):
++            el = cr.elements.new((k_ + 1) / (len(cols) - 1))
++            el.color = hexcol(c_)
++        nt.links.new(tc.outputs["Generated"], sep.inputs[0])
++        nt.links.new(sep.outputs["Z"], ramp.inputs["Fac"])
++        nt.links.new(ramp.outputs["Color"], b.inputs["Base Color"])
++        nt.links.new(ramp.outputs["Color"], b.inputs["Emission Color"])
++        b.inputs["Emission Strength"].default_value = 2.2
++    else:
++        b.inputs["Base Color"].default_value = hexcol(color)
++        b.inputs["Emission Color"].default_value = hexcol(color)
++        b.inputs["Emission Strength"].default_value = 0.55
++    m["no_haze"] = True
++    _GEM_MAT[key] = m
++    return m
++
++
++def _gem_effect(e, fps, f0, rng, data):
++    """e: pos (start, world), floor (z of rest), land (x, y offset of the rest spot), size, color, rainbow,
++    fall (False: already lying there), drop (s), end (s: hide after, default: end of segment), spin."""
++    me = _gem_mesh()
++    if not me.materials:
++        me.materials.append(_gem_mat("#3f8cff"))
++    ob = _link(bpy.data.objects.new("gem", me))
++    ob.material_slots[0].link = "OBJECT"
++    ob.material_slots[0].material = _gem_mat(e.get("color", "#3f8cff"), e.get("rainbow", False))
++    ob.visible_shadow = True
++    sz = e.get("size", 0.35)
++    p0 = Vector(e["pos"])
++    land = Vector((p0.x + e.get("land", (0, 0))[0], p0.y + e.get("land", (0, 0))[1], e.get("floor", 0.0) + sz * 0.38))
++    nfr = len(data["frames"])
++    f_end = nfr if e.get("end") is None else int(round(e["end"] * fps)) + 1
++    tilt = math.radians(rng.uniform(-35, 35)) if e.get("fall", True) else math.radians(rng.uniform(-80, 80))
++    yaw0 = rng.uniform(0, 6.28)
++    if not e.get("fall", True):
++        _key_life(ob, max(1, f0), f_end)
++        ob.location = land
++        ob.rotation_euler = (tilt, 0, yaw0)
++        ob.scale = (sz, sz, sz)
++        return
++    drop = max(4, int(round(e.get("drop", 0.55) * fps)))
++    grow = max(2, int(round(0.18 * fps)))
++    _key_life(ob, f0, f_end)
++    spin = e.get("spin", 1.0)
++    for j in range(0, drop + grow + 6):
++        f = f0 + j
++        if j < grow:                               # a drop of water swells into a gem at the eye
++            u = j / grow
++            pos, s = p0, sz * (0.25 + 0.75 * _ease_out(u))
++        elif j < grow + drop:                      # gravity fall
++            u = (j - grow) / drop
++            pos, s = Vector((p0.x + (land.x - p0.x) * u, p0.y + (land.y - p0.y) * u,
++                             p0.z + (land.z - p0.z) * u * u)), sz
++        else:                                      # small bounce and settle
++            k_ = j - grow - drop
++            hop = 0.25 * sz * math.sin(math.pi * min(1.0, k_ / 4.0)) if k_ < 4 else 0.0
++            pos, s = land + Vector((0, 0, hop)), sz
++        ob.location = pos
++        ob.scale = (s, s, s)
++        ob.rotation_euler = (tilt * min(1.0, j / (grow + drop)), 0, yaw0 + spin * 0.35 * j)
++        ob.keyframe_insert("location", frame=f)
++        ob.keyframe_insert("scale", frame=f)
++        ob.keyframe_insert("rotation_euler", frame=f)
++
++
+ def build_effects(data):
+     fps = data["fps"]
+     rng = random.Random(3)
+@@ -1415,6 +1534,8 @@ def build_effects(data):
+                 for j, sc in enumerate(seq):
+                     ob.scale = (sz * sc, sz * sc, sz * sc)
+                     ob.keyframe_insert("scale", frame=fs + j)
++        elif kind == "gem":                       # engine_ext: a tear that turns into a gem, falls and stays
++            _gem_effect(e, fps, f0, rng, data)
+         elif kind == "impact":
+             nlines = e.get("n", 7)
+             rad = e.get("radius", 1.6)
+diff --git a/bounce/render/sets_school.py b/bounce/render/sets_school.py
+index 2b04b22..7ec63c4 100644
+--- a/bounce/render/sets_school.py
++++ b/bounce/render/sets_school.py
+@@ -75,8 +75,11 @@ def text(body, loc, size, color, rot=(math.radians(90), 0, math.radians(180)), e
+     cu.extrude = extrude
+     cu.align_x = align
+     cu.align_y = "CENTER"
+-    for path in (r"C:\Windows\Fonts\ARLRDBD.TTF", r"C:\Windows\Fonts\arialbd.ttf",
+-                 S.os.path.join(S.ROOT, "assets", "fonts", "Montserrat-800.ttf")):
++    paths = (r"C:\Windows\Fonts\ARLRDBD.TTF", r"C:\Windows\Fonts\arialbd.ttf",
++             S.os.path.join(S.ROOT, "assets", "fonts", "Montserrat-800.ttf"))
++    if any(ord(c) > 0x2FF for c in body):        # engine_ext: Korean text (Black Han Sans, SIL OFL)
++        paths = (S.os.path.join(S.ROOT, "assets", "fonts", "BlackHanSans-Regular.ttf"),) + paths
++    for path in paths:
+         try:
+             cu.font = bpy.data.fonts.load(path, check_existing=True)
+             break
 diff --git a/bounce/run.py b/bounce/run.py
 index 408799f..b49fd12 100644
 --- a/bounce/run.py
@@ -121,7 +287,7 @@ index 408799f..b49fd12 100644
          print(r.stdout[-4000:])
          print(r.stderr[-4000:])
 diff --git a/bounce/tools/plan_story.py b/bounce/tools/plan_story.py
-index 5d795e3..5aed479 100644
+index 5d795e3..edefa83 100644
 --- a/bounce/tools/plan_story.py
 +++ b/bounce/tools/plan_story.py
 @@ -478,6 +478,9 @@ def build_beat(plan, i):
@@ -134,7 +300,7 @@ index 5d795e3..5aed479 100644
      at = lambda v: _at(b, v, T0)  # noqa: E731
      dur = S.duration
      busy, falls, walkers, reactions = set(), [], [], []
-@@ -489,6 +492,14 @@ def build_beat(plan, i):
+@@ -489,6 +492,34 @@ def build_beat(plan, i):
              continue
          a = actors[d["who"]]
          busy.add(d["who"])
@@ -146,6 +312,47 @@ index 5d795e3..5aed479 100644
 +            a.nose_keys.append((t, float(to), d.get("dur", 0.45)))
 +            S.effect(t, "sfx", name=d.get("sfx", "boing"), gain=d.get("gain", 0.7))
 +            continue
++        if verb == "tear":                               # engine_ext: tears that turn into gems and fall
++            import random as _r
++            rg = _r.Random(int(t * 1000) + len(d["who"]))
++            n, every = d.get("n", 1), d.get("every", 0.45)
++            for k_ in range(n):
++                tk = t + k_ * every
++                yaw = math.radians(a.value("root.yaw", tk))
++                fx, fy = -math.sin(yaw), math.cos(yaw)
++                side = (0.22 if k_ % 2 else -0.22) * d.get("spread", 1.0)
++                rx, ry = math.cos(yaw), math.sin(yaw)
++                ex = a.value("root.x", tk) + fx * 0.62 + rx * side
++                ey = a.value("root.y", tk) + fy * 0.62 + ry * side
++                ez = d.get("eye", 4.45) + a.value("root.z", tk)
++                fwd = rg.uniform(0.3, 1.1)
++                S.effect(tk, "gem", pos=(ex, ey, ez), land=(fx * fwd + rg.uniform(-0.4, 0.4), fy * fwd + rg.uniform(-0.4, 0.4)),
++                         size=d.get("size", 0.3) * (d.get("grow", 1.0) ** k_), color=d.get("color", "#3f8cff"),
++                         rainbow=d.get("rainbow", False), floor=d.get("floor", 0.0), drop=d.get("drop", 0.5))
++                if d.get("sfx", True):
++                    S.effect(tk + 0.55, "sfx", name=d.get("sfx_name", "s_gem"), gain=d.get("gain", 0.45))
++            continue
          if verb in ("walk", "run", "scurry", "carry"):
              gait = "walk" if verb == "walk" else verb
              W.walk(a, t, d["to"][0], d["to"][1], scene=S, gait=gait, stop_at_end=d.get("stop", verb != "run"))
+@@ -800,8 +831,19 @@ def build_beat(plan, i):
+         if "hide" in sg:
+             vis.append([at(sg["hide"]), False])
+         S.props.append(dict(kind="sign", text=sg["text"], pos=pos, vis=vis, show=show, color=sg.get("color", "#facc15"),
+-                            size=sg.get("size", 1.0), name="sign"))
++                            size=sg.get("size", 1.0), name="sign", panel=sg.get("panel", "#111827")))
+         S.effect(show, "sfx", name=sg.get("sfx", "ding"), gain=0.5)
++    import random as _r2                                 # engine_ext: gems already lying on the floor
++    for gp in b.get("gems", []):
++        rg = _r2.Random(len(gp.get("color", "")) * 7 + int(gp["pos"][0] * 10))
++        for k_ in range(gp.get("n", 10)):
++            rr = gp.get("r", 1.0) * math.sqrt(rg.random())
++            aa = rg.uniform(0, 2 * math.pi)
++            px, py = gp["pos"][0] + rr * math.cos(aa), gp["pos"][1] + rr * math.sin(aa)
++            pz = gp.get("z", 0.0) + (gp.get("heap", 0.0) * max(0.0, 1 - rr / max(0.01, gp.get("r", 1.0))))
++            S.effect(0.0, "gem", pos=(px, py, pz), land=(0, 0), floor=pz, fall=False,
++                     size=gp.get("size", 0.3) * rg.uniform(0.75, 1.2), color=gp.get("color", "#3f8cff"),
++                     rainbow=gp.get("rainbow", False))
+     for pr in b.get("props", []):
+         if pr.get("prop"):                           # prop library: {"prop": "cookie_jar", "on": "dining_table", "x"}
+             if pr.get("on"):

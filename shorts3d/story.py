@@ -28,8 +28,8 @@ PAGES = ["3월 2일 - 꽃병 안 깼어 (우리 아들) +1", "5월 9일 - 숙제
 DAD_NOSE = 2.6
 
 LINES = [
-    dict(spk="narr", tts="이 세상은, 거짓말을 하면 코가 일 센티씩 길어집니다.",
-         cap="이 세상은 거짓말을 하면 코가 1cm씩 길어집니다",
+    dict(spk="narr", tts="이 세상에선, 거짓말을 하면 코가 일 센티씩 길어집니다.",
+         cap="이 세상에선 거짓말을 하면 코가 1cm씩 길어집니다",
          shot=dict(set="town", cam=dict(on="liar", frame="med", yaw=-25, rise=0.4, push=(1.15, 0.9)), actors=[
              dict(id="liar", x=0, z=0, h=1.0, nose=0.6, rot=-40, face="smile", anim="wave"),
              dict(id="grandma", x=-2.4, z=0.3, h=0.88, nose=0.3, rot=50, face="angry", anim="point"),

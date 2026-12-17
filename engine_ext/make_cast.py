@@ -73,6 +73,9 @@ def paint_body(parts, spec):
         x, y, z = p
         front = n[2] < -0.5
         back = n[2] > 0.5
+        k = kingdom_color(part, p, n, spec)
+        if k is not None:
+            return k
         if part == "Torso":
             if sh["style"] == "overall":
                 if y < -0.2 or (front and abs(x) < 0.55 and y < 0.55):
@@ -288,11 +291,17 @@ def build(engine, name, spec):
     shutil.copy(os.path.join(engine, "assets", "generated", "faces", "neutral.png"), os.path.join(out, "face.png"))
     hair = spec["hair"]
     acc = []
-    g = box_mesh(hair_boxes(hair["style"]))
-    tint = [float(v) for v in hexc(hair.get("hat", hair["color"])) / 255.0]
-    acc.append(dict(id=name + "_hair", name="Hair", part="Head", texture=None, tint=tint, **g))
+    if hair["style"] != "none":
+        g = box_mesh(hair_boxes(hair["style"]))
+        tint = [float(v) for v in hexc(hair.get("hat", hair["color"])) / 255.0]
+        acc.append(dict(id=name + "_hair", name="Hair", part="Head", texture=None, tint=tint, **g))
     if hair["style"] == "cap":   # 모자 아래 옆머리 색
         pass
+    for i, ex in enumerate(spec.get("extras", [])):
+        part, boxes, col = ex
+        g = box_mesh(boxes)
+        acc.append(dict(id="%s_x%d" % (name, i), name="Extra%d" % i, part=part, texture=None,
+                        tint=[float(v) for v in hexc(col) / 255.0], **g))
     av["accessories"] = acc
     json.dump(av, open(os.path.join(out, "avatar.json"), "w"))
     spec_out = dict(name=name, role="original (engine_ext/make_cast.py)", height=spec["height"])
@@ -300,8 +309,14 @@ def build(engine, name, spec):
     print("built", name)
 
 
+from kingdom_cast import KINGDOM_CAST, kingdom_color  # noqa: E402  (왕국 의상, 2026-12 전투 영상)
+
+ALL = dict(CAST, **KINGDOM_CAST)
+
 if __name__ == "__main__":
     eng = sys.argv[1]
     only = sys.argv[2:] or list(CAST)
+    if only == ["kingdom"]:
+        only = list(KINGDOM_CAST)
     for n in only:
-        build(eng, n, CAST[n])
+        build(eng, n, ALL[n])

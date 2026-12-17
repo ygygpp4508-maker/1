@@ -14,6 +14,10 @@
 프레임마다 바뀌면서 반짝이고(눈 피로의 주원인), 확대해서 윤곽도 흐릿함. 다음 영상부터:
 - 렌더 품질: `--samples 8` 이상, 가능하면 1080x1920으로 바로 렌더 (업스케일 안 함). 시간이 부족하면 720x1280 + samples 8
 - 노이즈가 남으면 합성 전에 ffmpeg `hqdn3d`(시간축 노이즈 제거)를 약하게
+- 그림자 (코르소님: 그림자가 살짝 어색함): 이번 렌더는 540x960이라 엔진이 자동으로 `preview` 품질을 골랐음
+  -> 그림자 광선 1개, 그림자 해상도 절반, 레이트레이싱/AO 꺼짐이라 그림자가 각지고 흐릿했음.
+  다음부터 `--quality final`을 꼭 지정 (그림자 광선 3개, 해상도 100%, 레이트레이싱 GI + AO).
+  썸네일은 1080x1920이라 final로 렌더됐고 그림자가 자연스러움 -> 그 수준이 기준
 - 카메라: `punch`(순간 확대)와 흔들림을 줄이고, 컷이 너무 빠르게(2초 미만) 연달아 바뀌지 않게
 - 색: 엔진 기본 `vivid` 그레이드는 채도가 강함 -> 조금 부드러운 그레이드로
 - 미리보기 때 노이즈/깜빡임도 같이 점검 (정지 프레임 말고 2~3초 움직이는 구간도 보여주기)
@@ -23,7 +27,7 @@
 2. `story.py` 대본 -> `tts.py` 내레이션 -> ASR로 발음 확인 (`/tmp/tts/asr.py`)
 3. `build_clip.py`의 `BEATS`(장면) 작성 -> `python build_clip.py <engine> <voice_dir>`
 4. 미리보기: 장면마다 2프레임을 270x480으로 렌더 (`run.py --frames a-a`, SEG=번호) -> overlay 합성 -> 확인받기
-5. 본 렌더: `RESUME=1 CHUNK=40 python bounce/tools/story_render.py <clip> --res 1080x1920 --samples 8 --jobs 2`
+5. 본 렌더: `RESUME=1 CHUNK=40 python bounce/tools/story_render.py <clip> --res 1080x1920 --samples 8 --quality final --jobs 2`
    (이번 저화질 설정은 4코어에서 약 1시간 20분. 고화질은 몇 배 더 걸리므로 미리 시간 안내. 끊겨도 RESUME=1로 이어서 그림)
 6. 대사 한 줄만 바꿀 때: `ONLY=<줄번호> python tts.py ...` 후 `PIN=<이전 subs.json> python build_clip.py ...` -> 다른 장면 타이밍이 그대로라 해당 장면만 `--segs N`으로 다시 렌더
 7. `python overlay.py <clip> <fonts> out.mp4` (약 4분, -14 LUFS)

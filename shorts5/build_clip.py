@@ -379,14 +379,14 @@ BEATS = [
       props=[P("feast", "feast_table", 0, -12, 0, scale=1.6)] + [P("lp%d" % i, "lantern_pole", x, -8, 0) for i, x in enumerate((-12, -6, 6, 12))],
       shots=[cam(0, 0, -20, 10, 46, 0, 4, 55, to=dict(dist=36, tz=18), dur=6.0)],
       sfx=[["s_chime", 0.3, 0.4], ["s_bell", "w4", 0.3]], look="sj_sunset"),
-    # 30 그리고 우리 집 식탁에는, 오 년 만에 숟가락이 세 개: 노을 저녁, 세 가족, 멀리 산지기 눈이 한 번 깜빡
-    B("sj_village", {"me": [-1.8, 2.8, 0], "mom": [1.8, 2.8, 0], "dad": [0, 2.4, 0]},
-      do=[face("me", "sjg_happy"), face("mom", "sjm_happy"), face("dad", "happy")],
-      turkeys=[mon("m0", 0, MY, "sanjigi:sleep:awake:healed", SC, hide="w6"), mon("m1", 0, MY, "sanjigi:sleep:healed", SC, show="w6", hide="w6+0.3"),
-               mon("m2", 0, MY, "sanjigi:sleep:awake:healed", SC, show="w6+0.3")],
-      props=[P("soban", "soban3", 0, 4.6, 0)],
-      shots=[cam(0, 0, 3.5, 1.2, 9, 0, 20, 50, to=dict(dist=12), dur=3.0), cam("w4", 0, -20, 8, 44, 0, 4, 50, to=dict(dist=80, tz=20), dur=5.0)],
-      sfx=[["s_chime", "w6", 0.4]], look="sj_sunset"),
+    # 30 그리고 우리 집 식탁에는, 오 년 만에 숟가락이 세 개: 호롱불 켠 집 안, 소반에 둘러앉은 세 가족
+    B("sj_kitchen", {"me": [-1.7, 0.3, 0], "mom": [1.7, 0.3, 0], "dad": [0, -0.1, 0]},
+      do=[face("me", "sjg_happy"), face("mom", "sjm_happy"), face("dad", "happy"),
+          face("me", "sjg_joy", "w4"), pose("dad", {"head.nod": 10}, "w4")],
+      props=[P("soban", "soban3", 0, 1.8, 0)],
+      shots=[cam(0, 0, 0.6, 1.9, 12, 0, 14, 50, to=dict(dist=10), dur=3.0),
+             cam("w4", 0, 1.8, 0.5, 3.6, 10, 45, 45, to=dict(dist=10, tz=1.8, el=14), dur=4.0)],
+      sfx=[["s_chime", "w6", 0.4]], look="sj_home"),
 ]
 CAST.update({"x500": "sj_farmer", "x501": "sj_villager_w", "x600": "sj_man", "x601": "sj_granny"})
 assert len(BEATS) == len(LINES), (len(BEATS), len(LINES))

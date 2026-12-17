@@ -68,7 +68,7 @@ def build(rng, lk):
     for j in range(16):
         a = 2 * math.pi * j / 16
         mushroom(B, 44 * math.cos(a), 44 * math.sin(a), rng.uniform(1.4, 2.6))
-    J.flag_line(B, -20, 12, 20, 12, z=7.0)
+    pass  # 오색 천 줄 제거: J.flag_line(B, -20, 12, 20, 12, z=7.0)
     # 목구멍 터널: y 28 -> 90, 둥근 단면을 상자로, 바닥 돌계단, 벽에 버섯
     for k in range(32):
         y = 28 + k * 2.0

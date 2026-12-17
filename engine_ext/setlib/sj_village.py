@@ -49,7 +49,7 @@ def build(rng, lk):
     # 장승 한 쌍 (마을 어귀)
     J.jangseung(B, -5.2, 44, 180, True)
     J.jangseung(B, 5.2, 44, 180, False)
-    J.flag_line(B, -5.2, 44, 5.2, 44, z=6.2, sag=0.8)
+    pass  # 오색 천 줄 제거: J.flag_line(B, -5.2, 44, 5.2, 44, z=6.2, sag=0.8)
     # 개울 + 나무다리
     J.stream(B, -200, 200, 58, 5.0)
     J.bridge(B, 0, 58, 8.0, 5.0)
@@ -57,8 +57,8 @@ def build(rng, lk):
     J.jangdok(B, 22, 18, rng)
     J.jangdok(B, -22, -20, rng, n=5)
     J.laundry(B, -48, 18, -40, 3.4)
-    J.flag_line(B, -20, -14, 20, -14, z=8.5)
-    J.flag_line(B, -20, 12, 20, 12, z=8.0)
+    pass  # 오색 천 줄 제거: J.flag_line(B, -20, -14, 20, -14, z=8.5)
+    pass  # 오색 천 줄 제거: J.flag_line(B, -20, 12, 20, 12, z=8.0)
     for (x, y) in ((-20, -14), (20, -14), (-20, 12), (20, 12)):
         B.box((x, y, 4.3), (0.3, 0.3, 8.6), J.M("post", "#7a5233", 0.8))
     # 계단식 논 (양옆 비탈) + 밭

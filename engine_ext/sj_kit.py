@@ -63,6 +63,8 @@ S.LOOKS["sj_lamp"] = dict(          # 호롱불 켠 밤 부엌
     dof=((16.0, 0.5), (10.0, 4.0), (5.5, 7.0)),
     sun=dict(energy=0.0, elev=40.0, az=-30.0, color="#ffcf8a", angle=4.0, shadow=False),
     ambient=dict(color="#7a5a6a", strength=0.45), lights=1.0, night=True)
+S.LOOKS["sj_home"] = dict(S.LOOKS["sj_lamp"], exposure=0.65,       # 가족 저녁상 (따뜻하고 밝은 호롱불)
+                          ambient=dict(color="#a07e6a", strength=0.9))
 S.LOOKS["sj_sunset"] = dict(S.LOOKS["dusk"], sky=[(0.0, "#ffd89a"), (0.06, "#ffae6a"), (0.25, "#f08a7a"),
                                                   (0.6, "#8a6ab8"), (1.0, "#3a3a7e")])
 
@@ -235,7 +237,7 @@ def zelkova(B, x, y, s=1.0, rng=None):
         B.cone((x + dx * s, y + dy * s, (dz + 1.6) * s), r * 0.95 * s, r * 0.45 * s, 1.4 * s, m_, 10, k * 0.4)
     # 금줄 + 오색 천 (서낭나무)
     B.cone((x, y, 2.6 * s), 1.32 * s, 1.3 * s, 0.25, M("rope", "#c8a86a", 1.0), 12)
-    for k in range(8):
+    for k in range(0):   # 오색 천 제거 (코르소 요청)
         a = 2 * math.pi * k / 8
         c = ("#e84a4a", "#f2c94a", "#4a8ae8", "#f4f0e2", "#3fa65b")[k % 5]
         B.box((x + 1.35 * s * math.cos(a), y + 1.35 * s * math.sin(a), 2.1 * s), (0.25, 0.06, 0.9), M("cloth%d" % (k % 5), c, 0.9),

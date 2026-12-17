@@ -221,12 +221,8 @@ def _head(k, y0, z0, pose_open, shut, sleep, eyes_on, breath=False):
             # 매달린 종이 등불 + 소원 띠
             lx, ly, lz = bx[0] - sx * 0.25, bx[1], bx[2] - 0.55
             k.box((0.03, 0.03, 0.4), (lx, ly, lz + 0.25), "#3a2a20", bevel=0.0)
-            if j % 2 == 0:
-                k.box((0.32, 0.32, 0.42), (lx, ly, lz - 0.12), LANTERN, emit=5.0, rough=0.6, bevel=0.06)
-                k.box((0.36, 0.36, 0.06), (lx, ly, lz + 0.1), "#2a1a12", bevel=0.0)
-            else:
-                for c_, dx in (("#e84a4a", -0.08), ("#f2c94a", 0.0), ("#4a8ae8", 0.08)):
-                    k.box((0.07, 0.02, 0.55), (lx + dx, ly, lz - 0.2), c_, rough=1.0, bevel=0.0)
+            k.box((0.32, 0.32, 0.42), (lx, ly, lz - 0.12), LANTERN, emit=5.0, rough=0.6, bevel=0.06)
+            k.box((0.36, 0.36, 0.06), (lx, ly, lz + 0.1), "#2a1a12", bevel=0.0)
             p = q
         k.box((0.5, 0.5, 0.35), (p[0], p[1], p[2] + 0.1), MOSS2, rough=0.95, bevel=0.08)   # 뿔 끝 잎
     return hy, hz

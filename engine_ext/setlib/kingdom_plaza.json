@@ -1,0 +1,10 @@
+{
+  "use": "medieval kingdom square in front of a castle: coming-of-age ceremony, crowds, king, knights, market, festival flags (look day / dusk / night)",
+  "look": "day",
+  "surface": "concrete",
+  "ambience": null,
+  "stage": [-24, -18, 24, 18],
+  "regions": [[[-40, -26, 40, 32], "concrete"]],
+  "lanes": [[-60, 14, 60, 14], [-60, 20, 60, 20]],
+  "spots": [[-18, 8, 200], [20, 9, 160], [-14, 15, 210], [16, -10, 160], [-20, -8, 200]]
+}

@@ -22,11 +22,37 @@ index c747333..d463046 100644
              frames.append(fr)
          _hide_blocking_extras(self, frames)
          extra = {"look": self.look} if self.look else {}
+diff --git a/bounce/core/propinfo.py b/bounce/core/propinfo.py
+index 505fd48..bd3f0c2 100644
+--- a/bounce/core/propinfo.py
++++ b/bounce/core/propinfo.py
+@@ -129,3 +129,13 @@ def place_on(set_name, on, x=None, y=None):
+     x = (x0 + x1) / 2 if x is None else min(max(x, x0 + 0.5), x1 - 0.5)
+     y = (y0 + y1) / 2 if y is None else min(max(y, y0 + 0.5), y1 - 0.5)
+     return x, y, z
++
++
++# engine_ext: 왕국 소품 크기 (render/kingdom_props.py)
++try:
++    import os as _os, sys as _sys
++    _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))), "render"))
++    import kingdom_props as _kp
++    PROPS.update(_kp.SIZES)
++except ImportError:
++    pass
 diff --git a/bounce/render/blender_render.py b/bounce/render/blender_render.py
-index 22d0662..851b184 100644
+index 22d0662..69c951d 100644
 --- a/bounce/render/blender_render.py
 +++ b/bounce/render/blender_render.py
-@@ -183,6 +183,37 @@ for aname, rig in rigs.items():
+@@ -65,6 +65,7 @@ scene.frame_start, scene.frame_end = 1, len(frames)
+ if FR:
+     a, b = FR.split("-")
+     scene.frame_start, scene.frame_end = int(a), int(b)
++scene.frame_step = int(os.environ.get("FSTEP", "1") or 1)      # engine_ext: preview = every Nth frame
+ ee = scene.eevee
+ ee.taa_render_samples = SAMPLES
+ final = QUALITY == "final"
+@@ -183,6 +184,37 @@ for aname, rig in rigs.items():
          BELLY[aname] = shell
          rig["collection"].objects.link(shell) if shell.name not in rig["collection"].objects else None
  
@@ -64,7 +90,7 @@ index 22d0662..851b184 100644
  # cooties bug kit (baked "bug" 0..3): green spots climb the body (0-1), antennae pop out (2), wings flap (3)
  BUGS = {}
  
-@@ -590,6 +621,11 @@ def _apply_frame(scn, *_):
+@@ -590,6 +622,11 @@ def _apply_frame(scn, *_):
                  root.scale = (rad, rad, 1.0)
          if name in BUGS:
              _bug_update(name, st, vis, t_now)
@@ -76,6 +102,22 @@ index 22d0662..851b184 100644
          if name in BELLY:
              g = st.get("girth", 0.0)
              BELLY[name].hide_render = (not vis) or g < 0.03
+diff --git a/bounce/render/proplib.py b/bounce/render/proplib.py
+index 87e808e..0ec417e 100644
+--- a/bounce/render/proplib.py
++++ b/bounce/render/proplib.py
+@@ -620,3 +620,11 @@ def build(name, parent=None):
+     if parent is not None:
+         k.root.parent = parent
+     return k.root
++
++
++# engine_ext: 왕국 소품 (kingdom_props.py)
++try:
++    import kingdom_props as _kp
++    BUILDERS.update(_kp.BUILDERS)
++except ImportError:
++    pass
 diff --git a/bounce/run.py b/bounce/run.py
 index 408799f..b49fd12 100644
 --- a/bounce/run.py
@@ -121,7 +163,7 @@ index 408799f..b49fd12 100644
          print(r.stdout[-4000:])
          print(r.stderr[-4000:])
 diff --git a/bounce/tools/plan_story.py b/bounce/tools/plan_story.py
-index 5d795e3..5aed479 100644
+index 5d795e3..58d1cf1 100644
 --- a/bounce/tools/plan_story.py
 +++ b/bounce/tools/plan_story.py
 @@ -478,6 +478,9 @@ def build_beat(plan, i):
@@ -149,3 +191,15 @@ index 5d795e3..5aed479 100644
          if verb in ("walk", "run", "scurry", "carry"):
              gait = "walk" if verb == "walk" else verb
              W.walk(a, t, d["to"][0], d["to"][1], scene=S, gait=gait, stop_at_end=d.get("stop", verb != "run"))
+@@ -847,6 +858,11 @@ def build_beat(plan, i):
+         bus_pass(S, at(b["bus"]), direction=b.get("bus_dir", 1))
+     for name, tt, g in b.get("sfx", []):
+         S.effect(at(tt), "sfx", name=name, gain=g)
++    for name, tt, kw in b.get("fx", []):            # engine_ext: visual effects {"pos": [x, y, z], "n", ...}
++        kw = dict(kw)
++        if "pos" in kw:
++            kw["pos"] = tuple(kw["pos"])
++        S.effect(at(tt), name, **kw)
+     # shots
+     group = list(actors.values())
+     if b.get("shots"):

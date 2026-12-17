@@ -296,25 +296,40 @@ def quiver():
     return [(0.5, 0.2, 0.68, 0.4, 1.5, 0.4)]
 
 
+def knight_hair():
+    """쌍둥이 머리: 옆으로 넘긴 긴 앞머리 + 목까지 내려오는 뒷머리 + 작게 묶은 꽁지 (이번 영상 전용)."""
+    B = [(0, 0.68, 0.04, 1.32, 0.2, 1.3),                       # 정수리
+         (0, 0.2, 0.64, 1.32, 1.0, 0.16),                       # 뒷머리 (목까지)
+         (-0.65, 0.22, 0.1, 0.12, 0.9, 1.12), (0.65, 0.32, 0.1, 0.12, 0.7, 1.12),   # 옆머리 (왼쪽이 더 김)
+         (-0.66, -0.3, -0.3, 0.12, 0.35, 0.3)]                  # 왼쪽 귀밑 한 가닥
+    for i, (x, l) in enumerate([(-0.45, 0.42), (-0.15, 0.36), (0.15, 0.28), (0.42, 0.2)]):   # 옆으로 쓸린 앞머리
+        B.append((x, 0.6 - l / 2, -0.64, 0.32, l, 0.1))
+    B.append((-0.25, 0.72, -0.5, 0.8, 0.16, 0.3))              # 앞머리 볼륨
+    B.append((0, 0.1, 0.8, 0.26, 0.26, 0.2))                   # 묶은 매듭
+    B.append((0, -0.2, 0.84, 0.18, 0.45, 0.14))                # 꽁지
+    return B
+
+
 # ------------------------------------------------------------------ 캐릭터
 SKIN_HERO = "#F2C9A0"
 KINGDOM_CAST = {
     # 나 (청람 왕국 견습 기사, 13살)
     "kg_hero": dict(skin=SKIN_HERO, height=1.06, shirt=dict(style="tunic", color="#2E6FD0", accent="#F2F2F2"),
                     sleeves="long", pants=dict(color="#E9E2D0", shoes="#5A3A22"),
-                    hair=dict(style="spiky", color="#3A2618"),
+                    hair=dict(style="none", color="#2A1C14"),
                     kingdom=dict(torso="tunic", color="#2E6FD0", accent="#F2D16B", emblem="sword",
                                  emblem_color="#F4F4F4", arms="sleeve", sleeve="#E9E2D0", gloves=True),
-                    extras=[("Head", headband(), "#F2F2F2"), ("Torso", scabbard(), "#5A3A22")]),
+                    extras=[("Head", knight_hair(), "#2A1C14"), ("Head", headband(), "#F2F2F2"),
+                            ("Torso", scabbard(), "#5A3A22")]),
     # 형 (적국 왕자, 투구 벗은 모습): 나와 같은 얼굴/피부/머리
     "kg_twin": dict(skin=SKIN_HERO, height=1.06, shirt=dict(style="armor", color="#1E1E24", accent="#C8303A"),
                     sleeves="long", pants=dict(color="#2A1416", shoes="#111111"),
-                    hair=dict(style="spiky", color="#3A2618"),
+                    hair=dict(style="none", color="#2A1C14"),
                     kingdom=dict(torso="armor", color="#1E1E24", accent="#C8303A", metal="#34343C",
                                  emblem="flame", emblem_color="#E2462E", arms="armor", legs="armor"),
-                    extras=[("Torso", cape(3.4), "#9E1F2A"), ("Torso", cape_clasp(), GOLD),
-                            ("Left Arm", pauldron(), "#2A2A31"), ("Right Arm", pauldron(), "#2A2A31"),
-                            ("Head", scar(), "#B5735A")]),
+                    extras=[("Head", knight_hair(), "#2A1C14"), ("Torso", cape(3.4), "#9E1F2A"),
+                            ("Torso", cape_clasp(), GOLD), ("Left Arm", pauldron(), "#2A2A31"),
+                            ("Right Arm", pauldron(), "#2A2A31"), ("Head", scar(), "#B5735A")]),
     # 형 (투구 쓴 모습): 얼굴이 안 보임
     "kg_twin_helm": dict(skin=SKIN_HERO, height=1.06, shirt=dict(style="armor", color="#1E1E24", accent="#C8303A"),
                          sleeves="long", pants=dict(color="#2A1416", shoes="#111111"),

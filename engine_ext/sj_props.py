@@ -68,19 +68,63 @@ def dosirak3(k):
 
 
 def soban3(k):
-    """소반 위 밥그릇 세 개와 숟가락 세 개 (마지막 장면)."""
-    k.cyl(0.12, 1.0, (0, 0, 0.5), WOOD, sides=6)
-    k.cyl(1.6, 0.16, (0, 0, 1.06), "#8a5a30", sides=14, rough=0.5)
-    for j in range(3):
-        a = math.radians(90 + j * 120)
-        x, y = 0.9 * math.cos(a), 0.9 * math.sin(a)
-        k.cyl(0.28, 0.25, (x, y, 1.27), "#e8e2d4", sides=12, r2=0.34, rough=0.3)
-        k.sphere(0.24, (x, y, 1.38), "#fbfaf4", scale=(1, 1, 0.5), rough=0.6)            # 밥
-        k.box((0.08, 0.7, 0.04), (x + 0.45 * math.cos(a + 1.5), y + 0.45 * math.sin(a + 1.5), 1.17), "#d8d8dc",
-              rot=(0, 0, math.degrees(a)), rough=0.2, bevel=0.01)                       # 숟가락
-        k.sphere(0.1, (x + 0.45 * math.cos(a + 1.5) + 0.32 * math.cos(a), y + 0.45 * math.sin(a + 1.5) + 0.32 * math.sin(a),
-                       1.18), "#d8d8dc", scale=(1, 1, 0.3), rough=0.2)
-    k.cyl(0.4, 0.3, (0, 0, 1.3), "#6a4028", sides=12, rough=0.4)                         # 찌개 뚝배기
+    """둥근 소반 위 세 사람 밥상: 사람마다 밥그릇(왼쪽), 국그릇(오른쪽), 그 오른쪽에 숟가락과 젓가락 (마지막 장면).
+    세 사람은 -y 쪽에 앉아 +y(카메라)를 봄. 가운데 찌개 뚝배기, 앞쪽(+y)에 반찬 접시 세 개."""
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            k.box((0.14, 0.14, 0.95), (sx * 0.9, sy * 0.9, 0.5), WOOD, rough=0.7, bevel=0.03)      # 다리 4개
+    k.cyl(1.6, 0.14, (0, 0, 1.06), "#8a5a30", sides=16, rough=0.5)
+    k.cyl(1.66, 0.05, (0, 0, 1.15), "#6e4424", sides=16, rough=0.5)                                # 상 테두리
+    k.cyl(1.56, 0.02, (0, 0, 1.15), "#9a6a3c", sides=16, rough=0.45)
+    top = 1.17
+    SIL = "#d6dade"
+    for a_deg in (215, 270, 325):
+        a = math.radians(a_deg)
+        u = (math.cos(a), math.sin(a))            # 바깥(사람 쪽)
+        t = (-math.sin(a), math.cos(a))           # 사람 기준 오른쪽
+        r = 0.98
+        px, py = r * u[0], r * u[1]
+
+        def at(dt, du):
+            return px + dt * t[0] + du * u[0], py + dt * t[1] + du * u[1]
+        # 밥그릇 (흰 사발 + 고봉밥)
+        x, y = at(-0.24, 0.0)
+        k.cyl(0.17, 0.2, (x, y, top + 0.1), "#f2eee4", sides=12, r2=0.22, rough=0.3)
+        k.sphere(0.19, (x, y, top + 0.2), "#fdfcf7", scale=(1, 1, 0.55), rough=0.7)
+        # 국그릇 (갈색 국)
+        x, y = at(0.2, 0.0)
+        k.cyl(0.17, 0.17, (x, y, top + 0.085), "#f2eee4", sides=12, r2=0.21, rough=0.3)
+        k.cyl(0.18, 0.02, (x, y, top + 0.18), "#b8743a", sides=12, rough=0.3)
+        yaw = a_deg - 90                          # 로컬 y축을 사람 쪽(u)으로
+        # 숟가락: 둥근 머리는 상 안쪽, 자루는 사람 쪽
+        x, y = at(0.5, -0.2)
+        k.sphere(0.09, (x, y, top + 0.02), SIL, scale=(0.75, 1.15, 0.22), rough=0.2)
+        x, y = at(0.5, 0.12)
+        k.box((0.05, 0.48, 0.025), (x, y, top + 0.02), SIL, rot=(0, 0, yaw), rough=0.2, bevel=0.005)
+        # 젓가락 한 쌍
+        for d in (-0.03, 0.03):
+            x, y = at(0.64 + d, -0.02)
+            k.box((0.028, 0.64, 0.028), (x, y, top + 0.02), SIL, rot=(0, 0, yaw), rough=0.2, bevel=0.004)
+    # 가운데 찌개 뚝배기
+    k.cyl(0.3, 0.24, (0, 0.05, top + 0.12), "#4a2c1e", sides=14, r2=0.34, rough=0.5)
+    k.cyl(0.29, 0.02, (0, 0.05, top + 0.24), "#d8582a", sides=14, rough=0.3)
+    k.box((0.08, 0.08, 0.04), (0.08, 0.1, top + 0.255), "#f4f0e2", bevel=0.01)                        # 두부
+    k.box((0.08, 0.08, 0.04), (-0.1, 0.0, top + 0.255), "#f4f0e2", bevel=0.01)
+    k.box((0.1, 0.03, 0.02), (0.0, -0.08, top + 0.255), "#4a9a3a", bevel=0.0)                        # 파
+    # 반찬 접시 세 개 (김치, 나물, 계란말이)
+    for (x, y, food) in ((-0.62, 0.62, "kimchi"), (0.62, 0.62, "namul"), (0.0, 0.98, "egg")):
+        k.cyl(0.22, 0.04, (x, y, top + 0.02), "#f2eee4", sides=12, rough=0.3)
+        if food == "kimchi":
+            for q in range(5):
+                k.box((0.11, 0.08, 0.05), (x - 0.08 + (q % 3) * 0.08, y - 0.04 + (q // 3) * 0.08, top + 0.07), "#d8402a",
+                      rot=(0, 0, q * 31), rough=0.5, bevel=0.01)
+        elif food == "namul":
+            for q in range(6):
+                k.box((0.03, 0.16, 0.03), (x - 0.08 + q * 0.03, y, top + 0.065), "#5aa43a", rot=(0, 0, q * 25 - 60),
+                      rough=0.6, bevel=0.0)
+        else:
+            for q in range(3):
+                k.box((0.11, 0.1, 0.08), (x - 0.12 + q * 0.12, y, top + 0.08), "#f2c84a", rough=0.5, bevel=0.02)
 
 
 def torch(k):

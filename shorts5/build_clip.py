@@ -385,7 +385,7 @@ BEATS = [
           face("me", "sjg_joy", "w4"), pose("dad", {"head.nod": 10}, "w4")],
       props=[P("soban", "soban3", 0, 1.8, 0)],
       shots=[cam(0, 0, 0.6, 1.9, 12, 0, 14, 50, to=dict(dist=10), dur=3.0),
-             cam("w4", 0, 1.8, 0.5, 3.6, 10, 45, 45, to=dict(dist=10, tz=1.8, el=14), dur=4.0)],
+             cam("w4", 0.5, 0.9, 1.2, 2.6, 0, 68, 45, to=dict(dist=10, tx=0, ty=0.6, tz=1.9, el=14), dur=4.5)],
       sfx=[["s_chime", "w6", 0.4]], look="sj_home"),
 ]
 CAST.update({"x500": "sj_farmer", "x501": "sj_villager_w", "x600": "sj_man", "x601": "sj_granny"})

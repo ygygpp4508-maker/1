@@ -1,0 +1,151 @@
+diff --git a/bounce/core/anim.py b/bounce/core/anim.py
+index c747333..d463046 100644
+--- a/bounce/core/anim.py
++++ b/bounce/core/anim.py
+@@ -676,6 +676,19 @@ class Scene:
+                         else:
+                             break
+                     fr["actors"][a.name]["bug"] = round(g, 4)
++                if getattr(a, "nose_keys", None):                     # nose length (engine_ext: lying grows the nose)
++                    g = sorted(a.nose_keys)[0][1]
++                    for (t0, val, dur) in sorted(a.nose_keys):
++                        if t >= t0 + dur:
++                            g = val
++                        elif t > t0:
++                            u = (t - t0) / max(1e-6, dur)
++                            u = 1 - (1 - u) ** 3 + 0.12 * math.sin(u * math.pi)     # springy overshoot
++                            g = g + (val - g) * u
++                            break
++                        else:
++                            break
++                    fr["actors"][a.name]["nose"] = round(g, 4)
+             frames.append(fr)
+         _hide_blocking_extras(self, frames)
+         extra = {"look": self.look} if self.look else {}
+diff --git a/bounce/render/blender_render.py b/bounce/render/blender_render.py
+index 22d0662..851b184 100644
+--- a/bounce/render/blender_render.py
++++ b/bounce/render/blender_render.py
+@@ -183,6 +183,37 @@ for aname, rig in rigs.items():
+         BELLY[aname] = shell
+         rig["collection"].objects.link(shell) if shell.name not in rig["collection"].objects else None
+ 
++# engine_ext: noses (a skin-coloured rounded stick on the face that grows when the bake says "nose")
++NOSES = {}
++for aname, rig in rigs.items():
++    if not any("nose" in fr["actors"].get(aname, {}) for fr in frames[:: max(1, len(frames) // 40)] + frames[-1:]):
++        continue
++    head = rig["parts"]["Head"]
++    hc = rig["data"]["parts"]["Head"].get("color") or [0.9, 0.75, 0.6]
++    bpy.ops.mesh.primitive_cylinder_add(vertices=12, radius=0.5, depth=1.0)
++    nose = bpy.context.active_object
++    for c in list(nose.users_collection):
++        c.objects.unlink(nose)
++    rig["collection"].objects.link(nose)
++    nose.name = aname + "_nose"
++    nose.data.transform(__import__("mathutils").Matrix.Translation((0, 0, 0.5)))      # base at origin
++    nose.data.transform(__import__("mathutils").Matrix.Rotation(math.radians(-90), 4, "X"))  # point along +y
++    import bmesh as _bm
++    _b = _bm.new(); _b.from_mesh(nose.data)
++    tip = [v for v in _b.verts if v.co.y > 0.9]
++    for v in tip:
++        v.co.x *= 0.8; v.co.z *= 0.8
++    _b.to_mesh(nose.data); _b.free()
++    for p_ in nose.data.polygons:
++        p_.use_smooth = True
++    nose.data.materials.append(bsets.mat(aname + "_nose_m", "#%02x%02x%02x" % tuple(int(255 * c ** (1 / 1.0)) for c in hc[:3]), 0.55))
++    nose.parent = head
++    nose.location = (0.0, 0.52, -0.1)
++    nose.rotation_euler = (math.radians(-4), 0, 0)
++    nose.scale = (0.2, 0.15, 0.2)
++    nose.visible_shadow = True
++    NOSES[aname] = nose
++
+ # cooties bug kit (baked "bug" 0..3): green spots climb the body (0-1), antennae pop out (2), wings flap (3)
+ BUGS = {}
+ 
+@@ -590,6 +621,11 @@ def _apply_frame(scn, *_):
+                 root.scale = (rad, rad, 1.0)
+         if name in BUGS:
+             _bug_update(name, st, vis, t_now)
++        if name in NOSES:
++            L = max(0.08, st.get("nose", 0.15))
++            NOSES[name].scale = (0.2 + 0.02 * min(L, 3), max(0.08, L), 0.2 + 0.02 * min(L, 3))
++            NOSES[name].rotation_euler = (math.radians(-4 - 4 * min(1.0, L / 3.0)) + (math.radians(25) if st.get("noseup") else 0), 0, 0)
++            NOSES[name].hide_render = not vis
+         if name in BELLY:
+             g = st.get("girth", 0.0)
+             BELLY[name].hide_render = (not vis) or g < 0.03
+diff --git a/bounce/run.py b/bounce/run.py
+index 408799f..b49fd12 100644
+--- a/bounce/run.py
++++ b/bounce/run.py
+@@ -77,7 +77,7 @@ def main():
+         return
+ 
+     fdir = os.path.join(out, "frames")
+-    if os.path.isdir(fdir) and not args.frames:
++    if os.path.isdir(fdir) and not args.frames and not os.environ.get("RESUME"):   # engine_ext: RESUME=1 keeps frames
+         for f in glob.glob(os.path.join(fdir, "*.png")):
+             os.remove(f)
+     cmd = [blender_exe(), "-b", "--python", os.path.join(HERE, "render", "blender_render.py"), "--", bake, fdir,
+@@ -88,7 +88,29 @@ def main():
+         cmd += ["--quality", args.quality]
+     if args.look:
+         cmd += ["--look", args.look]
+-    r = subprocess.run(cmd, capture_output=True, text=True)
++    nfr = len(data["frames"])
++    chunk = int(os.environ.get("CHUNK", "0") or 0)
++    if chunk and not args.frames:                    # engine_ext: software GL can crash on long runs -> chunks + retry
++        a0, tries = 1, 0
++        while a0 <= nfr and os.path.exists(os.path.join(fdir, "%04d.png" % a0)):   # resume after the last frame
++            a0 += 1
++        while a0 <= nfr:
++            b0 = min(nfr, a0 + chunk - 1)
++            subprocess.run(cmd + ["--frames", "%d-%d" % (a0, b0)], capture_output=True, text=True)
++            done = a0
++            while done <= b0 and os.path.exists(os.path.join(fdir, "%04d.png" % done)):
++                done += 1
++            if done == a0:
++                tries += 1
++                if tries > 4:
++                    sys.exit("render failed (chunk %d-%d)" % (a0, b0))
++            else:
++                tries = 0
++            a0 = done
++        class _R: stdout = "RENDERED"; stderr = ""
++        r = _R()
++    else:
++        r = subprocess.run(cmd, capture_output=True, text=True)
+     if "RENDERED" not in r.stdout:
+         print(r.stdout[-4000:])
+         print(r.stderr[-4000:])
+diff --git a/bounce/tools/plan_story.py b/bounce/tools/plan_story.py
+index 5d795e3..5aed479 100644
+--- a/bounce/tools/plan_story.py
++++ b/bounce/tools/plan_story.py
+@@ -478,6 +478,9 @@ def build_beat(plan, i):
+         if name in actors:
+             actors[name].fly_start = float(h)
+             fly_to(actors[name], 0.0, float(h), 0.0)
++    for name, L in (b.get("noses") or {}).items():      # engine_ext: "noses": {"dad": 2.6} = nose length (studs)
++        if name in actors:
++            actors[name].nose_keys = [(0.0, float(L), 0.0)]
+     at = lambda v: _at(b, v, T0)  # noqa: E731
+     dur = S.duration
+     busy, falls, walkers, reactions = set(), [], [], []
+@@ -489,6 +492,14 @@ def build_beat(plan, i):
+             continue
+         a = actors[d["who"]]
+         busy.add(d["who"])
++        if verb == "nose":                               # engine_ext: grow / shrink the nose
++            if not hasattr(a, "nose_keys"):
++                a.nose_keys = [(0.0, 0.15, 0.0)]
++            cur = sorted(a.nose_keys)[-1][1]
++            to = d.get("to", cur + d.get("by", 0.4))
++            a.nose_keys.append((t, float(to), d.get("dur", 0.45)))
++            S.effect(t, "sfx", name=d.get("sfx", "boing"), gain=d.get("gain", 0.7))
++            continue
+         if verb in ("walk", "run", "scurry", "carry"):
+             gait = "walk" if verb == "walk" else verb
+             W.walk(a, t, d["to"][0], d["to"][1], scene=S, gait=gait, stop_at_end=d.get("stop", verb != "run"))

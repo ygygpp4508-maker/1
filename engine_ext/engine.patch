@@ -102,6 +102,29 @@ index 22d0662..69c951d 100644
          if name in BELLY:
              g = st.get("girth", 0.0)
              BELLY[name].hide_render = (not vis) or g < 0.03
+diff --git a/bounce/render/creatures.py b/bounce/render/creatures.py
+index 58ae6df..7437d99 100644
+--- a/bounce/render/creatures.py
++++ b/bounce/render/creatures.py
+@@ -16,7 +16,7 @@ import math
+ 
+ import proplib
+ 
+-STYLES = ("beetle", "ladybug", "firefly", "cootie", "queen", "dog", "gatekeeper")
++STYLES = ("beetle", "ladybug", "firefly", "cootie", "queen", "dog", "gatekeeper", "golem")
+ 
+ 
+ def _eyes(k, x0, y, z, r=0.32, angry=False):
+@@ -212,6 +212,9 @@ def build(style_spec, loc=(0, 0, 0), yaw=0.0, scale=1.0):
+     elif style == "gatekeeper":                      # "gatekeeper", "gatekeeper:reach", "gatekeeper:wide:red"
+         opts = arg.split(":") if arg else []
+         gatekeeper(k, pose=next((o for o in opts if o in ("down", "reach", "wide")), "down"), red="red" in opts)
++    elif style == "golem":                           # engine_ext: 용암 골렘 (kingdom_golem.py)
++        import kingdom_golem
++        kingdom_golem.golem(k, pose=arg or "down")
+     else:
+         raise ValueError("unknown creature style %r" % style_spec)
+     k.root.location = loc
 diff --git a/bounce/render/proplib.py b/bounce/render/proplib.py
 index 87e808e..0ec417e 100644
 --- a/bounce/render/proplib.py

@@ -122,7 +122,7 @@ def flying_swords(t1="w8", n=7, z=11.0):
 
 
 def golem(gid, x, y, walk_to=None, at="w0", scale=2.6):
-    g = dict(id=gid, at=[x, y, 0], style="gatekeeper:down:red", scale=scale, speed=3.0)
+    g = dict(id=gid, at=[x, y, 0], style="golem:roar" if gid == "g1" else "golem", scale=scale, speed=3.0)
     if walk_to:
         g["walk"] = [[at, walk_to[0], walk_to[1]]]
     return g

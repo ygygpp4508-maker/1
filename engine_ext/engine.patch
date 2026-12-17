@@ -286,6 +286,20 @@ index 408799f..b49fd12 100644
      if "RENDERED" not in r.stdout:
          print(r.stdout[-4000:])
          print(r.stderr[-4000:])
+diff --git a/bounce/tools/grade.py b/bounce/tools/grade.py
+index d5e91da..5b12bb6 100644
+--- a/bounce/tools/grade.py
++++ b/bounce/tools/grade.py
+@@ -21,6 +21,9 @@ PRESETS = {
+     # v2 (user 2026-11-18: "slightly brighter, slightly less contrast and saturation, don't change it a lot")
+     "vivid": dict(clarity=0.35, clarity_sigma=0.022, contrast=0.30, black=0.012, gamma=0.93, vibrance=0.55,
+                   sat=1.05, warm=0.04, shadow_cool=0.0, green_damp=0.3, green_warm=0.10),
++    # engine_ext (gem video, user: smoother finish, softer colour): less local contrast, gentler saturation
++    "soft": dict(clarity=0.22, clarity_sigma=0.022, contrast=0.2, black=0.01, gamma=0.95, vibrance=0.35,
++                 sat=1.0, warm=0.03, shadow_cool=0.0, green_damp=0.3, green_warm=0.08),
+     "vivid_v1": dict(clarity=0.45, clarity_sigma=0.022, contrast=0.42, black=0.025, gamma=1.0, vibrance=0.75,
+                      sat=1.12, warm=0.05, shadow_cool=0.0, green_damp=0.3, green_warm=0.10),
+ }
 diff --git a/bounce/tools/plan_story.py b/bounce/tools/plan_story.py
 index 5d795e3..edefa83 100644
 --- a/bounce/tools/plan_story.py

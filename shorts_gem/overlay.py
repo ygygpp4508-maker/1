@@ -258,7 +258,7 @@ def main():
     n = len([f for f in os.listdir(os.path.join(clip, "frames")) if f.endswith(".png")])
     audio = os.path.join(clip, "audio", "final_audio.wav")
     cmd = ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "%dx%d" % (W, H), "-r", str(FPS),
-           "-i", "-", "-i", audio, "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
+           "-i", "-", "-i", audio, "-vf", "hqdn3d=0:0:3:3,unsharp=5:5:0.35:5:5:0", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
            "-c:a", "aac", "-b:a", "192k", "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-shortest",
            "-movflags", "+faststart", out]
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)

@@ -314,9 +314,8 @@ def main():
     beats = [dict(b, text=L["tts"]) for L, b in zip(LINES, BEATS)]
     json.dump(dict(cast=CAST, beats=beats), open(os.path.join(clip, "plan.json"), "w"), ensure_ascii=False, indent=1)
     st = [s_["t0"] for s_ in subs]
-    # mood music (musiclib, 7 self-made moods): line index -> mood from that line on
-    MOOD = [(0, "mystery"), (2, "comic"), (3, "sad"), (12, "calm"), (15, "mystery"), (22, "sad"),
-            (26, "emotional"), (32, "upbeat"), (33, "emotional")]
+    # background music from musiclib (7 self-made moods)
+    MOOD = [(0, "emotional")]          # user rule: one best-fitting track per video (this story: 감동)
     cues = [(0.0 if i == 0 else st[i] - 0.4, m) for i, m in MOOD]
     m = ML.score(total, cues)
     sf.write(os.path.join(clip, "audio", "music.wav"), np.asarray(m, np.float32), ML.SR, subtype="PCM_16")

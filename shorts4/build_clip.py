@@ -341,15 +341,18 @@ assert len(BEATS) == len(LINES), (len(BEATS), len(LINES))
 
 MUSIC_DIR = "/mnt/project-files/shorts2/music/"
 # (시작 초, 곡 파일, 곡 안의 시작 초)
-MUSIC = [(0.0, "5_미스터리_mystery.mp3", 0.0), (None, "4_액션_action.mp3", 0.0), (None, "7_슬픔_sad.mp3", 0.0),
-         (None, "1_감동_emotional.mp3", 0.0)]
-MUSIC_AT_LINE = [0, 9, 14, 20]          # 이 줄부터 곡이 바뀜
+# 코르소 2026-12-18: 배경음악은 한 곡만 (액션 곡 40초를 1.5초 크로스페이드로 이어 반복)
+MUSIC = [(None, "4_액션_action.mp3", 0.0)] * 3
+MUSIC_AT_LINE = None
 
 
 def music_bed(subs, total, out):
     """오리지널 라이브러리 곡을 줄 시작에 맞춰 1.5초 크로스페이드로 이어 붙임."""
     xs = []
-    starts = [0.0] + [max(0.0, subs[i]["t0"] - 0.8) for i in MUSIC_AT_LINE[1:]] + [total]
+    if MUSIC_AT_LINE:
+        starts = [0.0] + [max(0.0, subs[i]["t0"] - 0.8) for i in MUSIC_AT_LINE[1:]] + [total]
+    else:                                   # 한 곡 반복: 38.5초마다 처음부터 다시
+        starts = [k * 38.5 for k in range(len(MUSIC))] + [total]
     for k, (_, f, off) in enumerate(MUSIC):
         seg = starts[k + 1] - starts[k] + 1.5
         raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(off), "-t", str(seg), "-i", MUSIC_DIR + f, "-f", "f32le",

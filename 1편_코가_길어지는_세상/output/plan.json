@@ -1,0 +1,3414 @@
+{
+ "cast": {
+  "me": "k_me",
+  "dad": "k_dad",
+  "liar": "k_liar",
+  "grandma": "k_grandma",
+  "teacher": "k_teacher",
+  "minho": "k_minho",
+  "jiwoo": "k_jiwoo",
+  "seojun": "k_seojun",
+  "hana": "k_hana",
+  "mom1": "k_mom1",
+  "dad2": "k_dad2",
+  "mom2": "k_mom2",
+  "man": "k_man"
+ },
+ "beats": [
+  {
+   "set": "park",
+   "place": {
+    "liar": [
+     0,
+     0.5,
+     0
+    ],
+    "grandma": [
+     -3.2,
+     1.0,
+     50
+    ],
+    "mom1": [
+     5,
+     -2.5,
+     -60
+    ],
+    "man": [
+     -7,
+     -3.0,
+     70
+    ]
+   },
+   "noses": {
+    "liar": 0.7,
+    "grandma": 0.3,
+    "mom1": 0.3,
+    "man": 0.45
+   },
+   "do": [
+    {
+     "who": "liar",
+     "do": "pose",
+     "pose": "wave",
+     "at": "w0",
+     "face": "happy"
+    },
+    {
+     "who": "liar",
+     "do": "nose",
+     "by": 0.6,
+     "at": "w6"
+    },
+    {
+     "who": "liar",
+     "do": "shock",
+     "at": "w6+0.1"
+    },
+    {
+     "who": "grandma",
+     "do": "pose",
+     "pose": "point",
+     "at": "w7",
+     "face": "shock"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "liar",
+      "grandma"
+     ],
+     "size": "wide",
+     "height": "high",
+     "az": 15
+    },
+    {
+     "at": "w5-0.15",
+     "on": "liar",
+     "size": "close",
+     "height": "chest",
+     "az": 25,
+     "punch": "w6+0.1"
+    }
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0.0,
+     0.5
+    ],
+    [
+     "ui_pop",
+     "w2",
+     0.6
+    ],
+    [
+     "boing",
+     "w6",
+     0.55
+    ]
+   ],
+   "life": [
+    3,
+    1
+   ],
+   "text": "이 세상에선, 거짓말을 하면 코가 일 센티씩 길어집니다."
+  },
+  {
+   "set": "park",
+   "place": {
+    "dad": [
+     3,
+     0.5,
+     -60
+    ],
+    "dad2": [
+     -3,
+     -0.5,
+     40
+    ],
+    "mom2": [
+     -5,
+     1.5,
+     50
+    ]
+   },
+   "noses": {
+    "dad": 2.6,
+    "dad2": 0.35,
+    "mom2": 0.25
+   },
+   "do": [
+    {
+     "who": "dad",
+     "do": "walk",
+     "to": [
+      -0.5,
+      0.8
+     ],
+     "at": "w0"
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "face": "happy",
+     "at": "w0"
+    },
+    {
+     "who": "dad2",
+     "do": "shock",
+     "at": "w3"
+    },
+    {
+     "who": "mom2",
+     "do": "pose",
+     "pose": "hands_on_face",
+     "at": "w3",
+     "face": "shock"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "dad",
+     "size": "medium",
+     "height": "chest",
+     "az": 30,
+     "follow": true
+    },
+    {
+     "at": "w3",
+     "on": [
+      "dad2",
+      "mom2"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 20
+    }
+   ],
+   "sfx": [
+    [
+     "ui_pop",
+     "w3",
+     0.6
+    ]
+   ],
+   "life": [
+    3,
+    1
+   ],
+   "text": "그런데 우리 아빠의 코는, 동네에서 제일 길었습니다."
+  },
+  {
+   "set": "park",
+   "place": {
+    "liar": [
+     2,
+     0,
+     -20
+    ],
+    "grandma": [
+     -1.2,
+     1.5,
+     40
+    ],
+    "mom1": [
+     -3.8,
+     0.0,
+     45
+    ],
+    "man": [
+     -5.4,
+     2.0,
+     40
+    ],
+    "dad2": [
+     5.5,
+     -0.5,
+     -60
+    ]
+   },
+   "noses": {
+    "liar": 0.7,
+    "grandma": 0.3,
+    "mom1": 0.3,
+    "man": 0.45,
+    "dad2": 0.35
+   },
+   "do": [
+    {
+     "who": "liar",
+     "do": "pose",
+     "pose": "cover",
+     "at": "w0",
+     "face": "cry"
+    },
+    {
+     "who": "grandma",
+     "do": "pose",
+     "pose": "point",
+     "at": "w1",
+     "face": "angry"
+    },
+    {
+     "who": "mom1",
+     "do": "pose",
+     "pose": "point",
+     "at": "w2",
+     "face": "angry"
+    },
+    {
+     "who": "man",
+     "do": "face",
+     "face": "grin",
+     "at": "w2"
+    },
+    {
+     "who": "dad2",
+     "do": "face",
+     "face": "smug",
+     "at": "w3"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": null,
+     "size": "wide",
+     "height": "high",
+     "az": 5
+    },
+    {
+     "at": "w3",
+     "on": "liar",
+     "size": "close",
+     "height": "chest",
+     "az": -20
+    }
+   ],
+   "sfx": [
+    [
+     "ui_pop",
+     "w2",
+     0.5
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "text": "이 세상에서 코가 긴 사람은, 거짓말쟁이 취급을 받았습니다."
+  },
+  {
+   "set": "classroom",
+   "place": {
+    "me": [
+     0,
+     1.0,
+     10
+    ],
+    "teacher": [
+     4,
+     -1.0,
+     -40
+    ],
+    "minho": [
+     -3.5,
+     0.5,
+     30
+    ]
+   },
+   "noses": {
+    "me": 0.12,
+    "teacher": 0.28,
+    "minho": 0.22
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "face",
+     "face": "happy",
+     "at": "w0"
+    },
+    {
+     "who": "teacher",
+     "do": "point",
+     "xy": [
+      0,
+      1.0
+     ],
+     "at": "w2"
+    },
+    {
+     "who": "minho",
+     "do": "face",
+     "face": "shock",
+     "at": "w4"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": null,
+     "size": "wide",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w2",
+     "on": "me",
+     "size": "close",
+     "height": "chest",
+     "az": 20
+    }
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0.0,
+     0.6
+    ],
+    [
+     "s_bell",
+     "w2",
+     0.5
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "text": "반대로 제 코는, 태어나서 단 한 번도 자란 적이 없었습니다."
+  },
+  {
+   "set": "classroom",
+   "place": {
+    "teacher": [
+     3.5,
+     -1.0,
+     -30
+    ],
+    "me": [
+     0.4,
+     0.5,
+     15
+    ],
+    "minho": [
+     -2.5,
+     2.0,
+     25
+    ],
+    "jiwoo": [
+     -4.6,
+     0.5,
+     30
+    ],
+    "seojun": [
+     -1.0,
+     3.6,
+     10
+    ],
+    "hana": [
+     -6.2,
+     2.2,
+     35
+    ]
+   },
+   "noses": {
+    "teacher": 0.28,
+    "me": 0.12,
+    "minho": 0.22,
+    "jiwoo": 0.3,
+    "seojun": 0.26,
+    "hana": 0.2
+   },
+   "do": [
+    {
+     "who": "teacher",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "at": "w1",
+     "face": "joy"
+    },
+    {
+     "who": "me",
+     "do": "pose",
+     "pose": "flex_r",
+     "at": "w3",
+     "face": "joy"
+    },
+    {
+     "who": "minho",
+     "do": "face",
+     "face": "happy",
+     "at": "w2"
+    },
+    {
+     "who": "jiwoo",
+     "do": "face",
+     "face": "happy",
+     "at": "w2"
+    },
+    {
+     "who": "seojun",
+     "do": "face",
+     "face": "happy",
+     "at": "w2"
+    },
+    {
+     "who": "hana",
+     "do": "face",
+     "face": "happy",
+     "at": "w2"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "teacher",
+      "me"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": -10
+    },
+    {
+     "at": "w3",
+     "on": null,
+     "size": "wide",
+     "height": "high",
+     "az": 10
+    }
+   ],
+   "sfx": [
+    [
+     "u_crowd_cheer",
+     "w3",
+     0.35
+    ],
+    [
+     "ui_confirm",
+     "w2",
+     0.4
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "text": "선생님은 저를, 반에서 가장 정직한 아이라고 칭찬했습니다."
+  },
+  {
+   "set": "driveway",
+   "place": {
+    "dad": [
+     0.5,
+     -7.0,
+     0
+    ],
+    "me": [
+     -3.5,
+     2.0,
+     20
+    ]
+   },
+   "noses": {
+    "dad": 2.6,
+    "me": 0.12
+   },
+   "do": [
+    {
+     "who": "dad",
+     "do": "walk",
+     "to": [
+      0.5,
+      0.0
+     ],
+     "at": "w0"
+    },
+    {
+     "who": "dad",
+     "do": "pose",
+     "pose": "facepalm",
+     "at": "w5"
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "face": "worried",
+     "at": "w5"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "neutral",
+     "at": "w0"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": null,
+     "size": "wide",
+     "height": "chest",
+     "az": 10
+    },
+    {
+     "at": "w5",
+     "on": "dad",
+     "size": "medium",
+     "height": "chest",
+     "az": 25
+    }
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0.0,
+     0.5
+    ],
+    [
+     "door_open",
+     "w1",
+     0.6
+    ],
+    [
+     "wood_knock",
+     "w6",
+     0.7
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "text": "하지만 아빠는 코가 너무 길어서, 문을 지날 때마다 고개를 숙여야 했습니다."
+  },
+  {
+   "set": "school_front",
+   "place": {
+    "minho": [
+     -5,
+     0.5,
+     40
+    ],
+    "jiwoo": [
+     -7.6,
+     -0.8999999999999999,
+     50
+    ],
+    "seojun": [
+     -6.2,
+     -2.5,
+     35
+    ],
+    "hana": [
+     -9.0,
+     1.1,
+     55
+    ],
+    "me": [
+     3,
+     0.5,
+     -40
+    ]
+   },
+   "noses": {
+    "minho": 0.22,
+    "jiwoo": 0.3,
+    "seojun": 0.26,
+    "hana": 0.2,
+    "me": 0.12
+   },
+   "do": [
+    {
+     "who": "minho",
+     "do": "face",
+     "face": "smug",
+     "at": "w1"
+    },
+    {
+     "who": "jiwoo",
+     "do": "face",
+     "face": "grin",
+     "at": "w1"
+    },
+    {
+     "who": "seojun",
+     "do": "face",
+     "face": "smug",
+     "at": "w1"
+    },
+    {
+     "who": "hana",
+     "do": "face",
+     "face": "grin",
+     "at": "w1"
+    },
+    {
+     "who": "minho",
+     "do": "pose",
+     "pose": "point",
+     "at": "w1"
+    },
+    {
+     "who": "hana",
+     "do": "pose",
+     "pose": "hips",
+     "at": "w1"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "sad",
+     "at": "w1"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": null,
+     "size": "wide",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w2",
+     "on": "me",
+     "size": "close",
+     "height": "chest",
+     "az": -30
+    }
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0.0,
+     0.5
+    ],
+    [
+     "ui_pop",
+     "w2",
+     0.5
+    ]
+   ],
+   "life": [
+    2,
+    0
+   ],
+   "text": "친구들은 저를 볼 때마다, 키득키득 웃었습니다."
+  },
+  {
+   "set": "school_front",
+   "place": {
+    "minho": [
+     -4,
+     0.5,
+     40
+    ],
+    "jiwoo": [
+     -6.6,
+     -0.8999999999999999,
+     50
+    ],
+    "seojun": [
+     -5.2,
+     -2.5,
+     35
+    ],
+    "hana": [
+     -8.0,
+     1.1,
+     55
+    ],
+    "me": [
+     3,
+     0.5,
+     -40
+    ]
+   },
+   "noses": {
+    "minho": 0.22,
+    "jiwoo": 0.3,
+    "seojun": 0.26,
+    "hana": 0.2,
+    "me": 0.12
+   },
+   "do": [
+    {
+     "who": "minho",
+     "do": "pose",
+     "pose": "point",
+     "at": "w0",
+     "face": "grin"
+    },
+    {
+     "who": "jiwoo",
+     "do": "face",
+     "face": "grin",
+     "at": "w2"
+    },
+    {
+     "who": "seojun",
+     "do": "pose",
+     "pose": "hips",
+     "at": "w4",
+     "face": "smug"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "teary",
+     "at": "w4"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "minho",
+     "size": "close",
+     "height": "chest",
+     "az": 35
+    },
+    {
+     "at": "w4",
+     "on": [
+      "me"
+     ],
+     "size": "close",
+     "height": "chest",
+     "az": -25
+    }
+   ],
+   "sfx": [
+    [
+     "ui_pop",
+     "w0",
+     0.5
+    ],
+    [
+     "ui_pop",
+     "w4",
+     0.5
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "text": "야, 너희 아빠 코 봤어? 완전 거짓말쟁이잖아!"
+  },
+  {
+   "set": "school_front",
+   "place": {
+    "minho": [
+     -5,
+     0.5,
+     40
+    ],
+    "jiwoo": [
+     -7.6,
+     -0.8999999999999999,
+     50
+    ],
+    "seojun": [
+     -6.2,
+     -2.5,
+     35
+    ],
+    "hana": [
+     -9.0,
+     1.1,
+     55
+    ],
+    "me": [
+     3,
+     0.5,
+     -10
+    ]
+   },
+   "noses": {
+    "minho": 0.22,
+    "jiwoo": 0.3,
+    "seojun": 0.26,
+    "hana": 0.2,
+    "me": 0.12
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "face",
+     "face": "sad",
+     "at": "w0"
+    },
+    {
+     "who": "me",
+     "do": "pose",
+     "pose": "cover",
+     "at": "w4",
+     "face": "cry"
+    },
+    {
+     "who": "minho",
+     "do": "face",
+     "face": "smug",
+     "at": "w0"
+    },
+    {
+     "who": "jiwoo",
+     "do": "face",
+     "face": "grin",
+     "at": "w0"
+    },
+    {
+     "who": "seojun",
+     "do": "face",
+     "face": "smug",
+     "at": "w0"
+    },
+    {
+     "who": "hana",
+     "do": "face",
+     "face": "grin",
+     "at": "w0"
+    },
+    {
+     "who": "minho",
+     "do": "pose",
+     "pose": "point",
+     "at": "w0"
+    },
+    {
+     "who": "hana",
+     "do": "pose",
+     "pose": "hips",
+     "at": "w0"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "me",
+     "size": "medium",
+     "height": "high",
+     "az": 0
+    },
+    {
+     "at": "w4",
+     "on": "me",
+     "size": "close",
+     "height": "chest",
+     "az": 15,
+     "move": "pull"
+    }
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     "w4",
+     0.4
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "text": "저는 아무 말도 못 했습니다. 그냥, 아빠가 창피했습니다."
+  },
+  {
+   "set": "classroom",
+   "place": {
+    "teacher": [
+     0,
+     -2.0,
+     0
+    ],
+    "me": [
+     -3,
+     1.5,
+     20
+    ],
+    "jiwoo": [
+     3,
+     1.5,
+     -20
+    ],
+    "hana": [
+     5,
+     3,
+     -30
+    ]
+   },
+   "noses": {
+    "teacher": 0.28,
+    "me": 0.12,
+    "jiwoo": 0.3,
+    "hana": 0.2
+   },
+   "do": [
+    {
+     "who": "teacher",
+     "do": "pose",
+     "pose": "point",
+     "at": "w1",
+     "face": "happy"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "worried",
+     "at": "w2"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "teacher",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w2",
+     "on": "me",
+     "size": "close",
+     "height": "chest",
+     "az": 25
+    }
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0.0,
+     0.5
+    ],
+    [
+     "s_tick",
+     "w1",
+     0.6
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "text": "다음 주는, 학부모 참관 수업 날이었습니다."
+  },
+  {
+   "set": "dining_room",
+   "place": {
+    "me": [
+     -4,
+     -10.0,
+     0
+    ],
+    "dad": [
+     4,
+     -10.0,
+     0
+    ]
+   },
+   "noses": {
+    "me": 0.12,
+    "dad": 2.6
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "sit",
+     "on": "chair2",
+     "at": 0
+    },
+    {
+     "who": "dad",
+     "do": "sit",
+     "on": "chair4",
+     "at": 0
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "face": "happy",
+     "at": "w0"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "worried",
+     "at": "w2"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "me",
+      "dad"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w2",
+     "on": "me",
+     "size": "medium",
+     "height": "chest",
+     "az": 15
+    }
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0.0,
+     0.5
+    ],
+    [
+     "plate",
+     "w1",
+     0.4
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "text": "저는 저녁을 먹다가 말했습니다."
+  },
+  {
+   "set": "dining_room",
+   "place": {
+    "me": [
+     -4,
+     -10.0,
+     0
+    ],
+    "dad": [
+     4,
+     -10.0,
+     0
+    ]
+   },
+   "noses": {
+    "me": 0.12,
+    "dad": 2.6
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "sit",
+     "on": "chair2",
+     "at": 0
+    },
+    {
+     "who": "dad",
+     "do": "sit",
+     "on": "chair4",
+     "at": 0
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "angry",
+     "at": "w0"
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "face": "shock",
+     "at": "w2"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "me",
+     "size": "close",
+     "height": "chest",
+     "az": 30
+    }
+   ],
+   "sfx": [
+    [
+     "ui_pop",
+     "w0",
+     0.4
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "text": "아빠, 그날 오지 마."
+  },
+  {
+   "set": "dining_room",
+   "place": {
+    "me": [
+     -4,
+     -10.0,
+     0
+    ],
+    "dad": [
+     4,
+     -10.0,
+     0
+    ]
+   },
+   "noses": {
+    "me": 0.12,
+    "dad": 2.6
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "sit",
+     "on": "chair2",
+     "at": 0
+    },
+    {
+     "who": "dad",
+     "do": "sit",
+     "on": "chair4",
+     "at": 0
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "face": "worried",
+     "at": "w0"
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "face": "happy",
+     "at": "w3"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "dad",
+     "size": "close",
+     "height": "chest",
+     "az": -30,
+     "move": "hold"
+    },
+    {
+     "at": "w3",
+     "on": "dad",
+     "size": "close",
+     "height": "chest",
+     "az": -15
+    }
+   ],
+   "sfx": [],
+   "life": [
+    0,
+    0
+   ],
+   "text": "아빠는 잠깐 멈칫하더니, 웃으면서 말했습니다."
+  },
+  {
+   "set": "dining_room",
+   "place": {
+    "me": [
+     -4,
+     -10.0,
+     0
+    ],
+    "dad": [
+     4,
+     -10.0,
+     0
+    ]
+   },
+   "noses": {
+    "me": 0.12,
+    "dad": 2.6
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "sit",
+     "on": "chair2",
+     "at": 0
+    },
+    {
+     "who": "dad",
+     "do": "sit",
+     "on": "chair4",
+     "at": 0
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "face": "happy",
+     "at": "w0"
+    },
+    {
+     "who": "dad",
+     "do": "nod",
+     "at": "w2"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "dad",
+     "size": "medium",
+     "height": "chest",
+     "az": -25
+    }
+   ],
+   "sfx": [],
+   "life": [
+    0,
+    0
+   ],
+   "text": "그래, 마침 아빠 그날 바빠."
+  },
+  {
+   "set": "dining_room",
+   "place": {
+    "me": [
+     -4,
+     -10.0,
+     0
+    ],
+    "dad": [
+     4,
+     -10.0,
+     0
+    ]
+   },
+   "noses": {
+    "me": 0.12,
+    "dad": 2.6
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "sit",
+     "on": "chair2",
+     "at": 0
+    },
+    {
+     "who": "dad",
+     "do": "sit",
+     "on": "chair4",
+     "at": 0
+    },
+    {
+     "who": "dad",
+     "do": "nose",
+     "by": 0.3,
+     "at": "w3"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "shock",
+     "at": "w3+0.1"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "dad",
+     "size": "close",
+     "height": "chest",
+     "az": -35,
+     "punch": "w3+0.05"
+    }
+   ],
+   "sfx": [
+    [
+     "s_riser",
+     "w3-1.84",
+     0.5
+    ],
+    [
+     "boing",
+     "w3",
+     0.55
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "text": "그 순간, 아빠의 코가 또 일 센티 길어졌습니다."
+  },
+  {
+   "set": "dining_room",
+   "place": {
+    "me": [
+     -4,
+     -10.0,
+     0
+    ],
+    "dad": [
+     4,
+     -10.0,
+     0
+    ]
+   },
+   "noses": {
+    "me": 0.12,
+    "dad": 2.9
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "sit",
+     "on": "chair2",
+     "at": 0
+    },
+    {
+     "who": "dad",
+     "do": "sit",
+     "on": "chair4",
+     "at": 0
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "sad",
+     "at": "w0"
+    },
+    {
+     "who": "me",
+     "do": "look",
+     "turn": -30,
+     "at": "w3"
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "face": "happy",
+     "at": "w0"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "me",
+     "size": "close",
+     "height": "chest",
+     "az": 25
+    },
+    {
+     "at": "w3",
+     "on": [
+      "me",
+      "dad"
+     ],
+     "size": "wide",
+     "height": "high",
+     "az": 0
+    }
+   ],
+   "sfx": [],
+   "life": [
+    0,
+    0
+   ],
+   "text": "저는 그게 거짓말이라는 걸 알았지만, 못 본 척했습니다."
+  },
+  {
+   "set": "classroom",
+   "place": {
+    "me": [
+     0,
+     2.0,
+     0
+    ],
+    "jiwoo": [
+     -3,
+     2.0,
+     0
+    ],
+    "hana": [
+     3,
+     2.0,
+     0
+    ],
+    "mom1": [
+     -12,
+     4,
+     90
+    ],
+    "dad2": [
+     -12,
+     6,
+     90
+    ],
+    "mom2": [
+     12,
+     4,
+     -90
+    ],
+    "man": [
+     12,
+     6,
+     -90
+    ]
+   },
+   "noses": {
+    "me": 0.12,
+    "jiwoo": 0.3,
+    "hana": 0.2,
+    "mom1": 0.3,
+    "dad2": 0.35,
+    "mom2": 0.25,
+    "man": 0.45
+   },
+   "do": [
+    {
+     "who": "mom1",
+     "do": "walk",
+     "to": [
+      -7,
+      5.5
+     ],
+     "at": "w1"
+    },
+    {
+     "who": "mom2",
+     "do": "walk",
+     "to": [
+      7,
+      5.5
+     ],
+     "at": "w1"
+    },
+    {
+     "who": "dad2",
+     "do": "walk",
+     "to": [
+      -5,
+      6.5
+     ],
+     "at": "w2"
+    },
+    {
+     "who": "man",
+     "do": "walk",
+     "to": [
+      5,
+      6.5
+     ],
+     "at": "w2"
+    },
+    {
+     "who": "mom1",
+     "do": "wave",
+     "at": "w4"
+    },
+    {
+     "who": "jiwoo",
+     "do": "wave",
+     "at": "w4"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "sad",
+     "at": "w5"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": null,
+     "size": "wide",
+     "height": "chest",
+     "az": 180
+    },
+    {
+     "at": "w5",
+     "on": "me",
+     "size": "close",
+     "height": "chest",
+     "az": 0
+    }
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0.0,
+     0.5
+    ],
+    [
+     "ui_pop",
+     "w4",
+     0.5
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "text": "참관 수업 날, 다른 부모님들은 다 왔는데, 아빠만 없었습니다."
+  },
+  {
+   "set": "classroom",
+   "place": {
+    "me": [
+     0,
+     2.0,
+     0
+    ],
+    "mom2": [
+     4,
+     5,
+     -60
+    ]
+   },
+   "noses": {
+    "me": 0.12,
+    "mom2": 0.25
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "face",
+     "face": "teary",
+     "at": "w0"
+    },
+    {
+     "who": "me",
+     "do": "look",
+     "turn": 40,
+     "at": "w1"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "me",
+     "size": "close",
+     "height": "chest",
+     "az": 10,
+     "move": "pull"
+    }
+   ],
+   "sfx": [],
+   "life": [
+    0,
+    0
+   ],
+   "text": "이상하게, 하나도 기쁘지 않았습니다."
+  },
+  {
+   "set": "bedroom",
+   "place": {
+    "me": [
+     -2,
+     3,
+     0
+    ]
+   },
+   "noses": {
+    "me": 0.12
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "walk",
+     "to": [
+      5,
+      1.5
+     ],
+     "at": "w1"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "neutral",
+     "at": "w0"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "me",
+     "size": "wide",
+     "height": "chest",
+     "az": 20,
+     "follow": true
+    }
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0.0,
+     0.5
+    ],
+    [
+     "door_close",
+     "w0",
+     0.5
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "text": "집에 와 보니, 아빠는 아직 일하러 나가 있었습니다."
+  },
+  {
+   "set": "bedroom",
+   "place": {
+    "me": [
+     7.2,
+     2.0,
+     -70
+    ]
+   },
+   "noses": {
+    "me": 0.12
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "hold",
+     "item": "homework",
+     "at": "w4"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "shock",
+     "at": "w4"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "me",
+     "size": "medium",
+     "height": "chest",
+     "az": -40
+    },
+    {
+     "at": "w4",
+     "on": "me",
+     "size": "close",
+     "height": "chest",
+     "az": -20,
+     "punch": "w4+0.1"
+    }
+   ],
+   "sfx": [
+    [
+     "wood_knock",
+     "w3",
+     0.5
+    ],
+    [
+     "s_bell",
+     "w4",
+     0.6
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "text": "그리고 아빠 책상 서랍에서, 낡은 수첩 하나를 발견했습니다."
+  },
+  {
+   "set": "bedroom",
+   "place": {
+    "me": [
+     7.2,
+     2.0,
+     -40
+    ]
+   },
+   "noses": {
+    "me": 0.12
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "hold",
+     "item": "homework",
+     "at": 0
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "worried",
+     "at": "w0"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "me",
+     "size": "close",
+     "height": "high",
+     "az": -10
+    }
+   ],
+   "sfx": [
+    [
+     "cloth",
+     "w1",
+     0.5
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "text": "수첩에는 날짜와 짧은 문장들이, 빼곡히 적혀 있었습니다."
+  },
+  {
+   "set": "bedroom",
+   "place": {
+    "me": [
+     7.2,
+     2.0,
+     -40
+    ]
+   },
+   "noses": {
+    "me": 0.12
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "hold",
+     "item": "homework",
+     "at": 0
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "shock",
+     "at": "w0"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "me",
+     "size": "xclose",
+     "height": "chest",
+     "az": -15
+    }
+   ],
+   "sfx": [
+    [
+     "s_shutter",
+     0.0,
+     0.5
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "text": "꽃병 안 깼어."
+  },
+  {
+   "set": "dining_room",
+   "place": {
+    "me": [
+     -1.5,
+     -1.0,
+     20
+    ],
+    "dad": [
+     3,
+     -2.0,
+     -30
+    ]
+   },
+   "noses": {
+    "me": 0.12,
+    "dad": 1.3
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "shock",
+     "at": "w0"
+    },
+    {
+     "who": "me",
+     "do": "pose",
+     "pose": "shrug",
+     "at": "w2",
+     "face": "smug"
+    },
+    {
+     "who": "dad",
+     "do": "nose",
+     "by": 0.25,
+     "at": "w3"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "me",
+     "size": "medium",
+     "height": "chest",
+     "az": 15
+    },
+    {
+     "at": "w3",
+     "on": "dad",
+     "size": "close",
+     "height": "chest",
+     "az": -30
+    }
+   ],
+   "sfx": [
+    [
+     "plate",
+     "w0",
+     0.8
+    ],
+    [
+     "whoosh",
+     0.0,
+     0.5
+    ],
+    [
+     "boing",
+     "w3",
+     0.55
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "dusk",
+   "text": "제가 일곱 살 때, 꽃병을 깨고 했던 거짓말이었습니다.",
+   "props": [
+    {
+     "prop": "plates_broken",
+     "pos": [
+      0.5,
+      0.5,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "set": "bedroom",
+   "place": {
+    "me": [
+     7.2,
+     2.0,
+     -40
+    ]
+   },
+   "noses": {
+    "me": 0.12
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "hold",
+     "item": "homework",
+     "at": 0
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "worried",
+     "at": "w0"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "me",
+     "size": "xclose",
+     "height": "chest",
+     "az": 15
+    }
+   ],
+   "sfx": [
+    [
+     "s_shutter",
+     0.0,
+     0.5
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "text": "숙제 다 했어."
+  },
+  {
+   "set": "park",
+   "place": {
+    "me": [
+     0,
+     0.5,
+     0
+    ],
+    "minho": [
+     -3,
+     1.0,
+     30
+    ],
+    "seojun": [
+     3,
+     0.0,
+     -30
+    ],
+    "dad": [
+     9,
+     -6,
+     -40
+    ]
+   },
+   "noses": {
+    "me": 0.12,
+    "minho": 0.22,
+    "seojun": 0.26,
+    "dad": 1.55
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "hop",
+     "at": "w0"
+    },
+    {
+     "who": "minho",
+     "do": "hop",
+     "at": "w1"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "joy",
+     "at": "w0"
+    },
+    {
+     "who": "dad",
+     "do": "nose",
+     "by": 0.25,
+     "at": "w3"
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "face": "worried",
+     "at": "w3"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "me",
+      "minho",
+      "seojun"
+     ],
+     "size": "wide",
+     "height": "high",
+     "az": 0
+    },
+    {
+     "at": "w3",
+     "on": "dad",
+     "size": "close",
+     "height": "chest",
+     "az": -20
+    }
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0.0,
+     0.5
+    ],
+    [
+     "boing",
+     "w3",
+     0.55
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "dusk",
+   "text": "숙제를 안 하고, 친구들이랑 놀던 날의 거짓말이었습니다."
+  },
+  {
+   "set": "bedroom",
+   "place": {
+    "me": [
+     7.2,
+     2.0,
+     -40
+    ]
+   },
+   "noses": {
+    "me": 0.12
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "hold",
+     "item": "homework",
+     "at": 0
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "teary",
+     "at": "w2"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "me",
+     "size": "close",
+     "height": "chest",
+     "az": -25,
+     "move": "push",
+     "amount": 0.15
+    }
+   ],
+   "sfx": [
+    [
+     "ui_pop",
+     "w2",
+     0.4
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "text": "그 아래엔, 아빠가 저를 위해 한 거짓말들도 적혀 있었습니다."
+  },
+  {
+   "set": "bedroom",
+   "place": {
+    "me": [
+     7.2,
+     2.0,
+     -40
+    ]
+   },
+   "noses": {
+    "me": 0.12
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "hold",
+     "item": "homework",
+     "at": 0
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "worried",
+     "at": "w0"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "me",
+     "size": "medium",
+     "height": "high",
+     "az": 20
+    }
+   ],
+   "sfx": [
+    [
+     "s_riser",
+     "w2",
+     0.4
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "text": "그리고 맨 앞 장에는, 이렇게 적혀 있었습니다."
+  },
+  {
+   "set": "bedroom",
+   "place": {
+    "me": [
+     7.2,
+     2.0,
+     -40
+    ]
+   },
+   "noses": {
+    "me": 0.12
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "hold",
+     "item": "homework",
+     "at": 0
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "shock",
+     "at": "w4"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "me",
+     "size": "xclose",
+     "height": "chest",
+     "az": 0,
+     "move": "push",
+     "amount": 0.1
+    }
+   ],
+   "sfx": [
+    [
+     "s_bell",
+     "w0",
+     0.4
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "text": "아이가 열세 살이 되기 전까지, 아이의 거짓말은 부모의 코가 대신 자란다."
+  },
+  {
+   "set": "bedroom",
+   "place": {
+    "me": [
+     7.2,
+     2.0,
+     -40
+    ]
+   },
+   "noses": {
+    "me": 0.12
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "hold",
+     "item": "homework",
+     "at": 0
+    },
+    {
+     "who": "me",
+     "do": "shock",
+     "at": "w1"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "terror",
+     "at": "w1"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "me",
+     "size": "close",
+     "height": "chest",
+     "az": 15,
+     "punch": "w1+0.05"
+    }
+   ],
+   "sfx": [
+    [
+     "s_riser_burst",
+     "w1",
+     0.5
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "text": "저는 그제야 알았습니다. 제 코가 한 번도 자라지 않았던 이유를."
+  },
+  {
+   "set": "baseplate_night",
+   "place": {
+    "dad": [
+     0,
+     0,
+     0
+    ]
+   },
+   "noses": {
+    "dad": 2.9
+   },
+   "do": [
+    {
+     "who": "dad",
+     "do": "face",
+     "face": "sad",
+     "at": "w0"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "dad",
+     "size": "medium",
+     "height": "chest",
+     "az": 30,
+     "move": "orbit"
+    }
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0.0,
+     0.6
+    ],
+    [
+     "s_bell",
+     "w1",
+     0.4
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "text": "아빠 코의 절반은, 제 거짓말이었습니다."
+  },
+  {
+   "set": "bedroom",
+   "place": {
+    "me": [
+     5.0,
+     2.0,
+     -40
+    ],
+    "dad": [
+     -3,
+     4.5,
+     90
+    ]
+   },
+   "noses": {
+    "me": 0.12,
+    "dad": 2.9
+   },
+   "do": [
+    {
+     "who": "dad",
+     "do": "walk",
+     "to": [
+      1.5,
+      2.5
+     ],
+     "at": "w1"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "shock",
+     "at": "w1"
+    },
+    {
+     "who": "dad",
+     "do": "pose",
+     "pose": "facepalm",
+     "at": "w2"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": null,
+     "size": "wide",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w4",
+     "on": [
+      "me",
+      "dad"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    }
+   ],
+   "sfx": [
+    [
+     "door_open",
+     "w0",
+     0.7
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "text": "그때 현관문이 열리고, 아빠가 긴 코를 숙이며 들어왔습니다."
+  },
+  {
+   "set": "bedroom",
+   "place": {
+    "me": [
+     4.8,
+     2.0,
+     -40
+    ],
+    "dad": [
+     1.5,
+     2.3,
+     40
+    ]
+   },
+   "noses": {
+    "me": 0.12,
+    "dad": 2.9
+   },
+   "do": [
+    {
+     "who": "dad",
+     "do": "face",
+     "face": "happy",
+     "at": "w0"
+    },
+    {
+     "who": "dad",
+     "do": "nod",
+     "at": "w3"
+    },
+    {
+     "who": "dad",
+     "do": "nose",
+     "by": 0.3,
+     "at": "w6"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "teary",
+     "at": "w6+0.1"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "dad",
+     "size": "close",
+     "height": "chest",
+     "az": -20
+    },
+    {
+     "at": "w6-0.1",
+     "on": "dad",
+     "size": "close",
+     "height": "chest",
+     "az": -10,
+     "punch": "w6+0.05"
+    }
+   ],
+   "sfx": [
+    [
+     "s_riser",
+     "w6-1.84",
+     0.4
+    ],
+    [
+     "boing",
+     "w6",
+     0.55
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "text": "어, 수첩 봤구나. 괜찮아, 아빠 코 하나도 안 무거워."
+  },
+  {
+   "set": "bedroom",
+   "place": {
+    "me": [
+     4.8,
+     2.0,
+     -40
+    ],
+    "dad": [
+     1.5,
+     2.3,
+     40
+    ]
+   },
+   "noses": {
+    "me": 0.12,
+    "dad": 3.2
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "at": "w0",
+     "face": "scream"
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "face": "shock",
+     "at": "w2"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "me",
+     "size": "close",
+     "height": "ground",
+     "az": 0,
+     "punch": "w1"
+    }
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     "w0",
+     0.5
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "text": "아빠, 제발 그만해!"
+  },
+  {
+   "set": "bedroom",
+   "place": {
+    "me": [
+     4.4,
+     2.0,
+     -40
+    ],
+    "dad": [
+     1.8,
+     2.3,
+     40
+    ]
+   },
+   "noses": {
+    "me": 0.12,
+    "dad": 3.2
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "pose",
+     "pose": "cover",
+     "at": "w0",
+     "face": "sob"
+    },
+    {
+     "who": "dad",
+     "do": "hug",
+     "to": "me",
+     "at": "w3",
+     "until": "w5"
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "face": "teary",
+     "at": "w3"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "me",
+      "dad"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w3",
+     "on": [
+      "me",
+      "dad"
+     ],
+     "size": "close",
+     "height": "high",
+     "az": 20
+    }
+   ],
+   "sfx": [
+    [
+     "u_rain_light",
+     0.0,
+     0.25
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "text": "저는 처음으로, 아빠 앞에서 엉엉 울었습니다."
+  },
+  {
+   "set": "school_front",
+   "place": {
+    "minho": [
+     -5,
+     0.5,
+     40
+    ],
+    "jiwoo": [
+     -7.6,
+     -0.8999999999999999,
+     50
+    ],
+    "seojun": [
+     -6.2,
+     -2.5,
+     35
+    ],
+    "hana": [
+     -9.0,
+     1.1,
+     55
+    ],
+    "me": [
+     2.5,
+     0.5,
+     -30
+    ],
+    "dad": [
+     8,
+     -2,
+     -40
+    ]
+   },
+   "noses": {
+    "minho": 0.22,
+    "jiwoo": 0.3,
+    "seojun": 0.26,
+    "hana": 0.2,
+    "me": 0.12,
+    "dad": 3.2
+   },
+   "do": [
+    {
+     "who": "minho",
+     "do": "face",
+     "face": "smug",
+     "at": "w4"
+    },
+    {
+     "who": "jiwoo",
+     "do": "face",
+     "face": "grin",
+     "at": "w4"
+    },
+    {
+     "who": "seojun",
+     "do": "face",
+     "face": "smug",
+     "at": "w4"
+    },
+    {
+     "who": "hana",
+     "do": "face",
+     "face": "grin",
+     "at": "w4"
+    },
+    {
+     "who": "minho",
+     "do": "pose",
+     "pose": "point",
+     "at": "w4"
+    },
+    {
+     "who": "hana",
+     "do": "pose",
+     "pose": "hips",
+     "at": "w4"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "happy",
+     "at": "w0"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "angry",
+     "at": "w5"
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "face": "worried",
+     "at": "w5"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "me",
+     "size": "medium",
+     "height": "chest",
+     "az": 10
+    },
+    {
+     "at": "w4",
+     "on": null,
+     "size": "wide",
+     "height": "chest",
+     "az": -10
+    }
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0.0,
+     0.5
+    ],
+    [
+     "ui_pop",
+     "w4",
+     0.5
+    ]
+   ],
+   "life": [
+    2,
+    0
+   ],
+   "text": "다음 날은, 제 열세 번째 생일이었습니다. 그런데 친구들이 또 아빠를 놀렸습니다."
+  },
+  {
+   "set": "school_front",
+   "place": {
+    "minho": [
+     -5,
+     0.5,
+     40
+    ],
+    "jiwoo": [
+     -7.6,
+     -0.8999999999999999,
+     50
+    ],
+    "seojun": [
+     -6.2,
+     -2.5,
+     35
+    ],
+    "hana": [
+     -9.0,
+     1.1,
+     55
+    ],
+    "me": [
+     2.5,
+     0.5,
+     -60
+    ],
+    "dad": [
+     8,
+     -2,
+     -40
+    ]
+   },
+   "noses": {
+    "minho": 0.22,
+    "jiwoo": 0.3,
+    "seojun": 0.26,
+    "hana": 0.2,
+    "me": 0.12,
+    "dad": 3.2
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "face",
+     "face": "angry",
+     "at": "w0"
+    },
+    {
+     "who": "me",
+     "do": "pose",
+     "pose": "hips",
+     "at": "w1"
+    },
+    {
+     "who": "minho",
+     "do": "face",
+     "face": "smug",
+     "at": "w0"
+    },
+    {
+     "who": "jiwoo",
+     "do": "face",
+     "face": "grin",
+     "at": "w0"
+    },
+    {
+     "who": "seojun",
+     "do": "face",
+     "face": "smug",
+     "at": "w0"
+    },
+    {
+     "who": "hana",
+     "do": "face",
+     "face": "grin",
+     "at": "w0"
+    },
+    {
+     "who": "minho",
+     "do": "pose",
+     "pose": "point",
+     "at": "w0"
+    },
+    {
+     "who": "hana",
+     "do": "pose",
+     "pose": "hips",
+     "at": "w0"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "me",
+     "size": "close",
+     "height": "ground",
+     "az": -40,
+     "punch": "w2"
+    }
+   ],
+   "sfx": [
+    [
+     "s_riser",
+     "w2-1.0",
+     0.35
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "text": "저는 큰 소리로 말했습니다."
+  },
+  {
+   "set": "school_front",
+   "place": {
+    "minho": [
+     -5,
+     0.5,
+     40
+    ],
+    "jiwoo": [
+     -7.6,
+     -0.8999999999999999,
+     50
+    ],
+    "seojun": [
+     -6.2,
+     -2.5,
+     35
+    ],
+    "hana": [
+     -9.0,
+     1.1,
+     55
+    ],
+    "me": [
+     2.5,
+     0.5,
+     -60
+    ],
+    "dad": [
+     8,
+     -2,
+     -40
+    ]
+   },
+   "noses": {
+    "minho": 0.22,
+    "jiwoo": 0.3,
+    "seojun": 0.26,
+    "hana": 0.2,
+    "me": 0.12,
+    "dad": 3.2
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "point",
+     "xy": [
+      -5,
+      0.5
+     ],
+     "at": "w0",
+     "angry": true
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "furious",
+     "at": "w0"
+    },
+    {
+     "who": "minho",
+     "do": "face",
+     "face": "shock",
+     "at": "w4"
+    },
+    {
+     "who": "jiwoo",
+     "do": "face",
+     "face": "shock",
+     "at": "w4"
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "face": "shock",
+     "at": "w3"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "me",
+      "minho"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w4",
+     "on": [
+      "minho",
+      "jiwoo"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 30
+    }
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     "w0",
+     0.4
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "text": "우리 아빠는 거짓말 같은 거, 한 번도 한 적 없어!"
+  },
+  {
+   "set": "school_front",
+   "place": {
+    "minho": [
+     -5,
+     0.5,
+     40
+    ],
+    "jiwoo": [
+     -7.6,
+     -0.8999999999999999,
+     50
+    ],
+    "seojun": [
+     -6.2,
+     -2.5,
+     35
+    ],
+    "hana": [
+     -9.0,
+     1.1,
+     55
+    ],
+    "me": [
+     2.5,
+     0.5,
+     -30
+    ],
+    "dad": [
+     8,
+     -2,
+     -40
+    ]
+   },
+   "noses": {
+    "minho": 0.22,
+    "jiwoo": 0.3,
+    "seojun": 0.26,
+    "hana": 0.2,
+    "me": 0.12,
+    "dad": 3.2
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "nose",
+     "by": 0.4,
+     "at": "w5"
+    },
+    {
+     "who": "me",
+     "do": "shock",
+     "at": "w5+0.1"
+    },
+    {
+     "who": "minho",
+     "do": "face",
+     "face": "shock",
+     "at": "w5"
+    },
+    {
+     "who": "jiwoo",
+     "do": "pose",
+     "pose": "hands_on_face",
+     "at": "w5",
+     "face": "shock"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "me",
+     "size": "close",
+     "height": "chest",
+     "az": -10,
+     "move": "hold"
+    },
+    {
+     "at": "w5-0.1",
+     "on": "me",
+     "size": "xclose",
+     "height": "chest",
+     "az": -25,
+     "punch": "w5+0.05"
+    }
+   ],
+   "sfx": [
+    [
+     "s_riser_fear",
+     "w5-7.15",
+     0.3
+    ],
+    [
+     "u_crowd_panic",
+     "w5+0.3",
+     0.25
+    ],
+    [
+     "boing",
+     "w5",
+     0.55
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "text": "그 순간, 제 코가 태어나서 처음으로, 일 센티 길어졌습니다."
+  },
+  {
+   "set": "school_front",
+   "place": {
+    "me": [
+     3,
+     0.5,
+     50
+    ],
+    "dad": [
+     6.5,
+     0.0,
+     -40
+    ]
+   },
+   "noses": {
+    "me": 0.52,
+    "dad": 3.2
+   },
+   "do": [
+    {
+     "who": "dad",
+     "do": "face",
+     "face": "teary",
+     "at": "w0"
+    },
+    {
+     "who": "dad",
+     "do": "pose",
+     "pose": "hands_on_face",
+     "at": "w2"
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "face": "joy",
+     "at": "w3"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "dad",
+     "size": "close",
+     "height": "chest",
+     "az": 20
+    },
+    {
+     "at": "w3",
+     "on": [
+      "me",
+      "dad"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    }
+   ],
+   "sfx": [],
+   "life": [
+    0,
+    0
+   ],
+   "text": "교문 앞에 서 있던 아빠는, 웃으면서 울었습니다."
+  },
+  {
+   "set": "park",
+   "place": {
+    "me": [
+     -1.5,
+     0.5,
+     20
+    ],
+    "dad": [
+     1.5,
+     0.5,
+     -20
+    ],
+    "grandma": [
+     -6,
+     -2,
+     40
+    ]
+   },
+   "noses": {
+    "me": 0.52,
+    "dad": 3.2,
+    "grandma": 0.3
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "walk",
+     "to": [
+      -1.5,
+      3.5
+     ],
+     "at": "w0"
+    },
+    {
+     "who": "dad",
+     "do": "walk",
+     "to": [
+      1.5,
+      3.5
+     ],
+     "at": "w0"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "happy",
+     "at": "w0"
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "face": "happy",
+     "at": "w0"
+    },
+    {
+     "who": "grandma",
+     "do": "face",
+     "face": "happy",
+     "at": "w2"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "me",
+      "dad"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": -15,
+     "follow": true
+    },
+    {
+     "at": "w3",
+     "on": "dad",
+     "size": "close",
+     "height": "chest",
+     "az": -20
+    }
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0.0,
+     0.5
+    ]
+   ],
+   "life": [
+    3,
+    1
+   ],
+   "text": "그날 이후로, 아빠의 코는 더 이상 자라지 않았습니다."
+  },
+  {
+   "set": "park",
+   "place": {
+    "me": [
+     -1.5,
+     1.0,
+     25
+    ],
+    "dad": [
+     1.5,
+     1.0,
+     -25
+    ]
+   },
+   "noses": {
+    "me": 0.52,
+    "dad": 3.2
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "face",
+     "face": "happy",
+     "at": "w0"
+    },
+    {
+     "who": "me",
+     "do": "look",
+     "turn": 30,
+     "at": "w2"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "me",
+     "size": "close",
+     "height": "chest",
+     "az": 25
+    }
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0.0,
+     0.4
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "dusk",
+   "text": "이제 제 거짓말은, 제가 책임질 차례니까요."
+  },
+  {
+   "set": "park",
+   "place": {
+    "me": [
+     -1.2,
+     1.0,
+     25
+    ],
+    "dad": [
+     1.2,
+     1.0,
+     -25
+    ]
+   },
+   "noses": {
+    "me": 0.52,
+    "dad": 3.2
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "hug",
+     "to": "dad",
+     "at": "w2",
+     "face": "love"
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "face": "joy",
+     "at": "w2"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "me",
+      "dad"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w3",
+     "on": [
+      "me",
+      "dad"
+     ],
+     "size": "wide",
+     "height": "high",
+     "az": 30,
+     "move": "orbit"
+    }
+   ],
+   "sfx": [
+    [
+     "s_bell",
+     "w2",
+     0.4
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "dusk",
+   "text": "그리고 그날, 저는 아빠를 꼭 안아 드렸습니다."
+  },
+  {
+   "set": "park",
+   "place": {
+    "me": [
+     -1.2,
+     1.0,
+     25
+    ],
+    "dad": [
+     1.2,
+     1.0,
+     -25
+    ]
+   },
+   "noses": {
+    "me": 0.52,
+    "dad": 3.2
+   },
+   "do": [
+    {
+     "who": "me",
+     "do": "hug",
+     "to": "dad",
+     "at": 0,
+     "until": "w2",
+     "face": "love"
+    },
+    {
+     "who": "me",
+     "do": "face",
+     "face": "blushing",
+     "at": "w2"
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "face": "grin",
+     "at": "w2"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "me",
+      "dad"
+     ],
+     "size": "close",
+     "height": "chest",
+     "az": 15,
+     "move": "push"
+    }
+   ],
+   "sfx": [
+    [
+     "u_pop",
+     "w2",
+     0.6
+    ],
+    [
+     "boing",
+     "w2+0.05",
+     0.5
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "dusk",
+   "text": "코가 살짝 부딪히긴 했지만요."
+  }
+ ]
+}

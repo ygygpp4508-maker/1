@@ -14,7 +14,7 @@ def build(rng, lk, lobby=False):
     rack = mat("sv_rack", "#1f2533", 0.3)
     blue = emit_mat("sv_blue", "#3a8bff", 6.0)
     cyan = emit_mat("sv_cyan", "#2ef2ff", 6.0)
-    gold = emit_mat("sv_gold", "#ffcf5a", 4.0)
+    gold = emit_mat("sv_gold", "#ffcf5a", 1.8)
     H = 26.0 if lobby else 16.0
     B.box((0, -34.0, H / 2), (90.0, 1.0, H), dark)
     C.window_city(0.0, -33.4, H * 0.55, 60.0, H * 0.7, rng)
@@ -35,7 +35,7 @@ def build(rng, lk, lobby=False):
         for x in range(-12, 13, 3):                                         # 천장 케이블
             B.box((x, -10, 15.4), (0.4, 50.0, 0.4), dark)
         B.box((0, -26.0, 4.0), (8.0, 3.0, 8.0), dark)                         # 메인 단자
-        B.box((0, -24.45, 5.0), (6.0, 0.1, 4.0), emit_mat("sv_main", "#2ef2ff", 2.5))
+        B.box((0, -24.45, 5.0), (6.0, 0.1, 4.0), emit_mat("sv_main", "#2ef2ff", 0.8))
         B.box((0, -24.4, 2.2), (1.2, 0.2, 0.8), gold)                         # 칩 꽂는 자리
         B.box((0, -26.0, 8.5), (8.4, 3.4, 1.0), gold)
     else:

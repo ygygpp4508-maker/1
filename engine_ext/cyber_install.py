@@ -121,7 +121,7 @@ if "_cy_ghost" not in t:
             tr = nt.nodes.new("ShaderNodeBsdfTransparent")
             em = nt.nodes.new("ShaderNodeEmission")
             em.inputs["Color"].default_value = (0.25, 0.85, 1.0, 1.0)
-            em.inputs["Strength"].default_value = (1.4 if holo else 0.5) * (1.0 - gh) + (0.6 if holo else 0.0)
+            em.inputs["Strength"].default_value = (0.35 if holo else 0.18) * (1.0 - gh)
             add = nt.nodes.new("ShaderNodeAddShader")
             nt.links.new(tr.outputs[0], add.inputs[0])
             nt.links.new(em.outputs[0], add.inputs[1])

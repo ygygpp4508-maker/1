@@ -33,7 +33,7 @@ def build(rng, lk):
             C.holo_billboard(B, m, sx * 39.4, y, 34, 0.1, 6, j + 3)
         for z in range(6, 60, 5):
             B.box((sx * 39.95, -25 + (z % 10), z), (0.1, 3.0, 1.2), m["win"][z % 4])
-    for x in range(-30, 31, 15):
+    for x in (-30, -15, 15, 30):
         C.street_lamp(B, m, x, -30.0, 1)
     B.build()
     dawn = lk.get("name") == "neon_dawn"

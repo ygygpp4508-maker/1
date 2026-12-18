@@ -213,9 +213,9 @@ CYBER_CAST = {
     "cy_yuna": YUNA,
     "cy_yuna_g1": _ghost(YUNA, 0.6),        # 손끝부터 비침 (온몸 살짝)
     "cy_yuna_g2": _ghost(YUNA, 0.33),       # 무릎까지 반투명
-    "cy_yuna_g3": _ghost(YUNA, 0.14),       # 윤곽선만 남은 유리 실루엣
+    "cy_yuna_g3": _ghost(YUNA, 0.2),       # 윤곽선만 남은 유리 실루엣
     "cy_dad": DAD,
-    "cy_dad_holo": dict(DAD, holo=True, ghost=0.55),
+    "cy_dad_holo": dict(DAD, holo=True, ghost=0.7),
     "cy_dad_hood": dict(skin="#E6B48E", height=1.12, shirt=dict(style="hoodie", color="#3B3F47", accent="#8A8F99"),
                         sleeves="long", pants=dict(color="#2E3138", shoes="#1E1E1E"), hair=dict(style="buzz", color="#2A2420"),
                         cyber=dict(style="hood", color="#3B3F47", accent="#8A8F99", glow="#8A8F99"),

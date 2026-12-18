@@ -134,7 +134,7 @@ def belora_tower(B, m, x, y, h=260.0):
         for z in range(int(z0) + 6, int(z1) - 2, 6):
             B.box((x, y + w / 2 + 0.1, z), (w * 0.9, 0.2, 0.6), m["win"][1])
     B.box((x, y, h * 0.95 + 18), (2.0, 2.0, 36), gold)
-    B.box((x, y + 20, h * 0.5), (34, 1.0, 50), emit_mat("cy_tower_ad", "#ffd86a", 1.6))      # 대형 전광판 면
+    B.box((x, y + 20, h * 0.5), (34, 1.0, 50), emit_mat("cy_tower_ad", "#3a2c10", 0.4))      # 대형 전광판 면
 
 
 def street_lamp(B, m, x, y, face=1):

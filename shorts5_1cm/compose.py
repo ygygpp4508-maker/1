@@ -192,9 +192,41 @@ def preview(eng, clip, pv, out):
     print("frames", len(lst), "->", mp4)
 
 
+def final(eng, clip, fdir, out):
+    """본 렌더 프레임(<fdir>/seg<i>/frames/NNNN.png, 720x1280)을 1080x1920 으로 키우고 자막을 얹어 인코딩."""
+    sys.path.insert(0, os.path.join(eng, "bounce", "tools"))
+    import plan_story
+    _, SEGS, frames_of, _ = plan_story.load(clip)
+    ev = sub_events(json.load(open(os.path.join(clip, "subs.json")))["subs"])
+    src = {}
+    for i, (_, t0, t1, _, _) in enumerate(SEGS):
+        f0, f1 = frames_of(t0, t1)
+        for k in range(f1 - f0):
+            src[f0 + k] = os.path.join(fdir, "seg%d" % i, "frames", "%04d.png" % (k + 1))
+    N = int(round(TOTAL * FPS))
+    ff = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "1080x1920", "-r", str(FPS),
+                           "-i", "-", "-i", os.path.join(clip, "audio", "final_audio.wav"), "-map", "0:v", "-map", "1:a",
+                           "-c:v", "libx264", "-preset", "slow", "-crf", "17", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
+                           "-movflags", "+faststart", "-t", "%.2f" % TOTAL, out], stdin=subprocess.PIPE)
+    last, missing = None, 0
+    for n in range(N):
+        p = src.get(n)
+        if p and os.path.exists(p):
+            last = Image.open(p).convert("RGB").resize((1080, 1920), Image.LANCZOS)
+        else:
+            missing += 1
+        im = overlay(last.copy(), n / FPS, ev)
+        ff.stdin.write(im.tobytes())
+    ff.stdin.close()
+    ff.wait()
+    print("frames", N, "missing", missing, "->", out)
+
+
 if __name__ == "__main__":
     mode = sys.argv[1]
     if mode == "audio":
         print(audio(sys.argv[2], sys.argv[3]))
     elif mode == "preview":
         preview(*sys.argv[2:6])
+    elif mode == "final":
+        final(*sys.argv[2:6])

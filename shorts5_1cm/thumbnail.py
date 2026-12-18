@@ -31,7 +31,10 @@ def text_layer(parts, size):
 
 
 im = Image.open(sys.argv[1]).convert("RGBA").resize((1080, 1920), Image.LANCZOS)
-for parts, size, y in (([("꼴찌 능력", (255, 255, 255))], 170, 110), ([("1cm", (255, 216, 74)), ("의 정체", (255, 255, 255))], 200, 300)):
+LINES = [([("꼴찌 능력", (255, 255, 255))], 170, 110), ([("1cm", (255, 216, 74)), ("의 정체", (255, 255, 255))], 200, 300)]
+if len(sys.argv) > 3 and sys.argv[3] == "plain":      # 정체를 숨기는 평범한 버전
+    LINES = [([("내 능력은", (255, 255, 255))], 150, 1330), ([("1cm ", (255, 216, 74)), ("뜨기", (255, 255, 255))], 210, 1520)]
+for parts, size, y in LINES:
     L = text_layer(parts, size)
     im.alpha_composite(L, ((1080 - L.width) // 2, y))
 im.convert("RGB").save(sys.argv[2], quality=93)

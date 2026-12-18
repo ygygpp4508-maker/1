@@ -254,8 +254,8 @@ BEATS = [
       shots=[sh(0, "prop:door", 0.75, "chest", 180, world_az=True, el=2, move="push", amount=0.15)],
       sfx=[["step_wood", 0.3, 0.3]]),
     # 24 발소리가 서성이다 새벽닭이 울자 사라졌다 (그림자가 왔다 갔다)
-    B(HOME, {"fake": [-3.0, 4.9, -90]}, look="ng_room",
-      do=[walk("fake", 2.6, 4.9, 0.2), walk("fake", -2.6, 4.9, "w2"), walk("fake", 1.5, 4.9, "w4"), dict(who="fake", do="hide", at="w6")],
+    B(HOME, {"fake": [-3.0, 5.3, -90]}, look="ng_room",
+      do=[walk("fake", 2.6, 5.3, 0.2), walk("fake", -2.6, 5.3, "w2"), walk("fake", 1.5, 5.3, "w4"), dict(who="fake", do="hide", at="w6")],
       props=[mk("door", 0, 3.0, -0.5, 14.0, 5.4)],
       shots=[sh(0, "prop:door", 0.5, "chest", 180, world_az=True, el=2)],
       sfx=[["step_wood", 0.3, 0.3], ["step_wood", 1.0, 0.3], ["step_wood", 1.7, 0.3], ["s_rooster", "w6", 0.4]]),
@@ -308,7 +308,7 @@ BEATS = [
       shots=[sh(0, "momw", 1.0, "chest", 0, el=2)],
       sfx=[["step_wood", 0.4, 0.25], ["step_wood", 1.1, 0.25]]),
     # 34 언제 들어왔는지 아무도 몰랐다 (마루에 젖은 발자국, 안방 쪽에서 시작)
-    B(HOME, {"momw": [0.8, -2.6, -60]}, look="ng_room",
+    B(HOME, {"momw": [-2.8, -1.2, -60]}, look="ng_room",
       do=[fc("momw", "smile")],
       props=[P("footprints", 0.7, -6.0, FZ + 0.02), P("slide_door", 3.6, -5.05, FZ), P("slide_door", -1.2, -5.08, FZ),
              mk("prints", 0.7, -3.5, FZ - 1.0, 3.0, 3.0)],

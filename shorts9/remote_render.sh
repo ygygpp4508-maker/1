@@ -5,11 +5,12 @@ set -e
 REPO=$(cd "$(dirname "$0")/.." && pwd)
 SEGS="$1"
 # 1) Blender(bpy) + 소프트웨어 OpenGL
-(apt-get install -y libegl1 libegl-mesa0 libgl1-mesa-dri libgbm1 >/dev/null 2>&1) || true
+(apt-get update >/dev/null 2>&1; apt-get install -y libegl1 libegl-mesa0 libgl1-mesa-dri libgbm1 >/dev/null 2>&1) || true
 if [ ! -x /tmp/bvenv/bin/python ]; then
   python3.13 -m venv /tmp/bvenv
   /tmp/bvenv/bin/pip install -q bpy==5.3.1 numpy pillow soundfile
 fi
+/tmp/bvenv/bin/python -c 'import cv2' 2>/dev/null || /tmp/bvenv/bin/pip install -q opencv-python-headless
 cp "$REPO/engine_ext/env/blender_shim.py" /tmp/bvenv/
 printf '#!/bin/sh\nexec /tmp/bvenv/bin/python /tmp/bvenv/blender_shim.py "$@"\n' > /usr/local/bin/blender; chmod +x /usr/local/bin/blender
 # 2) 엔진 + 9편 에셋 + 폰트

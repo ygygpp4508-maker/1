@@ -339,7 +339,7 @@ BEATS = [
 CAST.update({"youth": "kg_villager2", "x900": "kg_enemy_captain", "x901": "kg_enemy", "x902": "kg_enemy", "x910": "kg_kid"})
 assert len(BEATS) == len(LINES), (len(BEATS), len(LINES))
 
-MUSIC_DIR = "/mnt/project-files/shorts2/music/"
+MUSIC_DIR = "/mnt/project-files/2편_눈물이_보석이_되는_세상/music/"
 # (시작 초, 곡 파일, 곡 안의 시작 초)
 # 코르소 2026-12-18: 배경음악은 한 곡만 (액션 곡 40초를 1.5초 크로스페이드로 이어 반복)
 MUSIC = [(None, "4_액션_action.mp3", 0.0)] * 3

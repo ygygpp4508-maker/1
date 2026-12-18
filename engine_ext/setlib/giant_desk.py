@@ -63,11 +63,11 @@ def build(rng, lk):
     K.blob_box("sd_eraser", (-48, 26, 2.6), (12, 7, 5.2), S.mat("sd_eraserm", "#f08aa0", 0.7), yaw=20, round_=1.2,
                wobble=0.0, levels=0)
     # 스탠드 조명 (황동 갓 + 팔)
-    K.lathe("sd_lampbase", [(14, 0), (14, 2), (10, 3.2), (2, 4)], m["brass"], 48, loc=(-130, -70, 0))
+    K.lathe("sd_lampbase", [(14, 0), (14, 2), (10, 3.2), (2, 4)], m["brass"], 48, loc=(200, -110, 0))
     arm = K.lathe("sd_lamparm", [(1.4, 0), (1.2, 110)], m["brass"], 16)
-    arm.location = (-130, -70, 3)
-    arm.rotation_euler = (math.radians(-18), math.radians(12), 0)
-    K.lathe("sd_lampshade", [(4, 0), (26, -22), (27, -24), (5, -2)], m["brass"], 48, loc=(-110, -38, 112),
+    arm.location = (200, -110, 3)
+    arm.rotation_euler = (math.radians(-18), math.radians(-12), 0)
+    K.lathe("sd_lampshade", [(4, 0), (26, -22), (27, -24), (5, -2)], m["brass"], 48, loc=(180, -78, 112),
             cap_top=False, cap_bottom=False)
     if not dawn:
         import bpy
@@ -79,9 +79,9 @@ def build(rng, lk):
         L.shadow_soft_size = 6.0
         ob = bpy.data.objects.new("sd_desklamp", L)
         bpy.context.scene.collection.objects.link(ob)
-        ob.location = (-110, -38, 104)
-        ob.rotation_euler = (math.radians(20), math.radians(-34), 0)
-        K.light((-110, -38, 100), "#ffd090", 3.0e5, radius=8.0)
+        ob.location = (180, -78, 104)
+        ob.rotation_euler = (math.radians(20), math.radians(42), 0)
+        K.light((180, -78, 100), "#ffd090", 3.0e5, radius=8.0)
     # 뒤 벽 + 창문 (밤: 별, 새벽: 해)
     wall = K.adobe_mat("sd_roomwall", "#d8cbb8", "#e4d8c6")
     K.blob_box("sd_backwall", (0, -330, 150), (900, 8, 420), wall, round_=1.0, wobble=0.0, levels=0)

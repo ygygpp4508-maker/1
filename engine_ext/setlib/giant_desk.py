@@ -11,6 +11,13 @@ def build(rng, lk):
     dawn = lk.get("name") == "sand_dawn"
     desk = K.wood_mat("sd_desk", "#7a5232", "#946640", 0.08)
     K.blob_box("sd_desktop", (0, -40, -3), (420, 260, 6), desk, round_=2.0, wobble=0.0, levels=0)
+    for lx in (-200, 200):                       # 책상 다리 + 서랍 (밑이 허공으로 보이지 않게)
+        for ly in (-160, 80):
+            K.blob_box("sd_deskleg", (lx, ly, -178), (14, 14, 344), desk, round_=2.0, wobble=0.0, levels=0)
+    K.blob_box("sd_deskapron", (0, 88, -20), (412, 6, 34), desk, round_=1.5, wobble=0.0, levels=0)
+    K.blob_box("sd_drawer", (150, -40, -40), (110, 250, 70), desk, round_=2.0, wobble=0.0, levels=0)
+    K.blob_box("sd_floor", (0, -60, -352), (1400, 900, 4), K.wood_mat("sd_floorw", "#5e3e26", "#6e4a2e", 0.1),
+               round_=1.0, wobble=0.0, levels=0)
     s = 0.25                         # 마을 세트 대비 축소 (유리 반지름 20, 높이 59)
     # 모래시계: 유리 + 나무 틀 + 아래 모래 + 윗 모래 + 모래 줄기
     def r(z):

@@ -416,6 +416,91 @@ def oven(k):
     _adopt(k, f)
 
 
+# ------------------------------------------------------------------ 거인 아이 전신 (책상 너머에 앉은 모습)
+# 캐릭터와 같은 블록 비율 (U=90): 몸통 2U x 1U x 2U, 팔 0.9U 굵기, 머리 둥근 상자 + 같은 얼굴 그림.
+# 원점 = 몸통 가운데 바닥 높이(책상 윗면 z=0 과 같은 높이). 어깨 회전축 = (+-135, 0, 105).
+# 움직이는 팔은 giant_arm 소품 (원점 = 어깨 회전축) 으로 따로 두고, 같은 어깨 자리에 놓아 늘 몸에 붙어 있게 한다.
+GK_SHOULDER = (135.0, 0.0, 105.0)
+
+
+def _gk_arm(m, sl, name, piv, pitch, yaw):
+    """어깨 회전축 piv 에서 아래로 뻗은 블록 팔 (소매 + 손). pitch: 앞으로 든 각도, yaw: 안쪽으로 모은 각도."""
+    root = bpy.data.objects.new(name, None)
+    bpy.context.scene.collection.objects.link(root)
+    K.blob_box(name + "_sl", (0, 0, -35), (80, 80, 150), sl, round_=14.0, wobble=0.4, levels=1).parent = root
+    K.blob_box(name + "_cuff", (0, 0, -112), (84, 84, 10), K.cloth_mat("sd_pj1", "#eef2fa", "#dfe6f2"),
+               round_=4.0, wobble=0.2, levels=1).parent = root
+    K.blob_box(name + "_hand", (0, 0, -160), (74, 74, 86), m["skin"], round_=18.0, wobble=0.3, levels=1).parent = root
+    root.location = piv
+    root.rotation_euler = (math.radians(pitch), 0, math.radians(yaw))
+    return root
+
+
+def giant_kid(face, left=(72.0, -25.0), right=None):
+    """거인 아이 전신. left/right = (pitch, yaw) 이면 그 팔을 몸에 붙여 만든다 (None 이면 giant_arm 으로 따로)."""
+    def b(k):
+        m = _m()
+
+        def f():
+            pj = K.cloth_mat("sd_pj0", "#5b7fc8", "#4e70b6")
+            pj2 = K.cloth_mat("sd_pj2", "#3f5f9e", "#37548c")
+            K.blob_box("sd_gktorso", (0, 0, 30), (180, 90, 180), pj, round_=16.0, wobble=0.5, levels=1)
+            for i in range(5):                                   # 잠옷 줄무늬
+                K.blob_box("sd_gkstripe", (0, 45.5, -40 + i * 36), (176, 2, 8), K.cloth_mat("sd_pj1", "#eef2fa", "#dfe6f2"),
+                           round_=0.8, wobble=0.1, levels=0)
+            K.blob_box("sd_gkcollar", (0, 0, 123), (70, 60, 10), K.cloth_mat("sd_pj1", "#eef2fa", "#dfe6f2"),
+                       round_=4.0, wobble=0.2, levels=1)
+            # 다리 (의자에 앉아 책상 밑으로)
+            for x in (-46, 46):
+                K.blob_box("sd_gkthigh", (x, 80, -105), (86, 190, 86), pj2, round_=14.0, wobble=0.4, levels=1)
+                K.blob_box("sd_gkshin", (x, 160, -240), (84, 84, 200), pj2, round_=14.0, wobble=0.4, levels=1)
+            # 의자
+            wood = K.wood_mat("sd_chairw", "#6a4428", "#7e5434", 0.08)
+            K.blob_box("sd_gkseat", (0, 30, -160), (230, 220, 24), wood, round_=4.0, wobble=0.0, levels=0)
+            K.blob_box("sd_gkback", (0, -60, -40), (220, 20, 200), wood, round_=4.0, wobble=0.0, levels=0)
+            # 머리 (둥근 상자) + 얼굴 그림 + 머리카락
+            K.blob_box("sd_gkhead", (0, 0, 180), (112, 104, 104), m["skin"], round_=30.0, wobble=0.8, levels=2)
+            me = bpy.data.meshes.new("sd_gkfaceplane")
+            s = 44.0
+            me.from_pydata([(-s, 0, -s), (s, 0, -s), (s, 0, s), (-s, 0, s)], [], [(0, 1, 2, 3)])
+            uv = me.uv_layers.new()
+            for li, (u, v) in enumerate(((1, 0), (0, 0), (0, 1), (1, 1))):
+                uv.data[li].uv = (u, v)
+            fm = _face_mat(face)
+            try:
+                fm.surface_render_method = "BLENDED"
+            except Exception:
+                pass
+            me.materials.append(fm)
+            fp = bpy.data.objects.new("sd_gkface", me)
+            bpy.context.scene.collection.objects.link(fp)
+            fp.location = (0, 52.6, 176)
+            hm = K.cloth_mat("sd_ghairm", "#5a3a22", "#4a2e1a")
+            K.blob_box("sd_gkhair", (0, -6, 228), (120, 112, 26), hm, round_=12.0, wobble=2.5, levels=2)
+            K.blob_box("sd_gkhairb", (0, -46, 190), (118, 24, 80), hm, round_=10.0, wobble=2.0, levels=1)
+            for i, x in enumerate((-30, -6, 20)):                 # 앞머리 몇 가닥 (얼굴 그림 위쪽만)
+                K.blob_box("sd_gkbang", (x, 46, 222), (30, 18, 22), hm, yaw=10 - i * 10, round_=8.0, wobble=1.5,
+                           levels=1, seed=i)
+            K.light((0, 130, 200), "#ffd8b0", 1.6e5, radius=30.0)   # 얼굴을 비추는 은은한 스탠드 반사광
+            sx, sy, sz = GK_SHOULDER
+            if left:
+                _gk_arm(m, pj, "sd_gkarmL", (-sx, sy, sz), left[0], left[1])
+            if right:
+                _gk_arm(m, pj, "sd_gkarmR", (sx, sy, sz), right[0], right[1])
+        _adopt(k, f)
+    return b
+
+
+def giant_arm(k):
+    """거인 아이 오른팔만 (원점 = 어깨 회전축). path 의 pitch/yaw 로 어깨에서 돌려 손을 뻗는다."""
+    m = _m()
+
+    def f():
+        a = _gk_arm(m, K.cloth_mat("sd_pj0", "#5b7fc8", "#4e70b6"), "sd_gkarmR", (0, 0, 0), 0, 0)
+        a.rotation_euler = (0, 0, 0)
+    _adopt(k, f)
+
+
 BUILDERS = {
     "pillar_rich": pillar_rich, "pillar_poor": pillar_poor, "bell_post": bell_post, "gold_basket": gold_basket,
     "gold_pile": gold_pile, "gold_pot": gold_pot, "vault_door": vault_door, "coin_rain": coin_rain,
@@ -423,6 +508,8 @@ BUILDERS = {
     "fingerprint": fingerprint, "tie_pillar": tie_pillar, "oven": oven,
     "gauge_30": sand_gauge(0.85), "gauge_3": sand_gauge(0.1),
     "giant_head": giant_head("happy"), "giant_head_wow": giant_head("shock"),
+    "giant_kid": giant_kid("happy"), "giant_kid_wow": giant_kid("shock", right=(72.0, 25.0)),
+    "giant_kid_both": giant_kid("happy", right=(72.0, 25.0)), "giant_arm": giant_arm,
 }
 SIZES = {
     "pillar_rich": dict(size=(2.4, 2.4, 7.0)), "pillar_poor": dict(size=(1.0, 1.0, 5.8)),
@@ -434,4 +521,6 @@ SIZES = {
     "fingerprint": dict(size=(42.0, 1.0, 50.0)), "tie_pillar": dict(size=(1.2, 1.2, 8.0)),
     "oven": dict(size=(4.4, 4.4, 3.8)), "gauge_30": dict(size=(5.2, 5.2, 11.2)), "gauge_3": dict(size=(5.2, 5.2, 11.2)),
     "giant_head": dict(size=(60.0, 56.0, 64.0)), "giant_head_wow": dict(size=(60.0, 56.0, 64.0)),
+    "giant_kid": dict(size=(360.0, 120.0, 250.0)), "giant_kid_wow": dict(size=(360.0, 120.0, 250.0)),
+    "giant_kid_both": dict(size=(360.0, 120.0, 250.0)), "giant_arm": dict(size=(84.0, 84.0, 200.0)),
 }

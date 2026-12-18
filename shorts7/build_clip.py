@@ -242,10 +242,12 @@ BEATS = [
     B("giant_desk", {}, props=[mk("hg", 0, 0, 0, 50, 62)],
       shots=[sh(0, "prop:hg", 0.75, "chest", 25, roll=0.25, move="orbit")],
       sfx=[["s_riser", 0.0, 0.3]]),
-    # 22 거인: 숙제 시간 끝! 다시 뒤집자! (거대한 손이 집어 듦)
-    B("giant_desk", {}, props=[mk("hg", 0, 0, 0, 50, 62), P("giant_head", -42, -200, 4, scale=1.8, name="head"),
-                               P("giant_hand", 34, 10, 110, name="hand", path=[[0, 40, 10, 0, 110], ["w2", 22, 6, 0, 30]])],
-      shots=[sh(0, ["prop:hg", "prop:head"], 0.8, "chest", 0), sh("w2", ["prop:hg", "prop:hand"], 0.8, "chest", 20)],
+    # 22 거인: 숙제 시간 끝! 다시 뒤집자! (책상 너머 거인 아이 전신, 어깨에서 팔을 뻗어 모래시계를 잡음)
+    B("giant_desk", {}, props=[mk("hg", 0, 0, 0, 50, 62), mk("all", 0, -110, 0, 400, 250), mk("grab", 20, -30, 20, 120, 90),
+                               P("giant_kid", 0, -190, 0, name="kid"),
+                               P("giant_arm", 135, -190, 105, name="arm",
+                                 path=[[0, 135, -190, 0, 105, 15], ["w2", 135, -190, 30.5, 105, 82.8]])],
+      shots=[sh(0, "prop:all", 0.85, "chest", 0), sh("w2", ["prop:hg", "prop:grab"], 0.8, "chest", 20)],
       sfx=[["whoosh", "w2", 0.4], ["metal_heavy", "w3", 0.4]]),
     # 23 천 년 동안 우리를 뒤집은 건 숙제 타이머: 마을에서 본 하늘 지문
     B("sand_village", {"doyun": [0, 6, 180]},
@@ -317,17 +319,24 @@ BEATS = [
     B("sand_village", {}, props=[P("lantern_word", 0, -10, 0.2, name="word", show="w2"), mk("town", 0, -10, 0, 90, 4)],
       shots=[sh(0, "prop:town", 0.55, "top", 0, el=89, fov=85, move="push", amount=0.15)],
       sfx=[["s_bell", "w2", 0.5]], look="sand_night_top"),
-    # 35 거인 아이의 손이 공중에서 멈췄다
-    B("giant_desk", {}, props=[P("giant_hand", 24, 0, 40, name="hand"), mk("hg", 0, 0, 0, 50, 62)],
-      shots=[sh(0, ["prop:hand", "prop:hg"], 0.55, "chest", -35, move="push", amount=0.2)],
+    # 35 거인 아이의 손이 공중에서 멈췄다 (전신 와이드, 손이 모래시계 위에서 멈춤)
+    B("giant_desk", {}, props=[mk("hg", 0, 0, 0, 50, 62), mk("all", 0, -110, 0, 400, 250),
+                               P("giant_kid", 0, -190, 0, name="kid"),
+                               P("giant_arm", 135, -190, 105, name="arm",
+                                 path=[[0, 135, -190, 30.5, 105, 60], ["w1", 135, -190, 30.5, 105, 68]])],
+      shots=[sh(0, "prop:all", 0.6, "high", -20, move="push", amount=0.2)],
       sfx=[["s_tick", "w2", 0.4]]),
-    # 36 거인: 어… 이 안에 사람이 살아?
-    B("giant_desk", {}, props=[P("giant_head_wow", 42, -200, 4, scale=1.8, name="head"), mk("hg", 0, 0, 0, 50, 62)],
-      shots=[sh(0, ["prop:head", "prop:hg"], 0.8, "chest", 0, move="push", amount=0.2)]),
-    # 37 조심스럽게 내려놓았다, 옆으로 눕혀서
-    B("giant_desk_side", {}, props=[mk("hg", 0, 0, 0, 70, 50), P("giant_hand", 30, 0, 50, name="hand",
-                                                              path=[[0, 30, 0, 0, 50], ["w5", 44, 0, 0, 90]])],
-      shots=[sh(0, "prop:hg", 0.45, "high", 30, move="orbit")],
+    # 36 거인: 어… 이 안에 사람이 살아? (두 팔을 책상에 올리고 모래시계를 들여다봄)
+    B("giant_desk", {}, props=[mk("hg", 0, 0, 0, 50, 62), mk("all", 0, -110, 0, 400, 250),
+                               P("giant_kid_wow", 0, -190, 0, name="kid")],
+      shots=[sh(0, "prop:all", 0.62, "chest", 0, move="push", amount=0.25)]),
+    # 37 조심스럽게 내려놓았다, 옆으로 눕혀서 (손을 거두며)
+    B("giant_desk_side", {}, props=[mk("hg", 0, 0, 0, 70, 50), mk("all", 0, -110, 0, 400, 250),
+                                    P("giant_kid", 0, -190, 0, name="kid"),
+                                    P("giant_arm", 135, -190, 105, name="arm",
+                                      path=[[0, 135, -190, 30.5, 105, 80], ["w4", 135, -190, 30.5, 105, 80],
+                                            ["w5", 135, -190, 15, 105, 40]])],
+      shots=[sh(0, "prop:all", 0.8, "high", 30, move="orbit")],
       sfx=[["wood_knock", "w4", 0.5]]),
     # 38 뒤집힘날은 영원히 사라졌다: 끈 풀고 나와 서로 안음
     B("sand_village", {"doyun": [-2, 4, 20], "seah": [2, 4, -20], "grandma": [0, 0, 0]},

@@ -329,6 +329,25 @@ def baby_basket(k):
     k.box((0.06, 0.06, 0.02), (-0.43, -0.2, 0.58), "#f2a0a0", bevel=0.0)
 
 
+def basket_shell(k):
+    """아기 없는 빈 신생아 바구니."""
+    k.box((1.9, 1.2, 0.12), (0, 0, 0.06), "#e7f0ff", bevel=0.04)
+    for (sx, sy, x, y) in [(1.9, 0.06, 0, -0.6), (1.9, 0.06, 0, 0.6), (0.06, 1.2, -0.95, 0), (0.06, 1.2, 0.95, 0)]:
+        k.box((sx, sy, 0.42), (x, y, 0.27), "#dfe9ff", rough=0.15, bevel=0.0)
+
+
+def baby_swaddle(k):
+    """이불 덮은 아기만 (바구니와 같은 좌표계, 위를 보고 누움)."""
+    k.box((1.1, 0.75, 0.32), (0.18, 0, 0.3), "#9cc9f5", rough=0.9, bevel=0.1)
+    k.box((0.52, 0.5, 0.42), (-0.55, 0, 0.37), "#f6d2b0", rough=0.6, bevel=0.1)
+    k.box((0.2, 0.54, 0.46), (-0.78, 0, 0.39), "#3a2a20", bevel=0.05)
+    for sy in (-1, 1):
+        k.box((0.05, 0.1, 0.02), (-0.5, sy * 0.11, 0.585), "#1e1a18", bevel=0.0)
+    k.box((0.04, 0.1, 0.02), (-0.36, 0, 0.585), "#d0706a", bevel=0.0)
+    k.box((0.06, 0.06, 0.02), (-0.43, 0.2, 0.58), "#f2a0a0", bevel=0.0)
+    k.box((0.06, 0.06, 0.02), (-0.43, -0.2, 0.58), "#f2a0a0", bevel=0.0)
+
+
 def basket_cart(k):
     for sx in (-1, 1):
         for sy in (-1, 1):
@@ -453,6 +472,22 @@ def cup_water(k):
     k.box((0.34, 0.34, 0.35), (0, 0, 0.21), "#4aa8ff", emit=0.4, rough=0.05, bevel=0.0)
 
 
+def soccer_ball2(k):
+    """진짜 축구공: 흰 공 + 정이십면체 꼭짓점 12곳에 검은 오각형 패치 (공 표면에 붙게)."""
+    R = 0.65
+    k.sphere(R, (0, 0, R), "#f8fafc", rough=0.45)
+    g = (1 + 5 ** 0.5) / 2
+    vs = []
+    for a in (-1, 1):
+        for b in (-g, g):
+            vs += [(0, a, b), (a, b, 0), (b, 0, a)]
+    for (x, y, z) in vs:
+        n = math.sqrt(x * x + y * y + z * z)
+        x, y, z = x / n, y / n, z / n
+        th, ph = math.degrees(math.acos(z)), math.degrees(math.atan2(y, x))
+        k.cyl(0.25, 0.08, (x * (R - 0.02), y * (R - 0.02), R + z * (R - 0.02)), "#15171c", rot=(0, th, ph), sides=5, bevel=0.0)
+
+
 def water_column(k):
     """컵에서 천장으로 거꾸로 흐르는 물기둥 (높이 4) + 떠다니는 물방울."""
     cup_glass(k)
@@ -513,9 +548,9 @@ def frozen_rain(k):
 BUILDERS = {n: globals()[n] for n in (
     "rank_board rank_board_after bracket_board bracket_board_hl field_banner field_banner_top school_sign_kr soccer_goal tent_blue tent_red "
     "tent_yellow grandstand stand_roof stand_column roof_panel dirt_chunk dirt_chunk_s crack_ground crater bolt_big bolt_side "
-    "spark_ball hair_sparks grav_ring grav_ring_v pebbles3 purple_glow bungeo_stall fire_puff leaf_swirl clothesline baby_basket "
+    "spark_ball hair_sparks grav_ring grav_ring_v pebbles3 purple_glow bungeo_stall fire_puff leaf_swirl clothesline baby_basket basket_shell baby_swaddle "
     "basket_cart ruler wall_clock name_tag_kinder name_tag_grade name_tag_locker shoes_smoke shoe_cubby umbrella_open bus_shelter "
-    "puddle_big flowerpot_bud flowerpot_bloom cup_water water_column float_books sky_island sticker_1cm petals frozen_rain").split()}
+    "puddle_big flowerpot_bud flowerpot_bloom cup_water water_column soccer_ball2 float_books sky_island sticker_1cm petals frozen_rain").split()}
 
 SIZES = {
     "rank_board": dict(size=(6.9, 0.5, 8.7)), "rank_board_after": dict(size=(6.9, 0.5, 8.7)),
@@ -529,14 +564,14 @@ SIZES = {
     "spark_ball": dict(size=(0.6, 0.6, 0.6), hand=True), "hair_sparks": dict(size=(1.6, 1.6, 0.8)),
     "grav_ring": dict(size=(2.1, 2.1, 0.2)), "grav_ring_v": dict(size=(2.1, 0.1, 2.1)), "pebbles3": dict(size=(1.2, 1.2, 0.3)),
     "purple_glow": dict(size=(1.2, 1.2, 1.2)), "bungeo_stall": dict(size=(3.0, 2.0, 2.9)), "fire_puff": dict(size=(0.8, 1.0, 0.8)),
-    "leaf_swirl": dict(size=(6, 6, 3)), "clothesline": dict(size=(6.6, 1.0, 2.8)), "baby_basket": dict(size=(1.9, 1.2, 0.8)),
+    "leaf_swirl": dict(size=(6, 6, 3)), "clothesline": dict(size=(6.6, 1.0, 2.8)), "baby_basket": dict(size=(1.9, 1.2, 0.8)), "basket_shell": dict(size=(1.9, 1.2, 0.5)), "baby_swaddle": dict(size=(1.4, 0.8, 0.6)),
     "basket_cart": dict(size=(2.0, 1.3, 1.15)), "ruler": dict(size=(1.6, 0.1, 0.25), hand=True), "wall_clock": dict(size=(1.6, 0.2, 1.6)),
     "name_tag_kinder": dict(size=(4.8, 0.2, 1.2)), "name_tag_grade": dict(size=(4.8, 0.2, 1.2)),
     "name_tag_locker": dict(size=(4.8, 0.2, 1.2)), "shoes_smoke": dict(size=(0.9, 0.8, 2.2)), "shoe_cubby": dict(size=(6.1, 1.0, 2.5)),
     "umbrella_open": dict(size=(2.3, 2.3, 2.0), hand=True, grip=(0.0, 0.0, 0.0), hold_rot=(0.0, 0.0, 0.0)),
     "bus_shelter": dict(size=(6.0, 2.6, 3.3)), "puddle_big": dict(size=(3.2, 3.2, 0.05)),
     "flowerpot_bud": dict(size=(1.0, 1.0, 1.1)), "flowerpot_bloom": dict(size=(1.0, 1.0, 1.6)),
-    "cup_water": dict(size=(0.4, 0.4, 0.6)), "water_column": dict(size=(2.0, 2.0, 4.6)), "float_books": dict(size=(1.8, 1.2, 1.2)),
+    "cup_water": dict(size=(0.4, 0.4, 0.6), grip=(0.0, -0.3, -2.1)), "water_column": dict(size=(2.0, 2.0, 4.6), grip=(0.0, -0.3, -2.1)), "soccer_ball2": dict(size=(1.3, 1.3, 1.3)), "float_books": dict(size=(1.8, 1.2, 1.2)),
     "sky_island": dict(size=(16, 12, 11)), "sticker_1cm": dict(size=(0.6, 0.1, 0.3)), "petals": dict(size=(16, 16, 8)),
     "frozen_rain": dict(size=(10, 8, 7)),
 }

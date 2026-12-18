@@ -27,24 +27,50 @@ NAME = {"ryujin": ("류진", (255, 210, 40)), "somi": ("소미", (150, 220, 110)
         "crowd": ("다같이", (230, 230, 230))}
 
 
-def chunks(text, maxc=12):
-    text = text.replace("…", "… ").replace("  ", " ")
-    out, cur = [], ""
+def _split_balanced(words, maxc=13):
+    """한 문장을 비슷한 길이의 줄로 나눈다. 쉼표 뒤에서 끊기를 선호하고, 짧게 남는 꼬리를 피한다."""
+    text = " ".join(words)
+    if len(text) <= maxc:
+        return [text]
+    n = -(-len(text) // maxc)
+    best = None
+    import itertools
+    for cuts in itertools.combinations(range(1, len(words)), n - 1):
+        parts = [" ".join(words[a:b]) for a, b in zip((0,) + cuts, cuts + (len(words),))]
+        if max(len(x) for x in parts) > maxc + 2:
+            continue
+        tgt = len(text) / n
+        cost = sum((len(x) - tgt) ** 2 for x in parts)
+        cost -= sum(14 for x in parts[:-1] if x.endswith(","))
+        cost += sum(25 for x in parts if len(x) <= 3)
+        cost += sum(30 for x in parts[:-1] if len(x.split()[-1]) <= 1)       # '비 / 와도' 처럼 한 글자로 끝나는 줄 피하기
+        if best is None or cost < best[0]:
+            best = (cost, parts)
+    return best[1] if best else _split_balanced(words, maxc + 2)
+
+
+def chunks(text, maxc=13):
+    """자막 덩어리: '…'는 폰트에 글리프가 없어 빈칸이 되므로 '...'로 바꾸고, 문장마다 균형 있게 나눈다."""
+    text = text.replace("…", "...").replace("  ", " ").strip()
+    sents, cur = [], []
     for w in text.split():
-        if cur and len(cur) + 1 + len(w) > maxc:
-            out.append(cur)
-            cur = w
-        else:
-            cur = (cur + " " + w).strip()
-        if re.search(r"[.!?]$", w) and len(cur) >= 5:
-            out.append(cur)
-            cur = ""
+        cur.append(w)
+        if re.search(r"[.!?]$", w) and not w.endswith("...") and len(" ".join(cur)) >= 5:
+            sents.append(cur)
+            cur = []
     if cur:
-        out.append(cur)
+        if sents and len(" ".join(cur)) <= 3:
+            sents[-1] += cur
+        else:
+            sents.append(cur)
+    out = []
+    for ws in sents:
+        out += _split_balanced(ws, maxc)
     return out
 
 
-def sub_events(subs):
+def sub_events(subs, hold=2.0):
+    """말이 끊기는 짧은 틈(<2초)에도 자막이 비지 않도록 다음 자막 직전까지 이어서 보여 준다."""
     ev = []
     for s in subs:
         cs = chunks(s["text"])
@@ -52,13 +78,21 @@ def sub_events(subs):
         t, du = s["t0"], s["t1"] - s["t0"]
         for c in cs:
             d = du * len(c) / tot
-            ev.append((t, t + d + 0.12, c, s["spk"]))
+            ev.append([t, t + d + 0.12, c, s["spk"]])
             t += d
-    return ev
+    for a, b in zip(ev, ev[1:]):
+        if b[0] - a[1] < hold:
+            a[1] = b[0]
+        else:
+            a[1] += 0.6
+    if ev:
+        ev[-1][1] = max(ev[-1][1], min(TOTAL - 0.3, ev[-1][1] + 1.5))
+    return [tuple(e) for e in ev]
 
 
 def draw_sub(im, text, spk):
-    """코르소 규칙: 테두리는 글자 크기의 약 7%로 얇게, 2배로 그려 축소, 그림자는 흐린 반투명."""
+    """코르소 규칙: 테두리는 얇고 깔끔하게(약 9%), 2배로 그려 축소. 흰 배경에서도 테두리가 보이도록
+    글자 둘레에 진한 외곽 그림자(사방)를 깔고, 아래쪽 그림자를 더한다."""
     W, H = im.size
     sc = W / 1080
     size = int(92 * sc)
@@ -75,8 +109,12 @@ def draw_sub(im, text, spk):
         d.rounded_rectangle([bx0, by0, bx0 + tw_ + 36 * sc, by0 + 64 * sc], radius=int(14 * sc), fill=tag)
         d.text((W / 2 - tw_ / 2, by0 + 6 * sc), name, font=tf, fill=(20, 20, 20))
     SS = 2
+    fw = ImageFont.truetype(FONT, size)
+    tw = sum(ImageDraw.Draw(Image.new("L", (1, 1))).textlength(tk, font=fw) for tk in toks)
+    if tw > W * 0.9:                                   # 긴 줄은 화면 밖으로 나가지 않게 글자 크기를 줄인다
+        size = int(size * W * 0.9 / tw)
     f2 = ImageFont.truetype(FONT, size * SS)
-    sw2 = max(2, int(size * SS * 0.07))
+    sw2 = max(2, int(size * SS * 0.09))
     w2 = [ImageDraw.Draw(Image.new("L", (1, 1))).textlength(tk, font=f2) for tk in toks]
     pad = sw2 * 4
     lw, lh = int(sum(w2) + pad * 2), int(size * SS * 1.5 + pad * 2)
@@ -86,10 +124,14 @@ def draw_sub(im, text, spk):
     for tk, c, w in zip(toks, cols, w2):
         ld.text((xx, pad), tk, font=f2, fill=c + (255,), stroke_width=sw2, stroke_fill=(18, 18, 22, 255))
         xx += w
+    a = layer.getchannel("A")
+    glow = Image.new("RGBA", layer.size, (10, 10, 14, 0))
+    glow.putalpha(a.filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(sw2 * 0.7)).point(lambda p: min(255, int(p * 0.9))))
     sh = Image.new("RGBA", layer.size, (0, 0, 0, 0))
-    sh.putalpha(layer.getchannel("A").filter(ImageFilter.GaussianBlur(sw2 * 0.9)).point(lambda p: int(p * 0.55)))
+    sh.putalpha(a.filter(ImageFilter.GaussianBlur(sw2 * 0.9)).point(lambda p: int(p * 0.6)))
     comp = Image.new("RGBA", layer.size, (0, 0, 0, 0))
-    comp.alpha_composite(sh, (int(sw2 * 0.4), int(sw2 * 0.9)))
+    comp.alpha_composite(sh, (int(sw2 * 0.4), int(sw2 * 1.0)))
+    comp.alpha_composite(glow)
     comp.alpha_composite(layer)
     comp = comp.resize((lw // SS, lh // SS), Image.LANCZOS)
     base = im.convert("RGBA")

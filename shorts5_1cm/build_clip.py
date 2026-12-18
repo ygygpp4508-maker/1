@@ -48,8 +48,10 @@ def pose(who, p, at=0, f=None, **kw):
     return d
 
 
-def hold(who, item, at=0, until=None):
+def hold(who, item, at=0, until=None, arm=None):
     d = dict(who=who, do="hold", item=item, at=at)
+    if arm:
+        d["arm"] = arm
     if until:
         d["until"] = until
     return d
@@ -128,6 +130,8 @@ FLAIL = {"arms.swing": (150, 120), "arms.raise": (-40, -30), "lleg.swing": 30, "
 CHEER = "both_arms_up"
 LEAN = {"torso.pitch": -6, "head.tilt": 10, "arms.raise": (10, 10)}
 CROUCH_HEAD = "hands_on_head"
+CUP_ARM = {"rarm.swing": 85, "rarm.raise": 4, "head.nod": 8}          # 오른손으로 컵을 앞으로 들고 있음
+HEAD_CUP = {"rarm.swing": 85, "rarm.raise": 4, "larm.swing": 170, "larm.raise": 12, "head.nod": -6}   # 왼손은 머리, 오른손은 컵
 
 # ------------------------------------------------------------------ 운동장 공통
 SOMI_ST = (9.75, -34.4)
@@ -175,8 +179,8 @@ BEATS = [
     B("doctor_office", {"doctor": [-3.0, -0.6, -80], "nurse": [3.0, -0.6, 80], "mom": [0.5, -5.4, 0]},
       do=[face("doctor", "kg_worry"), face("nurse", "worried"), face("mom", "kg_worry")],
       props=[P("cart", "basket_cart", 0, -0.6, 0), P("basket", "baby_basket", 0, -0.6, 1.15),
-             P("clock", "wall_clock", -6.0, -10.6, 6.6)],
-      shots=[cam(0, 0, -1.5, 3.2, 15, 0, 8, 50), cam("w5", -6.0, -10.6, 7.4, 6, 0, 0, 45, to=dict(dist=4.5))],
+             P("clock", "wall_clock", -3.75, -10.45, 6.4)],
+      shots=[cam(0, 0, -1.5, 3.2, 15, 0, 8, 50), cam("w5", -3.75, -10.45, 7.2, 6, 0, 0, 45, to=dict(dist=4.5))],
       sfx=[["il_pop", "w5", 0.2], ["il_pop", "w5+0.5", 0.2], ["il_pop", "w5+1.0", 0.2], ["il_pop", "w5+1.5", 0.2]],
       look="hall"),
     # 3 그리고 마침내, 내 몸이 바닥에서… 딱 1cm 떠올랐다: 바구니 아기가 살짝 뜸, 자로 재기
@@ -184,15 +188,17 @@ BEATS = [
       do=[hold("doctor", "ruler", "w4"), pose("doctor", REACH, "w4"), face("doctor", "shock", "w8"),
           face("nurse", "shock", "w8"), face("mom", "kg_stunned", "w8")],
       props=[P("cart", "basket_cart", 0, -0.6, 0),
-             P("basket", "baby_basket", 0, -0.6, 1.15, path=[[0, 0, -0.6, 0, 1.15], ["w7", 0, -0.6, 0, 1.15], ["w8", 0, -0.6, 0, 1.45]]),
-             P("clock", "wall_clock", -6.0, -10.6, 6.6)],
+             P("basket", "basket_shell", 0, -0.6, 1.15),
+             P("baby", "baby_swaddle", 0, -0.6, 1.15, path=[[0, 0, -0.6, 0, 1.15], ["w7", 0, -0.6, 0, 1.15], ["w8", 0, -0.6, 0, 1.45]]),
+             P("clock", "wall_clock", -3.75, -10.45, 6.4)],
       shots=[cam(0, 0, -0.6, 1.8, 9, 0, 30, 45, to=dict(dist=7)), cam("w6", 0, -0.6, 1.6, 4.2, 25, 12, 45, to=dict(dist=3.2))],
       fx=[["sparkle", "w8", {"pos": [0, -0.6, 2.2], "n": 3, "area": 0.8}]],
       sfx=[["il_chime", "w8", 0.6]], look="hall"),
     # 4 그게 전부였다: 다들 멀뚱
     B("doctor_office", {"doctor": [-2.6, -0.6, -40], "nurse": [3.0, -0.6, 40], "mom": [0.5, -5.4, 0]},
       do=[face("doctor", "blank"), face("nurse", "blank"), face("mom", "blank")],
-      props=[P("cart", "basket_cart", 0, -0.6, 0), P("basket", "baby_basket", 0, -0.6, 1.45)],
+      props=[P("cart", "basket_cart", 0, -0.6, 0), P("basket", "basket_shell", 0, -0.6, 1.15),
+             P("baby", "baby_swaddle", 0, -0.6, 1.45)],
       shots=[cam(0, 0, -1.5, 3.2, 14, 0, 8, 50)],
       sfx=[["il_hum", 0.0, 0.25]], look="hall"),
     # 5 그날부터 내 별명은, '1센티'가 됐다: 유치원 이름표 -> 초등 -> 고등학교 사물함 (같은 구도로 키가 큼)
@@ -270,22 +276,21 @@ BEATS = [
       sfx=[["il_pop", "w2+0.3", 0.6], ["il_pop", "w2+0.5", 0.5], ["il_pop", "w2+0.7", 0.5]], look="ilcm_day"),
     # 15 그런데, 이상한 일이 하나 있었다: 밤, 하준 방, 책상 스탠드
     B("bedroom", {"hajun": [7.0, 2.4, -90, FLOAT]},
-      do=[face("hajun", "neutral")],
-      props=[P("cup", "cup_water", 10.2, 2.4, 3.15)],
-      shots=[cam(0, 8.5, 2.4, 3.4, 12, -30, 8, 50, to=dict(dist=9), dur=2.0)],
+      do=[hold("hajun", "cup_water", 0, arm="down"), pose("hajun", CUP_ARM, -0.2, keep=True), face("hajun", "neutral")],
+      shots=[cam(0, 8.5, 2.4, 3.8, 12, -30, 8, 50, to=dict(dist=9), dur=2.0)],
       sfx=[["il_hum", 0.0, 0.2]], look="ilcm_room_night"),
     # 16 내가 화가 날 때마다, 컵 속의 물이 천장으로 흘러갔다: 물기둥 역류, 물방울 둥둥
     B("bedroom", {"hajun": [7.0, 2.4, -90, FLOAT]},
-      do=[face("hajun", "kg_rage", "w1")],
-      props=[P("cup", "cup_water", 10.2, 2.4, 3.15, hide="w6"), P("col", "water_column", 10.2, 2.4, 3.15, show="w6"),
-             P("books", "float_books", 9.4, 4.4, 3.2, show="w7", path=[["w7", 9.4, 4.4, 0, 3.2], ["w8+0.8", 9.4, 4.4, 15, 4.6]])],
-      shots=[cam(0, 10.2, 2.4, 3.6, 5, -55, 8, 45), cam("w6", 10.2, 2.4, 3.6, 7, -55, 4, 50, to=dict(tz=7.0, el=-10), dur=2.0)],
+      do=[hold("hajun", "cup_water", 0, "w6", arm="down"), hold("hajun", "water_column", "w6", arm="down"),
+          pose("hajun", CUP_ARM, -0.2, keep=True), face("hajun", "kg_rage", "w1")],
+      props=[P("books", "float_books", 10.8, 0.2, 3.2, show="w7", path=[["w7", 10.8, 0.2, 0, 3.2], ["w8+0.8", 10.8, 0.2, 15, 4.6]])],
+      shots=[cam(0, 9.0, 1.9, 4.2, 6, -55, 8, 45), cam("w6", 9.0, 1.9, 4.2, 7.5, -55, 4, 50, to=dict(tz=7.0, el=-10), dur=2.0)],
       sfx=[["il_bubble", "w6", 0.6], ["il_hum", "w6", 0.4]], look="ilcm_room_night"),
     # 17 그리고 머리가 깨질 듯 아팠다. 마치 뭔가를 온 힘으로 꽉 누르고 있는 것처럼: 머리 감싸 쥠 -> 물 탁 떨어짐
     B("bedroom", {"hajun": [7.0, 2.4, -60, FLOAT]},
-      do=[pose("hajun", "hands_on_head", "w1", "kg_grit", keep=True), face("hajun", "pain", "w9")],
-      props=[P("col", "water_column", 10.2, 2.4, 3.15, hide="w9"), P("cup", "cup_water", 10.2, 2.4, 3.15, show="w9"),
-             P("books", "float_books", 9.4, 4.4, 4.6, path=[[0, 9.4, 4.4, 15, 4.6], ["w9", 9.4, 4.4, 15, 4.6], ["w9+0.3", 9.4, 4.4, 0, 3.2]])],
+      do=[hold("hajun", "water_column", 0, "w9", arm="down"), hold("hajun", "cup_water", "w9", arm="down"),
+          pose("hajun", CUP_ARM, -0.2, keep=True), pose("hajun", HEAD_CUP, "w1", "kg_grit", keep=True), face("hajun", "pain", "w9")],
+      props=[P("books", "float_books", 10.8, 0.2, 4.6, path=[[0, 10.8, 0.2, 15, 4.6], ["w9", 10.8, 0.2, 15, 4.6], ["w9+0.3", 10.8, 0.2, 0, 3.2]])],
       shots=[sh(0, "hajun", "close", "chest", -30, move="push"), cam("w9", 9.0, 3.0, 3.6, 9, -50, 10, 50)],
       sfx=[["il_hum", 0.0, 0.4], ["il_thud", "w9+0.3", 0.6]], look="ilcm_room_night"),
     # 18 일 년에 한 번, 동네 최강을 뽑는 능력 체육대회 날: 운동장 드론 와이드, 천막, 꽉 찬 응원석
@@ -401,12 +406,12 @@ BEATS = [
           pose("ryujin", FLAIL, "w5", keep=True)],
       extra=[crowd(stand_pts(tiers=(0, 1)), faces=("shock", "kg_fear", "kg_stunned"), poses=(FLAIL, None, "hands_on_head"), at="w8"),
              crowd(FLOOR_CROWD, faces=("shock", "kg_fear"), poses=(FLAIL, None), at="w8")],
-      props=field_fix(roof_path=[[0, 9.75, -37.4, 0, 6.6, -16], ["w1", 9.75, -37.4, 0, 6.6, -16], ["w2+1.0", 9.75, -37.4, 0, 12.0, -8]]) +
+      props=field_fix(roof_path=[[0, 9.75, -37.4, 0, 6.6, -16], ["w1", 9.75, -37.4, 0, 6.6, -16], ["w2+1.0", 9.75, -39.1, 0, 11.4, 0]]) +
       [P("c%d" % i, "dirt_chunk" if i % 2 else "dirt_chunk_s", x, y, 0,
          path=[[0, x, y, 0, 0], ["w3", x, y, 0, 0], ["w4+1.6", x, y, 20 * i, z]])
        for i, (x, y, z) in enumerate([(-8, 2, 7), (6, 0, 9), (-14, -8, 11), (12, -10, 8), (-4, -14, 13), (16, 4, 6), (-18, 4, 9), (3, -20, 12)])] +
       [P("goalF", "soccer_goal", -26, -14, 0, yaw=30, path=[[0, -26, -14, 30, 0], ["w5", -26, -14, 30, 0], ["w6+1.5", -26, -14, 50, 9, 12]]),
-       P("ball", "soccer_ball", 4, 4, 0, path=[[0, 4, 4, 0, 0], ["w5", 4, 4, 0, 0], ["w7", 4, 4, 90, 6]])],
+       P("ball", "soccer_ball2", 4, 4, 0, path=[[0, 4, 4, 0, 0], ["w5", 4, 4, 0, 0], ["w7", 4, 4, 90, 6]])],
       shots=[cam(0, 0, 7, 4, 7, 15, 6, 55, to=dict(dist=46, el=24, tz=6, ty=-14), dur=6.5)],
       fx=[["dust", "w3", {"pos": [0, 0, 0.3], "n": 12, "size": 1.4, "spread": 14.0}]],
       sfx=[["il_hum", 0.0, 0.7], ["il_whoosh", "w3", 0.7], ["s_rumble", "w3", 0.8], ["il_whoosh", "w8", 0.5]],
@@ -441,8 +446,8 @@ BEATS = [
       fx=[["flash", 0.0, {}]], sfx=[["il_boom", 0.0, 0.8], ["il_whoosh", 0.2, 0.6]], look="ilcm_purple"),
     # 37 십칠 년 동안 나는, 이 힘을 1cm만 남기고 꽉 누르고 살았던 거다: 회상 (밤의 방, 컵 물)
     B("bedroom", {"hajun": [7.0, 2.4, -60, FLOAT]},
-      do=[pose("hajun", "hands_on_head", 0, "kg_grit", keep=True), face("hajun", "teary", "w9")],
-      props=[P("col", "water_column", 10.2, 2.4, 3.15, hide="w9"), P("cup", "cup_water", 10.2, 2.4, 3.15, show="w9")],
+      do=[hold("hajun", "water_column", 0, "w9", arm="down"), hold("hajun", "cup_water", "w9", arm="down"),
+          pose("hajun", HEAD_CUP, -0.2, "kg_grit", keep=True), face("hajun", "teary", "w9")],
       shots=[cam(0, 8.5, 2.4, 3.6, 9, -40, 8, 50, to=dict(dist=7), dur=3.0), sh("w9", "hajun", "close", "chest", -30)],
       sfx=[["il_hum", 0.0, 0.35], ["il_thud", "w9", 0.4]], look="ilcm_room_night"),
     # 38 나는 먼저, 소미를 천천히 땅에 내려놓았다: 깃털처럼 착지

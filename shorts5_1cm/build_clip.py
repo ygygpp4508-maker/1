@@ -172,7 +172,7 @@ BEATS = [
       fx=[["sparkle", "w4", {"pos": [-4, -1.6, 8.2], "n": 3, "area": 1.0}]],
       sfx=[["il_whoosh", 0.2, 0.4], ["il_zap", "w4", 0.7], ["il_whoosh", "w6+0.2", 0.6]], look="ilcm_day"),
     # 2 내가 태어나던 날, 의사 선생님은 한참을 기다렸다: 신생아 바구니 앞 의사·간호사·엄마, 벽시계
-    B("doctor_office", {"doctor": [-3.0, -0.6, -80], "nurse": [3.0, -0.6, 80], "mom": [0.5, -4.2, 0]},
+    B("doctor_office", {"doctor": [-3.0, -0.6, -80], "nurse": [3.0, -0.6, 80], "mom": [0.5, -5.4, 0]},
       do=[face("doctor", "kg_worry"), face("nurse", "worried"), face("mom", "kg_worry")],
       props=[P("cart", "basket_cart", 0, -0.6, 0), P("basket", "baby_basket", 0, -0.6, 1.15),
              P("clock", "wall_clock", -6.0, -10.6, 6.6)],
@@ -180,17 +180,17 @@ BEATS = [
       sfx=[["il_pop", "w5", 0.2], ["il_pop", "w5+0.5", 0.2], ["il_pop", "w5+1.0", 0.2], ["il_pop", "w5+1.5", 0.2]],
       look="hall"),
     # 3 그리고 마침내, 내 몸이 바닥에서… 딱 1cm 떠올랐다: 바구니 아기가 살짝 뜸, 자로 재기
-    B("doctor_office", {"doctor": [-2.6, -0.6, -80], "nurse": [3.0, -0.6, 80], "mom": [0.5, -4.2, 0]},
+    B("doctor_office", {"doctor": [-2.6, -0.6, -80], "nurse": [3.0, -0.6, 80], "mom": [0.5, -5.4, 0]},
       do=[hold("doctor", "ruler", "w4"), pose("doctor", REACH, "w4"), face("doctor", "shock", "w8"),
           face("nurse", "shock", "w8"), face("mom", "kg_stunned", "w8")],
       props=[P("cart", "basket_cart", 0, -0.6, 0),
              P("basket", "baby_basket", 0, -0.6, 1.15, path=[[0, 0, -0.6, 0, 1.15], ["w7", 0, -0.6, 0, 1.15], ["w8", 0, -0.6, 0, 1.45]]),
              P("clock", "wall_clock", -6.0, -10.6, 6.6)],
-      shots=[sh(0, "prop:basket", "medium", "high", 0, move="push"), cam("w6", 0, -0.6, 1.6, 4.2, 25, 12, 45, to=dict(dist=3.2))],
+      shots=[cam(0, 0, -0.6, 1.8, 9, 0, 30, 45, to=dict(dist=7)), cam("w6", 0, -0.6, 1.6, 4.2, 25, 12, 45, to=dict(dist=3.2))],
       fx=[["sparkle", "w8", {"pos": [0, -0.6, 2.2], "n": 3, "area": 0.8}]],
       sfx=[["il_chime", "w8", 0.6]], look="hall"),
     # 4 그게 전부였다: 다들 멀뚱
-    B("doctor_office", {"doctor": [-2.6, -0.6, -40], "nurse": [3.0, -0.6, 40], "mom": [0.5, -4.2, 0]},
+    B("doctor_office", {"doctor": [-2.6, -0.6, -40], "nurse": [3.0, -0.6, 40], "mom": [0.5, -5.4, 0]},
       do=[face("doctor", "blank"), face("nurse", "blank"), face("mom", "blank")],
       props=[P("cart", "basket_cart", 0, -0.6, 0), P("basket", "baby_basket", 0, -0.6, 1.45)],
       shots=[cam(0, 0, -1.5, 3.2, 14, 0, 8, 50)],
@@ -204,16 +204,16 @@ BEATS = [
              sh("w3+0.3", "hajun", "medium", "chest", 0)],
       sfx=[["il_whoosh", "w2", 0.3], ["il_whoosh", "w3+0.3", 0.3]], look="hall"),
     # 6 능력 학교 랭킹표 맨 아래에는, 늘 내 이름이 있었다: 전광판 위 -> 아래 스크롤, 맨 아래 312위 하준
-    B("school_hall", {"hajun": [3.0, -2.2, 175, FLOAT]},
+    B("school_hall", {"hajun": [4.4, -3.0, 200, FLOAT]},
       do=[face("hajun", "sad")],
-      extra=[crowd([(-4, -2.5, 190), (-2, -1.4, 180), (5.5, -1.6, 170)], faces=("neutral", "sus"))],
+      extra=[crowd([(-4.6, -2.8, 160), (-5.8, -0.8, 170), (6.0, -0.6, 190)], faces=("neutral", "sus"))],
       props=[P("rank", "rank_board", 0, -7.0, 0)],
       shots=[cam(0, 0, -6.8, 7.0, 12, 0, 0, 40, to=dict(tz=1.8), dur=3.0)],
       sfx=[["il_whoosh", 0.3, 0.25]], look="hall"),
     # 7 그리고 맨 위에는, 번개 능력자 류진이 있었다: 반대로 쭉 위로 -> 1위 류진 금색, 스파크
-    B("school_hall", {"ryujin": [-3.2, -2.4, 15], "hajun": [3.0, -2.2, 175, FLOAT]},
+    B("school_hall", {"ryujin": [-3.8, -2.6, 15], "hajun": [4.4, -3.0, 200, FLOAT]},
       do=[pose("ryujin", "arms_crossed", 0, "kg_smirk", keep=True)],
-      props=[P("rank", "rank_board", 0, -7.0, 0), P("spk", "hair_sparks", -3.2, -2.4, 5.2, scale=0.7, show="w3")],
+      props=[P("rank", "rank_board", 0, -7.0, 0), P("spk", "hair_sparks", -3.8, -2.6, 5.2, scale=0.7, show="w3")],
       shots=[cam(0, 0, -6.8, 1.8, 12, 0, 0, 40, to=dict(tz=7.0), dur=2.0), sh("w4", "ryujin", "medium", "chest", 25, move="push")],
       fx=[["sparkle", "w3", {"pos": [0, -6.6, 7.6], "n": 4, "area": 2.0}]],
       sfx=[["il_zap", "w3", 0.6]], look="hall"),
@@ -227,7 +227,7 @@ BEATS = [
     # 9 하하하하!: 반 전체 웃음 (빠른 컷 2)
     B("classroom", {"ryujin": [-4.0, -1.0, 35], "hajun": [3.5, 2.0, 220, FLOAT]},
       do=[face("ryujin", "joy"), face("hajun", "sad")],
-      extra=[crowd([(-11, -4.5, 0), (-6.5, -4.5, 10), (6.5, -4.5, -10), (11, -4.5, 0), (-9, -7.6, 0), (9, -7.6, 0)],
+      extra=[crowd([(-3.2, -3.0, 10), (-1.0, -3.6, 0), (1.2, -3.3, -5), (3.4, -3.0, -10), (-2.2, -6.0, 0), (2.2, -6.0, 0)],
                    faces=("joy", "grin", "joy"), poses=("hips", None, "point"))],
       shots=[cam(0, 0, -5.5, 3.2, 17, 0, 6, 55), sh(0.7, "ryujin", "close", "chest", 20)],
       sfx=[], look="hall"),
@@ -239,10 +239,10 @@ BEATS = [
       fx=[["sparkle", "w4", {"pos": [2.0, -5.2, 0.5], "n": 3, "area": 0.6}]],
       sfx=[["il_zap", "w4", 0.7]], look="hall"),
     # 11 나는 그냥 웃었다. 1cm로는, 아무것도 할 수 없었으니까: 비 오는 하교길, 혼자 걷는 뒷모습
-    B("ilcm_town", {"hajun": [8, 1.6, 270, FLOAT]},
+    B("ilcm_town", {"hajun": [8, 1.6, 90, FLOAT]},
       do=[face("hajun", "teary"), do("hajun", "walk", 0.2, to=[-6, 1.6])],
       props=[P("rain", "rain_sheet", 0, 6, 0, path=[[0, 0, 6, 0, 6], [5.0, 0, 6, 0, -8]])],
-      shots=[cam(0, 4, 1.6, 2.6, 13, 70, 6, 50, to=dict(tx=-4), dur=4.3)],
+      shots=[cam(0, 7, 1.6, 3.0, 9, -90, 8, 50, to=dict(tx=-4), dur=4.2)],
       sfx=[["il_rain", 0.0, 0.5]], look="ilcm_rain"),
     # 12 내 편은 딱 한 명, 옆집 사는 소미뿐이었다: 버스 정류장, 소미가 노란 우산을 씌워줌
     B("ilcm_town", {"somi": [-1.1, -1.7, 180], "hajun": [1.0, -1.7, 180, FLOAT]},
@@ -255,7 +255,7 @@ BEATS = [
       do=[hold("somi", "umbrella_open", 0), face("somi", "kg_wink"), face("hajun", "blushing", "w9")],
       props=[P("stop", "bus_shelter", 0, 0.6, 0, yaw=180), P("pud", "puddle_big", 1.0, -1.9, 0.0),
              P("rain", "rain_sheet", 0, -6, 0, path=[[0, 0, -6, 0, 6], [4.0, 0, -6, 0, -8]])],
-      shots=[sh(0, "somi", "close", "chest", 10), cam("w4", 1.0, -1.7, 0.6, 4.0, 180, 4, 45, to=dict(dist=3.4)),
+      shots=[sh(0, "somi", "close", "chest", 10), cam("w4", 1.0, -1.7, 1.0, 7.5, 180, 3, 45, to=dict(dist=6.5)),
              sh("w9", "hajun", "close", "chest", -10)],
       sfx=[["il_rain", 0.0, 0.4]], look="ilcm_rain"),
     # 14 소미의 능력은 꽃 피우기. 그래서 소미도, '꽃집 담당'이라 무시받았다: 화분에 손 대자 꽃이 퐁퐁, 지나가던 애들 킥킥
@@ -297,10 +297,10 @@ BEATS = [
       shots=[cam(0, 0, -20, 4, 95, 0, 32, 50, to=dict(dist=62, el=22), dur=3.5)],
       sfx=[["il_whistle", 0.3, 0.3]], look="ilcm_day"),
     # 19 꼴찌인 나도 규칙 때문에, 무조건 한 판은 나가야 했다: 대진표 화이트보드에 이름
-    B("ilcm_field", {"hajun": [-3.5, 5.0, 190, FLOAT], "coach": [3.6, 3.6, 160]},
+    B("ilcm_field", {"hajun": [-5.5, 6.0, 200, FLOAT], "coach": [3.6, 3.6, 160]},
       do=[face("hajun", "worried"), pose("coach", "point", "w4", "happy")],
       props=field_fix() + [P("brk", "bracket_board", 0, -2.0, 0)],
-      shots=[sh(0, "prop:brk", "medium", "chest", 10, move="push"), sh("w5", "hajun", "medium", "chest", 0)],
+      shots=[sh(0, "prop:brk", "medium", "chest", 10, move="push"), sh("w5", "hajun", "medium", "chest", 35)],
       look="ilcm_day"),
     # 20 첫 상대는, 하필 류진이었다: 대진표 하준 VS 류진 집중
     B("ilcm_field", {"hajun": [-3.5, 5.0, 190, FLOAT]},
@@ -412,14 +412,14 @@ BEATS = [
       sfx=[["il_hum", 0.0, 0.7], ["il_whoosh", "w3", 0.7], ["s_rumble", "w3", 0.8], ["il_whoosh", "w8", 0.5]],
       look="ilcm_purple", belly=False),
     # 33 류진도, 허공에서 버둥거렸다: 거꾸로 허우적, 번개 헛방
-    B("ilcm_field", {"ryujin": [-2, -6, 0, -6.0]},
+    B("ilcm_field", {"ryujin": [-2, -6, 0]},
       do=[do("ryujin", "lie", 0, x=-2, y=-6, z=6.0, yaw=200, face="kg_fear"), face("ryujin", "terror", "w2")],
       props=[P("bolt", "bolt_side", -1, -5, 7, yaw=30, show=0.6, hide=0.9), P("bolt2", "bolt_side", -3, -6, 7, yaw=200, show=1.2, hide=1.45)] +
       field_fix(roof_path=[[0, 9.75, -37.4, 0, 12.0, -8]]),
       shots=[cam(0, -2, -6, 6.0, 11, 20, 10, 55, to=dict(dist=9), dur=2.0)],
       sfx=[["il_zap", 0.6, 0.5], ["il_zap", 1.2, 0.5]], look="ilcm_purple", belly=False),
     # 34 이… 이게 뭐야! 너 1cm밖에 못 뜨잖아!: 류진 겁먹은 얼굴
-    B("ilcm_field", {"ryujin": [-2, -6, 0, -6.0]},
+    B("ilcm_field", {"ryujin": [-2, -6, 0]},
       do=[do("ryujin", "lie", 0, x=-2, y=-6, z=6.0, yaw=200, face="terror"), face("ryujin", "scream", "w3")],
       props=field_fix(roof_path=[[0, 9.75, -37.4, 0, 12.0, -8]]),
       shots=[cam(0, -2, -6, 6.6, 4.5, 10, 40, 45, to=dict(dist=3.6), dur=2.5)],
@@ -428,8 +428,8 @@ BEATS = [
     B("ilcm_field", {"hajun": [0, 7, 180, -1.2]},
       do=[pose("hajun", PALM_UP, 0, "il_calm", keep=True)],
       props=field_fix(roof_path=[[0, 9.75, -37.4, 0, 12.0, -8]]) +
-      [P("peb", "pebbles3", 0.0, 5.6, 4.0, path=[[0, 0.0, 5.6, 0, 4.0], [3.0, 0.0, 5.6, 360, 4.0]])],
-      shots=[cam(0, 0.0, 5.8, 4.1, 3.6, 200, 16, 40, to=dict(dist=3.0), dur=2.8)],
+      [P("peb", "pebbles3", 0.6, 4.6, 4.8, scale=1.3, path=[[0, 0.6, 4.6, 0, 4.8], [3.0, 0.6, 4.6, 360, 4.8]])],
+      shots=[cam(0, 0.3, 5.2, 4.6, 6.5, 200, 18, 45, to=dict(dist=5.2), dur=2.8)],
       sfx=[["il_hum", 0.0, 0.5]], look="ilcm_purple"),
     # 36 중력을 다루는 능력이었다: 구름 소용돌이, 보랏빛 링이 운동장 전체로
     B("ilcm_field", {"hajun": [0, 7, 180, -1.2]},
@@ -454,7 +454,7 @@ BEATS = [
       fx=[["sparkle", "w5", {"pos": [SOMI_ST[0], SOMI_ST[1] + 6, 0.3], "n": 3, "area": 1.0}]],
       sfx=[["il_chime", "w5", 0.5]], look="ilcm_purple", belly=False),
     # 39 그리고 류진을 향해, 손을 아래로 내렸다: 손바닥 아래로 -> 류진 수직 낙하
-    B("ilcm_field", {"hajun": [0, 7, 180, -1.2], "ryujin": [-2, -6, 0, -6.0]},
+    B("ilcm_field", {"hajun": [0, 7, 180, -1.2], "ryujin": [-2, -6, 0]},
       do=[do("ryujin", "lie", 0, x=-2, y=-6, z=6.0, yaw=200, face="terror"),
           pose("hajun", {"rarm.swing": 120, "rarm.raise": 5, "head.nod": 6}, 0, "il_glow", keep=True),
           pose("hajun", PALM_DOWN, "w4", keep=True), do("ryujin", "lie", "w5", x=-2, y=-6, z=0.3, yaw=200, face="pain")],
@@ -474,7 +474,7 @@ BEATS = [
     B("ilcm_field", {"ryujin": [-2, -6, 0, 0.3]},
       do=[do("ryujin", "lie", 0, x=-2, y=-6, z=-0.2, yaw=200, face="sob")],
       props=field_fix(roof_path=[[0, 9.75, -37.4, 0, 12.0, -8]]) + [P("crater", "crater", -2, -6, 0)],
-      shots=[cam(0, -2.2, -5.0, 0.6, 4.5, 10, 55, 45, to=dict(dist=3.8), dur=2.0)],
+      shots=[cam(0, -2.2, -5.6, 0.6, 8, 10, 60, 45, to=dict(dist=6.5), dur=2.0)],
       look="ilcm_purple", belly=False),
     # 42 걱정 마. 딱 1cm만 남기고 눌러줄게: 하준 로우앵글, 담담
     B("ilcm_field", {"hajun": [0, 7, 180, FLOAT]},
@@ -483,8 +483,8 @@ BEATS = [
       shots=[cam(0, 0, 7, 4.0, 7, 180, -28, 55, to=dict(dist=6), dur=3.0)],
       sfx=[["il_hum", 0.0, 0.4]], look="ilcm_purple"),
     # 43 그날, 학교 랭킹표가 새로 쓰였다. 맨 위에는, '1센티': 전광판 뒤집힘 -> 1위 하준(1센티)
-    B("school_hall", {"hajun": [3.4, -2.2, 175, FLOAT]},
-      extra=[crowd([(-4, -2.5, 190), (-2, -1.4, 180), (5.8, -1.6, 170)], faces=("shock", "joy", "kg_stunned"), at="w3")],
+    B("school_hall", {"hajun": [4.4, -3.0, 200, FLOAT]},
+      extra=[crowd([(-4.6, -2.8, 160), (-5.8, -0.8, 170), (6.0, -0.6, 190)], faces=("shock", "joy", "kg_stunned"), at="w3")],
       props=[P("rank", "rank_board", 0, -7.0, 0, hide="w3"),
              P("rank2", "rank_board_after", 0, -7.0, 0, show="w3")],
       shots=[cam(0, 0, -6.8, 4.5, 16, 0, 0, 45), cam("w5", 0, -6.8, 7.0, 10, 0, 0, 40, to=dict(dist=8.5), dur=1.6, punch="w7")],
@@ -495,7 +495,7 @@ BEATS = [
       do=[pose("ryujin", FLAIL, 0, "kg_fear", keep=True), do("ryujin", "walk", 0.2, to=[-4, 2.0]),
           face("hajun", "kg_smirk", "w8"), face("somi", "joy", "w8")],
       props=[P("stk", "sticker_1cm", 6.0, 3.0, 0.1, path=[[0.2, 6.0, 3.0, 0, 0.1], [4.6, -4.0, 3.0, 0, 0.1]])],
-      shots=[sh(0, "ryujin", "medium", "chest", 20), cam("w3", 4, 2.0, 0.5, 4, 10, 6, 45, to=dict(tx=0), dur=2.0),
+      shots=[sh(0, "ryujin", "medium", "chest", 20), sh("w3", "ryujin", "medium", "ground", 30),
              sh("w8", ["hajun", "somi"], "medium", "chest", 0)],
       sfx=[["il_pop", "w5", 0.3]], look="ilcm_sunset"),
     # 45 소미의 꽃밭은, 하늘에 떠 있는 정원이 됐다: 노을, 떠 있는 흙섬 정원, 줌아웃 엔딩

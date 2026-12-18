@@ -21,6 +21,6 @@ def build():
                  yaw=float(os.environ.get("YAW", "0")))
     me.face(0.0, face)
     A.wave(me, 0.1, side="r", n=3, face=face)
-    C.shot(S, 0.0, me, size=(lambda v: float(v) if v[0].isdigit() else v)(os.environ.get("SIZE", "close")), top_y=float(os.environ.get("TOPY", "0.35")), height="chest",
+    C.shot(S, 0.0, me, size=(lambda v: float(v) if v[0].isdigit() else v)(os.environ.get("SIZE", "close")), top_y=float(os.environ.get("TOPY", "0.35")), side=float(os.environ.get("SIDE", "0")), height="chest",
            az=float(os.environ.get("AZ", "18")), move="hold", amount=0.0, drift=0.0)
     return S

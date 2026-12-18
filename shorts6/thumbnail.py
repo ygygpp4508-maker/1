@@ -17,15 +17,14 @@ def make(src, out):
     im = ImageEnhance.Contrast(ImageEnhance.Color(im).enhance(1.2)).enhance(1.08).convert("RGBA")
     g = Image.new("L", (1, 1920))
     for y in range(1920):                       # 위쪽과 아래쪽을 어둡게 해서 글자가 잘 보이게
-        top = max(0.0, 1 - y / 760)
-        bot = max(0.0, (y - 1450) / 470)
-        g.putpixel((0, y), int(190 * max(top, bot)))
+        bot = max(0.0, min(1.0, (y - 1180) / 300))   # 위쪽은 그대로 둬서 머리 위 빨간 0 이 보이게, 아래만 어둡게
+        g.putpixel((0, y), int(205 * bot))
     shade = Image.merge("RGBA", [Image.new("L", (1080, 1920), 0)] * 3 + [g.resize((1080, 1920))])
     im.alpha_composite(shade)
-    O.stroke_text(im, (540, 200), "신용 점수 0이면", 132, (255, 255, 255), 13)
-    O.stroke_text(im, (540, 375), "지워지는 세상", 150, (60, 240, 255), 15)
-    O.stroke_text(im, (540, 1640), "오늘 아침", 112, (255, 255, 255), 12)
-    O.stroke_text(im, (540, 1790), "내 점수가 0이 됐다", 118, (255, 60, 80), 12)
+    # 글자는 모두 아래쪽에 (위쪽 빨간 0 을 가리지 않게)
+    O.stroke_text(im, (540, 1400), "신용 점수 0이면", 128, (255, 255, 255), 10)
+    O.stroke_text(im, (540, 1570), "지워지는 세상", 150, (60, 240, 255), 11)
+    O.stroke_text(im, (540, 1770), "오늘 아침, 내 점수가 0이 됐다", 84, (255, 70, 90), 8)
     im.convert("RGB").save(out, quality=95)
 
 

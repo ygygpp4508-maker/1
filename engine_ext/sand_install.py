@@ -10,7 +10,8 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 eng = sys.argv[1]
 R = os.path.join(eng, "bounce", "render")
-shutil.copy(os.path.join(HERE, "sand_kit.py"), R)
+for f in ("sand_kit.py", "sand_props.py"):
+    shutil.copy(os.path.join(HERE, f), R)
 for f in os.listdir(os.path.join(HERE, "setlib")):
     if f.startswith("sand_") or f.startswith("giant_") or f.startswith("adobe_"):
         shutil.copy(os.path.join(HERE, "setlib", f), os.path.join(R, "setlib"))
@@ -22,6 +23,15 @@ def append_once(path, marker, code):
         t = t[:t.index(marker)].rstrip() + "\n"
     open(path, "w", encoding="utf8").write(t + "\n\n" + code)
 
+
+append_once(os.path.join(R, "kingdom_props.py"), "# sand_props", """# sand_props (7편)
+try:
+    import sand_props as _sp
+    BUILDERS.update(_sp.BUILDERS)
+    SIZES.update(_sp.SIZES)
+except ImportError as _e:
+    print("sand_props:", _e)
+""")
 
 append_once(os.path.join(R, "sets.py"), "# sand looks", """# sand looks (7편, engine_ext/sand_install.py)
 # 그림자 또렷하게: 해 각도 0.8도. 배경 흐림은 약하게 (코르소: 번짐 없이 깔끔하게).
@@ -37,7 +47,7 @@ LOOKS["sand_day"] = dict(      # 모래골 낮: 따뜻한 해, 살구빛 그림�
 LOOKS["sand_dusk"] = dict(     # 해질녘: 낮은 주황 해, 긴 그림자
     exposure=0.05, sat=1.12, contrast=0.07, lift=(0.0, 0.0, 0.01),
     bloom=0.45, bloom_threshold=0.88, bloom_size=0.55,
-    haze=dict(color="#e89a6a", start=40.0, scale=110.0, max=0.6),
+    haze=dict(color="#e89a6a", start=90.0, scale=220.0, max=0.45),
     dof=((18.0, 0.0), (10.0, 0.6), (5.5, 1.2)),
     sun=dict(energy=3.0, elev=14.0, az=-70.0, color="#ffb070", angle=0.8),
     ambient=dict(color="#8a74c8", strength=0.55),
@@ -72,7 +82,7 @@ LOOKS["adobe_in"] = dict(      # 흙집 안: 창으로 드는 햇빛 + 화덕 �
     exposure=0.35, sat=1.05, contrast=0.04, lift=(0.012, 0.006, 0.0),
     bloom=0.4, bloom_threshold=0.88, bloom_size=0.5, haze=None,
     dof=((16.0, 0.0), (10.0, 0.6), (5.5, 1.2)),
-    sun=dict(energy=2.6, elev=40.0, az=-40.0, color="#ffe8c4", angle=0.8),
+    sun=dict(energy=0.0, elev=40.0, az=-40.0, color="#ffe8c4", angle=0.8, shadow=False),
     sky=[(0.0, "#f6e2c2"), (0.3, "#e9c9a0"), (1.0, "#b98a64")], clouds=[(0.5, "#e9c9a0"), (0.75, "#f6e2c2")],
     ambient=dict(color="#e8c8a8", strength=0.7), lights=1.0)
 """)

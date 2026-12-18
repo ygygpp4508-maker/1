@@ -1,0 +1,55 @@
+# -*- coding: utf-8 -*-
+"""7편 (3D): 우리 마을은 1000년째 모래시계 안에 있다.
+
+spk: narr(도윤 내레이션) / doyun / grandma / seah / keeper(시계지기) / giant(거인 아이)
+tts: 읽을 문장, cap: 화면 자막(없으면 tts). tag: 감정 (줄 앞 쉼과 음량)
+"""
+TITLE = ("우리 마을은 1000년째", "모래시계 안에 있다")
+
+LINES = [
+    dict(spk="narr", tag="mysterious", tts="우리 마을 하늘에서는, 매일 모래가 내린다."),
+    dict(spk="narr", tag="calm", tts="하늘 한가운데 작은 구멍에서, 쉬지 않고, 천 년 동안."),
+    dict(spk="narr", tag="calm", tts="우리 마을 이름은 모래골. 하늘은 둥근 유리로 막혀 있다."),
+    dict(spk="narr", tag="pause ominous", tts="그리고 모래가 다 떨어지는 날, 세상이 뒤집힌다."),
+    dict(spk="narr", tag="serious", tts="그날을 우리는, 뒤집힘날이라고 부른다."),
+    dict(spk="narr", tag="serious", tts="뒤집힘날엔 모두 기둥에 몸을 묶어야 한다. 그런데 튼튼한 기둥과 끈은, 뒤집힘세를 낸 집에만 주어진다."),
+    dict(spk="narr", tag="calm", tts="내 이름은 도윤. 이 마을에서 태어났고, 하늘 밖을 본 적이 없다."),
+    dict(spk="grandma", tag="serious", tts="도윤아, 하늘 끝 유리는 절대 만지지 마라. 시계지기님의 법이다."),
+    dict(spk="doyun", tag="excited", tts="왜요? 유리 너머엔 뭐가 있는데요?"),
+    dict(spk="grandma", tag="pause softly", tts="아무것도 없어. 아무것도."),
+    dict(spk="narr", tag="mysterious", tts="하지만 그날 아침, 모래 비가 이상했다."),
+    dict(spk="narr", tag="tense", tts="원래 뒤집힘날은, 아직 한 달이나 남았는데."),
+    dict(spk="keeper", tag="shouting", tts="하늘의 뜻이다! 오늘 밤, 천 번째 뒤집힘이 온다! 살고 싶은 자는 뒤집힘세를 바쳐라!"),
+    dict(spk="narr", tag="ominous", tts="사람들은 겁에 질려, 마지막 금붙이까지 바쳤다. 그런데 시계지기만은, 웃고 있었다."),
+    dict(spk="narr", tag="determined", tts="나는 친구 세아와 함께, 금지된 유리 끝으로 갔다."),
+    dict(spk="seah", tag="excited", tts="도윤아, 여기 봐! 유리에 뭐가 새겨져 있어!"),
+    dict(spk="narr", tag="pause whispers", tts="오래전 누군가, 손톱으로 긁어 쓴 글씨였다."),
+    dict(spk="narr", tag="mysterious", tts="그 옆엔, 같은 손이 그린 그림이 있었다."),
+    dict(spk="seah", tag="softly", tts="이게 무슨 뜻이야?"),
+    dict(spk="narr", tag="pause tense", tts="그때, 유리 밖에서 빛이 들어왔다."),
+    dict(spk="narr", tag="amazed slowly", tts="그리고 나는 보았다. 하늘보다 큰 얼굴을."),
+    dict(spk="narr", tag="pause ominous", tts="우리 세상은, 거인 아이 책상 위의, 모래시계였다."),
+    dict(spk="giant", tag="excited", tts="숙제 시간 끝! 다시 뒤집자!"),
+    dict(spk="narr", tag="dark", tts="천 년 동안 우리를 뒤집은 건, 숙제 타이머였다."),
+    dict(spk="seah", tag="intense", tts="빨리 마을에 알려야 해!"),
+    dict(spk="narr", tag="tense", tts="하지만 광장에서, 시계지기가 우리를 막아섰다."),
+    dict(spk="keeper", tag="calm", tts="쉿. 그 비밀, 우리 집안은 천 년 전부터 알고 있었다."),
+    dict(spk="keeper", tag="ominous", tts="뒤집힘이 하늘의 벌이라고 믿어야, 사람들이 목숨값을 바치지. 그게 바로, 뒤집힘세다."),
+    dict(spk="narr", tag="dark", tts="시계지기 집안은 대대로, 유리의 글씨를 모래 반죽으로 덮고, 진실을 숨겨 왔던 거다."),
+    dict(spk="keeper", tag="shouting", tts="이 녀석들을 금고에 가둬라!"),
+    dict(spk="narr", tag="pause intense", tts="그 순간, 땅이 기울기 시작했다. 천 번째 뒤집힘이었다."),
+    dict(spk="narr", tag="intense", tts="모두가 기둥을 붙잡는 사이, 나는 반대로 달렸다."),
+    dict(spk="narr", tag="amazed", tts="세상이 옆으로 누운 그 짧은 순간, 모든 게 공중에 떠올랐다."),
+    dict(spk="doyun", tag="shouting", tts="세아야! 마을 등불, 전부 광장에 모아!"),
+    dict(spk="narr", tag="determined", tts="마을의 등불 수천 개가, 유리 바닥에 글자를 그렸다."),
+    dict(spk="narr", tag="pause tense", tts="거인 아이의 손이, 공중에서 멈췄다."),
+    dict(spk="giant", tag="amazed slowly", tts="어, 이 안에, 사람이 살아?", cap="어… 이 안에, 사람이 살아?"),
+    dict(spk="narr", tag="warmly", tts="거인 아이는 아주 조심스럽게, 우리 세상을 내려놓았다. 이번엔, 옆으로 눕혀서."),
+    dict(spk="narr", tag="warmly", tts="그렇게, 뒤집힘날은 영원히 사라졌다."),
+    dict(spk="narr", tag="pause confident", tts="그런데 딱 한 사람, 금 항아리를 끌어안느라 기둥을 놓친 사람이 있었다."),
+    dict(spk="keeper", tag="shouting", tts="살려줘! 내 금! 내 금 항아리!"),
+    dict(spk="narr", tag="confident", tts="천 년 동안 걷은 뒤집힘세는, 모두 사람들에게 돌아갔다."),
+    dict(spk="narr", tag="pause softly", tts="그리고 다음 날 아침, 우리 하늘에 처음 보는 게 떠올랐다."),
+    dict(spk="narr", tag="pause emotional slowly", tts="진짜 해였다."),
+    dict(spk="doyun", tag="emotional", tts="천 년 만에, 우리 마을에 아침이 왔다."),
+]

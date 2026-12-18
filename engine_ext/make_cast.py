@@ -326,7 +326,9 @@ from kingdom_cast import KINGDOM_CAST, kingdom_color  # noqa: E402  (왕국 의�
 
 from cyber_cast import CYBER_CAST, cyber_color, holo_tint  # noqa: E402  (6편 사이버 도시)
 
-ALL = dict(CAST, **KINGDOM_CAST, **CYBER_CAST)
+from sand_cast import SAND_CAST  # noqa: E402  (7편 모래시계 마을)
+
+ALL = dict(CAST, **KINGDOM_CAST, **CYBER_CAST, **SAND_CAST)
 
 if __name__ == "__main__":
     eng = sys.argv[1]
@@ -335,5 +337,7 @@ if __name__ == "__main__":
         only = list(KINGDOM_CAST)
     if only == ["cyber"]:
         only = list(CYBER_CAST)
+    if only == ["sand"]:
+        only = list(SAND_CAST)
     for n in only:
         build(eng, n, ALL[n])

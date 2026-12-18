@@ -279,7 +279,23 @@ def glass_mat(name="sd_glass", tint="#f2f7ff", edge=0.7):
     lw = nt.nodes.new("ShaderNodeLayerWeight")
     lw.inputs["Blend"].default_value = edge
     mix = nt.nodes.new("ShaderNodeMixShader")
-    nt.links.new(lw.outputs["Facing"], mix.inputs[0])
+    # 손때·먼지 얼룩: 정면에서도 유리가 있다는 게 보이게 (얼룩 부분만 살짝 반사)
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    sm = nt.nodes.new("ShaderNodeTexNoise")
+    sm.inputs["Scale"].default_value = 0.08
+    sm.inputs["Detail"].default_value = 6.0
+    nt.links.new(tc.outputs["Object"], sm.inputs["Vector"])
+    smr = nt.nodes.new("ShaderNodeMapRange")
+    smr.inputs["From Min"].default_value = 0.5
+    smr.inputs["From Max"].default_value = 0.75
+    smr.inputs["To Max"].default_value = 0.22
+    nt.links.new(sm.outputs["Fac"], smr.inputs["Value"])
+    fsum = nt.nodes.new("ShaderNodeMath")
+    fsum.operation = "ADD"
+    fsum.use_clamp = True
+    nt.links.new(lw.outputs["Facing"], fsum.inputs[0])
+    nt.links.new(smr.outputs["Result"], fsum.inputs[1])
+    nt.links.new(fsum.outputs[0], mix.inputs[0])
     nt.links.new(tr.outputs[0], mix.inputs[1])
     nt.links.new(gl.outputs[0], mix.inputs[2])
     em = nt.nodes.new("ShaderNodeEmission")

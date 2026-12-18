@@ -167,12 +167,182 @@ def wand_wall(k, rows=10, cols=14, seed=3):
                 k.sphere(0.035, (x, 0.56, z), "#cfe8ff" if g == "S" else "#ff4a3a", emit=5.0)
 
 
+# ------------------------------------------------------------------ 수여식 / 전투 / 각성 소품
+def _text(k, body, size, color, emit, extrude=0.06, font="BlackHanSans-Regular.ttf"):
+    """root 에 붙는 글자 (앞 -y 에서 읽힘, 가운데 정렬, 바닥 z=0 이 글자 가운데)."""
+    import os
+    import bpy
+    import sets as S
+    cu = bpy.data.curves.new("wz_txt", "FONT")
+    cu.body = body
+    try:
+        cu.font = bpy.data.fonts.load(os.path.join(os.environ.get("NG_FONTS", "/tmp/fonts"), font), check_existing=True)
+    except Exception:
+        pass
+    cu.size = size
+    cu.align_x = "CENTER"
+    cu.align_y = "CENTER"
+    cu.extrude = extrude
+    cu.bevel_depth = extrude * 0.3
+    ob = bpy.data.objects.new("wz_txt", cu)
+    bpy.context.scene.collection.objects.link(ob)
+    ob.parent = k.root
+    ob.rotation_euler = (math.radians(90), 0, 0)
+    ob.data.materials.append(S.mat("wz_txt_%s_%d" % (color.strip("#"), int(emit * 10)), color, 0.4, emit=emit))
+    return ob
+
+
+def crystal_orb(k, state="glow"):
+    """수정 구슬 (지름 1.6, 가운데 z=0.8). state: glow(은은한 푸른빛) / white(S등급, 하얗게 타오름) /
+    grey(F등급, 탁하게 흐려짐) / shards(깨진 조각)."""
+    if state == "shards":
+        rnd = random.Random(5)
+        for _ in range(26):
+            a, b = rnd.uniform(0, 2 * math.pi), rnd.uniform(-1, 1)
+            r = rnd.uniform(0.6, 2.2)
+            k.box((rnd.uniform(0.12, 0.35), rnd.uniform(0.08, 0.2), rnd.uniform(0.15, 0.4)),
+                  (math.cos(a) * r, math.sin(a) * r, 0.8 + b * r * 0.6), "#cfe4ff",
+                  rot=(rnd.uniform(0, 90), rnd.uniform(0, 90), rnd.uniform(0, 90)), rough=0.05, emit=1.5, bevel=0.0)
+        k.sphere(0.35, (0, 0, 0.8), "#fff2c0", rough=0.1, emit=12.0)
+        return
+    col, e, core = {"glow": ("#4a78d0", 0.45, 2.5), "white": ("#f4f8ff", 3.0, 20.0), "grey": ("#7a7e86", 0.12, 0.2)}[state]
+    k.sphere(0.8, (0, 0, 0.8), col, rough=0.05, emit=e)
+    k.sphere(0.32, (0, 0, 0.8), "#ffffff" if state != "grey" else "#5a5e66", rough=0.1, emit=core)
+    if state == "grey":                                                             # 김 서린 얼룩
+        for (x, z) in ((-0.3, 1.1), (0.25, 0.55), (0.1, 1.25)):
+            k.sphere(0.3, (x, -0.55, z), "#9a9ea6", scale=(1.3, 0.4, 0.8), rough=0.9)
+    for j in range(2):
+        k.torus(1.05 + 0.15 * j, 0.025, (0, 0, 0.8), "#c9a24a", rot=(70 + 40 * j, 20 * j, 0), rough=0.3,
+                emit=0.0 if state == "grey" else 0.6)
+
+
+def glyph(k, body="S", color="#eaf4ff", size=1.6, emit=8.0):
+    _text(k, body, size, color, emit)
+
+
+def rune_circle(k, r=2.2, color="#ffd56a"):
+    """태초 각성 때 리안 주위를 도는 오리지널 기호 고리 (원·선 조합, 실제 문자 아님). 수평 고리, z=0."""
+    k.torus(r, 0.03, (0, 0, 0), color, emit=6.0)
+    k.torus(r * 0.82, 0.02, (0, 0, 0), color, emit=4.0)
+    for i in range(12):
+        a = 2 * math.pi * i / 12
+        cx, cy = math.cos(a) * r * 0.91, math.sin(a) * r * 0.91
+        kind = i % 4
+        if kind == 0:
+            k.torus(0.12, 0.015, (cx, cy, 0), color, emit=7.0)
+        elif kind == 1:
+            k.box((0.03, 0.3, 0.02), (cx, cy, 0), color, rot=(0, 0, math.degrees(a)), emit=7.0, bevel=0.0)
+            k.box((0.18, 0.03, 0.02), (cx, cy, 0), color, rot=(0, 0, math.degrees(a)), emit=7.0, bevel=0.0)
+        elif kind == 2:
+            k.sphere(0.06, (cx, cy, 0), color, emit=9.0)
+            k.torus(0.16, 0.012, (cx, cy, 0), color, emit=5.0)
+        else:
+            k.box((0.03, 0.26, 0.02), (cx, cy, 0), color, rot=(0, 0, math.degrees(a) + 30), emit=7.0, bevel=0.0)
+            k.box((0.03, 0.26, 0.02), (cx, cy, 0), color, rot=(0, 0, math.degrees(a) - 30), emit=7.0, bevel=0.0)
+
+
+def bolt(k, color="#ff7a2a", length=14.0, w=0.35, emit=4.0):
+    """주문 빛줄기: +y 로 뻗는 빛 기둥 (두꺼운 심 + 옅은 겉)."""
+    k.cyl(w * 0.45, length, (0, length / 2, 0), "#ffffff", rot=(90, 0, 0), r2=w * 0.3, sides=10, emit=emit * 1.5)
+    k.cyl(w, length, (0, length / 2, 0), color, rot=(90, 0, 0), r2=w * 0.7, sides=12, emit=emit)
+    k.sphere(w * 1.6, (0, length, 0), color, emit=emit)
+
+
+def ice_burst(k):
+    """얼음 결정 파편 덩어리 (세라핀이 자기 얼음에 맞는 순간 / 분수가 얼 때)."""
+    rnd = random.Random(9)
+    for _ in range(18):
+        a, b = rnd.uniform(0, 2 * math.pi), rnd.uniform(0.2, 1.2)
+        h = rnd.uniform(0.6, 1.8)
+        k.cyl(rnd.uniform(0.12, 0.25), h, (math.cos(a) * b, math.sin(a) * b, h / 2), "#c8eeff",
+              rot=(rnd.uniform(-25, 25), rnd.uniform(-25, 25), 0), r2=0.01, sides=6, rough=0.05, emit=1.2)
+
+
+def smoke_puff(k):
+    rnd = random.Random(4)
+    for _ in range(7):
+        k.sphere(rnd.uniform(0.15, 0.3), (rnd.uniform(-0.3, 0.3), rnd.uniform(-0.3, 0.3), rnd.uniform(0, 0.6)), "#9a9a9e",
+                 rough=1.0)
+
+
+def leaves_fall(k):
+    rnd = random.Random(6)
+    for _ in range(7):
+        k.sphere(0.12, (rnd.uniform(-0.6, 0.6), rnd.uniform(-0.3, 0.3), rnd.uniform(0, 1.4)),
+                 rnd.choice(("#b8642a", "#c88a3a", "#8a4a22")), scale=(0.5, 1.0, 0.1), rough=0.9)
+
+
+def bark_chips(k):
+    """태초 지팡이가 깨어날 때 떨어지는 껍질 조각."""
+    rnd = random.Random(8)
+    for _ in range(14):
+        k.box((0.06, 0.18, 0.02), (rnd.uniform(-0.3, 0.3), rnd.uniform(-0.2, 0.2), rnd.uniform(0, 1.2)), "#6e5a48",
+              rot=(rnd.uniform(0, 180), rnd.uniform(0, 180), 0), rough=0.9, bevel=0.0)
+
+
+def gold_burst(k, r=4.0, n=60):
+    """보스가 흩어질 때 / 마법이 원래 주인에게 돌아갈 때의 빛 조각."""
+    rnd = random.Random(12)
+    for _ in range(n):
+        a, b = rnd.uniform(0, 2 * math.pi), rnd.uniform(-1, 1)
+        d = rnd.uniform(0.3, r)
+        k.box((0.12, 0.12, 0.12), (math.cos(a) * d * math.sqrt(1 - b * b), math.sin(a) * d * math.sqrt(1 - b * b),
+                                   b * d), rnd.choice(("#ffd56a", "#fff3c4", "#9fd8ff", "#c9a8ff")),
+              rot=(rnd.uniform(0, 90), rnd.uniform(0, 90), 0), emit=10.0, bevel=0.0)
+
+
+def float_lantern(k, lit=True):
+    """떠 있는 등불 한 개 (꺼지는 장면 클로즈업용)."""
+    k.cyl(0.32, 0.55, (0, 0, 0.27), "#ffc070" if lit else "#4a4238", sides=6, emit=3.2 if lit else 0.0)
+    k.cyl(0.42, 0.35, (0, 0, 0.72), "#2a2420", r2=0.05, sides=6)
+    k.cyl(0.38, 0.08, (0, 0, -0.04), "#2a2420", sides=6)
+
+
+def fallen_wand(k, grade="A"):
+    """쓰러진 사람 옆에 떨어진 지팡이 (바닥에 눕힘, 지팡이가 리안 쪽으로 기우는 장면은 yaw/pitch path 로)."""
+    grade_wand(k, grade)
+
+
+def sky_crack_glow(k):
+    """하늘의 금이 닫힐 때 금빛 선 (넓은 판)."""
+    for (x, z, L, a) in ((0, 0, 18, -60), (5, -4, 12, -100), (-6, -5, 10, -30)):
+        k.box((L, 0.2, 0.6), (x, 0, z), "#ffd56a", rot=(0, a, 0), emit=8.0, bevel=0.0)
+
+
 BUILDERS = {"twig_wand": twig_wand, "origin_wand": origin_wand, "frost_crown": frost_crown,
             "frost_crown_broken": lambda k: frost_crown(k, broken=True), "wand_wall": wand_wall}
 for _g in "SABCD":
     BUILDERS["wand_" + _g] = (lambda g: (lambda k: grade_wand(k, g)))(_g)
 
 _W = dict(size=(0.3, 2.6, 0.3), hand=True, grip=(0.0, 0.0, -1.0), hold_rot=(-90.0, 0.0, 0.0))
+BUILDERS.update({
+    "orb": crystal_orb, "orb_white": lambda k: crystal_orb(k, "white"), "orb_grey": lambda k: crystal_orb(k, "grey"),
+    "orb_shards": lambda k: crystal_orb(k, "shards"),
+    "glyph_S": lambda k: glyph(k, "S", "#eaf4ff", 1.6, 8.0), "glyph_F": lambda k: glyph(k, "F", "#8a8e96", 1.6, 0.6),
+    "glyph_taecho": lambda k: glyph(k, "태초", "#ffd56a", 9.0, 9.0),
+    "rune_circle": rune_circle, "bolt_fire": lambda k: bolt(k, "#ff6a2a"), "bolt_ice": lambda k: bolt(k, "#8fe0ff"),
+    "bolt_zap": lambda k: bolt(k, "#f4f07a", w=0.22), "bolt_purple": lambda k: bolt(k, "#9a5cff", w=0.5),
+    "bolt_gold": lambda k: bolt(k, "#ffd56a", length=22.0, w=0.6, emit=6.0),
+    "ice_burst": ice_burst, "smoke_puff": smoke_puff, "leaves_fall": leaves_fall, "bark_chips": bark_chips,
+    "gold_burst": gold_burst, "float_lantern": float_lantern, "float_lantern_off": lambda k: float_lantern(k, False),
+    "sky_crack_glow": sky_crack_glow,
+})
+for _g in "SABCD":
+    BUILDERS["fallen_" + _g] = (lambda g: (lambda k: grade_wand(k, g)))(_g)
+
 SIZES = {n: dict(_W) for n in ("twig_wand", "origin_wand", "frost_crown", "frost_crown_broken", "wand_S", "wand_A",
                                "wand_B", "wand_C", "wand_D")}
 SIZES["wand_wall"] = dict(size=(14.4, 0.6, 10.4))
+SIZES.update({
+    "orb": dict(size=(2.2, 2.2, 1.6)), "orb_white": dict(size=(2.2, 2.2, 1.6)), "orb_grey": dict(size=(2.2, 2.2, 1.6)),
+    "orb_shards": dict(size=(4.0, 4.0, 3.0)), "glyph_S": dict(size=(1.4, 0.2, 1.6)), "glyph_F": dict(size=(1.4, 0.2, 1.6)),
+    "glyph_taecho": dict(size=(18.0, 0.4, 9.0)), "rune_circle": dict(size=(4.6, 4.6, 0.1)),
+    "bolt_fire": dict(size=(0.8, 14.0, 0.8)), "bolt_ice": dict(size=(0.8, 14.0, 0.8)), "bolt_zap": dict(size=(0.6, 14.0, 0.6)),
+    "bolt_purple": dict(size=(1.0, 14.0, 1.0)), "bolt_gold": dict(size=(1.2, 22.0, 1.2)),
+    "ice_burst": dict(size=(2.6, 2.6, 1.8)), "smoke_puff": dict(size=(1.0, 1.0, 1.0)), "leaves_fall": dict(size=(1.2, 0.6, 1.4)),
+    "bark_chips": dict(size=(0.6, 0.4, 1.2)), "gold_burst": dict(size=(8.0, 8.0, 8.0)),
+    "float_lantern": dict(size=(0.9, 0.9, 1.0)), "float_lantern_off": dict(size=(0.9, 0.9, 1.0)),
+    "sky_crack_glow": dict(size=(20.0, 1.0, 10.0)),
+    "fallen_S": dict(size=(0.3, 2.4, 0.3)), "fallen_A": dict(size=(0.3, 2.4, 0.3)), "fallen_B": dict(size=(0.3, 2.4, 0.3)),
+    "fallen_C": dict(size=(0.3, 2.4, 0.3)), "fallen_D": dict(size=(0.3, 2.4, 0.3)),
+})

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Final pass for the town-story-engine clip: full-frame 9:16 1080x1920, Korean subtitles, notebook pages, "+1cm".
+"""Final pass (7편): full-frame 9:16 1080x1920, 아래 큰 자막 + 위 작은 문장 자막.
 
 usage: python overlay.py <clip_dir> <fonts_dir> <out.mp4> [jobs]
 reads  <clip>/frames/NNNN.png (graded engine frames, no engine captions), <clip>/subs.json,
@@ -150,6 +150,10 @@ def frame(n):
                 size = int(110 + 40 * ease(k * 4) - 20 * k) // 4 * 4
                 y = int(H * 0.47 - 120 * k)
                 stroke_text(im, (W // 2 + 180, y), "+1cm", size, (255, 80, 80), 10)
+    # 위쪽 작은 문장 자막 (참고 영상의 이중 자막 구조): 지금 줄 전체를 작게 두 줄로
+    if line is not None and line["t0"] <= t <= line["t1"] + 0.35:
+        for k, ln in enumerate(chunks(line["text"], 20)[:3]):
+            stroke_text(im, (W // 2, int(H * 0.17) + k * 62), ln, 46, (255, 248, 230), 4)
     # subtitles
     for t0, t1, txt, _ in ctx["ev"]:
         if t0 <= t < t1:

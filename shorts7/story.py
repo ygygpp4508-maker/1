@@ -50,6 +50,6 @@ LINES = [
     dict(spk="keeper", tag="shouting", tts="살려줘! 내 금! 내 금 항아리!"),
     dict(spk="narr", tag="confident", tts="천 년 동안 걷은 뒤집힘세는, 모두 사람들에게 돌아갔다."),
     dict(spk="narr", tag="pause softly", tts="그리고 다음 날 아침, 우리 하늘에 처음 보는 게 떠올랐다."),
-    dict(spk="narr", tag="pause emotional slowly", tts="진짜 해였다."),
+    dict(spk="narr", tag="pause emotional slowly", tts="그건, 진짜 해였다.", cap="그건 진짜 해였다."),
     dict(spk="doyun", tag="emotional", tts="천 년 만에, 우리 마을에 아침이 왔다."),
 ]

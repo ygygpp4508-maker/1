@@ -22,10 +22,10 @@ def make(src, out):
         g.putpixel((0, y), int(190 * max(top, bot)))
     shade = Image.merge("RGBA", [Image.new("L", (1080, 1920), 0)] * 3 + [g.resize((1080, 1920))])
     im.alpha_composite(shade)
-    O.stroke_text(im, (540, 200), "신용 점수 0이면", 132, (255, 255, 255), 13)
-    O.stroke_text(im, (540, 375), "지워지는 세상", 150, (60, 240, 255), 15)
-    O.stroke_text(im, (540, 1640), "오늘 아침", 112, (255, 255, 255), 12)
-    O.stroke_text(im, (540, 1790), "내 점수가 0이 됐다", 118, (255, 60, 80), 12)
+    O.stroke_text(im, (540, 200), "우리 마을은 1000년째", 104, (255, 255, 255), 11)
+    O.stroke_text(im, (540, 360), "모래시계 안에 있다", 132, (255, 200, 90), 13)
+    O.stroke_text(im, (540, 1650), "하늘이 뒤집히는 날", 108, (255, 255, 255), 11)
+    O.stroke_text(im, (540, 1800), "진실을 알아냈다", 118, (255, 90, 70), 12)
     im.convert("RGB").save(out, quality=95)
 
 

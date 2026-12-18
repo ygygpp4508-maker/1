@@ -62,6 +62,7 @@ LOOKS["sand_night"] = dict(    # 밤: 푸른 달빛 + 따뜻한 등불
     ambient=dict(color="#3c4a8a", strength=0.5),
     sky=[(0.0, "#2a2440"), (0.1, "#1a1a32"), (0.4, "#0e1022"), (1.0, "#05060f")],
     clouds=[(0.5, "#141830"), (0.75, "#1e2440")], night=True)
+LOOKS["sand_night_top"] = dict(LOOKS["sand_night"], haze=None, exposure=0.5)   # 위에서 내려다보는 부감: 안개 없이
 LOOKS["sand_dawn"] = dict(     # 마지막 해돋이: 창가 아침 햇살, 금빛
     exposure=0.15, sat=1.12, contrast=0.05, lift=(0.01, 0.005, 0.0),
     bloom=0.55, bloom_threshold=0.85, bloom_size=0.6,
@@ -87,3 +88,35 @@ LOOKS["adobe_in"] = dict(      # 흙집 안: 창으로 드는 햇빛 + 화덕 �
     ambient=dict(color="#e8c8a8", strength=0.7), lights=1.0)
 """)
 print("sand installed ->", eng)
+
+# ------------------------------------------------------------------ 엔진 작은 확장 (7편)
+# 1) 샷에 el(위아래 각도), fov, roll(기울어짐 속도) 직접 지정: 수직 부감, 극단 앙각, 세상 기울기 연출
+PS = os.path.join(eng, "bounce", "tools", "plan_story.py")
+t = open(PS, encoding="utf8").read()
+if "sand7_shot" not in t:
+    old = 'follow=sh.get("follow", False), pose_t=at(sh["pose_at"]) if "pose_at" in sh else None,\n                           world_az=sh.get("world_az", False))'
+    assert old in t
+    t = t.replace(old, 'follow=sh.get("follow", False), pose_t=at(sh["pose_at"]) if "pose_at" in sh else None,\n'
+                  '                           world_az=sh.get("world_az", False), el=sh.get("el"), fov=sh.get("fov"),\n'
+                  '                           roll=sh.get("roll", 0.0))  # sand7_shot')
+    old2 = 'follow=sh.get("follow", False), world_az=sh.get("world_az", False))'
+    assert old2 in t
+    t = t.replace(old2, 'follow=sh.get("follow", False), world_az=sh.get("world_az", False), el=sh.get("el"),\n'
+                  '                           fov=sh.get("fov"), roll=sh.get("roll", 0.0))')
+    open(PS, "w", encoding="utf8").write(t)
+# 2) 보이지 않는 틀잡이 상자: color "none" -> 렌더 안 함 (하늘 모래 줄기, 마을 전체 같은 큰 구도를 잡는 데만 씀)
+SP = os.path.join(R, "sets.py")
+t = open(SP, encoding="utf8").read()
+if "sand7_marker" not in t:
+    old = '''        return box(p.get("name") or "prop", (x, y, z + sz / 2), (sx, sy, sz), mat("prop", p.get("color", "#a3a2a5")),
+                   p.get("yaw", 0), bevel=p.get("bevel", 0.05))'''
+    assert old in t
+    t = t.replace(old, '''        ob = box(p.get("name") or "prop", (x, y, z + sz / 2), (sx, sy, sz),
+                 mat("prop", "#a3a2a5" if p.get("color") == "none" else p.get("color", "#a3a2a5")),
+                 p.get("yaw", 0), bevel=p.get("bevel", 0.05))
+        if p.get("color") == "none":      # sand7_marker
+            ob.hide_render = True
+            ob.visible_shadow = False
+        return ob''')
+    open(SP, "w", encoding="utf8").write(t)
+print("engine patches ok")

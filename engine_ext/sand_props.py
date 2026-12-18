@@ -328,8 +328,6 @@ def giant_head(face):
             fp.location = (0, 28.3, 28)
             hair = K.blob_box("sd_ghair", (0, -4, 56), (64, 58, 16), K.cloth_mat("sd_ghairm", "#5a3a22", "#4a2e1a"),
                               round_=7.0, wobble=2.0, levels=1)
-            for i, (x, z) in enumerate(((-24, 50), (-8, 52), (10, 51), (25, 49))):
-                K.blob_box("sd_gbang", (x, 24, z), (14, 10, 9), hair.data.materials[0], round_=4.0, wobble=1.2, seed=i)
         _adopt(k, f)
     return b
 
@@ -340,10 +338,10 @@ def giant_hand(k):
 
     def f():
         K.blob_box("sd_ghand", (0, 0, 15), (26, 24, 30), m["skin"], round_=9.0, wobble=0.4, levels=1)
-        stripe = [K.cloth_mat("sd_pj0", "#5b7fc8", "#4e70b6"), K.cloth_mat("sd_pj1", "#eef2fa", "#dfe6f2")]
-        for i in range(6):
-            K.blob_box("sd_gsleeve", (0, 0, 33 + i * 6), (30, 28, 6.2), stripe[i % 2], round_=3.0, wobble=0.3,
-                       seed=i, levels=1)
+        sl = K.cloth_mat("sd_pj0", "#5b7fc8", "#4e70b6")
+        K.lathe("sd_gsleeve", [(16.5, 28), (17.5, 30), (17.0, 70), (16.0, 80)], sl, 48, wobble=0.6)
+        K.lathe("sd_gcuff", [(17.2, 28), (18.2, 29), (18.2, 33), (17.2, 34)], K.cloth_mat("sd_pj1", "#eef2fa", "#dfe6f2"),
+                48)
     _adopt(k, f)
 
 

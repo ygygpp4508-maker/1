@@ -124,7 +124,7 @@ def vignette(W, H, col, strength):
     if key not in _VIG:
         y, x = np.mgrid[0:H, 0:W]
         r = np.sqrt(((x - W / 2) / (W / 2)) ** 2 + ((y - H / 2) / (H / 2)) ** 2)
-        a = np.clip((r - 0.55) / 0.75, 0, 1) ** 1.6
+        a = np.clip((r - 0.8) / 0.6, 0, 1) ** 2.0 * 0.75
         arr = np.zeros((H, W, 4), np.uint8)
         arr[..., :3] = col
         arr[..., 3] = (a * 255).astype(np.uint8)
@@ -144,15 +144,15 @@ def effects(im, t, i, u):
     W, H = im.size
     # flashback tint
     if i == 37:
-        g = ImageEnhance.Color(im).enhance(0.25)
+        g = ImageEnhance.Color(im).enhance(0.55)
         tint = Image.new("RGB", im.size, (150, 110, 230))
-        im = Image.blend(g, tint, 0.22)
+        im = Image.blend(g, tint, 0.10)
     if i in SPEED:
         im = im.convert("RGBA")
         im.alpha_composite(speedlines(W, H, i, SPEED[i]))
         im = im.convert("RGB")
     if 29 <= i <= 42:
-        k = 1.0 if 31 <= i <= 41 else 0.6
+        k = 0.8 if 31 <= i <= 41 else 0.5
         im = im.convert("RGBA")
         im.alpha_composite(vignette(W, H, (70, 20, 140), k))
         im = im.convert("RGB")

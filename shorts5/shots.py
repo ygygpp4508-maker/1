@@ -95,16 +95,16 @@ def s01(u):
         rnd = random.Random(2)
         for i in range(24):
             box((0.12, 0.05, 0.12), (rnd.uniform(-3, 4), rnd.uniform(-7, -4), rnd.uniform(0.5, 3.5)), mat(hexc("#7cc35a"), name="leaf"), rot=(rnd.random() * 3, rnd.random() * 3, 0))
-        camera((0.5, -14, 2.0), (0, -5, 2.0), lens=32)
+        camera((-0.5, -12.5, 2.2), (-1.8, -5.8, 1.8), lens=30)
 
 
 def s02(u):
     hospital()
     baby_basket((-3, 2.2, 1.05))
     baby_basket((3, 2.2, 1.05))
-    Char("doc", SPEC["doctor"], loc=(4.7, 1.0, 0), rot=60, expr="normal").pose(head=(20, 0, 0))
+    Char("doc", SPEC["doctor"], loc=(4.3, 1.0, 0), rot=50, expr="normal").pose(head=(20, 0, 0))
     Char("nurse", SPEC["nurse"], loc=(5.4, 3.4, 0), rot=110, expr="normal").pose(head=(20, 0, 0))
-    Char("mom", SPEC["mom"], loc=(1.3, 0.9, 0), rot=-60, expr="worried").pose(head=(20, 0, 0), armL=(-40, 0, 20), armR=(-40, 0, -20))
+    Char("mom", SPEC["mom"], loc=(1.8, 0.9, 0), rot=-50, expr="worried").pose(head=(20, 0, 0), armL=(-40, 0, 20), armR=(-40, 0, -20))
     camera(lv((2.6, -5.6, 3.8), (2.8, -4.8, 3.6), u), (3, 2.2, 1.3), lens=24)
 
 
@@ -329,7 +329,7 @@ def s18(u):
     field_base(expr="happy")
     for i in range(10):
         c = Char("p%d" % i, student(100 + i), loc=(-10 + i * 2.4, 24 - (i % 2) * 1.5, 0), rot=180, expr="happy")
-    camera(lv((30, -40, 26), (18, -36, 18), ease(u)), (-6, 10, 0), lens=28)
+    camera(lv((26, -30, 12), (20, -26, 9), ease(u)), (-8, 6, 2), lens=26)
 
 
 def s19(u):
@@ -419,6 +419,7 @@ def s24(u):
 def s25(u):
     stormy()
     field_base(seed=2, expr="laugh")
+    point((-31, 0, 6.5), 2500, (1, 0.9, 0.8), kind="AREA", size=8)
     camera(lv((-22, -6, 4.0), (-22, 4, 4.0), u), (-37, 0, 2.6), lens=30, shake=0.05, seed=int(u * 5))
 
 
@@ -437,7 +438,7 @@ def s27(u):
     rr = field_base(seed=2, expr="scared", roof=dict(tilt=tilt, drop=lerp(0.5, 2.0, u)))
     s = SO((-31, -4, 0), rot=-60, expr="scared")
     s.pose(head=(-35, 0, 0), armL=(-60, 0, 0), armR=(-60, 0, 0))
-    camera((-28.5, -7, 0.6), (-32, -3, 6.0), lens=22)
+    camera((-25.5, -10, 1.5), (-31, -4, 3.2), lens=24)
 
 
 def s28(u):
@@ -445,7 +446,7 @@ def s28(u):
     field_base(seed=2, expr="scared", roof=dict(tilt=20, drop=2.5))
     r = RY((4, 0, 0), rot=-90 + 70 * ease(u), expr="smirk")
     r.pose(armL=(-20, 0, -45), armR=(-20, 0, 45), head=(0, -10, 0))
-    camera((7, -5, 2.4), (4, 0, 2.6), lens=36)
+    camera((1.0, -6.5, 2.4), (4, 0, 2.6), lens=34)
 
 
 def hajun_glow(c, k=1.0):
@@ -471,7 +472,7 @@ def s30(u):
     h.set_face("cold", glow=PURPLE)
     h.pose(lift=0.06 + 0.3 * ease(u))
     glow_ring((-3, 0, 0.05), 0.6 + 7 * ease(u), col=PUR, emit=10, thick=0.12)
-    dust((-3, 0, 0), n=40, r=2 + 6 * u, seed=4, zr=(0, 0.6))
+    dust((-3, 0, 0), n=30, r=1.5 + 2.5 * u, seed=4, zr=(0, 0.4), size=(0.1, 0.35))
     camera((-1.2, -5.0, 0.4), (-3, 0, 0.6), lens=26, shake=0.08, seed=int(u * 11))
 
 
@@ -614,11 +615,11 @@ def s39(u):
     a = lerp(-100, -40, ease(u))
     h.pose(armR=(a, 0, 0))
     z = lerp(6, 1.0, ease(u))
-    r = RY((4, 0, z), rot=-90, expr="scared")
+    r = RY((2.5, 0, z), rot=-90, expr="scared")
     r.pose(armL=(-160, 0, -20), armR=(-160, 0, 20))
     for i in range(6):
-        box((0.05, 0.05, 1.2), (4 + random.uniform(-1, 1), random.uniform(-1, 1), z + 2.5 + i * 0.3), mat((1, 1, 1), emit=2, alpha=0.6, name="sl"))
-    camera((-8, -9, 2.5), (1, 0, 3.0), lens=26)
+        box((0.05, 0.05, 1.2), (2.5 + random.uniform(-1, 1), random.uniform(-1, 1), z + 2.5 + i * 0.3), mat((1, 1, 1), emit=2, alpha=0.6, name="sl"))
+    camera((-6.5, -8.5, 2.2), (-0.5, 0, 2.8), lens=24)
 
 
 def s40(u):
@@ -661,7 +662,7 @@ def s42(u):
     camera(lv((0.8, -3.5, 0.35), (0.6, -3.2, 0.4), u), (0, 0, 2.6), lens=24)
 
 
-RANKS2 = [("1위  하준   중력 (1센티)", "gold"), ("2위  김도현   불꽃", ""), ("3위  박서윤   바람", ""), ("4위  이민재   얼음", ""), ("···", "dots"), ("312위  류진   번개", "last")]
+RANKS2 = [("1위  하준   중력", "gold"), ("2위  김도현   불꽃", ""), ("3위  박서윤   바람", ""), ("4위  이민재   얼음", ""), ("···", "dots"), ("312위  류진   번개", "last")]
 
 
 def s43(u):

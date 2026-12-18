@@ -191,7 +191,7 @@ WIZ_CAST = {
     "wz_lian5": W("#F5D3B2", "#74726F", "#8E8A82", ("bob_kid", "#5a3a22"), 32, height=0.62, inner="#D8D0C0",
                   sash="#4A3E34", shoes="#4A3A2E", hood=True, long_sleeve=True),
     # 세라핀 15살: 흰 로브 + 은 자수 망토, 은백색 긴 생머리
-    "wz_sera": W("#F7DCC4", "#EEEAE2", "#B9C2CE", ("long_down", "#d9dde3"), 33, height=1.0, inner="#FFFFFF",
+    "wz_sera": W("#F7DCC4", "#EEEAE2", "#B9C2CE", ("long_tied", "#d9dde3"), 33, height=1.0, inner="#FFFFFF",
                  sash="#9FAAB8", shoes="#DADDE2", cape_col="#E4E6EC"),
     "wz_sera5": W("#F8E0CA", "#EEEAE2", "#B9C2CE", ("long_tied", "#d9dde3"), 34, height=0.62, inner="#FFFFFF",
                   sash="#9FAAB8", shoes="#DADDE2", cape_col="#E4E6EC"),

@@ -54,7 +54,7 @@ LINES = [
     dict(spk="narr", tag="amazed", tts="쓰러진 사람들의 지팡이가 일제히, 내 쪽으로 고개를 숙였다."),
     dict(spk="narr", tag="confident", tts="모든 지팡이의 뿌리, 태초의 지팡이. 그 힘은 빼앗긴 것을 되돌리는 것."),
     dict(spk="lian", tag="pause intense", tts="다 돌려줘."),
-    dict(spk="narr", tag="warmly", tts="하늘의 금이 닫히고, 꺼졌던 등불이 하나씩 다시 켜졌다."),
+    dict(spk="narr", tag="pause warmly", tts="하늘의 금이 닫히고, 꺼졌던 등불이 하나씩 다시 켜졌다."),
     dict(spk="narr", tag="warmly", tts="두 동강 났던 서리왕관도, 원래대로 붙었다."),
     dict(spk="sera", tag="pause softly", tts="꼴찌라며.", cap="...꼴찌라며."),
     dict(spk="narr", tag="pause emotional slowly",

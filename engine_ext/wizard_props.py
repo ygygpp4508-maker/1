@@ -126,13 +126,14 @@ def frost_crown(k, broken=False):
                  (math.cos(ang) * 0.035, top + 0.06 + 0.05 * (a % 2), math.sin(ang) * 0.035), 0.012, 0.002,
                  "#d8d0bc", sides=4)
         return
-    k.sphere(0.1, (0, 1.62, 0), ICE, rough=0.1, emit=4.0)
-    for a in range(7):                                                                    # 얼음 결정 왕관
-        ang = a * 2 * math.pi / 7
-        h = 0.32 if a % 2 else 0.22
-        _seg(k, (math.cos(ang) * 0.06, 1.6, math.sin(ang) * 0.06),
-             (math.cos(ang) * 0.17, 1.6 + h, math.sin(ang) * 0.17), 0.03, 0.004, ICE, rough=0.08, emit=3.0, sides=6)
-    _seg(k, (0, 1.62, 0), (0, 2.02, 0), 0.035, 0.003, "#e8f8ff", rough=0.05, emit=6.0, sides=6)
+    k.sphere(0.09, (0, 1.62, 0), "#7fcfff", rough=0.1, emit=2.0)
+    k.torus(0.15, 0.022, (0, 1.6, 0), SILVER, rot=(90, 0, 0), rough=0.2)                 # 왕관 테
+    for a in range(9):                                                                    # 얼음 결정 왕관 (곧게 선 가시)
+        ang = a * 2 * math.pi / 9
+        h = 0.3 if a % 2 else 0.2
+        _seg(k, (math.cos(ang) * 0.15, 1.6, math.sin(ang) * 0.15),
+             (math.cos(ang) * 0.17, 1.6 + h, math.sin(ang) * 0.17), 0.03, 0.004, "#9fdcff", rough=0.08, emit=1.0, sides=6)
+    _seg(k, (0, 1.62, 0), (0, 1.98, 0), 0.03, 0.003, "#cfeeff", rough=0.05, emit=1.6, sides=6)
 
 
 def grade_wand(k, grade="S"):
@@ -241,7 +242,7 @@ def rune_circle(k, r=2.2, color="#ffd56a"):
             k.box((0.03, 0.26, 0.02), (cx, cy, 0), color, rot=(0, 0, math.degrees(a) - 30), emit=7.0, bevel=0.0)
 
 
-def bolt(k, color="#ff7a2a", length=14.0, w=0.35, emit=4.0):
+def bolt(k, color="#ff7a2a", length=14.0, w=0.35, emit=2.2):
     """주문 빛줄기: +y 로 뻗는 빛 기둥 (두꺼운 심 + 옅은 겉)."""
     k.cyl(w * 0.45, length, (0, length / 2, 0), "#ffffff", rot=(90, 0, 0), r2=w * 0.3, sides=10, emit=emit * 1.5)
     k.cyl(w, length, (0, length / 2, 0), color, rot=(90, 0, 0), r2=w * 0.7, sides=12, emit=emit)

@@ -207,13 +207,13 @@ BEATS = [
       shots=[sh(0, "prop:town", 1.0, "high", 0, world_az=True, el=22, move="push", amount=0.35)],
       sfx=[["s_chime", 0.4, 0.3]]),
     # 1 불, 얼음, 번개 그리고 지팡이: 광장의 어른 셋이 차례로 주문
-    B(PLAZA, {"a0": [-5, 7, 0], "a1": [0, 6, 0], "a2": [5, 7, 0]}, look="wz_dusk",
+    B(PLAZA, {"a0": [-5, 3, 0], "a1": [0, 2, 0], "a2": [5, 3, 0]}, look="wz_dusk",
       do=[hold("a0", "wand_A"), hold("a1", "wand_S"), hold("a2", "wand_B"), fc("a0", "determined"), fc("a1", "smile"),
           fc("a2", "determined"), pose("a0", CAST_UP, "w0", keep=True), pose("a1", CAST_UP, "w1", keep=True),
           pose("a2", CAST_UP, "w2", keep=True)],
-      props=[P("bolt_fire", -5.2, 8.6, 4.0, show="w0", path=[["w0", -5.2, 8.6, 0, 4.0, 70, 0.05], [0.9, -5.2, 8.6, 0, 4.0, 70, 0.8]]),
-             P("ice_burst", 0.0, 8.5, 5.0, show="w1", path=[["w1", 0, 8.5, 0, 5.0, 0, 0.2], [2.4, 0, 8.5, 30, 5.0, 0, 1.2]]),
-             P("bolt_zap", 5.2, 8.6, 4.0, show="w2", path=[["w2", 5.2, 8.6, 0, 4.0, 70, 0.05], [2.6, 5.2, 8.6, 0, 4.0, 70, 0.8]])],
+      props=[P("bolt_fire", -5.2, 4.6, 4.0, show="w0", path=[["w0", -5.2, 4.6, 0, 4.0, 70, 0.05], [0.9, -5.2, 4.6, 0, 4.0, 70, 0.8]]),
+             P("ice_burst", 0.0, 3.6, 6.2, show="w1", path=[["w1", 0, 3.6, 0, 6.2, 0, 0.2], [2.4, 0, 3.6, 30, 6.4, 0, 0.9]]),
+             P("bolt_zap", 5.2, 4.6, 4.0, show="w2", path=[["w2", 5.2, 4.6, 0, 4.0, 70, 0.05], [2.6, 5.2, 4.6, 0, 4.0, 70, 0.8]])],
       shots=[sh(0, ["a0", "a1", "a2"], "wide", "chest", 0, el=6, move="push", amount=0.15)],
       sfx=[["s_spell", "w0", 0.5], ["s_ice", "w1", 0.45], ["s_spell", "w2", 0.5]]),
     # 2 다섯 살 아이들이 각인의 탑에 모였다: 지팡이 벽 아래 줄 선 아이들, 돌단 앞 원로
@@ -224,7 +224,7 @@ BEATS = [
       sfx=[["s_chime", "w5", 0.25]]),
     # 3 수정 구슬이 마법과 등급을 정해 준다: 구슬 클로즈업 (은은한 푸른빛)
     B(TOWER, {}, props=[P("orb", *ORB), mk("orbf", 0, -6, 2.4, 2.4, 2.4)],
-      shots=[sh(0, "prop:orbf", 0.9, "chest", 0, world_az=True, el=6, move="push", amount=0.25)],
+      shots=[sh(0, "prop:orbf", 0.55, "chest", 0, world_az=True, el=8, move="push", amount=0.2)],
       fx=[spark(0.3, 0, -6, 3.5, n=3, area=1.0)]),
     # 4 등급에 맞는 지팡이가 벽에서 날아와 손에: 첫 아이(k2) 손으로 지팡이가 날아옴
     B(TOWER, {"k2": [0, -1.4, 180], "elder": [3.0, -3.2, 330]},
@@ -241,14 +241,14 @@ BEATS = [
       props=[P("orb", *ORB)],
       shots=[sh(0, "elder", "close", "chest", 10, el=2), sh("w1", "sera5", "medium", "chest", 0, el=4, follow=True)]),
     # 6 태어날 때부터 천재라고 불린 아이: 세라핀 얼굴
-    B(TOWER, kplace(extra={"sera5": [0, -1.4, 0]}),
-      do=[fc("sera5", "smug"), pose("sera5", {"head.nod": -8}, 0, keep=True)] + kfaces("awe"),
+    B(TOWER, {"sera5": [0, -1.4, 0]},
+      do=[fc("sera5", "smug"), pose("sera5", {"head.nod": -8}, 0, keep=True)],
       shots=[sh(0, "sera5", "close", "chest", 0, el=2, move="push", amount=0.15)]),
     # 7 구슬이 하얗게 타올랐다. S등급: 흰 불꽃, 위에 S
     B(TOWER, kplace(extra={"sera5": [0, -1.4, 180]}),
       do=[pose("sera5", REACH, 0, keep=True), fc("sera5", "awe", "w2")] + kfaces("shock", at="w2"),
       props=[P("orb", *ORB, hide="w1"), P("orb_white", *ORB, show="w1"),
-             P("glyph_S", 0, -6.2, 5.6, show="w3", path=[["w3", 0, -6.2, 0, 4.6, 0, 0.3], [3.4, 0, -6.2, 0, 5.6, 0, 1.0]])],
+             P("glyph_S", 0, -6.2, 6.2, show="w3", path=[["w3", 0, -6.2, 0, 5.0, 0, 0.4], [3.4, 0, -6.2, 0, 6.2, 0, 1.5]])],
       shots=[sh(0, ["sera5", "prop:orb"], "medium", "chest", 160, world_az=True, el=6, fov=65)],
       sfx=[["s_chime", "w1", 0.5], ["s_riser", 0.0, 0.3]],
       fx=[spark("w1", 0, -6, 3.5, n=10, area=2.5)]),
@@ -259,11 +259,11 @@ BEATS = [
       props=[P("orb_white", *ORB),
              P("frost_crown", 0, -1.6, 30, name="crownfall", hide="w4",
                path=[[0, 0.2, -2.0, 180, 30.0, 0, 1.0], ["w3", 0.2, -2.0, 180, 6.0, 0, 1.0], ["w4", 0.2, -2.0, 180, 2.6, 0, 1.0]]), mk("crownf", 0, -1.6, 0, 4, 9)],
-      shots=[sh(0, "prop:crownf", 1.0, "chest", 20, world_az=True, el=-10, fov=65)],
+      shots=[sh(0, "prop:crownf", 1.0, "chest", 135, world_az=True, el=-10, fov=65)],
       fx=[spark("w2", 0, -2, 7, n=8, area=2.0)],
       sfx=[["s_chime", "w0", 0.4], ["s_chime", "w4", 0.4]]),
     # 9 다음, 리안: 리안이 줄에서 나옴
-    B(TOWER, kplace(extra={"lian5": [5.5, 4.0, 200], "elder": [3.0, -3.2, 20]}),
+    B(TOWER, kplace(extra={"lian5": [5.5, 4.0, 200], "elder": [-3.5, -3.2, 340]}),
       do=[fc("elder", "neutral"), walk("lian5", 0.4, -1.2, "w1"), fc("lian5", "worried")] + kfaces("smug", at="w1"),
       props=[P("orb", *ORB)],
       shots=[sh(0, "lian5", "medium", "chest", 0, el=4, follow=True)],
@@ -278,17 +278,17 @@ BEATS = [
     B(TOWER, {"lian5": [0, -1.4, 180]},
       do=[fc("lian5", "shock"), pose("lian5", LOOK_UP, 0, keep=True)],
       props=[P("orb_grey", *ORB, name="orb"), P("glyph_F", 0, -6.2, 5.2, show=0.1,
-                                     path=[[0.1, 0, -6.2, 0, 4.6, 0, 0.3], [1.0, 0, -6.2, 0, 5.2, 0, 1.0]])],
-      shots=[sh(0, "prop:orb", 1.6, "chest", 0, world_az=True, el=10)],
+                                     path=[[0.1, 0, -6.2, 0, 4.6, 0, 0.4], [1.0, 0, -6.2, 0, 5.4, 0, 1.4]])],
+      shots=[sh(0, ["lian5", "prop:orb"], "medium", "chest", 160, world_az=True, el=8, fov=65)],
       sfx=[["ui_error", 0.1, 0.25]]),
     # 12 벽 맨 아래 먼지 구덩이에서 굴러 나온 건: 바닥을 굴러오는 나뭇가지
     B(TOWER, {"lian5": [0, -1.4, 160]},
       do=[fc("lian5", "worried"), pose("lian5", LOOK_DOWN, "w4", keep=True)],
       props=[P("orb_grey", *ORB),
              P("twig_wand", 10.0, -9.0, 0.1, name="rolltwig",
-               path=[[0, 10.0, -9.0, 130, 0.1, 0, 1.0], ["w5", 1.2, -1.8, 100, 0.1, 0, 1.0]]),
-             mk("floor", 3.5, -4.0, 0, 5, 2)],
-      shots=[sh(0, "prop:floor", 1.0, "ground", 20, world_az=True, el=18, fov=60)],
+               path=[[0, 6.0, -6.5, 130, 0.1, 0, 1.0], ["w4", 1.2, -1.8, 100, 0.1, 0, 1.0]]),
+             mk("floor", 2.6, -3.4, 0, 5, 2)],
+      shots=[sh(0, "prop:floor", 1.0, "ground", 80, world_az=True, el=25, fov=60)],
       fx=[["dust", "w1", dict(pos=[9.0, -8.0, 0.2], n=6)]],
       sfx=[["wood_knock", "w1", 0.3], ["wood_knock", "w3", 0.25]]),
     # 13 지팡이도 아닌 마른 나뭇가지였다: 리안이 집어 든 나뭇가지, 실망
@@ -303,8 +303,7 @@ BEATS = [
     B(TOWER, kplace(extra={"lian5": [0, -1.4, 0], "elder": [3.0, -3.2, 20]}),
       do=[hold("lian5", "twig_wand"), fc("lian5", "ashamed"), pose("lian5", SHAME, 0, keep=True)] + kfaces("laugh") +
          [pose(k, LAUGH, 0, keep=True) for k in ("k0", "k1", "k4")] + [fc("elder", "worried")],
-      props=[mk("laugh", 0, 0.5, 0, 8, 5)],
-      shots=[sh(0, "prop:laugh", 1.0, "chest", 210, world_az=True, el=20, fov=65, move="push", amount=0.1)],
+      shots=[sh(0, "lian5", "medium", "chest", -50, el=8, fov=60, move="push", amount=0.1)],
       sfx=[["s_drone", 0.0, 0.2]]),
     # 16 땔감 리안이라고 불렀다: 해 질 녘 광장, 수군거리는 어른들 사이를 걷는 리안
     B(PLAZA, {"lian5": [-9, 6, -90], "a0": [-4, 2, 0], "a1": [-6, 2.5, 0], "a2": [4, 10, 180], "a3": [7, 9.5, 180]}, look="wz_dusk",
@@ -316,13 +315,13 @@ BEATS = [
     B(YARD, {"lian5": [-3, 0, 180]}, look="wz_dusk",
       do=[hold("lian5", "twig_wand"), fc("lian5", "determined"), pose("lian5", CAST, "w5", keep=True), fc("lian5", "ashamed", "w7")],
       props=[P("smoke_puff", -3.3, -2.2, 3.0, show="w6", path=[["w6", -3.3, -2.2, 0, 3.0, 0, 0.4], [9, -3.3, -2.6, 0, 3.8, 0, 1.6]])],
-      shots=[sh(0, "lian5", "medium", "chest", 70, el=6)],
+      shots=[sh(0, "lian5", "medium", "chest", 30, el=6)],
       sfx=[["s_spell", "w5", 0.3], ["s_dark", "w6", 0.15]]),
     # 18 물 마법을 쓰면 낙엽이 떨어졌다 (열다섯 살 리안)
     B(YARD, {"lian": [-3, 0, 180]},
       do=[hold("lian", "twig_wand"), fc("lian", "grit"), pose("lian", CAST, "w1", keep=True), fc("lian", "wry", "w3")],
       props=[P("leaves_fall", -3.2, -2.4, 4.5, show="w2", path=[["w2", -3.2, -2.4, 0, 4.5, 0, 1.0], [9, -3.2, -2.4, 40, 0.5, 0, 1.0]])],
-      shots=[sh(0, "lian", "medium", "chest", -60, el=6)],
+      shots=[sh(0, "lian", "medium", "chest", -25, el=6)],
       sfx=[["s_spell", "w1", 0.3]]),
     # 19 십 년 동안 매일 밤 버려진 연습장에서 혼자 휘둘렀다 (달밤, 와이드)
     B(YARD, {"lian": [-2, 1, 200]},
@@ -342,8 +341,8 @@ BEATS = [
     B(YARD, {}, props=[P("twig_wand", 13.4, 0.6, 1.47, yaw=-150),
                        P("leaves_fall", 12.0, 1.0, 5.0, path=[[0, 12.0, 1.0, 0, 6.0, 0, 1.2], [9, 12.0, 1.0, 50, 1.5, 0, 1.2]]),
                        P("leaves_fall", 14.0, 3.0, 6.0, path=[[0, 14.0, 3.0, 0, 7.0, 0, 1.0], [9, 14.2, 3.2, -40, 1.6, 0, 1.0]]),
-                       mk("twig", 13.0, -0.1, 1.4, 3.0, 1.0)],
-      shots=[sh(0, "prop:twig", 0.8, "chest", 30, world_az=True, el=20, move="push", amount=0.2)],
+                       mk("twig", 13.7, 0.1, 1.45, 2.6, 1.0)],
+      shots=[sh(0, "prop:twig", 0.8, "chest", 30, world_az=True, el=35, move="push", amount=0.2)],
       sfx=[["s_chime", "w7", 0.2]]),
     # 23 열다섯 살이 된 해의 어느 밤, 달에 금이 갔다
     B(PLAZA, {"lian": [0, 8, 0]}, look="wz_doom",
@@ -356,7 +355,7 @@ BEATS = [
       do=[fc("lian", "fear"), fc("s0", "terror"), fc("s1", "fear"), fc("a1", "terror")] +
          [pose(k, LOOK_UP, 0, keep=True) for k in ("lian", "s0", "s1", "a1")],
       turkeys=[noc(BOSS[0], BOSS[1], "float", z_keys=[[0, 30], ["w5", 3]])],
-      props=[mk("sky", 0, -16, 13, 24, 24)],
+      props=[mk("sky", 0, -16, 2, 24, 24)],
       shots=[sh(0, "prop:sky", 1.0, "chest", 0, world_az=True, el=-2)],
       sfx=[["s_dark", 0.0, 0.7], ["s_drone", 1.0, 0.5]]),
     # 25 마법의 냄새가 나는구나 (가면 클로즈업)
@@ -384,8 +383,8 @@ BEATS = [
       props=bolts("bolt_fire", 0.1, 99, ["s0", "s3", "a1", "s6"]) + bolts("bolt_ice", 0.3, 99, ["s1", "s4", "a2", "s7"]) +
             bolts("bolt_zap", 0.5, 99, ["s2", "s5", "a0", "a3"]) +
             [P("bolt_ice", 0, 4, 3.4, name="serabolt", show=0.2,
-               path=[[0.2, 0, 4, 180, 3.4, 30, 0.05], [0.6, 0, 4, 180, 3.4, 30, 1.95]]), mk("all", 0, -4, 3, 20, 16)],
-      shots=[sh(0, "prop:all", 1.0, "chest", 15, world_az=True, el=12)],
+               path=[[0.2, 0, 4, 180, 3.4, 30, 0.05], [0.6, 0, 4, 180, 3.4, 30, 1.95]]), mk("all", 0, -8, 4, 14, 18)],
+      shots=[sh(0, "prop:all", 1.0, "chest", 35, world_az=True, el=8)],
       sfx=[["s_spell", 0.1, 0.5], ["s_spell", 0.4, 0.5], ["s_spell", 0.7, 0.5], ["s_boom", "w3", 0.5]]),
     # 29 그 빛들이 전부 놈의 손바닥으로 빨려 들어갔다
     B(PLAZA, {}, look="wz_doom", turkeys=[noc(BOSS[0], BOSS[1], "absorb", z=3)],
@@ -408,7 +407,7 @@ BEATS = [
       props=[P("bolt_ice", 0, -14, 10, name="back", show=0.0, hide="w1",
                path=[[0, 0, -14, 0, 10, -22, 0.1], ["w1", 0, -14, 0, 10, -22, 1.3]]),
              P("ice_burst", 0, 4.5, 2.5, show="w1", path=[["w1", 0, 4.5, 0, 2.5, 0, 0.3], [9, 0, 6, 40, 2.5, 0, 1.0]]),
-             mk("hit", 0, 6, 0, 8, 6)],
+             mk("hit", 0, 8, 0, 10, 6)],
       shots=[sh(0, "prop:hit", 1.0, "chest", 70, world_az=True, el=10)],
       sfx=[["s_ice", "w1", 0.7], ["bodyfall", "w3", 0.5]]),
     # 32 서리왕관이 두 동강 났다
@@ -434,7 +433,7 @@ BEATS = [
     B(PLAZA, {"lian": [0, 7, 180]}, look="wz_doom", turkeys=[noc(BOSS[0], BOSS[1], "grip", z=3)],
       do=[hold("lian", "twig_wand"), pose("lian", GUARD, 0, keep=True), fc("lian", "grit")],
       props=[mk("ots", 0, -6, 2, 14, 16)],
-      shots=[sh(0, "prop:ots", 1.0, "chest", 0, world_az=True, el=4, move="push", amount=0.15)]),
+      shots=[sh(0, "lian", "medium", "ground", 180, el=-12, fov=65, move="push", amount=0.15)]),
     # 36 나뭇가지의 껍질이 갈라졌다
     B(PLAZA, {"lian": [0, 7, 180]}, look="wz_doom", turkeys=[noc(BOSS[0], BOSS[1], "float", z=3)],
       do=[hold("lian", "twig_wand", 0, "w3"), hold("lian", "origin_wand", "w3"), pose("lian", CAST, 0, keep=True),
@@ -453,10 +452,11 @@ BEATS = [
     # 38 탑의 수정 구슬이 깨지고 하늘에 처음 보는 등급, 태초
     B(PLAZA, {"lian": [0, 7, 180]}, look="wz_doom",
       do=[hold("lian", "origin_wand"), pose("lian", LOOK_UP, "w6", keep=True), fc("lian", "awe")],
-      props=[P("orb_shards", -48, -50, 50, path=[[0, -48, -50, 0, 50, 0, 0.4], ["w4", -48, -50, 0, 50, 0, 2.5]], hide="w6"),
-             P("glyph_taecho", -20, -70, 60, show="w8", path=[["w8", -20, -70, 0, 60, 0, 0.3], [9, -20, -70, 0, 64, 0, 1.6]]),
-             mk("sky", -30, -60, 40, 70, 40)],
-      shots=[sh(0, "prop:sky", 1.0, "ground", 0, world_az=True, el=-8, move="pull", amount=0.2)],
+      props=[P("orb_white", -48, -50, 49, path=[[0, -48, -50, 0, 49, 0, 3.0]], hide="w5"),
+             P("orb_shards", -48, -50, 49, show="w5", path=[["w5", -48, -50, 0, 49, 0, 2.0], ["w7", -48, -50, 40, 49, 0, 6.0]], hide="w8"),
+             P("glyph_taecho", -42, -58, 66, show="w7", path=[["w7", -42, -58, 180, 64, 0, 0.6], [9, -42, -58, 180, 68, 0, 2.0]]),
+             mk("sky", -44, -55, 50, 34, 34)],
+      shots=[sh(0, "prop:sky", 1.0, "chest", 0, world_az=True, el=-4, move="pull", amount=0.15)],
       sfx=[["s_shatter", "w3", 0.6], ["s_riser", "w6", 0.5], ["s_boom", "w9", 0.4]]),
     # 39 쓰러진 사람들의 지팡이가 일제히 내 쪽으로 고개를 숙였다
     B(PLAZA, dict(crowd(), lian=[0, 7, 180]), look="wz_doom",
@@ -480,12 +480,11 @@ BEATS = [
     # 41 다 돌려줘: 금빛 빛줄기가 보스를 꿰뚫고 흩어짐
     B(PLAZA, {"lian": [0, 7, 180]}, look="wz_doom",
       do=[hold("lian", "origin_wand"), pose("lian", CAST, 0, keep=True), fc("lian", "grit")],
-      turkeys=[noc(BOSS[0], BOSS[1], "break", z=3, scale_keys=[["w1", 1.0], [9, 0.05]])],
-      props=[P("bolt_gold", 0, 5, 3.4, show="w0", hide="w1", path=[["w0", 0, 5, 180, 3.4, 22, 0.1], [0.7, 0, 5, 180, 3.4, 22, 1.25]]),
-             P("gold_burst", 0, -16, 12, show="w1", path=[["w1", 0, -16, 0, 12, 0, 0.5], [9, 0, -16, 60, 14, 0, 2.6]]),
-             mk("line", 0, -8, 3, 10, 20)],
-      shots=[sh(0, "prop:line", 1.0, "chest", 0, world_az=True, el=6)],
-      sfx=[["s_spell", "w0", 0.6], ["s_boom", "w1", 0.8], ["s_bloom", "w1", 0.5]]),
+      turkeys=[noc(BOSS[0], BOSS[1], "break", z=3, scale_keys=[[0.5, 1.0], [1.35, 0.05]])],
+      props=[P("bolt_gold", 0, 5.5, 3.6, show=0.05, path=[[0.05, 0, 5.5, 180, 3.6, 27, 0.1], [0.4, 0, 5.5, 180, 3.6, 27, 1.1]]),
+             P("gold_burst", 0, -16, 11, show=0.45, path=[[0.45, 0, -16, 0, 11, 0, 0.6], [1.4, 0, -16, 60, 12, 0, 2.8]])],
+      shots=[sh(0, "lian", "medium", "ground", 180, el=-10, fov=70)],
+      sfx=[["s_spell", 0.05, 0.6], ["s_boom", 0.45, 0.8], ["s_bloom", 0.5, 0.5]]),
     # 42 하늘의 금이 닫히고 꺼졌던 등불이 다시 켜졌다
     B(PLAZA, dict(crowd(["s0", "s1", "a1", "a2"]), lian=[0, 7, 0]), look="wz_night",
       do=[hold("lian", "origin_wand"), fc("lian", "calm_sad")] + [fc(k, "awe") for k in ("s0", "s1", "a1", "a2")] +

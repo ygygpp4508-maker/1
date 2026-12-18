@@ -248,11 +248,21 @@ def _building(m, rng, x0, x1, y, floors, fh, face, clock, name, banner):
         text(name, (cx, y + face * 3.1, H - 1.0 + 0 * fh), 2.2, "#2a4a8a",
              rot=(90, 0, 0 if face < 0 else 180)).location.y = y + face * 3.08
     if banner:
+        # 가로 현수막: 흰 천 + 빨간 테두리, 글자는 천 안에 (창문 위에 글자만 떠 있지 않게)
         bm = K.cloth_mat("hb_banner", "#fdfcf6")
-        bx = cx + W * 0.28
-        K.blob_box("hb_banner", (bx, y + face * 0.35, H * 0.55), (3.0, 0.12, H * 0.7), bm, round_=0.05, wobble=0.0, levels=0)
-        t = text("\n".join(banner), (bx, y + face * 0.45, H * 0.55), 1.7, "#c0392b", rot=(90, 0, 0 if face < 0 else 180))
-        t.data.space_line = 0.9
+        bw, bh = W * 0.3, fh * 0.78
+        bx, bz = cx + W * 0.28, fh * 2.5
+        K.blob_box("hb_bannerf", (bx, y + face * 1.1, bz), (bw + 0.8, 0.1, bh + 0.8), mat("hb_bannerr", "#c0392b", 0.6),
+                   round_=0.05, wobble=0.0, levels=0)
+        K.blob_box("hb_banner", (bx, y + face * 1.18, bz), (bw, 0.12, bh), bm, round_=0.05, wobble=0.0, levels=0)
+        for sx in (-1, 1):                                                       # 매단 끈
+            B2 = Batch("hb_bannerrope")
+            B2.box((bx + sx * (bw / 2 + 0.2), y + face * 1.1, bz + bh / 2 + 0.9), (0.12, 0.12, 1.6), m["dark"])
+            B2.build()
+        sz = min(bh * 0.36, bw / max(len(banner[0]), len(banner[1])) * 0.95)
+        t = text("\n".join(banner), (bx, y + face * 1.3, bz), sz, "#c0392b", rot=(90, 0, 0 if face < 0 else 180))
+        t.data.space_line = 1.05
+        t.data.align_y = "CENTER"
     return obs
 
 

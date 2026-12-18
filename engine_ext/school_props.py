@@ -85,30 +85,47 @@ def sketchbook(k):
     _adopt(k, f)
 
 
-def tug_rope(k):
-    """줄다리기 밧줄: 굵게 꼬인 밧줄 (x 방향 44 스터드) + 가운데 빨간 리본. 높이는 손 높이 (z 2.4)."""
+def _rope(k, bump):
+    """줄다리기 밧줄: 굵게 꼬인 밧줄 (x 방향 44 스터드) + 가운데 빨간 리본. 높이는 손 높이 (z 3.3).
+    bump: (x0, 높이, 폭) -> 거인 강태 손 쪽에서 밧줄이 부드럽게 올라감."""
     m = _m()
 
+    def zf(x):
+        z = 3.3
+        if bump:
+            x0, hh, w = bump
+            z += (hh - 3.3) * math.exp(-((x - x0) / w) ** 2)
+        return z
+
     def f():
-        n, L, r = 240, 44.0, 0.28
+        n, L, r = 300, 44.0, 0.28
         for strand in range(3):
             vs, fs = [], []
             sides = 8
             for i in range(n + 1):
                 x = -L / 2 + L * i / n
                 a = x * 1.6 + strand * 2.094
-                cy, cz = 0.13 * math.cos(a), 2.4 + 0.13 * math.sin(a) - 0.12 * (1 - (2 * x / L) ** 2) * 0
-                for s in range(sides):
-                    b = 2 * math.pi * s / sides
+                cy, cz = 0.13 * math.cos(a), zf(x) + 0.13 * math.sin(a)
+                for s_ in range(sides):
+                    b = 2 * math.pi * s_ / sides
                     vs.append((x, cy + r * 0.6 * math.cos(b), cz + r * 0.6 * math.sin(b)))
             for i in range(n):
-                for s in range(sides):
-                    s2 = (s + 1) % sides
-                    fs.append((i * sides + s, i * sides + s2, (i + 1) * sides + s2, (i + 1) * sides + s))
-            ob = K._mesh_ob("hb_rope%d" % strand, vs, fs, m["rope"])
-        K.blob_box("hb_ribbon", (0, 0, 2.0), (0.5, 0.12, 1.2), m["ribbon"], round_=0.04, wobble=0.05, levels=0)
-        K.blob_box("hb_ribbonk", (0, 0, 2.45), (0.6, 0.7, 0.5), m["ribbon"], round_=0.1, wobble=0.05, levels=0)
+                for s_ in range(sides):
+                    s2 = (s_ + 1) % sides
+                    fs.append((i * sides + s_, i * sides + s2, (i + 1) * sides + s2, (i + 1) * sides + s_))
+            K._mesh_ob("hb_rope%d" % strand, vs, fs, m["rope"])
+        z0 = zf(0)
+        K.blob_box("hb_ribbon", (0, 0, z0 - 0.4), (0.5, 0.12, 1.2), m["ribbon"], round_=0.04, wobble=0.05, levels=0)
+        K.blob_box("hb_ribbonk", (0, 0, z0 + 0.05), (0.6, 0.7, 0.5), m["ribbon"], round_=0.1, wobble=0.05, levels=0)
     _adopt(k, f)
+
+
+def tug_rope(k):
+    _rope(k, None)
+
+
+def tug_rope_kt(k):
+    _rope(k, (-3.4, 5.2, 2.4))
 
 
 def whistle_big(k):
@@ -125,22 +142,62 @@ def whistle_big(k):
 
 
 def soccer(k):
+    """흔히 아는 축구공: 흰 공 + 검은 오각형 12개 (깎은 정이십면체 배치, 오각형이 공 곡면을 따라 휨)."""
     m = _m()
 
     def f():
-        K.lathe("hb_ball", [(0, -0.6), (0.42, -0.42), (0.6, 0), (0.42, 0.42), (0, 0.6)], S.mat("hb_ballw", "#f6f6f2", 0.4),
-                16, loc=(0, 0, 0.6))
-        M = K.Merge("hb_ballp")
-        for i in range(6):
-            a = i * 1.05
-            M.pebble((0.55 * math.cos(a), 0.55 * math.sin(a), 0.6 + 0.1 * (i % 2)), 0.16, m["black"], squash=0.3, seed=i)
-        M.pebble((0, 0, 1.18), 0.16, m["black"], squash=0.3)
-        M.build()
+        R, cz = 0.6, 0.6
+        prof = [(R * math.sin(math.pi * i / 24), -R * math.cos(math.pi * i / 24)) for i in range(25)]
+        ball = K.lathe("hb_ball", prof, S.mat("hb_ballw", "#f7f7f3", 0.35), 40)
+        ball.location = (0, 0, cz)
+        try:
+            for poly in ball.data.polygons:
+                poly.use_smooth = True
+        except Exception:
+            pass
+        ph = (1 + 5 ** 0.5) / 2
+        dirs = []
+        for a in (-1, 1):
+            for b in (-1, 1):
+                dirs += [(0, a, b * ph), (a, b * ph, 0), (a * ph, 0, b)]
+        blk = S.mat("hb_ballk", "#16161a", 0.4)
+        for n_, d in enumerate(dirs):
+            L = math.sqrt(sum(c * c for c in d))
+            d = [c / L for c in d]
+            up = (0, 0, 1) if abs(d[2]) < 0.9 else (1, 0, 0)
+            u = [d[1] * up[2] - d[2] * up[1], d[2] * up[0] - d[0] * up[2], d[0] * up[1] - d[1] * up[0]]
+            Lu = math.sqrt(sum(c * c for c in u))
+            u = [c / Lu for c in u]
+            v = [d[1] * u[2] - d[2] * u[1], d[2] * u[0] - d[0] * u[2], d[0] * u[1] - d[1] * u[0]]
+            rr, rad = 0.23, R * 1.012
+            # 오각형을 고리 4겹 x 30칸으로 잘게 나눠 공 곡면에 붙임 (평평한 삼각형이 공 속으로 파묻히지 않게)
+            NR, NA = 4, 30
+            vs = []
+            for ring in range(NR + 1):
+                for q in range(NA if ring else 1):
+                    t = 2 * math.pi * q / NA
+                    # 오각형 경계까지의 거리 (꼭짓점 방향 rr, 변 가운데 rr*cos36)
+                    sec = (t % (2 * math.pi / 5)) - math.pi / 5
+                    edge = rr * math.cos(math.pi / 5) / math.cos(sec)
+                    rad_ = edge * ring / NR
+                    a_, b_ = rad_ * math.cos(t), rad_ * math.sin(t)
+                    p_ = [d[c] * R + u[c] * a_ + v[c] * b_ for c in range(3)]
+                    Lp = math.sqrt(sum(c * c for c in p_))
+                    vs.append(tuple(p_[c] / Lp * rad + (cz if c == 2 else 0) for c in range(3)))
+            fs = []
+            def idx(ring, q):
+                return 0 if ring == 0 else 1 + (ring - 1) * NA + q % NA
+            for q in range(NA):
+                fs.append((0, idx(1, q), idx(1, q + 1)))
+            for ring in range(1, NR):
+                for q in range(NA):
+                    fs.append((idx(ring, q), idx(ring + 1, q), idx(ring + 1, q + 1), idx(ring, q + 1)))
+            K._mesh_ob("hb_ballp%d" % n_, vs, fs, blk)
     _adopt(k, f)
 
 
-BUILDERS = {"lunch_tray": lunch_tray, "milk": milk, "sketchbook": sketchbook, "tug_rope": tug_rope,
+BUILDERS = {"lunch_tray": lunch_tray, "milk": milk, "sketchbook": sketchbook, "tug_rope": tug_rope, "tug_rope_kt": tug_rope_kt,
             "whistle_big": whistle_big, "soccer": soccer}
 SIZES = {"lunch_tray": dict(size=(2.2, 1.6, 0.6), hand=True), "milk": dict(size=(0.5, 0.5, 0.9)),
-         "sketchbook": dict(size=(1.6, 1.2, 0.2), hand=True), "tug_rope": dict(size=(44.0, 0.6, 2.8)),
+         "sketchbook": dict(size=(1.6, 1.2, 0.2), hand=True), "tug_rope": dict(size=(44.0, 0.6, 3.6)), "tug_rope_kt": dict(size=(44.0, 0.6, 5.8)),
          "whistle_big": dict(size=(3.6, 2.0, 2.0)), "soccer": dict(size=(1.2, 1.2, 1.2))}

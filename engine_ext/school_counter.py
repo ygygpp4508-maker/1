@@ -62,6 +62,55 @@ def _text(body, mat, offset=0.0, z=0.0):
     return ob
 
 
+_meshes = {}
+
+
+def _glyphs(body, key):
+    """앞 글자 메쉬 + 검정 테두리 메쉬. 테두리는 곡선 offset(한글에서 구멍·잘림이 생김) 대신
+    같은 글자를 둥글게 24 방향으로 조금씩 밀어 겹친 것 -> 어떤 글자도 고르고 깔끔한 테두리."""
+    import bmesh
+    if body not in _meshes:
+        tmp = _text(body, _mat(key))
+        dg = bpy.context.evaluated_depsgraph_get()
+        me = bpy.data.meshes.new_from_object(tmp.evaluated_get(dg))
+        bpy.data.objects.remove(tmp, do_unlink=True)
+        bm = bmesh.new()
+        src = bmesh.new()
+        src.from_mesh(me)
+        R = 0.065
+        for k in range(24):
+            a = 2 * math.pi * k / 24
+            tmpm = bpy.data.meshes.new("hbc_tmp")
+            src.to_mesh(tmpm)
+            for v in tmpm.vertices:
+                v.co.x += R * math.cos(a)
+                v.co.y += R * math.sin(a)
+            bm.from_mesh(tmpm)
+            bpy.data.meshes.remove(tmpm)
+        src.free()
+        bk = bpy.data.meshes.new("hbc_back")
+        bm.to_mesh(bk)
+        bm.free()
+        bk.materials.append(_mat("k"))
+        _meshes[body] = (me, bk)
+    me, bk = _meshes[body]
+    out = []
+    for mesh, mat in ((me, _mat(key)), (bk, _mat("k"))):
+        mm = mesh if mat.name == "hbc_k" else mesh.copy()
+        if mat.name != "hbc_k":
+            mm.materials.clear()
+            mm.materials.append(mat)
+        ob = bpy.data.objects.new("hbc_m", mm)
+        bpy.context.scene.collection.objects.link(ob)
+        ob.visible_shadow = False
+        try:
+            ob.visible_diffuse = ob.visible_glossy = False
+        except Exception:
+            pass
+        out.append(ob)
+    return out
+
+
 def _make(name, n, key):
     k = (name, n, key)
     if k in OBJ:
@@ -69,8 +118,7 @@ def _make(name, n, key):
     root = bpy.data.objects.new("hbc_%s_%d_%s" % (name, n, key), None)
     bpy.context.scene.collection.objects.link(root)
     body = "친구 %d명" % n
-    front = _text(body, _mat(key), 0.0, 0.0)
-    back = _text(body, _mat("k"), 0.075, 0.0)
+    front, back = _glyphs(body, key)
     front.parent = root
     back.parent = root
     front.location = (0, 0, 0.0)
@@ -126,6 +174,7 @@ def update(fr, t):
         dist = math.sqrt(dx * dx + dy * dy + (cam[2] - st.get("top", 6.0)) ** 2)
         size = max(0.32, min(2.4, 0.042 * dist)) * max(0.85, sc) ** 0.25      # 화면에서 늘 비슷한 크기
         z = st.get("top", 6.0) + 0.55 * size
+        z += max(0.0, st.get("top", 6.0) - cam[2]) * 0.14 * max(1.0, sc) ** 0.5     # 아래서 올려다보면 머리에 가리지 않게 더 위로
         yaw = math.atan2(dy, dx) - math.pi / 2          # 글자 앞면(-y)이 카메라를 향하게
         placed.append([dist, x + jx, y, z, size, yaw, root, objs])
     # 겹침 방지: 화면에서 겹치는 숫자는 먼 쪽을 위로 올린다

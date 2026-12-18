@@ -173,8 +173,8 @@ def gang_behind(x0, y0, n=6, yaw=0, faces=("sad", "worried", "kg_worry"), dx=2.6
     return crowd(pts, GANG, faces=faces, at=at, seed=0)
 
 
-KT_TEAM = [(-4.0 - 2.4 * k, 0.0, -90) for k in range(8)]       # 줄다리기: 강태네 (-x, +x 를 봄)
-MY_TEAM = [(4.0 + 2.4 * k, 0.0, 90) for k in range(8)]
+KT_TEAM = [(-4.0 - 2.4 * k, -1.0, -90) for k in range(8)]       # 줄다리기: 강태네 (-x, +x 를 봄)
+MY_TEAM = [(4.0 + 2.4 * k, -1.0, 90) for k in range(8)]
 YARD = [(-12, -4, 10), (-8, -9, -20), (9, -5, -10), (13, -10, 20), (-15, -14, 0), (15, -2, -30), (4, -14, 5),
         (-4, -16, 0)]
 
@@ -341,15 +341,15 @@ BEATS = [
       shots=[sh(0, "prop:field", 0.75, "high", 15, world_az=True, el=38, move="pull", amount=0.2)],
       sfx=[["s_riser", 0.0, 0.25]]),
     # 28 반 대항 줄다리기: 밧줄 양쪽 (거인 강태 + 30명 vs 민호 + 7명)
-    B("hb_field", {"kt": [-4.5, 0, -90], "minho": [4.5, 0, 90]}, fr={"kt": [30, "f"], "minho": [7, "g"]}, look="hb_noon",
+    B("hb_field", {"kt": [-4.5, -2.1, -90], "minho": [4.5, -1.05, 90]}, fr={"kt": [30, "f"], "minho": [7, "g"]}, look="hb_noon",
       do=[face("kt", "smug"), face("minho", "kg_determined")],
       extra=[crowd(KT_TEAM[1:7], GANG, faces=("worried", "sad")), crowd(MY_TEAM[1:5], ["hb_jiwoo", "hb_seojun", "hb_haneul", "hb_st3"],
                                                                         faces=("kg_determined",))],
-      props=[P("tug_rope", 0, 0)],
+      props=[P("tug_rope_kt", 0, 0)],
       shots=[sh(0, ["kt", "minho"], "medium", "high", 15, world_az=True, move="push", amount=0.2)]),
     # 29 강태: 꼬맹이들이 뭘 하겠다고. 그냥 끌고 와! (한 손으로 밧줄, 앙각)
-    B("hb_field", {"kt": [-4.5, 0, -90]}, fr={"kt": [30, "f"]}, look="hb_noon",
-      do=[pose("kt", ONE_HAND, 0, "kg_battlecry")], props=[P("tug_rope", 0, 0)],
+    B("hb_field", {"kt": [-4.5, -2.1, -90]}, fr={"kt": [30, "f"]}, look="hb_noon",
+      do=[pose("kt", ONE_HAND, 0, "kg_battlecry")], props=[P("tug_rope_kt", 0, 0)],
       extra=[crowd(KT_TEAM[1:4], GANG, faces=("worried",))],
       shots=[sh(0, "kt", "medium", "ground", -30)]),
     # 30 호루라기 (인서트 + 선생님)
@@ -359,29 +359,29 @@ BEATS = [
       shots=[sh(0, "prop:wh", 0.35, "chest", 0, world_az=True, move="push", amount=0.3), sh("w2", "teacher", "medium", "chest", 0)],
       sfx=[["s_whistle", 0.25, 0.5]]),
     # 31 밧줄 팽팽, 따까리 한 명이 손을 놓음
-    B("hb_field", {"kt": [-4.5, 0, -90], "lk": [-6.9, 0, -90]}, fr={"kt": [30, "f"]}, look="hb_noon",
+    B("hb_field", {"kt": [-4.5, -2.1, -90], "lk": [-6.9, -1.0, -90]}, fr={"kt": [30, "f"]}, look="hb_noon",
       do=[pose("kt", TUG, 0, "kg_grit"), pose("lk", TUG, 0, "worried"), pose("lk", LET_GO, "w5", "neutral")],
       extra=[crowd(KT_TEAM[2:6], GANG, faces=("kg_grit", "worried"), poses=(TUG,))],
-      props=[P("tug_rope", 0, 0, path=[[0, 0, 0, 0, 0], [0.6, 0.4, 0, 0, 0], [1.2, -0.3, 0, 0, 0], [1.8, 0.2, 0, 0, 0]])],
+      props=[P("tug_rope_kt", 0, 0, path=[[0, 0, 0, 0, 0], [0.6, 0.4, 0, 0, 0], [1.2, -0.3, 0, 0, 0], [1.8, 0.2, 0, 0, 0]])],
       shots=[sh(0, ["kt", "lk"], "wide", "chest", 20, world_az=True), sh("w5", "lk", "medium", "chest", 25, world_az=True)]),
     # 32 따까리: 나… 이제 너 친구 안 할래.
     B("hb_field", {"lk": [-6.9, 0, 0]}, look="hb_noon",
       do=[face("lk", "kg_determined"), face("lk", "happy", "w4")],
       shots=[sh(0, "lk", "close", "chest", 0, move="push", amount=0.2)]),
     # 33 강태가 10cm 줄었다
-    B("hb_field", {"kt": [-4.5, 0, -90]}, fr={"kt": [30, "f"]}, look="hb_noon",
+    B("hb_field", {"kt": [-4.5, -2.1, -90]}, fr={"kt": [30, "f"]}, look="hb_noon",
       do=[pose("kt", TUG, 0, "kg_grit"), face("kt", "shock", "w3")] + grow("kt", 29, "w2", "f", down=True),
-      props=[P("tug_rope", 0, 0)],
+      props=[P("tug_rope_kt", 0, 0)],
       shots=[sh(0, "kt", "medium", "chest", -20)]),
     # 34 그다음은 도미노였다: 따까리들이 줄줄이 손을 놓음
-    B("hb_field", {"g%d" % k: [KT_TEAM[k + 2][0], 0, -90] for k in range(6)}, look="hb_noon",
+    B("hb_field", {"g%d" % k: [KT_TEAM[k + 2][0], -1.0, -90] for k in range(6)}, look="hb_noon",
       do=[pose("g%d" % k, TUG, 0, "worried") for k in range(6)]
          + [pose("g%d" % k, LET_GO, 0.35 + 0.3 * k, "neutral") for k in range(6)],
-      props=[P("tug_rope", 0, 0), mk("row", -12, 0, 0, 16, 6)],
+      props=[P("tug_rope", 0, 0), mk("row", -12, -1.0, 0, 16, 6)],
       shots=[sh(0, "prop:row", 0.6, "chest", 30, world_az=True, move="push", amount=0.25)],
       sfx=[["cloth", 0.35 + 0.3 * k, 0.3] for k in range(6)]),
     # 35 25명, 15명, 5명: 운동장 한가운데서 쭉쭉 줄어드는 강태 (와이드)
-    B("hb_field", {"kt": [-4.5, 0, -90]}, fr={"kt": [29, "f"]}, look="hb_noon",
+    B("hb_field", {"kt": [-4.5, -2.1, -90]}, fr={"kt": [29, "f"]}, look="hb_noon",
       do=[pose("kt", TUG, 0, "shock")] + grow("kt", 25, "w0", "f", down=True) + grow("kt", 15, "w2", "f", down=True) + grow("kt", 5, "w4", "x", down=True),
       props=[P("tug_rope", 0, 0)],
       shots=[sh(0, "kt", "medium", "chest", 25, world_az=True, move="pull", amount=0.15)]),
@@ -399,15 +399,15 @@ BEATS = [
       do=[pose("minho", LOOK_DOWN, 0, "neutral"), pose("kt", LOOK_UP, 0, "terror")],
       shots=[sh(0, "kt", "medium", "high", 30, move="pull", amount=0.3)]),
     # 39 손을 놓은 아이들이 우리 쪽 밧줄을 잡았다 (7 -> 20)
-    B("hb_field", {"minho": [4.5, 0, 90]}, fr={"minho": [7, "g"]}, look="hb_noon",
+    B("hb_field", {"minho": [4.5, -1.3, 90]}, fr={"minho": [7, "g"]}, look="hb_noon",
       do=[pose("minho", TUG, 0, "kg_determined")] + grow("minho", 12, "w2") + grow("minho", 20, "w5"),
       extra=[crowd(MY_TEAM[1:8], ["hb_jiwoo", "hb_seojun", "hb_haneul"] + GANG, faces=("kg_cheer", "joy"), poses=(TUG,))],
       props=[P("tug_rope", 0, 0)],
       shots=[sh(0, "minho", "wide", "chest", 40, world_az=True)]),
     # 40 영차 한 번. 끝 (밧줄 끝 작은 강태가 모래밭으로 데굴)
-    B("hb_field", {"kt": [-4.5, 0, -90], "minho": [4.5, 0, 90]}, fr={"kt": [0, "x"], "minho": [20, "g"]},
+    B("hb_field", {"kt": [-4.5, -0.5, -90], "minho": [4.5, -1.6, 90]}, fr={"kt": [0, "x"], "minho": [20, "g"]},
       tall={"kt": 0.3}, look="hb_noon",
-      do=[pose("minho", TUG_HARD, "w1", "kg_battlecry"), dict(who="kt", do="slide", to=[2, 0], at="w1"),
+      do=[pose("minho", TUG_HARD, "w1", "kg_battlecry"), dict(who="kt", do="slide", to=[2, -0.5], at="w1"),
           dict(who="kt", do="fall", at="w3"), face("kt", "dizzy", "w3")],
       props=[P("tug_rope", 0, 0, path=[[0, 0, 0, 0, 0], ["w1", 0, 0, 0, 0], ["w3", 6, 0, 0, 0]])],
       shots=[sh(0, ["kt", "minho"], "wide", "chest", 0, world_az=True)],
@@ -446,7 +446,7 @@ assert len(BEATS) == len(LINES), (len(BEATS), len(LINES))
 MUSIC_DIR = "/mnt/project-files/2편_눈물이_보석이_되는_세상/music/"
 # (시작 초, 곡 파일, 곡 안의 시작 초)
 # 코르소 2026-12-18: 배경음악은 한 곡만. 8편: 학교 코미디 + 참교육 사이다라 신나는 곡 (40초 곡을 1.5초 크로스페이드로 이어 반복)
-MUSIC = [(None, "3_신나는_upbeat.mp3", 0.0)] * 5
+MUSIC = [(None, "6_코믹_comic.mp3", 0.0)] * 5   # 코르소: 3번이 우울하게 들림 -> 밝은 코믹 곡. 잔잔·슬픔 곡은 쓰지 않음
 MUSIC_AT_LINE = None
 
 

@@ -30,23 +30,60 @@ def font(name, size):
     return ImageFont.truetype(os.path.join(ctx["fonts"], name), size)
 
 
+DANGLE = {"한", "내", "나", "안", "이", "그", "저", "반", "우리", "다", "좀", "너", "네", "두", "세", "첫", "이제", "진짜",
+          "제일", "꽉", "더", "못", "잘", "쪽", "날", "뭘", "그냥", "같이", "대"}
+BOUND = ("명", "번", "쪽", "개", "살", "센티", "자리")
+
+
+@lru_cache(maxsize=4096)
+def _px(line):
+    """width in px of a subtitle line at full size (92 px Black Han Sans + outline)."""
+    try:
+        return font("BlackHanSans-Regular.ttf", 92).getlength(line) + 2 * SUB_SW
+    except Exception:
+        return len(line) * 80
+
+
 def chunks(text, maxc=13):
-    """Split a caption into short chunks (one line each) at word boundaries, keeping quotes with their words."""
-    out, cur = [], ""
+    """Split a caption into short one-line chunks at word boundaries. Picks the split with the best score:
+    lines near maxc, prefer breaking after , . ? !, never end a line on a word that leans on the next one
+    (한 / 명, 내 / 쪽, 안 / 그러면) or start a line with a counter word (명, 번)."""
     text = text.replace('"', "").replace("\u201c", "").replace("\u201d", "")
-    for w in text.split():
-        if cur and len(cur) + 1 + len(w) > maxc:
-            out.append(cur)
-            cur = w
-        else:
-            cur = (cur + " " + w).strip()
-    if cur:
-        out.append(cur)
-    # never leave a 1-3 char orphan at the end
-    if len(out) > 1 and len(out[-1]) <= 3:
-        last = out.pop()
-        out[-1] += " " + last
-    return out
+    ws = text.split()
+    n = len(ws)
+    INF = 1e9
+
+    def cost(a, b, last):
+        line = " ".join(ws[a:b])
+        L = len(line)
+        if (L > maxc + 3 or _px(line) > 960) and b - a > 1:
+            return INF
+        c = max(0, L - maxc) * 6 + (0 if last else (maxc - L) ** 2 * 0.15)
+        if last and L <= 3 and a > 0:
+            c += 40
+        if not last:
+            end = ws[b - 1]
+            if end[-1] in ",.?!…":
+                c -= 6
+            if end.rstrip(",.?!…") in DANGLE:
+                c += 30
+            if ws[b].startswith(BOUND):
+                c += 30
+        return c
+
+    best = [INF] * (n + 1)
+    prev = [0] * (n + 1)
+    best[0] = 0
+    for b in range(1, n + 1):
+        for a in range(max(0, b - 8), b):
+            c = best[a] + cost(a, b, b == n)
+            if c < best[b]:
+                best[b], prev[b] = c, a
+    out, b = [], n
+    while b > 0:
+        out.append(" ".join(ws[prev[b]:b]))
+        b = prev[b]
+    return out[::-1]
 
 
 def timeline(subs):

@@ -18,6 +18,7 @@ from PIL import Image, ImageChops, ImageDraw, ImageFont
 W, H, FPS = 1080, 1920, 24
 BAND = 0                           # no title band (user: subtitles only, full 9:16 picture)
 SUB_Y = int(H * 0.72)              # subtitle centre
+SUB_SW = 6                         # subtitle outline width (px at 1080 wide): thin, even, no shadow
 GREEN = (120, 255, 90)
 NOTE = {}                          # (이번 영상엔 수첩 카드 없음)
 PLUS = {}
@@ -68,24 +69,28 @@ def timeline(subs):
 
 @lru_cache(maxsize=256)
 def outlined(text, size, fill, sw):
-    """Text with a SOLID round black outline: the glyph mask stamped around a disc of radius sw (no gaps at
-    joins, unlike PIL's stroke), plus a soft drop shadow. -> RGBA image."""
-    f = font("BlackHanSans-Regular.ttf", size)
+    """Text with a clean, even, round black outline and NO drop shadow.
+    Drawn at 4x and dilated with a true disc (cv2 ellipse kernel), then downsampled with LANCZOS, so the
+    outline edge is smooth and anti-aliased (no lumpy/stair-stepped rim, no blob filling the gaps between
+    letters, no smeared shadow under the text). sw = outline width in px at final size. -> RGBA image."""
+    import cv2
+    import numpy as np
+    S = 4
+    f = font("BlackHanSans-Regular.ttf", size * S)
     l, t, r, b = f.getbbox(text)
-    pad = sw + 12
+    pad = (sw + 4) * S
     w, h = r - l + 2 * pad, b - t + 2 * pad
+    w += (-w) % S
+    h += (-h) % S
     m = Image.new("L", (w, h), 0)
     ImageDraw.Draw(m).text((pad - l, pad - t), text, font=f, fill=255)
-    o = m.copy()
-    import math
-    for k in range(48):
-        for rr in (sw, sw * 0.66, sw * 0.33):
-            dx, dy = int(round(rr * math.cos(k * math.pi / 24))), int(round(rr * math.sin(k * math.pi / 24)))
-            o = ImageChops.lighter(o, ImageChops.offset(m, dx, dy))
-    sh = ImageChops.offset(o, 0, 6).point(lambda v: v * 0.45)
-    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-    im.paste((0, 0, 0, 255), (0, 0), sh.point(lambda v: int(v)))
-    im.paste((0, 0, 0, 255), (0, 0), o)
+    k = 2 * sw * S + 1
+    o = cv2.dilate(np.asarray(m), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k)))
+    o = Image.fromarray(o)
+    m = m.resize((w // S, h // S), Image.LANCZOS)
+    o = o.resize((w // S, h // S), Image.LANCZOS)
+    im = Image.new("RGBA", m.size, (0, 0, 0, 0))
+    im.paste((10, 10, 14, 255), (0, 0), o)
     im.paste(fill + (255,), (0, 0), m)
     return im
 
@@ -150,7 +155,7 @@ def frame(n):
         if t0 <= t < t1:
             pop = ease((t - t0) / 0.12)
             size = 92 if pop >= 1 else int(92 * (0.9 + 0.1 * pop)) // 2 * 2
-            stroke_text(im, (W // 2, SUB_Y), txt, size, (255, 255, 255), 10)
+            stroke_text(im, (W // 2, SUB_Y), txt, size, (255, 255, 255), SUB_SW)
             break
     return im.convert("RGB").tobytes()
 

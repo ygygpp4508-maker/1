@@ -65,3 +65,11 @@ if "ng_elev" not in t:
 ''' + anchor, 1)
     open(PS, "w", encoding="utf8").write(t)
     print("plan_story: ng_elev")
+
+# 9편: 공포용 차가운 색보정 프리셋 (grade.py --grade ng_cold)
+GP = os.path.join(eng, "bounce", "tools", "grade.py")
+t = open(GP, encoding="utf8").read()
+if "ng_cold" not in t:
+    t = t.replace("PRESETS = {\n", 'PRESETS = {\n    "ng_cold": dict(clarity=0.3, clarity_sigma=0.022, contrast=0.28, black=0.015, gamma=0.96, vibrance=0.12,\n                    sat=0.9, warm=-0.02, shadow_cool=0.05, green_damp=0.3, green_warm=0.0),  # ng_cold\n', 1)
+    open(GP, "w", encoding="utf8").write(t)
+    print("grade: ng_cold")

@@ -7,7 +7,7 @@ import sand_kit as K
 import sets_school as SS
 from sets import Batch, plane, cutaway, emit_mat
 
-X0, X1, Y0, Y1, HT = -16.0, 16.0, -10.0, 8.0, 10.5
+X0, X1, Y0, Y1, HT = -16.0, 16.0, -10.0, 8.0, 14.0
 
 
 def shelf(B, m, rng, x0, x1, y, face=1, h=8.4, rows=5, yaw_axis="x"):
@@ -44,7 +44,7 @@ def build(rng, lk):
     # 왼쪽 벽: 창 두 개 + 아래 낮은 책장
     xw = X0 - 0.3
     B.box((xw, 0, 1.4), (0.6, Y1 - Y0, 2.8), m["wall2"])
-    B.box((xw, 0, HT - 1.0), (0.6, Y1 - Y0, 2.0), m["wall2"])
+    B.box((xw, 0, (8.3 + HT) / 2), (0.6, Y1 - Y0, HT - 8.3), m["wall2"])
     for y in (-4.5, 3.5):
         B.box((xw, y, 5.8), (0.1, 6.0, 5.0), m["glass_in"])
         B.box((xw + 0.2, y, 5.8), (0.2, 0.2, 5.0), m["trim"])
@@ -98,4 +98,4 @@ def build(rng, lk):
     C.box((0, 0, HT + 0.2), (X1 - X0 + 40, Y1 - Y0 + 40, 0.4), H.mat("hb_ceil", "#f3f1ea", 0.85))
     H.ceiling_lights(C, m, X0, X1, -6, 6, HT, 8.0)
     cutaway(C.build(), (0, 0, HT), (0, 0, -1))
-    SS.area_light((0, -1.0, HT - 0.6), (26.0, 14.0), 1300.0, "#fff3e2", shadow=True)
+    SS.area_light((0, -1.0, HT - 0.6), (26.0, 14.0), 2200.0, "#fff3e2", shadow=True)

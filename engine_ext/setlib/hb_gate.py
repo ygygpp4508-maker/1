@@ -11,17 +11,17 @@ from sets import Batch, plane
 
 def build(rng, lk):
     m = H.mats()
-    plane("hb_g_yard", -200, -46, 200, -0.4, 0.0, m["pave"])
+    plane("hb_g_yard", -200, -58, 200, -0.4, 0.0, m["pave"])
     plane("hb_g_side", -200, 0.4, 200, 9.0, 0.02, m["pave_red"])
     plane("hb_g_road", -400, 9.0, 400, 60.0, -0.05, m["asphalt"])
-    plane("hb_g_far", -600, -600, 600, -46, -0.02, m["grass"])
+    plane("hb_g_far", -600, -600, 600, -58, -0.02, m["grass"])
     B = Batch("hb_g")
     # 교문 기둥 (화강암 마감 + 위 덮개) + 이름판
     for sx in (-1, 1):
-        B.box((sx * 7.5, 0, 3.0), (2.2, 2.2, 6.0), m["granite"])
-        B.box((sx * 7.5, 0, 6.15), (2.6, 2.6, 0.3), m["conc"])
+        B.box((sx * 7.5, 0, 4.5), (2.4, 2.4, 9.0), m["granite"])
+        B.box((sx * 7.5, 0, 9.15), (2.8, 2.8, 0.3), m["conc"])
         B.box((sx * 7.5, 0, 0.25), (2.6, 2.6, 0.5), m["conc2"])
-    B.box((-7.5, 1.12, 3.4), (1.4, 0.06, 4.6), H.mat("hb_plate", "#f6f1e4", 0.4))
+    B.box((-7.5, 1.22, 4.6), (1.5, 0.06, 6.0), H.mat("hb_plate", "#f6f1e4", 0.4))
     # 미닫이 철문 (오른쪽으로 열려 담 앞에 겹쳐 있음)
     for k in range(2):
         gx = 13.0 + k * 0.0
@@ -91,11 +91,11 @@ def build(rng, lk):
     H.cyl(B, (-12, 8.0, 0), 0.1, 6.0, m["steel"])
     B.box((-12, 8.0, 6.4), (2.4, 0.1, 1.2), H.mat("hb_signbg", "#2a64c8", 0.4))
     H.build(B, 0.04)
-    H.text("한빛중학교", (-7.5, 1.17, 3.4), 0.95, "#1f2a44", rot=(90, 0, 180)).data.body = "한\n빛\n중\n학\n교"
+    H.text("한빛중학교", (-7.5, 1.27, 4.6), 1.1, "#1f2a44", rot=(90, 0, 180)).data.body = "한\n빛\n중\n학\n교"
     H.text("학교 앞 천천히", (-12, 8.06, 6.4), 0.62, "#ffffff", rot=(90, 0, 180))
     # 본관 + 뒤 배경
-    H.building(m, rng, -70, 70, -48.0, floors=4, face=1, banner=("꿈이 자라는", "한빛중학교"))
+    H.building(m, rng, -70, 70, -60.0, floors=4, face=1, banner=("꿈이 자라는", "한빛중학교"), scale=1.7)
     F = Batch("hb_g_far")
-    H.sky_city(F, m, rng, y=-150)
+    H.sky_city(F, m, rng, y=-190)
     F.build()
     H.mountains(rng)

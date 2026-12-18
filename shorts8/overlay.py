@@ -124,7 +124,8 @@ def page(lines, t_in, alpha):
 
 
 def top_caption(im, t):
-    """위쪽 작은 문장 자막 (참고 영상의 이중 자막 구조): 지금 줄 전체를 작게 두세 줄로."""
+    """위쪽 작은 자막: 코르소 요청으로 쓰지 않는다 (8편부터 영구 삭제)."""
+    return
     for s in ctx["subs"]:
         if s["t0"] <= t <= s["t1"] + 0.35:
             for k, ln in enumerate(chunks(s["text"], 20)[:3]):

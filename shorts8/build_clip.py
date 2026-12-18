@@ -259,7 +259,7 @@ BEATS = [
     # 14 강태 머리 위 숫자는 가끔 회색으로 깜빡였다
     B("hb_hall", {"kt": [4, 1, 0]}, fr={"kt": [30, "f"]},
       do=[face("kt", "smug")],
-      shots=[sh(0, "kt", "close", "chest", 0, world_az=True, move="push", amount=0.2)],
+      shots=[sh(0, "kt", "medium", "chest", 0, world_az=True, move="push", amount=0.15)],
       sfx=[["ui_scratch", "w3", 0.3]]),
     # 15 급식실 구석, 나 말고도 혼자인 애 (민호: 구석 테이블, 지우: 큰 테이블 끝)
     B("hb_cafe", {"minho": [11.0, 5.2, 0], "jiwoo": [5.7, 1.0, 0]}, fr={"minho": [0, "g"], "jiwoo": [0, "g"]},
@@ -274,12 +274,12 @@ BEATS = [
       do=[hold("minho", "lunch_tray", 0), dict(who="minho", do="walk", to=[8.8, 0.4], at=0), face("minho", "happy", "w3"),
           dict(who="jiwoo", do="sit", on="c5", at=0), face("jiwoo", "shock", "w4")],
       props=[P("lunch_tray", 5.7, 2.1, 2.7, name="t2", scale=0.75)],
-      shots=[sh(0, "minho", "medium", "high", 25, world_az=True, follow=True), sh("w4", ["minho", "jiwoo"], "medium", "chest", 0, world_az=True, el=18)]),
+      shots=[sh(0, "minho", "medium", "high", 25, world_az=True, follow=True), sh("w4", ["minho", "jiwoo"], "medium", "chest", 30, world_az=True, el=18)]),
     # 17 지우: …응.
     B("hb_cafe", {"jiwoo": [5.7, 1.0, 0], "minho": [8.8, 0.4, 70]}, fr={"minho": [0, "g"], "jiwoo": [0, "g"]},
       do=[dict(who="jiwoo", do="sit", on="c5", at=0), face("jiwoo", "blushing", "w1"), dict(who="jiwoo", do="nod", at="w1")],
       props=[P("lunch_tray", 5.7, 2.1, 2.7, name="t2", scale=0.75)],
-      shots=[sh(0, ["jiwoo", "minho"], "medium", "chest", 0, world_az=True, el=16, move="push", amount=0.15)]),
+      shots=[sh(0, ["jiwoo", "minho"], "medium", "chest", 15, world_az=True, el=16, move="push", amount=0.1)]),
     # 18 뿅! 친구 1명
     B("hb_cafe", {"minho": [7.5, 1.0, 0], "jiwoo": [5.7, 1.0, 0]}, fr={"minho": [0, "g"], "jiwoo": [0, "g"]},
       do=[dict(who="minho", do="sit", on="c6", at=0), dict(who="jiwoo", do="sit", on="c5", at=0), face("minho", "joy", "w4"),
@@ -298,7 +298,7 @@ BEATS = [
       do=[pose("minho", KICK, "w3", "grin"), face("haneul", "shock", "w4"), face("haneul", "joy", "w6")]
          + grow("minho", 3, "w6") + grow("haneul", 1, "w6"),
       props=[P("soccer", 4.5, 2.0, path=[[0, -4, -4.5, 0, 0], ["w3", 4.5, 2.0, 0, 0], ["w5", -4.4, -5.2, 0, 0]], name="ball")],
-      shots=[sh(0, ["haneul", "minho"], "medium", "high", 20, world_az=True, move="push", amount=0.2)],
+      shots=[sh(0, ["haneul", "minho"], "wide", "high", -25, world_az=True, fov=55)],
       sfx=[["punch_light", "w3", 0.3]], look="hb_morning"),
     # 21 하나씩 진짜 친구가 됐다 (노을 등굣길, 넷이 함께 걸으며 숫자 3 -> 7)
     B("hb_gate", {"minho": [-1.5, -12, 0], "jiwoo": [1.0, -12.6, 0], "seojun": [-4, -13, 0], "haneul": [3.5, -13.2, 0]},

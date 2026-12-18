@@ -6,7 +6,7 @@ import sand_kit as K
 import sets_school as SS
 from sets import Batch, plane, cutaway, emit_mat
 
-X0, X1, Y0, Y1, HT = -18.0, 18.0, -12.0, 9.0, 11.0
+X0, X1, Y0, Y1, HT = -18.0, 18.0, -12.0, 9.0, 14.5
 
 
 def table(B, m, x, y, L, chairs=True, rng=None, trays=0):
@@ -54,7 +54,7 @@ def build(rng, lk):
     # 왼쪽 벽 (큰 창 3개) - 카메라 쪽이 아니므로 보임
     yW = X0 - 0.3
     B.box((yW, (Y0 + Y1) / 2, 1.6), (0.6, Y1 - Y0, 3.2), m["low"])
-    B.box((yW, (Y0 + Y1) / 2, HT - 1.2), (0.6, Y1 - Y0, 2.4), m["wall"])
+    B.box((yW, (Y0 + Y1) / 2, (8.6 + HT) / 2), (0.6, Y1 - Y0, HT - 8.6), m["wall"])
     for k, y in enumerate((-8.0, -1.0, 6.0)):
         B.box((yW, y, 6.0), (0.1, 6.0, 5.2), m["glass_in"])
         B.box((yW + 0.2, y, 6.0), (0.2, 0.2, 5.2), m["trim"])
@@ -84,6 +84,6 @@ def build(rng, lk):
     H.ceiling_lights(C, m, X0, X1, -6, 6, HT, 9.0)
     H.ceiling_lights(C, m, X0, X1, 0, 10, HT, 9.0)
     cutaway(C.build(), (0, 0, HT), (0, 0, -1))
-    SS.area_light((0, -1.0, HT - 0.6), (30.0, 16.0), 2000.0, "#fff6ea", shadow=True)
+    SS.area_light((0, -1.0, HT - 0.6), (30.0, 16.0), 3200.0, "#fff6ea", shadow=True)
     S_ = __import__("sets")
     S_.point((-14, 0, 6), "#fff2da", 300.0, 2.0)

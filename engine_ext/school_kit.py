@@ -177,7 +177,19 @@ def window(B, m, x, y, z, w, h, face=1, bars=2, frame="#e9edf1", sill=True, glas
         B.box((x, y + face * 0.35, z - h / 2 - 0.12), (w + 0.5, 0.7, 0.2), m["conc"])
 
 
-def building(m, rng, x0, x1, y, floors=4, fh=11.0, face=1, clock=True, name="한빛중학교", banner=None):
+def building(m, rng, x0, x1, y, floors=4, fh=11.0, face=1, clock=True, name="한빛중학교", banner=None, scale=1.0):
+    before = set(bpy.data.objects)
+    obs = _building(m, rng, x0, x1, y, floors, fh, face, clock, name, banner)
+    if scale != 1.0:                       # 건물 전체를 앞면 가운데 바닥 기준으로 키움 (8편: 3미터 일진보다 건물이 충분히 커 보이게)
+        piv = Vector(((x0 + x1) / 2, y, 0.0))
+        for ob in set(bpy.data.objects) - before:
+            if ob.parent is None:
+                ob.location = piv + (ob.location - piv) * scale
+                ob.scale = ob.scale * scale
+    return obs
+
+
+def _building(m, rng, x0, x1, y, floors, fh, face, clock, name, banner):
     """4층 학교 본관 (앞면 y, face 방향). 층마다 창 줄, 층 사이 띠, 가운데 계단탑 + 시계 + 교표, 옥상 난간."""
     B = Batch("hb_build")
     W = x1 - x0

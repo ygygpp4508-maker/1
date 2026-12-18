@@ -11,12 +11,12 @@ import sets_school as SS
 from sets import Batch, plane, cutaway, emit_mat
 
 
-X0, X1, Y0, Y1, HT = -46.0, 46.0, -6.0, 6.0, 11.0
+X0, X1, Y0, Y1, HT = -46.0, 46.0, -6.0, 6.0, 15.0
 
 
 def build(rng, lk):
     m = H.mats()
-    plane("hb_h_floor", X0 - 40, Y0 - 20, X1 + 40, Y1 + 20, 0.0, m["floor"])
+    plane("hb_h_floor", X0 - 60, Y0 - 20, X1 + 60, Y1 + 110, 0.0, m["floor"])
     B = Batch("hb_h_back")
     yb = Y0
     B.box((0, yb - 0.3, 1.7), (X1 - X0, 0.6, 3.4), m["low2"])                       # 아래 칠 (징두리)
@@ -53,7 +53,7 @@ def build(rng, lk):
             n += 1
         B.box(((xa + xb) / 2, yb + 0.75, 6.4), (xb - xa, 1.3, 0.12), m["steel"])
     # 게시판 (코르크 + 액자 + 포스터) 두 개
-    for (bx, bw) in ((-34.0 + 0 * 1, 0.0), (34.0, 9.0)):
+    for (bx, bw) in ((-34.0 + 0 * 1, 0.0), (39.5, 9.0)):
         if not bw:
             continue
         B.box((bx, yb + 0.12, 5.4), (bw + 0.4, 0.2, 4.4), m["wood_dk"])
@@ -96,7 +96,7 @@ def build(rng, lk):
     F = Batch("hb_h_front")
     yf = Y1 + 0.3
     F.box((0, yf, 1.6), (X1 - X0 + 40, 0.6, 3.2), m["wall"])
-    F.box((0, yf, HT - 1.0), (X1 - X0 + 40, 0.6, 2.0), m["wall"])
+    F.box((0, yf, (8.1 + HT) / 2), (X1 - X0 + 40, 0.6, HT - 8.1), m["wall"])
     x = X0 - 20
     while x < X1 + 20:
         F.box((x, yf, 5.6), (1.0, 0.6, 5.0), m["wall"])
@@ -110,11 +110,11 @@ def build(rng, lk):
             pass
     # 천장 + 형광등 (카메라가 천장 위로 올라가면 숨김)
     C = Batch("hb_h_ceil")
-    C.box((0, 0, HT + 0.2), (X1 - X0 + 60, Y1 - Y0 + 30, 0.4), H.mat("hb_ceil", "#f3f1ea", 0.85))
+    C.box((0, 50.0, HT + 0.2), (X1 - X0 + 120, Y1 - Y0 + 130, 0.4), H.mat("hb_ceil", "#f3f1ea", 0.85))
     H.ceiling_lights(C, m, X0, X1, Y0, Y1, HT)
     cutaway(C.build(shadows=True), (0, 0, HT), (0, 0, -1))
     for x in (-30, -10, 10, 30):
-        SS.area_light((x, 0, HT - 0.6), (14.0, 8.0), 650.0, "#fff8ec", shadow=True)
+        SS.area_light((x, 0, HT - 0.6), (14.0, 8.0), 1100.0, "#fff8ec", shadow=True)
     # 양 끝 막는 벽 (복도 끝 창)
     E = Batch("hb_h_end")
     for sx_ in (-1, 1):

@@ -134,7 +134,7 @@ def update(fr, t):
     done = []
     for p in placed:
         dist, x, y, z, size, yaw, root, objs = p
-        for _ in range(4):
+        for _ in range(8):
             hit = False
             for q in done:
                 dq = q[0]

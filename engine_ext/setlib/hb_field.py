@@ -106,7 +106,7 @@ def build(rng, lk):
     F = Batch("hb_f_fence")
     H.fence(F, m, -110, 110, 68)
     H.build(F, 0.03)
-    H.building(m, rng, -80, 80, -58.0, floors=4, face=1, banner=("한빛 체육대회", "다 함께 힘차게"))
+    H.building(m, rng, -80, 80, -66.0, floors=4, face=1, banner=("한빛 체육대회", "다 함께 힘차게"), scale=1.6)
     G = Batch("hb_f_far")
     H.sky_city(G, m, rng, y=-170)
     H.sky_city(G, m, rng, y=170, face=-1)

@@ -7,13 +7,13 @@ tts: 읽을 문장, cap: 화면 자막(없으면 tts). tag: 감정 (줄 앞 쉼�
 TITLE = ("키가 친구 수만큼 자라는 학교에서,", "나는 무릎 높이였다")
 
 LINES = [
-    dict(spk="narr", tag="mysterious", tts="우리 학교에선, 친구 한 명이 생길 때마다 키가 10센티씩 자란다.",
+    dict(spk="narr", tag="mysterious", tts="우리 학교에선, 친구 한 명이 생길 때마다 키가 십 센티씩 자란다.",
          cap="우리 학교에선, 친구 한 명이 생길 때마다 키가 10cm씩 자란다."),
     dict(spk="narr", tag="calm", tts="친구가 많으면 크고, 혼자면 작다. 그게 이 학교의 서열이다."),
     dict(spk="narr", tag="pause ominous", tts="그리고 이 학교에서 제일 큰 놈은, 일진 강태다."),
     dict(spk="kangtae", tag="smug", tts="야, 길 막지 마. 밟힌다?"),
     dict(spk="narr", tag="serious", tts="강태 옆엔 언제나, 따까리 서른 명이 붙어 다녔다."),
-    dict(spk="narr", tag="calm", tts="내 이름은 민호. 오늘 전학 왔다. 친구는, 0명.", cap="내 이름은 민호. 오늘 전학 왔다. 친구는, 0명."),
+    dict(spk="narr", tag="calm", tts="내 이름은 민호. 오늘 전학 왔다. 친구는, 영 명.", cap="내 이름은 민호. 오늘 전학 왔다. 친구는, 0명."),
     dict(spk="kangtae", tag="smug", tts="뭐야, 이 꼬맹이는? 신발에 붙은 줄 알았네."),
     dict(spk="gang", tag="shouting", tts="하하하!"),
     dict(spk="narr", tag="pause dark", tts="그날부터, 지옥이 시작됐다."),
@@ -26,7 +26,7 @@ LINES = [
     dict(spk="narr", tag="softly", tts="혼자 점심을 먹던 날, 급식실 구석에, 나 말고도 혼자인 애가 있었다."),
     dict(spk="minho", tag="softly", tts="너도 혼자 먹어? 같이 먹을래?"),
     dict(spk="jiwoo", tag="pause softly", tts="응.", cap="…응."),
-    dict(spk="narr", tag="amazed", tts="그 순간, 몸이 뿅 하고 자랐다. 친구, 1명.", cap="그 순간, 몸이 \"뿅\" 하고 자랐다. 친구, 1명."),
+    dict(spk="narr", tag="amazed", tts="그 순간, 몸이 뿅 하고 자랐다. 친구, 한 명.", cap="그 순간, 몸이 \"뿅\" 하고 자랐다. 친구, 1명."),
     dict(spk="narr", tag="warmly", tts="다음 날은, 도서실에서 만화 그리던 준서,"),
     dict(spk="narr", tag="warmly", tts="그다음엔, 옥상에서 혼자 공 차던 하늘이."),
     dict(spk="narr", tag="warmly", tts="우리는 하나씩, 진짜 친구가 됐다."),
@@ -41,7 +41,7 @@ LINES = [
     dict(spk="narr", tag="pause tense", tts="호루라기가 울렸다."),
     dict(spk="narr", tag="tense", tts="밧줄이 팽팽해진 순간, 따까리 한 명이 손을 놓았다."),
     dict(spk="lackey", tag="pause determined", tts="나, 이제 너 친구 안 할래.", cap="나… 이제 너 친구 안 할래."),
-    dict(spk="narr", tag="amazed", tts="그러자, 강태가 10센티 줄었다.", cap="그러자, 강태가 10cm 줄었다."),
+    dict(spk="narr", tag="amazed", tts="그러자, 강태가 십 센티 줄었다.", cap="그러자, 강태가 10cm 줄었다."),
     dict(spk="narr", tag="pause excited", tts="그다음은, 도미노였다."),
     dict(spk="narr", tag="intense", tts="스물다섯 명, 열다섯 명, 다섯 명.", cap="25명, 15명, 5명."),
     dict(spk="kangtae", tag="shouting", tts="야! 너네 다 돌아와! 내 친구잖아!"),

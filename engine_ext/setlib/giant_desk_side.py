@@ -19,7 +19,7 @@ def build(rng, lk):
     bpy.context.scene.collection.objects.link(piv)
     keep = ("sd_hg", "sd_minivillage")
     for ob in set(bpy.data.objects) - before:
-        if ob.name.startswith(keep) and ob.parent is None:
+        if ob is not piv and ob.name.startswith(keep) and ob.parent is None:
             ob.parent = piv
             if ob.name.startswith("sd_hgfall"):     # 눕히면 모래가 더 이상 흐르지 않음
                 ob.hide_render = True

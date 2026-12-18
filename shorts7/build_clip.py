@@ -243,7 +243,7 @@ BEATS = [
       shots=[sh(0, "prop:hg", 0.75, "chest", 25, roll=0.25, move="orbit")],
       sfx=[["s_riser", 0.0, 0.3]]),
     # 22 거인: 숙제 시간 끝! 다시 뒤집자! (거대한 손이 집어 듦)
-    B("giant_desk", {}, props=[mk("hg", 0, 0, 0, 50, 62), P("giant_head", 0, -120, -6, scale=1.8, name="head"),
+    B("giant_desk", {}, props=[mk("hg", 0, 0, 0, 50, 62), P("giant_head", -42, -110, -6, scale=1.8, name="head"),
                                P("giant_hand", 34, 10, 110, name="hand", path=[[0, 40, 10, 0, 110], ["w2", 22, 6, 0, 30]])],
       shots=[sh(0, ["prop:hg", "prop:head"], 0.8, "chest", 0), sh("w2", ["prop:hg", "prop:hand"], 0.8, "chest", 20)],
       sfx=[["whoosh", "w2", 0.4], ["metal_heavy", "w3", 0.4]]),
@@ -319,15 +319,15 @@ BEATS = [
       sfx=[["s_bell", "w2", 0.5]], look="sand_night_top"),
     # 35 거인 아이의 손이 공중에서 멈췄다
     B("giant_desk", {}, props=[P("giant_hand", 24, 0, 40, name="hand"), mk("hg", 0, 0, 0, 50, 62)],
-      shots=[sh(0, ["prop:hand", "prop:hg"], 0.8, "chest", -25, move="push")],
+      shots=[sh(0, ["prop:hand", "prop:hg"], 0.55, "chest", -35, move="push", amount=0.2)],
       sfx=[["s_tick", "w2", 0.4]]),
     # 36 거인: 어… 이 안에 사람이 살아?
-    B("giant_desk", {}, props=[P("giant_head_wow", 0, -110, -6, scale=1.8, name="head"), mk("hg", 0, 0, 0, 50, 62)],
+    B("giant_desk", {}, props=[P("giant_head_wow", -42, -110, -6, scale=1.8, name="head"), mk("hg", 0, 0, 0, 50, 62)],
       shots=[sh(0, ["prop:head", "prop:hg"], 0.8, "chest", 0, move="push", amount=0.2)]),
     # 37 조심스럽게 내려놓았다, 옆으로 눕혀서
     B("giant_desk_side", {}, props=[mk("hg", 0, 0, 0, 70, 50), P("giant_hand", 30, 0, 50, name="hand",
                                                               path=[[0, 30, 0, 0, 50], ["w5", 44, 0, 0, 90]])],
-      shots=[sh(0, "prop:hg", 0.7, "high", 30, move="orbit")],
+      shots=[sh(0, "prop:hg", 0.45, "high", 30, move="orbit")],
       sfx=[["wood_knock", "w4", 0.5]]),
     # 38 뒤집힘날은 영원히 사라졌다: 끈 풀고 나와 서로 안음
     B("sand_village", {"doyun": [-2, 4, 20], "seah": [2, 4, -20], "grandma": [0, 0, 0]},
@@ -352,7 +352,7 @@ BEATS = [
       shots=[sh(0, ["v1", "v2", "v3"], "wide", "chest", 0, world_az=True)], look="sand_dawn"),
     # 42 다음 날 아침, 처음 보는 게 떠올랐다: 거인이 모래시계를 창가로
     B("giant_desk_side", {}, props=[mk("hg", 0, 0, 0, 70, 50)],
-      shots=[sh(0, "prop:hg", 0.6, "chest", -30, move="orbit")], look="sand_dawn"),
+      shots=[sh(0, "prop:hg", 0.42, "high", -30, move="orbit")], look="giant_room"),
     # 43 그건 진짜 해였다: 메인 샷, 크레인 업 와이드 (금빛 마을)
     B("sand_village", {"doyun": [0, 6, 180]},
       do=[pose("doyun", LOOK_UP, 0, "kg_stunned")],

@@ -243,7 +243,7 @@ def glass_carving(k):
         for ob in L.build(shadows=False):
             ob.rotation_euler = (0, 0, math.radians(180))
         # 모래 반죽으로 덮였던 자국 (반쯤 벗겨진 덩어리)
-        for i, (x, z, s) in enumerate(((-4.5, 6.6, 1.1), (4.8, 5.8, 0.9), (-3.0, 2.2, 1.3))):
+        for i, (x, z, s) in enumerate(((-6.6, 7.9, 0.8), (6.4, 2.0, 0.9), (-5.8, 0.9, 0.7))):
             K.blob_box("sd_paste", (x, 0.08, z), (s * 2.0, 0.12, s * 1.1), m["paste"], round_=0.05, wobble=0.08, seed=i)
     _adopt(k, f)
 
@@ -344,7 +344,11 @@ def giant_hand(k):
     m = _m()
 
     def f():
-        K.blob_box("sd_ghand", (0, 0, 15), (26, 24, 30), m["skin"], round_=9.0, wobble=0.4, levels=1)
+        K.blob_box("sd_ghand", (0, 0, 19), (26, 22, 22), m["skin"], round_=8.0, wobble=0.4, levels=1)
+        for i, x in enumerate((-9.0, -3.0, 3.0, 9.0)):          # 손가락 네 개 (살짝 굽힘)
+            K.blob_box("sd_gfinger", (x, 1.0 + abs(x) * 0.1, 6.5 + abs(x) * 0.25), (5.6, 19, 12 - abs(x) * 0.3),
+                       m["skin"], round_=2.6, wobble=0.15, levels=1, seed=i)
+        K.blob_box("sd_gthumb", (15.0, 4.0, 15.0), (7, 9, 15), m["skin"], round_=3.2, wobble=0.2, levels=1)
         sl = K.cloth_mat("sd_pj0", "#5b7fc8", "#4e70b6")
         K.lathe("sd_gsleeve", [(16.5, 28), (17.5, 30), (17.0, 70), (16.0, 80)], sl, 48, wobble=0.6)
         K.lathe("sd_gcuff", [(17.2, 28), (18.2, 29), (18.2, 33), (17.2, 34)], K.cloth_mat("sd_pj1", "#eef2fa", "#dfe6f2"),

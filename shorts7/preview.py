@@ -37,6 +37,7 @@ for j, (n, p, i) in enumerate(items):
     # overlay.frame reads <clip>/frames/%04d.png: point it at this preview frame
     t = (n - 1) / FPS
     im = Image.open(p).convert("RGB").resize((O.W, O.H), Image.LANCZOS).convert("RGBA")
+    O.top_caption(im, t)
     for t0, t1, txt, _ in O.ctx["ev"]:
         if t0 <= t < t1:
             O.stroke_text(im, (O.W // 2, O.SUB_Y), txt, 92, (255, 255, 255), O.SUB_SW)

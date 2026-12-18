@@ -123,6 +123,15 @@ def page(lines, t_in, alpha):
     return im
 
 
+def top_caption(im, t):
+    """위쪽 작은 문장 자막 (참고 영상의 이중 자막 구조): 지금 줄 전체를 작게 두세 줄로."""
+    for s in ctx["subs"]:
+        if s["t0"] <= t <= s["t1"] + 0.35:
+            for k, ln in enumerate(chunks(s["text"], 20)[:3]):
+                stroke_text(im, (W // 2, int(H * 0.17) + k * 62), ln, 46, (255, 248, 230), 4)
+            return
+
+
 def frame(n):
     t = (n - 1) / FPS
     src = os.path.join(ctx["clip"], "frames", "%04d.png" % n)
@@ -150,10 +159,7 @@ def frame(n):
                 size = int(110 + 40 * ease(k * 4) - 20 * k) // 4 * 4
                 y = int(H * 0.47 - 120 * k)
                 stroke_text(im, (W // 2 + 180, y), "+1cm", size, (255, 80, 80), 10)
-    # 위쪽 작은 문장 자막 (참고 영상의 이중 자막 구조): 지금 줄 전체를 작게 두 줄로
-    if line is not None and line["t0"] <= t <= line["t1"] + 0.35:
-        for k, ln in enumerate(chunks(line["text"], 20)[:3]):
-            stroke_text(im, (W // 2, int(H * 0.17) + k * 62), ln, 46, (255, 248, 230), 4)
+    top_caption(im, t)
     # subtitles
     for t0, t1, txt, _ in ctx["ev"]:
         if t0 <= t < t1:

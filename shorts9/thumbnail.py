@@ -24,8 +24,8 @@ def make(src, out):
     im.alpha_composite(shade)
     O.stroke_text(im, (540, 200), "밤에 이름이 불려도", 96, (235, 235, 240), 9)
     O.stroke_text(im, (540, 360), "대답하면 사라진다", 116, (235, 40, 40), 10)
-    O.stroke_text(im, (540, 1650), "문 밖에서 엄마가", 100, (255, 255, 255), 8)
-    O.stroke_text(im, (540, 1800), "내 이름을 불렀다", 108, (235, 40, 40), 9)
+    O.stroke_text(im, (540, 1650), "문 밖에도, 방 안에도", 96, (255, 255, 255), 8)
+    O.stroke_text(im, (540, 1800), "엄마가 있었다", 116, (235, 40, 40), 9)
     im.convert("RGB").save(out, quality=95)
 
 

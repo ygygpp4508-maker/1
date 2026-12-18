@@ -14,7 +14,7 @@ fi
 cp "$REPO/engine_ext/env/blender_shim.py" /tmp/bvenv/
 printf '#!/bin/sh\nexec /tmp/bvenv/bin/python /tmp/bvenv/blender_shim.py "$@"\n' > /usr/local/bin/blender; chmod +x /usr/local/bin/blender
 # 2) 엔진 + 9편 에셋 + 폰트
-mkdir -p /home/user && [ -d /home/user/eng ] || tar xzf "$REPO/render_pack/9/eng.tgz" -C /home/user
+mkdir -p /home/user && [ -d /home/user/eng ] || tar xzf "$REPO/render_pack/9/${PACK:-eng.tgz}" -C /home/user
 [ -d /tmp/fonts ] || tar xzf "$REPO/render_pack/9/fonts.tgz" -C /tmp
 # 3) 렌더 (코어 4개당 2줄)
 N=$(nproc); J=$(( N / 2 )); [ $J -lt 1 ] && J=1

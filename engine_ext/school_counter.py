@@ -106,6 +106,7 @@ def update(fr, t):
         for o in [root] + objs:
             o.hide_render = True
     cam = fr["cam"]["pos"]
+    placed = []
     for name in NAMES:
         st = fr["actors"].get(name)
         if not st or "fr" not in st or not st.get("vis", True):
@@ -126,7 +127,30 @@ def update(fr, t):
         size = max(0.32, min(2.4, 0.042 * dist)) * max(0.85, sc) ** 0.25      # 화면에서 늘 비슷한 크기
         z = st.get("top", 6.0) + 0.55 * size
         yaw = math.atan2(dy, dx) - math.pi / 2          # 글자 앞면(-y)이 카메라를 향하게
-        root.location = (x + jx, y, z)
+        placed.append([dist, x + jx, y, z, size, yaw, root, objs])
+    # 겹침 방지: 화면에서 겹치는 숫자는 먼 쪽을 위로 올린다
+    placed.sort(key=lambda p: p[0])
+    cx, cy, cz = cam
+    done = []
+    for p in placed:
+        dist, x, y, z, size, yaw, root, objs = p
+        for _ in range(4):
+            hit = False
+            for q in done:
+                dq = q[0]
+                rx, ry = math.cos(yaw), math.sin(yaw)     # 화면 가로 방향
+                u1 = ((x - cx) * rx + (y - cy) * ry) / max(dist, 0.1)
+                u2 = ((q[1] - cx) * rx + (q[2] - cy) * ry) / max(dq, 0.1)
+                v1, v2 = (z - cz) / max(dist, 0.1), (q[3] - cz) / max(dq, 0.1)
+                w = 1.9 * (size / max(dist, 0.1) + q[4] / max(dq, 0.1))
+                h = 0.55 * (size / max(dist, 0.1) + q[4] / max(dq, 0.1))
+                if abs(u1 - u2) < w and abs(v1 - v2) < h:
+                    z = cz + (v2 + 1.05 * h) * dist
+                    hit = True
+            if not hit:
+                break
+        done.append((dist, x, y, z, size))
+        root.location = (x, y, z)
         root.rotation_euler = (0, 0, yaw)
         root.scale = (size,) * 3
         for o in [root] + objs:

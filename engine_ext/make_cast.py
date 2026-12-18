@@ -76,6 +76,9 @@ def paint_body(parts, spec):
         k = kingdom_color(part, p, n, spec)
         if k is not None:
             return k
+        k = school_color(part, p, n, spec)
+        if k is not None:
+            return k
         k = cyber_color(part, p, n, spec)
         if k is not None:
             return k
@@ -328,7 +331,9 @@ from cyber_cast import CYBER_CAST, cyber_color, holo_tint  # noqa: E402  (6편 �
 
 from sand_cast import SAND_CAST  # noqa: E402  (7편 모래시계 마을)
 
-ALL = dict(CAST, **KINGDOM_CAST, **CYBER_CAST, **SAND_CAST)
+from school_cast import SCHOOL_CAST, school_color  # noqa: E402  (8편 한빛중학교)
+
+ALL = dict(CAST, **KINGDOM_CAST, **CYBER_CAST, **SAND_CAST, **SCHOOL_CAST)
 
 if __name__ == "__main__":
     eng = sys.argv[1]
@@ -337,6 +342,8 @@ if __name__ == "__main__":
         only = list(KINGDOM_CAST)
     if only == ["cyber"]:
         only = list(CYBER_CAST)
+    if only == ["school"]:
+        only = list(SCHOOL_CAST)
     if only == ["sand"]:
         only = list(SAND_CAST)
     for n in only:

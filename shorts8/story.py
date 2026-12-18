@@ -1,0 +1,57 @@
+# -*- coding: utf-8 -*-
+"""8편 (3D): 키가 친구 수만큼 자라는 학교에서, 나는 무릎 높이였다.
+
+spk: narr(민호 내레이션) / minho / kangtae(일진 강태) / jiwoo / gang(따까리들) / lackey(손 놓는 따까리)
+tts: 읽을 문장, cap: 화면 자막(없으면 tts). tag: 감정 (줄 앞 쉼과 음량)
+"""
+TITLE = ("키가 친구 수만큼 자라는 학교에서,", "나는 무릎 높이였다")
+
+LINES = [
+    dict(spk="narr", tag="mysterious", tts="우리 학교에선, 친구 한 명이 생길 때마다 키가 10센티씩 자란다.",
+         cap="우리 학교에선, 친구 한 명이 생길 때마다 키가 10cm씩 자란다."),
+    dict(spk="narr", tag="calm", tts="친구가 많으면 크고, 혼자면 작다. 그게 이 학교의 서열이다."),
+    dict(spk="narr", tag="pause ominous", tts="그리고 이 학교에서 제일 큰 놈은, 일진 강태다."),
+    dict(spk="kangtae", tag="smug", tts="야, 길 막지 마. 밟힌다?"),
+    dict(spk="narr", tag="serious", tts="강태 옆엔 언제나, 따까리 서른 명이 붙어 다녔다."),
+    dict(spk="narr", tag="calm", tts="내 이름은 민호. 오늘 전학 왔다. 친구는, 0명.", cap="내 이름은 민호. 오늘 전학 왔다. 친구는, 0명."),
+    dict(spk="kangtae", tag="smug", tts="뭐야, 이 꼬맹이는? 신발에 붙은 줄 알았네."),
+    dict(spk="gang", tag="shouting", tts="하하하!"),
+    dict(spk="narr", tag="pause dark", tts="그날부터, 지옥이 시작됐다."),
+    dict(spk="narr", tag="dark", tts="매점 줄에선 발에 밟혔고,"),
+    dict(spk="narr", tag="dark", tts="쉬는 시간엔, 사물함 꼭대기에 올려졌다."),
+    dict(spk="kangtae", tag="smug", tts="내 친구 안 할 거면, 거기서 살아라."),
+    dict(spk="narr", tag="serious", tts="강태는 그렇게 친구를 늘렸다. 겁을 줘서."),
+    dict(spk="narr", tag="pause mysterious", tts="그런데, 이상한 게 있었다."),
+    dict(spk="narr", tag="mysterious", tts="강태 머리 위 숫자는, 가끔 회색으로 깜빡였다."),
+    dict(spk="narr", tag="softly", tts="혼자 점심을 먹던 날, 급식실 구석에, 나 말고도 혼자인 애가 있었다."),
+    dict(spk="minho", tag="softly", tts="너도 혼자 먹어? 같이 먹을래?"),
+    dict(spk="jiwoo", tag="pause softly", tts="응.", cap="…응."),
+    dict(spk="narr", tag="amazed", tts="그 순간, 몸이 뿅 하고 자랐다. 친구, 1명.", cap="그 순간, 몸이 \"뿅\" 하고 자랐다. 친구, 1명."),
+    dict(spk="narr", tag="warmly", tts="다음 날은, 도서실에서 만화 그리던 준서,"),
+    dict(spk="narr", tag="warmly", tts="그다음엔, 옥상에서 혼자 공 차던 하늘이."),
+    dict(spk="narr", tag="warmly", tts="우리는 하나씩, 진짜 친구가 됐다."),
+    dict(spk="narr", tag="confident", tts="내 숫자는 작았지만, 한 번도 깜빡이지 않았다."),
+    dict(spk="kangtae", tag="smug", tts="야, 꼬맹이. 요즘 좀 컸다?"),
+    dict(spk="kangtae", tag="intense", tts="네 친구들, 다 내 쪽으로 데려와. 안 그러면, 다 밟아 버린다."),
+    dict(spk="minho", tag="pause determined", tts="친구는, 겁줘서 만드는 게 아니야."),
+    dict(spk="narr", tag="tense", tts="강태가 웃었다. 체육대회 날, 전교생 앞에서 보자고."),
+    dict(spk="narr", tag="excited", tts="체육대회 날. 하늘은 맑았고, 운동장은 꽉 찼다."),
+    dict(spk="narr", tag="tense", tts="마지막 종목은 반 대항 줄다리기. 강태네 반 대, 우리 반."),
+    dict(spk="kangtae", tag="shouting", tts="꼬맹이들이 뭘 하겠다고. 그냥 끌고 와!"),
+    dict(spk="narr", tag="pause tense", tts="호루라기가 울렸다."),
+    dict(spk="narr", tag="tense", tts="밧줄이 팽팽해진 순간, 따까리 한 명이 손을 놓았다."),
+    dict(spk="lackey", tag="pause determined", tts="나, 이제 너 친구 안 할래.", cap="나… 이제 너 친구 안 할래."),
+    dict(spk="narr", tag="amazed", tts="그러자, 강태가 10센티 줄었다.", cap="그러자, 강태가 10cm 줄었다."),
+    dict(spk="narr", tag="pause excited", tts="그다음은, 도미노였다."),
+    dict(spk="narr", tag="intense", tts="스물다섯 명, 열다섯 명, 다섯 명.", cap="25명, 15명, 5명."),
+    dict(spk="kangtae", tag="shouting", tts="야! 너네 다 돌아와! 내 친구잖아!"),
+    dict(spk="narr", tag="tense", tts="마지막 한 명까지 손을 놓자,"),
+    dict(spk="narr", tag="pause amazed slowly", tts="강태는, 내 무릎보다도 작아져 있었다."),
+    dict(spk="narr", tag="warmly", tts="그리고 손을 놓은 아이들이, 하나둘 우리 쪽 밧줄을 잡았다."),
+    dict(spk="narr", tag="excited", tts="영차 한 번. 줄다리기는, 그걸로 끝났다."),
+    dict(spk="kangtae", tag="crying", tts="이, 이럴 리가 없어. 쟤네는 다 내 친구였는데.", cap="이… 이럴 리가 없어. 쟤네는 다 내 친구였는데."),
+    dict(spk="minho", tag="pause calm", tts="아니. 다 네가 무서웠던 거야. 친구가 아니라."),
+    dict(spk="narr", tag="calm", tts="강태는 그날 처음으로, 혼자 점심을 먹었다. 급식실 구석, 내가 앉던 그 자리에서."),
+    dict(spk="narr", tag="pause emotional slowly",
+         tts="이 학교에선 친구가 많으면 키가 큰다. 하지만 진짜 큰 사람은, 숫자가 깜빡이지 않는 사람이다."),
+]

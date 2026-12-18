@@ -1,0 +1,3 @@
+{"use": "Korean middle school gate and front yard, morning arrival, walking to school (8편)",
+ "look": "hb_morning", "surface": "concrete", "ambience": null, "stage": [-6, -14, 6, 8],
+ "regions": [[[-900, -900, 900, 900], "concrete"]], "lanes": [[-30, 4, 30, 4]], "spots": [[-4, 4, 200], [4, 4, 160]]}

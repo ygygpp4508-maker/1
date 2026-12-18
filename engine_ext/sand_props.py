@@ -335,6 +335,11 @@ def giant_head(face):
             fp.location = (0, 28.3, 28)
             hair = K.blob_box("sd_ghair", (0, -4, 56), (64, 58, 16), K.cloth_mat("sd_ghairm", "#5a3a22", "#4a2e1a"),
                               round_=7.0, wobble=2.0, levels=1)
+            # 몸: 목 + 잠옷 상체 + 어깨 (머리만 둥둥 떠 보이지 않게, 책상 너머로 몸이 이어짐)
+            pj = K.cloth_mat("sd_pj0", "#5b7fc8", "#4e70b6")
+            K.lathe("sd_gneck", [(9.0, -6), (9.5, 0), (9.0, 4)], m["skin"], 32)
+            K.blob_box("sd_gtorso", (0, -6, -46), (104, 40, 84), pj, round_=15.0, wobble=0.5, levels=1)
+            K.lathe("sd_gcollar", [(10.5, -6.5), (13.5, -4.5), (12.5, -2.5)], K.cloth_mat("sd_pj1", "#eef2fa", "#dfe6f2"), 32)
         _adopt(k, f)
     return b
 
@@ -350,7 +355,16 @@ def giant_hand(k):
                        m["skin"], round_=2.6, wobble=0.15, levels=1, seed=i)
         K.blob_box("sd_gthumb", (15.0, 4.0, 15.0), (7, 9, 15), m["skin"], round_=3.2, wobble=0.2, levels=1)
         sl = K.cloth_mat("sd_pj0", "#5b7fc8", "#4e70b6")
-        K.lathe("sd_gsleeve", [(16.5, 28), (17.5, 30), (17.0, 70), (16.0, 80)], sl, 48, wobble=0.6)
+        # 팔: 손목에서 어깨 쪽(뒤 위, 거인 몸이 있는 -y 쪽)으로 길게 뻗어 화면 밖까지 이어짐 (잘린 팔 X)
+        arm = K.lathe("sd_gsleeve", [(16.5, 0), (17.5, 2), (18.5, 60), (20.0, 140), (21.5, 230), (22.0, 340)], sl, 48,
+                      wobble=0.6)
+        arm.location = (0, 0, 28)
+        arm.rotation_euler = (math.radians(55), 0, 0)
+        for i in range(6):                                   # 소매 주름 (밋밋한 원통 방지)
+            fold = K.lathe("sd_gfold", [(17.6 + i * 0.5, 0), (18.6 + i * 0.5, 2.5), (17.6 + i * 0.5, 5)], sl, 48,
+                           wobble=0.3)
+            fold.rotation_euler = (math.radians(55), 0, 0)
+            fold.location = (0, -math.sin(math.radians(55)) * (20 + i * 30), 28 + math.cos(math.radians(55)) * (20 + i * 30))
         K.lathe("sd_gcuff", [(17.2, 28), (18.2, 29), (18.2, 33), (17.2, 34)], K.cloth_mat("sd_pj1", "#eef2fa", "#dfe6f2"),
                 48)
     _adopt(k, f)

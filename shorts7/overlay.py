@@ -159,7 +159,7 @@ def frame(n):
                 size = int(110 + 40 * ease(k * 4) - 20 * k) // 4 * 4
                 y = int(H * 0.47 - 120 * k)
                 stroke_text(im, (W // 2 + 180, y), "+1cm", size, (255, 80, 80), 10)
-    top_caption(im, t)
+    # top_caption(im, t)  # 코르소: 자막은 하나만 (2026-12-18)
     # subtitles
     for t0, t1, txt, _ in ctx["ev"]:
         if t0 <= t < t1:

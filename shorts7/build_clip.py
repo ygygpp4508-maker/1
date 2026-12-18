@@ -243,7 +243,7 @@ BEATS = [
       shots=[sh(0, "prop:hg", 0.75, "chest", 25, roll=0.25, move="orbit")],
       sfx=[["s_riser", 0.0, 0.3]]),
     # 22 거인: 숙제 시간 끝! 다시 뒤집자! (거대한 손이 집어 듦)
-    B("giant_desk", {}, props=[mk("hg", 0, 0, 0, 50, 62), P("giant_head", -42, -110, -6, scale=1.8, name="head"),
+    B("giant_desk", {}, props=[mk("hg", 0, 0, 0, 50, 62), P("giant_head", -42, -200, 4, scale=1.8, name="head"),
                                P("giant_hand", 34, 10, 110, name="hand", path=[[0, 40, 10, 0, 110], ["w2", 22, 6, 0, 30]])],
       shots=[sh(0, ["prop:hg", "prop:head"], 0.8, "chest", 0), sh("w2", ["prop:hg", "prop:hand"], 0.8, "chest", 20)],
       sfx=[["whoosh", "w2", 0.4], ["metal_heavy", "w3", 0.4]]),
@@ -322,7 +322,7 @@ BEATS = [
       shots=[sh(0, ["prop:hand", "prop:hg"], 0.55, "chest", -35, move="push", amount=0.2)],
       sfx=[["s_tick", "w2", 0.4]]),
     # 36 거인: 어… 이 안에 사람이 살아?
-    B("giant_desk", {}, props=[P("giant_head_wow", -42, -110, -6, scale=1.8, name="head"), mk("hg", 0, 0, 0, 50, 62)],
+    B("giant_desk", {}, props=[P("giant_head_wow", 42, -200, 4, scale=1.8, name="head"), mk("hg", 0, 0, 0, 50, 62)],
       shots=[sh(0, ["prop:head", "prop:hg"], 0.8, "chest", 0, move="push", amount=0.2)]),
     # 37 조심스럽게 내려놓았다, 옆으로 눕혀서
     B("giant_desk_side", {}, props=[mk("hg", 0, 0, 0, 70, 50), P("giant_hand", 30, 0, 50, name="hand",

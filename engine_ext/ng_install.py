@@ -50,3 +50,18 @@ if "ng_nostars" not in t:
     assert "ng_nostars" in t
     open(SP, "w", encoding="utf8").write(t)
 print("ng installed ->", eng)
+
+# 9편: 높은 마루/방바닥 위에 서기 — beat "elev": {"sy": 1.0} = root.z 를 그만큼 올림 (흔들림 없음)
+PS = os.path.join(eng, "bounce", "tools", "plan_story.py")
+t = open(PS, encoding="utf8").read()
+if "ng_elev" not in t:
+    anchor = '    for name, L in (b.get("talls") or {}).items():'
+    assert anchor in t
+    t = t.replace(anchor, '''    for name, h in (b.get("elev") or {}).items():      # ng_elev (9편): stand on a raised floor
+        if name in actors:
+            def _ev(actor, t, _h=float(h)):
+                return {"root.z": _h}
+            actors[name].layer(_ev)
+''' + anchor, 1)
+    open(PS, "w", encoding="utf8").write(t)
+    print("plan_story: ng_elev")

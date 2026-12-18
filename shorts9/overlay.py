@@ -26,6 +26,9 @@ PLUS = {}
 ctx = {}
 
 
+FADE_AFTER = 1.2
+
+
 def font(name, size):
     return ImageFont.truetype(os.path.join(ctx["fonts"], name), size)
 
@@ -205,6 +208,11 @@ def frame(n):
             size = 92 if pop >= 1 else int(92 * (0.9 + 0.1 * pop)) // 2 * 2
             stroke_text(im, (W // 2, SUB_Y), txt, size, (255, 255, 255), SUB_SW)
             break
+    # 9편: 마지막 속삭임 뒤 천천히 검게 (FADE_AFTER 초부터 1.5초 동안)
+    last = max(s["t1"] for s in ctx["subs"])
+    if t > last + FADE_AFTER:
+        k = min(1.0, (t - last - FADE_AFTER) / 1.5)
+        im = Image.blend(im, Image.new("RGBA", im.size, (0, 0, 0, 255)), k)
     return im.convert("RGB").tobytes()
 
 

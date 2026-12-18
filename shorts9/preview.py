@@ -45,12 +45,16 @@ for j, (n, p, i) in enumerate(items):
     q = os.path.join(fdir, "%03d.jpg" % j)
     im.convert("RGB").save(q, quality=88)
     lst.append((t, q))
+last = max(s["t1"] for s in meta["subs"])                 # 9편: 끝은 검은 화면으로
+blk = os.path.join(fdir, "zz_black.jpg")
+Image.new("RGB", (O.W, O.H), (0, 0, 0)).save(blk, quality=88)
+lst = [x for x in lst if x[0] < last + O.FADE_AFTER + 0.6] + [(last + O.FADE_AFTER + 0.6, blk)]
 with open(os.path.join(out, "list.txt"), "w") as f:
     for j, (t, q) in enumerate(lst):
-        nxt = lst[j + 1][0] if j + 1 < len(lst) else t + 1.5
+        nxt = lst[j + 1][0] if j + 1 < len(lst) else 165.0
         f.write("file '%s'\nduration %.3f\n" % (q, max(0.05, nxt - t)))
     f.write("file '%s'\n" % lst[-1][1])
-total = lst[-1][0] + 1.5
+total = 165.0
 mp4 = os.path.join(out, "미리보기_100프레임.mp4")
 subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", os.path.join(out, "list.txt"),
                 "-i", os.path.join(clip, "audio", "vo.wav"), "-i", os.path.join(clip, "audio", "music.wav"),

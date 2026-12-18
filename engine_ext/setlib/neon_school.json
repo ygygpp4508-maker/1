@@ -1,0 +1,10 @@
+{
+  "use": "futuristic high school front: open glass-frame building with a classroom inside, laser gate spot at the front wall",
+  "look": "neon_day",
+  "surface": "concrete",
+  "ambience": null,
+  "stage": [-20, -28, 20, 20],
+  "regions": [[[-900, -900, 900, 900], "concrete"]],
+  "lanes": [[-60, 12, 60, 12]],
+  "spots": [[-18, 8, 200], [20, 9, 160]]
+}

@@ -1,0 +1,10 @@
+{
+  "use": "Belora tower ground-floor lobby: tall golden columns, reception desk, BELORA logo, night city behind glass",
+  "look": "server",
+  "surface": "concrete",
+  "ambience": null,
+  "stage": [-7, -22, 7, 18],
+  "regions": [[[-200, -200, 200, 200], "concrete"]],
+  "lanes": [[0, -20, 0, 20]],
+  "spots": []
+}

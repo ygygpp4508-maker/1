@@ -1,0 +1,10 @@
+{
+  "use": "2099 cyberpunk neon city street at night: wet asphalt, crosswalk, neon signs, maglev rail above, golden Belora tower far away (look neon / neon_dawn)",
+  "look": "neon",
+  "surface": "concrete",
+  "ambience": null,
+  "stage": [-24, -10, 24, 20],
+  "regions": [[[-400, -900, 400, 900], "concrete"]],
+  "lanes": [[-80, 20, 80, 20], [-80, 26, 80, 26]],
+  "spots": [[-18, 8, 200], [20, 9, 160], [-14, -12, 210], [16, -12, 160]]
+}

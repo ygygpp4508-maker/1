@@ -1,0 +1,10 @@
+{
+  "use": "cyberpunk night market alley: food stalls with neon awnings, wires overhead, dead-end wall at the back, manhole",
+  "look": "neon",
+  "surface": "concrete",
+  "ambience": null,
+  "stage": [-6, -30, 6, 20],
+  "regions": [[[-900, -900, 900, 900], "concrete"]],
+  "lanes": [[0, -30, 0, 30]],
+  "spots": [[-5, 12, 180], [5, 14, 180]]
+}

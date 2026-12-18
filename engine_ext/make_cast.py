@@ -76,6 +76,9 @@ def paint_body(parts, spec):
         k = kingdom_color(part, p, n, spec)
         if k is not None:
             return k
+        k = cyber_color(part, p, n, spec)
+        if k is not None:
+            return k
         if part == "Torso":
             if sh["style"] == "overall":
                 if y < -0.2 or (front and abs(x) < 0.55 and y < 0.55):
@@ -287,13 +290,23 @@ def build(engine, name, spec):
     av["height"] = spec["height"]
     sk = hexc(spec["skin"]) / 255.0
     av["parts"]["Head"]["color"] = [float(v) for v in sk]
-    paint_body(av["parts"], spec).save(os.path.join(out, "body.png"))
+    body = paint_body(av["parts"], spec)
+    if spec.get("holo"):
+        body = holo_tint(body)
+        av["parts"]["Head"]["color"] = [0.35, 0.92, 1.0]
+    body.save(os.path.join(out, "body.png"))
+    if spec.get("ghost") is not None:
+        av["ghost"] = spec["ghost"]           # cyber_install.py 패치: 몸이 비쳐 보이는 정도 (불투명도)
+    if spec.get("holo"):
+        av["holo"] = True
     shutil.copy(os.path.join(engine, "assets", "generated", "faces", "neutral.png"), os.path.join(out, "face.png"))
     hair = spec["hair"]
     acc = []
     if hair["style"] != "none":
         g = box_mesh(hair_boxes(hair["style"]))
         tint = [float(v) for v in hexc(hair.get("hat", hair["color"])) / 255.0]
+        if spec.get("holo"):
+            tint = [0.3, 0.85, 0.95]
         acc.append(dict(id=name + "_hair", name="Hair", part="Head", texture=None, tint=tint, **g))
     if hair["style"] == "cap":   # 모자 아래 옆머리 색
         pass
@@ -301,7 +314,7 @@ def build(engine, name, spec):
         part, boxes, col = ex
         g = box_mesh(boxes)
         acc.append(dict(id="%s_x%d" % (name, i), name="Extra%d" % i, part=part, texture=None,
-                        tint=[float(v) for v in hexc(col) / 255.0], **g))
+                        tint=[0.3, 0.85, 0.95] if spec.get("holo") else [float(v) for v in hexc(col) / 255.0], **g))
     av["accessories"] = acc
     json.dump(av, open(os.path.join(out, "avatar.json"), "w"))
     spec_out = dict(name=name, role="original (engine_ext/make_cast.py)", height=spec["height"])
@@ -311,12 +324,16 @@ def build(engine, name, spec):
 
 from kingdom_cast import KINGDOM_CAST, kingdom_color  # noqa: E402  (왕국 의상, 2026-12 전투 영상)
 
-ALL = dict(CAST, **KINGDOM_CAST)
+from cyber_cast import CYBER_CAST, cyber_color, holo_tint  # noqa: E402  (6편 사이버 도시)
+
+ALL = dict(CAST, **KINGDOM_CAST, **CYBER_CAST)
 
 if __name__ == "__main__":
     eng = sys.argv[1]
     only = sys.argv[2:] or list(CAST)
     if only == ["kingdom"]:
         only = list(KINGDOM_CAST)
+    if only == ["cyber"]:
+        only = list(CYBER_CAST)
     for n in only:
         build(eng, n, ALL[n])

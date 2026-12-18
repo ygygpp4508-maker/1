@@ -1,0 +1,10 @@
+{
+  "use": "battlefield outside the kingdom's castle wall: armies, war, giant golems, the wall collapsing, the duel (look day / dusk / night)",
+  "look": "day",
+  "surface": "grass",
+  "ambience": null,
+  "stage": [-24, -16, 24, 30],
+  "regions": [[[-300, -20, 300, 300], "grass"]],
+  "lanes": [[-60, 20, 60, 20], [-60, 26, 60, 26]],
+  "spots": [[-18, 8, 200], [20, 9, 160], [-14, 15, 210]]
+}

@@ -116,7 +116,7 @@ def B(set_, place, do=(), shots=(), sfx=(), fx=(), props=(), look=None, turkeys=
 # ------------------------------------------------------------------ 8편 동작 / 소품 도우미
 def TF(n):
     """친구 수 -> 키 배율 (친구 한 명당 10cm ~ 0.05 배)."""
-    return round(0.5 + 0.05 * n, 3)
+    return round(0.7 + 0.045 * n, 3)
 
 
 def grow(who, to_n, at, state=None, dur=0.5, sfx=None, tall=None, down=False):
@@ -192,24 +192,24 @@ BEATS = [
       extra=[crowd([(-14 + 3.2 * k, -6, 0) for k in range(10)], POOL, faces=("neutral", "happy", "smug", "sad"),
                    fr=(22, 15, 18, 9, 12, 6, 10, 4, 2, 0), seed=1)],
       props=[mk("line", 0, -6, 0, 34, 10)],
-      shots=[sh(0, "prop:line", 0.8, "high", 20, world_az=True, move="orbit")]),
+      shots=[sh(0, "prop:line", 0.4, "chest", 30, world_az=True, move="push", amount=0.2)]),
     # 2 제일 큰 놈은 일진 강태: 교문 위로 그림자, 발 -> 머리 틸트 업
-    B("hb_gate", {"kt": [0, 4, 180]}, fr={"kt": [30, "f"]},
-      do=[dict(who="kt", do="walk", to=[0, -1], at=0.2), face("kt", "smug", "w3")],
-      props=[mk("feet", 0, 2.5, 0, 4, 2)],
-      shots=[sh(0, "prop:feet", 0.9, "ground", 0, world_az=True), sh("w3", "kt", "wide", "ground", 0, move="pull", amount=0.35)],
+    B("hb_gate", {"kt": [0, -12, 0]}, fr={"kt": [30, "f"]},
+      do=[dict(who="kt", do="walk", to=[0, -6], at="w3"), face("kt", "smug", "w3")],
+      props=[mk("feet", 0, -12, 0, 4, 2)],
+      shots=[sh(0, "kt", "wide", "ground", 0, world_az=True, move="push", amount=0.2), sh("w3", "kt", "medium", "ground", 0, world_az=True, move="pull", amount=0.25)],
       sfx=[["s_riser_fear", 0.0, 0.4], ["bodyfall", 0.5, 0.45], ["bodyfall", 1.3, 0.45]]),
     # 3 강태: 야, 길 막지 마. 밟힌다? (허리 숙여 내려다봄, 학생들 양쪽으로 갈라짐)
-    B("hb_gate", {"kt": [0, -1, 180], "s3": [-1.5, -6, 0], "s4": [1.5, -6.5, 0]},
+    B("hb_gate", {"kt": [0, -6, 0], "s3": [-1.5, -1, 180], "s4": [1.5, -1.5, 180]},
       fr={"kt": [30, "f"], "s3": [6, "g"], "s4": [8, "g"]},
       do=[pose("kt", LEAN_DOWN, "w1", "kg_sneer"), face("s3", "terror"), face("s4", "shock"),
-          dict(who="s3", do="run", to=[-7, -8], at="w4"), dict(who="s4", do="run", to=[7, -8], at="w4")],
-      shots=[sh(0, "kt", "medium", "ground", 15), sh("w4", ["s3", "s4", "kt"], "wide", "high", 180, world_az=True)]),
+          dict(who="s3", do="run", to=[-8, 1], at="w4"), dict(who="s4", do="run", to=[8, 0.5], at="w4")],
+      shots=[sh(0, "kt", "medium", "ground", 15, world_az=True), sh("w4", ["s3", "s4", "kt"], "wide", "high", 20, world_az=True)]),
     # 4 따까리 서른 명이 붙어 다녔다
     B("hb_gate", {"kt": [0, 6, 180]}, fr={"kt": [30, "f"]},
       do=[dict(who="kt", do="walk", to=[0, -10], at=0), face("kt", "smug")],
       extra=[gang_behind(0, 11, 6, 180, at=0)],
-      shots=[sh(0, "kt", "wide", "chest", 30, follow=True)]),
+      shots=[sh(0, "kt", "wide", "high", 15, world_az=True, follow=True)]),
     # 5 내 이름은 민호, 친구 0명
     B("hb_gate", {"minho": [0, 2, 180]}, fr={"minho": [0, "g"]},
       do=[pose("minho", LOOK_UP, 0, "worried"), dict(who="minho", do="turn", yaw=0, at="w5"), face("minho", "neutral", "w5")],
@@ -218,7 +218,7 @@ BEATS = [
     # 6 강태: 뭐야 이 꼬맹이는? (이마를 툭, 민호 뒤로 데굴)
     B("hb_gate", {"kt": [0, -3.5, 0], "minho": [0, 2, 180]}, fr={"kt": [30, "f"], "minho": [0, "g"]},
       do=[pose("kt", POKE, "w4", "kg_smirk"), dict(who="minho", do="fall_back", at="w6"), face("minho", "pain", "w6")],
-      shots=[sh(0, ["kt", "minho"], "wide", "chest", 90, world_az=True), sh("w6", "minho", "medium", "ground", -20)],
+      shots=[sh(0, ["kt", "minho"], "wide", "chest", 25, world_az=True), sh("w6", ["kt", "minho"], "wide", "ground", 15, world_az=True)],
       sfx=[["punch_light", "w6", 0.4]]),
     # 7 따까리들: 하하하 (웃는 입, 안 웃는 눈)
     B("hb_gate", {"kt": [0, -3.5, 0]}, fr={"kt": [30, "f"]},
@@ -228,83 +228,85 @@ BEATS = [
     # 8 지옥이 시작됐다: 차가운 복도, 혼자 걷는 민호
     B("hb_hall", {"minho": [24, 3, 90]}, fr={"minho": [0, "g"]}, look="hb_in_gloom",
       do=[dict(who="minho", do="walk", to=[6, 3], at=0), face("minho", "sad")],
-      shots=[sh(0, "minho", "wide", "chest", 40, follow=True)]),
+      shots=[sh(0, "minho", "wide", "chest", 15, world_az=True, follow=True)]),
     # 9 매점 줄에선 발에 밟혔고: 로우 앵글, 거대한 운동화 쿵
     B("hb_hall", {"minho": [-33, 1.5, 180], "kt": [-26, 2, 90], "q1": [-36, -2.5, 180]},
       fr={"minho": [0, "g"], "kt": [30, "f"], "q1": [8, "g"]}, look="hb_in_gloom",
       do=[dict(who="kt", do="walk", to=[-31.5, 1.8], at=0.2), face("minho", "terror", "w4")],
-      shots=[sh(0, "minho", "medium", "ground", -40)],
+      shots=[sh(0, ["minho", "kt"], "wide", "ground", 15, world_az=True)],
       sfx=[["bodyfall", "w4", 0.6]]),
     # 10 쉬는 시간엔 사물함 꼭대기에
     B("hb_hall", {"minho": [-14, -4.4, 0]}, fr={"minho": [0, "g"]}, look="hb_in_gloom",
       do=[dict(who="minho", do="sit", on="locker", at=0), face("minho", "sad")],
       extra=[crowd([(-20, 2, 90), (-17, 3, 90), (-23, 2.5, 90)], GANG, faces=("smug", "kg_smirk"), fr=(4, 6, 5))],
-      shots=[sh(0, "minho", "medium", "chest", 10, move="pull")]),
+      props=[mk("lock", -14, -4.4, 5.6, 3, 3.5)],
+      shots=[sh(0, "prop:lock", 0.55, "chest", 10, world_az=True, move="pull", amount=0.3)]),
     # 11 강태: 내 친구 안 할 거면 거기서 살아라 (사물함에 팔 걸침)
     B("hb_hall", {"minho": [-14, -4.4, 0], "kt": [-11, -1.5, 20]}, fr={"minho": [0, "g"], "kt": [30, "f"]}, look="hb_in_gloom",
       do=[dict(who="minho", do="sit", on="locker", at=0), face("minho", "worried"), pose("kt", ARM_ON, "w1", "kg_smirk")],
-      shots=[sh(0, "kt", "medium", "chest", -25), sh("w5", ["kt", "minho"], "wide", "chest", 0, world_az=True)]),
+      props=[mk("lock", -14, -4.4, 5.6, 3, 3.5)],
+      shots=[sh(0, "kt", "wide", "chest", -25, world_az=True), sh("w5", ["kt", "prop:lock"], "wide", "chest", 10, world_az=True)]),
     # 12 겁을 줘서 친구를 늘렸다 (어깨동무 -> 강태 +10cm)
     B("hb_hall", {"kt": [4, 1, 0], "v1": [7, 1, 0]}, fr={"kt": [29, "f"], "v1": [3, "g"]},
-      do=[face("v1", "terror"), pose("kt", ARM_AROUND, "w2", "kg_sneer")] + grow("kt", 30, "w5", "f") + grow("v1", 2, "w5", "x", down=True),
+      do=[face("v1", "terror"), pose("kt", ARM_AROUND, "w2", "kg_sneer"), pose("v1", LOOK_UP, "w1")] + grow("kt", 30, "w5", "f") + grow("v1", 2, "w5", "x", down=True),
       shots=[sh(0, ["kt", "v1"], "wide", "chest", 0, world_az=True)]),
     # 13 그런데 이상한 게 있었다
     B("hb_hall", {"minho": [-14, -4.4, 0]}, fr={"minho": [0, "g"]},
       do=[dict(who="minho", do="sit", on="locker", at=0), face("minho", "sus", "w1"), dict(who="minho", do="look", turn=20, nod=8, at="w2")],
-      shots=[sh(0, "minho", "close", "chest", 15, move="push", amount=0.3)],
+      props=[mk("lock", -14, -4.4, 5.6, 3, 3.5)],
+      shots=[sh(0, "prop:lock", 0.35, "chest", 15, world_az=True, move="push", amount=0.3)],
       sfx=[["s_tick", "w2", 0.3]]),
     # 14 강태 머리 위 숫자는 가끔 회색으로 깜빡였다
     B("hb_hall", {"kt": [4, 1, 0]}, fr={"kt": [30, "f"]},
-      do=[face("kt", "smug")], props=[mk("head", 4, 1, 11.5, 4, 3)],
-      shots=[sh(0, "prop:head", 0.5, "chest", 0, world_az=True, move="push", amount=0.25)],
+      do=[face("kt", "smug")],
+      shots=[sh(0, "kt", "close", "chest", 0, world_az=True, move="push", amount=0.2)],
       sfx=[["ui_scratch", "w3", 0.3]]),
-    # 15 급식실 구석, 나 말고도 혼자인 애
-    B("hb_cafe", {"minho": [11.0, 5.2, 0], "jiwoo": [14.6, 9.2, 180]}, fr={"minho": [0, "g"], "jiwoo": [0, "g"]},
-      do=[dict(who="minho", do="sit", on="c1", at=0), dict(who="jiwoo", do="sit", on="c4", at=0), face("minho", "sad"),
+    # 15 급식실 구석, 나 말고도 혼자인 애 (민호: 구석 테이블, 지우: 큰 테이블 끝)
+    B("hb_cafe", {"minho": [11.0, 5.2, 0], "jiwoo": [5.7, 1.0, 0]}, fr={"minho": [0, "g"], "jiwoo": [0, "g"]},
+      do=[dict(who="minho", do="sit", on="c1", at=0), dict(who="jiwoo", do="sit", on="c5", at=0), face("minho", "sad"),
           face("jiwoo", "sad")],
-      props=[P("lunch_tray", 11.0, 6.6, 2.7, name="t1"), P("lunch_tray", 14.6, 7.8, 2.7, name="t2", yaw=180)],
-      extra=[crowd([(-9, -3.5, 0), (-6, -1, 180), (-12, -1, 180), (8, -3.5, 0), (6, -1, 180), (-4, -3.5, 0)], POOL,
+      props=[P("lunch_tray", 11.0, 6.6, 2.7, name="t1", scale=0.75), P("lunch_tray", 5.7, 2.1, 2.7, name="t2", scale=0.75)],
+      extra=[crowd([(-9, -1.0, 0), (-6, -1.0, 0), (-12, -1.0, 0), (-9, 1.0, 0), (-6.5, 1.0, 0), (-3, -1.0, 0)], POOL,
                    faces=("happy", "talk", "joy"), fr=(10, 12, 8, 15, 9, 11), seed=3)],
-      shots=[sh(0, ["minho", "jiwoo"], "wide", "high", 200, world_az=True, move="push", amount=0.25)]),
-    # 16 민호: 너도 혼자 먹어? 같이 먹을래?
-    B("hb_cafe", {"minho": [8.0, 7.5, -90], "jiwoo": [14.6, 9.2, 180]}, fr={"minho": [0, "g"], "jiwoo": [0, "g"]},
-      do=[hold("minho", "lunch_tray", 0), dict(who="minho", do="walk", to=[12.6, 7.6], at=0), face("minho", "happy", "w3"),
-          dict(who="jiwoo", do="sit", on="c4", at=0)],
-      props=[P("lunch_tray", 14.6, 7.8, 2.7, name="t2", yaw=180)],
-      shots=[sh(0, "minho", "medium", "chest", -60, follow=True), sh("w4", ["minho", "jiwoo"], "medium", "chest", 160, world_az=True)]),
+      shots=[sh(0, ["minho", "jiwoo"], "wide", "high", 20, world_az=True, move="push", amount=0.25)]),
+    # 16 민호: 너도 혼자 먹어? 같이 먹을래? (식판 들고 다가감)
+    B("hb_cafe", {"minho": [14.0, -0.6, 90], "jiwoo": [5.7, 1.0, 0]}, fr={"minho": [0, "g"], "jiwoo": [0, "g"]},
+      do=[hold("minho", "lunch_tray", 0), dict(who="minho", do="walk", to=[7.6, -0.6], at=0), face("minho", "happy", "w3"),
+          dict(who="jiwoo", do="sit", on="c5", at=0), face("jiwoo", "shock", "w4")],
+      props=[P("lunch_tray", 5.7, 2.1, 2.7, name="t2", scale=0.75)],
+      shots=[sh(0, "minho", "medium", "high", 25, world_az=True, follow=True), sh("w4", ["minho", "jiwoo"], "medium", "high", 50, world_az=True, el=24)]),
     # 17 지우: …응.
-    B("hb_cafe", {"jiwoo": [14.6, 9.2, 180], "minho": [12.6, 7.6, -60]}, fr={"minho": [0, "g"], "jiwoo": [0, "g"]},
-      do=[dict(who="jiwoo", do="sit", on="c4", at=0), face("jiwoo", "blushing", "w1"), dict(who="jiwoo", do="nod", at="w1")],
-      props=[P("lunch_tray", 14.6, 7.8, 2.7, name="t2", yaw=180)],
-      shots=[sh(0, "jiwoo", "close", "chest", 10, move="push", amount=0.2)]),
+    B("hb_cafe", {"jiwoo": [5.7, 1.0, 0], "minho": [7.6, -0.6, 60]}, fr={"minho": [0, "g"], "jiwoo": [0, "g"]},
+      do=[dict(who="jiwoo", do="sit", on="c5", at=0), face("jiwoo", "blushing", "w1"), dict(who="jiwoo", do="nod", at="w1")],
+      props=[P("lunch_tray", 5.7, 2.1, 2.7, name="t2", scale=0.75)],
+      shots=[sh(0, "jiwoo", "close", "chest", 55, world_az=True, el=18, move="push", amount=0.2)]),
     # 18 뿅! 친구 1명
-    B("hb_cafe", {"minho": [11.0, 9.2, 180], "jiwoo": [14.6, 9.2, 180]}, fr={"minho": [0, "g"], "jiwoo": [0, "g"]},
-      do=[dict(who="minho", do="sit", on="c3", at=0), dict(who="jiwoo", do="sit", on="c4", at=0), face("minho", "joy", "w4"),
+    B("hb_cafe", {"minho": [7.5, 1.0, 0], "jiwoo": [5.7, 1.0, 0]}, fr={"minho": [0, "g"], "jiwoo": [0, "g"]},
+      do=[dict(who="minho", do="sit", on="c6", at=0), dict(who="jiwoo", do="sit", on="c5", at=0), face("minho", "joy", "w4"),
           face("jiwoo", "joy", "w4")] + grow("minho", 1, "w4") + grow("jiwoo", 1, "w4"),
-      props=[P("lunch_tray", 11.0, 7.8, 2.7, name="t1", yaw=180), P("lunch_tray", 14.6, 7.8, 2.7, name="t2", yaw=180),
-             P("milk", 12.8, 7.0, 2.7)],
-      shots=[sh(0, ["minho", "jiwoo"], "medium", "chest", 0)],
+      props=[P("lunch_tray", 7.5, 2.1, 2.7, name="t1", scale=0.75), P("lunch_tray", 5.7, 2.1, 2.7, name="t2", scale=0.75), P("milk", 6.6, 3.2, 2.7)],
+      shots=[sh(0, ["minho", "jiwoo"], "medium", "chest", 40, world_az=True, el=22)],
       sfx=[["s_riser_burst", "w4", 0.3]]),
     # 19 도서실에서 만화 그리던 준서 (엄지척 -> 2명)
-    B("hb_library", {"seojun": [-5.0, -3.3, 0], "minho": [-2.0, 1.2, 200]}, fr={"minho": [1, "g"], "seojun": [0, "g"]},
+    B("hb_library", {"seojun": [-5.0, -3.3, 0], "minho": [-2.2, -3.4, 90]}, fr={"minho": [1, "g"], "seojun": [0, "g"]},
       do=[dict(who="seojun", do="sit", on="l1", at=0), face("seojun", "sus"), pose("minho", THUMB, "w2", "grin"),
           face("seojun", "joy", "w4")] + grow("minho", 2, "w4") + grow("seojun", 1, "w4"),
-      props=[P("sketchbook", -5.0, -1.4, 2.82, yaw=180)],
-      shots=[sh(0, ["seojun", "prop:sketchbook"], "medium", "high", 20, world_az=True), sh("w4", ["seojun", "minho"], "medium", "chest", 0, world_az=True)]),
+      props=[P("sketchbook", -5.0, -2.0, 2.82)],
+      shots=[sh(0, ["seojun", "prop:sketchbook"], "medium", "high", 20, world_az=True), sh("w4", ["seojun", "minho"], "medium", "high", 10, world_az=True, el=34)]),
     # 20 옥상에서 혼자 공 차던 하늘이 (공 굴러옴 -> 차서 돌려줌 -> 3명)
-    B("hb_roof", {"haneul": [-6, -4, 30], "minho": [6, 6, 210]}, fr={"minho": [2, "g"], "haneul": [0, "g"]},
+    B("hb_roof", {"haneul": [-5, -6, 20], "minho": [5, 3, 200]}, fr={"minho": [2, "g"], "haneul": [0, "g"]},
       do=[pose("minho", KICK, "w3", "grin"), face("haneul", "shock", "w4"), face("haneul", "joy", "w6")]
          + grow("minho", 3, "w6") + grow("haneul", 1, "w6"),
-      props=[P("soccer", 5.0, 5.0, path=[[0, -4, -2, 0, 0], ["w3", 5.0, 5.0, 0, 0], ["w5", -5.0, -3.0, 0, 0]], name="ball")],
-      shots=[sh(0, ["haneul", "minho"], "wide", "chest", 30, world_az=True)],
+      props=[P("soccer", 4.5, 2.0, path=[[0, -4, -4.5, 0, 0], ["w3", 4.5, 2.0, 0, 0], ["w5", -4.4, -5.2, 0, 0]], name="ball")],
+      shots=[sh(0, ["haneul", "minho"], "medium", "high", 20, world_az=True, move="push", amount=0.2)],
       sfx=[["punch_light", "w3", 0.3]], look="hb_morning"),
     # 21 하나씩 진짜 친구가 됐다 (노을 등굣길, 넷이 함께 걸으며 숫자 3 -> 7)
-    B("hb_gate", {"minho": [-1.5, 8, 180], "jiwoo": [1.0, 8.6, 180], "seojun": [-4, 9, 180], "haneul": [3.5, 9.2, 180]},
+    B("hb_gate", {"minho": [-1.5, -12, 0], "jiwoo": [1.0, -12.6, 0], "seojun": [-4, -13, 0], "haneul": [3.5, -13.2, 0]},
       fr={"minho": [3, "g"], "jiwoo": [2, "g"], "seojun": [2, "g"], "haneul": [2, "g"]}, look="hb_dusk",
-      do=[dict(who=w, do="walk", to=[x, -6], at=0.1 * k) for k, (w, x) in enumerate((("minho", -1.5), ("jiwoo", 1.0),
+      do=[dict(who=w, do="walk", to=[x, 5], at=0.1 * k) for k, (w, x) in enumerate((("minho", -1.5), ("jiwoo", 1.0),
                                                                                         ("seojun", -4), ("haneul", 3.5)))]
          + grow("minho", 5, "w3") + grow("minho", 7, "w7") + grow("jiwoo", 4, "w5") + grow("seojun", 4, "w6") + grow("haneul", 5, "w7"),
-      shots=[sh(0, ["minho", "jiwoo", "seojun", "haneul"], "wide", "chest", 0, world_az=True, follow=True)]),
+      shots=[sh(0, ["minho", "jiwoo", "seojun", "haneul"], "wide", "chest", 15, world_az=True, follow=True)]),
     # 22 내 숫자는 작았지만 한 번도 깜빡이지 않았다 (초록 7 vs 회색 깜빡 30)
     B("hb_gate", {"minho": [-3, -2, 20], "kt": [5, -10, -20]}, fr={"minho": [7, "g"], "kt": [30, "f"]},
       do=[face("minho", "kg_proud"), face("kt", "smug")],
@@ -313,17 +315,17 @@ BEATS = [
     B("hb_hall", {"kt": [10, 0, 90], "minho": [2, 1, -90]}, fr={"kt": [30, "f"], "minho": [7, "g"]}, look="hb_in_back",
       do=[pose("kt", LEAN_DOWN, "w1", "kg_sneer"), face("minho", "worried")],
       extra=[crowd([(14, -2, 90), (14, 2.5, 90), (16.5, 0.2, 90)], GANG, faces=("smug", "kg_smirk"), fr=(5, 6, 4))],
-      shots=[sh(0, ["kt", "minho"], "wide", "chest", 0, world_az=True), sh("w4", "kt", "medium", "ground", 0)]),
+      shots=[sh(0, ["kt", "minho"], "wide", "chest", 0, world_az=True), sh("w4", "kt", "medium", "ground", 25, world_az=True)]),
     # 24 강태: 네 친구들 다 내 쪽으로 데려와 (지우 어깨를 꾹)
     B("hb_hall", {"kt": [10, 0, 90], "jiwoo": [4, -1.5, -60], "minho": [2, 1.5, -90]},
       fr={"kt": [30, "f"], "jiwoo": [4, "g"], "minho": [7, "g"]}, look="hb_in_back",
       do=[pose("kt", SHOULDER, "w2", "kg_rage"), face("jiwoo", "terror", "w3"), dict(who="jiwoo", do="shock", at="w3")],
-      shots=[sh(0, "kt", "medium", "chest", -20), sh("w3", "jiwoo", "close", "chest", 20)],
+      shots=[sh(0, "kt", "medium", "chest", 35, world_az=True), sh("w3", "jiwoo", "close", "chest", -10, world_az=True)],
       sfx=[["punch_light", "w3", 0.25]]),
     # 25 민호: 친구는 겁줘서 만드는 게 아니야 (정면 클로즈업)
     B("hb_hall", {"minho": [2, 1.5, -90]}, fr={"minho": [7, "g"]}, look="hb_in_back",
       do=[face("minho", "kg_determined")],
-      shots=[sh(0, "minho", "close", "chest", 0, move="push", amount=0.3)]),
+      shots=[sh(0, "minho", "close", "chest", -35, world_az=True, move="push", amount=0.3)]),
     # 26 체육대회 날 전교생 앞에서 보자고 (돌아서는 강태, 포스터)
     B("hb_hall", {"kt": [24, 1, 90]}, fr={"kt": [30, "f"]}, look="hb_in_back",
       do=[face("kt", "evil"), dict(who="kt", do="turn", yaw=-90, at="w2"), dict(who="kt", do="walk", to=[36, 2], at="w3")],
@@ -344,7 +346,7 @@ BEATS = [
       extra=[crowd(KT_TEAM[1:7], GANG, faces=("worried", "sad")), crowd(MY_TEAM[1:5], ["hb_jiwoo", "hb_seojun", "hb_haneul", "hb_st3"],
                                                                         faces=("kg_determined",))],
       props=[P("tug_rope", 0, 0)],
-      shots=[sh(0, ["kt", "minho"], "wide", "high", 0, world_az=True, move="push", amount=0.2)]),
+      shots=[sh(0, ["kt", "minho"], "medium", "high", 15, world_az=True, move="push", amount=0.2)]),
     # 29 강태: 꼬맹이들이 뭘 하겠다고. 그냥 끌고 와! (한 손으로 밧줄, 앙각)
     B("hb_field", {"kt": [-4.5, 0, -90]}, fr={"kt": [30, "f"]}, look="hb_noon",
       do=[pose("kt", ONE_HAND, 0, "kg_battlecry")], props=[P("tug_rope", 0, 0)],
@@ -361,7 +363,7 @@ BEATS = [
       do=[pose("kt", TUG, 0, "kg_grit"), pose("lk", TUG, 0, "worried"), pose("lk", LET_GO, "w5", "neutral")],
       extra=[crowd(KT_TEAM[2:6], GANG, faces=("kg_grit", "worried"), poses=(TUG,))],
       props=[P("tug_rope", 0, 0, path=[[0, 0, 0, 0, 0], [0.6, 0.4, 0, 0, 0], [1.2, -0.3, 0, 0, 0], [1.8, 0.2, 0, 0, 0]])],
-      shots=[sh(0, ["kt", "lk"], "wide", "chest", 0, world_az=True), sh("w5", "lk", "medium", "chest", -30)]),
+      shots=[sh(0, ["kt", "lk"], "wide", "chest", 20, world_az=True), sh("w5", "lk", "medium", "chest", 25, world_az=True)]),
     # 32 따까리: 나… 이제 너 친구 안 할래.
     B("hb_field", {"lk": [-6.9, 0, 0]}, look="hb_noon",
       do=[face("lk", "kg_determined"), face("lk", "happy", "w4")],
@@ -390,7 +392,7 @@ BEATS = [
     # 37 마지막 한 명까지 손을 놓자 (민호 쪽으로 걸어감)
     B("hb_field", {"kt": [-4.5, 0, 0], "lk": [-7, 2, 90]}, fr={"kt": [1, "x"]}, look="hb_noon",
       do=[dict(who="lk", do="walk", to=[6, 3], at=0.3), face("kt", "terror", "w3")] + grow("kt", 0, "w3", "x", tall=0.3, down=True),
-      shots=[sh(0, ["kt", "lk"], "wide", "chest", 0, world_az=True)]),
+      shots=[sh(0, ["kt", "lk"], "medium", "chest", 15, world_az=True)]),
     # 38 강태는 내 무릎보다도 작아져 있었다 (거꾸로 된 구도)
     B("hb_field", {"kt": [-1.5, 0, 90], "minho": [1.5, 0, -90]}, fr={"kt": [0, "x"], "minho": [7, "g"]},
       tall={"kt": 0.3}, look="hb_noon",
@@ -412,20 +414,20 @@ BEATS = [
       sfx=[["whoosh", "w1", 0.5], ["bodyfall", "w3", 0.5]]),
     # 41 강태: 이럴 리가 없어 (모래밭에 주저앉음, 0명)
     B("hb_field", {"kt": [21, 0, 0]}, fr={"kt": [0, "x"]}, tall={"kt": 0.3}, look="hb_noon",
-      do=[dict(who="kt", do="sit", on="sand", at=0), face("kt", "sob")],
+      do=[pose("kt", {"torso.pitch": 18, "head.nod": 32, "arms.swing": (12, 12), "arms.raise": (8, 8)}, 0, "sob")],
       shots=[sh(0, "kt", "medium", "high", 10, move="push", amount=0.2)]),
     # 42 민호: 다 네가 무서웠던 거야 (쪼그려 앉아 눈높이)
     B("hb_field", {"minho": [21, 3.5, 180], "kt": [21, 0, 0]}, fr={"minho": [20, "g"], "kt": [0, "x"]}, tall={"kt": 0.3},
       look="hb_noon",
-      do=[pose("minho", CROUCH, 0, "neutral"), dict(who="kt", do="sit", on="sand", at=0), face("kt", "cry")],
+      do=[pose("minho", CROUCH, 0, "neutral"), pose("kt", {"torso.pitch": 18, "head.nod": 32, "arms.swing": (12, 12), "arms.raise": (8, 8)}, 0, "cry")],
       shots=[sh(0, "minho", "close", "chest", 10), sh("w5", ["kt", "minho"], "medium", "chest", 90, world_az=True)]),
     # 43 강태는 혼자 점심을 (15번과 같은 구도)
     B("hb_cafe", {"kt": [11.0, 5.2, 0]}, fr={"kt": [0, "x"]}, tall={"kt": 0.3},
       do=[dict(who="kt", do="sit", on="c1", at=0), face("kt", "sad")],
-      props=[P("lunch_tray", 11.0, 6.6, 2.7, name="t1")],
-      extra=[crowd([(-9, -3.5, 0), (-6, -1, 180), (-12, -1, 180), (8, -3.5, 0), (6, -1, 180), (-4, -3.5, 0)], POOL,
+      props=[P("lunch_tray", 11.0, 6.3, 2.7, name="t1", scale=0.75)],
+      extra=[crowd([(-9, -1.0, 0), (-6, -1.0, 0), (-12, -1.0, 0), (-9, 1.0, 0), (-6.5, 1.0, 0), (-3, -1.0, 0)], POOL,
                    faces=("happy", "talk", "joy"), fr=(10, 12, 8, 15, 9, 11), seed=3)],
-      shots=[sh(0, "kt", "wide", "high", 200, world_az=True, move="push", amount=0.25)]),
+      shots=[sh(0, "kt", "medium", "chest", 50, world_az=True, el=22, move="push", amount=0.2)]),
     # 44 진짜 큰 사람은 숫자가 깜빡이지 않는 사람 (노을 운동장, 어깨동무)
     B("hb_field", {"minho": [0, 4, 180], "jiwoo": [2.6, 4, 180], "seojun": [-2.6, 4, 180], "haneul": [5.2, 4, 180]},
       fr={"minho": [20, "g"], "jiwoo": [12, "g"], "seojun": [10, "g"], "haneul": [14, "g"]}, look="hb_dusk",

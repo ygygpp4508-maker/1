@@ -121,9 +121,10 @@ def update(fr, t):
             continue
         x, y, _z = st["loc"]
         sc = st.get("tall", 1.0)
-        size = 0.85 * max(0.8, sc) ** 0.6
-        z = st.get("top", 6.0) + 0.55 * size
         dx, dy = cam[0] - x, cam[1] - y
+        dist = math.sqrt(dx * dx + dy * dy + (cam[2] - st.get("top", 6.0)) ** 2)
+        size = max(0.32, min(2.4, 0.042 * dist)) * max(0.85, sc) ** 0.25      # 화면에서 늘 비슷한 크기
+        z = st.get("top", 6.0) + 0.55 * size
         yaw = math.atan2(dy, dx) - math.pi / 2          # 글자 앞면(-y)이 카메라를 향하게
         root.location = (x + jx, y, z)
         root.rotation_euler = (0, 0, yaw)

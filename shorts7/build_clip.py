@@ -140,8 +140,8 @@ BEATS = [
       shots=[sh(0, "prop:pile", 0.7, "chest", 0, move="push", amount=0.35)],
       fx=[["dust", "w3", {"pos": [0, -30, 7], "n": 10, "area": 3.0}]], look="sand_night"),
     # 2 모래골, 하늘은 둥근 유리: 수직 부감 (마을 전체)
-    B("sand_village", {}, props=[mk("town", 0, -30, 0, 150, 8)],
-      shots=[sh(0, "prop:town", 0.57, "top", 0, el=89, fov=85, move="push", amount=0.12, roll=0.15)],
+    B("sand_village", {}, props=[mk("town", 0, -26, 0, 90, 4)],
+      shots=[sh(0, "prop:town", 0.55, "top", 0, el=89, fov=85, move="push", amount=0.12, roll=0.15)],
       look="sand_night_top"),
     # 3 모래가 다 떨어지는 날 세상이 뒤집힌다: 기울어지는 마을 (카메라 롤)
     B("sand_village", {}, props=[mk("town", 0, -20, 0, 90, 20)],
@@ -211,15 +211,15 @@ BEATS = [
     B("sand_rim", {"doyun": [-2, -9, 160], "seah": [2, -10, 200]},
       do=[pose("seah", {"rarm.swing": 100, "rarm.raise": 10}, "w2", "shock"), face("doyun", "sus")],
       props=[P("glass_carving", 0, -13.8)],
-      shots=[sh(0, "seah", "medium", "chest", 0), sh("w3", ["seah", "prop:glass_carving"], "medium", "chest", 30)],
+      shots=[sh(0, "seah", "medium", "chest", 0), sh("w3", ["seah", "prop:glass_carving"], "medium", "chest", 15, world_az=True)],
       look="sand_dusk"),
     # 16 손톱으로 긁어 쓴 글씨: 인서트 '우리는 장난감이 아니다'
     B("sand_rim", {}, props=[P("glass_carving", 0, -13.8), mk("words", 0, -13.6, 5.4, 9, 1.8)],
-      shots=[sh(0, "prop:words", 0.5, "chest", 0, move="push", amount=0.25)],
+      shots=[sh(0, "prop:words", 0.14, "chest", 0, world_az=True, move="push", amount=0.25)],
       sfx=[["ui_scratch", 0.2, 0.4]], look="sand_dusk"),
     # 17 같은 손이 그린 그림
-    B("sand_rim", {}, props=[P("glass_carving", 0, -13.8), mk("doodle", -2.6, -13.6, 0.8, 6, 5)],
-      shots=[sh(0, "prop:doodle", 0.7, "chest", 0, move="push", amount=0.2)], look="sand_dusk"),
+    B("sand_rim", {}, props=[P("glass_carving", 0, -13.8), mk("doodle", -1.0, -13.6, 0.8, 8, 5)],
+      shots=[sh(0, "prop:doodle", 0.45, "chest", 0, world_az=True, move="push", amount=0.2)], look="sand_dusk"),
     # 18 세아: 이게 무슨 뜻이야?
     B("sand_rim", {"seah": [1, -9, 200], "doyun": [-2, -9, 160]},
       do=[face("seah", "worried"), face("doyun", "sus")],
@@ -260,31 +260,32 @@ BEATS = [
       shots=[sh(0, ["seah", "doyun"], "wide", "chest", 90, follow=True)],
       sfx=[["step_grass", 0.3, 0.3]], look="sand_night"),
     # 25 시계지기가 막아섰다
-    B("sand_village", {"keeper": [0, 0, 0], "guard1": [-3, 1, 20], "guard2": [3, 1, -20], "doyun": [-2, 10, 180],
-                       "seah": [2, 10, 180]},
+    B("sand_village", {"keeper": [0, 0, 0], "guard1": [-3, 1, 20], "guard2": [3, 1, -20], "doyun": [-8, 8, 150],
+                       "seah": [-5, 9, 160]},
       do=[face("keeper", "smug"), face("doyun", "shock"), face("seah", "worried")],
-      shots=[sh(0, ["keeper", "guard1", "guard2"], "medium", "chest", 0)], look="sand_night"),
+      shots=[sh(0, ["keeper", "guard1", "guard2"], "medium", "chest", 20, world_az=True),
+             sh("w3", ["doyun", "seah"], "medium", "chest", 160, world_az=True)], look="sand_night"),
     # 26 시계지기: 그 비밀, 우리 집안은 천 년 전부터 알고 있었다
     B("sand_village", {"keeper": [0, 0, 0], "doyun": [-2, 8, 180]},
       do=[face("keeper", "evil"), pose("keeper", {"rarm.swing": 30, "rarm.raise": 40, "head.nod": 8}, "w0")],
       shots=[sh(0, "keeper", "close", "chest", 10, move="push", amount=0.3)], look="sand_night"),
     # 27 뒤집힘이 하늘의 벌이라고 믿어야 목숨값을 바치지: 금고 문 열림, 금 항아리 산더미
-    B("sand_village", {"keeper": [2, -6, 160]},
+    B("sand_village", {"keeper": [5, -4, 20]},
       do=[pose("keeper", WIDE, "w5", "kg_smirk")],
       props=[P("vault_door", -2, -16, yaw=90), P("gold_pile", -2, -10)],
-      shots=[sh(0, "keeper", "medium", "chest", 0), sh("w5", ["keeper", "prop:gold_pile"], "wide", "high", -20)],
+      shots=[sh(0, "keeper", "medium", "chest", 0), sh("w5", ["keeper", "prop:gold_pile"], "wide", "high", 10, world_az=True)],
       sfx=[["door_open", "w4", 0.5], ["metal", "w6", 0.35]], look="sand_night"),
     # 28 대대로 유리 글씨를 모래 반죽으로 덮었다 (플래시백)
-    B("sand_rim", {"oldkeeper": [1, -11, 180]},
+    B("sand_rim", {"oldkeeper": [3.5, -11, 200]},
       do=[pose("oldkeeper", TOUCH, 0, "evil")],
       props=[P("glass_carving", 0, -13.8)],
-      shots=[sh(0, "oldkeeper", "medium", "chest", 200, world_az=True)], look="sand_dusk"),
+      shots=[sh(0, ["oldkeeper", "prop:glass_carving"], "medium", "chest", 15, world_az=True)], look="sand_dusk"),
     # 29 이 녀석들을 금고에 가둬라!
     B("sand_village", {"keeper": [0, 0, 0], "guard1": [-3, 4, 180], "guard2": [3, 4, 180], "doyun": [-2, 8, 180],
                        "seah": [2, 8, 180]},
       do=[pose("keeper", POINT_UP, 0, "kg_rage"), dict(who="guard1", do="walk", to=[-2, 7], at="w1"),
           dict(who="guard2", do="walk", to=[2, 7], at="w1"), face("doyun", "terror"), face("seah", "scream")],
-      shots=[sh(0, "keeper", "medium", "ground", 0), sh("w1", ["doyun", "seah", "guard1"], "medium", "chest", 0)],
+      shots=[sh(0, "keeper", "medium", "ground", 0), sh("w1", ["doyun", "seah"], "medium", "chest", 180, world_az=True)],
       look="sand_night"),
     # 30 땅이 기울기 시작했다, 천 번째 뒤집힘 (카메라 롤 + 굴러가는 항아리)
     B("sand_village", {"doyun": [-2, 6, 0], "seah": [2, 6, 0], "keeper": [0, -2, 0]},
@@ -324,8 +325,8 @@ BEATS = [
     B("giant_desk", {}, props=[P("giant_head_wow", 0, -110, -6, scale=1.8, name="head"), mk("hg", 0, 0, 0, 50, 62)],
       shots=[sh(0, ["prop:head", "prop:hg"], 0.8, "chest", 0, move="push", amount=0.2)]),
     # 37 조심스럽게 내려놓았다, 옆으로 눕혀서
-    B("giant_desk", {}, props=[mk("hg", 0, 0, 0, 70, 50), P("giant_hand", 30, 0, 50, name="hand",
-                                                         path=[[0, 30, 0, 0, 50], ["w5", 44, 0, 0, 90]])],
+    B("giant_desk_side", {}, props=[mk("hg", 0, 0, 0, 70, 50), P("giant_hand", 30, 0, 50, name="hand",
+                                                              path=[[0, 30, 0, 0, 50], ["w5", 44, 0, 0, 90]])],
       shots=[sh(0, "prop:hg", 0.7, "high", 30, move="orbit")],
       sfx=[["wood_knock", "w4", 0.5]]),
     # 38 뒤집힘날은 영원히 사라졌다: 끈 풀고 나와 서로 안음
@@ -339,7 +340,7 @@ BEATS = [
       shots=[sh(0, "prop:vault", 0.7, "chest", 0, move="push", amount=0.3)], look="sand_dawn"),
     # 40 시계지기: 살려줘! 내 금! (목까지 파묻힘, 금화가 쏟아짐)
     B("sand_village", {"keeper": [-2, -9, 0]},
-      do=[dict(who="keeper", do="sink", by=4.2, at=0), face("keeper", "scream")],
+      do=[dict(who="keeper", do="sink", by=2.6, at=0), face("keeper", "scream")],
       props=[P("sand_mound", -2, -9), P("coin_rain", -2, -9, 3.0, path=[[0, -2, -9, 0, 8], ["w3", -2, -9, 0, 0.5]])],
       shots=[sh(0, "keeper", "close", "chest", 0, move="push", amount=0.3)],
       sfx=[["metal", "w2", 0.5], ["metal", "w3", 0.5], ["punch_light", "w4", 0.3]], look="sand_dawn"),
@@ -348,15 +349,14 @@ BEATS = [
       do=[dict(who="v1", do="carry", to=[-8, 12], at=0), dict(who="v2", do="carry", to=[0, 14], at=0.3),
           dict(who="v3", do="carry", to=[8, 12], at=0.6), face("v1", "joy"), face("v2", "kg_cheer"), face("v3", "happy")],
       props=[P("gold_pile", -2, -6)],
-      shots=[sh(0, ["v1", "v2", "v3"], "wide", "chest", 0)], look="sand_dawn"),
+      shots=[sh(0, ["v1", "v2", "v3"], "wide", "chest", 0, world_az=True)], look="sand_dawn"),
     # 42 다음 날 아침, 처음 보는 게 떠올랐다: 거인이 모래시계를 창가로
-    B("giant_desk", {}, props=[mk("hg", 0, 0, 0, 70, 50)],
+    B("giant_desk_side", {}, props=[mk("hg", 0, 0, 0, 70, 50)],
       shots=[sh(0, "prop:hg", 0.6, "chest", -30, move="orbit")], look="sand_dawn"),
     # 43 그건 진짜 해였다: 메인 샷, 크레인 업 와이드 (금빛 마을)
     B("sand_village", {"doyun": [0, 6, 180]},
       do=[pose("doyun", LOOK_UP, 0, "kg_stunned")],
-      props=[mk("town", 0, -20, 0, 90, 30)],
-      shots=[sh(0, "prop:town", 0.75, "high", 180, world_az=True, move="pull", amount=0.35)],
+      shots=[sh(0, "doyun", "wide", "ground", 20, world_az=True, move="pull", amount=0.35)],
       sfx=[["s_riser_burst", 0.3, 0.4]], look="sand_dawn"),
     # 44 천 년 만에 우리 마을에 아침이 왔다: 지붕 위 세 사람, 손 흔드는 거인, 줌아웃 엔딩
     B("sand_village", {"doyun": [-1.5, 6, 180], "seah": [1.5, 6, 180], "grandma": [4, 7, 180]},

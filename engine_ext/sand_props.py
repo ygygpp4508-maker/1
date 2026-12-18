@@ -37,7 +37,7 @@ def _m():
 
 def _skin():
     m, nt, b = K._principled("sd_giantskin", 0.55)
-    b.inputs["Base Color"].default_value = S.hexcol("#f2c9a0")
+    b.inputs["Base Color"].default_value = S.hexcol("#f7d2ac")
     try:
         b.inputs["Subsurface Weight"].default_value = 0.15
         b.inputs["Subsurface Radius"].default_value = (1.0, 0.5, 0.3)
@@ -94,20 +94,27 @@ def pillar_poor(k):
 
 # ------------------------------------------------------------------ 광장 소품
 def sand_gauge(level):
-    """모래 눈금 탑: 둥근 흙 탑 + 유리관 + 남은 모래 높이 (level 0~1) + 눈금."""
+    """모래 눈금 탑: 둥근 돌 받침 + 굵은 유리 원통 (안의 모래 높이 = level 0~1) + 황동 테 + 나무 눈금판 + 지붕 판."""
     def b(k):
         m = _m()
 
         def f():
-            K.lathe("sd_gbase", [(2.2, 0), (2.2, 0.8), (1.8, 1.0), (1.6, 9.0), (2.0, 9.3), (2.0, 9.8), (1.2, 10.4),
-                                 (0.2, 11.4)], m["adobe"][0], 32, wobble=0.06)
-            K.lathe("sd_gtube", [(0.75, 2.0), (0.75, 8.2)], m["glass"], 32, cap_top=False, cap_bottom=False)
-            K.lathe("sd_gsand", [(0.68, 2.0), (0.68, 2.0 + 6.1 * level)], m["sand"], 32)
-            for i in range(11):
-                z = 2.0 + i * 0.61
-                K.lathe("sd_gtick", [(0.78, z), (0.95 if i % 5 == 0 else 0.86, z + 0.04), (0.78, z + 0.08)],
-                        m["brass"], 24)
-            K.lathe("sd_gcap", [(0.9, 8.2), (1.0, 8.4), (0.9, 8.6)], m["brass"], 24)
+            K.lathe("sd_gbase", [(2.6, 0), (2.6, 0.9), (2.2, 1.1), (2.1, 1.8), (2.5, 2.0), (2.5, 2.4)], m["stone"], 40,
+                    wobble=0.05)
+            K.lathe("sd_gtube", [(1.5, 2.4), (1.5, 10.2)], K.glass_mat("sd_gglass", "#eaf4ff", 0.35), 40,
+                    cap_top=False, cap_bottom=False)
+            K.lathe("sd_gsand", [(1.38, 2.4), (1.38, 2.4 + 7.6 * level - 0.15), (1.2, 2.4 + 7.6 * level),
+                                 (0.0, 2.4 + 7.6 * level)], m["sand"], 40, cap_top=False)
+            for z in (2.4, 6.3, 10.2):
+                K.lathe("sd_gring", [(1.5, z - 0.2), (1.68, z - 0.12), (1.68, z + 0.12), (1.5, z + 0.2)], m["brass"], 40)
+            K.lathe("sd_gtop", [(2.4, 10.4), (2.6, 10.6), (2.6, 11.0), (2.3, 11.2), (0.0, 11.2)], m["wood"], 40,
+                    cap_bottom=True)
+            for i in range(9):                 # 나무 눈금판 (앞, +y 쪽)
+                z = 2.6 + i * 0.95
+                K.blob_box("sd_gtick", (0, 1.75, z), (0.9 if i % 2 == 0 else 0.5, 0.12, 0.14), m["wood_dark"],
+                           round_=0.04, wobble=0.0, levels=0)
+            for s_ in (-1, 1):
+                K.lathe("sd_gpost", [(0.22, 2.4), (0.2, 10.4)], m["wood"], 10, loc=(s_ * 2.0, 0.6, 0))
         _adopt(k, f)
     return b
 
@@ -191,8 +198,8 @@ def coin_rain(k):
     def f():
         M = K.Merge("sd_rain")
         rng = random.Random(11)
-        for i in range(90):
-            M.pebble((rng.uniform(-1.6, 1.6), rng.uniform(-1.6, 1.6), rng.uniform(0, 6)), 0.2, m["gold"],
+        for i in range(40):
+            M.pebble((rng.uniform(-1.2, 1.2), rng.uniform(-1.2, 1.2), rng.uniform(0, 6)), 0.14, m["gold"],
                      squash=0.25, seed=i, yaw=rng.uniform(0, 6))
         M.build(shadows=False)
     _adopt(k, f)
@@ -237,7 +244,7 @@ def glass_carving(k):
             ob.rotation_euler = (0, 0, math.radians(180))
         # 모래 반죽으로 덮였던 자국 (반쯤 벗겨진 덩어리)
         for i, (x, z, s) in enumerate(((-4.5, 6.6, 1.1), (4.8, 5.8, 0.9), (-3.0, 2.2, 1.3))):
-            K.blob_box("sd_paste", (x, 0.15, z), (s * 2.2, 0.3, s * 1.4), m["paste"], round_=0.12, wobble=0.15, seed=i)
+            K.blob_box("sd_paste", (x, 0.08, z), (s * 2.0, 0.12, s * 1.1), m["paste"], round_=0.05, wobble=0.08, seed=i)
     _adopt(k, f)
 
 
@@ -407,6 +414,6 @@ SIZES = {
     "sand_mound": dict(size=(9.0, 9.0, 2.8)), "glass_carving": dict(size=(12.0, 0.4, 8.0)),
     "lantern_word": dict(size=(80.0, 32.0, 1.2)), "giant_hand": dict(size=(30.0, 28.0, 66.0)),
     "fingerprint": dict(size=(42.0, 1.0, 50.0)), "tie_pillar": dict(size=(1.2, 1.2, 8.0)),
-    "oven": dict(size=(4.4, 4.4, 3.8)), "gauge_30": dict(size=(4.4, 4.4, 11.4)), "gauge_3": dict(size=(4.4, 4.4, 11.4)),
+    "oven": dict(size=(4.4, 4.4, 3.8)), "gauge_30": dict(size=(5.2, 5.2, 11.2)), "gauge_3": dict(size=(5.2, 5.2, 11.2)),
     "giant_head": dict(size=(60.0, 56.0, 64.0)), "giant_head_wow": dict(size=(60.0, 56.0, 64.0)),
 }

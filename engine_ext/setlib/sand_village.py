@@ -115,6 +115,16 @@ def build(rng, lk):
     # 등불
     for x, y in ((-17, 12), (17, 12), (-18, -8), (18, -10)):
         K.lamp_post(m, x, y, light_on=night, energy=260.0 if night else 0.0)
+    if lk.get("name") == "sand_dawn":        # 진짜 해: 유리 하늘 너머 커다란 아침 해 (창가 햇빛)
+        sun = K.lathe("sd_realsun", [(0, 0), (26, 0), (26, 1), (0, 1)], K.emit_mat("sd_realsunm", "#fff2c8", 9.0), 64)
+        sun.location = (-40, -300, 95)
+        sun.rotation_euler = (1.5708, 0, 0)
+        sun.visible_shadow = False
+        halo = K.lathe("sd_sunhalo", [(26, 0), (60, 0), (60, 0.5), (26, 0.5)],
+                       K.emit_mat("sd_halom", "#ffd890", 1.2, alpha=0.35), 64)
+        halo.location = (-40, -301, 95)
+        halo.rotation_euler = (1.5708, 0, 0)
+        halo.visible_shadow = False
     if night:
         for x, y in ((-24, -10), (22, -14), (0, -55), (-40, -40), (40, -40)):
             K.light((x, y, 6.0), "#ff9e4a", 900.0, radius=1.5)

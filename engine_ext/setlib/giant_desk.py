@@ -95,4 +95,4 @@ def build(rng, lk):
         ob = bpy.data.objects.new("sd_dawnsun", L)
         bpy.context.scene.collection.objects.link(ob)
         ob.rotation_euler = (math.radians(68), 0, math.radians(200))
-    K.light((0, 120, 80), "#8a7ab0", 2.0e5, radius=40.0)       # 방 앞쪽 은은한 채움 빛
+    K.light((0, 120, 80), "#c8b8a8", 2.0e5, radius=40.0)       # 방 앞쪽 은은한 채움 빛

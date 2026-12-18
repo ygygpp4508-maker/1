@@ -66,7 +66,7 @@ LOOKS["sand_night_top"] = dict(LOOKS["sand_night"], haze=None, exposure=0.5)   #
 LOOKS["sand_dawn"] = dict(     # 마지막 해돋이: 창가 아침 햇살, 금빛
     exposure=0.15, sat=1.12, contrast=0.05, lift=(0.01, 0.005, 0.0),
     bloom=0.55, bloom_threshold=0.85, bloom_size=0.6,
-    haze=dict(color="#ffd59a", start=45.0, scale=130.0, max=0.5),
+    haze=dict(color="#ffd59a", start=60.0, scale=200.0, max=0.3),
     dof=((18.0, 0.0), (10.0, 0.6), (5.5, 1.2)),
     sun=dict(energy=4.0, elev=22.0, az=-55.0, color="#ffd08a", angle=0.8),
     ambient=dict(color="#e0b8a0", strength=0.65),

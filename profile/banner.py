@@ -19,10 +19,8 @@ def make(src, out, guide=None):
     im = Image.open(src).convert("RGB").resize((W, H), Image.LANCZOS)
     im = ImageEnhance.Color(im).enhance(1.08).convert("RGBA")
     T = lambda xy, s, txt, col: O.stroke_text(im, xy, txt, s, col, max(3, round(s * 0.07)))
-    T((745, 660), 176, "코르소", (255, 255, 255))
-    T((745, 820), 60, "로블록스 상상 숏폼", (255, 170, 70))
-    T((1810, 665), 92, "만약 이런", (255, 230, 90))
-    T((1810, 785), 92, "세상이라면?", (255, 230, 90))
+    T((750, 715), 176, "코르소", (255, 255, 255))
+    T((1810, 715), 176, "스토리", (255, 255, 255))
     im.convert("RGB").save(out, quality=95)
     if guide:
         g = im.convert("RGB")

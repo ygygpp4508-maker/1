@@ -23,10 +23,10 @@ index c747333..d463046 100644
          _hide_blocking_extras(self, frames)
          extra = {"look": self.look} if self.look else {}
 diff --git a/bounce/core/propinfo.py b/bounce/core/propinfo.py
-index 505fd48..3dccd8e 100644
+index 505fd48..3ef9e61 100644
 --- a/bounce/core/propinfo.py
 +++ b/bounce/core/propinfo.py
-@@ -129,3 +129,21 @@ def place_on(set_name, on, x=None, y=None):
+@@ -129,3 +129,29 @@ def place_on(set_name, on, x=None, y=None):
      x = (x0 + x1) / 2 if x is None else min(max(x, x0 + 0.5), x1 - 0.5)
      y = (y0 + y1) / 2 if y is None else min(max(y, y0 + 0.5), y1 - 0.5)
      return x, y, z
@@ -46,6 +46,14 @@ index 505fd48..3dccd8e 100644
 +try:
 +    import sj_props as _sjp
 +    PROPS.update(_sjp.SIZES)
++except ImportError:
++    pass
++
++
++# engine_ext: 5편 1cm 소품 크기 (render/ilcm_props.py)
++try:
++    import ilcm_props as _ilp
++    PROPS.update(_ilp.SIZES)
 +except ImportError:
 +    pass
 diff --git a/bounce/render/blender_render.py b/bounce/render/blender_render.py
@@ -137,10 +145,10 @@ index 58ae6df..fb0d272 100644
          raise ValueError("unknown creature style %r" % style_spec)
      k.root.location = loc
 diff --git a/bounce/render/proplib.py b/bounce/render/proplib.py
-index 87e808e..c7c67e1 100644
+index 87e808e..2c30c7c 100644
 --- a/bounce/render/proplib.py
 +++ b/bounce/render/proplib.py
-@@ -620,3 +620,19 @@ def build(name, parent=None):
+@@ -620,3 +620,27 @@ def build(name, parent=None):
      if parent is not None:
          k.root.parent = parent
      return k.root
@@ -160,11 +168,19 @@ index 87e808e..c7c67e1 100644
 +    BUILDERS.update(_sjp.BUILDERS)
 +except ImportError:
 +    pass
++
++
++# engine_ext: 5편 1cm 소품 (ilcm_props.py)
++try:
++    import ilcm_props as _ilp
++    BUILDERS.update(_ilp.BUILDERS)
++except ImportError:
++    pass
 diff --git a/bounce/render/sets.py b/bounce/render/sets.py
-index 07ab880..347c431 100644
+index 07ab880..0198361 100644
 --- a/bounce/render/sets.py
 +++ b/bounce/render/sets.py
-@@ -1458,3 +1458,10 @@ def build_effects(data):
+@@ -1458,3 +1458,17 @@ def build_effects(data):
  
  def update_effects(frame, data, fr):
      pass
@@ -175,6 +191,40 @@ index 07ab880..347c431 100644
 +    import sj_kit  # noqa: F401
 +except ImportError:
 +    pass
++
++
++# engine_ext: 5편 1cm 룩 (render/ilcm_kit.py)
++try:
++    import ilcm_kit  # noqa: F401
++except ImportError:
++    pass
+diff --git a/bounce/render/sets_school.py b/bounce/render/sets_school.py
+index 2b04b22..5866e08 100644
+--- a/bounce/render/sets_school.py
++++ b/bounce/render/sets_school.py
+@@ -75,8 +75,11 @@ def text(body, loc, size, color, rot=(math.radians(90), 0, math.radians(180)), e
+     cu.extrude = extrude
+     cu.align_x = align
+     cu.align_y = "CENTER"
+-    for path in (r"C:\Windows\Fonts\ARLRDBD.TTF", r"C:\Windows\Fonts\arialbd.ttf",
+-                 S.os.path.join(S.ROOT, "assets", "fonts", "Montserrat-800.ttf")):
++    paths = (r"C:\Windows\Fonts\ARLRDBD.TTF", r"C:\Windows\Fonts\arialbd.ttf",
++             S.os.path.join(S.ROOT, "assets", "fonts", "Montserrat-800.ttf"))
++    if any(0xAC00 <= ord(ch) <= 0xD7A3 for ch in body):        # engine_ext: 한글은 Black Han Sans (OFL)
++        paths = (S.os.path.join(S.ROOT, "assets", "fonts", "BlackHanSans-Regular.ttf"),) + paths
++    for path in paths:
+         try:
+             cu.font = bpy.data.fonts.load(path, check_existing=True)
+             break
+@@ -615,7 +618,7 @@ def school_front(rng, lk):
+         B.box((0, Y0 + 1.0 + k * 1.0, 0.25 + k * 0.4), (14.0 - k * 0.0, 2.0, 0.5 + k * 0.8), concrete)
+     B.box((0, Y0 + 0.3, 15.0), (30.0, 0.3, 4.0), mat("school_sign", "#1d4ed8", 0.5))
+     B.build()
+-    text("MAPLE HILL SCHOOL", (0, Y0 + 0.5, 15.0), 2.2, "#ffffff", rot=(math.radians(90), 0, math.radians(180)))
++    text("능력고등학교", (0, Y0 + 0.5, 15.0), 2.2, "#ffffff", rot=(math.radians(90), 0, math.radians(180)))
+     # grounds between the road and the school: hedges, flagpole, sign, trees, bike rack, bus
+     flag = Batch("flag")
+     flag.box((-22.0, -29.0, 9.0), (0.35, 0.35, 18.0), mat("pole", "#d9dde5", 0.3))
 diff --git a/bounce/run.py b/bounce/run.py
 index 408799f..b49fd12 100644
 --- a/bounce/run.py

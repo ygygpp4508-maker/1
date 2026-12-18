@@ -1,0 +1,10 @@
+{
+  "use": "school sports field on sports day (dirt field with white lines, grandstand with seats behind, tents, soccer goals, mesh fence, apartment blocks around); the stand roof is a beat prop so it can fall",
+  "look": "ilcm_day",
+  "surface": "dirt",
+  "ambience": null,
+  "stage": [-20, -14, 20, 14],
+  "regions": [[[-62, -42, 62, 34], "dirt"]],
+  "lanes": [[-50, 20, 50, 20]],
+  "spots": [[-12, 8, 200], [12, 8, 160]]
+}

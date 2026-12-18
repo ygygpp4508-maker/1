@@ -1,0 +1,200 @@
+# -*- coding: utf-8 -*-
+"""5편 합성: 자막(얇은 테두리, 2배 해상도로 그린 뒤 축소, 부드러운 그림자) + 오디오(목소리 + 배경음악 한 곡 + 직접 합성 효과음).
+
+usage:
+  python compose.py audio   <engine> <clip>                       -> <clip>/audio/final_audio.wav
+  python compose.py preview <engine> <clip> <pv_dir> <out_dir>    -> 미리보기_100프레임.mp4 + 장면 jpg
+  python compose.py final   <engine> <clip> <frames_dir> <out.mp4>
+"""
+import glob
+import json
+import os
+import re
+import subprocess
+import sys
+
+import numpy as np
+import soundfile as sf
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+FONT = os.path.join(HERE, "fonts", "BlackHanSans-Regular.ttf")
+MUSIC = (sorted(glob.glob("/mnt/project-files/*/music/4_액션_action.mp3")) or [""])[0]
+SR, FPS, TOTAL = 48000, 24, 165.0
+KEY_Y = ["1cm", "1센티", "류진", "소미", "하준", "번개", "꼴찌", "최강", "랭킹표", "체육대회"]
+KEY_P = ["중력", "떠올랐다", "멈췄다", "끊어졌다", "납작", "정원"]
+NAME = {"ryujin": ("류진", (255, 210, 40)), "somi": ("소미", (150, 220, 110)), "hajun": ("하준", (190, 150, 255)),
+        "crowd": ("다같이", (230, 230, 230))}
+
+
+def chunks(text, maxc=12):
+    text = text.replace("…", "… ").replace("  ", " ")
+    out, cur = [], ""
+    for w in text.split():
+        if cur and len(cur) + 1 + len(w) > maxc:
+            out.append(cur)
+            cur = w
+        else:
+            cur = (cur + " " + w).strip()
+        if re.search(r"[.!?]$", w) and len(cur) >= 5:
+            out.append(cur)
+            cur = ""
+    if cur:
+        out.append(cur)
+    return out
+
+
+def sub_events(subs):
+    ev = []
+    for s in subs:
+        cs = chunks(s["text"])
+        tot = sum(len(c) for c in cs)
+        t, du = s["t0"], s["t1"] - s["t0"]
+        for c in cs:
+            d = du * len(c) / tot
+            ev.append((t, t + d + 0.12, c, s["spk"]))
+            t += d
+    return ev
+
+
+def draw_sub(im, text, spk):
+    """코르소 규칙: 테두리는 글자 크기의 약 7%로 얇게, 2배로 그려 축소, 그림자는 흐린 반투명."""
+    W, H = im.size
+    sc = W / 1080
+    size = int(92 * sc)
+    toks = re.split(r"(\s+)", text)
+    cols = [(200, 150, 255) if any(k in tk for k in KEY_P) else (255, 216, 74) if any(k in tk for k in KEY_Y)
+            else (255, 255, 255) for tk in toks]
+    y = int(H * 0.69)
+    d = ImageDraw.Draw(im)
+    if spk in NAME:
+        name, tag = NAME[spk]
+        tf = ImageFont.truetype(FONT, int(52 * sc))
+        tw_ = d.textlength(name, font=tf)
+        bx0, by0 = W / 2 - tw_ / 2 - 18 * sc, y - 78 * sc
+        d.rounded_rectangle([bx0, by0, bx0 + tw_ + 36 * sc, by0 + 64 * sc], radius=int(14 * sc), fill=tag)
+        d.text((W / 2 - tw_ / 2, by0 + 6 * sc), name, font=tf, fill=(20, 20, 20))
+    SS = 2
+    f2 = ImageFont.truetype(FONT, size * SS)
+    sw2 = max(2, int(size * SS * 0.07))
+    w2 = [ImageDraw.Draw(Image.new("L", (1, 1))).textlength(tk, font=f2) for tk in toks]
+    pad = sw2 * 4
+    lw, lh = int(sum(w2) + pad * 2), int(size * SS * 1.5 + pad * 2)
+    layer = Image.new("RGBA", (lw, lh), (0, 0, 0, 0))
+    ld = ImageDraw.Draw(layer)
+    xx = pad
+    for tk, c, w in zip(toks, cols, w2):
+        ld.text((xx, pad), tk, font=f2, fill=c + (255,), stroke_width=sw2, stroke_fill=(18, 18, 22, 255))
+        xx += w
+    sh = Image.new("RGBA", layer.size, (0, 0, 0, 0))
+    sh.putalpha(layer.getchannel("A").filter(ImageFilter.GaussianBlur(sw2 * 0.9)).point(lambda p: int(p * 0.55)))
+    comp = Image.new("RGBA", layer.size, (0, 0, 0, 0))
+    comp.alpha_composite(sh, (int(sw2 * 0.4), int(sw2 * 0.9)))
+    comp.alpha_composite(layer)
+    comp = comp.resize((lw // SS, lh // SS), Image.LANCZOS)
+    base = im.convert("RGBA")
+    base.alpha_composite(comp, (int((W - sum(w2) / SS) / 2 - pad / SS), int(y - pad / SS)))
+    return base.convert("RGB")
+
+
+def load_wav(p):
+    x, s = sf.read(p, dtype="float32")
+    if x.ndim > 1:
+        x = x.mean(1)
+    if s != SR:
+        n = int(len(x) * SR / s)
+        x = np.interp(np.linspace(0, len(x) - 1, n), np.arange(len(x)), x).astype(np.float32)
+    return x
+
+
+def audio(eng, clip):
+    N = int(TOTAL * SR)
+    vo = load_wav(os.path.join(clip, "audio", "vo.wav"))[:N]
+    vo = np.pad(vo, (0, N - len(vo)))
+    subs = json.load(open(os.path.join(clip, "subs.json")))["subs"]
+    S = lambda i: subs[i]["t0"]  # noqa: E731
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", MUSIC, "-ac", "1", "-ar", str(SR), "/tmp/il_music.wav"], check=True)
+    m = load_wav("/tmp/il_music.wav")
+    xf = int(1.5 * SR)
+    mus = np.zeros(N + len(m), np.float32)
+    ramp = np.linspace(0, 1, xf, dtype=np.float32)
+    pos = 0
+    while pos < N:                      # 한 곡을 1.5초 크로스페이드로 이어 반복
+        seg = m.copy()
+        if pos:
+            seg[:xf] *= ramp
+            mus[pos:pos + xf] *= 1 - ramp
+        mus[pos:pos + len(seg)] += seg
+        pos += len(m) - xf
+    mus = mus[:N]
+    pts = [(0, 0.20), (S(18) - 0.5, 0.20), (S(18), 0.30), (S(28) + 1.0, 0.30), (S(29), 0.0), (S(31) + 1.5, 0.0),
+           (S(32), 0.36), (S(42), 0.36), (S(43), 0.24), (TOTAL - 2.0, 0.24), (TOTAL, 0.0)]
+    tt = np.arange(N) / SR
+    g = np.interp(tt, [p[0] for p in pts], [p[1] for p in pts]).astype(np.float32)
+    k = int(0.15 * SR)
+    env = np.convolve(np.abs(vo), np.ones(k) / k, mode="same")
+    mus = mus * g * (1 - 0.35 * np.clip(env / 0.05, 0, 1))
+    fx = np.zeros(N + 12 * SR, np.float32)
+    for t, nm, gain in json.load(open(os.path.join(clip, "sfx.json"))):
+        p = os.path.join(eng, "assets", "sfx", nm + ".wav")
+        if not os.path.exists(p):
+            print("missing sfx", nm)
+            continue
+        x = load_wav(p) * 0.55 * gain
+        a = int(t * SR)
+        fx[a:a + len(x)] += x[: len(fx) - a]
+    mix = vo + mus + fx[:N]
+    mix[: int(0.3 * SR)] *= np.linspace(0, 1, int(0.3 * SR))
+    mix = np.tanh(mix * 1.05) * 0.95             # 부드러운 리미터 (최대 0.95, 찢어짐 없음)
+    out = os.path.join(clip, "audio", "final_audio.wav")
+    sf.write(out, np.stack([mix, mix], 1), SR, subtype="PCM_16")
+    return out
+
+
+def overlay(im, t, ev):
+    for t0, t1, txt, spk in ev:
+        if t0 <= t < t1:
+            return draw_sub(im, txt, spk)
+    return im
+
+
+def preview(eng, clip, pv, out):
+    sys.path.insert(0, os.path.join(eng, "bounce", "tools"))
+    import plan_story
+    _, SEGS, frames_of, _ = plan_story.load(clip)
+    ev = sub_events(json.load(open(os.path.join(clip, "subs.json")))["subs"])
+    fdir = os.path.join(out, "frames")
+    os.makedirs(fdir, exist_ok=True)
+    items = []
+    for i, (_, t0, t1, _, _) in enumerate(SEGS):
+        f0, _ = frames_of(t0, t1)
+        for p in sorted(glob.glob(os.path.join(pv, str(i), "frames", "*.png"))):
+            items.append((f0 + int(os.path.basename(p)[:4]) - 1, p, i))
+    items.sort()
+    lst = []
+    for j, (n, p, i) in enumerate(items):
+        t = n / FPS
+        im = Image.open(p).convert("RGB").resize((1080, 1920), Image.LANCZOS)
+        im = overlay(im, t, ev)
+        q = os.path.join(fdir, "%03d.jpg" % j)
+        im.save(q, quality=90)
+        lst.append((t, q))
+    with open(os.path.join(out, "list.txt"), "w") as f:
+        for j, (t, q) in enumerate(lst):
+            nxt = lst[j + 1][0] if j + 1 < len(lst) else TOTAL
+            f.write("file '%s'\nduration %.3f\n" % (q, max(0.05, nxt - t)))
+        f.write("file '%s'\n" % lst[-1][1])
+    mp4 = os.path.join(out, "미리보기_100프레임.mp4")
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", os.path.join(out, "list.txt"),
+                    "-i", os.path.join(clip, "audio", "final_audio.wav"), "-map", "0:v", "-map", "1:a",
+                    "-vf", "scale=540:960,fps=24,format=yuv420p", "-c:v", "libx264", "-crf", "24", "-c:a", "aac",
+                    "-b:a", "160k", "-t", "%.2f" % TOTAL, mp4], check=True)
+    print("frames", len(lst), "->", mp4)
+
+
+if __name__ == "__main__":
+    mode = sys.argv[1]
+    if mode == "audio":
+        print(audio(sys.argv[2], sys.argv[3]))
+    elif mode == "preview":
+        preview(*sys.argv[2:6])

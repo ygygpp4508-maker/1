@@ -1,0 +1,10 @@
+{
+  "use": "Korean apartment neighbourhood street: sidewalk, two-lane road with crosswalk, row of small shops across (convenience store, snack bar, laundry, flower shop), apartment blocks, playground",
+  "look": "ilcm_day",
+  "surface": "concrete",
+  "ambience": null,
+  "stage": [-25, -2, 25, 4],
+  "regions": [[[-900, 5, 900, 60], "grass"]],
+  "lanes": [[-60, 3.5, 60, 3.5]],
+  "spots": [[-14, 2, 200], [16, 2, 160]]
+}

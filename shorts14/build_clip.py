@@ -131,7 +131,7 @@ WORK = {"arms.swing": (70, 70), "arms.raise": (-10, -10), "torso.pitch": 18, "he
 STEER = {"arms.swing": (78, 78), "arms.raise": (-14, -14), "torso.pitch": 8, "head.nod": -4}
 STEER_L = {"arms.swing": (92, 64), "arms.raise": (-14, -14), "torso.twist": 16, "torso.roll": -8, "head.nod": -4}
 STEER_R = {"arms.swing": (64, 92), "arms.raise": (-14, -14), "torso.twist": -16, "torso.roll": 8, "head.nod": -4}
-ARMS_X = {"arms.swing": (58, 58), "arms.raise": (-52, -52), "torso.pitch": -6, "head.nod": -8}
+ARMS_X = {"arms.swing": (-12, -12), "arms.raise": (34, 34), "torso.pitch": -8, "head.nod": -10}   # 허리에 손 (거만)
 SHOVE = {"arms.swing": (95, 95), "arms.raise": (-6, -6), "torso.pitch": 14, "lleg.swing": 22, "rleg.swing": -18}
 COUGH = {"torso.pitch": 30, "head.nod": 22, "rarm.swing": 70, "rarm.raise": -30, "larm.swing": 20}
 TOUCH = {"rarm.swing": 92, "rarm.raise": 4, "torso.pitch": 6}
@@ -418,7 +418,7 @@ BEATS = [
       sfx=[["sp_alarm", 0.0, 0.45]]),
     # 39 수백 개의 운석이 비처럼 쏟아졌다
     B(SPC, {}, look="sp_space_rocks",
-      props=rain(0.0, n=14, seed=9, x=0, y=-20, spread=40, dur=2.4) + [mk("rain", 0, -10, 0, 70, 30)],
+      props=rain(0.0, n=14, seed=9, x=0, y=-50, spread=26, dur=2.4, kind="meteor_m") + [mk("rain", 0, -30, 0, 60, 26)],
       shots=[sh(0, "prop:rain", 1.0, "chest", 170, world_az=True, el=8, fov=64, move="push", amount=0.2)],
       sfx=[["sp_meteor_whoosh", 0.1, 0.5], ["sp_meteor_whoosh", 0.8, 0.45], ["sp_meteor_impact", 1.4, 0.3]]),
     # 40 연습 때처럼 운석 사이를 빠져나감 (조종간 좌우)

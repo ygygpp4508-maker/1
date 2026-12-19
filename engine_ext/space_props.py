@@ -585,7 +585,7 @@ def flight_sim(k):
     for sx in (-1, 1):                                                         # 받침 기둥 + 큰 고리
         k.box((0.6, 0.8, 3.6), (sx * 3.4, 0, 2.5), STEEL, bevel=0.06)
         k.sphere(0.4, (sx * 3.4, 0, 4.2), ORANGE)
-    k.torus(3.4, 0.2, (0, 0, 4.2), STEEL, rot=(0, 90, 0), seg=48, ring=10)
+    k.torus(3.4, 0.2, (0, 0, 4.2), STEEL, rot=(90, 0, 0), seg=48, ring=10)
     # 공 모양 칸: 앞(+y)을 잘라 낸 껍질, 두께 0.15 (solidify)
     c = Vector((0, 0, 4.2))
     bm = bmesh.new()

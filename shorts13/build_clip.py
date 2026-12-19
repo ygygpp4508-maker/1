@@ -556,16 +556,20 @@ BEATS = [
       props=pins(speed=90) + [mk("msface", 0.5, 4.4, 0.6, 3, 2)],
       shots=[sh(0, "prop:msface", 0.32, "chest", 50, world_az=True, el=24, fov=55, move="push", amount=0.12)],
       sfx=[["s_chime", "w3", 0.3]]),
-    # 46 그날부터 마을 사람들은 나를 이렇게 불렀다. 운무곡의 푸른 바람 (난간 앞, 해돋이, 환호)
-    B(VIL, dict({"hg": [0, -10.5, 0], "ms": [-2.6, -10.2, 15], "do": [2.6, -10.2, -15], "tg": [4.8, -9.6, -25]},
-                **{k: [x, -9.6 - (i % 2) * 0.8, 0] for i, (k, x) in enumerate(zip(KIDS, (-9.5, -7.4, -5.2, 7.0, 9.0, 11.0)))}), look="nj_dawn",
-      do=[fc("hg", "happy"), hold("hg", "silver_bell"), fc("ms", "happy"), fc("do", "joy"), fc("tg", "kg_smirk"),
-          pose("do", CHEER, "w3", keep=True)] + [fc(k, "joy") for k in KIDS] + [hold(k, KID_PIN[k]) for k in KIDS] +
-         [pose(k, RAISE_PIN, "w%d" % (3 + i % 3), keep=True) for i, k in enumerate(KIDS)],
-      props=pins(speed=200) + [mk("end", 0, -9, 0, 20, 8)],
-      shots=[sh(0, "hg", "medium", "chest", 0, el=4, fov=55), sh("w5", "prop:end", 1.0, "chest", 0, world_az=True, el=10,
-                                                                 fov=62, move="pull", amount=0.3)],
-      sfx=[["nj_bell", "w6", 0.3], ["s_chime", "w7", 0.25]]),
+    # 46 그리고 그날 밤, 꺼졌던 등불이 다시 켜졌다. 이번 축제는, 모두가 함께였다 (다시 열린 등불 축제, 다 같이 웃음)
+    B(VIL, dict({"hg": [0, 6.0, 180], "ms": [-2.2, 6.4, 195], "do": [2.2, 6.4, 165], "tg": [4.4, 7.0, 160],
+                 "a0": [-7.5, 9.5, 200], "a1": [7.5, 9.8, 160], "a2": [-4.6, 9.8, 190], "a3": [5.0, 10.2, 170]},
+                **{k: [x, 8.2 + (i % 2) * 0.7, 180] for i, (k, x) in enumerate(zip(KIDS, (-6.4, -4.4, -2.0, 1.4, 3.6, 6.2)))}),
+      look="nj_fest",
+      do=[fc("hg", "happy"), hold("hg", "silver_bell"), fc("ms", "kg_cheer"), fc("do", "joy"), fc("tg", "kg_smirk"),
+          pose("do", CHEER, "w2", keep=True), pose("hg", CHEER, "w4", keep=True), pose("tg", CHEER, "w3", keep=True),
+          fc("a0", "happy"), fc("a1", "happy"), fc("a2", "joy"), fc("a3", "joy")] +
+         [fc(k, "joy") for k in KIDS] + [hold(k, KID_PIN[k]) for k in KIDS] +
+         [pose(k, RAISE_PIN, "w%d" % (2 + i % 3), keep=True) for i, k in enumerate(KIDS)],
+      props=pins(speed=200) + [mk("fest", 0, 7.4, 1.6, 4, 4)],
+      shots=[sh(0, ["hg", "ms", "do"], "medium", "chest", 180, world_az=True, el=6, fov=55),
+             sh("w4", "prop:fest", 0.34, "chest", 180, world_az=True, el=14, fov=62, move="pull", amount=0.25)],
+      sfx=[["nj_festival_amb", 0.0, 0.3], ["nj_bell", "w4", 0.3], ["s_chime", "w6", 0.25]]),
 ]
 assert len(BEATS) == 47, len(BEATS)
 

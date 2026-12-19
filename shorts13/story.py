@@ -2,7 +2,7 @@
 """13편 (3D): 운무곡의 유망주 닌자, 위기에서 각성해 최종 보스를 쓰러뜨리다. (완전 오리지널 세계관)
 
 spk: narr(한결 내레이션, 남자) / hangyeol(한결) / daon(다온, 친구 의술 닌자) / taegang(태강, 라이벌)
-     / master(여울 사부, 할머니) / heukmu(흑무, 최종 보스) / kid(마을 아이)
+     / master(여울 사부, 할아버지) / heukmu(흑무, 최종 보스) / kid(마을 아이)
 tts: 읽을 문장 (느낌표 없이), cap: 화면 자막(없으면 tts). tag: 감정 (줄 앞 쉼과 음량)
 """
 TITLE = ("운무곡 최고의 유망주,", "각성하다")
@@ -21,7 +21,7 @@ LINES = [
     dict(spk="taegang", tag="smug", tts="쳇, 또 한결이야? 시험이 쉬웠던 거겠지."),
     dict(spk="daon", tag="warmly", tts="태강아, 인정해. 한결이 진짜 대단하잖아."),
     dict(spk="narr", tag="calm", tts="사부님이 상급 닌자의 증표, 은방울을 걸어 주셨다."),
-    dict(spk="master", tag="pause warmly", tts="한결아. 강한 바람일수록, 혼자 불면 쉽게 꺾인다."),
+    dict(spk="master", tag="pause warmly", tts="한결아. 아무리 강해도, 혼자서는 금방 지친단다."),
     dict(spk="narr", tag="softly", tts="그때는 그 말이, 무슨 뜻인지 몰랐다."),
     # 13~16 등불 축제, 보스 등장
     dict(spk="narr", tag="pause warmly", tts="그날 밤은, 마을의 등불 축제였다."),
@@ -31,7 +31,7 @@ LINES = [
     dict(spk="heukmu", tag="ominous", tts="오랜만이구나, 운무곡."),
     dict(spk="narr", tag="dark", tts="백 년 전 쫓겨난 배신자, 흑무였다."),
     dict(spk="narr", tag="tense", tts="연기 속에서, 가면을 쓴 그림자 닌자들이 쏟아져 나왔다."),
-    dict(spk="master", tag="shouting", tts="모두 아이들을 데리고 뒤로 물러나라.", cap="모두 아이들을 데리고 뒤로 물러나라!"),
+    dict(spk="master", tag="shouting", tts="모두, 아이들을 데리고 어서 피해라.", cap="모두 아이들을 데리고 어서 피해라!"),
     dict(spk="hangyeol", tag="confident", tts="사부님, 여긴 제가 맡을게요."),
     # 22~24 유망주의 실력
     dict(spk="narr", tag="excited", tts="나는 골목을 가로지르며, 그림자 닌자들을 쓰러뜨렸다."),
@@ -47,7 +47,7 @@ LINES = [
     dict(spk="narr", tag="tense", tts="연기 손이 나를 내리치려던 순간, 사부님이 막아섰다."),
     dict(spk="narr", tag="pause dark", tts="그리고 사부님은, 그대로 쓰러지셨다."),
     dict(spk="hangyeol", tag="shouting", tts="사부님.", cap="사부님!"),
-    dict(spk="master", tag="softly slowly", tts="한결아. 혼자, 불지 마라.", cap="한결아... 혼자, 불지 마라."),
+    dict(spk="master", tag="softly slowly", tts="한결아. 혼자서 다 하려고, 하지 마라.", cap="한결아... 혼자서 다 하려고 하지 마라."),
     # 35~44 각성과 보스 처치
     dict(spk="narr", tag="pause emotional", tts="그제야 알았다. 나는 늘, 혼자서만 이기려 했다는 걸."),
     dict(spk="daon", tag="shouting", tts="한결아, 우리 바람도 가져가.", cap="한결아! 우리 바람도 가져가!"),
@@ -61,5 +61,5 @@ LINES = [
     dict(spk="narr", tag="calm", tts="흑무는 깨진 가면만 남기고, 흩어졌다."),
     # 45~46 결말
     dict(spk="narr", tag="pause warmly", tts="아침 해가 뜨자, 사부님이 눈을 뜨셨다."),
-    dict(spk="narr", tag="pause emotional slowly", tts="그날부터 사람들은, 나를 이렇게 불렀다. 운무곡의 푸른 바람."),
+    dict(spk="narr", tag="pause emotional slowly", tts="그리고 그날 밤, 꺼졌던 등불이 다시 켜졌다. 이번 축제는, 모두가 함께였다."),
 ]

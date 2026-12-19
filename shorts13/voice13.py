@@ -9,7 +9,7 @@ from story import LINES
 import tts as T
 import revoice2 as R
 
-T.VOICE.update({"narr": 6, "hangyeol": 6, "daon": 1, "taegang": 7, "master": 4, "heukmu": 9, "kid": 0})
+T.VOICE.update({"narr": 6, "hangyeol": 6, "daon": 1, "taegang": 7, "master": 8, "heukmu": 9, "kid": 0})
 SPEEDF = {"master": 0.94, "heukmu": 0.9}
 SPEED = 1.1
 TAIL, FADE = 0.35, 0.18

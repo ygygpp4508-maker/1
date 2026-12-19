@@ -1,7 +1,7 @@
 #!/bin/bash
 # 빠른 구도 확인: 장면마다 가운데 1장 (270x480 samples 4)
 cd /home/user/eng/bounce
-CLIP=${CLIP:-map_castle}; OUT=${OUT:-/tmp/qk11}
+CLIP=${CLIP:-ninja_wind}; OUT=${OUT:-/tmp/qk13}
 for i in "$@"; do
   mkdir -p $OUT/$i; rm -f $OUT/$i/frames/*.png
   SEG=$i /tmp/bvenv/bin/python run.py clips/$CLIP/story.py --out $OUT/$i --curves > $OUT/$i.log 2>&1

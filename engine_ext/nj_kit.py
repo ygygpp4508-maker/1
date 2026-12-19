@@ -271,9 +271,6 @@ def waterfall(B, x, y, z_top, z_bot, w=6.0, glow=0.5):
     B.box((x, y, (z_top + z_bot) / 2), (w, 0.6, H), wf2)
     for k in range(5):
         B.box((x - w / 2 + w * (k + 0.5) / 5, y + 0.35, (z_top + z_bot) / 2), (w / 9, 0.2, H), wf)
-    for k in range(6):
-        B.cone((x + (k - 2.5) * w * 0.28, y + 1.5 + (k % 2) * 1.2, z_bot - 0.2), w * 0.32, w * 0.22, w * 0.14,
-               M("nj_mist", "#f4f8fc", 0.95), sides=14)
 
 
 def pine(B, x, y, s=1.0):

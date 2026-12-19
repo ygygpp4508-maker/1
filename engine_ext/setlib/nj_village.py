@@ -34,10 +34,10 @@ def build(rng, lk):
         K.pinwheel_pole(B, x, y, 5.0)
     K.pinwheel_tower(B, -26, -9, 16.0)
     # 등불 줄
-    for y in (-5.0, 3.5, 12.0):
-        K.lantern_string(B, -17.2, y, 17.2, y, 7.9, n=9, night=night, lit=lit, sag=0.9, lp=lp)
-    K.lantern_string(B, -17.2, -10, -4, -13.2, 7.2, n=4, night=night, lit=lit, sag=0.5, lp=lp)
-    K.lantern_string(B, 4, -13.2, 17.2, -10, 7.2, n=4, night=night, lit=lit, sag=0.5, lp=lp)
+    for y in (4.0, 12.5):                      # 광장 앞쪽에만 (뒤 절벽 쪽 구도를 가리지 않게)
+        K.lantern_string(B, -17.2, y, 17.2, y, 9.0, n=9, night=night, lit=lit, sag=0.9, lp=lp)
+    for x in (-17.2, 17.2):                    # 양옆 집 처마 따라 (x ±17.2)
+        K.lantern_string(B, x, -10.0, x, 16.0, 7.6, n=8, night=night, lit=lit, sag=0.4, lp=lp)
     # 광장 가운데 바람 문양 (돌 고리 + 네 갈래 바람개비 무늬, 오리지널)
     ring_m = S.mat("njv_ring", "#7a6e60", 0.9)
     blade_m = S.mat("njv_blade", "#5a7a9a", 0.85)

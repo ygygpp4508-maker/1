@@ -19,51 +19,71 @@ W = WC.W
 shade = WC.MC_shade
 
 
+# (코르소, 12편 지적) 옷·손에서 면이 거의 겹쳐 반짝거리는 현상(z-fighting) 방지 규칙:
+#   부품 면은 몸 면에서 0.06 이상, 부품끼리 같은 방향 면은 0.04 이상 띄우고, 같은 높이에 바닥/윗면이 겹치지 않게 한다.
+#   check_gaps() 가 모든 인물의 부품 상자를 검사한다 (python ninja_cast.py --check).
+#   팔 토시는 넓은 소매 속에 묻혀 0.01~0.04 차이로 겹쳤으므로 뺐다.
+
+
 def scarf(tail=1.0, side=0.42):
-    """긴 목도리 (몸통 좌표: 가운데 0, 위 +y, 앞 -z): 목 둘레 + 등 뒤로 길게 늘어진 두 꼬리."""
-    out = [(0, 0.88, 0, 1.4, 0.3, 1.14), (0, 0.72, 0, 1.28, 0.12, 1.08)]
+    """긴 목도리 (몸통 좌표: 몸통 x ±1, y ±1, z ±0.5, 앞 -z): 목 둘레 한 겹 + 앞 매듭 + 등 뒤 꼬리 셋.
+    목 둘레 z ±0.6 (몸 +0.10), 꼬리는 목도리 뒤(0.6)보다 0.08 뒤, 꼬리끼리는 x 로 떨어지거나 위아래로만 이어짐."""
+    out = [(0, 0.88, 0, 1.44, 0.3, 1.2),                       # 목 둘레: y 0.73..1.03, z ±0.60
+           (-0.3, 0.66, -0.66, 0.3, 0.3, 0.12)]                # 앞 매듭: z -0.72..-0.60 (목도리 앞면에 붙음)
     if tail:
-        out += [(side, 0.3, 0.62, 0.34, 1.0 * tail, 0.08), (side + 0.12, -0.35 * tail, 0.66, 0.3, 0.7 * tail, 0.07),
-                (side - 0.3, 0.45, 0.6, 0.3, 0.7 * tail, 0.07)]
+        h1, h2 = 1.0 * tail, 0.7 * tail
+        y1 = 0.88 - h1 / 2                                      # 첫 꼬리: 목도리 높이에서 아래로
+        y2 = y1 - h1 / 2 - h2 / 2 + 0.04                       # 둘째 꼬리: 첫 꼬리 끝에 0.04 겹쳐 이어짐
+        out += [(side, y1, 0.72, 0.34, h1, 0.08),             # z 0.68..0.76
+                (side + 0.08, y2, 0.80, 0.3, h2, 0.07),       # z 0.765..0.835 (첫 꼬리 뒤 면과 0.005 아닌 0.04 이상)
+                (0.05, 0.88 - 0.35 * tail, 0.70, 0.26, 0.7 * tail, 0.07)]   # 셋째 꼬리 x -0.08..0.18 (첫 꼬리 0.25 와 안 겹침)
     return out
 
 
 def shin_wrap():
-    """정강이 감개 (다리 좌표: x,z ±0.5 / y -1..1). 다리 면과 0.06 띄움 (겹침 깜빡임 방지)."""
-    out = []
-    for k in range(4):
-        y = -0.62 + k * 0.22
-        out.append((0, y, 0, 1.12, 0.14, 1.12))
-    return out
+    """정강이 감개 (다리 좌표: x,z ±0.5 / y -1..1). 다리 면과 0.06 띄움, 고리끼리 0.08 간격."""
+    return [(0, -0.62 + k * 0.22, 0, 1.12, 0.14, 1.12) for k in range(4)]
 
 
-def arm_guard():
-    """팔 토시 (팔 좌표, 손목 위)."""
-    return [(0, -0.5, 0, 1.12, 0.36, 1.12), (0, -0.33, 0, 1.18, 0.06, 1.18)]
+def nj_sleeve():
+    """닌자 넓은 소매 (팔 좌표, 팔 x,z ±0.5 / y -1..1).
+    소매 ±0.59 (팔 +0.09), 끝단 ±0.65 (소매 +0.06) 이고 끝단 바닥(-0.80)이 소매 바닥(-0.76)보다 아래라 같은 면이 없음.
+    뒤로 늘어진 자락은 소매 안쪽(x ±0.54)에서 뒤로 0.72 까지, 바닥 -0.88 (끝단 아래로 0.08)."""
+    return [(0, -0.15, 0, 1.18, 1.22, 1.18), (0, -0.59, 0.47, 1.08, 0.58, 0.5)]
+
+
+def nj_cuff():
+    return [(0, -0.72, 0, 1.3, 0.16, 1.3)]
 
 
 def quiver():
-    """등에 멘 짧은 대나무 통 (몸통 좌표) + 끈."""
-    return [(-0.35, 0.1, 0.72, 0.36, 1.5, 0.36), (-0.35, 0.88, 0.72, 0.42, 0.08, 0.42)]
+    """등에 멘 짧은 대나무 통 (몸통 좌표): 몸 뒤 면(0.5)에서 0.2, 목도리 뒤(0.6)에서 0.1 떨어짐 + 등 끈."""
+    return [(-0.45, 0.05, 0.86, 0.36, 1.5, 0.36),              # 통: z 0.68..1.04, x -0.63..-0.27
+            (-0.45, 0.84, 0.86, 0.44, 0.08, 0.44),             # 통 마개: y 0.80..0.88
+            (-0.45, 0.05, 0.62, 0.12, 0.3, 0.16)]              # 몸과 통 사이 끈 고리: z 0.54..0.70
 
 
 def strap():
-    return [(0.0, 0.1, -0.53, 0.14, 2.0, 0.05)]
+    """가슴 끈: 왼쪽 어깨에서 내려오는 끈 (몸 앞 면 -0.5 에서 0.06 띄움). 목도리 아래에서 시작."""
+    return [(-0.5, -0.05, -0.585, 0.14, 1.6, 0.05)]           # z -0.61..-0.56, y -0.85..0.75
 
 
 def hood():
-    """그림자 닌자 두건 (머리 좌표, 머리 ±0.6): 정수리와 옆, 뒤를 덮음."""
-    return [(0, 0.62, 0.02, 1.34, 0.18, 1.34), (-0.64, 0.05, 0.04, 0.1, 1.22, 1.3), (0.64, 0.05, 0.04, 0.1, 1.22, 1.3),
-            (0, 0.05, 0.64, 1.34, 1.22, 0.1), (0, 0.48, -0.63, 1.34, 0.3, 0.08)]
+    """그림자 닌자 두건 (머리 좌표, 머리 ±0.6): 정수리·옆·뒤를 덮고 이마 띠.
+    같은 방향 면은 서로 0.04 이상 다르게: 정수리 ±0.69, 옆 바깥 ±0.72, 뒤 0.74, 이마 띠 앞 -0.71."""
+    return [(0, 0.63, 0.03, 1.38, 0.18, 1.38),                 # 정수리 y 0.54..0.72, x ±0.69, z -0.66..0.72
+            (-0.66, 0.02, 0.06, 0.12, 1.24, 1.3), (0.66, 0.02, 0.06, 0.12, 1.24, 1.3),   # 옆: x 0.60..0.72, y -0.60..0.64, z -0.59..0.71
+            (0, 0.04, 0.67, 1.32, 1.12, 0.14),                 # 뒤: z 0.60..0.74, x ±0.66, y -0.52..0.60 (바닥이 옆과 다름)
+            (0, 0.49, -0.665, 1.32, 0.26, 0.09)]               # 이마 띠: z -0.71..-0.62, y 0.36..0.62
 
 
 def mask():
-    """하얀 민무늬 가면 (얼굴 앞)."""
-    return [(0, -0.05, -0.64, 1.1, 0.86, 0.06)]
+    """하얀 민무늬 가면 (얼굴 앞, z -0.665..-0.625): 이마 띠 앞(-0.71)과 0.045 다르고 위 끝(0.34)이 띠(0.36) 아래."""
+    return [(0, -0.08, -0.645, 1.08, 0.84, 0.04)]             # y -0.50..0.34, x ±0.54
 
 
 def mask_eyes():
-    return [(-0.22, 0.02, -0.68, 0.24, 0.08, 0.03), (0.22, 0.02, -0.68, 0.24, 0.08, 0.03)]
+    return [(-0.22, 0.0, -0.675, 0.24, 0.08, 0.03), (0.22, 0.0, -0.675, 0.24, 0.08, 0.03)]   # 앞 -0.69 (가면 +0.025)
 
 
 def N(skin, top, trim, hair, seed, height=1.0, inner="#2a2a30", sash="#3a2a20", scarf_col=None, shoes="#2a2420",
@@ -73,17 +93,45 @@ def N(skin, top, trim, hair, seed, height=1.0, inner="#2a2a30", sash="#3a2a20", 
         ex.append(("Torso", scarf(tail), scarf_col))
     for leg in ("Left Leg", "Right Leg"):
         ex.append((leg, shin_wrap(), wrap))
-    # 팔 토시는 넣지 않음: 넓은 소매·소매 끝단과 면이 거의 겹쳐 손 쪽이 반짝거림 (코르소 12편 지적)
     if back:
         ex += [("Torso", quiver(), "#8a6a3a"), ("Torso", strap(), "#4a3424")]
     ex += list(extras)
-    return W(skin, top, trim, hair, seed, height=height, inner=inner, sash=sash, shoes=shoes, extras=ex,
+    spec = W(skin, top, trim, hair, seed, height=height, inner=inner, sash=sash, shoes=shoes, extras=ex,
              skirt=long_coat, glasses=glasses)
+    # wizard 소매(wz_sleeve/wz_cuff: 소매와 끝단 바닥이 -0.80 으로 같은 면) 대신 닌자 소매
+    arms = ("Left Arm", "Right Arm")
+    spec["extras"] = [e for e in spec["extras"] if e[0] not in arms]
+    for arm in arms:
+        spec["extras"] += [(arm, nj_sleeve(), top), (arm, nj_cuff(), guard or trim)]
+    return spec
+
+
+# 앞머리가 눈을 덮지 않게 (표정이 보이게): 얼굴 앞(z < -0.3, |x| < 0.5)에서 눈 위(y 0.12, 아이 0.2)보다 아래로 내려온
+# 가닥 조각을 잘라 일자로 다듬은 앞머리. 뒤·옆 머릿결은 그대로.
+_orig_hair = WC.wz_hair.hair
+_SHORT_BANGS = {"shaggy_eye": ("shaggy", 0.12), "mop_eye": ("mop_kid", 0.2)}
+
+
+def _hair(style, seed=1):
+    if style not in _SHORT_BANGS:
+        return _orig_hair(style, seed)
+    base, cut = _SHORT_BANGS[style]
+    g = _orig_hair(base, seed)
+    V = g["verts"]
+
+    def low_front(i):
+        x, y, z = V[i]
+        return z < -0.3 and abs(x) < 0.5 and y < cut
+    g["faces"] = [f for f in g["faces"] if not any(low_front(i) for i in f)]
+    return g
+
+
+WC.wz_hair.hair = _hair
 
 
 NINJA_CAST = {
     # 한결 17살 (주인공 유망주): 짙은 남청 상의 + 하늘색 여밈, 바람에 날리는 긴 하늘색 목도리, 흐트러진 흑발
-    "nj_hangyeol": N("#F2CBA6", "#1E2C4A", "#7EC8F0", ("shaggy", "#1a1410"), 131, height=1.0, inner="#E8ECF2",
+    "nj_hangyeol": N("#F2CBA6", "#1E2C4A", "#7EC8F0", ("shaggy_eye", "#1a1410"), 131, height=1.0, inner="#E8ECF2",
                      sash="#7EC8F0", scarf_col="#8ED4F8", shoes="#1e1e24", wrap="#E6E2DA", guard="#2A3A5E", tail=1.3),
     # 다온 17살 (친구, 의술 닌자): 연두빛 상의 + 크림 여밈, 높이 묶은 머리
     "nj_daon": N("#F7D8C0", "#5E8A4A", "#F0E6C8", ("high_pony", "#2a1c14"), 132, height=0.96, inner="#F6F0E0",
@@ -97,14 +145,14 @@ NINJA_CAST = {
                    long_coat=True),
 }
 # 시험관 셋 (상급 닌자): 같은 쪽빛 제복, 머리 모양만 다르게
-_EX = [("undercut", "#1e1612", "#E8B48A"), ("side_part", "#2a1c14", "#F2C9A0"), ("buzz", "#1a1410", "#D9A57B")]
+_EX = [("wavy_short", "#1e1612", "#E8B48A"), ("side_part", "#2a1c14", "#F2C9A0"), ("buzz", "#1a1410", "#D9A57B")]
 for _i, (_h, _c, _s) in enumerate(_EX):
     NINJA_CAST["nj_exam%d" % _i] = N(_s, "#2E3E56", "#B8C4D4", (_h, _c), 140 + _i, height=1.02, inner="#D8DEE6",
                                      sash="#B8C4D4", shoes="#1e1e24", wrap="#D0D4DA", guard="#1E2A3A")
 # 마을 아이들 (바람개비를 드는 아이들) 6명
 _KT = [("#C8503A", "#F2E2C0"), ("#3A6EA8", "#F0F0E8"), ("#E0A030", "#5A3A1A"), ("#5A8A5A", "#F0E6C8"),
        ("#8A4A9A", "#F0E0F0"), ("#D06A8A", "#FFF0F4")]
-_KH = [("mop_kid", "#2a1c14"), ("twin_tails", "#1e1612"), ("messy_kid", "#3a2418"), ("bob_bangs", "#2a1c14"),
+_KH = [("mop_eye", "#2a1c14"), ("twin_tails", "#1e1612"), ("messy_kid", "#3a2418"), ("bob_bangs", "#2a1c14"),
        ("curly_short", "#1a1410"), ("half_up", "#3a2418")]
 _KS = ["#F5D0AE", "#F2C9A0", "#E8B48A", "#F7D7B8", "#EEC6A6", "#F5D3B2"]
 for _i in range(6):
@@ -132,7 +180,76 @@ def build(eng, name, spec):
         WC.build(eng, name, spec)
 
 
+BODY = {"Torso": (1, 1, 0.5), "Head": (0.6, 0.6, 0.6), "Left Arm": (0.5, 1, 0.5), "Right Arm": (0.5, 1, 0.5),
+        "Left Leg": (0.5, 1, 0.5), "Right Leg": (0.5, 1, 0.5)}
+
+
+def check_gaps(spec, body_min=0.06, acc_min=0.04):
+    """같은 부위에 붙은 상자(몸 포함)끼리, 같은 방향을 보는 평행한 면이 겹치는 넓이가 있는데 간격이 기준보다 좁으면 보고.
+    (다른 상자 속에 완전히 묻힌 면은 안 보이므로 뺌)"""
+    parts = {}
+    for part, boxes, _c in spec["extras"]:
+        for b in boxes:
+            parts.setdefault(part, []).append(("acc", b))
+    bad = []
+    for part, lst in parts.items():
+        hx, hy, hz = BODY[part]
+        allb = [("body", (0, 0, 0, 2 * hx, 2 * hy, 2 * hz))] + lst
+        lo_hi = [(k, [(b[i] - b[i + 3] / 2, b[i] + b[i + 3] / 2) for i in range(3)]) for k, b in allb]
+
+        def inside(pt, skip):
+            for j, (k, r) in enumerate(lo_hi):
+                if j in skip:
+                    continue
+                if all(r[a][0] + 1e-6 < pt[a] < r[a][1] - 1e-6 for a in range(3)):
+                    return True
+            return False
+        for i in range(len(lo_hi)):
+            for j in range(i + 1, len(lo_hi)):
+                ki, ri = lo_hi[i]
+                kj, rj = lo_hi[j]
+                for ax in range(3):
+                    o = [a for a in range(3) if a != ax]
+                    ov = [(max(ri[a][0], rj[a][0]), min(ri[a][1], rj[a][1])) for a in o]
+                    if any(h - l < 1e-3 for l, h in ov):
+                        continue
+                    for side in (0, 1):
+                        d = abs(ri[ax][side] - rj[ax][side])
+                        lim = body_min if "body" in (ki, kj) else acc_min
+                        if d >= lim:
+                            continue
+                        # 겹친 넓이를 11x11 점으로 훑어, 두 면 모두 다른 상자 속에 묻히지 않은 점이 하나라도 있으면 보이는 면
+                        hit = False
+                        for u in range(11):
+                            for v in range(11):
+                                pt = [0, 0, 0]
+                                for a, (l, h), f in zip(o, ov, (u / 10, v / 10)):
+                                    pt[a] = l + (h - l) * (0.02 + 0.96 * f)
+                                vis = 0
+                                for idx, r in ((i, ri), (j, rj)):
+                                    p2 = list(pt)
+                                    p2[ax] = r[ax][side] + (1e-3 if side else -1e-3)
+                                    if not inside(p2, {idx}):
+                                        vis += 1
+                                if vis == 2:
+                                    hit = True
+                                    break
+                            if hit:
+                                break
+                        if hit:
+                            bad.append((part, ax, side, round(d, 3), allb[i][1], allb[j][1]))
+    return bad
+
+
 if __name__ == "__main__":
     eng = sys.argv[1]
+    if eng == "--check":
+        nbad = 0
+        for n, s in NINJA_CAST.items():
+            for b in check_gaps(s):
+                nbad += 1
+                print(n, b)
+        print("check:", len(NINJA_CAST), "cast,", nbad, "close faces")
+        sys.exit(1 if nbad else 0)
     for n in (sys.argv[2:] or list(NINJA_CAST)):
         build(eng, n, NINJA_CAST[n])

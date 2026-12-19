@@ -2,7 +2,7 @@
 # usage: CLIP=answer_night OUT=/tmp/pv9 pv.sh seg...  -> $OUT/<seg>/frames (frames at 1/4, 3/4 of the beat, + mid for long beats)
 # 540x960 samples 8 final (미리보기도 본 렌더와 같은 final 품질로 확인)
 cd /home/user/eng/bounce
-CLIP=${CLIP:-map_castle}; OUT=${OUT:-/tmp/pv11}
+CLIP=${CLIP:-ninja_wind}; OUT=${OUT:-/tmp/pv13}
 for i in "$@"; do
   mkdir -p $OUT/$i
   SEG=$i /tmp/bvenv/bin/python run.py clips/$CLIP/story.py --out $OUT/$i --curves > $OUT/$i.log 2>&1

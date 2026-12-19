@@ -39,7 +39,7 @@ LINES = [
     dict(spk="taegang", tag="amazed", tts="저 녀석, 진짜 혼자 다 쓸어 버리잖아."),
     # 25~34 위기
     dict(spk="narr", tag="pause dark", tts="그런데 흑무는, 웃고 있었다."),
-    dict(spk="heukmu", tag="smug", tts="제법이구나, 꼬마야. 그 바람, 내게 다오."),
+    dict(spk="heukmu", tag="smug", tts="제법이구나, 꼬마야. 그 힘, 내가 가져가마."),
     dict(spk="narr", tag="tense", tts="흑무가 손을 펴자, 내 바람 매듭이 전부 놈에게 빨려 들어갔다."),
     dict(spk="narr", tag="dark", tts="그 바람이, 몇 배로 커져서 돌아왔다."),
     dict(spk="narr", tag="pause", tts="나는 튕겨 날아가, 돌바닥에 처박혔다."),
@@ -53,7 +53,7 @@ LINES = [
     dict(spk="daon", tag="shouting", tts="한결아, 우리 바람도 가져가.", cap="한결아! 우리 바람도 가져가!"),
     dict(spk="narr", tag="amazed", tts="다온이, 태강이, 아이들이 바람개비를 높이 들었다."),
     dict(spk="narr", tag="amazed", tts="수백 개의 바람개비가 돌며, 모든 바람이 나에게 모여들었다."),
-    dict(spk="narr", tag="intense", tts="은방울이 울리고, 내 눈이 푸르게 타올랐다."),
+    dict(spk="narr", tag="intense", tts="은방울이 울리고, 내 두 눈이 파랗게 빛났다."),
     dict(spk="narr", tag="pause excited", tts="각성. 바람이 거대한 푸른 학이 되어, 하늘을 덮었다."),
     dict(spk="heukmu", tag="tense", tts="말도 안 돼. 그 바람을, 어떻게.", cap="말도 안 돼...! 그 바람을, 어떻게...!"),
     dict(spk="hangyeol", tag="confident", tts="혼자가 아니야. 이건, 운무곡 전체의 바람이다.", cap="혼자가 아니야. 이건, 운무곡 전체의 바람이다!"),

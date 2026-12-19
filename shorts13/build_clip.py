@@ -117,6 +117,7 @@ HOLD_UP = {"rarm.swing": 130, "rarm.raise": -6, "head.nod": -8}
 OFFER = {"rarm.swing": 75, "rarm.raise": -10, "head.nod": 6}
 BOW = {"torso.pitch": 28, "head.nod": 16, "arms.swing": (-8, -8)}
 KNEEL = {"torso.pitch": 42, "head.nod": 26, "arms.swing": (55, 55), "arms.raise": (-12, -12)}
+KNEEL_UP = {"torso.pitch": 30, "head.nod": -8, "arms.swing": (55, 55), "arms.raise": (-12, -12)}
 NUDGE = {"larm.swing": 60, "larm.raise": -40, "head.turn": 25, "torso.pitch": 4}
 POINT = {"rarm.swing": 100, "rarm.raise": -8, "head.nod": -8}
 LOOK_UP = {"head.nod": -28}
@@ -211,15 +212,15 @@ BEATS = [
     B(VIL, {"k0": [-6, 8, 30], "k1": [-3.5, 9, -20], "a0": [8, 10, 200], "a1": [10, 6, 150]}, look="nj_day",
       do=[hold("k0", "pinwheel"), hold("k1", "pinwheel_b"), walk("k0", 6, 12, "w1"), walk("k1", 9, 13, "w1"),
           fc("a0", "happy"), fc("a1", "happy")],
-      props=pins() + [mk("town", 0, -6, 0, 60, 30)],
-      shots=[sh(0, "prop:town", 1.0, "high", 0, world_az=True, el=20, fov=60, move="push", amount=0.25)],
+      props=pins() + [mk("town", 0, -2, 0, 30, 14)],
+      shots=[sh(0, "prop:town", 1.0, "high", 180, world_az=True, el=12, fov=62, move="push", amount=0.2)],
       sfx=[["nj_wind_throw", 0.3, 0.15]]),
     # 1 이 마을 닌자들은 바람을 매듭으로 묶어 싸운다: 광장에서 대련하는 상급 닌자 둘
     B(VIL, {"e0": [-4, 4, -70], "e1": [4.5, 3, 70]}, look="nj_day",
       do=[fc("e0", "kg_determined"), fc("e1", "kg_determined"), pose("e0", THROW, "w2", keep=True),
           pose("e1", READY, 0, keep=True), dict(who="e1", do="jump", at="w3", dx=1.5, height=2.2)],
       props=pins() + [knot("k1a", "w2", "w3+0.1", (-3.0, 4.0, 3.2), (4.8, 3.0, 2.8))],
-      shots=[sh(0, ["e0", "e1"], "wide", "chest", 0, world_az=True, el=6, move="push", amount=0.15)],
+      shots=[sh(0, ["e0", "e1"], "medium", "chest", 0, world_az=True, el=8, fov=62, move="push", amount=0.15)],
       sfx=[["nj_wind_throw", "w2", 0.5], ["whoosh", "w3", 0.3]]),
     # 2 나는 한결. 열일곱 살, 마을이 가장 기대하는 유망주다: 광장을 걷는 한결, 손 흔드는 아이들, 감탄하는 어른들
     B(VIL, {"hg": [-6, 10, -90], "k2": [-1, 5, 160], "k3": [1, 5.5, 200], "a2": [5, 3, 210], "a3": [7, 5, 230]},
@@ -290,7 +291,7 @@ BEATS = [
     B(ARN, {"ms": [-1.4, 0, -90], "hg": [1.4, 0, 90]},
       do=[hold("ms", "silver_bell", 0, "w2"), dict(who="ms", do="give", to="hg", item="silver_bell", at="w2"),
           fc("ms", "happy"), fc("hg", "kg_proud", "w3"), pose("hg", BOW, "w4")],
-      shots=[sh(0, ["ms", "hg"], "medium", "chest", 0, el=4, move="push", amount=0.15)],
+      shots=[sh(0, ["ms", "hg"], "medium", "chest", 0, world_az=True, el=4, move="push", amount=0.15)],
       sfx=[["nj_bell", "w2+0.3", 0.45]], fx=[spark("w2+0.3", 0.6, 0, 3.0, n=4, area=0.8)]),
     # 11 강한 바람일수록, 혼자 불면 쉽게 꺾인다 (사부 클로즈업)
     B(ARN, {"ms": [-1.4, 0, -60], "hg": [1.4, 0, 90]},
@@ -334,14 +335,14 @@ BEATS = [
     # 16 계곡 아래에서 검은 연기가 거꾸로 솟아올랐다 (난간 너머 연기 기둥, 사람들 뒷모습)
     B(VIL, {"do": [-2, -9.5, 180], "tg": [1.5, -9.8, 190], "a2": [4.5, -9, 200], "k0": [-4.5, -9.2, 170]}, look="nj_dark",
       do=[fc(k, "kg_fear") for k in ("do", "tg", "a2", "k0")] + [pose(k, LOOK_UP, "w2", keep=True) for k in ("do", "tg", "a2")],
-      props=[P("smoke_column", 0, -32, -70, name="smoke", path=[[0, 0, -32, 0, -70, 0, 0.6], ["w4+1.5", 0, -32, 40, -24, 0, 1.0]]),
-             mk("cliff", 0, -24, 0, 30, 24)],
+      props=[P("smoke_column", 0, -32, -70, name="smoke", path=[[0, 0, -32, 0, -50, 0, 0.8], [1.2, 0, -32, 20, -30, 0, 1.15], [4.0, 0, -32, 40, -22, 0, 1.3]]),
+             mk("cliff", 0, -18, 0, 26, 20)],
       shots=[sh(0, "prop:cliff", 1.0, "chest", 0, world_az=True, el=4, fov=60, move="push", amount=0.15)],
       sfx=[["nj_smoke_rise", 0.2, 0.6], ["nj_boss_drone", 0.6, 0.35]]),
     # 17 오랜만이구나, 운무곡 (연기 속에서 나타난 흑무의 가면)
     B(VIL, {}, look="nj_dark",
       props=[boss(path=[[0, BOSS[0], BOSS[1], 0, -12, 0, 1.4], [1.6, BOSS[0], BOSS[1], 0, BOSS[2], 0, 1.4]]),
-             P("smoke_column", 0, -32, -24, name="smoke"), mk("mask", 0, -22.3, 7.6, 5.0, 4.0)],
+             P("smoke_column", 0, -32, -24, name="smoke"), mk("mask", 0, -22.0, 5.4, 8.0, 7.0)],
       shots=[sh(0, "prop:mask", 1.0, "chest", 0, world_az=True, el=-6, fov=45, move="push", amount=0.25)],
       sfx=[["nj_boss_drone", 0.0, 0.5], ["s_dark", 0.1, 0.4]]),
     # 18 백 년 전 마을에서 쫓겨난 배신자, 흑무 (와이드, 겁에 질린 사람들)
@@ -367,12 +368,12 @@ BEATS = [
           fc("do", "kg_determined"), walk("do", -5, 9, "w2"), walk("k0", -3.5, 10, "w2+0.2"), walk("k1", -1, 10.5, "w2+0.3"),
           walk("k2", -2, 11, "w2+0.1")],
       props=[boss()],
-      shots=[sh(0, "ms", "medium", "chest", 0, world_az=True, el=2, move="push", amount=0.12)]),
+      shots=[sh(0, "ms", "medium", "chest", 180, world_az=True, el=2, move="push", amount=0.12)]),
     # 21 사부님, 여긴 제가 맡을게요 (한결이 앞으로, 목도리 휘날림)
     B(VIL, {"hg": [2, 5, 180], "ms": [-1.5, 1, 180]}, look="nj_dark",
-      do=[fc("hg", "kg_determined"), walk("hg", 0.5, -1.0, 0.1), pose("hg", READY, "w2", keep=True), fc("ms", "worried")],
+      do=[fc("hg", "kg_determined"), walk("hg", 1.4, 3.2, 0.1), pose("hg", READY, "w2", keep=True), fc("ms", "worried")],
       props=[boss()],
-      shots=[sh(0, "hg", "close", "chest", 200, el=4, move="push", amount=0.15)],
+      shots=[sh(0, "hg", "medium", "chest", 20, el=4, follow=True)],
       sfx=[["nj_wind_throw", "w2", 0.25]]),
     # 22 등불 골목을 가로지르며 그림자 닌자들을 하나씩 쓰러뜨렸다
     B(VIL, {"hg": [-9, 4, -90], "s0": [-4, 5, 90], "s1": [0, 3.5, 90], "s2": [4, 5, 90], "s3": [8, 3.5, 90]}, look="nj_dark",
@@ -403,7 +404,7 @@ BEATS = [
     # 25 그런데 흑무는, 웃고 있었다 (가면 클로즈업, 기울어진 고개)
     B(VIL, {}, look="nj_dark",
       props=[boss(path=[[0, BOSS[0], BOSS[1], 0, BOSS[2], 0, 1.4], [3.0, BOSS[0], BOSS[1], 8, BOSS[2] + 0.3, 0, 1.4]]),
-             P("smoke_column", 0, -32, -24, name="smoke"), mk("mask", 0, -22.3, 7.6, 4.0, 3.2)],
+             P("smoke_column", 0, -32, -24, name="smoke"), mk("mask", 0, -22.0, 5.8, 7.0, 6.0)],
       shots=[sh(0, "prop:mask", 1.0, "chest", 0, world_az=True, el=-8, fov=40, move="push", amount=0.25)],
       sfx=[["s_dark", "w1", 0.45]]),
     # 26 제법이구나, 꼬마야. 그 바람, 나한테 다오 (두 손바닥을 내미는 흑무)
@@ -430,36 +431,35 @@ BEATS = [
     # 29 나는 그대로 튕겨 날아가, 돌바닥에 처박혔다
     B(VIL, {"hg": [0, 2, 180]}, look="nj_dark",
       do=[fc("hg", "pain"), dict(who="hg", do="backwards", at=0.0, dur=0.7, dist=7.0), dict(who="hg", do="fall_back", at=0.55)],
-      props=[P("crack_ground", 0, 10.5, 0.0, name="crack", show=0.8)],
-      shots=[sh(0, "hg", "wide", "chest", 90, el=6, fov=62)],
+      props=[P("crack_ground", 0, 10.5, 0.0, name="crack", show=0.8), mk("fly", 0, 7.6, 1.6, 3, 4)],
+      shots=[sh(0, "prop:fly", 0.3, "chest", 90, world_az=True, el=8, fov=62)],
       sfx=[["whoosh", 0.0, 0.5], ["nj_impact", 0.8, 0.9]],
       fx=[["dust", 0.8, dict(pos=[0, 10, 0], n=10, spread=2.4, size=0.7)], ["impact", 0.8, dict(pos=[0, 10, 0.5], n=8, radius=2.0)]]),
     # 30 마을 최고의 유망주도, 겨우 이 정도구나 (쓰러진 한결 위로 드리운 흑무)
     B(VIL, {}, look="nj_dark",
       do=[lie("hg", 0, 10, 180, 0, "pain")],
       props=[boss("strike"), P("smoke_column", 0, -32, -24, name="smoke"), P("crack_ground", 0, 10.5, 0.0, name="crack"),
-             mk("over", 0, -4, 0, 16, 26)],
-      shots=[sh(0, "prop:over", 1.0, "ground", 180, world_az=True, el=-10, fov=62, move="push", amount=0.15)],
+             mk("over", 0, -6, 0, 14, 30)],
+      shots=[sh(0, "prop:over", 1.0, "chest", 0, world_az=True, el=8, fov=62, move="push", amount=0.15)],
       sfx=[["nj_boss_drone", 0.0, 0.4]]),
     # 31 연기 손이 나를 내리치려던 순간, 사부님이 앞을 막아섰다
     B(VIL, {"ms": [-6, 7, 90]}, look="nj_dark",
-      do=[lie("hg", 0, 10, 180, 0, "terror"), dict(who="ms", do="run", to=[0, 7.4], at=0.1), fc("ms", "kg_battlecry"),
+      do=[lie("hg", 0, 10, 180, 0, "terror"), dict(who="ms", do="run", to=[1.4, 7.0], at=0.1), fc("ms", "kg_battlecry"),
           pose("ms", GUARD, "w4", keep=True)],
       props=[boss("strike"), P("crack_ground", 0, 10.5, 0.0, name="crack"),
              P("smoke_hand", 0, 0, 22, name="hand", yaw=0, path=[[0, 0, -2, 0, 24, 0, 1.0], ["w5+0.4", 0, 3.5, 0, 7.5, 0, 1.0]]),
-             mk("save", 0, 8, 0, 12, 12)],
-      shots=[sh(0, "prop:save", 1.0, "chest", 70, world_az=True, el=10, fov=62)],
+             mk("save", 0, 7, 2.5, 3, 5)],
+      shots=[sh(0, "prop:save", 0.32, "chest", -90, world_az=True, el=10, fov=60)],
       sfx=[["whoosh", 0.2, 0.4], ["s_dark", "w4", 0.5]]),
     # 32 그리고 사부님은 그대로 쓰러지셨다
-    B(VIL, {"ms": [0, 7.4, 180]}, look="nj_dark",
+    B(VIL, {"ms": [1.4, 7.0, 120]}, look="nj_dark",
       do=[lie("hg", 0, 10, 180, 0, "shock"), fc("ms", "pain"), dict(who="ms", do="fall_back", at="w1")],
-      props=[P("crack_ground", 0, 10.5, 0.0, name="crack"), P("ink_puff", 0, 6.0, 1.0, name="hp", scale=2.4, show=0.0,
-                                                               path=[[0, 0, 6.0, 0, 1.0, 0, 2.0], [2.0, 0, 6.0, 60, 2.0, 0, 3.4]])],
-      shots=[sh(0, "ms", "medium", "chest", 60, el=8, fov=60)],
+      props=[P("crack_ground", 0, 10.5, 0.0, name="crack"), mk("fall", 1.6, 8.2, 1.0, 3, 3)],
+      shots=[sh(0, "prop:fall", 0.3, "chest", -90, world_az=True, el=16, fov=60)],
       sfx=[["nj_impact", 0.0, 0.7], ["bodyfall_1", "w1+0.3", 0.5]]),
     # 33 사부님! (한결이 기어 가 사부를 안음)
     B(VIL, {"hg": [1.8, 9.5, -150]}, look="nj_dark",
-      do=[lie("ms", 0, 5.4, 0, 0, "pain"), fc("hg", "scream"), pose("hg", KNEEL, 0, keep=True)],
+      do=[lie("ms", 0, 5.4, 0, 0, "pain"), fc("hg", "scream"), pose("hg", KNEEL_UP, 0, keep=True)],
       shots=[sh(0, "hg", "close", "chest", -10, el=4, move="push", amount=0.15)]),
     # 34 한결아... 혼자, 불지 마라 (사부 클로즈업, 희미한 미소)
     B(VIL, {"hg": [1.8, 7.2, -150]}, look="nj_dark",
@@ -468,7 +468,7 @@ BEATS = [
       shots=[sh(0, "prop:msface", 0.45, "chest", 200, world_az=True, el=50, fov=45, move="push", amount=0.12)]),
     # 35 그제야 알았다. 나는 늘, 혼자서만 이기려고 했다는 걸
     B(VIL, {"hg": [1.8, 7.2, -150]}, look="nj_dark",
-      do=[lie("ms", 0, 5.4, 0, 0, "sleep"), fc("hg", "kg_regret"), pose("hg", KNEEL, 0, keep=True), hold("hg", "silver_bell")],
+      do=[lie("ms", 0, 5.4, 0, 0, "sleep"), fc("hg", "kg_regret"), pose("hg", KNEEL_UP, 0, keep=True), hold("hg", "silver_bell")],
       shots=[sh(0, "hg", "close", "chest", 20, el=2, move="pull", amount=0.15)],
       sfx=[["nj_bell", "w4", 0.15]]),
     # 36 한결아! 우리 바람도 가져가! (다온이 바람개비를 들고 외침)
@@ -478,14 +478,14 @@ BEATS = [
       shots=[sh(0, "do", "close", "chest", 0, el=2, move="push", amount=0.15)],
       sfx=[["nj_wind_throw", "w1", 0.2]]),
     # 37 다온이, 태강이, 마을 아이들이 바람개비를 일제히 높이 들었다
-    B(VIL, dict({"do": [-2, 13, 180], "tg": [2.4, 13.4, 190]}, **{k: [-7 + 2.8 * i, 15.5 - (i % 2) * 0.8, 180]
+    B(VIL, dict({"do": [-2, 13, 180], "tg": [2.4, 13.4, 190]}, **{k: [-5 + 2.0 * i, 15.6 - (i % 2) * 0.9, 180]
                                                                   for i, k in enumerate(KIDS)}), look="nj_dark",
       do=[hold("do", "pinwheel"), hold("tg", "pinwheel_c"), fc("do", "kg_determined"), fc("tg", "kg_determined"),
           pose("do", RAISE_PIN, 0, keep=True), pose("tg", RAISE_PIN, "w1", keep=True)] +
          [hold(k, KID_PIN[k]) for k in KIDS] + [pose(k, RAISE_PIN, "w%d" % (2 + i % 3), keep=True) for i, k in enumerate(KIDS)] +
          [fc(k, "kg_determined") for k in KIDS],
-      props=[mk("line", 0, 14, 0, 18, 6)],
-      shots=[sh(0, "prop:line", 1.0, "chest", 0, world_az=True, el=4, fov=60, move="pull", amount=0.15)]),
+      props=[mk("line", 0, 14.4, 1.5, 4, 4)],
+      shots=[sh(0, "prop:line", 0.36, "chest", 180, world_az=True, el=8, fov=60, move="pull", amount=0.12)]),
     # 38 수백 개의 바람개비가 돌며, 마을의 모든 바람이 나에게 모여들었다 (푸른빛, 바람 줄기)
     B(VIL, dict({"hg": [0, 7.5, 0], "do": [-2, 13, 180], "tg": [2.4, 13.4, 190]},
                 **{k: [-7 + 2.8 * i, 15.5 - (i % 2) * 0.8, 180] for i, k in enumerate(KIDS)}), look="nj_awake",
@@ -519,7 +519,7 @@ BEATS = [
     B(VIL, {}, look="nj_awake",
       props=[boss(path=[[0, BOSS[0], BOSS[1], 0, BOSS[2], 0, 1.4], [0.6, BOSS[0], BOSS[1] - 1.0, -6, BOSS[2], 0, 1.4],
                         [1.2, BOSS[0], BOSS[1] - 1.6, 5, BOSS[2], 0, 1.4], [3.0, BOSS[0], BOSS[1] - 2.0, 0, BOSS[2], 0, 1.4]]),
-             P("smoke_column", 0, -32, -24, name="smoke"), mk("mask", 0, -23.5, 7.6, 5.0, 4.0)],
+             P("smoke_column", 0, -32, -24, name="smoke"), mk("mask", 0, -23.5, 5.4, 8.0, 7.0)],
       shots=[sh(0, "prop:mask", 1.0, "chest", 0, world_az=True, el=-4, fov=45, move="push", amount=0.2)],
       sfx=[["s_dark", 0.0, 0.3]]),
     # 42 혼자가 아니야. 이건, 운무곡 전체의 바람이다 (한결, 뒤에 바람개비를 든 친구들)
@@ -541,24 +541,24 @@ BEATS = [
       sfx=[["nj_crane", 0.0, 0.5], ["s_boom", "w2", 0.8], ["nj_wind_slash", "w2", 0.6]],
       fx=[spark("w2+0.1", 0, -22, 6, n=16, area=6.0), spark("w2+0.3", -4, -20, 9, n=10, area=5.0)]),
     # 44 흑무는 깨진 가면만 남긴 채, 바람 속으로 흩어졌다
-    B(VIL, {"hg": [0, 3, 180]}, look="nj_awake",
+    B(VIL, {"hg": [0, -8, 0]}, look="nj_awake",
       do=[fc("hg", "kg_cold"), pose("hg", {"head.nod": 14}, "w3", keep=True)],
-      props=[P("mask_broken", 0, -3, 0.05, name="mask", show=0.4,
-               path=[[0.4, 0, -3, 0, 4.0, 0, 1.4], [1.0, 0, -3, 20, 0.05, 0, 1.4]]),
-             P("ink_puff", 0, -8, 0.0, name="fade", scale=3.0, hide="w3", path=[[0, 0, -8, 0, 0, 0, 3.0], ["w3", 0, -8, 90, 4, 0, 0.3]]),
-             mk("m", 0, -1, 0, 7, 4)],
+      props=[P("mask_broken", 2.6, -6.5, 0.05, name="mask", show=0.4,
+               path=[[0.4, 2.6, -6.5, 0, 4.0, 0, 1.4], [1.0, 2.6, -6.5, 20, 0.05, 0, 1.4]]),
+             P("ink_puff", 0, -16, 0.0, name="fade", scale=3.0, hide="w3", path=[[0, 0, -16, 0, 0, 0, 3.0], ["w3", 0, -16, 90, 4, 0, 0.3]]),
+             mk("m", 0, -4, 0, 9, 5)],
       shots=[sh(0, "prop:m", 1.0, "chest", 0, world_az=True, el=18, fov=55, move="push", amount=0.15)],
       sfx=[["nj_impact", 1.0, 0.3], ["nj_puff", 0.2, 0.4]]),
     # 45 아침 해가 뜨자, 사부님이 천천히 눈을 뜨셨다
-    B(VIL, {"hg": [1.8, 7.2, -150], "do": [-1.8, 7.0, 150]}, look="nj_dawn",
+    B(VIL, {"hg": [1.7, 4.4, 90], "do": [1.7, 2.6, 70]}, look="nj_dawn",
       do=[lie("ms", 0, 5.4, 0, 0, "sleep"), fc("ms", "kg_tearsmile", "w3"), fc("hg", "kg_tearsmile", "w4"), fc("do", "joy", "w4"),
-          pose("hg", KNEEL, 0, keep=True), pose("do", KNEEL, 0, keep=True)],
-      props=pins(speed=90) + [mk("msface", 0, 5.4, 0, 6, 3)],
-      shots=[sh(0, "prop:msface", 1.0, "chest", 180, world_az=True, el=30, fov=55, move="push", amount=0.12)],
+          pose("hg", KNEEL_UP, 0, keep=True), pose("do", KNEEL_UP, 0, keep=True)],
+      props=pins(speed=90) + [mk("msface", 0.5, 4.4, 0.6, 3, 2)],
+      shots=[sh(0, "prop:msface", 0.32, "chest", 50, world_az=True, el=24, fov=55, move="push", amount=0.12)],
       sfx=[["s_chime", "w3", 0.3]]),
     # 46 그날부터 마을 사람들은 나를 이렇게 불렀다. 운무곡의 푸른 바람 (난간 앞, 해돋이, 환호)
-    B(VIL, dict({"hg": [0, -10.5, 180], "ms": [-2.6, -8.5, 200], "do": [2.6, -8.5, 160], "tg": [4.6, -7, 170]},
-                **{k: [-6 + 2.4 * i, -5 - (i % 2), 180] for i, k in enumerate(KIDS)}), look="nj_dawn",
+    B(VIL, dict({"hg": [0, -10.5, 0], "ms": [-2.6, -10.2, 15], "do": [2.6, -10.2, -15], "tg": [4.8, -9.6, -25]},
+                **{k: [x, -9.6 - (i % 2) * 0.8, 0] for i, (k, x) in enumerate(zip(KIDS, (-9.5, -7.4, -5.2, 7.0, 9.0, 11.0)))}), look="nj_dawn",
       do=[fc("hg", "happy"), hold("hg", "silver_bell"), fc("ms", "happy"), fc("do", "joy"), fc("tg", "kg_smirk"),
           pose("do", CHEER, "w3", keep=True)] + [fc(k, "joy") for k in KIDS] + [hold(k, KID_PIN[k]) for k in KIDS] +
          [pose(k, RAISE_PIN, "w%d" % (3 + i % 3), keep=True) for i, k in enumerate(KIDS)],

@@ -147,6 +147,25 @@ def pos_ok(k):
            lines=[("MERIDEL", 0.3, "#f6e3b0"), ("결제 대기", 0.32, "#ffffff")])
 
 
+def kiosk(k, ban=False):
+    """결제 화면 키오스크 (기둥 + 기울지 않은 화면, 화면 아래 z 2.6, 앞 -y)."""
+    k.cyl(0.12, 2.6, (0, 0.1, 1.3), "#2a2a2e", sides=16)
+    k.box((1.2, 0.8, 0.12), (0, 0.1, 0.06), "#2a2a2e", bevel=0.04)
+    import mathutils  # noqa: F401
+    root_z = 2.6
+    if ban:
+        L = [("VIP 자격", 0.32, "#ff4a4a"), ("영구 정지", 0.42, "#ff2a2a")]
+        bg = "#2a0608"
+    else:
+        L = [("MERIDEL", 0.3, "#f6e3b0"), ("결제 대기", 0.32, "#ffffff")]
+        bg = "#0e2030"
+    k.box((2.9, 0.25, 1.9), (0, 0.05, root_z + 0.8), "#16161a", bevel=0.05)
+    k.box((2.6, 0.05, 1.6), (0, -0.1, root_z + 0.8), bg, emit=0.8, bevel=0.0)
+    for i, (t, sz, c) in enumerate(L):
+        ob = _text(k, t, sz, c, 7.0 if ban else 5.0, extrude=0.02)
+        ob.location = (0, -0.16, root_z + 0.8 + (0.5 - i) * 0.55)
+
+
 def live_panel(k, mode="mock"):
     """휴대폰 라이브 화면을 크게 띄운 판 (세로 3 x 5.2): 위 LIVE + 시청자 수, 아래 채팅."""
     if mode == "mock":
@@ -183,7 +202,7 @@ BUILDERS = {
     "coffee_fly": coffee_fly, "name_tag": name_tag, "name_tag_ceo": name_tag_ceo, "cake": cake,
     "cake_out": lambda k: cake(k, False), "cake_table": cake_table, "screen_birthday": screen_birthday, "screen_off": screen_off,
     "screen_ad": screen_ad, "pos_ban": pos_ban, "pos_ok": pos_ok, "live_mock": live_panel,
-    "live_flip": lambda k: live_panel(k, "flip"), "cane": cane, "bag_green": shopping_bag,
+    "live_flip": lambda k: live_panel(k, "flip"), "cane": cane, "kiosk_ok": kiosk, "kiosk_ban": lambda k: kiosk(k, True), "bag_green": shopping_bag,
     "bag_black": lambda k: shopping_bag(k, "#141416"), "ban_sign": ban_sign,
 }
 _H = dict(hand=True)
@@ -196,6 +215,7 @@ SIZES = {
     "screen_off": dict(size=(16.3, 0.3, 5.7)), "screen_ad": dict(size=(16.3, 0.3, 5.7)),
     "pos_ban": dict(size=(2.9, 0.3, 1.9)), "pos_ok": dict(size=(2.9, 0.3, 1.9)),
     "live_mock": dict(size=(3.3, 0.3, 5.5)), "live_flip": dict(size=(3.3, 0.3, 5.5)),
+    "kiosk_ok": dict(size=(2.9, 0.8, 3.6)), "kiosk_ban": dict(size=(2.9, 0.8, 3.6)),
     "cane": dict(size=(0.2, 2.6, 0.2), hand=True, grip=(0.0, -0.72, 0.0)),
     "bag_green": dict(size=(0.9, 0.4, 1.2), hand=True), "bag_black": dict(size=(0.9, 0.4, 1.2), hand=True),
     "ban_sign": dict(size=(2.5, 0.3, 1.3)),

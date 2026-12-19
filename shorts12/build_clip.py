@@ -413,16 +413,15 @@ BEATS = [
       do=[fc("dhn", "determined"), fc("lady", "terror", "w3"), hold("lady", "black_card")],
       shots=[sh(0, "dhn", "close", "ground", 10, el=-12, move="push", amount=0.15)],
       sfx=[["s_boom", "w3", 0.3]]),
-    # 37 계산대 화면에 빨간 글자: VIP 자격 영구 정지
-    B(STORE, {"lady": [COUNTER[0] - 3.2, COUNTER[1] - 2.0, -40], "son": [COUNTER[0] + 2.8, COUNTER[1] - 2.2, 40]}, look="ds_day",
-      do=[hold("lady", "black_card"), fc("lady", "shock"), fc("son", "shock")],
-      props=[P("pos_ok", COUNTER[0], COUNTER[1] + 0.3, 2.9, hide="w3"),
-             P("pos_ban", COUNTER[0], COUNTER[1] + 0.3, 2.9, show="w3"),
-             mk("pos", COUNTER[0], COUNTER[1] + 0.2, 2.9, 3.0, 2.0)],
-      shots=[sh(0, "prop:pos", 1.0, "chest", 160, world_az=True, el=2, move="push", amount=0.2)],
-      sfx=[["ui_error", "w4", 0.5]]),
+    # 37 계산대 화면에 빨간 글자: VIP 자격 영구 정지 (계산대 옆 결제 화면)
+    B(STORE, {"lady": [4.0, 3.4, 195], "son": [8.2, 3.4, 165]}, look="ds_day",
+      do=[hold("lady", "black_card"), fc("lady", "shock"), fc("son", "shock"), fc("lady", "terror", "w4")],
+      props=[P("kiosk_ok", 6.1, 1.6, 0.0, hide="w3"), P("kiosk_ban", 6.1, 1.6, 0.0, show="w3"),
+             dict(name="pos", pos=[6.1, 1.4, 1.0], size=[3.2, 0.6, 2.5], color="none")],
+      shots=[sh(0, "prop:pos", 0.35, "chest", 185, world_az=True, el=4, move="push", amount=0.2)],
+      sfx=[["ui_error", "w3", 0.5]]),
     # 38 엄마, 우리 카드 다 막혔대
-    B(STORE, {"son": [COUNTER[0] + 2.8, COUNTER[1] - 2.2, 40], "lady": [COUNTER[0] - 3.2, COUNTER[1] - 2.0, -40]}, look="ds_day",
+    B(STORE, {"son": [8.2, 3.4, 165], "lady": [4.0, 3.4, 195]}, look="ds_day",
       do=[hold("son", "phone"), pose("son", PHONE_UP, 0, keep=True), fc("son", "scream"), fc("lady", "terror")],
       shots=[sh(0, "son", "medium", "chest", 15, el=2, move="push", amount=0.15)]),
     # 39 경호원들이 두 사람을 정문 밖까지 정중하게 안내했다
@@ -489,6 +488,9 @@ def unblock(b):
         if same & TWINS:
             same |= TWINS
         others = [v for k, v in place.items() if k not in same]
+        for d in b["do"]:
+            if d.get("do") in ("walk", "run") and d["who"] not in same:
+                others.append([d["to"][0], d["to"][1], 0])     # 걸어간 뒤 자리도 확인
         D = dist.get(shot["size"], 10.0) + (2.0 if len(names) > 1 else 0.0)
 
         def blocked(a):
@@ -498,7 +500,7 @@ def unblock(b):
                 vx, vy = x - cx, y - cy
                 along = vx * ux + vy * uy
                 lat = abs(vx * uy - vy * ux)
-                if 0.4 < along < D and lat < 1.5:
+                if 0.4 < along < D + 1.0 and lat < 2.3:
                     n += 1
             return n
         if not blocked(base):

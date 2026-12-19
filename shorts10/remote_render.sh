@@ -5,7 +5,7 @@
 set -e
 REPO=$(cd "$(dirname "$0")/.." && pwd)
 SEGS="$1"
-OUTD="/mnt/project-files/10편_F급_지팡이가_태초의_지팡이였다/render"
+OUTD="/mnt/project-files/10편_F급_지팡이가_태초의_지팡이였다/render2"
 # 1) Blender(bpy) + 소프트웨어 OpenGL
 (apt-get update >/dev/null 2>&1; apt-get install -y libegl1 libegl-mesa0 libgl1-mesa-dri libgbm1 libvulkan1 mesa-vulkan-drivers ffmpeg >/dev/null 2>&1) || true
 if [ ! -x /tmp/bvenv/bin/python ]; then
@@ -16,7 +16,8 @@ fi
 cp "$REPO/engine_ext/env/blender_shim.py" /tmp/bvenv/
 printf '#!/bin/sh\nexec /tmp/bvenv/bin/python /tmp/bvenv/blender_shim.py "$@"\n' > /usr/local/bin/blender; chmod +x /usr/local/bin/blender
 # 2) 엔진 + 10편 에셋 + 폰트
-mkdir -p /home/user && [ -d /home/user/eng ] || cat "$REPO"/render_pack/10/eng.tgz.part* | tar xz -C /home/user
+mkdir -p /home/user
+if [ ! -f /home/user/eng/.pack_v2 ]; then rm -rf /home/user/eng /tmp/main10; cat "$REPO"/render_pack/10/eng.tgz.part* | tar xz -C /home/user; fi
 [ -d /tmp/fonts ] || tar xzf "$REPO/render_pack/10/fonts.tgz" -C /tmp
 mkdir -p /home/user/eng/bounce/clips/origin_wand/audio
 # 3) 렌더 (코어 2개당 1줄)

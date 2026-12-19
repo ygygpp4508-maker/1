@@ -22,7 +22,7 @@ def make_tts(d):
         tts_json=d + "/tts.json",
         unicode_indexer=d + "/unicode_indexer.bin",
         voice_style=d + "/voice.bin")
-    cfg = sherpa_onnx.OfflineTtsConfig(model=sherpa_onnx.OfflineTtsModelConfig(supertonic=m, num_threads=4))
+    cfg = sherpa_onnx.OfflineTtsConfig(model=sherpa_onnx.OfflineTtsModelConfig(supertonic=m, num_threads=int(os.environ.get("TTS_THREADS", "4"))))
     return sherpa_onnx.OfflineTts(cfg)
 
 
@@ -43,7 +43,7 @@ def asr_score(x, sr, text):
         d = os.environ.get("ASR_DIR", "/tmp/tts/sherpa-onnx-zipformer-korean-2024-06-24/")
         _ASR.append(sherpa_onnx.OfflineRecognizer.from_transducer(
             encoder=glob.glob(d + "encoder*int8.onnx")[0], decoder=glob.glob(d + "decoder*int8.onnx")[0],
-            joiner=glob.glob(d + "joiner*int8.onnx")[0], tokens=d + "tokens.txt", num_threads=4))
+            joiner=glob.glob(d + "joiner*int8.onnx")[0], tokens=d + "tokens.txt", num_threads=int(os.environ.get("TTS_THREADS", "4"))))
     s = _ASR[0].create_stream()
     s.accept_waveform(sr, x)
     _ASR[0].decode_stream(s)

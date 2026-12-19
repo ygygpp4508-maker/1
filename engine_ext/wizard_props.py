@@ -315,72 +315,49 @@ MOON = "#e6e4f4"
 
 
 def half_moon_bm(r, side, seed=11):
-    """반쪽 달 메시 (bmesh): 구를 x=0 에서 자르고, 자른 면 가장자리를 들쭉날쭉하게 + 구멍을 막음."""
+    """반쪽 달 메시 (bmesh): 구를 x=0 에서 곧게 자르고 자른 면을 막음 (코르소: 반점·톱니 없이 깔끔한 원 모양)."""
     import bmesh
-    rnd = random.Random(seed + (side > 0))
     bm = bmesh.new()
-    bmesh.ops.create_uvsphere(bm, u_segments=64, v_segments=40, radius=r)
+    bmesh.ops.create_uvsphere(bm, u_segments=96, v_segments=64, radius=r)
     bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=(0, 0, 0), plane_no=(1, 0, 0),
                            clear_inner=side > 0, clear_outer=side < 0)
-    teeth = {}
     for v in bm.verts:
         if abs(v.co.x) < 1e-3:
-            k = int((v.co.z + r) / (0.11 * r))
-            if k not in teeth:
-                teeth[k] = (0.09 * r if k % 2 else 0.0) + rnd.uniform(0.0, 0.05 * r)
-            v.co.x = side * teeth[k]
+            v.co.x = 0.0
     bmesh.ops.holes_fill(bm, edges=bm.edges[:], sides=0)
     return bm
 
 
-def _craters(k, r, side=0):
-    rnd = random.Random(21 + side)
-    for _ in range(14):                                                        # 크레이터 (앞면 안쪽에 납작하게 박힌 얼룩)
-        x = rnd.uniform(-0.6, 0.6) * r
-        if side and x * side < 0.1 * r:
-            continue
-        z = rnd.uniform(-0.6, 0.6) * r
-        t = 1 - (x / r) ** 2 - (z / r) ** 2
-        if t < 0.35:
-            continue
-        rr = rnd.uniform(0.05, 0.11) * r
-        k.sphere(rr, (x, math.sqrt(t) * r - rr * 0.32, z), "#c4c0d6", scale=(1.0, 0.35, 1.0), rough=0.9, emit=0.4)
-
-
 def moon_full(k, r=10.0):
-    """갈라지기 전 둥근 달."""
+    """갈라지기 전 둥근 달: 반점 없는 매끈한 원."""
     import bmesh
     bm = bmesh.new()
-    bmesh.ops.create_uvsphere(bm, u_segments=64, v_segments=40, radius=r)
+    bmesh.ops.create_uvsphere(bm, u_segments=96, v_segments=64, radius=r)
     k._ob(bm, MOON, (0, 0, 0), (0, 0, 0), 0.6, 0.55, 0.0, True)
-    for side in (-1, 1):
-        _craters(k, r, side)
 
 
 def moon_half(k, side, r=10.0):
-    """반쪽 달 (평평한 갈라진 면이 x=0, 둥근 쪽이 side 방향). 앞(+y)에 크레이터."""
+    """반쪽 달 (평평한 갈라진 면이 x=0, 둥근 쪽이 side 방향)."""
     k._ob(half_moon_bm(r, side), MOON, (0, 0, 0), (0, 0, 0), 0.6, 0.55, 0.0, True)
-    _craters(k, r, side)
 
 
 def moon_rift(k, r=10.0):
-    """갈라진 달 사이의 보랏빛 틈: 들쭉날쭉한 빛 줄기 + 옅은 보라 안개판."""
-    rnd = random.Random(5)
-    pts = [(rnd.uniform(-0.06, 0.06) * r, -1.05 * r + i * 0.15 * r) for i in range(15)]
-    for (x0, z0), (x1, z1) in zip(pts, pts[1:]):
-        _seg(k, (x0, 0, z0), (x1, 0, z1), 0.05 * r, 0.05 * r, "#b48cff", rough=0.5, emit=6.0, sides=8)
+    """갈라진 달 사이의 가는 보랏빛 (가운데가 조금 굵고 위아래로 가늘어지는 한 줄)."""
+    n = 12
+    for i in range(n):
+        z0, z1 = -r + 2 * r * i / n, -r + 2 * r * (i + 1) / n
+        w0 = 0.035 * r * math.sqrt(max(0.0, 1 - (z0 / r) ** 2))
+        w1 = 0.035 * r * math.sqrt(max(0.0, 1 - (z1 / r) ** 2))
+        _seg(k, (0, 0, z0), (0, 0, z1), max(w0, 0.004 * r), max(w1, 0.004 * r), "#b48cff", rough=0.5, emit=3.0, sides=10)
 
 
 def moon_crackline(k, r=10.0):
     """갈라지기 직전 달 표면에 번지는 금 (앞 +y 에 붙음)."""
     rnd = random.Random(5)
-    pts = [(rnd.uniform(-0.06, 0.06) * r, -0.95 * r + i * 0.135 * r) for i in range(15)]
+    pts = [(rnd.uniform(-0.02, 0.02) * r, -0.95 * r + i * 0.135 * r) for i in range(15)]
     for (x0, z0), (x1, z1) in zip(pts, pts[1:]):
         _seg(k, (x0, 0, z0), (x1, 0, z1), 0.018 * r, 0.018 * r, "#2a1440", rough=0.9, sides=6)
         _seg(k, (x0, 0.02 * r, z0), (x1, 0.02 * r, z1), 0.007 * r, 0.007 * r, "#c9a0ff", rough=0.5, emit=5.0, sides=6)
-    for (a, b) in ((4, 0.3), (9, -0.28), (11, 0.22)):                          # 잔금
-        x0, z0 = pts[a]
-        _seg(k, (x0, 0, z0), (x0 + b * r, 0, z0 + 0.12 * r), 0.01 * r, 0.004 * r, "#2a1440", rough=0.9, sides=6)
 
 BUILDERS = {
     "moon_half_L": lambda k: moon_half(k, -1), "moon_half_R": lambda k: moon_half(k, 1), "moon_rift": moon_rift,

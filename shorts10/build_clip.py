@@ -458,15 +458,15 @@ BEATS = [
       shots=[sh(0, "lian", "medium", "ground", 20, el=-20, move="push", amount=0.15)],
       fx=[spark("w1", 0, 4.6, 7.0, n=12, area=2.0, color="#ffd56a")],
       sfx=[["s_bloom", "w1", 0.6]]),
-    # 38 탑의 수정 구슬이 깨지고 하늘에 처음 보는 등급, 태초
-    B(PLAZA, {"lian": [0, 7, 180]}, look="wz_doom",
-      do=[hold("lian", "origin_wand"), pose("lian", LOOK_UP, "w6", keep=True), fc("lian", "awe")],
-      props=[P("orb_white", -48, -50, 49, path=[[0, -48, -50, 0, 49, 0, 3.0]], hide="w5"),
-             P("orb_shards", -48, -50, 49, show="w5", path=[["w5", -48, -50, 0, 49, 0, 2.0], ["w7", -48, -50, 40, 49, 0, 6.0]], hide="w8"),
-             P("glyph_taecho", -42, -58, 66, show="w7", path=[["w7", -42, -58, 180, 64, 0, 0.6], [9, -42, -58, 180, 68, 0, 2.0]]),
-             mk("sky", -44, -55, 50, 34, 34)],
-      shots=[sh(0, "prop:sky", 1.0, "chest", 0, world_az=True, el=-4, move="pull", amount=0.15)],
-      sfx=[["s_shatter", "w3", 0.6], ["s_riser", "w6", 0.5], ["s_boom", "w9", 0.4]]),
+    # 38 탑의 수정 구슬이 깨지고 하늘에 처음 보는 등급, 태초: (코르소) 탑 안 구슬이 스스로 깨지고, 그 위로 태초 글자가 떠오름
+    B(TOWER, {},
+      props=[P("orb_white", *ORB, hide="w5"),
+             P("orb_shards", *ORB, show="w5", path=[["w5", ORB[0], ORB[1], 0, ORB[2], 0, 1.0], ["w7", ORB[0], ORB[1], 40, ORB[2], 0, 2.6]], hide="w8"),
+             P("glyph_taecho", 0, -6.2, 5.0, show="w7", path=[["w7", 0, -6.2, 180, 4.6, 0, 0.08], [9, 0, -6.2, 180, 6.4, 0, 0.3]]),
+             mk("orbup", 0, -6, 2.6, 6.0, 6.5)],
+      shots=[sh(0, "prop:orbup", 1.0, "chest", 0, world_az=True, el=6, fov=60, move="pull", amount=0.15)],
+      fx=[spark("w5", 0, -6, 3.4, n=14, area=2.0, color="#ffd56a"), spark("w7", 0, -6.2, 5.6, n=10, area=3.0, color="#ffd56a")],
+      sfx=[["s_shatter", "w5", 0.6], ["s_riser", "w6", 0.5], ["s_boom", "w9", 0.4]]),
     # 39 쓰러진 사람들의 지팡이가 일제히 내 쪽으로 고개를 숙였다
     B(PLAZA, dict(crowd(), lian=[0, 7, 180]), look="wz_doom",
       do=fallen()[0] + [hold("lian", "origin_wand"), fc("lian", "awe")],
@@ -598,7 +598,12 @@ def main():
         x = fx_voice(x, L["spk"])
         g = sum(GAIN.get(t, 0.0) for t in L["tag"].split())
         wavs.append(x * 10 ** (g / 20))
-    speech = sum(len(w) for w in wavs) / SR
+    # 말끝 꼬리(0.35초)는 쉬는 틈으로 넘기고, 타이밍은 원래 줄 길이(slots.json)로 고정 -> 이미 렌더한 화면과 그대로 맞음
+    sp = os.path.join(vdir, "slots.json")
+    slots = json.load(open(sp)) if os.path.exists(sp) else None
+    tl = [len(fx_voice(np.zeros(int(slots[i] * 44100 * SR / 44100), np.float32), L["spk"])) if slots else len(wavs[i])
+                        for i, L in enumerate(LINES)]
+    speech = sum(tl) / SR
     lead, tail = 0.6, 2.6
     want = [0.3 + sum(PAUSE.get(t, 0.0) for t in LINES[i]["tag"].split()) for i in range(1, len(LINES))]
     scale = (TOTAL - speech - lead - tail) / sum(want)
@@ -611,7 +616,7 @@ def main():
             t += gaps[i - 1]
         s = int(t * SR)
         vo[s:s + len(w)] += w[: len(vo) - s]
-        d = len(w) / SR
+        d = tl[i] / SR
         if L["spk"] == "noc":
             d -= 0.9                                       # 메아리 꼬리는 자막 길이에서 뺌
         ws = L["tts"].split()
@@ -621,7 +626,7 @@ def main():
             words.append(x)
             times.append([round(t + edges[k], 3), round(t + edges[k + 1], 3)])
         subs.append(dict(i=i, t0=round(t, 3), t1=round(t + d, 3), text=L.get("cap", L["tts"]), spk=L["spk"]))
-        t += len(w) / SR
+        t += tl[i] / SR
     sf.write(os.path.join(clip, "audio", "vo.wav"), vo, SR, subtype="PCM_16")
     json.dump(dict(words=words, times=times, duration=TOTAL), open(os.path.join(clip, "timings.json"), "w"),
               ensure_ascii=False)

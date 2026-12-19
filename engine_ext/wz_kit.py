@@ -295,16 +295,11 @@ def big_moon(loc=(-60, -300, 150), r=22.0, cracked=False):
         bm.free()
         for p_ in me.polygons:
             p_.use_smooth = True
-        me.materials.append(emit_mat("wz_moon_c", "#d8d0f0", 0.5))
+        me.materials.append(emit_mat("wz_moon_c", "#e6e4f4", 0.55))
         ob = bpy.data.objects.new("wz_moon_half", me)
         bpy.context.scene.collection.objects.link(ob)
-        ob.location = (loc[0] + side * 0.45 * r, loc[1], loc[2] + side * 0.05 * r)
-        ob.rotation_euler = (0, math.radians(side * 9), 0)
+        ob.location = (loc[0] + side * 0.4 * r, loc[1], loc[2] + side * 0.03 * r)
         obs.append(ob)
-    B = Batch("wz_rift")
-    B.box((loc[0], loc[1] - 2.0, loc[2]), (0.55 * r, 0.3, 2.3 * r), emit_mat("wz_rift", "#6a34c0", 1.4))
-    B.box((loc[0], loc[1] - 1.0, loc[2]), (0.12 * r, 0.3, 2.1 * r), emit_mat("wz_rift2", "#c8a8ff", 4.0))
-    obs += B.build(shadows=False)
     return obs
 
 

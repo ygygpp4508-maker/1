@@ -35,7 +35,7 @@ S.LOOKS["sp_dark"] = dict(         # 정전: 조명 꺼짐, 붉은 비상등만,
 S.LOOKS["sp_space"] = dict(        # 우주: 옆에서 오는 하얀 별빛(해), 어두운 남색 주변광
     exposure=0.1, sat=1.05, contrast=0.08, lift=(0.0, 0.002, 0.008),
     bloom=0.3, bloom_threshold=0.88, bloom_size=0.55, haze=None, dof=_DOF,
-    sun=dict(energy=4.2, elev=22.0, az=-120.0, color="#fff4e6", angle=0.6),
+    sun=dict(energy=4.2, elev=22.0, az=-120.0, color="#fff4e6", angle=1.4),
     ambient=dict(color="#34405e", strength=0.4), lights=1.0, sky=_SPACE_SKY, clouds=_SPACE_CL)
 S.LOOKS["sp_earth"] = dict(S.LOOKS["sp_space"], earth=True,       # 마지막: 창밖/화면 가득 파란 지구
                            ambient=dict(color="#4a6a9a", strength=0.5))

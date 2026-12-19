@@ -49,7 +49,7 @@ def abrupt(x, sr):
 
 def main():
     model_dir, out, clip = sys.argv[1], sys.argv[2], sys.argv[3]
-    speed = float(sys.argv[4]) if len(sys.argv) > 4 else 0.85   # 코르소: 맨 처음(1편) 속도 0.85
+    speed = float(sys.argv[4]) if len(sys.argv) > 4 else 1.0   # 코르소: 음성 속도는 1배
     os.makedirs(out, exist_ok=True)
     subs = json.load(open(os.path.join(clip, "subs.json"), encoding="utf8"))["subs"]
     tts = T.make_tts(model_dir)

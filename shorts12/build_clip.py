@@ -314,7 +314,7 @@ BEATS = [
       do=[fc(k, "laugh") for k in SHOP] + [pose(k, LAUGH, 0.1 * j, keep=True) for j, k in enumerate(("c0", "c3", "c5", "c6"))] +
          [pose(k, POINT_LAUGH, 0.3, keep=True) for k in ("c1", "c4")] + [pose("dhc", BOW, 0, keep=True), fc("dhc", "ashamed")],
       props=[P("card_floor", -0.2, -0.5, 0.02, yaw=330), mk("all", 0, 2, 0, 24, 14)],
-      shots=[sh(0, "prop:all", 1.0, "high", 180, world_az=True, el=22, move="pull", amount=0.15)]),
+      shots=[sh(0, "prop:all", 1.0, "high", 160, world_az=True, el=30, move="pull", amount=0.15)]),
     # 21 형, 시급 얼마예요? 이 신발 한 짝도 못 사겠네
     B(STORE, M(dh_at("dhc"), {"son": [-1.6, -1.6, -60]}), look="ds_day",
       do=[hold("son", "phone"), fc("son", "laugh"), dict(who="son", do="point", xy=[-13.0, -1.0], at="w3"),
@@ -363,7 +363,7 @@ BEATS = [
       shots=[sh(0, "gp", "wide", "ground", 0, el=-6, follow=True), sh("w4", "gp", "medium", "chest", 10, el=0, follow=True)],
       sfx=[["step_tile", 0.3, 0.35], ["step_tile", 0.8, 0.35], ["step_tile", 1.3, 0.35], ["step_tile", 1.8, 0.35]]),
     # 28 회, 회장님? 회장님이 여긴 어떻게
-    B(STORE, {"mgr": [MGR[0], MGR[1], 150]}, look="ds_dark",
+    B(STORE, {"mgr": [MGR[0], MGR[1], 150]}, look="ds_day",
       do=[fc("mgr", "terror"), dict(who="mgr", do="shock", at=0)],
       shots=[sh(0, "mgr", "close", "chest", 0, el=0, move="push", amount=0.2)]),
     # 29 이 백화점을 세운 그룹 회장님. 우리 할아버지였다 (불이 다시 켜짐)
@@ -372,7 +372,7 @@ BEATS = [
       do=[hold("gp", "cane"), fc("gp", "smile", "w3"), hold("dhn", "name_tag"), fc("dhn", "shock"), fc("dhn", "tearsmile", "w4")] +
          [fc(k, "cold") for k in ("g0", "g1")],
       props=[P("screen_birthday", *SCREEN)],
-      shots=[sh(0, ["gp", "dhn"], "medium", "chest", -80, el=4), sh("w3", "gp", "close", "chest", 10, el=2)]),
+      shots=[sh(0, ["gp", "dhn"], "medium", "chest", 90, world_az=True, el=4), sh("w3", "gp", "close", "chest", 10, el=2)]),
     # 30 약속 기억하지? 맨 아래서 일 년을 버티면 이 백화점을 주겠다고
     B(STORE, M(dh_at("dhn"), {"gp": [0, -2.6, 0], "sec": [-1.8, -3.4, 0]}), look="ds_day",
       do=[hold("gp", "cane"), fc("gp", "wry"), hold("dhn", "name_tag"), fc("dhn", "teary")],
@@ -460,11 +460,57 @@ BEATS = [
       do=[fc("dh", "smile"), fc("sua", "laugh")] + [fc(k, "smile") for k in ("st0", "st1", "st2")] +
          [pose(k, CHEER, "w6", keep=True) for k in ("sua", "st0", "st2")],
       props=[P("cake_table", 0.0, -3.6, 0.0), P("screen_ad", *SCREEN), mk("all", 0, -2, 0, 20, 12)],
-      shots=[sh(0, "dh", "medium", "chest", 0, el=4), sh("w4", "prop:all", 1.0, "high", 0, world_az=True, el=26,
+      shots=[sh(0, "dh", "medium", "chest", 0, el=4), sh("w4", "prop:all", 1.0, "high", 0, world_az=True, el=16,
                                                          move="pull", amount=0.3)],
       sfx=[["s_chime", "w8", 0.3]]),
 ]
 assert len(BEATS) == len(LINES), (len(BEATS), len(LINES))
+
+
+TWINS = {"dh", "dhc", "dhn"}
+
+
+def unblock(b):
+    """사람이 사람을 가리는 컷 없애기: 한 사람(또는 무리) 샷의 카메라~대상 사이에 다른 사람이 서 있으면
+    가장 적게 돌린 각도(±15..±75도)로 카메라를 옮긴다. 자리(place) 기준."""
+    import math
+    place = b["place"]
+    dist = {"close": 6.5, "medium": 10.0, "wide": 17.0}
+    for shot in b["shots"]:
+        on = shot["on"]
+        names = [on] if isinstance(on, str) else list(on)
+        if not names or any(str(n).startswith("prop:") for n in names) or names[0] not in place:
+            continue
+        pts = [place[n] for n in names if n in place]
+        cx = sum(p[0] for p in pts) / len(pts)
+        cy = sum(p[1] for p in pts) / len(pts)
+        base = shot["az"] + (0 if shot.get("world_az") else place[names[0]][2])
+        same = set(names)
+        if same & TWINS:
+            same |= TWINS
+        others = [v for k, v in place.items() if k not in same]
+        D = dist.get(shot["size"], 10.0) + (2.0 if len(names) > 1 else 0.0)
+
+        def blocked(a):
+            ux, uy = -math.sin(math.radians(a)), math.cos(math.radians(a))
+            n = 0
+            for (x, y, _) in others:
+                vx, vy = x - cx, y - cy
+                along = vx * ux + vy * uy
+                lat = abs(vx * uy - vy * ux)
+                if 0.4 < along < D and lat < 1.5:
+                    n += 1
+            return n
+        if not blocked(base):
+            continue
+        for k in (15, -15, 30, -30, 45, -45, 60, -60, 75, -75):
+            if not blocked(base + k):
+                shot["az"] += k
+                break
+
+
+for _b in BEATS:
+    unblock(_b)
 
 MUSIC_DIR = "/mnt/project-files/12편_알바생_무시한_백화점/music/"
 # (시작 줄, 파일, 곡 안 시작 초, 음량 dB)  -- 모두 CC0 (출처.md)

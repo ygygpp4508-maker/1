@@ -47,17 +47,17 @@ def build(rng, lk):
     plane("ds_floor", X0, YF, X1, YB, 0.0, floor)
     F = Batch("ds_inlay")
     for g in range(int(X0) + 4, int(X1), 4):                                       # 줄눈 (4칸 타일)
-        F.box((g, (YF + YB) / 2, 0.003), (0.05, YB - YF, 0.006), mat("ds_grout", "#cfc6ba", 0.3))
+        F.box((g, (YF + YB) / 2, 0.006), (0.05, YB - YF, 0.012), mat("ds_grout", "#cfc6ba", 0.3))
     for g in range(int(YF) + 4, int(YB), 4):
-        F.box((0, g, 0.003), (X1 - X0, 0.05, 0.006), mat("ds_grout", "#cfc6ba", 0.3))
+        F.box((0, g, 0.006), (X1 - X0, 0.05, 0.012), mat("ds_grout", "#cfc6ba", 0.3))
     for (cx, cy, sx, sy) in ((0, -10.6, 25.6, 0.7), (0, 10.6, 25.6, 0.7), (-12.6, 0, 0.7, 21.9), (12.6, 0, 0.7, 21.9)):
-        F.box((cx, cy, 0.006), (sx, sy, 0.012), dkm)                                # 무대 둘레 진한 띠
-    F.cone((0, 0, 0.0), 4.6, 4.6, 0.014, dkm, sides=64)                             # 가운데 원형 무늬
-    F.cone((0, 0, 0.0), 4.25, 4.25, 0.016, gold, sides=64)
-    F.cone((0, 0, 0.0), 4.0, 4.0, 0.018, D.marble("ds_marble_in", "#f6f1ea", "#e4ddd2", rough=0.1), sides=64)
+        F.box((cx, cy, 0.015), (sx, sy, 0.03), dkm)                                # 무대 둘레 진한 띠
+    F.cone((0, 0, 0.0), 4.6, 4.6, 0.03, dkm, sides=64)                             # 가운데 원형 무늬
+    F.cone((0, 0, 0.0), 4.25, 4.25, 0.05, gold, sides=64)
+    F.cone((0, 0, 0.0), 4.0, 4.0, 0.07, D.marble("ds_marble_in", "#f6f1ea", "#e4ddd2", rough=0.1), sides=64)
     for k in range(8):                                                              # 8방 별 무늬
         a = math.radians(22.5 + 45 * k)
-        F.box((1.9 * math.cos(a), 1.9 * math.sin(a), 0.019), (3.4, 0.22, 0.004), gold, math.degrees(a))
+        F.box((1.9 * math.cos(a), 1.9 * math.sin(a), 0.08), (3.4, 0.22, 0.02), gold, math.degrees(a))
     F.build(shadows=False)
 
     # ---------------------------------------------------------------- walls (cutaway) + roof
@@ -313,8 +313,8 @@ def build(rng, lk):
         S3.box((xc, 16.06, 4.6), (5.2, 0.05, 0.08), strip)
     lux = S3.build()
     occluder(lux)
-    D.text("AMBRELA", (-9.5, 11.7, 7.4), 0.7, "#e8c98a", emit=1.0 if not dark else 0.0, yaw=180.0)
-    D.text("LUSSEN", (9.5, 11.7, 7.4), 0.7, "#e8c98a", emit=1.0 if not dark else 0.0, yaw=180.0)
+    D.text("AMBRELA", (-9.5, 11.7, 7.4), 0.7, "#e8c98a", emit=1.0 if not dark else 0.0, yaw=0.0)
+    D.text("LUSSEN", (9.5, 11.7, 7.4), 0.7, "#e8c98a", emit=1.0 if not dark else 0.0, yaw=0.0)
 
     # ---------------------------------------------------------------- counter (8, 6), length 4, top z 2.9
     cx, cy, ct = COUNTER

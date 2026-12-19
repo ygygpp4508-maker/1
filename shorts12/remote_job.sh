@@ -18,7 +18,7 @@ printf '#!/bin/sh\nexec /tmp/bvenv/bin/python /tmp/bvenv/blender_shim.py "$@"\n'
 until [ -f "$P/pack/VERSION" ]; do echo "waiting for pack"; sleep 30; done
 V=$(cat "$P/pack/VERSION")
 if [ "$(cat /home/user/eng/.pack12 2>/dev/null)" != "$V" ]; then
-  rm -rf /home/user/eng; mkdir -p /home/user
+  rm -rf /home/user/eng /tmp/w12; mkdir -p /home/user
   cat "$P"/pack/eng12.tgz.part* | tar xz -C /home/user
   echo "$V" > /home/user/eng/.pack12
 fi

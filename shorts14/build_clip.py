@@ -209,11 +209,10 @@ BEATS = [
       shots=[sh(0, "prop:moa", 0.6, "chest", 0, world_az=True, el=-10, fov=50, move="push", amount=0.15),
              sh("w2", ["no", "k1"], "medium", "chest", -20, el=-6)],
       sfx=[["sp_ui_beep", 0.0, 0.4], ["sp_alarm", 0.0, 0.2]]),
-    # 2 지구로 가는 셔틀은 단 한 대. 좌석은 하나였다 (우주 바깥: 정거장 옆 셔틀)
-    B(SPC, {}, look="sp_space",
-      props=[P("station_ext", *STATION, name="station"), P("shuttle", 18, -40, -2, name="shuttle", yaw=90),
-             P("earth", *EARTHP, name="earth"), mk("sh", 18, -40, -2, 12, 8)],
-      shots=[sh(0, "prop:sh", 1.0, "chest", 30, world_az=True, el=10, fov=50, move="push", amount=0.25)],
+    # 2 지구로 가는 셔틀은 단 한 대. 좌석은 하나였다 (우주 바깥: 정거장 뒤에 붙은 셔틀)
+    B(SPC, {}, look="sp_space_off",
+      props=[mk("sh", 0, 52, 0, 14, 10)],
+      shots=[sh(0, "prop:sh", 1.0, "chest", 60, world_az=True, el=12, fov=50, move="push", amount=0.25)],
       sfx=[["sp_rumble", 0.0, 0.3]]),
     # 3 좌석은 포인트가 가장 높은 주민에게 (전광판 + 모아)
     B(HALL, {}, look="sp_day",
@@ -266,12 +265,12 @@ BEATS = [
       do=[fc("no", "happy"), fc("by", "teary", "w2")],
       shots=[sh(0, "no", "close", "chest", 30, el=2, move="push", amount=0.12)]),
     # 12 셔틀 비행 연습은 계속하고 있냐 (판 할아버지, 정비고)
-    B(DOCK, {"pn": [-1.5, 2, 120], "no": [2, 2, 240]}, look="sp_night",
+    B(DOCK, {"pn": [-1.5, 2, 120], "no": [2, 2, 240]}, look="sp_dark",
       do=[fc("pn", "wz_elder_smile"), pose("pn", {"rarm.swing": 30, "rarm.raise": 20}, "w2")],
       props=[P("flight_sim", 6, -3, 0, name="sim", yaw=200)],
       shots=[sh(0, "pn", "medium", "chest", -25, el=4), sh("w3", ["pn", "no"], "medium", "chest", 15, el=6)]),
     # 13 매일 밤 몰래 한 비행 연습, 오천 번 (시뮬레이터 화면이 번쩍)
-    B(DOCK, {"no": [0, 1.2, 180], "pn": [3, 3, 200]}, look="sp_night",
+    B(DOCK, {"no": [0, 1.2, 180], "pn": [3, 3, 200]}, look="sp_dark",
       do=[pose("no", STEER, 0, keep=True), fc("no", "kg_determined"), pose("no", STEER_L, "w3"), pose("no", STEER_R, "w5"),
           fc("pn", "wz_elder_smile")],
       props=[P("flight_sim", 0, -1.2, 0, name="sim", yaw=0), mk("simv", 0, 0, 2.5, 5, 5)],
@@ -320,43 +319,44 @@ BEATS = [
       props=[P("oxygen_mask", 1.9, 3.0, 0.9, name="mask", show="w5")],
       shots=[sh(0, ["no", "by"], "medium", "high", 30, el=30, fov=52, move="push", amount=0.12)],
       sfx=[["sp_air_hiss", "w5", 0.4]]),
-    # 21 그리고, 탑승 시간이 되었다 (탑승구 앞 사람들)
-    B(DOCK, dict({"ma": [0, -4, 0], "no": [6, 6, 200], "pn": [8, 7, 200], "by": [4.5, 7.5, 200]}, **crowd_hall(4, 4)[0]),
-      look="sp_day", do=crowd_hall(4, 4, "worried")[1],
-      props=bots([(-3, -6, 0), (3, -6, 0)]) + [mk("door", 0, -10, 4, 14, 10)],
-      shots=[sh(0, "prop:door", 1.0, "high", 0, world_az=True, el=16, fov=60, move="push", amount=0.2)],
+    # 21 그리고, 탑승 시간이 되었다 (전광판 아래 모인 사람들)
+    B(HALL, dict({"ma": [0, -6, 0], "no": [6, 7, 200], "pn": [8, 8, 200], "by": [4.5, 8.5, 200]}, **crowd_hall(4, 3)[0]),
+      look="sp_day", do=crowd_hall(4, 3, "worried")[1] + [pose(a, LOOK_UP, 0, keep=True) for a in ("a0", "a1", "a2", "a3")],
+      props=bots([(-3, -8, 0), (3, -8, 0)]) + [mk("hallw", 0, -6, 6, 26, 16)],
+      shots=[sh(0, "prop:hallw", 1.0, "high", 0, world_az=True, el=14, fov=62, move="push", amount=0.2)],
       sfx=[["sp_ui_beep", 0.2, 0.3]]),
     # 22 최종 포인트 발표, 1위 마 회장 120만 점
-    B(DOCK, {"ma": [0, -4, 0]}, look="sp_day",
+    B(HALL, {"ma": [0, -6, 0]}, look="sp_day",
       do=[fc("ma", "joy", "w4"), pose("ma", CHEER, "w4")],
-      props=[P("score_board_ma", 0, -11.5, 4.5, name="board"), moa(-7, -9, 5)],
+      props=[P("score_board_ma", *BOARD, name="board"), moa(-9, -10, 5)],
       shots=[sh(0, "prop:board", 0.8, "chest", 0, world_az=True, el=2, fov=55), sh("w4", "ma", "medium", "chest", 15, el=4)],
       sfx=[["sp_score_flip", "w3", 0.4], ["sp_crowd_cheer", "w5", 0.15]]),
-    # 23 비켜라, 가난뱅이들. 지구는 내가 간다 (문으로 걸어감)
-    B(DOCK, {"ma": [3, 3, 180], "a0": [-1, 2, 90], "a1": [1, 4, 90]}, look="sp_day",
-      do=[fc("ma", "smug"), dict(who="ma", do="walk", to=[0, -6.5], at="w1"), dict(who="a0", do="backwards", at="w0", dur=0.5, dist=1.5),
+    # 23 비켜라, 가난뱅이들. 지구는 내가 간다 (탑승구로 걸어감)
+    B(DOCK, {"ma": [3, 6, 180], "a0": [-1, 2, 90], "a1": [1.5, 4, 90]}, look="sp_day",
+      do=[fc("ma", "smug"), dict(who="ma", do="walk", to=[-5.5, -9.8], at="w1"), dict(who="a0", do="backwards", at="w0", dur=0.5, dist=1.5),
           fc("a0", "shock"), fc("a1", "angry")],
       shots=[sh(0, "ma", "medium", "chest", 20, el=4, follow=True)],
       sfx=[["step_concrete", "w1", 0.3]]),
-    # 24 문에 손을 대자 빨간 경고음
-    B(DOCK, {"ma": [0, -6.5, 180]}, look="sp_day",
-      do=[pose("ma", TOUCH, "w2"), fc("ma", "shock", "w4")],
-      props=[P("door_deny", 0, -9.4, 0, name="deny", show="w4"), P("alarm_light", -4, -9.5, 7, name="al0", show="w4")],
-      shots=[sh(0, "ma", "medium", "chest", 160, el=6), sh("w4", "prop:deny", 0.6, "chest", 0, world_az=True, el=2)],
+    # 24 회장이 문(손바닥 인식기)에 손을 대자, 경고음
+    B(DOCK, {"ma": [-6.6, -10.4, 200]}, look="sp_day",
+      do=[pose("ma", TOUCH, "w2", keep=True), fc("ma", "shock", "w4")],
+      props=[P("alarm_light", -3.5, -13.8, 9, name="al0", show="w4"), P("alarm_light", 3.5, -13.8, 9, name="al1", show="w4"),
+             mk("scan", -7.2, -12.0, 2.4, 3, 3)],
+      shots=[sh(0, "ma", "medium", "chest", 150, el=6), sh("w4", "prop:scan", 0.5, "chest", 20, world_az=True, el=2)],
       sfx=[["sp_door_deny", "w4", 0.6], ["sp_alarm", "w4+0.2", 0.3]]),
     # 25 탑승 거부.
-    B(DOCK, {}, look="sp_day",
-      props=[P("door_deny", 0, -9.4, 0, name="deny"), moa(0, -7, 6, name="moa")],
-      shots=[sh(0, "prop:moa", 0.5, "chest", 0, world_az=True, el=-4, fov=45, move="push", amount=0.2)],
+    B(DOCK, {}, look="sp_dock_red",
+      props=[P("door_deny", 0, -13.6, 2.0, name="deny"), moa(0, -9, 6, name="moa"), mk("dd", 0, -12, 5, 10, 10)],
+      shots=[sh(0, "prop:dd", 0.8, "chest", 0, world_az=True, el=-2, fov=50, move="push", amount=0.2)],
       sfx=[["sp_door_deny", 0.1, 0.4]]),
     # 26 뭐?! 내가 1등인데, 왜!
-    B(DOCK, {"ma": [0, -5.5, 20]}, look="sp_day",
+    B(DOCK, {"ma": [-4, -9, 20]}, look="sp_dock_red",
       do=[fc("ma", "kg_rage"), pose("ma", SHOUT, 0, keep=True)],
       shots=[sh(0, "ma", "close", "chest", 10, el=-6, fov=48, move="punch")]),
     # 27 방금 발표한 건, 가짜 포인트입니다 (모아, 사람들 술렁)
-    B(DOCK, dict({"ma": [0, -5.5, 20]}, **crowd_hall(5, 3)[0]), look="sp_day",
-      do=crowd_hall(5, 3, "shock")[1] + [fc("ma", "shock")],
-      props=[moa(0, -8, 6.5)],
+    B(DOCK, dict({"ma": [-4, -9, 20]}, **crowd_hall(5, 2)[0]), look="sp_dock_red",
+      do=crowd_hall(5, 2, "shock")[1] + [fc("ma", "shock")],
+      props=[moa(0, -11, 6.5)],
       shots=[sh(0, "prop:moa", 1.0, "chest", 180, world_az=True, el=10, fov=60), sh("w3", ["a1", "a2"], "medium", "chest", 0, el=4)]),
     # 28 진짜 포인트는 남에게 나눠 준 숨의 양 (회상: 노아가 캔을 건네던 모습 위로 모아 얼굴)
     B(HALL, {"no": [-1.5, 3, 90], "k2": [1.8, 3, 270]}, look="sp_dark",
@@ -365,78 +365,71 @@ BEATS = [
       shots=[sh(0, ["no", "k2"], "medium", "chest", 0, el=6, fov=55, move="push", amount=0.15)],
       sfx=[["sp_air_hiss", "w3", 0.25]]),
     # 29 전광판의 숫자가 뒤집혔다. 마 회장, 0점
-    B(DOCK, {"ma": [0, -4, 0]}, look="sp_day",
+    B(HALL, {"ma": [0, -6, 0]}, look="sp_day",
       do=[fc("ma", "terror", "w3")],
-      props=[P("score_board_ma", 0, -11.5, 4.5, name="board", hide="w1+0.3"), P("score_board_noah", 0, -11.5, 4.5, name="board2", show="w1+0.3")],
+      props=[P("score_board_ma", *BOARD, name="board", hide="w1+0.3"), P("score_board_noah", *BOARD, name="board2", show="w1+0.3")],
       shots=[sh(0, "prop:board", 0.8, "chest", 0, world_az=True, el=2, fov=55), sh("w3", "ma", "close", "chest", 10, el=-2)],
-      sfx=[["sp_score_flip", "w1+0.2", 0.6]], fx=[spark("w1+0.3", 0, -11, 7, n=10, area=5.0)]),
+      sfx=[["sp_score_flip", "w1+0.2", 0.6]], fx=[spark("w1+0.3", 0, -13, 10, n=10, area=6.0)]),
     # 30 그리고 1위는... 나였다 (모두가 노아를 돌아봄)
-    B(DOCK, dict({"no": [0, 5, 0], "by": [-2, 6, 30], "pn": [2.5, 6.5, -20]}, **{"a0": [-5, 1, -40], "a1": [5, 1, 40], "a2": [-3, -1, -20]}),
+    B(HALL, {"no": [0, 6, 0], "by": [-2, 7, 30], "pn": [2.5, 7.5, -20], "a0": [-5, 2, -40], "a1": [5, 2, 40], "a2": [-3, 0, -20]},
       look="sp_day",
       do=[fc("no", "kg_stunned"), fc("by", "joy", "w2"), fc("pn", "wz_elder_smile", "w2")] +
          [fc(a, "shock") for a in ("a0", "a1", "a2")],
-      props=[P("score_board_noah", 0, -11.5, 4.5, name="board2")],
+      props=[P("score_board_noah", *BOARD, name="board2")],
       shots=[sh(0, "prop:board2", 0.8, "chest", 0, world_az=True, el=2, fov=55), sh("w2", "no", "medium", "chest", 0, el=4, move="push", amount=0.15)]),
     # 31 제가요?
-    B(DOCK, {"no": [0, 5, 0]}, look="sp_day",
+    B(HALL, {"no": [0, 6, 0]}, look="sp_day",
       do=[fc("no", "shock"), pose("no", {"rarm.swing": 60, "rarm.raise": -50, "head.tilt": -8}, 0)],
       shots=[sh(0, "no", "close", "chest", 0, el=0, fov=46, move="punch")]),
-    # 32 그 좌석은 조종석입니다 (조종석이 불을 켬)
-    B(CPT, {}, look="sp_cockpit",
-      props=[moa(0, -3, 4.5, scale=0.7), mk("seat", 0, 0, 2.0, 4, 4)],
+    # 32 그 좌석은 조종석입니다 (빈 조종석)
+    B(CPT, {}, look="sp_space",
+      props=[moa(0, -3.2, 4.2, scale=0.7), mk("seat", 0, 0.3, 2.0, 4, 4)],
       shots=[sh(0, "prop:seat", 0.6, "chest", 20, world_az=True, el=10, fov=55, move="push", amount=0.25)],
-      sfx=[["sp_ui_beep", 0.2, 0.35], ["sp_power_down", "w5", 0.0]]),
-    # 33 셔틀이 정거장 전체를 끌고 갈 수 있었다 (셔틀이 정거장에 결합)
-    B(SPC, {}, look="sp_space",
-      props=[P("station_ext", *STATION, name="station"), P("earth", *EARTHP, name="earth"),
-             P("shuttle", 18, -40, -2, name="shuttle", yaw=90, path=[[0, 18, -40, 90, -2, 0, 1], ["w3", 0, -44, 90, 0, 0, 1]]),
-             mk("dockv", 6, -50, -4, 30, 20)],
-      shots=[sh(0, "prop:dockv", 1.0, "chest", 20, world_az=True, el=14, fov=55)],
-      sfx=[["sp_rumble", "w3", 0.4], ["sp_door_deny", "w3+0.1", 0.0]]),
+      sfx=[["sp_ui_beep", 0.2, 0.35]]),
+    # 33 셔틀은 정거장 전체를 끌고 갈 수 있었다 (정거장 전체 + 뒤에 붙은 셔틀)
+    B(SPC, {}, look="sp_space_off",
+      props=[mk("all", 0, 14, 0, 70, 30)],
+      shots=[sh(0, "prop:all", 1.0, "chest", 70, world_az=True, el=22, fov=55, move="push", amount=0.15)],
+      sfx=[["sp_rumble", "w3", 0.4]]),
     # 34 오천 번 연습한 녀석이, 바로 여기 있지 (판 할아버지가 노아 어깨를 짚음)
     B(DOCK, {"pn": [-1.2, 4, 90], "no": [1.2, 4, 270]}, look="sp_day",
       do=[fc("pn", "wz_elder_smile"), pose("pn", {"rarm.swing": 70, "rarm.raise": 40}, "w2", keep=True), fc("no", "kg_determined", "w3")],
       shots=[sh(0, ["pn", "no"], "medium", "chest", 15, el=4, move="push", amount=0.15)]),
     # 35 조종석에 앉았다. 손이 떨렸다
-    B(CPT, {}, look="sp_cockpit",
+    B(CPT, {}, look="sp_space",
       do=[dict(who="no", do="sit", on="pilot", at=0), fc("no", "worried"), pose("no", STEER, "w1", keep=True)],
-      shots=[sh(0, "no", "medium", "chest", 20, el=6), sh("w3", "no", "close", "chest", -15, el=0)],
+      shots=[sh(0, "no", "medium", "chest", 140, el=8), sh("w3", "no", "close", "chest", 40, el=-2)],
       sfx=[["sp_ui_beep", "w1", 0.25]]),
     # 36 노아야, 너라면 할 수 있어 (산소 마스크를 벗은 별이)
-    B(CPT, {"by": [2.6, 2.2, 200]}, look="sp_cockpit",
+    B(CPT, {"by": [2.8, 3.2, 200]}, look="sp_space",
       do=[dict(who="no", do="sit", on="pilot", at=0), pose("no", STEER, 0, keep=True), fc("by", "happy"),
           pose("by", {"larm.swing": 60, "larm.raise": -20}, "w1")],
       shots=[sh(0, "by", "close", "chest", -20, el=2), sh("w3", ["by", "no"], "medium", "chest", 30, el=6)]),
-    # 37 엔진 점화. 정거장 전체가 지구를 향해 움직임
+    # 37 엔진 점화. 정거장 전체가 지구를 향해 움직임 (셔틀 뒤에서, 엔진 너머 지구 쪽)
     B(SPC, {}, look="sp_space",
-      props=[P("station_ext", *STATION, name="station", path=[[0, 0, -60, 0, -10, 0, 1], [8, 0, -40, 0, -6, 0, 1]]),
-             P("shuttle", 0, -44, 0, name="shuttle", yaw=90, path=[[0, 0, -44, 90, 0, 0, 1], [8, 0, -24, 90, 4, 0, 1]]),
-             P("engine_flame", 0, -36, 0.5, name="flame", show="w1"), P("earth", *EARTHP, name="earth"),
-             mk("move", 0, -45, -2, 30, 22)],
-      shots=[sh(0, "prop:move", 1.0, "chest", -30, world_az=True, el=8, fov=58, move="push", amount=0.2)],
+      props=[mk("eng", 0, 52, 0, 16, 12)],
+      shots=[sh(0, "prop:eng", 1.0, "chest", 20, world_az=True, el=10, fov=58, move="push", amount=0.3)],
       sfx=[["sp_engine_ignite", "w1", 0.7], ["sp_rumble", "w1+0.5", 0.4]]),
     # 38 경고. 정면에 운석 떼가 접근합니다
-    B(CPT, {}, look="sp_cockpit_red",
+    B(CPT, {}, look="sp_cp_rocks",
       do=[dict(who="no", do="sit", on="pilot", at=0), pose("no", STEER, 0, keep=True), fc("no", "shock")],
-      props=[moa(-3, -3, 4.5, scale=0.7)] + rain(0.6, n=5, seed=5, y=-60, spread=20, dur=2.0, kind="meteor_s"),
-      shots=[sh(0, "no", "medium", "chest", 180, el=6, fov=62), sh("w2", "no", "close", "chest", 10, el=0)],
+      props=[moa(-3, -3.2, 4.2, scale=0.7)] + rain(0.6, n=5, seed=5, y=-60, spread=20, dur=2.0, kind="meteor_s"),
+      shots=[sh(0, "no", "medium", "chest", 180, el=6, fov=62), sh("w2", "no", "close", "chest", 40, el=-2)],
       sfx=[["sp_alarm", 0.0, 0.45]]),
     # 39 수백 개의 운석이 비처럼 쏟아졌다
-    B(SPC, {}, look="sp_space",
-      props=[P("station_ext", 0, -40, -6, name="station"), P("shuttle", 0, -24, 4, name="shuttle", yaw=90),
-             P("engine_flame", 0, -16, 4.5, name="flame")] + rain(0.0, n=14, seed=9, x=0, y=-30, spread=36, dur=2.4) +
-            [mk("rain", 0, -30, 0, 40, 30)],
-      shots=[sh(0, "prop:rain", 1.0, "chest", 160, world_az=True, el=6, fov=64, move="push", amount=0.2)],
+    B(SPC, {}, look="sp_space_rocks",
+      props=rain(0.0, n=14, seed=9, x=0, y=-20, spread=40, dur=2.4) + [mk("rain", 0, -10, 0, 70, 30)],
+      shots=[sh(0, "prop:rain", 1.0, "chest", 170, world_az=True, el=8, fov=64, move="push", amount=0.2)],
       sfx=[["sp_meteor_whoosh", 0.1, 0.5], ["sp_meteor_whoosh", 0.8, 0.45], ["sp_meteor_impact", 1.4, 0.3]]),
     # 40 연습 때처럼 운석 사이를 빠져나감 (조종간 좌우)
-    B(CPT, {}, look="sp_cockpit_red",
+    B(CPT, {}, look="sp_cp_rocks",
       do=[dict(who="no", do="sit", on="pilot", at=0), pose("no", STEER, 0, keep=True), fc("no", "kg_determined"),
           pose("no", STEER_L, "w1"), pose("no", STEER_R, "w3"), pose("no", STEER_L, "w5")],
       props=rain(0.2, n=6, seed=11, y=-60, spread=14, dur=2.4, kind="meteor_m"),
-      shots=[sh(0, "no", "medium", "chest", 180, el=8, fov=62), sh("w3", "no", "close", "chest", 15, el=0)],
+      shots=[sh(0, "no", "medium", "chest", 180, el=8, fov=62), sh("w3", "no", "close", "chest", 40, el=-2)],
       sfx=[["sp_meteor_whoosh", "w1", 0.45], ["sp_meteor_whoosh", "w3", 0.45], ["sp_meteor_whoosh", "w5", 0.4]]),
     # 41 마지막 큰 놈이다! 지금 꺾어라, 노아!
-    B(CPT, {"pn": [2.8, 2.6, 200]}, look="sp_cockpit_red",
+    B(CPT, {"pn": [2.8, 3.4, 200]}, look="sp_cp_rocks",
       do=[dict(who="no", do="sit", on="pilot", at=0), pose("no", STEER, 0, keep=True), fc("pn", "wz_elder_shock"),
           pose("pn", POINT, 0, keep=True), pose("no", STEER_R, "w4", keep=True), fc("no", "kg_battlecry", "w4")],
       props=[meteor("big", 0.0, "w5+0.8", (0, -140, 6), (0, -14, 4), kind="meteor_big", spin=120)],
@@ -444,17 +437,14 @@ BEATS = [
       sfx=[["sp_rumble", 0.0, 0.5]]),
     # 42 종이 한 장 차이로 스쳐 지나감
     B(SPC, {}, look="sp_space",
-      props=[P("station_ext", 0, -40, -6, name="station", path=[[0, 0, -40, 0, -6, 0, 1], [3, 4, -40, -10, -6, 0, 1]]),
-             P("shuttle", 0, -24, 4, name="shuttle", yaw=90, path=[[0, 0, -24, 90, 4, 0, 1], [3, 4, -24, 80, 4, 0, 1]]),
-             meteor("big2", 0.0, 3.0, (-60, -30, 30), (60, -30, -10), kind="meteor_big", spin=90),
-             mk("pass", 0, -32, 0, 30, 24)],
-      shots=[sh(0, "prop:pass", 1.0, "chest", 90, world_az=True, el=4, fov=60, move="push", amount=0.15)],
+      props=[meteor("big2", 0.0, 3.0, (-120, -20, 40), (120, -10, -6), kind="meteor_big", spin=90, scale=3.0),
+             mk("pass", 0, 0, 0, 80, 30)],
+      shots=[sh(0, "prop:pass", 1.0, "chest", 100, world_az=True, el=6, fov=60, move="push", amount=0.15)],
       sfx=[["sp_meteor_whoosh", 0.3, 0.8], ["sp_rumble", 0.6, 0.5]]),
     # 43 창밖으로 파란 지구가 떠올랐다
-    B(CPT, {"by": [2.6, 2.2, 200], "pn": [-2.6, 2.4, 160]}, look="sp_cockpit",
+    B(CPT, {"by": [2.8, 3.2, 200], "pn": [-2.8, 3.4, 160]}, look="sp_earth",
       do=[dict(who="no", do="sit", on="pilot", at=0), pose("no", STEER, 0, keep=True), fc("no", "wz_kid_awe", "w2"),
           fc("by", "joy", "w2"), fc("pn", "wz_elder_awe", "w2")],
-      props=[P("earth", 0, -120, -30, name="earthw", path=[[0, 0, -120, 0, -40, 0, 1], [3.5, 0, -120, 0, -18, 0, 1]])],
       shots=[sh(0, ["no", "by", "pn"], "wide", "chest", 180, el=6, fov=62, move="push", amount=0.2)],
       sfx=[["sparkle", "w2", 0.3]]),
     # 44 꼬마야, 미안하다. 그리고 고맙다 (마 회장이 고개 숙임)
@@ -463,14 +453,13 @@ BEATS = [
       shots=[sh(0, "ma", "medium", "chest", -30, el=4), sh("w3", ["ma", "no"], "medium", "chest", 20, el=6)]),
     # 45 한 명도 빠짐없이 지구에 내렸다 (지구 공원, 사람들 환호)
     B(EARTH, dict({"no": [0, 2, 0], "by": [-2, 3, 20], "pn": [2.4, 3.2, -20]}, **{"k0": [-5, 4, 10], "k1": [5, 4, -10], "a0": [-8, 1, 20], "a1": [8, 1, -20]}),
-      look="day",
       do=[pose(w, CHEER, "w2") for w in ("by", "k0", "k1", "a0", "a1")] + [fc(w, "joy") for w in ("by", "k0", "k1", "a0", "a1")] +
          [fc("no", "happy"), fc("pn", "wz_elder_smile")],
       props=[P("landing_capsule", 0, -16, 0, name="capsule", scale=1.0)],
       shots=[sh(0, ["no", "by", "pn"], "wide", "chest", 0, el=10, fov=60, move="push", amount=0.15)],
       sfx=[["sp_crowd_cheer", 0.2, 0.35]]),
     # 46 많이 가진 사람이 아니라, 많이 나눈 사람 (노아가 아이에게 마지막 캔을 건네고, 하늘로 빠짐)
-    B(EARTH, {"no": [-1.2, 2, 90], "k2": [1.4, 2, 270], "by": [-3, 3.5, 40]}, look="day",
+    B(EARTH, {"no": [-1.2, 2, 90], "k2": [1.4, 2, 270], "by": [-3, 3.5, 40]},
       do=[dict(who="no", do="give", to="k2", item="oxygen_can", at="w4"), fc("k2", "joy", "w6"), fc("no", "happy"), fc("by", "happy")],
       shots=[sh(0, ["no", "k2"], "medium", "chest", 15, el=6), sh("w8", ["no", "k2", "by"], "wide", "high", 0, el=30, fov=62, move="push", amount=-0.3)],
       sfx=[["sparkle", "w6", 0.25]]),
@@ -534,6 +523,44 @@ def music_bed(subs, total, out):
     sf.write(out, bed, SR, subtype="PCM_16")
 
 
+
+# ------------------------------------------------------------------ 표정: 일반 이름 -> 14편 현실감 표정 (sp_<인물>_<표정>)
+FACE_DIR = "/home/user/eng/assets/generated/faces"
+GEN = {"shock": "shock", "terror": "fear", "kg_fear": "fear", "worried": "worried", "kg_worry": "worried", "sus": "cold",
+       "happy": "smile", "joy": "cheer", "kg_cheer": "cheer", "kg_wink": "smile", "neutral": "neutral", "pain": "pain",
+       "teary": "teary", "cry": "cry", "sleep": "sleep", "angry": "grit", "kg_rage": "scream", "kg_sobangry": "grit",
+       "kg_determined": "determined", "kg_battlecry": "scream", "kg_stunned": "awe", "smug": "smug", "kg_smirk": "smug",
+       "kg_sneer": "cold", "kg_regret": "ashamed", "wz_kid_awe": "awe", "wz_elder_smile": "smile", "wz_elder_shock": "shock",
+       "wz_elder_awe": "awe", "scream": "scream"}
+FALLBACK = {"cheer": ["laugh", "smile", "proud"], "pain": ["struggle", "fear"], "teary": ["calm_sad", "worried"], "cry": ["teary", "calm_sad"],
+            "smug": ["proud", "laugh", "smile"], "grit": ["determined", "struggle"], "scream": ["shock", "grit"], "awe": ["shock", "smile"],
+            "ashamed": ["calm_sad", "worried"], "cold": ["neutral"], "determined": ["grit", "proud"], "sleep": ["neutral"],
+            "fear": ["worried", "shock"], "laugh": ["smile"], "smile": ["proud", "neutral"]}
+WHO = {"no": "noah", "by": "byeol", "ma": "ma", "pn": "pan"}
+
+
+def _have(n):
+    return os.path.exists(os.path.join(FACE_DIR, n + ".png")) or any(f.startswith(n + ".") for f in os.listdir(FACE_DIR))
+
+
+def sp_face(who, f):
+    if not f or f.startswith("sp_"):
+        return f
+    base = WHO.get(who, "kid" if who.startswith("k") else "adult")
+    e = GEN.get(f, f)
+    for c in [e] + FALLBACK.get(e, []) + ["neutral"]:
+        if _have("sp_%s_%s" % (base, c)):
+            return "sp_%s_%s" % (base, c)
+    return f
+
+
+def map_faces(beats):
+    for b in beats:
+        for d in b["do"]:
+            if "face" in d:
+                d["face"] = sp_face(d["who"], d["face"])
+
+
 def main():
     eng, vdir = sys.argv[1], sys.argv[2]
     name = sys.argv[3] if len(sys.argv) > 3 else "last_seat"
@@ -580,6 +607,7 @@ def main():
     json.dump(dict(words=[], times=[]), open(os.path.join(clip, "captions.json"), "w"))
     json.dump(dict(title=list(TITLE), subs=subs), open(os.path.join(clip, "subs.json"), "w"), ensure_ascii=False, indent=1)
     beats = [dict(b, text=L["tts"]) for L, b in zip(LINES, BEATS)]
+    map_faces(beats)
     json.dump(dict(cast=CAST_MAP, beats=beats), open(os.path.join(clip, "plan.json"), "w"), ensure_ascii=False, indent=1)
     story = os.path.join(clip, "story.py")
     open(story, "w").write("import os, sys\nsys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "

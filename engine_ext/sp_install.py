@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
 """14편 "지구행 마지막 우주선" 확장을 엔진에 설치 (cs_install.py 다음에 실행, 여러 번 실행해도 안전).
 
-    python nj_install.py <engine_root>
+    python sp_install.py <engine_root>
 
-- render/: sp_kit.py(룩·부품), space_props.py(바람 매듭·바람개비·은방울·흑무·푸른 학 등), setlib/nj_*.py
-- sets.py 끝에서 sp_kit import (nj_ 룩 등록), kingdom_props 에 space_props BUILDERS/SIZES 합침
+- render/: sp_kit.py(룩 sp_day/sp_dark/sp_space/sp_earth·부품), space_props.py(있으면), setlib/sp_*.py (+ .json)
+- sets.py 끝에서 sp_kit import (sp_ 룩 등록), kingdom_props 에 space_props BUILDERS/SIZES 합침
 - 인물: space_cast.py, 효과음: make_sfx_sp.py
 """
 import os
@@ -32,7 +32,7 @@ def append_once(path, marker, code):
     open(path, "w", encoding="utf8").write(t + "\n\n" + code)
 
 
-append_once(os.path.join(R, "sets.py"), "# sp looks", """# sp looks (13편, engine_ext/nj_install.py)
+append_once(os.path.join(R, "sets.py"), "# sp looks", """# sp looks (14편, engine_ext/sp_install.py)
 try:
     import sp_kit as _spk  # noqa: F401  (registers sp_ looks)
 except Exception as _e:
@@ -47,3 +47,6 @@ except ImportError as _e:
     print("space_props:", _e)
 """)
 print("sp installed ->", eng)
+append_once(os.path.join(eng, "bounce", "core", "propinfo.py"), "# sp seats", """# sp seats (14편: 셔틀 조종석)
+SEATS["sp_cockpit"] = {"pilot": (0.0, 0.3, 180.0, 2.0)}
+""")

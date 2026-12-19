@@ -14,6 +14,9 @@ for i in $(seq 0 46); do
     ffmpeg -v error -i "$m" -start_number 1 $d/frames/%04d.png
   fi
   (cd $E && SEG=$i /tmp/bvenv/bin/python run.py clips/ninja_wind/story.py --out $d --curves > $d/bake.log 2>&1)
+  want=$(/tmp/bvenv/bin/python -c "import json;print(len(json.load(open('$d/bake.json'))['frames']))"); have=$(ls $d/frames | wc -l)
+  while [ $have -gt $want ]; do rm $d/frames/$(printf %04d $have).png; have=$((have-1)); done
+  while [ $have -lt $want ]; do cp $d/frames/$(printf %04d $have).png $d/frames/$(printf %04d $((have+1))).png; have=$((have+1)); done
   echo "seg $i $(ls $d/frames | wc -l) / $(/tmp/bvenv/bin/python -c "import json;print(len(json.load(open('$d/bake.json'))['frames']))")"
 done
 cd $E && /tmp/bvenv/bin/python tools/story_render.py clips/ninja_wind --only-post --grade ${GRADE:-none} 2>&1 | tail -3

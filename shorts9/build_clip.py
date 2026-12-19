@@ -328,7 +328,7 @@ BEATS = [
       do=[pose("fmom", DOOR_HANDS, 0), pose("fmom", SCRATCH2, "w2"), pose("fmom", DOOR_HANDS, "w4"), fc("sy", "scream")],
       props=[mk("door", 1.0, 3.0, -0.5, 5.4, 5.4)],
       shots=[sh(0, "prop:door", 0.75, "chest", 180, world_az=True, el=2), sh("w4", "sy", "close", "chest", -90, world_az=True, el=2)],
-      sfx=[["s_rattle", "w0", 0.8], ["s_rattle", "w3", 0.8]]),
+      sfx=[["s_rattle", "w0", 0.45], ["s_rattle", "w3", 0.3]]),             # 문 흔들림을 줄여 외침이 묻히지 않게
     # 36 들어가자. 밖에 건 대답하면 안 되는 거잖니 (차갑게 젖은 손이 어깨에)
     B(HOME, {"momw": [0.3, -0.7, -45], "sy": [1.7, 1.2, -30]}, look="ng_room",
       do=[fc("momw", "whisper"), pose("momw", SHOULDER, 0), fc("sy", "terror")],

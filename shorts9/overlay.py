@@ -117,13 +117,31 @@ def outlined(text, size, fill, sw):
     import numpy as np
     S = 4
     f = font("BlackHanSans-Regular.ttf", size * S)
-    l, t, r, b = f.getbbox(text)
+    # 말줄임표(... / …)는 이 폰트에서 점 간격이 넓어 자막 안에 큰 빈칸처럼 보인다 -> 점을 촘촘히 붙여 그린다
+    import re
+    parts = [(p, bool(re.fullmatch(r"\.{2,}|…+", p))) for p in re.split(r"(\.{2,}|…+)", text) if p]
+    dot = f.getlength(".")
+    adv = []
+    for p, ell in parts:
+        n = (p.count(".") + 3 * p.count("…")) if ell else 0
+        adv.append(dot * (1 + 0.72 * (n - 1)) if ell else f.getlength(p))
+    l, t, r, b = f.getbbox(text.replace("…", "..."))
+    r = l + sum(adv)
     pad = (sw + 4) * S
-    w, h = r - l + 2 * pad, b - t + 2 * pad
+    w, h = int(r - l) + 2 * pad, b - t + 2 * pad
     w += (-w) % S
     h += (-h) % S
     m = Image.new("L", (w, h), 0)
-    ImageDraw.Draw(m).text((pad - l, pad - t), text, font=f, fill=255)
+    dr = ImageDraw.Draw(m)
+    x = pad - l
+    for (p, ell), a_ in zip(parts, adv):
+        if ell:
+            n = p.count(".") + 3 * p.count("…")
+            for k in range(n):
+                dr.text((x + k * dot * 0.72, pad - t), ".", font=f, fill=255)
+        else:
+            dr.text((x, pad - t), p, font=f, fill=255)
+        x += a_
     k = 2 * sw * S + 1
     o = cv2.dilate(np.asarray(m), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k)))
     o = Image.fromarray(o)

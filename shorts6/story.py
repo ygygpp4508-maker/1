@@ -24,7 +24,7 @@ LINES = [
     dict(spk="yuna", tag="shocked", tts="뭐야, 영 점? 내가 뭘 했는데!", cap="뭐야, 0점? 내가 뭘 했는데!"),
     dict(spk="narr", tag="pause whispers", tts="내려다본 손끝이, 유리처럼 비쳐 보였다."),
     dict(spk="narr", tag="tense", tts="학교로 뛰어갔지만, 정문 스캐너가 나를 막았다."),
-    dict(spk="yuna", tag="excited", tts="민서야! 나야, 유나!"),
+    dict(spk="yuna", tag="excited", tts="민서야! 나야, 유나!", say="민서야, 나야. 유나", spd=1.05),
     dict(spk="minseo", tag="pause", tts="누구세요? 처음 보는데.", cap="…누구세요? 처음 보는데."),
     dict(spk="narr", tag="sad slowly", tts="선생님도, 반 친구들도, 아무도 나를 기억하지 못했다. 처음부터 없었던 것처럼."),
     dict(spk="narr", tag="tense", tts="그때, 하늘에서 사이렌이 울리기 시작했다."),

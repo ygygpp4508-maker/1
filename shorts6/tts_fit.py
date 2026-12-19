@@ -37,6 +37,16 @@ def atempo(x, sr, f):
     return y
 
 
+def abrupt(x, sr):
+    """말끝이 얼마나 뚝 끊기는지: 마지막 60ms 소리 크기 / 전체 평균 (높을수록 끊김)."""
+    e = np.abs(x) / (np.abs(x).max() + 1e-9)
+    idx = np.where(e > 0.02)[0]
+    if len(idx) < 10:
+        return 0.0
+    end, w = idx[-1], int(0.06 * sr)
+    return float(np.sqrt(np.mean(x[max(0, end - w):end] ** 2)) / (np.sqrt(np.mean(x[idx[0]:end] ** 2)) + 1e-9))
+
+
 def main():
     model_dir, out, clip = sys.argv[1], sys.argv[2], sys.argv[3]
     speed = float(sys.argv[4]) if len(sys.argv) > 4 else 1.2
@@ -51,9 +61,12 @@ def main():
         if only and i not in only:
             continue
         ln = LINES[i]
-        say = ln["tts"]
+        say = ln.get("say", ln["tts"])      # say: 읽기 전용 문장 (자막은 tts/cap 그대로)
         if len(P.norm(say)) <= 14:          # 짧은 줄은 쉼표/마침표에서 뚝 끊어 읽음: 읽기 문장에서만 빼기 (자막은 그대로)
             say = re.sub(r"[,.]+", " ", say).strip()
+        says = [say]
+        if "!" in say:                       # 느낌표에서 소리가 뚝 끊김 (코르소 2026-12-19): 읽기 문장에서만 바꿔 시험
+            says = [re.sub(r"!\s*$", "", say).replace("!", ","), say.replace("!", "~")]
         slot = (subs[k + 1]["t0"] if k + 1 < len(subs) else TOTAL - 1.0) - s["t0"] - 0.10
         g = sherpa_onnx.GenerationConfig()
         g.sid = T.VOICE[ln["spk"]]
@@ -61,8 +74,8 @@ def main():
         g.extra = {"lang": "ko"}
         best = None
         for attempt in range(int(os.environ.get("TRIES", "14"))):
-            g.speed = speed * T.SPEED.get(ln["spk"], 1.0)
-            a = tts.generate(say, g)
+            g.speed = ln.get("spd", speed) * T.SPEED.get(ln["spk"], 1.0)
+            a = tts.generate(says[attempt % len(says)], g)
             sr = a.sample_rate
             x = P.trim(np.asarray(a.samples, dtype=np.float32), sr)
             speech = len(x) / sr - 0.30            # 꼬리(여유 무음)는 다음 줄과 조금 겹쳐도 됨: 말 부분만 자리에 맞춤
@@ -74,6 +87,8 @@ def main():
             y = atempo(x, sr, min(f, 1.32))
             sc, hyp = P.score(y, sr, ln["tts"])  # 실제로 들어갈 (줄인) 소리로 검사
             sc -= pen
+            if len(says) > 1:
+                sc -= 0.1 * abrupt(np.asarray(a.samples, dtype=np.float32), sr)
             if best is None or sc > best[0]:
                 best = (sc, y, hyp, f)
             if sc >= 0.97 and attempt >= 1:

@@ -299,7 +299,7 @@ BEATS = [
     B(HALL, {"no": [6, 8, 200], "ma": [0, -2, 20]}, look="sp_dark",
       do=[dict(who="no", do="run", to=[1.8, 2.5], at=0), fc("no", "kg_sobangry"), pose("no", SHOUT, "w2", keep=True), fc("ma", "smug")],
       props=[P("oxygen_tank", -2.5 + 1.2 * k, -5.5 - (k % 2) * 1.3, 0, name="tank%d" % k) for k in range(5)],
-      shots=[sh(0, "no", "medium", "chest", 30, el=4, follow=True), sh("w3", "no", "close", "chest", 20, el=2)],
+      shots=[sh(0, "no", "medium", "chest", 30, el=4, follow=True), sh("w3", "no", "medium", "chest", 75, el=3)],
       sfx=[["step_concrete", 0.1, 0.3]]),
     # 18 0점짜리가 어디서 명령이야 (마 회장 내려다봄)
     B(HALL, {"no": [1.8, 2.5, 200], "ma": [0, -2, 20]}, look="sp_dark",
@@ -436,7 +436,7 @@ BEATS = [
       sfx=[["sp_rumble", 0.0, 0.5]]),
     # 42 종이 한 장 차이로 스쳐 지나감
     B(SPC, {}, look="sp_space",
-      props=[meteor("big2", 0.0, 3.0, (-120, -20, 40), (120, -10, -6), kind="meteor_big", spin=90, scale=1.6),
+      props=[meteor("big2", 0.0, 3.0, (140, -20, -6), (-120, -10, 40), kind="meteor_big", spin=90, scale=1.6),
              mk("pass", 0, 0, 0, 170, 60)],
       shots=[sh(0, "prop:pass", 1.0, "chest", 100, world_az=True, el=6, fov=60, move="push", amount=0.15)],
       sfx=[["sp_meteor_whoosh", 0.3, 0.8], ["sp_rumble", 0.6, 0.5]]),

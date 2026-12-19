@@ -76,17 +76,17 @@ def build(rng, lk):
     def side_panels(sx):
         def f(B):
             x = sx * (X1 - 0.3)
-            for zz in (H2 + 3.5, H3 + 3.5):                                          # 위층 매장 진열창 (멀리 보이는 빛)
+            for zz in (H2 + 6.2, H3 + 6.2):                                          # 위층 매장 진열창: 난간 뒤로 겹쳐 보이지 않게 높이 올림
                 for y in range(-8, 32, 8):
-                    B.box((x, y, zz), (0.14, 6.4, 4.4), frame)
-                    B.box((x - sx * 0.05, y, zz), (0.1, 6.0, 4.0), win_up if not dark else black)
+                    B.box((x, y, zz), (0.14, 6.4, 3.0), frame)
+                    B.box((x - sx * 0.06, y, zz), (0.1, 6.0, 2.6), win_up if not dark else black)
         return f
 
     def back_panels(B):
-        for zz in (H2 + 3.5, H3 + 3.5):
+        for zz in (H2 + 6.2, H3 + 6.2):
             for x in range(-16, 17, 8):
-                B.box((x, YB - 0.3, zz), (6.4, 0.14, 4.4), frame)
-                B.box((x, YB - 0.35, zz), (6.0, 0.1, 4.0), win_up if not dark else black)
+                B.box((x, YB - 0.3, zz), (6.4, 0.14, 3.0), frame)
+                B.box((x, YB - 0.36, zz), (6.0, 0.1, 2.6), win_up if not dark else black)
         B.box((0, YB - 0.3, 4.5), (14.0, 0.12, 6.0), wood)                       # 2층 아래 안쪽 벽 (에스컬레이터 뒤)
 
     wall_group("ds_left", (X0 - 0.3, (YF + YB) / 2), (0.6, YB - YF), (X0, 0, 0), (1, 0, 0), side_panels(-1))
@@ -97,9 +97,9 @@ def build(rng, lk):
     R.box((0, 2.0, HR - 0.05), (16.0, 24.0, 0.1), emit_mat("ds_sky", "#eaf4ff", 2.2) if day else
           emit_mat("ds_sky_n", "#1a2040", 0.6))                                    # 천창
     for x in range(-8, 9, 4):
-        R.box((x, 2.0, HR - 0.2), (0.25, 24.0, 0.3), gold)
+        R.box((x, 2.0, HR - 0.2), (0.25, 23.9, 0.3), gold)
     for y in range(-10, 15, 4):
-        R.box((0, y, HR - 0.2), (16.0, 0.25, 0.3), gold)
+        R.box((0, y, HR - 0.22), (15.9, 0.25, 0.3), gold)                          # 교차부 겹침 방지로 살짝 낮춤
     cutaway(R.build(shadows=False), (0, 0, HR), (0, 0, -1))
 
     # ---------------------------------------------------------------- mezzanines (2F, 3F) + columns
@@ -109,13 +109,13 @@ def build(rng, lk):
         for sx in (-1, 1):
             xc = sx * (MZ + X1) / 2
             M.box((xc, (YF + YB) / 2, z - 0.4), (X1 - MZ, YB - YF, 0.8), plaster)       # 옆 바닥판
-            M.box((sx * MZ, (YF + MB) / 2, z - 0.4), (0.3, MB - YF, 0.85), gold)        # 금색 테
-            G.box((sx * (MZ + 0.15), (YF + MB) / 2, z + 0.55), (0.06, MB - YF, 1.1), glass)   # 유리 난간
-            M.box((sx * (MZ + 0.15), (YF + MB) / 2, z + 1.15), (0.18, MB - YF, 0.12), gold)
+            M.box((sx * MZ, (YF + 0.03 + MB) / 2, z - 0.4), (0.3, MB - YF - 0.03, 0.85), gold)        # 금색 테
+            G.box((sx * (MZ + 0.15), (YF + MB) / 2, z + 0.55), (0.06, MB - YF - 0.1, 1.08), glass)   # 유리 난간
+            M.box((sx * (MZ + 0.15), (YF + 0.03 + MB) / 2, z + 1.15), (0.18, MB - YF - 0.03, 0.12), gold)
         M.box((0, (MB + YB) / 2, z - 0.4), (2 * MZ, YB - MB, 0.8), plaster)              # 뒤 바닥판
         M.box((0, MB, z - 0.4), (2 * MZ + 0.3, 0.3, 0.85), gold)
         for (a, b) in ((-MZ, -4.0), (4.0, MZ)) if z == H2 else ((-MZ, MZ),):            # 2층은 에스컬레이터 자리 틔움
-            G.box(((a + b) / 2, MB - 0.15, z + 0.55), (b - a, 0.06, 1.1), glass)
+            G.box(((a + b) / 2, MB - 0.15, z + 0.55), (b - a - 0.04, 0.06, 1.08), glass)
             M.box(((a + b) / 2, MB - 0.15, z + 1.15), (b - a, 0.18, 0.12), gold)
         for sx in (-1, 1):                                                               # 메자닌 밑 다운라이트
             for y in range(-10, 33, 4):
@@ -133,27 +133,27 @@ def build(rng, lk):
     Fg = Batch("ds_front_glass")
     for (a, b) in ((X0 - 18, -4.0), (4.0, X1 + 18)):
         Fw.box(((a + b) / 2, YF, 0.3), (b - a, 0.8, 0.6), dkm)                         # 받침
-        Fg.box(((a + b) / 2, YF, 5.3), (b - a, 0.06, 9.4), glass)
+        Fg.box(((a + b) / 2, YF, 5.3), (b - a - 0.04, 0.06, 9.36), glass)
         x = a
         while x <= b + 0.01:                                                           # 창살
             Fw.box((x, YF, 5.3), (0.18, 0.3, 9.4), chrome)
             x += 3.0
     Fw.box((0, YF, 11.5), (X1 - X0 + 36, 0.8, 3.0), dkm)                                # 간판 띠
-    Fw.box((0, YF - 0.42, 10.1), (X1 - X0 + 36, 0.1, 0.12), gold)
-    Fw.box((0, YF - 0.42, 12.9), (X1 - X0 + 36, 0.1, 0.12), gold)
+    Fw.box((0, YF - 0.42, 10.1), (X1 - X0 + 35.9, 0.1, 0.12), gold)
+    Fw.box((0, YF - 0.42, 12.9), (X1 - X0 + 35.9, 0.1, 0.12), gold)
     Fw.box((0, YF + 0.42, 10.1), (X1 - X0, 0.1, 0.12), gold)
-    Fg.box((0, YF, 20.5), (X1 - X0, 0.06, 15.0), glass)                                 # 위 고창
+    Fg.box((0, YF, 20.5), (X1 - X0 - 0.06, 0.06, 14.96), glass)                                 # 위 고창
     x = X0
     while x <= X1 + 0.01:
         Fw.box((x, YF, 20.5), (0.25, 0.4, 15.0), chrome)
         x += 4.0
     Fw.box((0, YF, 21.0), (X1 - X0, 0.4, 0.25), chrome)
-    Fw.box((0, YF, 29.0), (X1 - X0 + 36, 0.8, 2.0), dkm)
+    Fw.box((0, YF, 29.06), (X1 - X0 + 36, 0.8, 2.12), dkm)
     for sx in (-1, 1):                                                                  # 이웃 건물 벽 (거리 쪽)
-        Fw.box((sx * (X1 + 18), YF + 6, 15.0), (36.0, 12.0, 30.0), mat("ds_nb%d" % sx, "#cfc4b6" if sx < 0 else "#b8bcc4", 0.8))
+        Fw.box((sx * (X1 + 18.62), YF + 6.02, 15.0), (36.0, 12.0, 30.0), mat("ds_nb%d" % sx, "#cfc4b6" if sx < 0 else "#b8bcc4", 0.8))
     # 여닫이 유리문 (x ±2..±4) + 문틀
     for sx in (-1, 1):
-        Fw.box((sx * 3.0, YF, 6.6), (2.2, 0.6, 0.3), chrome)
+        Fw.box((sx * 3.0, YF, 6.6), (2.2, 0.64, 0.3), chrome)
         Fw.box((sx * 4.0, YF, 3.3), (0.22, 0.6, 6.6), chrome)
         Fg.box((sx * 3.0, YF, 3.25), (1.9, 0.08, 6.3), glass)
         Fw.box((sx * 2.25, YF - 0.12, 3.2), (0.07, 0.12, 1.8), gold)                   # 손잡이
@@ -161,17 +161,17 @@ def build(rng, lk):
     Fw.box((0, YF, 8.35), (8.0, 0.6, 3.5), dkm)                                         # 문 위 벽
     # 회전문: 원통 유리 + 위아래 원판 + 날개 4장
     Fw.cone((0, YF, 0.0), 2.1, 2.1, 0.08, chrome, sides=40)
-    Fw.cone((0, YF, 6.6), 2.25, 2.25, 0.5, chrome, sides=40)
+    Fw.cone((0, YF, 6.56), 2.25, 2.25, 0.5, chrome, sides=40)
     Fw.cone((0, YF, 0.08), 0.16, 0.16, 6.5, chrome, sides=12)
     for k in range(4):
         a = math.radians(45 + 90 * k + 12)
-        Fg.box((1.0 * math.cos(a), YF + 1.0 * math.sin(a), 3.3), (2.0, 0.06, 6.4), glass, math.degrees(a))
+        Fg.box((1.0 * math.cos(a), YF + 1.0 * math.sin(a), 3.3), (1.96, 0.06, 6.34), glass, math.degrees(a))
         Fw.box((2.0 * math.cos(a), YF + 2.0 * math.sin(a), 3.3), (0.08, 0.08, 6.4), chrome, math.degrees(a))
     for k in range(28):                                                                 # 원통 유리 (문 열린 쪽 ±x 는 비움)
         a = 2 * math.pi * (k + 0.5) / 28
         if abs(math.cos(a)) > 0.72:
             continue
-        Fg.box((2.08 * math.cos(a), YF + 2.08 * math.sin(a), 3.3), (0.48, 0.05, 6.4), glass, math.degrees(a) + 90)
+        Fg.box((2.08 * math.cos(a), YF + 2.08 * math.sin(a), 3.3), (0.48, 0.05, 6.34), glass, math.degrees(a) + 90)
     # 바깥 캐노피 + 간판 (거리에서 읽힘)
     Fw.box((0, YF - 2.4, 7.3), (12.0, 4.4, 0.4), dkm)
     Fw.box((0, YF - 4.6, 7.3), (12.2, 0.12, 0.5), gold)
@@ -238,7 +238,7 @@ def build(rng, lk):
     S1.box((-15.98, -1.0, 3.4), (0.04, 10.0, 6.2), mat("ds_shoe_back", "#efe2cf", 0.6))
     shoe_cols = ("#1e1e22", "#f2f0ec", "#a0522d", "#c8102e", "#d9c7a8", "#2f4f6f", "#e8b4b8", "#3c5a3a")
     for z in (0.9, 2.1, 3.3, 4.5, 5.7):
-        S1.box((-15.6, -1.0, z), (1.0, 10.0, 0.08), glass)
+        S1.box((-15.6, -1.0, z), (1.0, 9.96, 0.08), glass)
         S1.box((-15.15, -1.0, z - 0.06), (0.05, 10.0, 0.05), shelf_glow)                # 선반 앞 불빛 줄
         for y in (-5.0, -3.0, -1.0, 1.0, 3.0):
             c = shoe_cols[rng.randrange(len(shoe_cols))]
@@ -249,8 +249,8 @@ def build(rng, lk):
     for (y, h) in ((-3.8, 1.2), (1.6, 0.9)):                                            # 낮은 진열대 (층 받침)
         S1.box((-13.6, y, h / 2), (2.2, 3.0, h), white)
         S1.box((-13.6, y, h + 0.03), (2.3, 3.1, 0.06), gold)
-        S1.box((-14.0, y + 0.8, h + 0.5), (1.2, 1.2, 1.0), white)
-        for (dy, dz, c) in ((-0.7, 0.0, "#f2f0ec"), (0.8, 1.0, "#c8102e"), (-0.2, 0.0, "#1e1e22")):
+        S1.box((-14.0, y + 0.8, h + 0.56), (1.2, 1.2, 1.0), white)
+        for (dy, dz, c) in ((-1.1, 0.0, "#f2f0ec"), (0.8, 1.06, "#c8102e"), (-0.1, 0.0, "#1e1e22")):   # 신발끼리 겹치지 않게
             sm = mat("ds_shoe_%s" % c.strip("#"), c, 0.4)
             for k in (-0.25, 0.25):
                 S1.box((-13.3, y + dy + k, h + dz + 0.15), (0.9, 0.3, 0.2), sm, 10.0)
@@ -264,7 +264,7 @@ def build(rng, lk):
     for (y, name, accent) in ((-4.5, "ORIVELLE", "#f3c6d0"), (4.0, "CASSELINE", "#cfe0f4")):
         am = mat("ds_acc_%s" % accent.strip("#"), accent, 0.4)
         S2.box((18.6, y, 3.6), (0.6, 7.0, 7.2), am)                                     # 뒤 판
-        S2.box((18.2, y, 7.5), (1.4, 7.4, 0.8), white)
+        S2.box((18.18, y, 7.5), (1.36, 7.4, 0.8), white)
         for z in (1.6, 2.8, 4.0, 5.2):
             S2.box((18.0, y, z), (0.8, 6.0, 0.06), glass)
             S2.box((17.62, y, z - 0.05), (0.04, 6.0, 0.04), shelf_glow)
@@ -323,7 +323,7 @@ def build(rng, lk):
     K.box((cx, cy - 0.72, (ct - 0.1) / 2), (4.0, 0.05, ct - 0.4), white)               # 앞판 (무대 쪽 -y)
     K.box((cx, cy - 0.76, ct - 0.5), (4.0, 0.04, 0.08), gold)
     K.box((cx, cy, ct - 0.05), (4.3, 1.6, 0.1), D.marble("ds_ctop", "#2e2b2a", "#3c3836", rough=0.15))
-    K.box((cx, cy - 0.74, 0.12), (4.0, 0.04, 0.12), strip)
+    K.box((cx, cy - 0.74, 0.12), (3.96, 0.04, 0.12), strip)
     K.box((cx + 1.6, cy + 0.2, ct + 0.12), (0.5, 0.5, 0.14), black)                    # 카드 단말기 (오른쪽 끝)
     K.box((cx - 1.7, cy + 0.3, ct + 0.06), (0.4, 0.6, 0.02), mat("ds_bagstack", "#e8ddc8", 0.7))
     cnt = K.build()
@@ -362,14 +362,14 @@ def build(rng, lk):
     T.box((0, 13.0, 12.2), (17.0, 0.5, 0.5), black)
     T.box((0, 13.0, 12.6), (17.0, 0.25, 0.25), chrome)
     for x in (-7.5, 7.5):
-        T.box((x, 13.0, (12.6 + HR) / 2), (0.06, 0.06, HR - 12.6), chrome)
+        T.box((x, 13.0, (12.6 + HR - 0.12) / 2), (0.06, 0.06, HR - 12.72), chrome)
     T.build()
 
     # ---------------------------------------------------------------- chandelier over the stage (z 15..20)
     Ch = Batch("ds_chand")
     cxz = (0.0, -2.0)
     crys = D.lamp("ds_crys", "#fff6e4", 5.0, lk, dim=2.0) if not dark else mat("ds_crys_off", "#9aa0b0", 0.1, spec=0.9)
-    Ch.box((cxz[0], cxz[1], (20.0 + HR) / 2), (0.08, 0.08, HR - 20.0), chrome)
+    Ch.box((cxz[0], cxz[1], (20.0 + HR - 0.12) / 2), (0.08, 0.08, HR - 20.12), chrome)
     Ch.cone((cxz[0], cxz[1], 19.6), 0.5, 0.2, 0.5, gold, sides=16)
     for (r, z, n) in ((4.2, 16.0, 36), (3.1, 17.4, 28), (2.0, 18.6, 20), (1.0, 19.5, 12)):
         for k in range(n):

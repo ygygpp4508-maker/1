@@ -84,11 +84,18 @@ def phrases(text):
     return merged
 
 
-def trim(x, sr):
+def trim(x, sr, tail=0.35, fade=0.15):
+    """앞뒤 무음 정리. 말끝 꼬리(작게 사라지는 마지막 음절)가 잘리지 않게 끝은 느슨하게 자르고
+    (임계 0.2%, 0.35초 여유) 마지막을 부드럽게 줄인다 (코르소 2026-12-19 \"말 뒷말 끊기잖아\")."""
     x = x / (np.abs(x).max() + 1e-6)
-    idx = np.where(np.abs(x) > 0.006)[0]
+    idx = np.where(np.abs(x) > 0.002)[0]
     if len(idx):
-        x = x[max(0, idx[0] - int(0.03 * sr)): idx[-1] + int(0.12 * sr)]
+        x = x[max(0, idx[0] - int(0.05 * sr)): idx[-1] + int(tail * sr)]
+    if len(x) < int(tail * sr):                                   # 모델 출력이 짧게 끝나면 무음으로 꼬리 채움
+        x = np.concatenate([x, np.zeros(int(tail * sr), np.float32)])
+    n = min(len(x), int(fade * sr))
+    x = x.copy()
+    x[-n:] *= np.linspace(1.0, 0.0, n) ** 2
     return x
 
 

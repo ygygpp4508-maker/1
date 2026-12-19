@@ -9,7 +9,7 @@ import sherpa_onnx
 from story import LINES
 
 VOICE = {"narr": 2, "yuna": 2, "sys": 4, "minseo": 0, "toto": 3, "drone": 9, "dad": 6, "boss": 8}   # 5~9 남성, 0~4 여성
-SPEED = {"sys": 0.95, "drone": 1.05, "toto": 1.15, "boss": 0.92}
+SPEED = {"sys": 0.95, "drone": 1.0, "toto": 1.0, "boss": 0.92}   # 빠르면 말끝을 먹음
 PITCH = {"friend": 1.0}
 
 

@@ -9,6 +9,7 @@
 usage: python tts_fit.py <model_dir> <out_dir> <clip_dir> [speed=1.2]   (ONLY=1,2 이면 그 줄만)
 """
 import json
+import re
 import os
 import subprocess
 import sys
@@ -50,6 +51,9 @@ def main():
         if only and i not in only:
             continue
         ln = LINES[i]
+        say = ln["tts"]
+        if len(P.norm(say)) <= 14:          # 짧은 줄은 쉼표/마침표에서 뚝 끊어 읽음: 읽기 문장에서만 빼기 (자막은 그대로)
+            say = re.sub(r"[,.]+", " ", say).strip()
         slot = (subs[k + 1]["t0"] if k + 1 < len(subs) else TOTAL - 1.0) - s["t0"] - 0.10
         g = sherpa_onnx.GenerationConfig()
         g.sid = T.VOICE[ln["spk"]]
@@ -58,10 +62,11 @@ def main():
         best = None
         for attempt in range(int(os.environ.get("TRIES", "14"))):
             g.speed = speed * T.SPEED.get(ln["spk"], 1.0)
-            a = tts.generate(ln["tts"], g)
+            a = tts.generate(say, g)
             sr = a.sample_rate
             x = P.trim(np.asarray(a.samples, dtype=np.float32), sr)
-            f = max(1.0, (len(x) / sr) / slot)
+            speech = len(x) / sr - 0.30            # 꼬리(여유 무음)는 다음 줄과 조금 겹쳐도 됨: 말 부분만 자리에 맞춤
+            f = max(1.0, speech / slot)
             if f > 1.32:                       # 너무 줄여야 하면 이 녹음은 불리: 점수 깎기
                 pen = 0.1
             else:
@@ -78,8 +83,7 @@ def main():
         if old and old.get("score", -1) >= sc and os.path.exists(os.path.join(out, "line_%02d.wav" % i)):
             print("%2d keep old %.2f >= %.2f" % (i, old["score"], sc), flush=True)
             continue
-        y = y[: int(slot * sr)]
-        y = y / (np.abs(y).max() + 1e-6) * 0.9
+        y = y / (np.abs(y).max() + 1e-6) * 0.9     # 뒤를 자르지 않음 (예전엔 자리 길이로 잘라 말끝이 끊김)
         sf.write(os.path.join(out, "line_%02d.wav" % i), y, sr)
         report[str(i)] = dict(text=ln["tts"], asr=hyp, score=round(sc, 3), tempo=round(f, 3),
                               dur=round(len(y) / sr, 2), slot=round(slot, 2), tries=attempt + 1)

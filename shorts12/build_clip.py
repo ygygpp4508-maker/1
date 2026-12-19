@@ -440,17 +440,16 @@ BEATS = [
       do=[fc("dhn", "cold"), hold("dhn", "name_tag_ceo"), pose("mgr", BOW_DEEP, 0, keep=True), fc("mgr", "worried")],
       shots=[sh(0, "dhn", "close", "chest", 20, el=0, move="push", amount=0.1)]),
     # 42 조끼를 벗은 사람은 박 매니저였다 (어깨 처지고 정문으로 나감)
-    B(STORE, {"mgr": [0.0, -2.0, 180]}, look="ds_day",
-      do=[walk("mgr", 0.0, -14.5, "w0"), fc("mgr", "ashamed"), pose("mgr", SHAME, 0, keep=True), hold("mgr", "bag_black")],
-      props=[mk("aisle", 0, -8, 0, 10, 12)],
-      shots=[sh(0, "prop:aisle", 1.0, "chest", 0, world_az=True, el=8, move="pull", amount=0.1)]),
+    B(STORE, {"mgr": [0.0, 4.0, 180]}, look="ds_day",
+      do=[walk("mgr", 0.0, -9.0, "w0"), fc("mgr", "ashamed"), pose("mgr", SHAME, 0, keep=True), hold("mgr", "bag_black")],
+      shots=[sh(0, "mgr", "medium", "chest", 25, el=6, follow=True)]),
     # 43 그날 밤, 수아와 직원들이 작은 케이크에 초를 켰다
     B(STORE, M(dh_at("dh", 180, 0.0, -1.4), {"sua": [1.9, -2.6, 120], "st0": [-1.9, -2.6, -120], "st1": [-2.6, -4.8, -80],
                                           "st2": [2.6, -4.8, 80]}), look="ds_night",
       do=[fc("dh", "tearsmile"), fc("sua", "smile")] + [fc(k, "smile") for k in ("st0", "st1", "st2")] +
          [pose(k, CLAP, "w5", keep=True) for k in ("sua", "st0", "st1", "st2")],
       props=[P("cake_table", 0.0, -3.6, 0.0), mk("cakef", 0, -3.6, 2.4, 2.2, 1.8)],
-      shots=[sh(0, "prop:cakef", 0.8, "chest", 0, world_az=True, el=10, move="push", amount=0.2),
+      shots=[sh(0, "prop:cakef", 0.8, "chest", 180, world_az=True, el=10, move="push", amount=0.2),
              sh("w3", "dh", "medium", "chest", -10, el=4)],
       sfx=[["s_chime", "w5", 0.3]]),
     # 44 새 규칙: 카드 색깔 말고, 사람을 볼 것 (밤 매장 전경으로 멀어짐)
@@ -459,7 +458,7 @@ BEATS = [
       do=[fc("dh", "smile"), fc("sua", "laugh")] + [fc(k, "smile") for k in ("st0", "st1", "st2")] +
          [pose(k, CHEER, "w6", keep=True) for k in ("sua", "st0", "st2")],
       props=[P("cake_table", 0.0, -3.6, 0.0), P("screen_ad", *SCREEN), mk("all", 0, -2, 0, 20, 12)],
-      shots=[sh(0, "dh", "medium", "chest", 0, el=4), sh("w4", "prop:all", 1.0, "high", 0, world_az=True, el=16,
+      shots=[sh(0, "dh", "medium", "chest", 0, el=4), sh("w4", "prop:all", 1.0, "high", 180, world_az=True, el=16,
                                                          move="pull", amount=0.3)],
       sfx=[["s_chime", "w8", 0.3]]),
 ]
@@ -511,8 +510,12 @@ def unblock(b):
                 break
 
 
-for _b in BEATS:
-    unblock(_b)
+# 사람 가림/뒷모습 자동 수정은 fixshots.py 가 실제 카메라(bake)로 검사해 shot_overrides.json 에 저장
+_OV = os.path.join(os.path.dirname(os.path.abspath(__file__)), "shot_overrides.json")
+if os.path.exists(_OV):
+    for _k, _v in json.load(open(_OV)).items():
+        _i, _j = map(int, _k.split(":"))
+        BEATS[_i]["shots"][_j].update(_v)
 
 MUSIC_DIR = "/mnt/project-files/12편_알바생_무시한_백화점/music/"
 # (시작 줄, 파일, 곡 안 시작 초, 음량 dB)  -- 모두 CC0 (출처.md)

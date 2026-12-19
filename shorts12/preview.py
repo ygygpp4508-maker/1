@@ -28,7 +28,7 @@ os.makedirs(fdir, exist_ok=True)
 items = []
 for i, (nm, t0, t1, set_name, _) in enumerate(SEGS):
     f0, _f1 = frames_of(t0, t1)
-    for p in sorted(glob.glob(os.path.join(pv, str(i), "frames", "*.png"))):
+    for p in sorted((glob.glob(os.path.join(pv, str(i), "frames", "*.png")) or glob.glob(os.path.join(pv, str(i), "*.png")))):
         k = int(os.path.basename(p)[:4])
         items.append((f0 + k, p, i))
 items.sort()

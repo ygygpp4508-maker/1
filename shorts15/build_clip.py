@@ -230,8 +230,8 @@ BEATS = [
     # 1 로그아웃하면 그들은 몰래 수다를 떨었다 (밤, 분수 앞 NPC 셋)
     B(PLAZA, {"rk": [-1.6, -4.6, 60], "br": [1.6, -4.6, 300], "n0": [0, -3.2, 180]}, look="gm_night",
       do=[pose("rk", CHAT, "w1"), pose("br", LAUGH, "w3"), fc("br", "laugh", "w3"), fc("rk", "laugh", "w4"), pose("n0", LAUGH, "w4")],
-      props=[mk("chat", 0, -4.2, 2.4, 7, 5)],
-      shots=[sh(0, "prop:chat", 1.0, "chest", 0, world_az=True, el=8, fov=56, move="push", amount=0.15)]),
+      props=[mk("chat", 0, -4.2, 3.2, 6, 4)],
+      shots=[sh(0, "prop:chat", 1.0, "chest", 100, world_az=True, el=4, fov=52, move="push", amount=0.15)]),
     # 2 오늘도 그 초보 왔어? 또 졌다며?
     B(PLAZA, {"rk": [-1.6, -4.6, 60], "br": [1.6, -4.6, 300], "n0": [0, -3.2, 180]}, look="gm_night",
       do=[fc("rk", "smug"), pose("rk", CHAT, 0), fc("br", "laugh", "w2"), pose("br", LAUGH, "w2")],
@@ -249,7 +249,7 @@ BEATS = [
           dict(who="hr", do="backwards", at="w1+0.1", dur=0.45, dist=2.5), dict(who="hr", do="fall_back", at="w1+0.4"),
           fc("hr", "pain", "w1+0.2")],
       props=[slime("sl0", 4.5, 3, 0.0, hops=[(0.6, 2.4, 3), ("w1+0.1", 0.2, 3), ("w3", 2.6, 3)], yaw=270)],
-      shots=[sh(0, ["hr"], "medium", "chest", 20, el=4), sh("w2", "hr", "medium", "ground", -30, el=-2)],
+      shots=[sh(0, ["hr"], "medium", "chest", 20, el=4), sh("w2", ["hr"], "wide", "chest", 30, el=10, fov=56)],
       sfx=[["gm_slime_squish", 0.6, 0.45], ["gm_slime_squish", "w1+0.1", 0.6], ["bodyfall_1", "w1+0.6", 0.45]]),
     # 5 야, 초보. 이 서버에서 나가. 눈에 거슬려. (카이, 뒤에서 비웃는 플레이어들)
     B(PLAZA, {"ka": [0, 1, 0], "p1": [-3, -1.5, 20], "p2": [3, -1.5, 340], "hr": [0, 5.5, 180]}, look="gm_day",
@@ -274,8 +274,9 @@ BEATS = [
     # 8 어이 손님. 이 칼, 오늘만 1코인이야.
     B(PLAZA, {"rk": list(ROKO), "hr": list(GUEST)}, look="gm_day",
       do=[fc("rk", "smile"), hold("rk", "sword_legend", 0), pose("rk", HOLD_UP, "w2", keep=True), fc("hr", "shock", "w4")],
-      props=[marker(ROKO), P("price_tag", STALL[0] + 1.0, STALL[1] + 0.4, 2.42, name="price")],
-      shots=[sh(0, "rk", "medium", "chest", 15, el=4), sh("w3", "prop:price", 0.5, "chest", 0, world_az=True, el=10, fov=48)],
+      props=[marker(ROKO), P("price_tag", STALL[0] + 1.0, STALL[1] + 0.4, 2.42, name="price"),
+             mk("pricev", STALL[0] + 0.3, STALL[1] - 0.6, 3.6, 4.5, 3.2)],
+      shots=[sh(0, "rk", "medium", "chest", 15, el=4), sh("w3", "prop:pricev", 1.0, "chest", 15, world_az=True, el=14, fov=50)],
       sfx=[["gm_ui_click", "w3", 0.3]]),
     # 9 상점의 전설 칼이, 1코인이었다 (하루 손 안에서 빛나는 칼)
     B(PLAZA, {"hr": [-4, 1.0, 20]}, look="gm_day",
@@ -376,11 +377,11 @@ BEATS = [
     # 23 우리가 키운 녀석 중에, 저 녀석이 제일 빨리 컸어
     B(PLAZA, {"rk": [-1.6, -4.6, 60], "br": [1.6, -4.6, 300], "qs": [0, -2.8, 180]}, look="gm_night",
       do=[fc("rk", "proud"), pose("rk", CHAT, "w1"), fc("br", "smile"), fc("qs", "smile", "w3")],
-      shots=[sh(0, "rk", "medium", "chest", 20, el=4), sh("w4", ["rk", "br"], "medium", "chest", 0, world_az=True, el=6)]),
+      shots=[sh(0, "rk", "medium", "chest", -30, el=4), sh("w4", ["rk", "br"], "medium", "chest", 90, world_az=True, el=6)]),
     # 24 원래 우린, 매번 지기만 하는 아이를 하나씩 키운다우
     B(PLAZA, {"rk": [-1.6, -4.6, 60], "br": [1.6, -4.6, 300], "qs": [0, -2.8, 180]}, look="gm_night",
       do=[fc("br", "smile"), pose("br", CHAT, "w1"), dict(who="rk", do="nod", at="w3"), dict(who="qs", do="nod", at="w4")],
-      shots=[sh(0, "br", "close", "chest", -20, el=2), sh("w3", ["br", "qs", "rk"], "medium", "chest", 0, world_az=True, el=8)]),
+      shots=[sh(0, "br", "close", "chest", -20, el=2), sh("w3", ["br", "qs", "rk"], "medium", "chest", 90, world_az=True, el=8)]),
     # 25 NPC들은 몰래, 사람을 키우고 있었던 거다 (상자 뒤 하루, 눈물)
     B(PLAZA, {"hh": [5.2, 9.6, 200]}, look="gm_night",
       do=[pose("hh", HIDE, 0, keep=True), fc("hh", "awe"), fc("hh", "teary", "w2")],
@@ -390,13 +391,13 @@ BEATS = [
       do=[pose(a, LOOK_UP, 0, keep=True) for a in ("rk", "br", "qs", "n0")] + [fc("rk", "shock", "w3"), fc("br", "fear", "w3"),
           fc("qs", "shock", "w3"), fc("n0", "fear", "w3")],
       props=[P("notice_delete", 0, -12.5, 9.0, name="notice")],
-      shots=[sh(0, "prop:notice", 1.0, "chest", 0, world_az=True, el=-6, fov=56), sh("w3", ["rk", "br", "qs"], "medium", "chest", 180, el=-4)],
+      shots=[sh(0, "prop:notice", 1.0, "chest", 0, world_az=True, el=-6, fov=56), sh("w3", ["rk", "br", "qs"], "medium", "chest", 0, el=-4)],
       sfx=[["gm_notice_chime", 0.0, 0.6], ["gm_glitch", "w3", 0.3]]),
     # 27 삭제 목록 맨 위에, 로코 아저씨의 이름 (목록 확대 -> 로코)
     B(PLAZA, {"rk": [-1.6, -4.6, 160]}, look="gm_glitch",
       do=[pose("rk", LOOK_UP, 0, keep=True), fc("rk", "shock")],
       props=[P("notice_delete", 0, -12.5, 9.0, name="notice"), mk("ntop", 0, -12.4, 9.6, 8, 3)],
-      shots=[sh(0, "prop:ntop", 0.9, "chest", 0, world_az=True, el=0, fov=46, move="push", amount=0.25), sh("w4", "rk", "close", "chest", 170, el=-6)],
+      shots=[sh(0, "prop:ntop", 1.3, "chest", 0, world_az=True, el=0, fov=50, move="push", amount=0.15), sh("w4", "rk", "close", "chest", 10, el=-6)],
       sfx=[["gm_glitch", "w4", 0.35]]),
     # 28 아저씨의 몸이, 지지직 깨지기 시작했다 (디지털 조각이 떠오름)
     B(PLAZA, {"rk": [-1.6, -4.6, 0]}, look="gm_glitch",
@@ -417,8 +418,8 @@ BEATS = [
       shots=[sh(0, "hh", "close", "chest", 20, el=0, fov=46, move="push", amount=0.2)]),
     # 31 방법은 하나뿐. 서버 1위 보상, 소원 상자
     B(ARENA, {}, look="gm_night",
-      props=[P("wish_chest", *CHEST, name="chest"), mk("chestv", CHEST[0], CHEST[1], 1.5, 5, 4)],
-      shots=[sh(0, "prop:chestv", 1.0, "chest", 0, world_az=True, el=10, fov=50, move="push", amount=0.3)],
+      props=[P("wish_chest", *CHEST, name="chest"), mk("chestv", CHEST[0], CHEST[1], 2.4, 5, 4)],
+      shots=[sh(0, "prop:chestv", 1.1, "chest", 0, world_az=True, el=6, fov=50, move="push", amount=0.2)],
       sfx=[["sparkle", "w4", 0.35]], fx=[spark("w4", CHEST[0], CHEST[1], 2.0, n=10, area=1.6)]),
     # 32 업데이트 직전까지 1위를 지켜야만 열림 (상자 앞을 지키는 하루)
     B(ARENA, {"hh": [0, -5, 0]}, look="gm_night",
@@ -431,19 +432,19 @@ BEATS = [
          [dict(who=a, do="run", to=to, at=0) for a, to in (("p0", [-3.5, -1]), ("p1", [3.5, -1]), ("p2", [-1.5, 2]), ("p3", [1.8, 2]))] +
          [fc(a, "grit") for a in ("p0", "p1", "p2", "p3")],
       props=[P("wish_chest", *CHEST, name="chest")],
-      shots=[sh(0, ["p0", "p1", "hh"], "wide", "high", 0, world_az=True, el=22, fov=64), sh("w3", "hh", "medium", "chest", 20, el=4)],
+      shots=[sh(0, ["p0", "p1", "hh"], "wide", "high", 0, world_az=True, el=22, fov=64), sh("w3", "hh", "medium", "high", 20, el=14)],
       sfx=[["step_concrete", 0.1, 0.3], ["gm_sword_clash", "w3+0.2", 0.45]]),
     # 34 새벽, 마지막 도전자 카이 (빛기둥에서 등장, 지친 하루)
     B(ARENA, {"hh": [0, -5, 0], "ka": [0, 4, 180]}, look="gm_sunset",
       do=[hold("hh", "sword_legend", 0), pose("hh", KNEEL_UP, 0, keep=True), fc("hh", "pain"), fc("hh", "grit", "w4"),
           dict(who="ka", do="hide", at=0), dict(who="ka", do="show", at="w3"), hold("ka", "sword_fire", 0), fc("ka", "cold", "w3")],
       props=[beam(0, 4, "w3-0.3", "w3+0.9")],
-      shots=[sh(0, "hh", "medium", "chest", 20, el=4), sh("w3", "ka", "medium", "chest", 180, el=4)],
+      shots=[sh(0, "hh", "medium", "chest", 20, el=4), sh("w3", "ka", "medium", "chest", 0, el=4)],
       sfx=[["gm_respawn", "w3-0.3", 0.5]]),
     # 35 걱정 마. 이번엔 싸우러 온 거 아니야.
     B(ARENA, {"hh": [0, -5, 0], "ka": [0, -1.5, 180]}, look="gm_sunset",
       do=[hold("ka", "sword_fire", 0), fc("ka", "neutral"), pose("ka", SHRUG, "w1"), fc("ka", "smile", "w3"), fc("hh", "shock")],
-      shots=[sh(0, "ka", "close", "chest", 180, el=2, fov=46), sh("w3", ["ka", "hh"], "medium", "chest", 90, el=4)]),
+      shots=[sh(0, "ka", "close", "chest", 0, el=2, fov=46), sh("w3", ["ka", "hh"], "medium", "chest", 90, el=4)]),
     # 36 카이가 옆에 서서, 남은 도전자들을 함께 막아 냄
     B(ARENA, {"hh": [-1.3, -4, 0], "ka": [1.3, -4, 0], "p4": [-2.5, 0.5, 180], "p5": [2.5, 0.5, 180]}, look="gm_sunset",
       do=[hold("hh", "sword_legend", 0), hold("ka", "sword_fire", 0), fc("hh", "determined"), fc("ka", "grit"),
@@ -458,20 +459,20 @@ BEATS = [
       do=[fc("ka", "smile"), fc("ka", "laugh", "w4"), fc("hh", "awe", "w5"), fc("hh", "smile", "w6")],
       shots=[sh(0, "ka", "close", "chest", 300, world_az=True, el=2, fov=46), sh("w4", ["hh", "ka"], "medium", "chest", 0, world_az=True, el=4)]),
     # 38 업데이트 1분 전. 소원 상자가 열립니다 (상자 열림)
-    B(ARENA, {"hh": [0, -4.5, 180]}, look="gm_sunset",
+    B(ARENA, {"hh": [3.6, -4.0, 205]}, look="gm_sunset",
       do=[fc("hh", "awe", "w6")],
       props=[P("wish_chest", *CHEST, name="chest", hide="w6"), P("wish_chest_open", *CHEST, name="chesto", show="w6"),
              mk("cv", CHEST[0], CHEST[1] + 1.5, 1.8, 7, 5)],
-      shots=[sh(0, "prop:cv", 1.0, "chest", 0, world_az=True, el=10, fov=52, move="push", amount=0.25)],
+      shots=[sh(0, "prop:cv", 1.0, "chest", -25, world_az=True, el=12, fov=52, move="push", amount=0.2)],
       sfx=[["gm_notice_chime", 0.0, 0.45], ["gm_chest_open", "w6", 0.7]], fx=[spark("w6", CHEST[0], CHEST[1], 2.2, n=18, area=1.8)]),
     # 39 전설 무기. 코인 1억 개. 맨 아래 작은 글씨 한 줄 (선택 창)
-    B(ARENA, {"hh": [0, -4.5, 180]}, look="gm_sunset",
+    B(ARENA, {"hh": [3.6, -4.0, 205]}, look="gm_sunset",
       props=[P("wish_chest_open", *CHEST, name="chesto"), P("choice_panel", 0, -7.2, 4.4, name="panel"), mk("pv", 0, -7.0, 4.4, 6, 5),
              mk("pvb", 0, -7.0, 3.2, 4, 1.5)],
       shots=[sh(0, "prop:pv", 1.0, "chest", 0, world_az=True, el=0, fov=50), sh("w5", "prop:pvb", 1.0, "chest", 0, world_az=True, el=0, fov=40, move="push", amount=0.2)],
       sfx=[["gm_ui_click", "w2", 0.3], ["gm_ui_click", "w5", 0.3]]),
     # 40 이 NPC를, 지워지지 않게 해 주세요 (하루가 마지막 줄을 누름)
-    B(ARENA, {"hh": [0, -4.5, 180]}, look="gm_sunset",
+    B(ARENA, {"hh": [3.6, -4.0, 205]}, look="gm_sunset",
       do=[fc("hh", "teary"), pose("hh", TOUCH, "w2", keep=True)],
       props=[P("wish_chest_open", *CHEST, name="chesto"), P("choice_panel", 0, -7.2, 4.4, name="panel")],
       shots=[sh(0, "hh", "close", "chest", 200, world_az=True, el=2, fov=46), sh("w2", "hh", "medium", "chest", 150, world_az=True, el=6)],
@@ -487,9 +488,9 @@ BEATS = [
     B(PLAZA, {"rk": list(ROKO), "hh": list(GUEST)}, look="gm_day",
       do=[fc("rk", "smile"), hold("rk", "sword_legend", 0), pose("rk", HOLD_UP, "w2", keep=True), fc("hh", "shock"), fc("hh", "teary", "w4")],
       props=[marker(ROKO), P("price_tag", STALL[0] + 1.0, STALL[1] + 0.4, 2.42, name="price")],
-      shots=[sh(0, "rk", "medium", "chest", 15, el=4, move="push", amount=0.15), sh("w4", "hh", "close", "chest", 200, world_az=True, el=2)]),
+      shots=[sh(0, "rk", "medium", "chest", 15, el=4, move="push", amount=0.15), sh("w4", ["rk", "hh"], "medium", "chest", 90, world_az=True, el=4)]),
     # 43 로코 아저씨는, 그대로 거기 있었다 (웃음, 뒤에서 손 흔드는 베라·퀘스트 언니)
-    B(PLAZA, {"rk": list(ROKO), "hh": list(GUEST), "br": [-3.2, -4.6, 300], "qs": [-10.2, 3.2, 70]}, look="gm_day",
+    B(PLAZA, {"rk": list(ROKO), "hh": list(GUEST), "br": [-3.2, -4.6, 300], "qs": [-3.6, -0.6, 300]}, look="gm_day",
       do=[fc("rk", "laugh"), fc("hh", "cheer", "w1"), fc("br", "smile"), pose("br", WAVE_SMALL, "w2"), fc("qs", "smile"),
           pose("qs", WAVE_SMALL, "w2")],
       props=[marker(ROKO)],
@@ -511,6 +512,14 @@ BEATS = [
       sfx=[["sparkle", "w2", 0.25]]),
 ]
 assert len(BEATS) == 46, len(BEATS)
+for _i, _b in enumerate(BEATS):          # 빈 순위표 틀이 화면을 가리지 않게: 광장·경기장 장면에는 늘 순위표를 띄움
+    _names = [p.get("prop") for p in _b.get("props", [])]
+    if any(n and n.startswith("leaderboard") for n in _names):
+        continue
+    if _b["set"] == PLAZA:
+        _b.setdefault("props", []).append(P("leaderboard_haru" if _i >= 19 else "leaderboard_kai", *BOARD, name="board"))
+    elif _b["set"] == ARENA:
+        _b.setdefault("props", []).append(P("leaderboard_haru" if _i >= 19 else "leaderboard_kai", *ABOARD, name="aboard"))
 
 
 # ------------------------------------------------------------------ 음악·목소리

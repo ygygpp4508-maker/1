@@ -485,8 +485,8 @@ BEATS = [
     # 40 그림자의 정체는 맨 첫 번째 초상화 속 아이였다: 그림자가 걷히고 낡은 외투의 아이
     B(HALL, {"boy": [-2.5, -4.5, -30], "harin": [2.0, 1.0, 140]}, look="cs_midnight",
       do=[dict(who="boy", do="hide", at=0), dict(who="boy", do="show", at="w1"), fc("boy", "sad"), fc("harin", "shock", "w1")],
-      props=[themap("d", glow=True), keeper(-2.5, -4.5, -30, "down", hide="w1"), P("portrait_keeper", -10.5, -12.5, 6.0, name="portrait"), mk("pfk", -10.5, -12.0, 4.8, 3.0, 1.5)],
-      shots=[sh(0, "boy", "medium", "chest", 0, el=2), sh("w3", "prop:pfk", 0.32, "chest", 0, world_az=True, el=0,
+      props=[themap("d", glow=True), keeper(-2.5, -4.5, -30, "down", hide="w1"), P("portrait_keeper", -10.5, -12.5, 6.0, name="portrait"), mk("pfk", -10.5, -12.0, 4.8, 3.0, 1.5), mk("kb", -2.5, -4.5, 0, 6, 12)],
+      shots=[sh(0, "prop:kb", 0.85, "chest", 0, world_az=True, el=4), sh("w1+0.3", "boy", "medium", "chest", 35, el=2), sh("w3", "prop:pfk", 0.32, "chest", 0, world_az=True, el=0,
                                                          move="push", amount=0.2, **PFS)],
       sfx=[["s_magicdoor", "w1", 0.45]], fx=[spark("w1", -2.5, -4.5, 4.0, n=14, area=3.0)]),
     # 41 나는 깃펜을 들고 지도 맨 끝 칸에 작은 집 하나를 그려 줬다

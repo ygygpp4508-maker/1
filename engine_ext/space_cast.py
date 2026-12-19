@@ -411,11 +411,11 @@ def ma_cuff():
 
 SPACE_CAST = {
     # 노아 14살 (주인공): 낡은 회색 작업복 + 주황 덧댄 패치(가슴, 왼 팔꿈치, 오른 무릎), 걷어 올린 소매, 허리 공구 주머니
-    "sp_noah": S("#EEC39C", "#7E8288", "#9EA2A8", ("messy_kid", "#2a1e16"), 141, height=0.9, patch="#F07A2A",
+    "sp_noah": S("#EEC39C", "#7E8288", "#9EA2A8", ("side_part", "#9a6838"), 141, height=0.9, patch="#F07A2A",
                  belt="#4A4036", boots="#3A3430", worn=0.35, rolled=True, elbow=True, knee=True,
                  extras=[("Torso", pouch(1), "#5A4E40")] + [(a, roll_band(), "#868A90") for a in ("Left Arm", "Right Arm")]),
     # 별 14살 (친구): 하늘색 작업복 + 흰 깃·가슴 띠, 별 패치, 높이 묶은 포니테일, 왼 손목 단말기
-    "sp_byeol": S("#F6D6BE", "#7EC4EC", "#F4F8FC", ("high_pony", "#2a1a12"), 142, height=0.88, patch="#2E5A8A",
+    "sp_byeol": S("#F6D6BE", "#7EC4EC", "#F4F8FC", ("braid_side", "#8a3e22"), 142, height=0.88, patch="#2E5A8A",
                   star=True, stripe=True, belt="#2E5A8A", boots="#E8EEF4",
                   extras=[("Left Arm", wrist_band(), "#2E3A48"), ("Left Arm", wrist_screen(), "#7EF0E0")]),
     # 마 회장: 뚱뚱한 몸, 금색 우주 정장 + 자주 망토, 넘긴 머리, 끝이 말린 콧수염

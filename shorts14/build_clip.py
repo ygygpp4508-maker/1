@@ -310,8 +310,7 @@ BEATS = [
       do=[fc("no", "pain", "w1"), dict(who="no", do="backwards", at="w1", dur=0.6, dist=5.0), dict(who="no", do="fall_back", at="w1+0.45")],
       props=[P("guard_bot", 0.5, -1.0, 0, name="botp", yaw=-20), mk("throw", 2.5, 5, 1.5, 4, 4)],
       shots=[sh(0, "prop:throw", 0.4, "chest", 80, world_az=True, el=8, fov=62)],
-      sfx=[["whoosh", "w1", 0.45], ["bodyfall_1", "w1+0.75", 0.7]],
-      fx=[["dust", "w1+0.75", dict(pos=[3, 7, 0], n=8, spread=2.0, size=0.6)]]),
+      sfx=[["whoosh", "w1", 0.45], ["bodyfall_1", "w1+0.75", 0.7]]),
     # 20 마지막 산소 캔을 쓰러진 별이에게 씌워 줌
     B(HALL, {"no": [-0.6, 3.6, 300]}, look="sp_dark",
       do=[lie("by", 1.2, 3.0, 90, 0, "pain"), pose("no", KNEEL, 0, keep=True), fc("no", "teary"),

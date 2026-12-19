@@ -50,3 +50,7 @@ print("sp installed ->", eng)
 append_once(os.path.join(eng, "bounce", "core", "propinfo.py"), "# sp seats", """# sp seats (14편: 셔틀 조종석)
 SEATS["sp_cockpit"] = {"pilot": (0.0, 0.3, 180.0, 2.0)}
 """)
+append_once(os.path.join(eng, "bounce", "moves", "fall.py"), "# no floor fx", """# no floor fx (14편, 코르소: 누울 때 바닥에 생기는 터짐·먼지 효과가 어색함 -> 모든 넘어짐/눕기에서 없앰)
+def _impact(scene, a, t, along, beside=2.2, n=4, burst=1.6):
+    return
+""")

@@ -105,7 +105,16 @@ BED = {"mom": (-4.2, -0.6), "sy": (0.0, -0.6), "dy": (4.2, -0.6)}
 LZ = FZ + 0.45
 
 
+# 코르소 (12/19): 표정은 너무 현실적 -> 이전 편 만화 표정으로 (헤어는 그대로)
+OLD_FACE = {"blank": "blank", "calm_sad": "sad", "creepy": "kg_smirk", "cry": "sob", "eyes_closed_tight": "pain",
+            "fear": "kg_fear", "hush": "worried", "listen": "neutral", "longing": "sad", "neutral": "neutral",
+            "scream": "scream", "shock": "shock", "sleep": "sleep", "smile": "happy", "teary": "teary",
+            "terror": "terror", "whisper": "talk", "worried": "worried"}
+
+
 def F(who, k):
+    if os.environ.get("NG_REAL_FACES") != "1":
+        return OLD_FACE[k]
     base = {"sy": "sy", "fake": "sy", "dy": "dy", "mom": "mom", "momw": "mom", "fmom": "mom", "gp": "gp"}.get(who, "vil")
     return "ng_%s_%s" % (base, k)
 

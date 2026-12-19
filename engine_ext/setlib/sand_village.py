@@ -47,17 +47,19 @@ def build(rng, lk):
     top_prof.append((0.0, K.NECK_Z + 50.0))
     K.lathe("sd_topsand", top_prof, m["sand_dark"], sides=64, loc=(bx, by, 0), cap_top=False, cap_bottom=False).visible_shadow = False
 
-    # 떨어지는 모래 줄기 + 흩날리는 알갱이
-    K.lathe("sd_fall", [(0.26, 6.0), (0.2, 30.0), (0.17, 80.0), (0.2, K.NECK_Z + 4.0)], m["fall"], sides=16,
-            loc=(bx, by, 0), cap_top=False, cap_bottom=False)
-    M = K.Merge("sd_grains")
-    for i in range(1600):
-        z = rng.uniform(5.5, K.NECK_Z)
-        spread = 0.25 + 2.2 * max(0.0, (14.0 - z) / 14.0) + 0.15 * rng.random()
-        a = rng.uniform(0, 2 * math.pi)
-        M.pebble((bx + spread * math.cos(a), by + spread * math.sin(a), z), rng.uniform(0.03, 0.07), m["fall"],
-                 squash=1.0, seed=i)
-    M.build(shadows=False)
+    # 떨어지는 모래 줄기 + 흩날리는 알갱이 (sand_dawn: 모래시계가 옆으로 눕혀져 모래가 멈춤 -> 줄기 없음)
+    if lk.get("name") != "sand_dawn":
+        K.lathe("sd_fall", [(0.26, 6.0), (0.2, 30.0), (0.17, 80.0), (0.2, K.NECK_Z + 4.0)], m["fall"], sides=16,
+                loc=(bx, by, 0), cap_top=False, cap_bottom=False)
+        M = K.Merge("sd_grains")
+        for i in range(1600):
+            z = rng.uniform(5.5, K.NECK_Z)
+            spread = 0.25 + 2.2 * max(0.0, (14.0 - z) / 14.0) + 0.15 * rng.random()
+            a = rng.uniform(0, 2 * math.pi)
+            M.pebble((bx + spread * math.cos(a), by + spread * math.sin(a), z), rng.uniform(0.03, 0.07), m["fall"],
+                     squash=1.0, seed=i)
+        M.build(shadows=False)
+
 
     # 광장: 둥근 자갈 바닥 + 기념비
     C = K.Merge("sd_cobbles")

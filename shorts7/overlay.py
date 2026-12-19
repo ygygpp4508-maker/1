@@ -33,7 +33,7 @@ def font(name, size):
 def chunks(text, maxc=13):
     """Split a caption into short chunks (one line each) at word boundaries, keeping quotes with their words."""
     out, cur = [], ""
-    text = text.replace('"', "").replace("\u201c", "").replace("\u201d", "")
+    text = text.replace('"', "").replace("\u201c", "").replace("\u201d", "").replace("\u2026", "...")  # 폰트에 … 글자가 없어 빈칸으로 나옴
     for w in text.split():
         if cur and len(cur) + 1 + len(w) > maxc:
             out.append(cur)

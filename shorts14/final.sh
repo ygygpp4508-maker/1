@@ -17,4 +17,4 @@ for i in $(seq 0 46); do
   echo "seg $i $(ls $d/frames | wc -l) / $(/tmp/bvenv/bin/python -c "import json;print(len(json.load(open('$d/bake.json'))['frames']))")"
 done
 cd $E && /tmp/bvenv/bin/python tools/story_render.py clips/last_seat --only-post --grade ${GRADE:-none} 2>&1 | tail -3
-cd /home/user/1/shorts13 && /tmp/bvenv/bin/python overlay.py $C /tmp/fonts /tmp/final13.mp4 ${JOBS:-4}
+cd /home/user/1/shorts14 && /tmp/bvenv/bin/python overlay.py $C /tmp/fonts /tmp/final14.mp4 ${JOBS:-4}

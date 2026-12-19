@@ -10,7 +10,7 @@ OUTD="/mnt/project-files/10편_F급_지팡이가_태초의_지팡이였다/rende
 (apt-get update >/dev/null 2>&1; apt-get install -y libegl1 libegl-mesa0 libgl1-mesa-dri libgbm1 libvulkan1 mesa-vulkan-drivers ffmpeg >/dev/null 2>&1) || true
 if [ ! -x /tmp/bvenv/bin/python ]; then
   python3.13 -m venv /tmp/bvenv
-  /tmp/bvenv/bin/pip install -q bpy==5.3.1 numpy pillow soundfile
+  /tmp/bvenv/bin/pip install -q bpy==5.3.1 numpy pillow soundfile opencv-python-headless
 fi
 cp "$REPO/engine_ext/env/blender_shim.py" /tmp/bvenv/
 printf '#!/bin/sh\nexec /tmp/bvenv/bin/python /tmp/bvenv/blender_shim.py "$@"\n' > /usr/local/bin/blender; chmod +x /usr/local/bin/blender

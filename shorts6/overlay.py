@@ -75,6 +75,7 @@ def outlined(text, size, fill, sw):
     letters, no smeared shadow under the text). sw = outline width in px at final size. -> RGBA image."""
     import cv2
     import numpy as np
+    text = text.replace("…", "...")   # Black Han Sans 에 말줄임표(…) 글자가 없어서 빈칸으로 보임 (코르소 2026-12-19)
     S = 4
     f = font("BlackHanSans-Regular.ttf", size * S)
     l, t, r, b = f.getbbox(text)

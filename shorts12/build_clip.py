@@ -251,7 +251,7 @@ BEATS = [
              P("coffee_cup", -0.3, 0.0, 0.0, yaw=60, show="w2+0.3", path=[["w2+0.3", -0.3, -0.4, 60, 2.5, 80, 1.0],
                                                                          ["w3", -0.5, -0.6, 140, 0.0, 90, 1.0]])],
       shots=[sh(0, ["lady", "dh"], "medium", "chest", -90, el=4)],
-      sfx=[["whoosh", "w2", 0.35], ["s_splash", "w2+0.25", 0.5], ["plate", "w3", 0.25]]),
+      sfx=[["whoosh", "w2", 0.35], ["hit_soft_light", "w2+0.25", 0.6], ["plate", "w3", 0.25]]),
     # 9 네가 부딪혀서 내 코트 버렸잖아
     B(STORE, M(dh_at("dhc"), {"lady": [LADY[0], LADY[1], 10]}), look="ds_day",
       do=[fc("lady", "angry"), pose("lady", POINT_SELF, "w2", keep=True), fc("dhc", "shock")],
@@ -342,14 +342,14 @@ BEATS = [
          [pose(k, LOOK_UP, "w2", keep=True) for k in ("lady", "son", "mgr", "dhn", "c1", "c3", "c6")],
       props=[P("screen_off", *SCREEN), mk("all", 0, -1, 0, 16, 10)],
       shots=[sh(0, "prop:all", 1.0, "high", 0, world_az=True, el=20, move="push", amount=0.1)],
-      sfx=[["s_powerdown", 0.0, 0.7]]),
+      sfx=[["s_dark", 0.0, 0.7]]),
     # 26 천장 대형 화면: 도현 사장님, 스무 살 생일을 축하합니다
     B(STORE, M(dh_at("dhn"), {"lady": [LADY[0], LADY[1], 180], "son": [SON[0], SON[1], 190], "mgr": [MGR[0], MGR[1], 170]}),
       look="ds_dark",
       do=[hold("dhn", "name_tag"), fc("dhn", "awe")] + [fc(k, "shock") for k in ("lady", "son", "mgr")] +
          [pose(k, LOOK_UP, 0, keep=True) for k in ("lady", "son", "mgr", "dhn")],
       props=[P("screen_off", *SCREEN, hide="w4"), P("screen_birthday", *SCREEN, show="w4"),
-             mk("scr", SCREEN[0], SCREEN[1], SCREEN[2], 17, 5.6)],
+             dict(name="scr", pos=[SCREEN[0], SCREEN[1] - 0.3, SCREEN[2]], size=[17, 0.6, 5.6], color="none")],
       shots=[sh(0, "prop:scr", 1.0, "chest", 180, world_az=True, el=-4, move="push", amount=0.1)],
       sfx=[["s_chime", "w4", 0.5], ["s_riser", 0.0, 0.3]],
       fx=[spark("w4", -6, 12.5, 8.5, n=8, area=4, color="#ffe08a"), spark("w5", 6, 12.5, 8.5, n=8, area=4, color="#ffe08a")]),

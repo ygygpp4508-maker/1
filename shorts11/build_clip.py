@@ -33,6 +33,11 @@ def sh(at, on, size="medium", height="chest", az=0, **kw):
     return d
 
 
+def PD(who, p, at, dur):
+    """천천히 이어지는 포즈 (dur 초 동안 부드럽게)."""
+    return dict(who=who, do="pose", pose=p, at=at, keep=True, dur=dur)
+
+
 def face(who, f, at="w0"):
     return dict(who=who, do="face", face=f, at=at)
 
@@ -298,11 +303,18 @@ BEATS = [
     # 12 도겸이가 간신히 태오 손을 잡아 끌어올렸다
     B(TRAP, {"taeo": [0.0, -0.7, 0], "dogyeom": [0.0, 1.5, 180], "harin": [2.4, 3.0, 200]},
       do=[pose("taeo", dict(HANG, **{"root.z": -4.0}), 0, keep=True), pose("dogyeom", REACH_DOWN, 0, keep=True),
-          fc("dogyeom", "kg_grit"), fc("taeo", "terror"), dict(who="taeo", do="pop", at="w3"),
-          pose("taeo", {"head.nod": 0}, "w3+0.3"), fc("taeo", "cry", "w3"), dict(who="dogyeom", do="fall_back", at="w4"),
-          fc("dogyeom", "kg_tearsmile", "w4"), fc("harin", "worried")],
-      shots=[sh(0, ["dogyeom", "taeo"], "medium", "chest", 70, el=6), sh("w3", ["dogyeom", "taeo"], "wide", "chest", 40, el=8)],
-      sfx=[["cloth_1", "w3", 0.5], ["bodyfall_1", "w4+0.3", 0.5]]),
+          fc("dogyeom", "kg_grit"), fc("taeo", "terror"),
+          # 끌어올리기 (11편 수정: 한 번에 튀어나오던 pop 대신 천천히 세 단계로): 팔 잡고 올라옴 -> 배를 걸침 -> 무릎 꿇고 앉음
+          dict(PD("taeo", {"arms.swing": (160, 160), "root.z": -2.2, "head.nod": -12}, "w3", 0.6)),
+          dict(PD("dogyeom", {"torso.pitch": 18, "rarm.swing": 75, "larm.swing": 65, "head.nod": 8}, "w3", 0.6)),
+          dict(PD("taeo", {"arms.swing": (70, 70), "torso.pitch": 40, "root.z": -0.5, "root.y": -0.1, "head.nod": 0}, "w3+0.65", 0.5)),
+          dict(PD("dogyeom", {"torso.pitch": -8, "rarm.swing": 40, "larm.swing": 35, "head.nod": 0, "root.y": 2.1}, "w3+0.65", 0.5)),
+          dict(PD("taeo", {"arms.swing": (25, 25), "torso.pitch": 8, "root.z": -1.3, "root.y": 0.6, "lleg.swing": 90,
+                           "rleg.swing": 90}, "w3+1.2", 0.45)),
+          dict(PD("dogyeom", {"torso.pitch": 0, "rarm.swing": 0, "larm.swing": 0, "rarm.raise": 0}, "w3+1.2", 0.45)),
+          fc("taeo", "cry", "w3"), fc("dogyeom", "kg_tearsmile", "w4"), fc("harin", "worried")],
+      shots=[sh(0, ["dogyeom", "taeo"], "medium", "chest", 70, el=6), sh("w3", ["dogyeom", "taeo"], "medium", "chest", 75, el=12)],
+      sfx=[["cloth_1", "w3", 0.5], ["cloth_1", "w3+0.7", 0.4], ["bodyfall_1", "w3+1.3", 0.35]]),
     # 13 그리고 자정. 종이 울렸다: 시계탑 큰 종이 흔들림, 바늘이 12시
     B(CLOCK, {}, look="cs_clock",
       props=[P("clock_hands_1200", 0, -13.2, 16.0, name="hands"),

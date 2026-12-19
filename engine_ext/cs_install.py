@@ -46,3 +46,10 @@ except ImportError as _e:
     print("castle_props:", _e)
 """)
 print("cs installed ->", eng)
+
+# 11편: pose 에 dur (천천히 이어지는 동작) — plan_story.py
+_ps = os.path.join(sys.argv[1] if len(sys.argv) > 1 else "/home/user/eng", "bounce", "tools", "plan_story.py")
+_t = open(_ps, encoding="utf8").read()
+_a = '            A.pose(a, t, d["pose"], face=d.get("face"))\n'
+if _a in _t:
+    open(_ps, "w", encoding="utf8").write(_t.replace(_a, '            A.pose(a, t, d["pose"], face=d.get("face"), dur=d.get("dur"))   # dur (s): slow, eased travel (11편)\n'))

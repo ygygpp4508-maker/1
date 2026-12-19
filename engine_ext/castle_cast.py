@@ -19,7 +19,7 @@ shade = WC.MC_shade
 
 def scarf(tail=1):
     """목도리 (몸통 좌표: 가운데 0, 위 +y, 앞 -z): 목 둘레 + 앞으로 늘어진 꼬리."""
-    out = [(0, 0.86, 0, 1.36, 0.26, 1.1), (0, 0.72, 0, 1.24, 0.1, 1.04)]
+    out = [(0, 0.86, 0, 1.36, 0.26, 1.16), (0, 0.72, 0, 1.24, 0.1, 1.12)]          # 몸통 앞면(z -0.5)과 겹치지 않게 띄움
     if tail:
         out += [(0.42, 0.34, -0.58, 0.32, 0.86, 0.08), (0.42, -0.12, -0.59, 0.34, 0.1, 0.09)]
     return out
@@ -27,11 +27,21 @@ def scarf(tail=1):
 
 def collar():
     """외투 털 깃 (몸통 좌표)."""
-    return [(0, 1.0, 0.1, 2.1, 0.28, 0.9), (-0.72, 0.82, -0.52, 0.5, 0.36, 0.08), (0.72, 0.82, -0.52, 0.5, 0.36, 0.08)]
+    return [(0, 1.0, 0.1, 2.1, 0.28, 0.9), (-0.72, 0.82, -0.56, 0.5, 0.36, 0.08), (0.72, 0.82, -0.56, 0.5, 0.36, 0.08)]
 
 
 def buttons(col_y=(0.55, 0.15, -0.25)):
-    return [(0.0, y, -0.52, 0.12, 0.12, 0.05) for y in col_y]
+    return [(0.0, y, -0.555, 0.12, 0.12, 0.07) for y in col_y]          # 옷면에서 띄움 (반짝임 방지)
+
+
+def coat_skirt():
+    """긴 외투 자락 (몸통 좌표): 몸통 아래(y -1)부터 시작해서 내린 손과 겹치지 않음, 면도 몸통과 안 겹침."""
+    return [(0, -1.335, 0.0, 2.12, 0.64, 1.14), (0, -1.86, 0.02, 2.22, 0.5, 1.2), (0, -2.2, 0.04, 2.3, 0.3, 1.26)]
+
+
+def sleeve():
+    """외투 소매 (팔 좌표): 팔보다 사방으로 0.07 커서 팔 면과 겹치지 않음 (앞면 z-fighting 없음)."""
+    return [(0, -0.3, 0.0, 1.14, 1.0, 1.14)]
 
 
 def C(skin, coat, trim, hair, seed, height=1.0, inner="#E8E2D4", scarf_col=None, shoes="#3a2a20", fur=False, glasses=False,
@@ -43,8 +53,11 @@ def C(skin, coat, trim, hair, seed, height=1.0, inner="#E8E2D4", scarf_col=None,
         ex.append(("Torso", collar(), trim))
     ex.append(("Torso", buttons(), shade(trim, 0.8)))
     ex += list(extras)
-    d = W(skin, coat, trim, hair, seed, height=height, inner=inner, sash=shade(coat, 0.78), shoes=shoes, extras=ex,
-          skirt=long_coat, glasses=glasses)
+    d = W(skin, coat, trim, hair, seed, height=height, inner=inner, sash=shade(coat, 0.78), shoes=shoes, extras=(),
+          skirt=False, glasses=glasses)
+    # wizard_cast 의 소매(앞면이 팔 앞면과 같은 면)와 도포 자락(손과 겹침) 대신 띄운 소매·자락
+    d["extras"] = ([("Torso", coat_skirt(), coat)] if long_coat else []) + \
+        [("Left Arm", sleeve(), coat), ("Right Arm", sleeve(), coat)] + ex
     return d
 
 

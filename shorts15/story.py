@@ -25,7 +25,7 @@ LINES = [
     dict(spk="narr", tag="mysterious", tts="길을 잃으면, 늘 누군가 숨겨진 길 앞에 서 있었다."),
     dict(spk="narr", tag="excited", tts="나는 매일 밤, 숨겨진 던전에서 레벨을 올렸다."),
     # 14~21 결승전과 1위
-    dict(spk="narr", tag="pause excited", tts="한 달 뒤. 레벨 일이던 내 이름이, 서버 순위표 꼭대기에 올라갔다.", cap="한 달 뒤. 레벨 1이던 내 이름이, 서버 순위표 꼭대기에 올라갔다."),
+    dict(spk="narr", tag="pause excited", tts="한 달 뒤. 레벨 일이던 내 이름이, 서버 순위표 이 위에 올라갔다.", cap="한 달 뒤. 레벨 1이던 내 이름이, 서버 순위표 2위에 올라갔다."),
     dict(spk="kai", tag="shouting", tts="뭐야. 초보가 어떻게 여기까지 왔어?", cap="뭐야?! 초보가 어떻게 여기까지 왔어?"),
     dict(spk="narr", tag="tense", tts="서버 결승전. 상대는, 카이였다."),
     dict(spk="narr", tag="intense", tts="카이의 불꽃 검이 쏟아졌지만, 할머니가 강화해 준 칼이 전부 막아 냈다."),

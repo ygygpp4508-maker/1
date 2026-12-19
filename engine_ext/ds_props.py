@@ -169,10 +169,10 @@ def kiosk(k, ban=False):
 def live_panel(k, mode="mock"):
     """휴대폰 라이브 화면을 크게 띄운 판 (세로 3 x 5.2): 위 LIVE + 시청자 수, 아래 채팅."""
     if mode == "mock":
-        L = [("● LIVE  👁 12.4만", 0.3, "#ff5a5a"), ("알바 참교육 ㅋㅋㅋ", 0.3, "#ffffff"), ("ㅋㅋㅋㅋㅋ", 0.3, "#ffffff"),
+        L = [("● LIVE  👁 4,980명", 0.3, "#ff5a5a"), ("알바 참교육 ㅋㅋㅋ", 0.3, "#ffffff"), ("ㅋㅋㅋㅋㅋ", 0.3, "#ffffff"),
              ("무릎 꿇어라 ㅋㅋ", 0.3, "#ffffff"), ("사이다 각", 0.3, "#ffffff")]
     else:
-        L = [("● LIVE  👁 58.7만", 0.3, "#ff5a5a"), ("사장님이라고???", 0.3, "#ffe08a"), ("역관광 ㄷㄷㄷ", 0.3, "#ffffff"),
+        L = [("● LIVE  👁 5,320명", 0.3, "#ff5a5a"), ("사장님이라고???", 0.3, "#ffe08a"), ("역관광 ㄷㄷㄷ", 0.3, "#ffffff"),
              ("방금 카드 정지됨 ㅋㅋ", 0.3, "#ffffff"), ("진짜 사이다", 0.3, "#ffe08a")]
     L = [(t.replace("👁", "시청"), s, c) for t, s, c in L]
     _panel(k, 3.0, 5.2, None, 0, "#101014", None, emit_bg=0.5, emit_fg=5.0, frame="#2a2a2e", lines=L)

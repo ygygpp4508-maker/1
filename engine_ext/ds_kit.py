@@ -17,10 +17,10 @@ from sets import emit_mat, mat
 _DOF = ((18.0, 0.0), (10.0, 0.35), (5.5, 0.7))      # 다른 편보다 더 낮게: 배경 흐림 최소
 
 S.LOOKS["ds_day"] = dict(          # 밝은 매장 조명: 따뜻한 흰빛 + 천창으로 드는 햇빛
-    exposure=0.15, sat=1.04, contrast=0.06, lift=(0.0, 0.0, 0.0),
-    bloom=0.22, bloom_threshold=0.95, bloom_size=0.45, haze=None,
+    exposure=-0.12, sat=1.04, contrast=0.06, lift=(0.0, 0.0, 0.0),
+    bloom=0.16, bloom_threshold=0.95, bloom_size=0.45, haze=None,
     dof=_DOF,
-    sun=dict(energy=2.4, elev=52.0, az=-30.0, color="#fff2dc", angle=0.8),
+    sun=dict(energy=2.1, elev=52.0, az=-30.0, color="#fff2dc", angle=0.8),
     ambient=dict(color="#f2ecff", strength=0.6), lights=1.0, ds_mode="day",
     sky=[(0.0, "#e8f3ff"), (0.1, "#c4e2ff"), (1.0, "#6aa2e6")], clouds=[(0.5, "#ffffff"), (0.75, "#f4f8ff")])
 S.LOOKS["ds_dark"] = dict(         # 정전: 매장 불 다 꺼짐, 천장 LED 화면 빛 + 비상구 초록 불만

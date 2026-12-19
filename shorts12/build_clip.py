@@ -265,7 +265,7 @@ BEATS = [
     # 11 엄마, 나 라이브 켰어. 알바 참교육 간다: 휴대폰을 든 재민, 옆에 라이브 화면
     B(STORE, M(dh_at("dhc"), {"son": [SON[0], SON[1], -10], "lady": [LADY[0], LADY[1], 10]}), look="ds_day",
       do=[hold("son", "phone"), pose("son", PHONE_UP, 0, keep=True), fc("son", "laugh"), fc("lady", "smug")],
-      props=[P("live_mock", SON[0] + 2.6, SON[1] + 0.4, 1.8, yaw=170, show="w2", scale=0.75)],
+      props=[P("live_mock", SON[0] + 0.6, SON[1] - 2.9, 1.8, yaw=130, show="w2", scale=0.75)],
       shots=[sh(0, "son", "medium", "chest", -20, el=2, move="push", amount=0.1)],
       sfx=[["ui_toggle", "w2", 0.4]]),
     # 12 재민은 휴대폰을 내 얼굴에 들이밀었다
@@ -291,7 +291,7 @@ BEATS = [
     # 16 죄송합니다, 손님
     B(STORE, M(dh_at("dhc"), {"lady": [LADY[0], LADY[1], 10]}), look="ds_day",
       do=[pose("dhc", BOW, 0, keep=True), fc("dhc", "sad"), fc("lady", "smug")],
-      shots=[sh(0, "dhc", "close", "ground", 20, el=-14)]),
+      shots=[sh(0, ["dhc", "lady"], "medium", "chest", -95, el=2)]),
     # 17 죄송하면 다야? 일 년에 얼마를 쓰는데
     B(STORE, M(dh_at("dhc"), {"lady": [LADY[0], LADY[1], 10]}), look="ds_day",
       do=[pose("lady", ARMS, 0, keep=True), fc("lady", "sneer"), pose("dhc", BOW, 0, keep=True), fc("dhc", "sad")],

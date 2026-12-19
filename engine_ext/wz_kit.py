@@ -43,6 +43,7 @@ S.LOOKS["wz_doom"] = dict(        # 달에 금이 간 밤: 검푸른 하늘, 보
     ambient=dict(color="#4a3e8a", strength=0.75), night=True, no_stars=True, doom=True,
     sky=[(0.0, "#2a1e48"), (0.3, "#1a1236"), (0.6, "#0e0a24"), (1.0, "#050412")],
     clouds=[(0.4, "#1a1230"), (0.8, "#2a1e48")])
+S.LOOKS["wz_doom_nm"] = dict(S.LOOKS["wz_doom"], no_moon=True)   # 달을 소품으로 따로 움직이는 장면
 S.LOOKS["wz_gold"] = dict(        # 각성: 금빛이 광장을 채움 (같은 밤, 따뜻한 빛)
     exposure=0.45, sat=1.0, contrast=0.08, lift=(0.012, 0.006, 0.0),
     bloom=0.4, bloom_threshold=0.82, bloom_size=0.6,
@@ -270,22 +271,40 @@ def far_peaks(B, rng, night=True):
 
 
 def big_moon(loc=(-60, -300, 150), r=22.0, cracked=False):
-    """커다란 달. cracked=True 면 금이 간 달 (검은 갈라짐 띠)."""
-    from mathutils import Vector
-    B = Batch("wz_moon")
-    B.cone((0, 0, 0), r, r, 0.4, emit_mat("wz_moon" + ("_c" if cracked else ""), "#e8ecff" if not cracked else "#c8b8ff",
-                                         0.55 if not cracked else 0.5), sides=40)
-    if cracked:
-        dark = mat("wz_crack", "#05040c", 1.0)
-        for (x0, y0, L, a, wd) in ((-1, 4, 26, -62, 1.6), (4, -4, 18, -105, 1.2), (-7, -6, 14, -25, 1.0),
-                                   (7, 9, 12, 25, 0.9), (-9, 10, 9, 70, 0.7)):
-            B.box((x0, y0, 0.3), (L, wd, 0.2), dark, a)
-    obs = B.build(shadows=False)
-    q = (Vector((0, 0, 0)) - Vector(loc)).to_track_quat("Z", "Y")
-    for o in obs:
-        o.rotation_mode = "QUATERNION"
-        o.rotation_quaternion = q
-        o.location = loc
+    """커다란 둥근 달. cracked=True 면 반으로 쩍 갈라져 벌어진 달 + 사이의 보랏빛 틈 (보스가 나온 자리)."""
+    import bmesh
+    import wizard_props as WP
+    obs = []
+    if not cracked:
+        me = bpy.data.meshes.new("wz_moon")
+        bm = bmesh.new()
+        bmesh.ops.create_uvsphere(bm, u_segments=64, v_segments=40, radius=r)
+        bm.to_mesh(me)
+        bm.free()
+        for p_ in me.polygons:
+            p_.use_smooth = True
+        me.materials.append(emit_mat("wz_moon", "#e6e4f4", 0.55))
+        ob = bpy.data.objects.new("wz_moon", me)
+        bpy.context.scene.collection.objects.link(ob)
+        ob.location = loc
+        return [ob]
+    for side in (-1, 1):
+        me = bpy.data.meshes.new("wz_moon_half")
+        bm = WP.half_moon_bm(r, side)
+        bm.to_mesh(me)
+        bm.free()
+        for p_ in me.polygons:
+            p_.use_smooth = True
+        me.materials.append(emit_mat("wz_moon_c", "#d8d0f0", 0.5))
+        ob = bpy.data.objects.new("wz_moon_half", me)
+        bpy.context.scene.collection.objects.link(ob)
+        ob.location = (loc[0] + side * 0.45 * r, loc[1], loc[2] + side * 0.05 * r)
+        ob.rotation_euler = (0, math.radians(side * 9), 0)
+        obs.append(ob)
+    B = Batch("wz_rift")
+    B.box((loc[0], loc[1] - 2.0, loc[2]), (0.55 * r, 0.3, 2.3 * r), emit_mat("wz_rift", "#6a34c0", 1.4))
+    B.box((loc[0], loc[1] - 1.0, loc[2]), (0.12 * r, 0.3, 2.1 * r), emit_mat("wz_rift2", "#c8a8ff", 4.0))
+    obs += B.build(shadows=False)
     return obs
 
 

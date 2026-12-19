@@ -190,10 +190,10 @@ WIZ_CAST = {
     # 리안 5살: 같은 회색 로브가 커서 소매가 손등을 덮음 (키 0.62)
     "wz_lian5": W("#F5D3B2", "#74726F", "#8E8A82", ("bob_kid", "#5a3a22"), 32, height=0.62, inner="#D8D0C0",
                   sash="#4A3E34", shoes="#4A3A2E", hood=True, long_sleeve=True),
-    # 세라핀 15살: 흰 로브 + 은 자수 망토, 은백색 긴 생머리
-    "wz_sera": W("#F7DCC4", "#EEEAE2", "#B9C2CE", ("long_tied", "#d9dde3"), 33, height=1.0, inner="#FFFFFF",
+    # 세라핀 15살: 흰 로브 + 은 자수 망토, 검푸른 긴 생머리 (코르소: 여자는 긴 머리, 은발은 할머니 같음)
+    "wz_sera": W("#F7DCC4", "#EEEAE2", "#B9C2CE", ("long_down", "#24222e"), 33, height=1.0, inner="#FFFFFF",
                  sash="#9FAAB8", shoes="#DADDE2", cape_col="#E4E6EC"),
-    "wz_sera5": W("#F8E0CA", "#EEEAE2", "#B9C2CE", ("long_tied", "#d9dde3"), 34, height=0.62, inner="#FFFFFF",
+    "wz_sera5": W("#F8E0CA", "#EEEAE2", "#B9C2CE", ("long_down", "#24222e"), 34, height=0.62, inner="#FFFFFF",
                   sash="#9FAAB8", shoes="#DADDE2", cape_col="#E4E6EC"),
     # 원로 마법사: 진청색 로브, 금 테두리, 숱 적은 회색 머리, 둥근 안경
     "wz_elder": W("#E2B894", "#22305A", "#C9A24A", ("thin_old", "#bdbab4"), 35, height=1.08, inner="#E8E0CC",
@@ -203,8 +203,8 @@ WIZ_CAST = {
 _SK = ["#F2C9A0", "#E8B48A", "#F5D0AE", "#D9A57B", "#F7D7B8", "#E2AE84", "#EEC6A6", "#C98D62"]
 _ROBES = [("#6E1E2A", "#D9B25A"), ("#1E4A3A", "#C8C8B0"), ("#2A3A6E", "#D9B25A"), ("#8A6A2A", "#3A2A18"),
           ("#4A2A5E", "#C9B0E0"), ("#2E2E36", "#A8323A"), ("#7A3E1E", "#E8C890"), ("#3A5A7A", "#E0E4EA")]
-_HAIR = [("short_man", "#1e1612"), ("long_tied", "#2a1c14"), ("bob_kid", "#3a2418"), ("wave_tied", "#4a2a18"),
-         ("short_man", "#5a3a22"), ("bun_woman", "#1a1410"), ("bob_kid", "#1e1612"), ("long_tied", "#6b3b1e")]
+_HAIR = [("short_man", "#1e1612"), ("long_down", "#2a1c14"), ("bob_kid", "#3a2418"), ("long_down", "#4a2a18"),
+         ("short_man", "#5a3a22"), ("long_down", "#1a1410"), ("bob_kid", "#1e1612"), ("long_down", "#6b3b1e")]
 for i in range(8):
     rb, tr = _ROBES[i]
     WIZ_CAST["wz_st%d" % i] = W(_SK[i], rb, tr, _HAIR[i], 40 + i, height=1.0, shoes=("#2A2018", "#4A3A2E")[i % 2],

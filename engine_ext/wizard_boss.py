@@ -89,17 +89,30 @@ def nocturn(k, pose="float"):
     head.location = (0.0, 0.55, 8.5)
     hp = [k.cyl(0.62, 0.5, (0, 0.0, 0), VOID, rot=(90, 0, 0), sides=20, rough=1.0)]             # 가면 뒤 어둠
     split = 0.16 if pose == "break" else 0.0
-    for sx in (-1, 1):                                                                        # 가면 두 쪽 (break 때 벌어짐)
-        half = k.sphere(0.7, (sx * split, 0.28, 0.0), MASK, scale=(0.82, 0.32, 1.05), rough=0.28)
-        hp.append(half)
-    for sx in (-1, 1):
-        hp.append(k.sphere(0.15, (sx * 0.27, 0.46, 0.12), CRACK, scale=(1.0, 0.5, 0.75), rough=1.0))   # 눈구멍
-        hp.append(k.sphere(0.075, (sx * 0.27, 0.5, 0.12), "#7a3cff", scale=(1.0, 0.6, 0.8), emit=2.2))
-        hp.append(k.box((0.03, 0.03, 0.32), (sx * 0.27, 0.47, -0.17), "#2a2533", bevel=0.0))   # 눈물 자국 같은 검은 줄
-    hp.append(k.box((0.34, 0.04, 0.035), (0.0, 0.5, -0.38), CRACK, rot=(0, 0, 0), bevel=0.0))           # 가는 입
-    for (x, z, L, r) in ((0.32, 0.62, 0.32, 35), (0.22, 0.4, 0.3, 75), (0.16, 0.18, 0.28, 50),
-                         (0.42, 0.38, 0.22, -20), (0.1, -0.02, 0.22, 95), (0.3, 0.12, 0.18, 140)):   # 오른쪽 위에서 갈라진 금
-        hp.append(k.box((0.022, 0.035, L), (x * 0.75 + split, 0.52 - abs(x) * 0.1, z * 0.9), CRACK, rot=(0, r - 90, 0), bevel=0.0))
+    MX, MY, MZ, MC = 0.574, 0.224, 0.735, 0.28                                                  # 가면 타원체 반지름 / 중심 y
+
+    def surf(x, z, off=0.006):                                                                # 가면 앞면 위의 점
+        t = 1.0 - (x / MX) ** 2 - (z / MZ) ** 2
+        return (x, MC + MY * math.sqrt(max(t, 0.0)) + off, z)
+
+    def line(pts, r, color, emit=0.0):                                                        # 표면을 따라 이어진 선
+        for (x0, z0), (x1, z1) in zip(pts, pts[1:]):
+            hp.append(_seg(k, surf(x0, z0), surf(x1, z1), r, r * 0.9, color, rough=0.6, emit=emit))
+            hp.append(k.sphere(r * 0.95, surf(x1, z1), color, rough=0.6, emit=emit))
+
+    if split:                                                                                 # break: 두 쪽으로 벌어짐
+        for sx in (-1, 1):
+            hp.append(k.sphere(0.7, (sx * split, MC, 0.0), MASK, scale=(0.82, 0.32, 1.05), rough=0.22))
+    else:                                                                                     # 한 장짜리 매끈한 가면
+        hp.append(k.sphere(0.7, (0.0, MC, 0.0), MASK, scale=(0.82, 0.32, 1.05), rough=0.22))
+    for sx in (-1, 1):                                                                        # 아몬드 눈구멍 + 보랏빛 눈동자
+        ex, ez = sx * 0.24 + sx * split, 0.1
+        hp.append(k.sphere(0.13, surf(ex, ez, -0.035), CRACK, scale=(1.25, 0.45, 0.62), rough=1.0))
+        hp.append(k.sphere(0.05, surf(ex, ez, -0.01), "#8a4cff", scale=(1.0, 0.6, 1.0), emit=2.5))
+    line([(-0.13, -0.41), (0.13, -0.41)], 0.012, CRACK)       # 가는 입
+    c = split
+    line([(0.10 + c, 0.70), (0.17 + c, 0.52), (0.12 + c, 0.38), (0.2 + c, 0.25)], 0.014, CRACK)  # 깔끔한 금 한 줄
+    line([(0.17 + c, 0.52), (0.31 + c, 0.57)], 0.011, CRACK)
     if pose == "break":
         hp.append(k.box((0.06, 0.06, 1.4), (0.0, 0.48, 0.0), "#fff3c4", emit=20.0, bevel=0.0))    # 갈라진 틈의 금빛
     # 부러진 지팡이 가시 왕관

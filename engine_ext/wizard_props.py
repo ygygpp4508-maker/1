@@ -206,14 +206,13 @@ def crystal_orb(k, state="glow"):
                   rot=(rnd.uniform(0, 90), rnd.uniform(0, 90), rnd.uniform(0, 90)), rough=0.05, emit=1.5, bevel=0.0)
         k.sphere(0.35, (0, 0, 0.8), "#fff2c0", rough=0.1, emit=12.0)
         return
-    col, e, core = {"glow": ("#4a78d0", 0.45, 2.5), "white": ("#f4f8ff", 3.0, 20.0), "grey": ("#7a7e86", 0.12, 0.2)}[state]
-    k.sphere(0.8, (0, 0, 0.8), col, rough=0.05, emit=e)
-    k.sphere(0.32, (0, 0, 0.8), "#ffffff" if state != "grey" else "#5a5e66", rough=0.1, emit=core)
-    if state == "grey":                                                             # 김 서린 얼룩
-        for (x, z) in ((-0.3, 1.1), (0.25, 0.55), (0.1, 1.25)):
-            k.sphere(0.3, (x, -0.55, z), "#9a9ea6", scale=(1.3, 0.4, 0.8), rough=0.9)
+    col, e = {"glow": ("#4a78d0", 0.45), "white": ("#f4f8ff", 3.0), "grey": ("#868a92", 0.1)}[state]
+    import bmesh
+    bm = bmesh.new()                                                                # 매끈한 완전 구 (면이 보이지 않게 촘촘히)
+    bmesh.ops.create_uvsphere(bm, u_segments=72, v_segments=48, radius=0.8)
+    k._ob(bm, col, (0, 0, 0.8), (0, 0, 0), 0.3, e, 0.0, True)
     for j in range(2):
-        k.torus(1.05 + 0.15 * j, 0.025, (0, 0, 0.8), "#c9a24a", rot=(70 + 40 * j, 20 * j, 0), rough=0.3,
+        k.torus(1.05 + 0.15 * j, 0.025, (0, 0, 0.8), "#c9a24a", rot=(70 + 40 * j, 20 * j, 0), seg=72, ring=12, rough=0.3,
                 emit=0.0 if state == "grey" else 0.6)
 
 
@@ -310,7 +309,82 @@ def sky_crack_glow(k):
         k.box((L, 0.2, 0.6), (x, 0, z), "#ffd56a", rot=(0, a, 0), emit=8.0, bevel=0.0)
 
 
-BUILDERS = {"twig_wand": twig_wand, "origin_wand": origin_wand, "frost_crown": frost_crown,
+
+# ------------------------------------------------------------------ 반으로 갈라지는 달 (10편 코르소 수정)
+MOON = "#e6e4f4"
+
+
+def half_moon_bm(r, side, seed=11):
+    """반쪽 달 메시 (bmesh): 구를 x=0 에서 자르고, 자른 면 가장자리를 들쭉날쭉하게 + 구멍을 막음."""
+    import bmesh
+    rnd = random.Random(seed + (side > 0))
+    bm = bmesh.new()
+    bmesh.ops.create_uvsphere(bm, u_segments=64, v_segments=40, radius=r)
+    bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=(0, 0, 0), plane_no=(1, 0, 0),
+                           clear_inner=side > 0, clear_outer=side < 0)
+    teeth = {}
+    for v in bm.verts:
+        if abs(v.co.x) < 1e-3:
+            k = int((v.co.z + r) / (0.11 * r))
+            if k not in teeth:
+                teeth[k] = (0.09 * r if k % 2 else 0.0) + rnd.uniform(0.0, 0.05 * r)
+            v.co.x = side * teeth[k]
+    bmesh.ops.holes_fill(bm, edges=bm.edges[:], sides=0)
+    return bm
+
+
+def _craters(k, r, side=0):
+    rnd = random.Random(21 + side)
+    for _ in range(14):                                                        # 크레이터 (앞면 안쪽에 납작하게 박힌 얼룩)
+        x = rnd.uniform(-0.6, 0.6) * r
+        if side and x * side < 0.1 * r:
+            continue
+        z = rnd.uniform(-0.6, 0.6) * r
+        t = 1 - (x / r) ** 2 - (z / r) ** 2
+        if t < 0.35:
+            continue
+        rr = rnd.uniform(0.05, 0.11) * r
+        k.sphere(rr, (x, math.sqrt(t) * r - rr * 0.32, z), "#c4c0d6", scale=(1.0, 0.35, 1.0), rough=0.9, emit=0.4)
+
+
+def moon_full(k, r=10.0):
+    """갈라지기 전 둥근 달."""
+    import bmesh
+    bm = bmesh.new()
+    bmesh.ops.create_uvsphere(bm, u_segments=64, v_segments=40, radius=r)
+    k._ob(bm, MOON, (0, 0, 0), (0, 0, 0), 0.6, 0.55, 0.0, True)
+    for side in (-1, 1):
+        _craters(k, r, side)
+
+
+def moon_half(k, side, r=10.0):
+    """반쪽 달 (평평한 갈라진 면이 x=0, 둥근 쪽이 side 방향). 앞(+y)에 크레이터."""
+    k._ob(half_moon_bm(r, side), MOON, (0, 0, 0), (0, 0, 0), 0.6, 0.55, 0.0, True)
+    _craters(k, r, side)
+
+
+def moon_rift(k, r=10.0):
+    """갈라진 달 사이의 보랏빛 틈: 들쭉날쭉한 빛 줄기 + 옅은 보라 안개판."""
+    rnd = random.Random(5)
+    pts = [(rnd.uniform(-0.06, 0.06) * r, -1.05 * r + i * 0.15 * r) for i in range(15)]
+    for (x0, z0), (x1, z1) in zip(pts, pts[1:]):
+        _seg(k, (x0, 0, z0), (x1, 0, z1), 0.05 * r, 0.05 * r, "#b48cff", rough=0.5, emit=6.0, sides=8)
+
+
+def moon_crackline(k, r=10.0):
+    """갈라지기 직전 달 표면에 번지는 금 (앞 +y 에 붙음)."""
+    rnd = random.Random(5)
+    pts = [(rnd.uniform(-0.06, 0.06) * r, -0.95 * r + i * 0.135 * r) for i in range(15)]
+    for (x0, z0), (x1, z1) in zip(pts, pts[1:]):
+        _seg(k, (x0, 0, z0), (x1, 0, z1), 0.018 * r, 0.018 * r, "#2a1440", rough=0.9, sides=6)
+        _seg(k, (x0, 0.02 * r, z0), (x1, 0.02 * r, z1), 0.007 * r, 0.007 * r, "#c9a0ff", rough=0.5, emit=5.0, sides=6)
+    for (a, b) in ((4, 0.3), (9, -0.28), (11, 0.22)):                          # 잔금
+        x0, z0 = pts[a]
+        _seg(k, (x0, 0, z0), (x0 + b * r, 0, z0 + 0.12 * r), 0.01 * r, 0.004 * r, "#2a1440", rough=0.9, sides=6)
+
+BUILDERS = {
+    "moon_half_L": lambda k: moon_half(k, -1), "moon_half_R": lambda k: moon_half(k, 1), "moon_rift": moon_rift,
+    "moon_crackline": moon_crackline, "moon_full": moon_full,"twig_wand": twig_wand, "origin_wand": origin_wand, "frost_crown": frost_crown,
             "frost_crown_broken": lambda k: frost_crown(k, broken=True), "wand_wall": wand_wall}
 for _g in "SABCD":
     BUILDERS["wand_" + _g] = (lambda g: (lambda k: grade_wand(k, g)))(_g)
@@ -335,6 +409,8 @@ SIZES = {n: dict(_W) for n in ("twig_wand", "origin_wand", "frost_crown", "frost
                                "wand_B", "wand_C", "wand_D")}
 SIZES["wand_wall"] = dict(size=(14.4, 0.6, 10.4))
 SIZES.update({
+    "moon_half_L": dict(size=(10.0, 20.0, 20.0)), "moon_half_R": dict(size=(10.0, 20.0, 20.0)),
+    "moon_rift": dict(size=(5.0, 1.0, 22.0)), "moon_full": dict(size=(20.0, 20.0, 20.0)), "moon_crackline": dict(size=(2.0, 0.5, 20.0)),
     "orb": dict(size=(2.2, 2.2, 1.6)), "orb_white": dict(size=(2.2, 2.2, 1.6)), "orb_grey": dict(size=(2.2, 2.2, 1.6)),
     "orb_shards": dict(size=(4.0, 4.0, 3.0)), "glyph_S": dict(size=(1.4, 0.2, 1.6)), "glyph_F": dict(size=(1.4, 0.2, 1.6)),
     "glyph_taecho": dict(size=(18.0, 0.4, 9.0)), "rune_circle": dict(size=(4.6, 4.6, 0.1)),

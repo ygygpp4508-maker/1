@@ -74,7 +74,8 @@ def build(rng, lk):
     Z.far_peaks(R, rng, night=night)
     R.build(shadows=False)
     if night:
-        Z.big_moon(cracked=doom)
+        if not lk.get("no_moon"):
+            Z.big_moon(cracked=doom)
         if lit_l:
             N.lights([p + (90.0,) for p in lp[:10]], radius=0.3)
         N.lights(lights, color=(1.0, 0.72, 0.4), radius=1.0, shadow=False)

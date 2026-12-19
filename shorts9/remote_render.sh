@@ -6,6 +6,8 @@ REPO=$(cd "$(dirname "$0")/.." && pwd)
 SEGS="$1"
 # 1) Blender(bpy) + 소프트웨어 OpenGL
 (apt-get update >/dev/null 2>&1; apt-get install -y libegl1 libegl-mesa0 libgl1-mesa-dri libgbm1 libvulkan1 mesa-vulkan-drivers >/dev/null 2>&1) || true
+if [ ! -x /tmp/bvenv/bin/python ]; then :; fi
+/tmp/bvenv/bin/python -c "import scipy" 2>/dev/null || NEED=1
 if [ ! -x /tmp/bvenv/bin/python ]; then
   python3.13 -m venv /tmp/bvenv
   /tmp/bvenv/bin/pip install -q bpy==5.3.1 numpy pillow soundfile

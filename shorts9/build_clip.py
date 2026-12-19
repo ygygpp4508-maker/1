@@ -158,7 +158,7 @@ BEATS = [
       shots=[sh(0, "prop:bell", 0.75, "ground", 0, world_az=True, el=-12, move="push", amount=0.2)],
       sfx=[["s_gong", "w1", 0.9]]),
     # 3 불을 끄고 문을 잠그고 숨을 죽인다: 엄마가 빗장을 걺, 서연과 도윤이 이불로
-    B(HOME, {"mom": [2.0, 2.2, 0], "sy": [-1.5, 0.6, 180], "dy": [-3.0, 0.2, 180]}, look="ng_room",
+    B(HOME, {"mom": [2.0, 2.2, 0], "sy": [-1.4, 0.6, 180], "dy": [-3.9, 0.2, 180]}, look="ng_room",
       do=[pose("mom", BOLT, "w1"), fc("mom", "hush"), fc("sy", "worried"), fc("dy", "fear"),
           pose("sy", LOOK_UP, "w4")],
       props=[mk("door", 2.0, 3.0, FZ + 3.0, 3.0, 2.0)],
@@ -216,7 +216,7 @@ BEATS = [
       do=[fc("dy", "fear"), fc("sy", "worried"), pose("dy", LOOK_UP, 0)],
       shots=[sh(0, "dy", "medium", "chest", 10, el=6)]),
     # 14 무슨 일이 있어도 대답하지 마 (머리를 쓰다듬음)
-    B(HOME, {"dy": [-0.4, 7.6, -60], "sy": [1.2, 7.2, 70]}, look="ng_morning",
+    B(HOME, {"dy": [-0.6, 7.6, -60], "sy": [1.8, 7.2, 70]}, look="ng_morning",
       do=[fc("dy", "teary"), fc("sy", "hush"), pose("sy", PAT, "w1"), pose("dy", LOOK_UP, 0)],
       shots=[sh(0, "sy", "close", "chest", 15, world_az=True, el=4), sh("w4", ["sy", "dy"], "medium", "chest", 5, world_az=True, el=6)]),
     # 15 밤마다 목소리가 가까워졌다: 같은 골목, 안개 사람이 한 집씩 다가옴 (세 컷)
@@ -252,7 +252,7 @@ BEATS = [
       do=[fc("dy", "blank"), fc("dy", "shock", "w3"), fc("sy", "terror"), walk("dy", 3.8, 1.4, "w1")],
       shots=[sh(0, "dy", "medium", "chest", -90, world_az=True, el=4)]),
     # 22 나는 동생 입을 틀어막았다
-    B(HOME, {"dy": [3.2, 1.2, -60], "sy": [2.4, 0.4, -60]}, look="ng_room",
+    B(HOME, {"dy": [3.4, 1.3, -60], "sy": [2.0, -0.1, -60]}, look="ng_room",
       do=[fc("dy", "terror"), fc("sy", "hush"), pose("sy", COVER, "w0"), pose("dy", LOOK_UP, 0)],
       shots=[sh(0, ["sy", "dy"], "medium", "chest", -90, world_az=True, el=4, move="push", amount=0.25)],
       sfx=[["cloth", "w1", 0.5], ["bodyfall", "w2", 0.35]]),
@@ -330,7 +330,7 @@ BEATS = [
       shots=[sh(0, "prop:door", 0.75, "chest", 180, world_az=True, el=2), sh("w4", "sy", "close", "chest", -90, world_az=True, el=2)],
       sfx=[["s_rattle", "w0", 0.8], ["s_rattle", "w3", 0.8]]),
     # 36 들어가자. 밖에 건 대답하면 안 되는 거잖니 (차갑게 젖은 손이 어깨에)
-    B(HOME, {"momw": [0.4, -0.6, -45], "sy": [1.2, 1.0, -30]}, look="ng_room",
+    B(HOME, {"momw": [0.3, -0.7, -45], "sy": [1.7, 1.2, -30]}, look="ng_room",
       do=[fc("momw", "whisper"), pose("momw", SHOULDER, 0), fc("sy", "terror")],
       shots=[sh(0, ["momw", "sy"], "medium", "chest", -90, world_az=True, el=4, move="push", amount=0.2)]),
     # 37 둘 다 엄마였다 (문의 그림자 <-> 집 안 엄마 얼굴, 번갈아)
@@ -340,7 +340,7 @@ BEATS = [
       shots=[sh(0, "prop:door", 0.7, "chest", 180, world_az=True, el=2), sh("w2", "momw", "close", "chest", -90, world_az=True, el=2),
              sh("w4", "prop:door", 0.6, "chest", 180, world_az=True, el=2), sh("w6", "momw", "close", "chest", -90, world_az=True, el=0)]),
     # 38 나는 아무 데도 대답하지 않았다 (귀를 막고 동생을 끌어안음, 카메라가 천천히 뒤로)
-    B(HOME, {"sy": [-0.5, -0.2, 0], "dy": [-0.5, 0.9, 180]}, look="ng_room",
+    B(HOME, {"sy": [-0.5, -0.4, 0], "dy": [-0.5, 1.1, 180]}, look="ng_room",
       do=[fc("sy", "eyes_closed_tight"), pose("sy", HUG, 0), fc("dy", "cry"), pose("dy", LOOK_DOWN, 0)],
       shots=[sh(0, ["sy", "dy"], "medium", "chest", -90, world_az=True, el=10, move="pull", amount=0.4)],
       sfx=[["s_drone", 0.0, 0.4]]),

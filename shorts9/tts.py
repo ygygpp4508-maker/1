@@ -75,7 +75,7 @@ def main():
             sc = asr_score(x, a.sample_rate, ln["tts"])
             if best is None or sc > best[0]:
                 best = (sc, x)
-            if sc > 0.9:
+            if sc > 0.95:
                 break
         x = best[1]
         print("   asr %.2f (%d tries)" % (best[0], attempt + 1), flush=True)
@@ -84,7 +84,7 @@ def main():
         thr = 0.006
         idx = np.where(np.abs(x) > thr)[0]
         if len(idx):
-            x = x[max(0, idx[0] - 1600): idx[-1] + int(0.18 * a.sample_rate)]
+            x = x[max(0, idx[0] - 1600): idx[-1] + int(0.35 * a.sample_rate)]
         x = x / (np.abs(x).max() + 1e-6) * 0.9
         f = os.path.join(out, f"line_{i:02d}.wav")
         sf.write(f, x, a.sample_rate)

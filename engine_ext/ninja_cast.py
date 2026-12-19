@@ -73,8 +73,7 @@ def N(skin, top, trim, hair, seed, height=1.0, inner="#2a2a30", sash="#3a2a20", 
         ex.append(("Torso", scarf(tail), scarf_col))
     for leg in ("Left Leg", "Right Leg"):
         ex.append((leg, shin_wrap(), wrap))
-    for arm in ("Left Arm", "Right Arm"):
-        ex.append((arm, arm_guard(), guard or shade(top, 0.7)))
+    # 팔 토시는 넣지 않음: 넓은 소매·소매 끝단과 면이 거의 겹쳐 손 쪽이 반짝거림 (코르소 12편 지적)
     if back:
         ex += [("Torso", quiver(), "#8a6a3a"), ("Torso", strap(), "#4a3424")]
     ex += list(extras)

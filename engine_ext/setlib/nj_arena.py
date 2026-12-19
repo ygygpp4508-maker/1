@@ -46,14 +46,18 @@ def build(rng, lk):
             continue
         s = rng.uniform(1.4, 3.0)
         B.cone((x, y, -0.3), s, s * 0.5, s * 0.9, K.rock(), sides=7, rot=rng.uniform(0, 3))
-    B.cone((0, 0, -0.06), 23.5, 26, 0.02, S.mat("nja_grass", "#5a7a3a", 0.95), sides=40)
+    gm = S._noise_mat("nja_grass", "#5a7a3a", "#668644", scale=12.0, rough=0.95, bump=0.1)
+    for (cx, cy, w, d) in ((0, 52, 200, 60), (0, -52, 200, 60), (-52, 0, 60, 80), (52, 0, 60, 80)):
+        B.box((cx, cy, -0.06), (w, d, 0.04), gm)
+    for (cx, cy) in ((-20, 20), (20, 20), (-21, -14), (21, -14)):
+        B.cone((cx, cy, -0.07), 6, 6, 0.04, gm, sides=12)
     # 뒤 절벽 + 폭포
     B.box((0, -33, 14), (90, 6, 34), K.rock())
     for k in range(10):
         x = -40 + k * 9
         B.cone((x, -30.5, 0), rng.uniform(4, 7), rng.uniform(2, 3), rng.uniform(18, 30), K.rock(), sides=7)
     K.waterfall(B, 0, -29.6, 30.5, -0.2, w=8.0, glow=0.35)
-    B.box((0, -24, -0.03), (16, 10, 0.04), S.mat("nja_foam", "#d8eef4", 0.3))
+    B.cone((0, -25.5, -0.04), 9, 9, 0.03, S.mat("nja_foam", "#cfe6ee", 0.3), sides=24)
     for (x, y, s) in ((-16, -27, 1.4), (17, -26, 1.6), (-24, -20, 1.2), (24, -18, 1.3)):
         K.pine(B, x, y, s)
     # 시험관 정자 (지붕 + 기둥 넷 + 마루)

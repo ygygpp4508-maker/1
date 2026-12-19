@@ -53,7 +53,7 @@ def shot_bad(frames, cut, shot):
             vx, vy = v["loc"][0] - p[0], v["loc"][1] - p[1]
             along = vx * ux + vy * uy
             lat = abs(vx * uy - vy * ux)
-            if 0.3 < along < L - 2.5 and lat < along * TAN + 0.8:
+            if 0.3 < along < L - 1.2 and lat < along * TAN + 0.8:
                 bad = True
         n += bad
     return n

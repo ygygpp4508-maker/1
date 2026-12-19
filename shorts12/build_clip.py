@@ -432,13 +432,13 @@ BEATS = [
       props=[P("ban_sign", 3.5, -12.0, 0.8, yaw=0, show="w4")],
       shots=[sh(0, "lady", "wide", "high", 200, el=16, follow=True)]),
     # 40 사, 사장님. 저는 그냥 시키는 대로
-    B(STORE, M(dh_at("dhn", 0), {"mgr": [0.0, 3.0, 180]}), look="ds_day",
+    B(STORE, M(dh_at("dhn", 0), {"mgr": [0.0, 4.2, 180]}), look="ds_day",
       do=[fc("mgr", "worried"), pose("mgr", BOW_DEEP, 0, keep=True), hold("dhn", "name_tag_ceo")],
-      shots=[sh(0, "mgr", "medium", "chest", 15, el=4, move="push", amount=0.1)]),
+      shots=[sh(0, "mgr", "medium", "chest", -75, el=-4, move="push", amount=0.1)]),
     # 41 손님 따라 바뀌는 고개는 이제 필요 없어요
-    B(STORE, M(dh_at("dhn", 0), {"mgr": [0.0, 3.0, 180]}), look="ds_day",
+    B(STORE, M(dh_at("dhn", 0), {"mgr": [0.0, 4.2, 180]}), look="ds_day",
       do=[fc("dhn", "cold"), hold("dhn", "name_tag_ceo"), pose("mgr", BOW_DEEP, 0, keep=True), fc("mgr", "worried")],
-      shots=[sh(0, "dhn", "close", "chest", 20, el=0, move="push", amount=0.1)]),
+      shots=[sh(0, "dhn", "close", "chest", 40, el=0, move="push", amount=0.1)]),
     # 42 조끼를 벗은 사람은 박 매니저였다 (어깨 처지고 정문으로 나감)
     B(STORE, {"mgr": [0.0, 4.0, 180]}, look="ds_day",
       do=[walk("mgr", 0.0, -9.0, "w0"), fc("mgr", "ashamed"), pose("mgr", SHAME, 0, keep=True), hold("mgr", "bag_black")],
@@ -457,8 +457,8 @@ BEATS = [
                                           "st2": [2.6, -4.8, 80]}), look="ds_night",
       do=[fc("dh", "smile"), fc("sua", "laugh")] + [fc(k, "smile") for k in ("st0", "st1", "st2")] +
          [pose(k, CHEER, "w6", keep=True) for k in ("sua", "st0", "st2")],
-      props=[P("cake_table", 0.0, -3.6, 0.0), P("screen_ad", *SCREEN), mk("all", 0, -2, 0, 20, 12)],
-      shots=[sh(0, "dh", "medium", "chest", 0, el=4), sh("w4", "prop:all", 1.0, "high", 180, world_az=True, el=16,
+      props=[P("cake_table", 0.0, -3.6, 0.0), P("screen_ad", *SCREEN), mk("all", 0, -3, 0, 10, 8)],
+      shots=[sh(0, "dh", "medium", "chest", 0, el=4), sh("w4", "dh", "medium", "high", 25, el=40,
                                                          move="pull", amount=0.3)],
       sfx=[["s_chime", "w8", 0.3]]),
 ]

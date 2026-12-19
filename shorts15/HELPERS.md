@@ -10,7 +10,7 @@
 - 결과는 /mnt/project-files/15편_NPC가_플레이어를_키우는_게임/work/<창이름>/ 에 두고 15편 스레드에 알려 주기. 이 브랜치에 푸시하지 말 것 (코드는 공유 폴더 work/<창이름>/code 에).
 - 모든 보고에 예상 완료 시간(한국 시간)을 붙이기.
 
-## 창1 "15편 배경음악"
+## 창1 "15편 배경음악" (15편 스레드가 직접 함, 창 열지 않음)
 HF 데이터셋 mrfakename/cc0-music-captioned 에서 보컬 없는 곡 6개(40초 이상)를 48k 스테레오 wav로
 /mnt/project-files/15편_NPC가_플레이어를_키우는_게임/music/ 에, 출처.md 포함 (faster-whisper 등으로 보컬 없음 확인). 13·14편에서 쓴 곡 id는 피하기.
 1_마을_playful_adventure (밝은 게임 마을, 0~6줄), 2_비밀_mysterious_whimsical (NPC가 몰래 돕기, 7~13줄),
@@ -32,7 +32,7 @@ proud worried fear shock teary cry pain grit determined scream awe smug cold cal
 - gm_kai: 서버 1위 소년(15살). 헤어 spiky, 짙은 와인 레드. 검정·빨강 갑옷 재킷, 어깨 보호대.
 - gm_quest: 퀘스트 NPC 언니. long_side 남색 머리, 연보라 로브.
 - gm_newbie: 마지막 장면의 새 초보 소녀. twin_tails 검정, 연회색 반팔 초보 옷.
-- gm_pl0~5: 다른 플레이어(갑옷 색 다양, 헤어 다양), gm_npc0~3: 마을 NPC(경비, 빵집, 주민).
+- gm_pl0~5: 다른 플레이어(갑옷 색 다양, 헤어 다양), gm_npc0~3: 마을 NPC(경비, 빵집, 주민). 엑스트라 표정 이름은 gm_player_<표정>, gm_npc_<표정> (주연은 gm_haru_ gm_roko_ gm_bera_ gm_kai_ gm_quest_ gm_newbie_). 손에 드는 소품: sword_wood(초보 나무칼), sword_legend, sword_fire, hammer.
 
 ## 창4 "15편 세트"
 engine_ext/gm_kit.py(gm_ 룩: gm_day 맑은 낮, gm_sunset, gm_night 밤 등불, gm_glitch 보라·빨강 경고 조명) + setlib:
@@ -45,7 +45,7 @@ engine_ext/gm_kit.py(gm_ 룩: gm_day 맑은 낮, gm_sunset, gm_night 밤 등불,
 ## 창5 "15편 소품"
 engine_ext/game_props.py (BUILDERS·SIZES): sword_legend(손, 푸른 빛), sword_fire(손, 불꽃), slime(통통한 초록 젤리, 눈), coin(금화), coin_pile,
 anvil, hammer(손), quest_scroll, leaderboard_kai(서버 순위 1위 카이), leaderboard_haru(1위 하루), notice_delete(시스템 공지 창: "공지: 업데이트에서 오래된 NPC 삭제" + 목록 맨 위 "상인 로코"),
-wish_chest(닫힘/열림), choice_panel(떠 있는 선택 창: 전설 무기 / 코인 1억 개 / 맨 아래 작은 글씨 "이 NPC를 지워지지 않게"), spawn_beam(빛기둥),
+wish_chest(닫힘/열림), choice_panel(떠 있는 선택 창: 전설 무기 / 코인 100억 개 / 맨 아래 작은 글씨 "이 NPC를 지워지지 않게"), spawn_beam(빛기둥),
 npc_marker(머리 위 노란 느낌표), name_tag_haru("Lv.1 하루"), glitch_shards(떠다니는 디지털 조각), torch, crystal, banner, price_tag("1코인"), proptest 미리보기.
 
 ## 세트 배치 약속 (연출이 이 좌표를 씀, x 오른쪽 +, y 카메라 쪽 +, 기본 무대 [-13,-12,13,18])

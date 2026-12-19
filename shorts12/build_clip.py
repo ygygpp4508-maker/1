@@ -301,19 +301,19 @@ BEATS = [
       do=[hold("lady", "black_card", 0, "w2"), pose("lady", THROW, "w2"), fc("lady", "evil"), pose("dhc", BOW, 0, keep=True),
           fc("dhc", "shock", "w3")],
       props=[P("card_floor", -0.3, -0.4, 0.0, name="thrown", show="w2",
-               path=[["w2", -0.8, -2.2, 0, 3.0, 40, 1.0], ["w3", -0.2, -0.5, 330, 0.02, 0, 1.0]])],
+               path=[["w2", -0.8, -2.2, 0, 3.0, 40, 1.0], ["w3", -0.2, -0.5, 330, 0.1, 0, 1.0]])],
       shots=[sh(0, ["lady", "dhc"], "medium", "ground", -95, el=-4)],
       sfx=[["whoosh", "w2", 0.35], ["ui_drop", "w3", 0.35]]),
     # 19 주워 봐. 이 카드 한 장이면 너 같은 알바 백 명은 산다
     B(STORE, M(dh_at("dhc"), {"lady": [LADY[0], LADY[1], 10]}), look="ds_day",
       do=[pose("lady", ARMS, 0, keep=True), fc("lady", "smug"), pose("dhc", BOW, 0, keep=True), fc("dhc", "sad")],
-      props=[P("card_floor", -0.2, -0.5, 0.02, yaw=330), mk("cardlow", -0.4, -1.6, 0, 2.4, 4.0)],
+      props=[P("card_floor", -0.2, -0.5, 0.1, yaw=330), mk("cardlow", -0.4, -1.6, 0, 2.4, 4.0)],
       shots=[sh(0, "lady", "medium", "ground", 0, el=-16, move="push", amount=0.1)]),
     # 20 매장 안 손님들이 키득키득 웃었다
     B(STORE, M(shoppers(facing=D0)[0], dh_at("dhc")), look="ds_day",
       do=[fc(k, "laugh") for k in SHOP] + [pose(k, LAUGH, 0.1 * j, keep=True) for j, k in enumerate(("c0", "c3", "c5", "c6"))] +
          [pose(k, POINT_LAUGH, 0.3, keep=True) for k in ("c1", "c4")] + [pose("dhc", BOW, 0, keep=True), fc("dhc", "ashamed")],
-      props=[P("card_floor", -0.2, -0.5, 0.02, yaw=330), mk("all", 0, 2, 0, 24, 14)],
+      props=[P("card_floor", -0.2, -0.5, 0.1, yaw=330), mk("all", 0, 2, 0, 24, 14)],
       shots=[sh(0, "prop:all", 1.0, "high", 160, world_az=True, el=30, move="pull", amount=0.15)]),
     # 21 형, 시급 얼마예요? 이 신발 한 짝도 못 사겠네
     B(STORE, M(dh_at("dhc"), {"son": [-1.6, -1.6, -60]}), look="ds_day",
@@ -406,7 +406,7 @@ BEATS = [
     B(STORE, M(dh_at("dhn"), {"lady": [LADY[0], LADY[1] + 1.0, 10]}), look="ds_day",
       do=[fc("lady", "worried"), fc("dhn", "cold"), pose("dhn", {"torso.pitch": 40, "head.nod": 20, "rarm.swing": 40}, "w1"),
           pose("dhn", {"torso.pitch": 0}, "w3"), dict(who="dhn", do="give", to="lady", item="black_card", at="w4")],
-      props=[P("card_floor", -0.2, -0.5, 0.02, yaw=330, hide="w2")],
+      props=[P("card_floor", -0.2, -0.5, 0.1, yaw=330, hide="w2")],
       shots=[sh(0, "dhn", "medium", "chest", -70, el=8), sh("w4", ["dhn", "lady"], "medium", "chest", -90, el=4)]),
     # 36 최 사모님. 오늘부로 저희 백화점 출입 금지입니다
     B(STORE, M(dh_at("dhn"), {"lady": [LADY[0], LADY[1] + 1.0, 10]}), look="ds_day",

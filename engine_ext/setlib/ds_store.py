@@ -49,7 +49,7 @@ def build(rng, lk):
     for g in range(int(X0) + 4, int(X1), 4):                                       # 줄눈 (4칸 타일)
         F.box((g, (YF + YB) / 2, 0.006), (0.05, YB - YF, 0.012), mat("ds_grout", "#cfc6ba", 0.3))
     for g in range(int(YF) + 4, int(YB), 4):
-        F.box((0, g, 0.006), (X1 - X0, 0.05, 0.012), mat("ds_grout", "#cfc6ba", 0.3))
+        F.box((0, g, 0.008), (X1 - X0, 0.05, 0.016), mat("ds_grout", "#cfc6ba", 0.3))   # 세로 줄눈보다 4mm 높게 (교차점 겹침 방지)
     for (cx, cy, sx, sy) in ((0, -10.6, 25.6, 0.7), (0, 10.6, 25.6, 0.7), (-12.6, 0, 0.7, 21.9), (12.6, 0, 0.7, 21.9)):
         F.box((cx, cy, 0.015), (sx, sy, 0.03), dkm)                                # 무대 둘레 진한 띠
     F.cone((0, 0, 0.0), 4.6, 4.6, 0.03, dkm, sides=64)                             # 가운데 원형 무늬
@@ -57,7 +57,7 @@ def build(rng, lk):
     F.cone((0, 0, 0.0), 4.0, 4.0, 0.07, D.marble("ds_marble_in", "#f6f1ea", "#e4ddd2", rough=0.1), sides=64)
     for k in range(8):                                                              # 8방 별 무늬
         a = math.radians(22.5 + 45 * k)
-        F.box((1.9 * math.cos(a), 1.9 * math.sin(a), 0.08), (3.4, 0.22, 0.02), gold, math.degrees(a))
+        F.box((1.9 * math.cos(a), 1.9 * math.sin(a), 0.08 + 0.006 * (k % 2)), (3.4, 0.22, 0.02), gold, math.degrees(a))  # 이웃 빛살 높이 엇갈림
     F.build(shadows=False)
 
     # ---------------------------------------------------------------- walls (cutaway) + roof
@@ -294,7 +294,7 @@ def build(rng, lk):
         S3.box((xc, 16.4, 4.0), (6.0, 0.6, 8.0), lux_wall)                                    # 매장 뒷벽
         S3.box((xc - 3.2, 14.2, 4.0), (0.5, 4.8, 8.0), lux_wall)                              # 옆 날개벽
         S3.box((xc + 3.2, 14.2, 4.0), (0.5, 4.8, 8.0), lux_wall)
-        S3.box((xc, 12.0, 7.4), (6.9, 0.5, 1.2), dkm)                                    # 간판 보
+        S3.box((xc, 12.0, 7.42), (7.0, 0.5, 1.2), dkm)                                    # 간판 보
         S3.box((xc, 11.74, 6.75), (6.9, 0.04, 0.06), gold)
         S3.box((xc, 11.74, 8.05), (6.9, 0.04, 0.06), gold)
         for dx in (-1.6, 1.6):                                                          # 받침대 + 가방

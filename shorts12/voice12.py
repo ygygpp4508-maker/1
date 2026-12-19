@@ -13,7 +13,7 @@ T.VOICE.update({"narr": 5, "dohyun": 5, "sua": 1, "lady": 3, "son": 7, "mgr": 8,
 SPEEDF = {"gp": 0.92}
 SPEED = 1.1
 TAIL, FADE = 0.35, 0.18
-SAY = {}          # 읽기 전용 문장 (씹히는 줄 고칠 때)
+SAY = {26: "천장 화면에 글자가 떴다. 도현 사장님, 스무 살, 생일 축하합니다."}          # 읽기 전용 문장
 
 
 def shape(x, sr):

@@ -88,6 +88,13 @@ def ds_color(part, p, n, spec):
                 c = shade(base, 0.8)
             if front and y > 0.6 and abs(abs(x) - 0.22) < 0.04:
                 c = hexc(d.get("logo", "#D4AF5A"))
+        if front and d.get("stain"):                               # 쏟아진 커피 자국 (가슴에서 아래로 흘러내림)
+            for (sx, sy, r) in ((0.05, 0.45, 0.32), (-0.25, 0.3, 0.2), (0.3, 0.2, 0.18), (-0.05, 0.05, 0.16)):
+                if (x - sx) ** 2 + (y - sy) ** 2 < r * r:
+                    c = hexc("#6a4426") if (x - sx) ** 2 + (y - sy) ** 2 < (r * 0.8) ** 2 else hexc("#8a6038")
+            for (sx, top, bot) in ((-0.22, 0.2, -0.45), (0.12, 0.1, -0.3), (0.34, 0.1, -0.6)):
+                if abs(x - sx) < 0.035 and bot < y < top:
+                    c = hexc("#6a4426")
         if y < -0.88 and st != "fur":
             c = shade(c, 0.85)
         return c
@@ -167,15 +174,17 @@ def S(skin, style, color, accent, pants, hair, seed, height=1.0, shoes="#2a2a2a"
 STAFF_V, STAFF_T = "#1F4A3E", "#B89A4A"          # 백화점 직원 조끼 (진녹색) + 금색 넥타이
 DS_CAST = {
     # 도현 (20): 백화점 1층 알바생. 흰 셔츠 + 진녹색 조끼 + 이름표, 결 있는 부스스한 웨이브 흑갈색 머리
-    "ds_dohyun": D("#F2CDA8", "staff", STAFF_V, ("wavy_short", "#2a1c14"), 71, pants="#22252b", tie=STAFF_T),
-    "ds_dohyun_nt": D("#F2CDA8", "staff", STAFF_V, ("wavy_short", "#2a1c14"), 71, pants="#22252b", tie=STAFF_T, tag=False),
+    "ds_dohyun": D("#F2CDA8", "staff", STAFF_V, ("shaggy", "#2a1c14"), 71, pants="#22252b", tie=STAFF_T),
+    "ds_dohyun_c": D("#F2CDA8", "staff", STAFF_V, ("shaggy", "#2a1c14"), 71, pants="#22252b", tie=STAFF_T, stain=True),
+    "ds_dohyun_cn": D("#F2CDA8", "staff", STAFF_V, ("shaggy", "#2a1c14"), 71, pants="#22252b", tie=STAFF_T, tag=False,
+                      stain=True),
     # 수아 (20): 같은 유니폼, 높게 묶은 포니테일
     "ds_sua": D("#F7D9BE", "staff", STAFF_V, ("high_pony", "#3a2418"), 72, height=0.95, pants="#22252b", tie=STAFF_T),
     # 최 사모 (50대): 크림색 모피 코트 + 와인 원피스 + 진주, 웨이브 단발, 머리 위 선글라스
-    "ds_lady": D("#F0CDB0", "fur", "#E6D8C0", ("bob_girl", "#2a1810"), 73, height=1.02, pants="#5A1A2A", shoes="#6A1A28",
+    "ds_lady": D("#F0CDB0", "fur", "#E6D8C0", ("long_wavy", "#2a1810"), 73, height=1.02, pants="#5A1A2A", shoes="#6A1A28",
                  inner="#5A1A2A", extras=[("Torso", robe_skirt(-2.2), "#E2D3BA"), ("Torso", fur_collar(), "#F0E6D4")]),
     # 재민 (20): 검정 명품풍 후드 + 금색 무늬, 연회색 바지, 흰 운동화, 언더컷
-    "ds_son": D("#EEC8A6", "hoodie_lux", "#1c1c20", ("undercut", "#1e1612"), 74, height=1.02, pants="#B8BCC4",
+    "ds_son": D("#EEC8A6", "hoodie_lux", "#1c1c20", ("curly_short", "#1e1612"), 74, height=1.02, pants="#B8BCC4",
                 shoes="#F4F4F4", logo="#D4AF5A"),
     # 박 매니저 (40대): 남색 정장 + 와인 넥타이 + 금 배지, 2:8 가르마, 얇은 안경
     "ds_mgr": D("#E8BE98", "suit", "#1E2A44", ("side_part", "#1a1410"), 75, height=1.04, tie="#7A1E2A", badge="#D4AF5A",

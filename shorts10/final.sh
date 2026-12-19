@@ -4,7 +4,7 @@
 # usage: bash final.sh
 set -e
 E=/home/user/eng/bounce; C=$E/clips/origin_wand
-RES=${RES:-"/mnt/project-files/10편_F급_지팡이가_태초의_지팡이였다/render2"}
+RES=${RES:-"/mnt/project-files/10편_F급_지팡이가_태초의_지팡이였다/render3"}
 for i in $(seq 0 45); do
   d=$C/segs/$i; rm -rf $d; mkdir -p $d/frames
   m="$RES/seg_$(printf %02d $i).mp4"

@@ -166,15 +166,10 @@ def nocturn(k, pose="float"):
             piv.rotation_euler = (math.radians(45), math.radians(-sx * 35), 0)
         else:
             piv.rotation_euler = (math.radians(18), math.radians(-sx * 38), 0)
-    # ------------------------------------------------------------ 주변을 도는 꺼진 등불 조각과 재
+    # (코르소) 보스 주위에 떠 있던 꺼진 등불 조각·재 상자는 달 앞에서 검은 반점처럼 보여서 뺌 (난수 순서만 유지)
     for i in range(16):
-        a = 2 * math.pi * i / 16 + rnd.uniform(-0.2, 0.2)
-        r = rnd.uniform(3.2, 4.4)
-        z = rnd.uniform(2.0, 9.0)
+        rnd.uniform(-0.2, 0.2), rnd.uniform(3.2, 4.4), rnd.uniform(2.0, 9.0)
         if i % 3 == 0:
-            k.box((0.28, 0.28, 0.36), (math.cos(a) * r, math.sin(a) * r, z), "#3b3326",
-                  rot=(rnd.uniform(0, 60), rnd.uniform(0, 60), 0), rough=0.6, bevel=0.03)          # 꺼진 등불 조각
-            k.box((0.18, 0.18, 0.2), (math.cos(a) * r, math.sin(a) * r, z), "#6a5a3a", rough=0.5, bevel=0.0)
+            rnd.uniform(0, 60), rnd.uniform(0, 60)
         else:
-            k.box((0.1, 0.1, 0.1), (math.cos(a) * r, math.sin(a) * r, z), "#4a4a52",
-                  rot=(rnd.uniform(0, 90), rnd.uniform(0, 90), 0), rough=1.0, bevel=0.0)           # 재
+            rnd.uniform(0, 90), rnd.uniform(0, 90)

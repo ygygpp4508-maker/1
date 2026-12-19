@@ -65,9 +65,10 @@ def build(rng, lk):
                       (-80, 40, 1.4), (85, 30, 1.5)):
         N.pine(B, x, y, s)
     lit_l = not doom
-    lp = Z.lantern_field(B, rng, -24, 24, -24, 20, 22, night=night or doom, lit=lit_l,
+    LB = B if not doom else Batch("wzp_unused")   # (코르소) 꺼진 등불이 달 앞에 검은 반점처럼 떠 보여서 doom 에선 빼 둠 (난수 순서는 유지)
+    lp = Z.lantern_field(LB, rng, -24, 24, -24, 20, 22, night=night or doom, lit=lit_l,
                          avoid=lambda x, y: abs(x) < 4 and abs(y + 12) < 5)
-    lp += Z.lantern_field(B, rng, -70, 70, -80, 60, 30, zmin=9, zmax=18, night=night or doom, lit=lit_l,
+    lp += Z.lantern_field(LB, rng, -70, 70, -80, 60, 30, zmin=9, zmax=18, night=night or doom, lit=lit_l,
                           avoid=lambda x, y: math.hypot(x, y) < 26)
     B.build()
     R = Batch("wzp_far")

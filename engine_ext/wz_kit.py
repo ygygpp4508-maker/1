@@ -294,7 +294,7 @@ def big_moon(loc=(-60, -300, 150), r=22.0, cracked=False):
         bm.to_mesh(me)
         bm.free()
         for p_ in me.polygons:
-            p_.use_smooth = True
+            p_.use_smooth = abs(p_.normal.x) < 0.999
         me.materials.append(emit_mat("wz_moon_c", "#e6e4f4", 0.55))
         ob = bpy.data.objects.new("wz_moon_half", me)
         bpy.context.scene.collection.objects.link(ob)

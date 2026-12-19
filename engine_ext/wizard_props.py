@@ -317,14 +317,22 @@ MOON = "#e6e4f4"
 def half_moon_bm(r, side, seed=11):
     """반쪽 달 메시 (bmesh): 구를 x=0 에서 곧게 자르고 자른 면을 막음 (코르소: 반점·톱니 없이 깔끔한 원 모양)."""
     import bmesh
+    from mathutils import Matrix
     bm = bmesh.new()
     bmesh.ops.create_uvsphere(bm, u_segments=96, v_segments=64, radius=r)
+    # 극점(삼각형이 모이는 점)이 자른 면에 오면 검은 점이 생김 -> 극을 x 축 양끝(바깥쪽 옆)으로 돌려 둠
+    bmesh.ops.rotate(bm, verts=bm.verts[:], cent=(0, 0, 0), matrix=Matrix.Rotation(math.radians(90), 3, "Y"))
     bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=(0, 0, 0), plane_no=(1, 0, 0),
                            clear_inner=side > 0, clear_outer=side < 0)
     for v in bm.verts:
         if abs(v.co.x) < 1e-3:
             v.co.x = 0.0
     bmesh.ops.holes_fill(bm, edges=bm.edges[:], sides=0)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+    bm.faces.ensure_lookup_table()
+    for f in bm.faces:
+        f.smooth = abs(f.normal.x) < 0.999 or len(f.verts) < 5          # 자른 평면은 평평하게
+    bm.normal_update()
     return bm
 
 

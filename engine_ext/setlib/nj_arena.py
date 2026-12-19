@@ -24,7 +24,7 @@ def build(rng, lk):
     for k in range(-7, 8, 1):                                                  # 판자 이음
         L = 2 * math.sqrt(max(0.0, 7.5 ** 2 - k ** 2))
         if L > 0.5:
-            B.box((k, 0, 0.015), (0.05, L, 0.02), K.wood_dark())
+            B.box((k, 0, 0.03), (0.05, L, 0.03), K.wood_dark())          # 무대 윗면(0.02)보다 0.025 위: 겹침 반짝임 없게
     for k in range(16):                                                        # 무대 다리 (물 위로 보이는 기둥 머리)
         a = 2 * math.pi * k / 16
         B.box((math.cos(a) * 7.7, math.sin(a) * 7.7, -0.2), (0.4, 0.4, 0.5), K.wood_dark(), math.degrees(a))
@@ -48,9 +48,9 @@ def build(rng, lk):
         B.cone((x, y, -0.3), s, s * 0.5, s * 0.9, K.rock(), sides=7, rot=rng.uniform(0, 3))
     gm = S._noise_mat("nja_grass", "#5a7a3a", "#668644", scale=12.0, rough=0.95, bump=0.1)
     for (cx, cy, w, d) in ((0, 52, 200, 60), (0, -52, 200, 60), (-52, 0, 60, 80), (52, 0, 60, 80)):
-        B.box((cx, cy, -0.06), (w, d, 0.04), gm)
+        B.box((cx, cy, -0.03), (w, d, 0.06), gm)                    # 윗면 0.0 (물 -0.05 보다 위)
     for (cx, cy) in ((-20, 20), (20, 20), (-21, -14), (21, -14)):
-        B.cone((cx, cy, -0.07), 6, 6, 0.04, gm, sides=12)
+        B.cone((cx, cy, -0.07), 6, 6, 0.09, gm, sides=12)
     # 뒤 절벽 + 폭포
     B.box((0, -33, 14), (90, 6, 34), K.rock())
     for k in range(10):

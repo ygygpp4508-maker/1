@@ -13,7 +13,7 @@ T.VOICE.update({"narr": 6, "hangyeol": 6, "daon": 1, "taegang": 7, "master": 4, 
 SPEEDF = {"master": 0.94, "heukmu": 0.9}
 SPEED = 1.1
 TAIL, FADE = 0.35, 0.18
-SAY = {}          # 읽기 전용 문장 (씹히는 줄 고칠 때)
+SAY = {39: "은방울이 울리고, 내 눈이, 푸르게, 타올랐다."}          # 읽기 전용 문장 (씹히는 줄 고칠 때)
 
 
 def shape(x, sr):

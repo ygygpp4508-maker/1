@@ -36,7 +36,7 @@ LINES = [
     # 22~29 비밀과 삭제 공지
     dict(spk="narr", tag="pause mysterious", tts="그날 밤, 숨어 있던 나는 들어 버렸다."),
     dict(spk="roko", tag="warmly", tts="우리가 키운 녀석 중에, 저 녀석이 제일 빨리 컸어."),
-    dict(spk="bera", tag="calm", tts="우린 원래, 늘 지기만 하는 아이를 하나씩 키운다우."),
+    dict(spk="bera", tag="calm", tts="우린 원래, 늘 지기만 하는 아이를 하나씩 키운단다."),
     dict(spk="narr", tag="amazed", tts="NPC들은 몰래, 사람을 키우고 있었던 거다."),
     dict(spk="sys", tag="pause tense", tts="공지. 내일 업데이트에서, 오래된 NPC를 삭제합니다."),
     dict(spk="narr", tag="dark", tts="삭제 목록 맨 위엔, 로코 아저씨가 있었다."),
@@ -46,7 +46,7 @@ LINES = [
     dict(spk="haru", tag="shouting", tts="안 돼요. 아저씨 없었으면, 전 아직 레벨 일이에요.", cap="안 돼요! 아저씨 없었으면, 전 아직 레벨 1이에요!"),
     dict(spk="narr", tag="pause", tts="방법은 하나뿐이었다. 서버 일 위 보상, 소원 상자.", cap="방법은 하나뿐이었다. 서버 1위 보상, 소원 상자."),
     dict(spk="narr", tag="tense", tts="단, 업데이트 직전까지 일 위를 지켜야 했다.", cap="단, 업데이트 직전까지 1위를 지켜야 했다."),
-    dict(spk="narr", tag="intense", tts="고수들이 밤새, 내 자리를 노리고 몰려왔다."),
+    dict(spk="narr", tag="intense", tts="고수들이 밤새, 내 자리를 노리고 덤벼들었다."),
     dict(spk="narr", tag="tense", tts="새벽, 마지막 도전자가 나타났다. 카이였다."),
     dict(spk="kai", tag="calm", tts="걱정 마. 이번엔 싸우러 온 거 아니야."),
     dict(spk="narr", tag="excited", tts="카이는 내 옆에 서서, 함께 싸웠다."),

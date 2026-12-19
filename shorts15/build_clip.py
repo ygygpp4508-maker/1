@@ -163,7 +163,7 @@ ANVIL = (7.0, -3.0)
 BERA = (8.6, -4.2, 300)
 BOARD = (0.0, -13.6, 9.0)       # 광장 순위표
 ABOARD = (0.0, -17.6, 10.0)     # 경기장 순위 화면
-CHEST = (0.0, -9.0, 0.0)
+CHEST = (0.0, -9.0, 0.5)
 HIDDEN = (10.0, -4.0)           # 들판 숨겨진 길
 
 
@@ -274,7 +274,7 @@ BEATS = [
     # 8 어이 손님. 이 칼, 오늘만 1코인이야.
     B(PLAZA, {"rk": list(ROKO), "hr": list(GUEST)}, look="gm_day",
       do=[fc("rk", "smile"), hold("rk", "sword_legend", 0), pose("rk", HOLD_UP, "w2", keep=True), fc("hr", "shock", "w4")],
-      props=[marker(ROKO), P("price_tag", STALL[0] + 1.0, STALL[1] + 0.4, 1.15, name="price")],
+      props=[marker(ROKO), P("price_tag", STALL[0] + 1.0, STALL[1] + 0.4, 2.42, name="price")],
       shots=[sh(0, "rk", "medium", "chest", 15, el=4), sh("w3", "prop:price", 0.5, "chest", 0, world_az=True, el=10, fov=48)],
       sfx=[["gm_ui_click", "w3", 0.3]]),
     # 9 상점의 전설 칼이, 1코인이었다 (하루 손 안에서 빛나는 칼)
@@ -290,14 +290,14 @@ BEATS = [
       props=[marker((-10.2, 3.2), "mk_q"), P("quest_scroll", -10.0, 3.5, 0, name="scroll")],
       shots=[sh(0, ["qs", "hr"], "medium", "chest", 0, world_az=True, el=4), sh("w4", "br", "medium", "chest", -20, el=6)],
       sfx=[["gm_ui_click", "w1", 0.3], ["gm_sword_clash", "w6", 0.35], ["gm_sword_clash", "w7+0.3", 0.3]],
-      fx=[spark("w6", ANVIL[0], ANVIL[1], 1.4, n=8, area=0.8)]),
+      fx=[spark("w6", ANVIL[0], ANVIL[1], 2.4, n=8, area=0.8)]),
     # 11 어머, 손이 미끄러졌네. +10 강화야.
     B(PLAZA, {"br": list(BERA), "hh": [5.4, -1.4, 200]}, look="gm_day",
       do=[hold("br", "hammer", 0), pose("br", HAMMER_DN, 0), fc("br", "smile", "w1"), pose("br", SHRUG, "w2"),
           fc("hh", "shock", "w3"), fc("hh", "cheer", "w3+0.6")],
-      props=[P("sword_legend_up", ANVIL[0], ANVIL[1], 1.05, name="upsword", yaw=90)],
+      props=[P("sword_legend_up", ANVIL[0], ANVIL[1], 2.05, name="upsword", yaw=90)],
       shots=[sh(0, "br", "close", "chest", -15, el=2), sh("w3", "prop:upsword", 0.6, "chest", 0, world_az=True, el=20, fov=46)],
-      sfx=[["gm_upgrade_ding", "w3", 0.6]], fx=[spark("w3", ANVIL[0], ANVIL[1], 1.6, n=14, area=1.2)]),
+      sfx=[["gm_upgrade_ding", "w3", 0.6]], fx=[spark("w3", ANVIL[0], ANVIL[1], 2.6, n=14, area=1.2)]),
     # 12 길을 잃으면, 늘 누군가 숨겨진 길 앞에 서 있었다
     B(FIELD, {"n1": [HIDDEN[0] - 1.4, HIDDEN[1] + 1.0, 250], "hh": [-4, 4, 90]}, look="gm_day",
       do=[fc("hh", "worried"), dict(who="hh", do="walk", to=[HIDDEN[0] - 3.6, HIDDEN[1] + 2.0], at="w1"),
@@ -486,7 +486,7 @@ BEATS = [
     # 42 어이 손님. 이 칼, 오늘만 1코인이야 (그대로 있는 로코)
     B(PLAZA, {"rk": list(ROKO), "hh": list(GUEST)}, look="gm_day",
       do=[fc("rk", "smile"), hold("rk", "sword_legend", 0), pose("rk", HOLD_UP, "w2", keep=True), fc("hh", "shock"), fc("hh", "teary", "w4")],
-      props=[marker(ROKO), P("price_tag", STALL[0] + 1.0, STALL[1] + 0.4, 1.15, name="price")],
+      props=[marker(ROKO), P("price_tag", STALL[0] + 1.0, STALL[1] + 0.4, 2.42, name="price")],
       shots=[sh(0, "rk", "medium", "chest", 15, el=4, move="push", amount=0.15), sh("w4", "hh", "close", "chest", 200, world_az=True, el=2)]),
     # 43 로코 아저씨는, 그대로 거기 있었다 (웃음, 뒤에서 손 흔드는 베라·퀘스트 언니)
     B(PLAZA, {"rk": list(ROKO), "hh": list(GUEST), "br": [-3.2, -4.6, 300], "qs": [-10.2, 3.2, 70]}, look="gm_day",

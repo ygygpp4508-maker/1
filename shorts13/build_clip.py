@@ -319,7 +319,7 @@ BEATS = [
           dict(who="k2", do="run", to=[6.5, 6.5], at=0.5), dict(who="k3", do="run", to=[-6, 2], at=0.4)] +
          [fc(k, "joy") for k in ("k0", "k1", "k2", "k3")] + [fc("a0", "happy"), fc("a1", "happy")],
       props=pins(speed=200),
-      shots=[sh(0, "k1", "medium", "chest", 30, el=4, follow=True, fov=60)],
+      shots=[sh(0, "k1", "medium", "chest", 180, world_az=True, el=8, follow=True, fov=60)],
       sfx=[["nj_festival_amb", 0.0, 0.25]]),
     # 15 자정이 되자, 등불이 하나씩 꺼지기 시작했다 (가까운 등불 줄)
     B(VIL, {"do": [0, 7, 160], "k0": [-1.5, 7.5, 200], "tg": [1.6, 8.0, 160]}, look="nj_fest",
@@ -328,8 +328,8 @@ BEATS = [
       props=[P("lantern_lit", -4.5 + 1.8 * i, 4.0, 5.2, name="ll%d" % i, hide="w3+%.2f" % (0.35 * i)) for i in range(6)] +
             [P("lantern_off", -4.5 + 1.8 * i, 4.0, 5.2, name="lo%d" % i, show="w3+%.2f" % (0.35 * i)) for i in range(6)] +
             [mk("lrow", 0, 4, 3.6, 10, 3)],
-      shots=[sh(0, "prop:lrow", 1.0, "chest", 10, world_az=True, el=-12, fov=55, move="push", amount=0.1),
-             sh("w4", ["do", "k0", "tg"], "medium", "chest", 0, world_az=True, el=2)],
+      shots=[sh(0, "prop:lrow", 1.0, "chest", 190, world_az=True, el=-10, fov=55, move="push", amount=0.1),
+             sh("w4", ["do", "k0", "tg"], "medium", "chest", 180, world_az=True, el=4)],
       sfx=[["nj_lantern_out", "w3", 0.35], ["nj_lantern_out", "w3+0.7", 0.3], ["nj_lantern_out", "w3+1.4", 0.3],
            ["s_drone", "w3", 0.25]]),
     # 16 계곡 아래에서 검은 연기가 거꾸로 솟아올랐다 (난간 너머 연기 기둥, 사람들 뒷모습)
@@ -417,10 +417,10 @@ BEATS = [
     B(VIL, {"hg": [0, 2, 180]}, look="nj_dark",
       do=[fc("hg", "kg_battlecry"), pose("hg", FAN, "w0", keep=True), fc("hg", "shock", "w4")],
       props=[boss("absorb"), P("smoke_column", 0, -32, -24, name="smoke")] +
-            [knot("ab%d" % i, "w0+%.2f" % (0.1 * i), "w4+%.2f" % (0.1 * i), (-1 + i, 1.0, 3.2),
+            [knot("ab%d" % i, "w0+%.2f" % (0.1 * i), "w3", (-1 + i, 1.0, 3.2),
                   (BOSS[0] + (-3.4 if i % 2 else 3.4), BOSS[1] + 3.4, BOSS[2] + 9.0)) for i in range(4)] +
             [mk("both", 0, -9, 2, 10, 14)],
-      shots=[sh(0, ["hg"], "medium", "chest", 165, el=8, fov=60), sh("w3", "prop:both", 1.0, "chest", 20, world_az=True, el=4)],
+      shots=[sh(0, ["hg"], "medium", "chest", 165, el=8, fov=60), sh("w3", "prop:both", 1.0, "chest", -10, world_az=True, el=4)],
       sfx=[["nj_wind_throw", "w0", 0.5], ["s_dark", "w4", 0.5]]),
     # 28 그 바람이 몇 배로 커져서 나에게 돌아왔다 (거대한 검붉은 매듭)
     B(VIL, {"hg": [0, 2, 180]}, look="nj_dark",
@@ -464,8 +464,8 @@ BEATS = [
     # 34 한결아... 혼자, 불지 마라 (사부 클로즈업, 희미한 미소)
     B(VIL, {"hg": [1.8, 7.2, -150]}, look="nj_dark",
       do=[lie("ms", 0, 5.4, 0, 0, "kg_tearsmile"), fc("hg", "cry"), pose("hg", KNEEL, 0, keep=True)],
-      props=[mk("msface", 0, 5.4, 0, 2.4, 1.2)],
-      shots=[sh(0, "prop:msface", 0.45, "chest", 200, world_az=True, el=50, fov=45, move="push", amount=0.12)]),
+      props=[mk("msface", 0.5, 4.4, 0.6, 3, 2)],
+      shots=[sh(0, "prop:msface", 0.5, "chest", 50, world_az=True, el=24, fov=45, move="push", amount=0.12)]),
     # 35 그제야 알았다. 나는 늘, 혼자서만 이기려고 했다는 걸
     B(VIL, {"hg": [1.8, 7.2, -150]}, look="nj_dark",
       do=[lie("ms", 0, 5.4, 0, 0, "sleep"), fc("hg", "kg_regret"), pose("hg", KNEEL_UP, 0, keep=True), hold("hg", "silver_bell")],

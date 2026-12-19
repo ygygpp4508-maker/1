@@ -454,6 +454,8 @@ def main():
             x = np.interp(np.linspace(0, len(x) - 1, n), np.arange(len(x)), x).astype(np.float32)
         x = fx_voice(x, L["spk"])
         g = sum(GAIN.get(t, 0.0) for t in L["tag"].split())
+        f = min(len(x), int(0.06 * SR))                   # 끝 꼬리는 자르지 않고 부드럽게만 줄임
+        x = x.copy(); x[-f:] *= np.linspace(1.0, 0.0, f)
         wavs.append(x * 10 ** (g / 20))
     speech = sum(len(w) / SR - (1.3 if L["spk"].startswith("v_") else 0.0) for w, L in zip(wavs, LINES))   # 메아리 꼬리는 다음 줄과 겹침
     lead, tail = 0.6, 2.6

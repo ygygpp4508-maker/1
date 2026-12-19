@@ -15,7 +15,7 @@ import sys
 
 import numpy as np
 import soundfile as sf
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from PIL import ImageChops, Image, ImageDraw, ImageFilter, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FONT = os.path.join(HERE, "fonts", "BlackHanSans-Regular.ttf")
@@ -108,34 +108,39 @@ def draw_sub(im, text, spk):
         bx0, by0 = W / 2 - tw_ / 2 - 18 * sc, y - 78 * sc
         d.rounded_rectangle([bx0, by0, bx0 + tw_ + 36 * sc, by0 + 64 * sc], radius=int(14 * sc), fill=tag)
         d.text((W / 2 - tw_ / 2, by0 + 6 * sc), name, font=tf, fill=(20, 20, 20))
-    SS = 2
     fw = ImageFont.truetype(FONT, size)
     tw = sum(ImageDraw.Draw(Image.new("L", (1, 1))).textlength(tk, font=fw) for tk in toks)
     if tw > W * 0.9:                                   # 긴 줄은 화면 밖으로 나가지 않게 글자 크기를 줄인다
         size = int(size * W * 0.9 / tw)
-    f2 = ImageFont.truetype(FONT, size * SS)
-    sw2 = max(2, int(size * SS * 0.09))
-    w2 = [ImageDraw.Draw(Image.new("L", (1, 1))).textlength(tk, font=f2) for tk in toks]
-    pad = sw2 * 4
-    lw, lh = int(sum(w2) + pad * 2), int(size * SS * 1.5 + pad * 2)
-    layer = Image.new("RGBA", (lw, lh), (0, 0, 0, 0))
-    ld = ImageDraw.Draw(layer)
-    xx = pad
-    for tk, c, w in zip(toks, cols, w2):
-        ld.text((xx, pad), tk, font=f2, fill=c + (255,), stroke_width=sw2, stroke_fill=(18, 18, 22, 255))
-        xx += w
-    a = layer.getchannel("A")
-    glow = Image.new("RGBA", layer.size, (10, 10, 14, 0))
-    glow.putalpha(a.filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(sw2 * 0.7)).point(lambda p: min(255, int(p * 0.9))))
-    sh = Image.new("RGBA", layer.size, (0, 0, 0, 0))
-    sh.putalpha(a.filter(ImageFilter.GaussianBlur(sw2 * 0.9)).point(lambda p: int(p * 0.6)))
-    comp = Image.new("RGBA", layer.size, (0, 0, 0, 0))
-    comp.alpha_composite(sh, (int(sw2 * 0.4), int(sw2 * 1.0)))
-    comp.alpha_composite(glow)
-    comp.alpha_composite(layer)
-    comp = comp.resize((lw // SS, lh // SS), Image.LANCZOS)
+    # 3편(검이 적국 왕자를 고른 세상)과 똑같은 테두리: 글자 마스크를 반지름 sw 원 둘레로 찍어 만든
+    # 꽉 찬 둥근 검정 테두리 + 아래로 6px 반투명(45%) 그림자. sw 는 글자 크기 92 일 때 10.
+    import math
+    f = ImageFont.truetype(FONT, size)
+    sw = max(4, round(10 * size / 92 * sc / sc))
+    text = "".join(toks)
+    l, t, r, b = f.getbbox(text)
+    pad = sw + 12
+    w, h = r - l + 2 * pad, b - t + 2 * pad
+    m = Image.new("L", (w, h), 0)
+    fillim = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    dm, dfi = ImageDraw.Draw(m), ImageDraw.Draw(fillim)
+    x = pad - l
+    for tk, c in zip(toks, cols):
+        dm.text((x, pad - t), tk, font=f, fill=255)
+        dfi.text((x, pad - t), tk, font=f, fill=c + (255,))
+        x += dm.textlength(tk, font=f)
+    o = m.copy()
+    for k in range(48):
+        for rr in (sw, sw * 0.66, sw * 0.33):
+            dx, dy = int(round(rr * math.cos(k * math.pi / 24))), int(round(rr * math.sin(k * math.pi / 24)))
+            o = ImageChops.lighter(o, ImageChops.offset(m, dx, dy))
+    sh = ImageChops.offset(o, 0, 6).point(lambda v: v * 0.45)
+    comp = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    comp.paste((0, 0, 0, 255), (0, 0), sh.point(lambda v: int(v)))
+    comp.paste((0, 0, 0, 255), (0, 0), o)
+    comp.alpha_composite(fillim)
     base = im.convert("RGBA")
-    base.alpha_composite(comp, (int((W - sum(w2) / SS) / 2 - pad / SS), int(y - pad / SS)))
+    base.alpha_composite(comp, (int(W / 2 - w / 2), int(y - pad + t * 0)))
     return base.convert("RGB")
 
 

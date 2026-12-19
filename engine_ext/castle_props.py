@@ -50,8 +50,9 @@ def quill(k, s=1.0, ink=True):
         t = i / 13
         y = -0.1 * s + t * 1.7 * s
         w = (0.1 + 0.32 * math.sin(math.pi * min(1, t * 1.1))) * s
-        k.box((w, 0.13 * s, 0.03 * s), (w / 2 + 0.03 * s, y, 0), "#f4f1ea", rot=(0, 0, -18), rough=0.8, bevel=0.0)
-        k.box((w * 0.8, 0.13 * s, 0.03 * s), (-w * 0.4 - 0.03 * s, y, 0), "#ece8e0", rot=(0, 0, 18), rough=0.8, bevel=0.0)
+        th = (0.03 if i % 2 == 0 else 0.05) * s          # 이웃 깃털 조각 앞뒷면이 같은 평면에 겹쳐 반짝이지 않게 (11편)
+        k.box((w, 0.13 * s, th), (w / 2 + 0.03 * s, y, 0), "#f4f1ea", rot=(0, 0, -18), rough=0.8, bevel=0.0)
+        k.box((w * 0.8, 0.13 * s, th - 0.005 * s), (-w * 0.4 - 0.03 * s, y, 0), "#ece8e0", rot=(0, 0, 18), rough=0.8, bevel=0.0)
     k.cyl(0.06 * s, 0.4 * s, (0, -0.75 * s, 0), GOLD, rot=(90, 0, 0), r2=0.01 * s, rough=0.3)
     if ink:
         k.sphere(0.035 * s, (0, -0.96 * s, 0), "#1a1430", rough=0.2)
@@ -253,7 +254,7 @@ for _p in ("pt_keeper", "pt_old0", "pt_old1", "pt_old2", "pt_old3"):
 SIZES = {n: dict(size=(16.0, 1.0, 11.0)) for n in BUILDERS if n.startswith("castle_map")}
 SIZES.update({
     "quill": dict(size=(0.4, 1.6, 0.1), hand=True, grip=(0.0, 0.0, -1.0), hold_rot=(-90.0, 0.0, 0.0)),
-    "candle_h": dict(size=(0.7, 0.7, 1.6), hand=True, grip=(0.0, 0.0, -1.0), hold_rot=(0.0, 0.0, 0.0)),
+    "candle_h": dict(size=(0.7, 0.7, 1.6), hand=True, grip=(0.0, 0.0, -1.05), hold_rot=(0.0, 0.0, 0.0)),
     "quill_big": dict(size=(1.2, 4.6, 0.3)), "cs_slab": dict(size=(12.4, 1.6, 12.4)), "floor_tile": dict(size=(2.0, 2.0, 0.7)),
     "home_door": dict(size=(4.6, 1.0, 7.0)), "home_door_b": dict(size=(4.6, 1.0, 7.0)),
     "home_door_closed": dict(size=(4.6, 1.0, 7.0)), "clock_hand_h": dict(size=(0.6, 0.3, 5.0)),
@@ -270,14 +271,14 @@ for _n in BUILDERS:
 
 def clock_hands(k, hh=11, mm=59):
     """시계 바늘 한 쌍 (판 앞, 세운 평면 x-z, 가운데 root). y 축 회전은 path 로 못 해서 시각별로 따로 만든다."""
-    def hand(L, w, ang, col="#1e1a16"):
+    def hand(L, w, ang, col="#1e1a16", y=0.15, th=0.25):
         a = math.radians(ang)
         cx, cz = math.sin(a) * (L / 2 - 0.5), math.cos(a) * (L / 2 - 0.5)
-        k.box((w, 0.25, L), (cx, 0.15, cz), col, rot=(0, ang, 0), rough=0.4)
+        k.box((w, th, L), (cx, y, cz), col, rot=(0, ang, 0), rough=0.4)
         tx, tz = math.sin(a) * (L - 0.6), math.cos(a) * (L - 0.6)
-        k.box((w * 2.2, 0.25, w * 2.2), (tx, 0.15, tz), col, rot=(0, ang + 45, 0), rough=0.4)
-    hand(7.6, 0.38, mm * 6.0)
-    hand(5.0, 0.6, (hh % 12) * 30.0 + mm * 0.5)
+        k.box((w * 2.2, th - 0.04, w * 2.2), (tx, y, tz), col, rot=(0, ang + 45, 0), rough=0.4)
+    hand(7.6, 0.38, mm * 6.0, y=0.24, th=0.2)        # 분침은 시침보다 앞 (12시에 겹쳐도 면이 같은 평면에 안 놓임, 11편)
+    hand(5.0, 0.6, (hh % 12) * 30.0 + mm * 0.5, y=0.08, th=0.22)
     k.cyl(0.7, 0.5, (0, 0.3, 0), GOLD, rot=(90, 0, 0), rough=0.3)
 
 

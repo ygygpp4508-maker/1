@@ -27,9 +27,9 @@ def door(B, x, y, carved_key=False):
 def build(rng, lk):
     plane("csc_floor", X0 - 30, Y0 - 30, X1 + 30, Y1 + 30, 0.0, CK.floor_tiles())
     C = Batch("csc_carpet")
-    C.box((0, 0, 0.03), (X1 - X0, 4.0, 0.06), CK.carpet())
+    C.box((0, 0, 0.008), (X1 - X0, 4.0, 0.016), CK.carpet())   # 얇게 (11편 겹침 수정)
     for sy in (-1, 1):
-        C.box((0, sy * 2.15, 0.04), (X1 - X0, 0.3, 0.07), mat("cs_gold_t", "#b8964a", 0.4))
+        C.box((0, sy * 2.15, 0.011), (X1 - X0, 0.3, 0.022), mat("cs_gold_t", "#b8964a", 0.4))
     C.build(shadows=False)
     wall = CK.wall_brick()
     lp = []

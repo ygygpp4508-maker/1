@@ -181,8 +181,8 @@ def arch_window(B, x, y, z, w, h, yaw, glow="#9fb4ff", strength=1.2):
     B.box(P(0, 0, 0), (w, 0.2, h), g, yaw)
     B.cone(P(0, 0, h / 2), w / 2, 0.0, w * 0.6, g, sides=12, rot=math.radians(yaw))
     for bx in (-w / 3, 0.0, w / 3):                                                     # 쇠창살 (갇힌 성)
-        B.box(P(bx, 0.12, 0), (0.15, 0.1, h), M("cs_iron", IRON, 0.5), yaw)
-    B.box(P(0, 0.12, h * 0.1), (w, 0.1, 0.15), M("cs_iron", IRON, 0.5), yaw)
+        B.box(P(bx, 0.12, 0), (0.15, 0.1, h - 0.03), M("cs_iron", IRON, 0.5), yaw)
+    B.box(P(0, 0.125, h * 0.1), (w - 0.03, 0.13, 0.15), M("cs_iron", IRON, 0.5), yaw)   # 세로 창살과 면이 겹치지 않게
     B.box(P(-w / 2 - 0.3, 0.1, 0), (0.6, 0.5, h + 0.6), st, yaw)
     B.box(P(w / 2 + 0.3, 0.1, 0), (0.6, 0.5, h + 0.6), st, yaw)
     B.box(P(0, 0.1, -h / 2 - 0.3), (w + 1.2, 0.7, 0.4), st, yaw)

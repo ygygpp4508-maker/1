@@ -12,9 +12,9 @@ X0, X1, Y0, Y1, H = -18.0, 18.0, -13.0, 14.0, 24.0
 def build(rng, lk):
     plane("csh_floor", X0 - 40, Y0 - 40, X1 + 40, Y1 + 40, 0.0, CK.floor_tiles())
     C = Batch("csh_carpet")
-    C.box((0, 0.5, 0.03), (5.2, Y1 - Y0 - 1, 0.06), CK.carpet())
+    C.box((0, 0.5, 0.008), (5.2, Y1 - Y0 - 1, 0.016), CK.carpet())   # 얇게: 발이 파묻히지 않게 (11편 겹침 수정)
     for sx in (-1, 1):
-        C.box((sx * 2.75, 0.5, 0.04), (0.3, Y1 - Y0 - 1, 0.07), mat("cs_gold_t", "#b8964a", 0.4))
+        C.box((sx * 2.75, 0.5, 0.011), (0.3, Y1 - Y0 - 1, 0.022), mat("cs_gold_t", "#b8964a", 0.4))
     C.build(shadows=False)
     wall = CK.wall_brick()
     lp = []

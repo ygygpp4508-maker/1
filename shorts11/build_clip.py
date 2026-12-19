@@ -80,8 +80,45 @@ def P(prop, x, y, z=0.0, **kw):
     return d
 
 
-def B(set_, place, do=(), shots=(), sfx=(), props=(), look=None, fx=(), turkeys=()):
-    b = dict(set=set_, place=dict(place), do=list(do), shots=list(shots), sfx=[list(s) for s in sfx],
+def _space(place, close=()):
+    """겹침 방지 (11편 4차): 서 있는 몸을 타원(팔 포함 좌우 2.1, 앞뒤 0.8)으로 보고 서로 파고들지 않게 밀어 벌린다.
+    close 에 든 (a, b) 짝은 손을 맞잡는 장면 등이라 건드리지 않는다."""
+    import math
+    P = {k: list(v) for k, v in place.items()}
+    keys = [k for k, v in P.items() if len(v) >= 3 and (len(v) < 4 or abs(v[3]) < 0.05)]
+    skip = {frozenset(c) for c in close}
+
+    def h(k, ux, uy):
+        f = math.radians(P[k][2])
+        lx, ly = ux * math.cos(f) + uy * math.sin(f), -ux * math.sin(f) + uy * math.cos(f)
+        return math.hypot(2.1 * lx, 0.8 * ly)
+    for _ in range(60):
+        moved = False
+        for i, a in enumerate(keys):
+            for b in keys[i + 1:]:
+                if frozenset((a, b)) in skip:
+                    continue
+                dx, dy = P[b][0] - P[a][0], P[b][1] - P[a][1]
+                d = math.hypot(dx, dy)
+                ux, uy = (dx / d, dy / d) if d > 1e-6 else (1.0, 0.0)
+                need = h(a, ux, uy) + h(b, ux, uy) + 0.2
+                if d < need - 1e-3:
+                    s = (need - d) / 2 + 0.01
+                    P[a][0] -= ux * s; P[a][1] -= uy * s
+                    P[b][0] += ux * s; P[b][1] += uy * s
+                    moved = True
+        if not moved:
+            break
+    return {k: [round(x, 3) if isinstance(x, float) else x for x in v] for k, v in P.items()}
+
+
+def B(set_, place, do=(), shots=(), sfx=(), props=(), look=None, fx=(), turkeys=(), close=()):
+    sp = _space(place, close)
+    for d in do:                       # 자리를 벌린 만큼 걷기 목적지도 같이 옮긴다 (나란히 걷다 부딪히지 않게)
+        if isinstance(d, dict) and d.get("do") == "walk" and d.get("who") in sp and d["who"] in place:
+            o, n = place[d["who"]], sp[d["who"]]
+            d["to"] = [round(d["to"][0] + n[0] - o[0], 3), round(d["to"][1] + n[1] - o[1], 3)]
+    b = dict(set=set_, place=sp, do=list(do), shots=list(shots), sfx=[list(s) for s in sfx],
              fx=[list(f) for f in fx], life=[0, 0], props=list(props))
     if look:
         b["look"] = look
@@ -227,10 +264,10 @@ BEATS = [
              sh("w3", "prop:corf", 0.7, "chest", -20, world_az=True, el=8, move="pull", amount=0.2)],
       sfx=[["s_rumble", 0.0, 0.7], ["s_rumble", "w3", 0.7], ["metal_heavy", "w5", 0.5]]),
     # 2 우리 다섯은 눈을 떠 보니 이 성 안에 있었다: 카펫 위 쓰러져 있던 다섯이 하나씩 일어남
-    B(HALL, {"harin": [0, 2, 0], "dogyeom": [-4, 0, 0], "junho": [4, 0.5, 0], "somi": [-2, 5, 0], "taeo": [3, 5, 0]},
+    B(HALL, {"harin": [0, 2, 0], "dogyeom": [-5.5, -0.5, 0], "junho": [5.5, 0.5, 0], "somi": [-3.5, 7.0, 0], "taeo": [4.0, 7.0, 0]},
       look="cs_hall",
-      do=[lie("harin", 0, 2, 20, 0, None), lie("dogyeom", -4, 0, -30, 0, None), lie("junho", 4, 0.5, 50, 0, None),
-          lie("somi", -2.5, 5.5, 160, 0, None), lie("taeo", 3.5, 5.5, -120, 0, None),
+      do=[lie("harin", 0, 2, 20, 0, None), lie("dogyeom", -5.5, -0.5, -30, 0, None, z=0.15), lie("junho", 5.5, 0.5, 50, 0, None, z=0.15),
+          lie("somi", -3.5, 7.0, 160, 0, None, z=0.15), lie("taeo", 4.0, 7.0, -120, 0, None),
           dict(who="harin", do="get_up", at="w1"), fc("harin", "kg_stunned", "w1"),
           dict(who="dogyeom", do="get_up", at="w2"), fc("dogyeom", "worried", "w2"),
           dict(who="junho", do="get_up", at="w3"), fc("junho", "shock", "w3")],
@@ -247,16 +284,16 @@ BEATS = [
              sh("w3", "somi", "medium", "chest", 10, el=4, follow=True)],
       sfx=[["whoosh", 0.0, 0.3]]),
     # 4 여기 어디야? 문은 어디 있어?: 도겸이 거대한 성문을 두드리며
-    B(HALL, {"dogyeom": [-15.6, -1.0, 90], "junho": [-11, 2.5, 60]},
+    B(HALL, {"dogyeom": [-14.6, -1.0, 90], "junho": [-10.0, 4.5, 60]},
       do=[fc("dogyeom", "angry"), pose("dogyeom", PUSH, 0, keep=True), fc("junho", "worried")],
-      shots=[sh(0, "dogyeom", "medium", "chest", -100, el=4, move="push", amount=0.2)],
+      shots=[sh(0, "dogyeom", "medium", "chest", -120, el=4, move="push", amount=0.2)],
       sfx=[["wood_knock", 0.1, 0.6], ["wood_knock", 0.5, 0.6], ["wood_knock", "w2", 0.6]]),
     # 5 성문은 아무리 밀어도 꿈쩍도 하지 않았다: 둘이 같이 밀어도 그대로
-    B(HALL, {"dogyeom": [-15.6, -2.4, 90], "junho": [-15.6, 0.2, 90], "harin": [-11.5, 3.0, 70]},
+    B(HALL, {"dogyeom": [-14.6, -3.4, 90], "junho": [-14.6, 1.2, 90], "harin": [-10.5, 3.8, 70]},
       do=[fc("dogyeom", "kg_grit"), fc("junho", "pain"), pose("dogyeom", PUSH, 0, keep=True), pose("junho", PUSH, 0.1, keep=True),
           fc("harin", "worried"), fc("dogyeom", "sad", "w3")],
       props=[mk("gate", -17.4, -1.0, 0, 9, 13)],
-      shots=[sh(0, "prop:gate", 0.8, "ground", 70, world_az=True, el=-6), sh("w2", ["dogyeom", "junho"], "medium", "chest", -100, el=4)],
+      shots=[sh(0, "prop:gate", 0.8, "ground", 70, world_az=True, el=-6), sh("w2", ["dogyeom", "junho"], "medium", "chest", -120, el=4)],
       sfx=[["wood_knock", "w1", 0.5]]),
     # 6 대신 큰 홀 벽에 커다란 지도가 걸려 있었다: 아이들이 돌아서 지도를 올려다봄 (카메라 위로)
     B(HALL, kids_line(3.5, -5.0, 2.5, 0), look="cs_hall",
@@ -277,10 +314,10 @@ BEATS = [
       props=[themap("a")],
       shots=[sh(0, "junho", "medium", "chest", -45, world_az=True, el=4, move="push", amount=0.15)]),
     # 9 그날 밤 열쇠 그림이 있는 방을 찾아갔다: 촛대를 들고 복도를 걷는 다섯
-    B(COR, {"dogyeom": [-14, 0.5, -90], "harin": [-16, -1.2, -90], "junho": [-17.5, 1.4, -90], "somi": [-19, -0.6, -90],
-            "taeo": [-20.5, 0.8, -90]}, look="cs_hall",
-      do=[hold("dogyeom", "candle_h"), hold("harin", "candle_h"), walk("dogyeom", -2.5, 0.5, 0), walk("harin", -4.5, -1.2, 0),
-          walk("junho", -6.0, 1.4, 0), walk("somi", -7.5, -0.6, 0), walk("taeo", -9.0, 0.8, 0), fc("taeo", "kg_fear"),
+    B(COR, {"dogyeom": [-14, 1.6, -90], "harin": [-17, -1.6, -90], "junho": [-20, 1.6, -90], "somi": [-23, -1.6, -90],
+            "taeo": [-26, 1.6, -90]}, look="cs_hall",
+      do=[hold("dogyeom", "candle_h"), hold("harin", "candle_h"), walk("dogyeom", -2.5, 1.6, 0), walk("harin", -5.5, -1.6, 0),
+          walk("junho", -8.5, 1.6, 0), walk("somi", -11.5, -1.6, 0), walk("taeo", -14.5, 1.6, 0), fc("taeo", "kg_fear"),
           fc("somi", "worried"), fc("dogyeom", "kg_determined")],
       shots=[sh(0, ["dogyeom", "harin"], "medium", "chest", -55, follow=True, el=4),
              sh("w4", ["dogyeom", "harin", "junho", "somi", "taeo"], "wide", "chest", 30, follow=True)],
@@ -301,20 +338,22 @@ BEATS = [
       shots=[sh(0, "prop:taeoh", 0.7, "chest", 0, world_az=True, el=20)],
       sfx=[["s_collapse", 0.2, 0.3]]),
     # 12 도겸이가 간신히 태오 손을 잡아 끌어올렸다
-    B(TRAP, {"taeo": [0.0, -0.7, 0], "dogyeom": [0.0, 1.5, 180], "harin": [2.4, 3.0, 200]},
-      do=[pose("taeo", dict(HANG, **{"root.z": -4.0}), 0, keep=True), pose("dogyeom", REACH_DOWN, 0, keep=True),
+    B(TRAP, {"taeo": [0.0, -0.9, 0], "dogyeom": [0.0, 0.9, 180], "harin": [4.4, 4.4, 210]}, close=[("taeo", "dogyeom")],
+      do=[PD("taeo", dict(HANG, **{"root.z": -3.4}), -0.3, 0.02), PD("dogyeom", REACH_DOWN, -0.3, 0.02),
           fc("dogyeom", "kg_grit"), fc("taeo", "terror"),
-          # 끌어올리기 (11편 수정: 한 번에 튀어나오던 pop 대신 천천히 세 단계로): 팔 잡고 올라옴 -> 배를 걸침 -> 무릎 꿇고 앉음
-          dict(PD("taeo", {"arms.swing": (160, 160), "root.z": -2.2, "head.nod": -12}, "w3", 0.6)),
-          dict(PD("dogyeom", {"torso.pitch": 18, "rarm.swing": 75, "larm.swing": 65, "head.nod": 8}, "w3", 0.6)),
-          dict(PD("taeo", {"arms.swing": (70, 70), "torso.pitch": 40, "root.z": -0.5, "root.y": -0.1, "head.nod": 0}, "w3+0.65", 0.5)),
-          dict(PD("dogyeom", {"torso.pitch": -8, "rarm.swing": 40, "larm.swing": 35, "head.nod": 0, "root.y": 2.1}, "w3+0.65", 0.5)),
-          dict(PD("taeo", {"arms.swing": (25, 25), "torso.pitch": 8, "root.z": -1.3, "root.y": 0.6, "lleg.swing": 90,
-                           "rleg.swing": 90}, "w3+1.2", 0.45)),
-          dict(PD("dogyeom", {"torso.pitch": 0, "rarm.swing": 0, "larm.swing": 0, "rarm.raise": 0}, "w3+1.2", 0.45)),
+          # 끌어올리기 (11편 4차 수정): 두 몸은 따로 움직이고 손끝만 맞닿는다. 겹침 검사(overlap_check)로 프레임마다 확인
+          # 1) 도겸이 상체를 세우며 뒤로 물러남 → 태오가 그만큼 올라옴 2) 태오 발이 바닥 턱보다 높아짐
+          # 3) 태오가 바닥 위로 한 걸음 옮겨 내려섬, 도겸은 손을 놓고 한 발 더 물러남
+          PD("taeo", {"root.z": -2.2, "head.nod": -12}, "w3", 0.7),
+          PD("dogyeom", {"torso.pitch": 30, "head.nod": 12, "root.y": 1.6}, "w3", 0.7),
+          PD("taeo", {"arms.swing": (140, 140), "root.z": 0.6, "head.nod": -4}, "w3+0.75", 0.6),
+          PD("dogyeom", {"torso.pitch": 6, "rarm.swing": 80, "larm.swing": 80, "head.nod": 0, "root.y": 2.6}, "w3+0.75", 0.6),
+          PD("taeo", {"arms.swing": (30, 30), "root.z": 0.0, "root.y": 0.8, "head.nod": 0}, "w3+1.4", 0.5),
+          PD("dogyeom", {"rarm.swing": 10, "larm.swing": 10, "rarm.raise": 0, "root.y": 3.6}, "w3+1.4", 0.5),
+          PD("taeo", {"arms.swing": (12, 12), "arms.raise": (0, 0), "torso.pitch": 12, "head.nod": 14}, "w3+2.0", 0.4),   # 안도: 팔 내리고 숨 고르기
           fc("taeo", "cry", "w3"), fc("dogyeom", "kg_tearsmile", "w4"), fc("harin", "worried")],
-      shots=[sh(0, ["dogyeom", "taeo"], "medium", "chest", 70, el=6), sh("w3", ["dogyeom", "taeo"], "medium", "chest", 75, el=12)],
-      sfx=[["cloth_1", "w3", 0.5], ["cloth_1", "w3+0.7", 0.4], ["bodyfall_1", "w3+1.3", 0.35]]),
+      shots=[sh(0, ["dogyeom", "taeo"], "medium", "chest", 70, el=26), sh("w3", ["dogyeom", "taeo"], "medium", "chest", 75, el=12)],
+      sfx=[["cloth_1", "w3", 0.5], ["cloth_1", "w3+0.75", 0.4], ["bodyfall_1", "w3+1.5", 0.3]]),
     # 13 그리고 자정. 종이 울렸다: 시계탑 큰 종이 흔들림, 바늘이 12시
     B(CLOCK, {}, look="cs_clock",
       props=[P("clock_hands_1200", 0, -13.2, 16.0, name="hands"),
@@ -326,14 +365,14 @@ BEATS = [
              sh("w2", "prop:bellf", 0.55, "ground", 160, world_az=True, el=-15, move="push", amount=0.2)],
       sfx=[["s_bell", "w2", 0.9], ["s_bell", "w2+1.6", 0.5]]),
     # 14 벽이 움직이는 소리가 밤새 성 전체를 울렸다: 홀 구석에 웅크린 아이들, 뒤로 벽판이 지나감
-    B(HALL, {"harin": [8.0, 5.0, -20], "somi": [9.6, 5.8, -30], "taeo": [6.5, 6.0, -10], "junho": [8.8, 3.4, -30],
-             "dogyeom": [10.8, 4.0, -40]}, look="cs_midnight",
-      do=[dict(who=k, do="sit", on="floor", at=0) for k in ("harin", "somi", "taeo")] +
-         [pose(k, HUDDLE, 0, keep=True) for k in ("junho", "dogyeom")] +
+    B(HALL, {"harin": [6.2, 2.2, -15], "somi": [9.2, 2.6, -25], "taeo": [5.4, 5.6, -10], "junho": [8.6, 6.0, -30],
+             "dogyeom": [12.0, 2.2, -40]}, look="cs_midnight",
+      do=[dict(who=k, do="sit", on="floor", at=0) for k in ("junho", "taeo")] +
+         [pose(k, HUDDLE, 0, keep=True) for k in ("harin", "somi", "dogyeom")] +
          [fc("somi", "cry"), fc("taeo", "kg_fear"), fc("harin", "worried"), fc("junho", "worried"), fc("dogyeom", "kg_worry")],
       props=[slab(-14.0, -4.0, 2.0, -4.0, 0.0, "w4", 90, "wall3")],
       shots=[sh(0, ["harin", "somi", "taeo", "junho", "dogyeom"], "wide", "chest", -30, el=8),
-             sh("w3", "somi", "close", "chest", -20)],
+             sh("w3", "somi", "close", "chest", 5, el=10)],
       sfx=[["s_rumble", 0.0, 0.6], ["s_rumble", "w3", 0.5]]),
     # 15 아침이 되자 지도가 바뀌어 있었다
     B(HALL, kids_line(3.0, -5.0, 2.5, 0), look="cs_morning",
@@ -349,9 +388,9 @@ BEATS = [
              sh("w4", "prop:keyb", 0.8, "chest", 0, world_az=True, move="push", amount=0.2)],
       sfx=[["ui_pop", "w4", 0.4]]),
     # 17 규칙은 이거였다. 지도에 그림이 나타난 방으로 다음 날 길이 열린다: 복도 벽판이 열리며 새 길
-    B(COR, {"harin": [-6, 1.0, -90], "junho": [-8, -0.6, -90], "somi": [-9.5, 1.2, -90]}, look="cs_morning",
-      do=[fc("harin", "shock", "w4"), fc("junho", "joy", "w4"), fc("somi", "joy", "w4"), walk("harin", 2.0, 1.0, "w5"),
-          walk("junho", 0.0, -0.6, "w5"), walk("somi", -1.5, 1.2, "w5")],
+    B(COR, {"harin": [-6, 1.6, -90], "junho": [-9, -1.6, -90], "somi": [-12, 1.6, -90]}, look="cs_morning",
+      do=[fc("harin", "shock", "w4"), fc("junho", "joy", "w4"), fc("somi", "joy", "w4"), walk("harin", 2.0, 1.6, "w5"),
+          walk("junho", -1.0, -1.6, "w5"), walk("somi", -4.0, 1.6, "w5")],
       props=[slab(0.0, 0.0, 0.0, -13.0, "w3", "w5", 90, "wall4")],
       shots=[sh(0, ["harin", "junho", "somi"], "wide", "chest", 160, el=8), sh("w5", "harin", "medium", "chest", -35, el=4, follow=True)],
       sfx=[["s_rumble", "w3", 0.6], ["s_chime", "w5", 0.4]]),
@@ -377,8 +416,8 @@ BEATS = [
                                                                                      world_az=True, move="push", amount=0.2)],
       sfx=[["wood_knock", "w4", 0.3]]),
     # 21 셋째 날 촛불 그림을 따라간 복도엔 움직이는 초상화들
-    B(COR, {"harin": [-10, 1.5, -90], "taeo": [-12, 0.2, -90]}, look="cs_hall",
-      do=[hold("harin", "candle_h"), walk("harin", 3.0, 1.5, 0), walk("taeo", 1.0, 0.2, 0), fc("taeo", "kg_fear"),
+    B(COR, {"harin": [-10, 1.5, -90], "taeo": [-13, -1.5, -90]}, look="cs_hall",
+      do=[hold("harin", "candle_h"), walk("harin", 3.0, 1.5, 0), walk("taeo", 0.0, -1.5, 0), fc("taeo", "kg_fear"),
           fc("harin", "sus"), fc("harin", "shock", "w6"), fc("taeo", "terror", "w6")],
       props=portraits("w5") + [pf("old1", -6.0)],
       shots=[sh(0, ["harin", "taeo"], "medium", "chest", -40, follow=True), sh("w5", "prop:pfold1", 0.32, "chest", 0,
@@ -396,7 +435,7 @@ BEATS = [
       props=portraits(),
       shots=[sh(0, ["taeo", "harin"], "medium", "chest", 15, el=2, move="push", amount=0.15)]),
     # 24 그날 밤 처음으로 그것을 봤다: 기둥 뒤에서 몰래 보는 아이들
-    B(HALL, {"harin": [10.4, 1.2, 110], "junho": [10.9, 2.8, 115], "dogyeom": [11.4, 4.4, 120]}, look="cs_midnight",
+    B(HALL, {"harin": [10.2, 0.2, 110], "junho": [10.6, 2.9, 115], "dogyeom": [10.6, 5.4, 120]}, look="cs_midnight",
       do=[fc("harin", "terror"), fc("junho", "shock"), fc("dogyeom", "kg_stunned"), pose("harin", {"head.nod": -10, "torso.roll": -8}, 0, keep=True)],
       props=[themap("b", glow=True)],
       shots=[sh(0, ["harin", "junho"], "medium", "chest", 20, world_az=True, el=2, move="push", amount=0.2)],
@@ -443,7 +482,7 @@ BEATS = [
       shots=[sh(0, "prop:doorf", 1.0, "chest", 0, world_az=True, el=2, move="push", amount=0.3)],
       sfx=[["door_open_1", "w1", 0.5], ["s_chime", "w2", 0.35]]),
     # 32 우리 집이야! 저거 우리 집 대문이야!
-    B(HALL, {"taeo": [8.6, -7.2, -20], "harin": [6.0, -5.5, -40]}, look="cs_morning",
+    B(HALL, {"taeo": [8.6, -7.2, -20], "harin": [4.0, -4.4, -40]}, look="cs_morning",
       do=[fc("taeo", "joy"), dict(who="taeo", do="jump", dx=0, dy=0, height=1.6, at="w0"), dict(who="taeo", do="point", xy=[10.5, -12.4], at="w2"),
           fc("harin", "happy")],
       props=[themap("c"), P("home_door", 10.5, -12.4, 0.0, name="door")],
@@ -451,7 +490,7 @@ BEATS = [
       sfx=[["boing", "w0", 0.4]]),
     # 33 태오가 문을 지나자 문은 조용히 닫히고 사라졌다
     B(HALL, {"taeo": [9.0, -6.0, 0], "harin": [5.0, -3.0, -60], "somi": [3.4, -1.4, -50]}, look="cs_morning",
-      do=[dict(who="taeo", do="wave", at=0), fc("taeo", "kg_tearsmile"), walk("taeo", 10.5, -11.4, "w1"),
+      do=[dict(who="taeo", do="wave", at=0), fc("taeo", "kg_tearsmile"), walk("taeo", 10.5, -10.8, "w1"),
           dict(who="taeo", do="hide", at="w3"), fc("harin", "teary"), fc("somi", "cry")],
       props=[themap("c"), P("home_door", 10.5, -12.4, 0.0, name="door", hide="w3"),
              P("home_door_closed", 10.5, -12.4, 0.0, name="doorc", show="w3", hide="w5")],
@@ -470,8 +509,8 @@ BEATS = [
              sh("w4", "prop:hallf", 1.0, "high", 15, world_az=True, el=30, move="pull", amount=0.2)],
       sfx=[["s_chime", 0.3, 0.35]]),
     # 36 소미, 준호, 도겸이. 하룻밤에 한 명씩 문이 생겼다
-    B(HALL, {"somi": [9.6, -9.0, 0], "junho": [-9.6, -9.0, 0], "dogyeom": [10.0, -9.2, 0], "harin": [0.0, -2.0, 180]},
-      look="cs_morning",
+    B(HALL, {"somi": [9.0, -8.6, 0], "junho": [-9.6, -9.0, 0], "dogyeom": [9.0, -8.6, 0], "harin": [0.0, -2.0, 180]},
+      look="cs_morning", close=[("somi", "dogyeom")],
       do=[fc("somi", "joy"), dict(who="somi", do="wave", at=0), fc("junho", "happy"), dict(who="junho", do="wave", at="w1"),
           fc("dogyeom", "kg_tearsmile"), dict(who="dogyeom", do="wave", at="w2"),
           dict(who="dogyeom", do="hide", at=0), dict(who="dogyeom", do="show", at="w2"), dict(who="somi", do="hide", at="w2")],
@@ -502,7 +541,7 @@ BEATS = [
                                                          move="push", amount=0.2, **PFS)],
       sfx=[["s_magicdoor", "w1", 0.45]], fx=[spark("w1", -2.5, -4.5, 4.0, n=14, area=3.0)]),
     # 41 나는 깃펜을 들고 지도 맨 끝 칸에 작은 집 하나를 그려 줬다
-    B(HALL, {"harin": [cell(1, 3)[0], -10.4, 180], "boy": [cell(1, 3)[0] + 3.0, -8.4, 150]}, look="cs_midnight",
+    B(HALL, {"harin": [cell(1, 3)[0], -10.0, 180], "boy": [cell(1, 3)[0] + 3.0, -8.4, 150]}, look="cs_midnight",
       do=[hold("harin", "quill"), pose("harin", DRAW_UP, "w1", keep=True), fc("boy", "teary"), fc("harin", "kg_determined")],
       props=[themap("d", glow=True, hide="w5"), themap("e", glow=True, show="w5"), mapcell("house1", 1, 3, 3.6)],
       shots=[sh(0, ["harin", "boy"], "medium", "high", 35, world_az=True, el=18), sh("w5", "prop:house1", 0.8, "chest", 40, world_az=True, el=15)],
@@ -515,7 +554,7 @@ BEATS = [
       shots=[sh(0, ["harin", "boy", "prop:door1", "prop:door2"], "wide", "chest", 0, world_az=True, el=8, move="push", amount=0.1)],
       sfx=[["s_magicdoor", "w2", 0.6]], fx=[spark("w2", -10.5, -12.0, 3.0, n=8, area=2.0), spark("w2", 10.5, -12.0, 3.0, n=8, area=2.0)]),
     # 43 같이 가자. 이번엔 네 차례야
-    B(HALL, {"harin": [0.0, 0.0, -60], "boy": [2.6, -0.6, 70]}, look="cs_midnight",
+    B(HALL, {"harin": [0.0, 0.0, -60], "boy": [4.0, -0.9, 70]}, look="cs_midnight",
       do=[fc("harin", "happy"), pose("harin", OFFER, 0, keep=True), fc("boy", "kg_tearsmile", "w2"),
           pose("boy", {"larm.swing": 70, "larm.raise": 10}, "w3", keep=True)],
       props=[themap("e", glow=True), P("home_door", -10.5, -12.4, 0.0, name="door1"), P("home_door_b", 10.5, -12.4, 0.0, name="door2")],

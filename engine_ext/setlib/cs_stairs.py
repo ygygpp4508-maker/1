@@ -22,7 +22,8 @@ def flight(B, z0, flip, x=0.0, steps=10, w=7.0, rise=0.9, run=1.3, y0=-1.5):
     for sx in (-1, 1):
         for i in range(steps):
             zz = z0 + flip * (rise * (i + 1) + 2.4)
-            B.box((x + sx * (w / 2 - 0.2), y0 - run * i - run / 2, zz), (0.22, run + 0.05, 0.2), iron)
+            ri = w / 2 - 0.2 - (0.05 if flip < 0 else 0.0)   # 위·아래 난간이 가운데서 만날 때 같은 평면에 겹치지 않게 (11편)
+            B.box((x + sx * ri, y0 - run * i - run / 2, zz), (0.22, run + 0.05, 0.2), iron)
 
 
 def build(rng, lk):

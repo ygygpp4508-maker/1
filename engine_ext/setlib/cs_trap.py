@@ -18,14 +18,14 @@ def build(rng, lk):
     P = Batch("cst_pit")                                            # 구덩이 벽 (아래로 갈수록 어둡게)
     sd = CK.stone_dark()
     deep = mat("cst_deep", "#0a0808", 1.0)
-    P.box((0, PY1 + 0.25, -9.0), (PX1 - PX0, 0.5, 18.0), sd)
-    P.box((0, PY0 - 0.25, -9.0), (PX1 - PX0, 0.5, 18.0), sd)
-    P.box((PX0 - 0.25, (PY0 + PY1) / 2, -9.0), (0.5, PY1 - PY0, 18.0), sd)
-    P.box((PX1 + 0.25, (PY0 + PY1) / 2, -9.0), (0.5, PY1 - PY0, 18.0), sd)
+    P.box((0, PY1 + 0.25, -9.01), (PX1 - PX0, 0.5, 18.0), sd)   # 윗면이 바닥과 같은 높이면 반짝임 → 살짝 아래 (11편)
+    P.box((0, PY0 - 0.25, -9.01), (PX1 - PX0, 0.5, 18.0), sd)
+    P.box((PX0 - 0.25, (PY0 + PY1) / 2, -9.01), (0.5, PY1 - PY0, 18.0), sd)
+    P.box((PX1 + 0.25, (PY0 + PY1) / 2, -9.01), (0.5, PY1 - PY0, 18.0), sd)
     P.box((0, (PY0 + PY1) / 2, -14.0), (PX1 - PX0, PY1 - PY0, 0.5), deep)
     for i in range(10):                                             # 구덩이 속 뾰족 돌
         P.cone((rng.uniform(PX0 + 1, PX1 - 1), rng.uniform(PY0 + 1, PY1 - 1), -13.8), 0.5, 0.0, 2.5, sd, sides=5)
-    P.box((0, PY1 + 0.05, -0.15), (PX1 - PX0 + 0.4, 0.2, 0.3), mat("cst_edge", "#4a4540", 0.9))
+    P.box((0, PY1 + 0.05, -0.14), (PX1 - PX0 + 0.4, 0.2, 0.3), mat("cst_edge", "#4a4540", 0.9))   # 턱 윗면은 바닥보다 0.01 위
     P.build()
     wall = CK.wall_brick()
     lp = []

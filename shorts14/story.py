@@ -26,7 +26,7 @@ LINES = [
     dict(spk="narr", tag="calm", tts="판 할아버지와 매일 밤 몰래 한 비행 연습. 벌써 오천 번이 넘었다.", cap="판 할아버지와 매일 밤 몰래 한 비행 연습. 벌써 5000번이 넘었다."),
     # 14~20 산소 위기
     dict(spk="narr", tag="pause dark", tts="남은 시간 여섯 시간. 정거장 불빛이 하나씩 꺼졌다."),
-    dict(spk="narr", tag="dark", tts="마 회장은 포인트를 더 모으려고, 남은 산소 탱크까지 전부 사들였다."),
+    dict(spk="narr", tag="dark", tts="마 회장은 남은 산소 탱크까지, 전부 사들였다."),
     dict(spk="narr", tag="tense", tts="아이들이 숨이 막혀, 하나둘 쓰러지기 시작했다."),
     dict(spk="noah", tag="shouting", tts="회장님, 산소 좀 나눠 주세요. 아이들이 숨을 못 쉬어요.", cap="회장님, 산소 좀 나눠 주세요! 아이들이 숨을 못 쉬어요!"),
     dict(spk="ma", tag="smug", tts="영 점짜리가 어디서 명령이야. 저리 꺼져.", cap="0점짜리가 어디서 명령이야. 저리 꺼져."),
@@ -36,7 +36,7 @@ LINES = [
     dict(spk="narr", tag="pause tense", tts="그리고, 탑승 시간이 되었다."),
     dict(spk="moa", tag="calm", tts="최종 포인트를 발표합니다. 일 위, 마 회장. 백이십만 점.", cap="최종 포인트를 발표합니다. 1위, 마 회장. 120만 점."),
     dict(spk="ma", tag="smug", tts="비켜라, 가난뱅이들. 지구는 내가 간다."),
-    dict(spk="narr", tag="pause", tts="그런데 회장이 셔틀 문에 손을 대자, 빨간 경고음이 울렸다."),
+    dict(spk="narr", tag="pause", tts="회장이 셔틀 문에 손을 대자, 경고음이 울렸다."),
     dict(spk="moa", tag="calm", tts="탑승 거부."),
     dict(spk="ma", tag="shouting", tts="뭐? 내가 일 등인데, 왜.", cap="뭐?! 내가 1등인데, 왜!"),
     dict(spk="moa", tag="calm", tts="방금 발표한 건, 가짜 포인트입니다."),

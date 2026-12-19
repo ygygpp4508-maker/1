@@ -14,6 +14,12 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import wizard_cast as WC  # noqa: E402
+import math  # noqa: E402
+
+import numpy as np  # noqa: E402
+
+import wz_hair as W_HAIR  # noqa: E402
+from ng_hair import _outward as _ng_outward  # noqa: E402,F401
 
 W = WC.W
 shade = WC.MC_shade
@@ -129,6 +135,122 @@ def _hair(style, seed=1):
 WC.wz_hair.hair = _hair
 
 
+# ---------------------------------------------------------------- 사부님 (할아버지): 백발 상투 + 흰 수염 (머릿결 가닥 메시)
+# 머리 좌표: 중심 0, 반지름 0.6, 앞 -z. 얼굴(표정 그림)은 머리 앞면 z=-0.6 에 붙는다 (1024px = y +0.6..-0.6).
+# 얼굴 그림 기준: 코끝 아래 y≈-0.155, 윗입술 위 y≈-0.225, 입 가운데 y≈-0.25, 벌린 입 아래 y≈-0.37, 입 폭 |x|≈0.12.
+# 그래서 콧수염은 코 아래~윗입술 위(y -0.14..-0.222)로만 지나가 입꼬리 바깥(|x|>0.15)에서 늘어지고,
+# 턱수염은 벌린 입보다 아래(y<-0.40)와 입꼬리 바깥에서 시작한다. 모든 수염 가닥은 얼굴 면에서 0.035 이상 떠 있다.
+FACE_Z = -0.6
+BEARD_GAP = 0.035
+BEARD_FROM = 0                                      # old_knot() 메시에서 수염 가닥이 시작하는 꼭짓점 번호
+MOUTH_BOX = (-0.15, 0.15, -0.395, -0.226)         # x0, x1, y0, y1: 이 사각형 앞은 수염이 가리면 안 됨 (--check)
+
+
+def _front_z(x, y, gap):
+    """얼굴 앞면(평평한 곳 |x|,|y| < 0.36)과 둥근 가장자리 위로 gap 만큼 띄운 z."""
+    p = W_HAIR.on_surface(np.array([x, y, -0.6]), gap)
+    return float(p[2])
+
+
+def _beard(H, rng):
+    on_surface = W_HAIR.on_surface
+    # 콧수염: 가운데(코 밑)에서 양옆으로, 윗입술 위를 지나 입꼬리 바깥에서 아래로 늘어짐
+    for sx in (-1, 1):
+        for k in range(16):
+            x0 = sx * rng.uniform(0.015, 0.07)
+            y0 = rng.uniform(-0.168, -0.178)
+            gap = BEARD_GAP + 0.012 + 0.03 * (k % 4) / 3.0 + rng.uniform(0, 0.006)
+            L = rng.uniform(0.8, 1.05)
+            pts = []
+            for s in np.linspace(0, 1, 22):
+                x = x0 + sx * (0.30 * L * min(1.0, s * 1.25))
+                y = y0 - 0.012 * s
+                if abs(x) > 0.15:                                   # 입꼬리 바깥에서 늘어짐
+                    y -= 0.32 * L * ((abs(x) - 0.15) / 0.2) ** 1.6
+                y -= 0.10 * max(0.0, s - 0.8) / 0.2 * L
+                pts.append(np.array([x, y, _front_z(x, y, gap)]))
+            H.add(pts, rng.uniform(0.045, 0.058), 0.035, lambda c: np.array([0, 0, -1.0]), taper=0.75)
+    # 턱수염: 벌린 입 아래와 양 볼 아래(입꼬리 바깥)에서 출발, 아래로 흘러 가슴 위에서 가운데로 모임 (뾰족한 수염)
+    for k in range(64):
+        u = (k + rng.uniform(0.1, 0.9)) / 64 * 2 - 1                # -1..1 턱 가로
+        x0 = u * 0.42
+        y0 = -0.43 + 0.24 * abs(u) ** 1.7                           # 가운데 -0.43, 바깥 -0.19 (볼 아래)
+        if abs(x0) < 0.21:
+            y0 = min(y0, -0.42)
+        gap = BEARD_GAP + 0.014 + 0.04 * (k % 5) / 4.0 + rng.uniform(0, 0.006)
+        L = rng.uniform(0.5, 0.66) * (1.0 - 0.3 * abs(u))
+        pts = []
+        z_lock = None
+        for s in np.linspace(0, 1, 30):
+            y = y0 - L * s
+            x = x0 * (1.0 - 0.55 * s ** 1.3) + 0.012 * math.sin(s * 7 + k)
+            if y > -0.36 or z_lock is None:
+                z = _front_z(x, max(y, -0.36), gap)
+                if y <= -0.36:
+                    z_lock = z
+            else:
+                z = z_lock - 0.03 * (s ** 2)                          # 턱 아래부터는 곧게 내려와 살짝 앞으로
+            pts.append(np.array([x, y, z]))
+        H.add(pts, rng.uniform(0.07, 0.1), 0.045, lambda c: np.array([0, 0, -1.0]), taper=0.8)
+
+
+def old_knot(seed=1):
+    """할아버지 백발: 이마선이 조금 올라간 뒤로 빗어 넘긴 머리를 정수리 뒤에서 작은 상투로 묶음 + 끈 + 짧게 늘어진 끝, 수염."""
+    from ng_hair import Hair
+    H = Hair(seed)
+    rng = H.rng
+    OFF = W_HAIR.OFF
+    H.cap(OFF * 0.8, front_line=0.42, back_low=-0.44, side_low=-0.04)
+    t = (0.0, 0.62, 0.16)
+    W_HAIR._gathered(H, rng, 110, t)
+    tn = np.array(t)
+    for k in range(16):                                         # 상투 (작고 단단한 뭉치)
+        a = 2 * math.pi * k / 16
+        c = [tn + np.array([math.cos(a + s * 5) * 0.14 * (1 - s * 0.5), 0.08 + s * 0.2 + math.sin(a + s * 5) * 0.025,
+                            math.sin(a + s * 5) * 0.14 * (1 - s * 0.5)]) for s in np.linspace(0, 1, 16)]
+        H.add(c, 0.11, 0.08, lambda c_: np.array([0, 1.0, 0]), taper=0.5)
+    W_HAIR._tie_band(H, tn + np.array([0, 0.1, 0]), 0.13, normal=(0, 1.0, 0.2))
+    for k in range(7):                                          # 상투 끝에서 뒤로 짧게 늘어진 머리
+        a = rng.uniform(-0.6, 0.6)
+        st = tn + np.array([math.sin(a) * 0.05, 0.3, 0.04])
+        c = [st + np.array([math.sin(a) * 0.08 * s, -0.05 * s - 0.25 * s * s, 0.12 * s + 0.1 * s * s]) for s in np.linspace(0, 1, 14)]
+        H.add(c, 0.07, 0.04, lambda c_: np.array([0, 0.4, 1.0]), taper=0.8)
+    for sx in (-1, 1):                                          # 귀 옆 잔머리
+        root = W_HAIR.on_surface(np.array([sx * 0.62, 0.38, -0.35]), OFF)
+        H.add(W_HAIR.simulate(root, (sx * 0.15, -1, 0.1), 0.4, OFF + 0.005, steps=18, gravity=2.2), 0.05, 0.02,
+              W_HAIR._outward, taper=0.8)
+    global BEARD_FROM
+    BEARD_FROM = len(H.V)
+    _beard(H, rng)
+    return H.mesh()
+
+
+def beard_check(g):
+    """수염/머리 가닥이 얼굴 면(둥근 원통 머리 표면)에 0.02 보다 붙었거나(반짝임) 입을 가리는지 검사. 문제 목록 반환."""
+    bad = []
+    x0, x1, y0, y1 = MOUTH_BOX
+    for i, (x, y, z) in enumerate(g["verts"]):
+        if i < BEARD_FROM:
+            continue                                         # 머리 두피 껍질 가장자리는 다른 인물과 같은 방식
+        if z < -0.2 and y < 0.36 and W_HAIR.N.sdf_head(np.array([x, y, z])) < 0.02:
+            bad.append(("face_gap", i, (x, y, z)))
+        if x0 < x < x1 and y0 < y < y1 and z < -0.5:
+            bad.append(("mouth", i, (x, y, z)))
+    return bad
+
+
+_orig_hair2 = WC.wz_hair.hair
+
+
+def _hair2(style, seed=1):
+    if style == "old_knot":
+        return old_knot(seed)
+    return _orig_hair2(style, seed)
+
+
+WC.wz_hair.hair = _hair2
+
+
 NINJA_CAST = {
     # 한결 17살 (주인공 유망주): 짙은 남청 상의 + 하늘색 여밈, 바람에 날리는 긴 하늘색 목도리, 흐트러진 흑발
     "nj_hangyeol": N("#F2CBA6", "#1E2C4A", "#7EC8F0", ("shaggy_eye", "#1a1410"), 131, height=1.0, inner="#E8ECF2",
@@ -139,9 +261,9 @@ NINJA_CAST = {
     # 태강 18살 (라이벌): 검붉은 상의 + 검정 여밈, 넘긴 머리, 큰 키
     "nj_taegang": N("#E6B892", "#6A1E22", "#1E1A1A", ("swept_back", "#1e1612"), 133, height=1.06, inner="#2A2222",
                     sash="#1E1A1A", scarf_col=None, shoes="#1a1616", wrap="#C8BCAA", guard="#2A1A1A"),
-    # 여울 사부 (할머니 스승): 회백 긴 겉옷 + 쪽빛 테두리, 흰머리 올림머리
-    "nj_master": N("#E2B894", "#B8B4AA", "#2E4468", ("top_bun", "#d8d4cc"), 134, height=0.94, inner="#E8E2D4",
-                   sash="#2E4468", scarf_col=None, shoes="#2a2420", wrap="#B8B4AA", guard="#2E4468", back=False,
+    # 여울 사부 (할아버지 스승, 코르소: 남자로): 먹회색 긴 겉옷 + 황토 테두리, 백발을 정수리에 묶은 상투 + 흰 수염
+    "nj_master": N("#E0B48E", "#3A3C44", "#B98A48", ("old_knot", "#E8E6E0"), 134, height=0.96, inner="#E4DCCA",
+                   sash="#B98A48", scarf_col=None, shoes="#2a2420", wrap="#8E8A80", guard="#2A2C32", back=False,
                    long_coat=True),
 }
 # 시험관 셋 (상급 닌자): 같은 쪽빛 제복, 머리 모양만 다르게
@@ -249,6 +371,11 @@ if __name__ == "__main__":
             for b in check_gaps(s):
                 nbad += 1
                 print(n, b)
+        for n, s in NINJA_CAST.items():                       # 머릿결 수염: 얼굴 면 간격 + 입 가림
+            if s.get("ng_hair", ("",))[0] == "old_knot":
+                for b in beard_check(old_knot(s["seed"])):
+                    nbad += 1
+                    print(n, b)
         print("check:", len(NINJA_CAST), "cast,", nbad, "close faces")
         sys.exit(1 if nbad else 0)
     for n in (sys.argv[2:] or list(NINJA_CAST)):

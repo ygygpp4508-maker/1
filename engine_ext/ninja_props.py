@@ -298,7 +298,7 @@ _RIM = {}
 def _rim(k, ob, base, rim=VIOLET, strength=0.3, rough=0.95):
     """어두운 밤에도 실루엣이 읽히게: 가장자리(비스듬히 보이는 면)만 옅은 보라빛으로 빛나는 재질로 바꾼다."""
     import bpy
-    key = (base, rim, strength)
+    key = (base, rim, strength, rough)
     if key not in _RIM:
         m = bpy.data.materials.new("nj_rim_%s" % base.strip("#"))
         m.use_nodes = True
@@ -352,115 +352,466 @@ def _claw(k, base, d, side, spread, L=1.2, r0=0.16, col=INK, fingers=4, rim=0.0)
     return obs
 
 
+# ---- 흑무 v2 (2026-12-19 새 디자인): 옻칠 갑옷 무장 + 찢어진 망토 + 뿔 투구·은빛 면갑 + 부서진 바람개비 고리
+LAQ = "#141018"          # 먹 옻칠 (광택)
+LAQ2 = "#1e1824"
+LAQ3 = "#2a2232"
+GOLD = "#c8a050"         # 금박
+GOLD2 = "#e6c878"
+FACE = "#b9b6c4"         # 은빛 면갑
+FACE2 = "#8e8a9c"
+EYE = "#d49bff"          # 보라 눈빛
+SCARF = "#2a1830"        # 먹보라 목도리
+
+
+def _xf(p, rot, c, order="XYZ"):
+    """로컬 점 p 를 오일러 회전(도) 후 c 로 옮긴다."""
+    from mathutils import Euler, Vector
+    v = Vector(p)
+    v.rotate(Euler(tuple(math.radians(a) for a in rot), order))
+    return tuple(v + Vector(c))
+
+
+def _shell(k, c, r, u0, u1, v0, v1, thick, color, rot=(0, 0, 0), nu=20, nv=10, rough=0.35, emit=0.0, rim=0.0):
+    """두께가 있는 타원체 껍질 조각 (어깨 판·투구·면갑·갑옷 판). u: 방위각(도, 90 = 앞 +y), v: 높이각(도).
+    겉면·속면·테두리가 한 메시라 면이 겹치지 않는다."""
+    full = abs((u1 - u0) - 360) < 1e-6
+    verts, faces = [], []
+    cols = nu if full else nu + 1
+    for layer, sc in ((0, 1.0), (1, None)):
+        for j in range(nv + 1):
+            v = math.radians(v0 + (v1 - v0) * j / nv)
+            for i in range(cols):
+                u = math.radians(u0 + (u1 - u0) * i / nu)
+                d = (r[0] * math.cos(v) * math.cos(u), r[1] * math.cos(v) * math.sin(u), r[2] * math.sin(v))
+                if layer:
+                    n = (d[0] / r[0] ** 2, d[1] / r[1] ** 2, d[2] / r[2] ** 2)
+                    ln = math.sqrt(sum(x * x for x in n)) or 1.0
+                    d = tuple(d[m] - n[m] / ln * thick for m in range(3))
+                verts.append(_xf(d, rot, c))
+    L = (nv + 1) * cols
+
+    def idx(layer, j, i):
+        return layer * L + j * cols + (i % cols)
+    for j in range(nv):
+        for i in range(nu if full else nu):
+            a, b, cc, d = idx(0, j, i), idx(0, j, i + 1), idx(0, j + 1, i + 1), idx(0, j + 1, i)
+            faces.append((a, b, cc, d))
+            faces.append((idx(1, j, i), idx(1, j + 1, i), idx(1, j + 1, i + 1), idx(1, j, i + 1)))
+    for i in range(nu):                                                  # 위·아래 테두리
+        faces.append((idx(0, 0, i + 1), idx(0, 0, i), idx(1, 0, i), idx(1, 0, i + 1)))
+        faces.append((idx(0, nv, i), idx(0, nv, i + 1), idx(1, nv, i + 1), idx(1, nv, i)))
+    if not full:                                                         # 옆 테두리
+        for j in range(nv):
+            faces.append((idx(0, j, 0), idx(0, j + 1, 0), idx(1, j + 1, 0), idx(1, j, 0)))
+            faces.append((idx(0, j + 1, nu), idx(0, j, nu), idx(1, j, nu), idx(1, j + 1, nu)))
+    ob = _mesh(k, verts, faces, color, rough=rough, emit=emit)
+    if rim:
+        _rim(k, ob, color, strength=rim, rough=rough)
+    return ob
+
+
+def _ell(c, r, u, v, lift=0.0, rot=(0, 0, 0)):
+    """타원체 표면 점 (+ 바깥으로 lift)."""
+    u, v = math.radians(u), math.radians(v)
+    d = (r[0] * math.cos(v) * math.cos(u), r[1] * math.cos(v) * math.sin(u), r[2] * math.sin(v))
+    n = (d[0] / r[0] ** 2, d[1] / r[1] ** 2, d[2] / r[2] ** 2)
+    ln = math.sqrt(sum(x * x for x in n)) or 1.0
+    d = tuple(d[m] + n[m] / ln * lift for m in range(3))
+    return _xf(d, rot, c)
+
+
+def _trim(k, c, r, u0, u1, v, lift, rad=0.035, rot=(0, 0, 0), n=24, color=GOLD, emit=0.4):
+    """껍질 가장자리를 따라 도는 금박 테 (표면에서 lift 만큼 띄움)."""
+    pts = [_ell(c, r, u0 + (u1 - u0) * i / (n - 1), v, lift, rot) for i in range(n)]
+    return _tube(k, pts, rad, color, sides=8, rough=0.3, emit=emit)
+
+
+def _band(k, z0, z1, r0, r1, u0, u1, thick, color, n=10, rough=0.35, rim=0.0, cy=0.0):
+    """원뿔대 띠 조각 (허리 갑옷 판). z0 위, z1 아래, r 은 반지름."""
+    verts, faces = [], []
+    for layer in (0, 1):
+        for z, r in ((z0, r0), (z1, r1)):
+            rr = r - thick * layer
+            for i in range(n + 1):
+                u = math.radians(u0 + (u1 - u0) * i / n)
+                verts.append((math.cos(u) * rr, cy + math.sin(u) * rr, z))
+    W = n + 1
+
+    def idx(layer, row, i):
+        return layer * 2 * W + row * W + i
+    for i in range(n):
+        faces.append((idx(0, 0, i), idx(0, 1, i), idx(0, 1, i + 1), idx(0, 0, i + 1)))
+        faces.append((idx(1, 0, i + 1), idx(1, 1, i + 1), idx(1, 1, i), idx(1, 0, i)))
+        faces.append((idx(0, 0, i + 1), idx(1, 0, i + 1), idx(1, 0, i), idx(0, 0, i)))
+        faces.append((idx(0, 1, i), idx(1, 1, i), idx(1, 1, i + 1), idx(0, 1, i + 1)))
+    for i in (0, n):
+        f = (idx(0, 0, i), idx(1, 0, i), idx(1, 1, i), idx(0, 1, i))
+        faces.append(f if i else f[::-1])
+    ob = _mesh(k, verts, faces, color, rough=rough)
+    if rim:
+        _rim(k, ob, color, strength=rim, rough=rough)
+    return ob
+
+
+def _sheet(k, P, nu, nv, thick, color, rough=0.9, rim=0.0):
+    """두께 있는 천 (망토): P(u, v) -> 점 (u, v 0..1). 겉·속 두 면 + 가장자리가 한 메시."""
+    from mathutils import Vector
+    G = [[Vector(P(i / nu, j / nv)) for j in range(nv + 1)] for i in range(nu + 1)]
+    verts, faces = [], []
+    for layer, s in ((0, 0.5), (1, -0.5)):
+        for i in range(nu + 1):
+            for j in range(nv + 1):
+                du = G[min(nu, i + 1)][j] - G[max(0, i - 1)][j]
+                dv = G[i][min(nv, j + 1)] - G[i][max(0, j - 1)]
+                n = du.cross(dv)
+                n = n.normalized() if n.length > 1e-9 else Vector((0, 0, 1))
+                verts.append(tuple(G[i][j] + n * thick * s))
+    W = nv + 1
+    L = (nu + 1) * W
+
+    def idx(layer, i, j):
+        return layer * L + i * W + j
+    for i in range(nu):
+        for j in range(nv):
+            faces.append((idx(0, i, j), idx(0, i + 1, j), idx(0, i + 1, j + 1), idx(0, i, j + 1)))
+            faces.append((idx(1, i, j + 1), idx(1, i + 1, j + 1), idx(1, i + 1, j), idx(1, i, j)))
+    for i in range(nu):
+        for j in (0, nv):
+            faces.append((idx(0, i, j), idx(1, i, j), idx(1, i + 1, j), idx(0, i + 1, j)))
+    for j in range(nv):
+        for i in (0, nu):
+            faces.append((idx(0, i, j), idx(0, i, j + 1), idx(1, i, j + 1), idx(1, i, j)))
+    ob = _mesh(k, verts, faces, color, rough=rough)
+    if rim:
+        _rim(k, ob, color, strength=rim, rough=rough)
+    return ob
+
+
+def _plate(k, pts2, c, normal_rot, thick, color, emit=0.0, rough=0.35, order="XYZ"):
+    """평평한 다각형 판 (두께 있음): pts2 는 로컬 xz 좌표, y 가 두께 방향. 회전 후 c 로 이동."""
+    n = len(pts2)
+    verts = [_xf((x, thick / 2, z), normal_rot, c, order) for x, z in pts2] + \
+            [_xf((x, -thick / 2, z), normal_rot, c, order) for x, z in pts2]
+    faces = [tuple(range(n)), tuple(range(2 * n - 1, n - 1, -1))]
+    for i in range(n):
+        j = (i + 1) % n
+        faces.append((i, n + i, n + j, j))
+    return _mesh(k, verts, faces, color, rough=rough, emit=emit, smooth=False)
+
+
+def _horn(k, base, out, rim):
+    """갈라진 뿔: 옆으로 휘어 올라가다 위에서 두 갈래로 갈라짐, 끝은 금박."""
+    sx = out
+    b = base
+    main = [(b[0] + sx * 0.0, b[1], b[2]), (b[0] + sx * 0.32, b[1] - 0.05, b[2] + 0.15),
+            (b[0] + sx * 0.55, b[1] - 0.1, b[2] + 0.42), (b[0] + sx * 0.66, b[1] - 0.12, b[2] + 0.72)]
+    obs = [_tube(k, main, [0.16, 0.13, 0.1, 0.08], LAQ, sides=12, rough=0.3)]
+    tip = main[-1]
+    for dx, dz, L in ((0.26, 0.42, 1.0), (-0.1, 0.55, 0.8)):
+        pts = [tip, (tip[0] + sx * dx * 0.5, tip[1] - 0.04, tip[2] + dz * 0.5),
+               (tip[0] + sx * dx, tip[1] - 0.08, tip[2] + dz)]
+        obs.append(_tube(k, pts, [0.08, 0.055, 0.012], LAQ, sides=10, rough=0.3))
+        k.sphere(0.035, (tip[0] + sx * dx * 0.92, tip[1] - 0.075, tip[2] + dz * 0.92), GOLD2, emit=0.6)
+    for o in obs:
+        _rim(k, o, LAQ, strength=rim, rough=0.3)
+    # 뿔 뿌리 금박 고리
+    k.torus(0.19, 0.035, (b[0] + sx * 0.08, b[1], b[2] + 0.04), GOLD, rot=(0, sx * 60, 0), seg=24, ring=8,
+            rough=0.3, emit=0.4)
+
+
+def _gauntlet(k, elbow, hand, d, side, rim, open_palm=False):
+    """먹물 갈고리 장갑: 팔뚝 덮개(금박 테) + 손등 판 + 길고 굽은 검은 발톱 넷(끝 보라) + 엄지."""
+    from mathutils import Vector
+    d, side = Vector(d).normalized(), Vector(side).normalized()
+    up = d.cross(side).normalized()
+    e, h = Vector(elbow), Vector(hand)
+    _rim(k, _seg(k, tuple(e + d * 0.1), tuple(h - d * 0.1), 0.42, 0.5, LAQ2, rough=0.35, sides=16), LAQ2,
+         strength=rim, rough=0.35)
+    for t, rr in ((0.18, 0.455), (0.92, 0.525)):
+        p = e + (h - e) * t
+        k.torus(rr, 0.035, tuple(p), GOLD, rot=tuple(math.degrees(a) for a in
+                                                   Vector((0, 0, 1)).rotation_difference(d).to_euler()),
+                seg=32, ring=8, rough=0.3, emit=0.4)
+    k.sphere(0.42, tuple(h + d * 0.15), LAQ, scale=(1, 1, 0.75), rough=0.3)
+    for f in range(4):
+        u = (f - 1.5) / 1.5
+        root = h + d * 0.45 + side * u * 0.3
+        dirf = (d + side * u * 0.25).normalized()
+        pts = []
+        for t in range(9):
+            s = t / 8
+            curl = math.sin(s * math.pi * 0.5) ** 2 * (0.25 if open_palm else 0.6)
+            pts.append(tuple(root + dirf * 1.25 * s - up * curl * 0.9))
+        _rim(k, _tube(k, pts, _taper(9, 0.11, 0.02, 1.2), "#0a080c", sides=10, rough=0.2), "#0a080c",
+             strength=rim, rough=0.2)
+        k.sphere(0.035, pts[-1], EYE, emit=5.0)
+        k.torus(0.115, 0.025, pts[2], GOLD, rot=tuple(math.degrees(a) for a in
+                                                     Vector((0, 0, 1)).rotation_difference(dirf).to_euler()),
+                seg=16, ring=6, rough=0.3, emit=0.3)
+    th = h + d * 0.2 - side * 0.38
+    pts = [tuple(th + (-side * 0.6 + d * 0.6).normalized() * 0.7 * s - up * 0.2 * s * s) for s in
+           (i / 6 for i in range(7))]
+    _tube(k, pts, _taper(7, 0.11, 0.02, 1.2), "#0a080c", sides=10, rough=0.2)
+
+
+def _broken_pinwheel_ring(k, c, R, rim, broken=False):
+    """등 뒤에 떠 있는 부서진 먹빛 바람개비 고리: 이 빠진 고리 + 안쪽으로 뒤틀린 날개 셋 + 부러진 날개 하나."""
+    gap0, gap1 = 300, 335                                               # 고리가 끊어진 곳 (도)
+    pts = [(c[0] + math.cos(math.radians(a)) * R, c[1], c[2] + math.sin(math.radians(a)) * R)
+           for a in range(int(gap1), int(gap0 + 360) + 1, 6)]
+    _rim(k, _tube(k, pts, 0.16, LAQ, sides=12, rough=0.3), LAQ, strength=rim, rough=0.3)
+    pts2 = [(c[0] + math.cos(math.radians(a)) * (R - 0.32), c[1] + 0.02, c[2] + math.sin(math.radians(a)) * (R - 0.32))
+            for a in range(int(gap1) + 4, int(gap0 + 360) - 3, 6)]
+    _tube(k, pts2, 0.05, "#9a3ad0", sides=8, emit=2.2)                    # 안쪽 보라 빛 선 (반지름이 달라 안 겹침)
+    for a in (gap0, gap1):                                              # 끊어진 끝의 들쭉날쭉한 조각
+        ar = math.radians(a)
+        k.sphere(0.22, (c[0] + math.cos(ar) * R, c[1], c[2] + math.sin(ar) * R), LAQ2, scale=(1, 0.8, 0.7),
+                 rough=0.4)
+    for b in range(4):                                                  # 날개 (바깥 고리에서 안으로, 비틀림)
+        a = 45 + 90 * b
+        if broken and b == 2:
+            continue
+        ar = math.radians(a)
+        L = 1.6 if b != 3 else 0.8                                       # 하나는 부러짐
+        root = (c[0] + math.cos(ar) * (R - 0.1), c[1] - 0.05, c[2] + math.sin(ar) * (R - 0.1))
+        tri = [(0.0, 0.0), (-0.55, -L), (0.25, -L * 0.75)] if b != 3 else [(0.0, 0.0), (-0.5, -L), (-0.05, -L * 1.1),
+                                                                        (0.3, -L * 0.7)]
+        _rim(k, _plate(k, tri, root, (0, 90 - a, 28), 0.08, LAQ2 if b % 2 else LAQ3, rough=0.35, order="ZYX"), LAQ2,
+             strength=rim, rough=0.35)                                   # 길이 축으로 28도 비튼 날개
+        tip = _xf((-0.55 * 0.5, 0.06, -L * 0.85), (0, 90 - a, 28), root, "ZYX")
+        k.sphere(0.05, tip, "#9a3ad0", emit=3.0)
+    # 고리 둘레 떠다니는 보라 불씨
+    rnd = random.Random(7)
+    for _ in range(10):
+        a = rnd.uniform(0, 2 * math.pi)
+        r = R + rnd.uniform(0.3, 0.8)
+        k.sphere(rnd.uniform(0.04, 0.08), (c[0] + math.cos(a) * r, c[1] + rnd.uniform(-0.3, 0.3),
+                                           c[2] + math.sin(a) * r), EYE, emit=4.0)
+
+
 def heukmu(k, pose="idle"):
-    """흑무: 키 약 11.5 (scale 1). 정면 +y. 먹빛 너덜너덜한 도포 + 연기 아랫단, 앞이 트인 깊은 두건,
-    두건 밖으로 크게 나온 상아빛 가면 (이마에서 턱까지 지그재그로 갈라진 붉은 금, 비스듬한 눈 틈 속 불씨,
-    위에서 흘러내린 먹 줄기 셋), 등 뒤에 떠 있는 가시 달린 겹 고리 (오리지널 디자인).
-    어두운 밤(nj_dark)에도 읽히도록 도포·두건 가장자리에 옅은 보라 테두리 빛. 앞(+y) 연기는 모두 허리 아래.
-    pose: idle (팔 벌림) / absorb (두 손바닥 앞으로) / strike (오른팔 위로) / broken (가면 깨짐, 몸이 흩어짐)"""
-    rnd = random.Random(31)
+    """흑무 v2 (2026-12-19 새 디자인, 오리지널): 키 약 11.6, 정면 +y, 원점은 발밑 연기 아래.
+    먹으로 옻칠한 층층 갑옷 (금박 테·금박 바람무늬, 허리 비늘 띠, 세 겹 어깨 판), 찢어진 긴 먹빛 망토와
+    먹보라 목도리가 끝에서 연기로 흩어짐. 얼굴은 갈라진 뿔 달린 투구 + 은빛 면갑, 보라로 빛나는 눈.
+    등 뒤에 마을 바람개비가 뒤틀린 '부서진 바람개비 고리', 손은 먹물 갈고리 장갑.
+    어두운 밤에도 읽히게 검은 면 가장자리에 옅은 보라 테두리 빛, 면갑은 밝은 은색. 앞(+y) 연기는 허리 아래만.
+    pose: idle (팔 벌림) / absorb (두 손바닥 앞으로) / strike (오른팔 위로) / broken (면갑 깨짐, 갑옷이 흩어짐)"""
+    rnd = random.Random(131)
     broken = pose == "broken"
     RIM = 0.3
-    # 아랫단 연기 (발 없이 떠 있음, z 3.4 아래)
-    _smoke(k, rnd, 0, -0.2, 1.3, 2.1, 22, cols=(INK, INK2, INK3, "#34303c"))
-    # 도포 몸통: 길이가 제각각인 너덜한 띠 (매끈한 납작 관)
-    n = 30
-    for i in range(n):
-        a = 2 * math.pi * (i + rnd.uniform(-0.2, 0.2)) / n
-        L = rnd.uniform(4.8, 6.4)
-        r0, r1 = 1.05, 1.85 + rnd.uniform(-0.15, 0.3)
-        zt = 8.0
-        if broken and rnd.random() < 0.5:
-            continue
+    # ---- 아랫단: 연기 (발 없이 떠 있음)
+    _smoke(k, rnd, 0, -0.3, 1.2, 1.9, 18, cols=(INK, INK2, INK3, "#34303c"))
+    # ---- 허리 아래 갑옷 자락: 세 겹 판 (겹마다 반지름 0.12 이상 차이, 판 사이 틈)
+    for tier, (z0, z1, r0, r1) in enumerate(((5.9, 4.5, 1.32, 1.62), (5.0, 3.5, 1.5, 1.86), (4.0, 2.6, 1.72, 2.08))):
+        npan = 9
+        for p in range(npan):
+            u0 = -90 + 360 * p / npan + 3 + tier * 20
+            u1 = u0 + 360 / npan - 6
+            if broken and rnd.random() < 0.35:
+                continue
+            _band(k, z0, z1, r0, r1, u0, u1, 0.08, LAQ2 if (p + tier) % 2 else LAQ, n=6, rim=RIM)
+            mid = math.radians((u0 + u1) / 2)
+            pts = [(math.cos(math.radians(u0 + (u1 - u0) * t / 8)) * (r1 + 0.05),
+                    math.sin(math.radians(u0 + (u1 - u0) * t / 8)) * (r1 + 0.05), z1 + 0.06) for t in range(9)]
+            _tube(k, pts, 0.03, GOLD, sides=6, rough=0.3, emit=0.4)       # 판 아래 금박 테
+            if tier == 0:                                                  # 첫 겹엔 금박 바람 점
+                rr = r0 + (r1 - r0) * 0.5 + 0.06
+                k.sphere(0.06, (math.cos(mid) * rr, math.sin(mid) * rr, (z0 + z1) / 2), GOLD2, scale=(1, 1, 1),
+                         emit=0.5)
+    # ---- 몸통 (단단한 심) + 가슴 갑옷 판
+    k.cyl(1.25, 3.6, (0, 0, 4.9), INK, r2=1.2, sides=28, rough=1.0)
+    tc, tr = (0, 0.0, 7.2), (1.32, 1.0, 1.35)
+    k.sphere(1.0, tc, LAQ, scale=tr, rough=0.35)
+    _shell(k, tc, (tr[0] + 0.07, tr[1] + 0.07, tr[2] + 0.07), 25, 155, -20, 48, 0.07, LAQ2, nu=24, nv=10, rim=RIM)
+    _trim(k, tc, (tr[0] + 0.07, tr[1] + 0.07, tr[2] + 0.07), 25, 155, 48, 0.02, rad=0.04)
+    _trim(k, tc, (tr[0] + 0.07, tr[1] + 0.07, tr[2] + 0.07), 25, 155, -20, 0.02, rad=0.04)
+    # 가슴 금박 바람무늬 (소용돌이 세 갈래, 판 위로 띄움)
+    gr = (tr[0] + 0.07, tr[1] + 0.07, tr[2] + 0.07)
+    for j in range(3):
         pts = []
-        for t in range(7):
-            u = t / 6
-            r = r0 + (r1 - r0) * u ** 0.8
-            sway = math.sin(u * 3 + i) * 0.12 * u
-            pts.append((math.cos(a + sway) * r, math.sin(a + sway) * r, zt - L * u))
-        col = INK2 if i % 3 else INK3
-        _rim(k, _tube(k, pts, _taper(7, 0.46, 0.08, 2.2), col, sides=10, rough=0.95, flat=0.55), col, strength=RIM)
-    k.cyl(1.0, 4.2, (0, 0, 6.0), INK, r2=1.25, sides=24, rough=1.0)                 # 몸통 심 (띠 사이 틈 메움)
-    # 어깨 + 앞이 트인 깊은 두건 (가면이 두건 밖으로 나온다)
-    _rim(k, k.sphere(1.5, (0, -0.35, 8.1), INK2, scale=(1.35, 0.95, 0.55), rough=0.95), INK2, strength=RIM)
-    _rim(k, k.sphere(1.35, (0, -0.45, 9.75), INK, scale=(1.0, 1.0, 1.12), rough=0.95), INK, strength=RIM)
-    _rim(k, k.torus(1.12, 0.26, (0, 0.62, 9.7), INK2, rot=(90, 0, 0), seg=48, ring=12, rough=0.95), INK2,
-         strength=RIM)                                                                         # 두건 앞 테
-    _rim(k, _tube(k, [(0, -0.6, 10.9), (0, -1.0, 11.45), (0, -1.6, 11.6), (0, -2.1, 11.35)], [0.7, 0.48, 0.25, 0.04],
-                  INK2, sides=12, rough=0.95), INK2, strength=RIM)                            # 두건 꼬리
-    mc = (0.0, 0.68, 9.68)
-    ms = (0.92, 0.6, 1.3)                                                    # 가면 타원체 반지름 (이전의 1.5배)
-
-    def on_mask(nx, nz, lift=0.04):
-        """가면 위 좌표 (nx, nz: 가면 폭·높이 기준 -1..1) -> 표면에서 lift 만큼 띄운 점."""
-        u = nx * nx + nz * nz
-        return (nx * ms[0], mc[1] + ms[1] * math.sqrt(max(0.0, 1 - u)) + lift, mc[2] + nz * ms[2])
+        for t in range(14):
+            s = t / 13
+            a = math.radians(120 * j) + s * 2.6
+            rr = 22 * s
+            pts.append(_ell(tc, gr, 90 + math.cos(a) * rr * 1.3, 14 + math.sin(a) * rr, 0.035))
+        _tube(k, pts, _taper(14, 0.02, 0.045), GOLD2, sides=8, rough=0.3, emit=0.6)
+    k.sphere(0.13, _ell(tc, gr, 90, 14, 0.06), "#b65cff", emit=5.0)                 # 가슴 보라 보석
+    k.torus(0.17, 0.03, _ell(tc, gr, 90, 14, 0.06), GOLD, rot=(90, 0, 0), seg=20, ring=6, emit=0.5)
+    # 배 갑옷 띠 셋 (아래로 갈수록 반지름 작게 겹침)
+    for b, (z0, z1, r0, r1) in enumerate(((6.15, 5.85, 1.38, 1.36), (5.95, 5.6, 1.4, 1.38))):
+        _band(k, z0, z1, r0 + 0.02 * b, r1 + 0.02 * b, 20, 160, 0.06, LAQ2, n=14, rim=RIM)
+    # 허리 비늘 띠: 띠 + 두 줄 비늘 (띠 면에서 띄워 엇갈림)
+    _band(k, 6.0, 5.55, 1.42, 1.44, 0, 360, 0.1, SCARF, n=48, rim=RIM)
+    for row, z in enumerate((5.9, 5.68)):
+        for i in range(26):
+            a = math.radians(360 * i / 26 + row * 7)
+            rr = 1.47
+            ob = k.sphere(0.13, (math.cos(a) * rr, math.sin(a) * rr, z), GOLD if (i + row) % 3 == 0 else LAQ3,
+                          scale=(1.0, 0.35, 0.8), rough=0.3, emit=0.3 if (i + row) % 3 == 0 else 0.0)
+            ob.rotation_euler = (0, 0, a - math.pi / 2)
+    # ---- 어깨: 세 겹 판 (위 판이 가장 작고 바깥, 겹마다 띄움) + 금박 테
+    for sx in (-1, 1):
+        if broken and sx > 0:
+            sc_c = (sx * 2.2, -0.4, 8.0)
+        else:
+            sc_c = (sx * 1.75, -0.1, 8.15)
+        for lay, (rx, rz, v0, lift) in enumerate(((0.95, 0.7, -35, 0.0), (1.08, 0.78, -45, 0.14), (1.2, 0.85, -55, 0.28))):
+            rr = (rx, 0.9 + 0.1 * lay, rz)
+            cc = (sc_c[0] + sx * lift * 0.4, sc_c[1], sc_c[2] - lift * 0.9)
+            rot = (0, sx * -18, 0)
+            uu = (-70, 70) if sx > 0 else (110, 250)
+            _shell(k, cc, rr, uu[0], uu[1], v0, 80 - lay * 25, 0.07, LAQ2 if lay % 2 else LAQ, rot=rot, nu=18, nv=8,
+                   rim=RIM)
+            _trim(k, cc, rr, uu[0], uu[1], v0, 0.015, rad=0.035, rot=rot, n=20)
+        k.sphere(0.62, (sx * 1.6, -0.1, 7.95), LAQ3, rough=0.4)                      # 어깨 관절
+    # ---- 목도리 (높은 깃) + 흩날리는 꼬리 둘
+    _band(k, 8.95, 8.3, 0.82, 0.98, 118, 422, 0.08, SCARF, n=24, rough=0.85, rim=RIM)
+    for sx in (-1, 1):
+        pts = [(sx * 0.45, -0.75, 8.85), (sx * 0.95, -1.5, 8.5), (sx * 1.5, -2.3, 7.7), (sx * 2.1, -2.9, 6.7),
+               (sx * 2.6, -3.2, 5.8)]
+        _rim(k, _tube(k, pts, [0.3, 0.28, 0.24, 0.16, 0.04], SCARF, sides=12, rough=0.85, flat=0.3), SCARF,
+             strength=RIM, rough=0.85)
+        k.sphere(0.3, (sx * 2.7, -3.3, 5.55), INK3, scale=(1.2, 1.0, 0.8), rough=1.0)      # 끝에서 연기로 흩어짐
+    # ---- 망토: 어깨 뒤에서 늘어진 찢어진 천 (끝은 들쭉날쭉 + 연기)
+    def cape(u, v):
+        a = math.radians(200 + 140 * u)                                       # 뒤쪽 반원
+        L = 6.0 + 0.9 * math.sin(u * 23.0) + 0.6 * math.sin(u * 9.0 + 1)      # 찢어진 길이
+        r = 1.55 + 0.75 * v + 0.12 * math.sin(u * 14 + v * 4) * v
+        z = 8.3 - L * v
+        return (math.cos(a) * r * 1.25, math.sin(a) * r - 0.35, z)
+    _sheet(k, cape, 28, 10, 0.06, LAQ2, rough=0.8, rim=RIM)
+    for i in range(6):                                                        # 끝단 연기 (납작하고 넓게)
+        u = (i + 0.5) / 6
+        x, y, z = cape(u, 1.0)
+        k.sphere(rnd.uniform(0.5, 0.7), (x, y - 0.1, z - 0.1), rnd.choice((INK2, INK3, "#34303c")), scale=(1.5, 1.0, 0.6),
+                 rough=1.0)
+    # ---- 머리: 그늘진 머리 + 투구 (위 판 + 뒤 목 가리개) + 은빛 면갑 + 뿔
+    hc = (0.0, 0.05, 9.9)
+    k.sphere(0.88, hc, INK, rough=0.9)
+    helm = (1.1, 1.12, 1.0)
+    _shell(k, hc, helm, 0, 360, -5, 88, 0.08, LAQ, nu=32, nv=10, rim=RIM)
+    _trim(k, hc, helm, 0, 360, -5, 0.02, rad=0.045, n=48)
+    for lay in range(3):                                                      # 뒤 목 가리개 (층층)
+        rr = (1.24 + 0.14 * lay, 1.26 + 0.14 * lay, 1.1)
+        _shell(k, (0, 0.0, 9.75 - 0.3 * lay), rr, 160, 380, -28 - 4 * lay, -8 - 4 * lay, 0.06,
+               LAQ2 if lay % 2 else LAQ, nu=20, nv=3, rim=RIM)
+        _trim(k, (0, 0.0, 9.75 - 0.3 * lay), rr, 160, 380, -28 - 4 * lay, 0.015, rad=0.03, n=20)
+    # 이마 금박 장식: 부러진 바람개비 날개 모양 (투구 앞에서 띄움)
+    crest_c = _ell(hc, helm, 90, 30, 0.1)
+    _plate(k, [(0.0, 0.0), (-0.32, 0.55), (0.06, 0.32), (0.36, 0.62), (0.18, 0.05)], crest_c, (-20, 0, 0), 0.05, GOLD,
+           emit=0.6, rough=0.25)
+    for sx in (-1, 1):
+        _horn(k, _ell(hc, helm, 90 - sx * 62, 42, -0.02), sx, RIM)
     if not broken:
-        k.sphere(1.0, mc, "#f7f3ea", scale=ms, rough=0.3, emit=0.25)
-        zz = [(0.0, 0.86), (0.09, 0.62), (-0.07, 0.42), (0.08, 0.16), (-0.06, -0.12), (0.05, -0.4), (-0.02, -0.66),
-              (0.0, -0.85)]
-        _tube(k, [on_mask(x, z, 0.035) for x, z in zz], [0.04, 0.065, 0.075, 0.075, 0.07, 0.06, 0.045, 0.025], RED,
-              sides=10, emit=4.0)                                                             # 붉은 금 (지그재그)
-        for sx in (-1, 1):                                                                    # 비스듬한 눈 틈 + 불씨
-            pts = [on_mask(sx * x, 0.16 + (x - 0.15) * 0.42, 0.025) for x in (0.15, 0.3, 0.45, 0.6)]
-            _tube(k, pts, [0.03, 0.085, 0.08, 0.02], "#0a0a0e", sides=10, flat=0.55)
-            k.sphere(0.075, on_mask(sx * 0.38, 0.2, 0.1), EMBER, emit=8.0)
-        for x, L in ((-0.42, 0.42), (0.36, 0.32), (-0.22, 0.22)):                            # 흘러내린 먹 줄기
-            pts = [on_mask(x, 0.9 - L * u, 0.03) for u in (0.0, 0.35, 0.7, 1.0)]
-            _tube(k, pts, [0.05, 0.045, 0.042, 0.065], "#0a0a0e", sides=10)
+        fr = (0.92, 0.9, 0.95)                                                # 면갑 (투구 테 앞으로 튀어나옴)
+        fc = (0.0, 0.4, 9.8)
+        _shell(k, fc, fr, 36, 144, -62, 2, 0.08, FACE, nu=22, nv=12, rough=0.25, emit=0.18)
+        _trim(k, fc, fr, 36, 144, -62, 0.012, rad=0.035, n=24, color=GOLD)
+        _trim(k, fc, fr, 36, 144, 2, 0.012, rad=0.035, n=24, color=GOLD)
+        for sx in (-1, 1):                                                    # 광대 능선·옆 판
+            pts = [_ell(fc, fr, 90 + sx * a, v, 0.03) for a, v in ((14, -18), (28, -24), (40, -34), (48, -48))]
+            _tube(k, pts, [0.022, 0.03, 0.026, 0.015], GOLD, sides=8, rough=0.3, emit=0.3)
+            # 비스듬한 보라 눈 (면갑 위 0.035 띄움) + 눈두덩 그늘
+            sock = [_ell(fc, fr, 90 + sx * a, v, 0.012) for a, v in ((6, -11), (15, -8), (24, -5), (31, -2))]
+            _tube(k, sock, [0.05, 0.1, 0.095, 0.04], "#0c0a10", sides=10, rough=0.4, flat=0.6)       # 눈 홈 (그늘)
+            eye = [_ell(fc, fr, 90 + sx * a, v, 0.06) for a, v in ((7, -10), (15, -7.5), (23, -4.5), (29, -2))]
+            _tube(k, eye, [0.025, 0.05, 0.045, 0.012], "#b768ff", sides=10, emit=4.0, flat=0.55)
+            brow = [_ell(fc, fr, 90 + sx * a, v, 0.035) for a, v in ((4, -4), (14, -0.5), (25, 3.0), (33, 4.5))]
+            _tube(k, brow, [0.03, 0.045, 0.04, 0.02], "#0c0a10", sides=8, rough=0.3)
+        for i in range(5):                                                    # 입 숨구멍 (세로 홈)
+            a = 90 + (i - 2) * 5.5
+            pts = [_ell(fc, fr, a, v, 0.03) for v in (-30, -38, -46)]
+            _tube(k, pts, 0.022, "#0c0a10", sides=6, rough=0.3)
+        _tube(k, [_ell(fc, fr, 90, v, 0.03) for v in (6, -4, -14, -22)], [0.02, 0.03, 0.03, 0.02], FACE2, sides=8,
+              rough=0.25)                                                     # 콧날 능선
     else:
-        for sx in (-1, 1):                                                                    # 갈라져 벌어진 가면
-            k.sphere(0.75, (sx * 0.75, 1.05, 9.5 - 0.35 * sx), "#f7f3ea", scale=(0.6, 0.32, 0.95), rough=0.3, emit=0.25)
-        _smoke(k, rnd, 0, -1.2, 7.4, 3.0, 26, cols=(INK2, INK3, "#4a4458"))
-    # 등 뒤 겹 고리: 검은 고리 + 안쪽에 떨어진 불씨 고리 (반지름이 달라 겹치지 않음) + 가시
-    _rim(k, k.torus(2.6, 0.14, (0, -1.6, 9.5), "#0a0a0e", rot=(90, 0, 0), seg=72, ring=10), "#0a0a0e", strength=RIM)
-    k.torus(2.3, 0.05, (0, -1.6, 9.5), "#9a2a3e", rot=(90, 0, 0), seg=72, ring=8, emit=1.8)
-    for j in range(6):
-        a = 2 * math.pi * j / 6 + math.pi / 2
-        _seg(k, (math.cos(a) * 2.7, -1.6, 9.5 + math.sin(a) * 2.7), (math.cos(a) * 3.3, -1.6, 9.5 + math.sin(a) * 3.3),
-             0.11, 0.01, "#0a0a0e", sides=10)
-    # 팔
+        fr, fc = (0.92, 0.9, 0.95), (0.0, 0.4, 9.8)
+        for sx, (dx, dy, dz, rz) in ((-1, (-0.55, 0.9, -0.35, -25)), (1, (0.65, 1.15, 0.1, 30))):
+            u0, u1 = (90, 142) if sx < 0 else (38, 90)
+            _shell(k, (fc[0] + dx, fc[1] + dy, fc[2] + dz), fr, u0, u1, -62, 2, 0.07, FACE,
+                   rot=(0, 0, rz), nu=10, nv=8, rough=0.25, emit=0.15)
+        for sx in (-1, 1):
+            k.sphere(0.1, (sx * 0.3, 0.9, 9.8), EYE, emit=9.0)                        # 드러난 눈빛
+        _smoke(k, rnd, 0, -2.6, 7.4, 2.0, 18, cols=(INK2, INK3, "#4a4458"))
+    # ---- 등 뒤 부서진 바람개비 고리
+    _broken_pinwheel_ring(k, (0, -1.75, 9.3), 2.75, RIM, broken=broken)
+    # ---- 팔 + 장갑
     arms = {"idle": ((-60, -20), (60, -20)), "absorb": ((-25, 10), (25, 10)), "strike": ((-60, -20), (30, 75)),
             "broken": ((-60, -30), (60, -30))}[pose]
     for sx, (yaw_d, up_d) in zip((-1, 1), arms):
-        sh = (sx * 1.7, -0.2, 8.0)
+        sh = (sx * 1.75, -0.1, 7.95)
         yaw, up = math.radians(yaw_d), math.radians(up_d)
-        L = 3.4
+        L = 3.3
         d = (math.sin(yaw) * math.cos(up), math.cos(yaw) * math.cos(up), math.sin(up))
-        el = (sh[0] + d[0] * L * 0.55, sh[1] + d[1] * L * 0.55, sh[2] + d[2] * L * 0.55 - 0.4)
+        el = (sh[0] + d[0] * L * 0.5, sh[1] + d[1] * L * 0.5, sh[2] + d[2] * L * 0.5 - 0.3)
         hand = (sh[0] + d[0] * L, sh[1] + d[1] * L, sh[2] + d[2] * L)
-        _rim(k, _tube(k, [sh, el, hand], [0.6, 0.5, 0.42], INK2, sides=14, rough=0.95), INK2, strength=RIM)
-        cuff = tuple(el[m] + (hand[m] - el[m]) * 0.55 for m in range(3))
-        _rim(k, _seg(k, el, cuff, 0.55, 0.85, INK3, rough=0.95, sides=16), INK3, strength=RIM)   # 넓은 소매
+        _rim(k, _tube(k, [sh, el], [0.42, 0.38], INK2, sides=14, rough=0.9), INK2, strength=RIM, rough=0.9)
+        _rim(k, k.sphere(0.4, el, LAQ, rough=0.35), LAQ, strength=RIM, rough=0.35)                  # 팔꿈치
+        upper_mid = tuple(sh[m] + (el[m] - sh[m]) * 0.5 for m in range(3))
+        from mathutils import Vector as _V
+        k.torus(0.42, 0.03, upper_mid, GOLD, rot=tuple(math.degrees(a) for a in _V((0, 0, 1)).rotation_difference(
+            _V(el) - _V(sh)).to_euler()), seg=28, ring=6, rough=0.3, emit=0.4)
         side = (math.cos(yaw), -math.sin(yaw), 0.0)
         if pose == "absorb":
-            _claw(k, hand, d, (0, 0, 1), 0.7, L=1.1, r0=0.17, rim=RIM)
-            for rr, tt, cc, ee in ((0.6, 0.06, VIOLET, 3.0), (0.38, 0.04, "#b06ad8", 3.5)):
-                off = 1.3 if rr > 0.5 else 1.6
-                k.torus(rr, tt, (hand[0] + d[0] * off, hand[1] + d[1] * off, hand[2]), cc, rot=(90, 0, -yaw_d),
-                        seg=36, ring=8, emit=ee)
+            _gauntlet(k, el, hand, d, (0, 0, 1), RIM, open_palm=True)
+            for rr, tt, cc, ee, off in ((0.6, 0.06, VIOLET, 3.0, 1.5), (0.38, 0.04, "#b06ad8", 3.5, 1.8)):
+                k.torus(rr, tt, (hand[0] + d[0] * off, hand[1] + d[1] * off, hand[2] + d[2] * off), cc,
+                        rot=(90, 0, -yaw_d), seg=36, ring=8, emit=ee)
         else:
-            _claw(k, hand, d, side, 0.7, L=1.1, r0=0.17, rim=RIM)
-    # 주위를 도는 재 (작은 조각): 앞쪽(+y)은 허리 아래에만 -> 정면 근접 카메라에서 가면을 가리지 않음
-    for _ in range(18):
+            _gauntlet(k, el, hand, d, side, RIM)
+    # ---- 주위 재 (앞쪽은 허리 아래만 -> 정면 근접 카메라에서 얼굴을 가리지 않음)
+    for _ in range(16):
         a = rnd.uniform(0, 2 * math.pi)
-        r = rnd.uniform(2.8, 4.4)
+        r = rnd.uniform(3.0, 4.5)
         y = math.sin(a) * r
         z = rnd.uniform(1.5, 5.0) if y > -0.5 else rnd.uniform(2, 11.5)
-        k.sphere(rnd.uniform(0.06, 0.11), (math.cos(a) * r, y, z), "#2a2630", scale=(1.0, 1.0, 0.35), rough=1.0)
+        k.sphere(rnd.uniform(0.06, 0.1), (math.cos(a) * r, y, z), "#2a2630", scale=(1.0, 1.0, 0.35), rough=1.0)
+    if broken:                                                                 # 흩어지는 갑옷 조각
+        for _ in range(10):
+            p = (rnd.uniform(-3, 3), rnd.uniform(-2.5, 0.5), rnd.uniform(3, 10))
+            _plate(k, [(0, 0), (0.35, 0.1), (0.25, 0.4), (-0.05, 0.3)], p,
+                   (rnd.uniform(0, 90), rnd.uniform(0, 90), rnd.uniform(0, 90)), 0.06, rnd.choice((LAQ, LAQ2, GOLD)))
 
 
 def smoke_hand(k):
-    """흑무의 거대한 연기 손 (내리치는 손바닥, 아래 -z 쪽이 손바닥). 손등 + 굽은 손가락 넷 + 엄지,
-    손목은 가늘고 팔 쪽으로 연기가 퍼진다."""
+    """흑무의 거대한 먹물 갈고리 장갑 (내리치는 손, 아래 -z 쪽이 손바닥). 팔뚝 덮개 + 발톱, 팔 쪽은 연기로 풀어진다."""
     rnd = random.Random(41)
-    _claw(k, (0, -0.4, 0.3), (0, 1, -0.15), (1, 0, 0), 2.4, L=3.6, r0=0.5, col=INK2, fingers=4, rim=0.3)
-    _rim(k, _tube(k, [(0, -1.0, 0.45), (0, -2.6, 1.1), (0, -4.4, 2.2), (0, -6.0, 3.2)], [0.85, 0.75, 1.0, 1.5], INK3,
-                  sides=18, rough=0.95), INK3, strength=0.3)
+    s = 2.6
+    from mathutils import Vector
+    d = Vector((0, 1, -0.15)).normalized()
+    el = Vector((0, -1.9, 0.65))
+    hand = Vector((0, 0.0, 0.35))
+    # 크게 키운 장갑 (scale s 만큼)
+    e2, h2 = el, hand
+    _rim(k, _seg(k, tuple(e2), tuple(h2 - d * 0.2), 1.05, 1.25, LAQ2, rough=0.35, sides=20), LAQ2, strength=0.3,
+         rough=0.35)
+    for t, rr in ((0.15, 1.1), (0.85, 1.28)):
+        p = e2 + (h2 - e2) * t
+        k.torus(rr, 0.07, tuple(p), GOLD, rot=tuple(math.degrees(a) for a in Vector((0, 0, 1)).rotation_difference(d)
+                                                   .to_euler()), seg=40, ring=8, rough=0.3, emit=0.5)
+    k.sphere(1.05, tuple(h2 + d * 0.3), LAQ, scale=(1.1, 1, 0.7), rough=0.3)
+    side, up = Vector((1, 0, 0)), d.cross(Vector((1, 0, 0))).normalized()
+    for f in range(4):
+        u = (f - 1.5) / 1.5
+        root = h2 + d * 1.0 + side * u * 0.8
+        dirf = (d + side * u * 0.25).normalized()
+        pts = [tuple(root + dirf * 3.0 * (t / 8) - up * math.sin(t / 8 * math.pi * 0.5) ** 2 * 1.6) for t in range(9)]
+        _rim(k, _tube(k, pts, _taper(9, 0.28, 0.04, 1.2), "#0a080c", sides=12, rough=0.2), "#0a080c", strength=0.3,
+             rough=0.2)
+        k.sphere(0.08, pts[-1], EYE, emit=5.0)
+        k.torus(0.29, 0.05, pts[2], GOLD, rot=tuple(math.degrees(a) for a in Vector((0, 0, 1)).rotation_difference(dirf)
+                                                     .to_euler()), seg=20, ring=6, rough=0.3, emit=0.4)
+    th = h2 + d * 0.4 - side * 1.0
+    _tube(k, [tuple(th + (-side * 0.6 + d * 0.6).normalized() * 1.8 * s_ - up * 0.5 * s_ * s_) for s_ in
+              (i / 6 for i in range(7))], _taper(7, 0.28, 0.04, 1.2), "#0a080c", sides=12, rough=0.2)
+    # 팔 쪽: 연기로 풀어짐
+    _tube(k, [tuple(e2), (0, -3.6, 1.4), (0, -5.0, 2.4), (0, -6.0, 3.2)], [1.0, 1.15, 1.3, 1.45], INK3, sides=18,
+          rough=0.95)
     _smoke(k, rnd, 0, -4.6, 2.4, 1.3, 9, cols=(INK2, INK3, "#34303c"))
-    for _ in range(6):                                                                   # 떠다니는 불씨
-        k.sphere(rnd.uniform(0.08, 0.15), (rnd.uniform(-2.5, 2.5), rnd.uniform(-5, 0), rnd.uniform(2.2, 4.0)),
-                 "#c83a5a", emit=3.0)
+    for _ in range(6):
+        k.sphere(rnd.uniform(0.08, 0.15), (rnd.uniform(-2.5, 2.5), rnd.uniform(-5, 0), rnd.uniform(2.4, 4.0)),
+                 "#b65cff", emit=3.0)
 
 
 def smoke_column(k, H=40.0, R=5.0):
@@ -487,14 +838,21 @@ def ink_puff(k):
 
 
 def mask_broken(k):
-    """깨진 흑무의 가면 (바닥에 떨어진 반쪽 둘, 붉은 금은 깨진 면 쪽, 표면 위로 띄움)."""
-    for sx in (-1, 1):
-        cx = sx * 0.38
-        k.sphere(0.55, (cx, 0, 0.18), "#f7f3ea", scale=(0.55, 1.0, 0.3), rough=0.3, emit=0.15)
-        xs = cx - sx * 0.2
-        zt = 0.18 + 0.55 * 0.3 * math.sqrt(max(0.0, 1 - ((xs - cx) / (0.55 * 0.55)) ** 2))
-        _tube(k, [(xs, y, zt + 0.02) for y in (-0.4, -0.1, 0.2, 0.4)], [0.02, 0.035, 0.035, 0.02], RED, sides=8,
-              emit=2.5)
+    """깨진 흑무의 은빛 면갑 (바닥에 얼굴이 위로 떨어진 반쪽 둘 + 작은 조각 + 부러진 뿔 끝). 눈빛은 꺼져 어두운 홈만 남음."""
+    fr = (0.76, 0.86, 0.78)
+    for sx, (cx, cy, rz) in ((-1, (-0.3, 0.0, -18)), (1, (0.35, 0.1, 24))):
+        u0, u1 = (90, 142) if sx < 0 else (38, 90)
+        c = (cx, cy - 0.1, -0.2)
+        _shell(k, c, fr, u0, u1, -62, 8, 0.07, FACE, rot=(-90, 0, rz), nu=10, nv=8, rough=0.25, emit=0.1)
+        eye = [_ell(c, fr, 90 + (-sx) * a, v, 0.04, rot=(-90, 0, rz)) for a, v in ((7, -2), (15, -5), (23, -9))
+               if (90 + (-sx) * a) >= u0 and (90 + (-sx) * a) <= u1]
+        if len(eye) >= 2:
+            _tube(k, eye, 0.04, "#2a2230", sides=8, flat=0.55)
+    rnd = random.Random(5)
+    for _ in range(5):
+        _plate(k, [(0, 0), (0.18, 0.05), (0.12, 0.2), (-0.03, 0.14)], (rnd.uniform(-0.9, 0.9), rnd.uniform(-0.5, 0.5), 0.03),
+               (90, 0, rnd.uniform(0, 180)), 0.04, FACE, rough=0.25)
+    _tube(k, [(0.75, -0.35, 0.06), (0.95, -0.45, 0.07), (1.12, -0.5, 0.06)], [0.07, 0.05, 0.012], LAQ, sides=10, rough=0.3)
 
 
 # ------------------------------------------------------------------ 푸른 학

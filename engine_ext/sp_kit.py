@@ -796,3 +796,5 @@ S.LOOKS["sp_space_off"] = dict(S.LOOKS["sp_space"], engines_off=True)       # �
 S.LOOKS["sp_space_rocks"] = dict(S.LOOKS["sp_space"], rocks=True)           # 운석 지대
 S.LOOKS["sp_cp_rocks"] = dict(S.LOOKS["sp_space"], rocks=True)              # 조종석 창밖 운석
 S.LOOKS["sp_dock_red"] = dict(S.LOOKS["sp_day"], scanner_red=True)          # 탑승 거부: 인식기 빨강
+# 정전 장면이 너무 어두워 인물이 안 보이던 것 (14편 시험 렌더): 주변광과 남은 조명을 올림
+S.LOOKS["sp_dark"].update(exposure=0.85, lights=0.5, ambient=dict(color="#5a4058", strength=0.95))

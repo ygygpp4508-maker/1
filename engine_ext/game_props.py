@@ -673,26 +673,26 @@ def npc_marker(k):
     k.cyl(0.3, 0.1, (0, -0.14, 0.22), "#9a6a00", rot=(90, 0, 0), sides=24)
 
 
-def name_tag_haru(k):
-    """머리 위 이름표 "Lv.1 하루" (폭 2.6, 높이 0.7, 바닥 z 0). 앞·뒤 모두 글씨."""
-    _plate(k, 2.6, 0.7, 0.12, "#10142a", 0, 0.0, 0.35, r=0.3, rough=0.5)
+def _name_tag(k, lv, name, w=2.6):
+    """머리 위 이름표 (폭 w, 높이 0.7, 바닥 z 0): 초록 레벨 배지 + 이름. 앞·뒤 모두 글씨 (뒤에서 봐도 바로 읽힘)."""
+    _plate(k, w, 0.7, 0.12, "#10142a", 0, 0.0, 0.35, r=0.3, rough=0.5)
+    bx = w / 2 - 0.52
     for yaw, sy in ((0.0, 1), (180.0, -1)):
-        _plate(k, 0.86, 0.5, 0.04, "#2a8a3a", sy * 0.78 if sy > 0 else -0.78 * -1, sy * 0.09, 0.35, r=0.2,
-               emit=1.0)
-        lx = 0.78 if sy > 0 else -0.78
-        _text(k, "Lv.1", (lx, sy * 0.13, 0.35), 0.3, WHITE, emit=3.0, yaw=yaw)
-        _text(k, "하루", (-0.42 * sy, sy * 0.1, 0.35), 0.4, WHITE, emit=3.0, yaw=yaw)
+        x = bx * sy                                                     # 보는 쪽에서 왼쪽에 배지
+        _plate(k, 0.86, 0.5, 0.04, "#2a8a3a", x, sy * 0.09, 0.35, r=0.2, emit=1.0)
+        _text(k, lv, (x, sy * 0.13, 0.35), 0.3, WHITE, emit=3.0, yaw=yaw)
+        _text(k, name, (sy * (bx - 0.43 - w / 2) / 2, sy * 0.1, 0.35), 0.4, WHITE,
+              emit=3.0, yaw=yaw)
+
+
+def name_tag_haru(k):
+    """머리 위 이름표 "Lv.1 하루"."""
+    _name_tag(k, "Lv.1", "하루")
 
 
 def name_tag_newbie(k):
-    """머리 위 이름표 "Lv.1 새싹" (새 초보, name_tag_haru 와 같은 판). 앞·뒤 모두 글씨."""
-    _plate(k, 2.6, 0.7, 0.12, "#10142a", 0, 0.0, 0.35, r=0.3, rough=0.5)
-    for yaw, sy in ((0.0, 1), (180.0, -1)):
-        _plate(k, 0.86, 0.5, 0.04, "#2a8a3a", sy * 0.78 if sy > 0 else -0.78 * -1, sy * 0.09, 0.35, r=0.2,
-               emit=1.0)
-        lx = 0.78 if sy > 0 else -0.78
-        _text(k, "Lv.1", (lx, sy * 0.13, 0.35), 0.3, WHITE, emit=3.0, yaw=yaw)
-        _text(k, "새싹", (-0.42 * sy, sy * 0.1, 0.35), 0.4, WHITE, emit=3.0, yaw=yaw)
+    """마지막 장면 새 초보 이름표 "Lv.1 새싹"."""
+    _name_tag(k, "Lv.1", "새싹")
 
 
 def price_tag(k):
@@ -836,7 +836,8 @@ SIZES = {
     "notice_delete": dict(size=(9.2, 0.4, 7.3)), "choice_panel": dict(size=(8.2, 0.4, 7.1)),
     "wish_chest": dict(size=(3.2, 2.2, 2.8)), "wish_chest_open": dict(size=(4.0, 3.2, 5.6)),
     "spawn_beam": dict(size=(4.0, 4.0, 13.2)), "npc_marker": dict(size=(0.9, 0.3, 1.8)),
-    "name_tag_haru": dict(size=(2.6, 0.3, 0.7)), "name_tag_newbie": dict(size=(2.6, 0.3, 0.7)), "price_tag": dict(size=(1.0, 0.1, 1.1), hand=True),
+    "name_tag_haru": dict(size=(2.6, 0.3, 0.7)),
+    "name_tag_newbie": dict(size=(2.6, 0.3, 0.7)), "price_tag": dict(size=(1.0, 0.1, 1.1), hand=True),
     "glitch_shards": dict(size=(4.6, 2.8, 4.8)), "torch": dict(size=(0.8, 0.8, 2.4)),
     "crystal": dict(size=(2.6, 2.0, 3.4)), "banner": dict(size=(3.0, 0.6, 7.7)),
 }

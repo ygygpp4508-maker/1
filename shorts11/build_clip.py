@@ -336,7 +336,7 @@ BEATS = [
       shots=[sh(0, "junho", "medium", "chest", 20, el=4), sh("w2", "prop:keyold", 0.8, "chest", 0, world_az=True),
              sh("w4", "prop:keyb", 0.8, "chest", 0, world_az=True, move="push", amount=0.2)],
       sfx=[["ui_pop", "w4", 0.4]]),
-    # 17 규칙은 이거였다. 그림이 그려진 칸에 다음 날 진짜 길이 생긴다: 복도 벽판이 열리며 새 길
+    # 17 규칙은 이거였다. 지도에 그림이 나타난 방으로 다음 날 길이 열린다: 복도 벽판이 열리며 새 길
     B(COR, {"harin": [-6, 1.0, -90], "junho": [-8, -0.6, -90], "somi": [-9.5, 1.2, -90]}, look="cs_morning",
       do=[fc("harin", "shock", "w4"), fc("junho", "joy", "w4"), fc("somi", "joy", "w4"), walk("harin", 2.0, 1.0, "w5"),
           walk("junho", 0.0, -0.6, "w5"), walk("somi", -1.5, 1.2, "w5")],
@@ -482,7 +482,7 @@ BEATS = [
     B(HALL, {}, look="cs_midnight",
       props=[themap("d", glow=True), keeper(-2.5, -4.5, -30, "down"), mk("kface", -2.5, -4.5, 8.8, 3.0, 1.6)],
       shots=[sh(0, "prop:kface", 0.4, "chest", -30, world_az=True, el=-4, move="push", amount=0.2, face_y=0.45)]),
-    # 40 그림자의 얼굴은 맨 첫 번째 초상화 속 아이였다: 그림자가 걷히고 낡은 외투의 아이
+    # 40 그림자의 정체는 맨 첫 번째 초상화 속 아이였다: 그림자가 걷히고 낡은 외투의 아이
     B(HALL, {"boy": [-2.5, -4.5, -30], "harin": [2.0, 1.0, 140]}, look="cs_midnight",
       do=[dict(who="boy", do="hide", at=0), dict(who="boy", do="show", at="w1"), fc("boy", "sad"), fc("harin", "shock", "w1")],
       props=[themap("d", glow=True), keeper(-2.5, -4.5, -30, "down", hide="w1"), P("portrait_keeper", -10.5, -12.5, 6.0, name="portrait"), mk("pfk", -10.5, -12.0, 4.8, 3.0, 1.5)],

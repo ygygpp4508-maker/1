@@ -34,8 +34,6 @@ def build(rng, lk):
             CK.banner(B, x, Y0 + 0.4, 11.0, 0, "#5a1a24", 2.6, 7.0)
         for x in (-6.0, 6.0):
             CK.sconce(B, x * 1.6, Y0 + 0.1, 5.2, 0, lp)
-        B.cone((0, Y0 + 0.3, 19.5), 2.4, 2.4, 0.3, emit_mat("csh_rose", "#a8b8ff", 1.0), sides=24,
-               rot=0.0)
     wall_group("csh_back", (0, Y0 - 0.5), (X1 - X0, 1.0), (0, Y0, 0), (0, 1, 0), back)
 
     def left(B):                                                       # 거대한 성문 (x -18, +x 를 봄)
@@ -70,7 +68,7 @@ def build(rng, lk):
     wall_group("csh_front", (0, Y1 + 0.5), (X1 - X0, 1.0), (0, Y1, 0), (0, -1, 0), front)
 
     Cg = Batch("csh_ceiling")
-    Cg.box((0, (Y0 + Y1) / 2, H + 0.5), (X1 - X0 + 2, Y1 - Y0 + 2, 1.0), CK.stone_dark())
+    Cg.box((0, (Y0 + Y1) / 2 + 14.0, H + 0.5), (X1 - X0 + 40, Y1 - Y0 + 30, 1.0), CK.stone_dark())
     for x in (-12, -6, 0, 6, 12):
         Cg.box((x, (Y0 + Y1) / 2, H - 0.4), (0.8, Y1 - Y0, 0.8), CK.wood())
     cutaway(Cg.build(), (0, 0, H), (0, 0, -1))

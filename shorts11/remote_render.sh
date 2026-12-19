@@ -16,7 +16,12 @@ fi
 cp "$REPO/engine_ext/env/blender_shim.py" /tmp/bvenv/
 printf '#!/bin/sh\nexec /tmp/bvenv/bin/python /tmp/bvenv/blender_shim.py "$@"\n' > /usr/local/bin/blender; chmod +x /usr/local/bin/blender
 # 2) 엔진 + 11편 에셋 + 폰트
-mkdir -p /home/user && [ -d /home/user/eng ] || cat "$REPO"/render_pack/11/eng.tgz.part* | tar xz -C /home/user
+PACK=$(cat "$REPO"/render_pack/11/eng.tgz.part* | md5sum | cut -c1-12)
+if [ "$(cat /home/user/eng/.pack11 2>/dev/null)" != "$PACK" ]; then        # 묶음이 바뀌면 엔진 다시 풀고, 바뀐 장면 프레임은 지움
+  rm -rf /home/user/eng; mkdir -p /home/user; cat "$REPO"/render_pack/11/eng.tgz.part* | tar xz -C /home/user
+  echo "$PACK" > /home/user/eng/.pack11
+  for d in /tmp/main11/*/; do i=$(basename $d); case " ${KEEP11:-3 13 20 44} " in *" $i "*) ;; *) rm -rf /tmp/main11/$i /tmp/main11/seg_$(printf %02d $i).mp4;; esac; done
+fi
 [ -d /tmp/fonts ] || tar xzf "$REPO/render_pack/11/fonts.tgz" -C /tmp
 mkdir -p /home/user/eng/bounce/clips/map_castle/audio
 # 3) 렌더 (코어 2개당 1줄)

@@ -53,7 +53,7 @@ def build(rng, lk):
         CK.sconce(F, x + 4.0, Y1 - 0.1, 4.6, 180, None)
     cutaway(F.build(), (0, Y1, 0), (0, -1, 0))
     Cg = Batch("csc_ceiling")
-    Cg.box((0, 0, H + 0.5), (X1 - X0, Y1 - Y0 + 2, 1.0), CK.stone_dark())
+    Cg.box((0, 14.0, H + 0.5), (X1 - X0 + 60, Y1 - Y0 + 30, 1.0), CK.stone_dark())   # 카메라 쪽까지 천장 (하늘 안 보이게)
     for x in range(-40, 44, 8):
         Cg.box((x, 0, H - 0.3), (0.8, Y1 - Y0, 0.6), CK.stone())
     cutaway(Cg.build(), (0, 0, H), (0, 0, -1))

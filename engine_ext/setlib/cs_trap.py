@@ -49,7 +49,7 @@ def build(rng, lk):
     F.box((0, Y1 + 0.5, H / 2), (X1 - X0, 1.0, H), wall)
     cutaway(F.build(), (0, Y1, 0), (0, -1, 0))
     Cg = Batch("cst_ceil")
-    Cg.box((0, (Y0 + Y1) / 2, H + 0.5), (X1 - X0 + 2, Y1 - Y0 + 2, 1.0), CK.stone_dark())
+    Cg.box((0, (Y0 + Y1) / 2 + 14.0, H + 0.5), (X1 - X0 + 40, Y1 - Y0 + 30, 1.0), CK.stone_dark())
     cutaway(Cg.build(), (0, 0, H), (0, 0, -1))
     CK.lights(lp, color=(1.0, 0.68, 0.36), radius=0.3)
     CK.lights([(0, -11, 6, 300)], color=(1.0, 0.85, 0.5), radius=1.0)

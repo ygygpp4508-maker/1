@@ -54,7 +54,7 @@ def build(rng, lk):
     F.box((0, Y1 + 0.5, H / 2), (X1 - X0, 1.0, H), wall)
     cutaway(F.build(), (0, Y1, 0), (0, -1, 0))
     Cg = Batch("css_ceil")
-    Cg.box((0, (Y0 + Y1) / 2, H + 0.5), (X1 - X0 + 2, Y1 - Y0 + 2, 1.0), CK.floor_tiles())
+    Cg.box((0, (Y0 + Y1) / 2 + 14.0, H + 0.5), (X1 - X0 + 40, Y1 - Y0 + 30, 1.0), CK.floor_tiles())
     Cg.box((0, 4.0, H - 0.03), (5.2, 12.0, 0.06), CK.carpet())                  # 천장에 붙은 카펫
     cutaway(Cg.build(), (0, 0, H), (0, 0, -1))
     C = Batch("css_chand")                                                     # 바닥에서 거꾸로 솟은 샹들리에 (천장 걸이 대신)

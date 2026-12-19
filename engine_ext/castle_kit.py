@@ -22,19 +22,19 @@ S.LOOKS["cs_hall"] = dict(        # 성 큰 홀 밤: 촛불 + 높은 창으로 �
     bloom=0.3, bloom_threshold=0.88, bloom_size=0.5, haze=None, dof=_DOF,
     sun=dict(energy=1.8, elev=38.0, az=35.0, color="#b8c4ff", angle=0.8),
     ambient=dict(color="#6a5a6a", strength=0.62), lights=1.0, night=True, no_stars=True,
-    sky=[(0.0, "#2a2a48"), (0.5, "#161630"), (1.0, "#0a0a18")], clouds=[(0.4, "#1a1a30"), (0.8, "#2a2a48")])
+    sky=[(0.0, "#1a1714"), (1.0, "#0c0a09")], clouds=[(0.4, "#161310"), (0.8, "#1a1714")])   # 성 안: 바깥 하늘이 안 보이게 어두운 돌빛
 S.LOOKS["cs_morning"] = dict(     # 성 안 아침: 높은 창으로 들어오는 하얀 겨울 햇빛
     exposure=0.35, sat=1.0, contrast=0.06, lift=(0.006, 0.006, 0.008),
     bloom=0.25, bloom_threshold=0.9, bloom_size=0.5, haze=None, dof=_DOF,
     sun=dict(energy=3.2, elev=30.0, az=-40.0, color="#fff0dc", angle=0.8),
     ambient=dict(color="#b0b4c8", strength=0.7), lights=0.6,
-    sky=[(0.0, "#e8eef8"), (0.4, "#b8cce8"), (1.0, "#7a9ad0")], clouds=[(0.4, "#e8e8f0"), (0.8, "#ffffff")])
+    sky=[(0.0, "#1a1714"), (1.0, "#0c0a09")], clouds=[(0.4, "#161310"), (0.8, "#1a1714")])   # 성 안: 바깥 하늘이 안 보이게 어두운 돌빛
 S.LOOKS["cs_midnight"] = dict(    # 자정: 촛불이 낮아지고 푸른 어둠 (그림자 등장)
     exposure=0.75, sat=0.92, contrast=0.09, lift=(0.0, 0.004, 0.02),
     bloom=0.32, bloom_threshold=0.86, bloom_size=0.55, haze=None, dof=_DOF,
     sun=dict(energy=1.4, elev=40.0, az=30.0, color="#9aa8ff", angle=0.8),
     ambient=dict(color="#3e4478", strength=0.62), lights=0.7, night=True, no_stars=True,
-    sky=[(0.0, "#1e2040"), (0.5, "#10122a"), (1.0, "#06060f")], clouds=[(0.4, "#14142a"), (0.8, "#20203a")])
+    sky=[(0.0, "#1a1714"), (1.0, "#0c0a09")], clouds=[(0.4, "#161310"), (0.8, "#1a1714")])   # 성 안: 바깥 하늘이 안 보이게 어두운 돌빛
 S.LOOKS["cs_blizzard"] = dict(    # 눈보라 치는 밤 숲 (회상)
     exposure=0.7, sat=0.85, contrast=0.07, lift=(0.004, 0.008, 0.02),
     bloom=0.28, bloom_threshold=0.9, bloom_size=0.5,
@@ -180,7 +180,8 @@ def arch_window(B, x, y, z, w, h, yaw, glow="#9fb4ff", strength=1.2):
     st = stone()
     B.box(P(0, 0, 0), (w, 0.2, h), g, yaw)
     B.cone(P(0, 0, h / 2), w / 2, 0.0, w * 0.6, g, sides=12, rot=math.radians(yaw))
-    B.box(P(0, 0.12, 0), (0.15, 0.1, h), M("cs_iron", IRON, 0.5), yaw)
+    for bx in (-w / 3, 0.0, w / 3):                                                     # 쇠창살 (갇힌 성)
+        B.box(P(bx, 0.12, 0), (0.15, 0.1, h), M("cs_iron", IRON, 0.5), yaw)
     B.box(P(0, 0.12, h * 0.1), (w, 0.1, 0.15), M("cs_iron", IRON, 0.5), yaw)
     B.box(P(-w / 2 - 0.3, 0.1, 0), (0.6, 0.5, h + 0.6), st, yaw)
     B.box(P(w / 2 + 0.3, 0.1, 0), (0.6, 0.5, h + 0.6), st, yaw)

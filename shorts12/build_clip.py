@@ -204,12 +204,12 @@ BEATS = [
       do=[walk("c7", 0, -6.5, "w0"), fc("c7", "smug"), hold("c7", "black_card")] +
          [run(k, x, y, "w2") for k, (x, y, yw) in STAFF.items()] +
          [pose(k, BOW, "w6", keep=True) for k in STAFF] + [fc(k, "smile") for k in STAFF],
-      props=[mk("aisle", 0, -8, 0, 12, 10)],
-      shots=[sh(0, "prop:aisle", 1.0, "high", 20, world_az=True, el=18, move="push", amount=0.15)],
+      props=[mk("aisle", 0, -9, 0, 14, 9)],
+      shots=[sh(0, "prop:aisle", 1.0, "chest", 0, world_az=True, el=10, move="push", amount=0.15)],
       sfx=[["step_tile", "w2", 0.25], ["step_tile", "w3", 0.25]]),
     # 2 나는 1층 알바생 도현: 쇼핑백을 든 도현
-    B(STORE, M(dh_at("dh", 0), shoppers(who=("c1", "c2", "c6"))[0]), look="ds_day",
-      do=[hold("dh", "bag_green"), fc("dh", "smile")] + shoppers(who=("c1", "c2", "c6"))[1],
+    B(STORE, M(dh_at("dh", 0), shoppers(who=("c0", "c3"))[0]), look="ds_day",
+      do=[hold("dh", "bag_green"), fc("dh", "smile")] + shoppers(who=("c0", "c3"))[1],
       shots=[sh(0, "dh", "medium", "chest", 20, el=4, move="push", amount=0.15)]),
     # 3 오늘은 내 스무 살 생일: 도현 얼굴 클로즈업, 살짝 웃음
     B(STORE, dh_at("dh", 0), look="ds_day",
@@ -217,9 +217,9 @@ BEATS = [
       shots=[sh(0, "dh", "close", "chest", -15, el=2, move="push", amount=0.15)],
       fx=[spark("w3", 0, 0.6, 5.6, n=4, area=1.2, color="#ffe08a")]),
     # 4 수아: 생일 축하해, 케이크 먹자
-    B(STORE, {"dh": [-0.9, 0.6, -90], "sua": [1.3, 0.6, 90]}, look="ds_day",
+    B(STORE, {"dh": [-1.0, 0.6, -55], "sua": [1.2, 0.6, 55]}, look="ds_day",
       do=[fc("sua", "smile"), dict(who="sua", do="wave", side="r", face="happy", at="w0"), fc("dh", "smile", "w2")],
-      shots=[sh(0, "sua", "medium", "chest", 0, el=2), sh("w3", ["sua", "dh"], "medium", "chest", 90, el=4)]),
+      shots=[sh(0, "sua", "medium", "chest", 0, el=2), sh("w3", ["sua", "dh"], "medium", "chest", 0, world_az=True, el=4)]),
     # 5 회전문이 돌고 직원들이 일제히 허리를 숙였다
     B(STORE, M({"lady": [-0.7, -13.6, 0], "son": [1.3, -14.0, 0]}, {k: [x, y, yw] for k, (x, y, yw) in STAFF.items()}),
       look="ds_day",

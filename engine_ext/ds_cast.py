@@ -89,12 +89,16 @@ def ds_color(part, p, n, spec):
             if front and y > 0.6 and abs(abs(x) - 0.22) < 0.04:
                 c = hexc(d.get("logo", "#D4AF5A"))
         if front and d.get("stain"):                               # 쏟아진 커피 자국 (가슴에서 아래로 흘러내림)
-            for (sx, sy, r) in ((0.05, 0.45, 0.32), (-0.25, 0.3, 0.2), (0.3, 0.2, 0.18), (-0.05, 0.05, 0.16)):
+            ang = np.arctan2(y - 0.42, x + 0.1)
+            rr = 0.17 + 0.05 * np.sin(ang * 5) + 0.03 * np.sin(ang * 11 + 1)
+            if (x + 0.1) ** 2 + (y - 0.42) ** 2 < rr * rr:
+                c = shade(c, 0.55) * 0.5 + hexc("#5a3a1e") * 0.5           # 젖은 커피 자국 (불규칙한 가장자리)
+            for (sx, sy, r) in ((0.18, 0.55, 0.05), (-0.32, 0.5, 0.04), (0.12, 0.25, 0.04), (-0.28, 0.28, 0.035)):
                 if (x - sx) ** 2 + (y - sy) ** 2 < r * r:
-                    c = hexc("#6a4426") if (x - sx) ** 2 + (y - sy) ** 2 < (r * 0.8) ** 2 else hexc("#8a6038")
-            for (sx, top, bot) in ((-0.22, 0.2, -0.45), (0.12, 0.1, -0.3), (0.34, 0.1, -0.6)):
-                if abs(x - sx) < 0.035 and bot < y < top:
-                    c = hexc("#6a4426")
+                    c = shade(c, 0.55) * 0.5 + hexc("#5a3a1e") * 0.5       # 튄 방울
+            for (sx, top, bot) in ((-0.16, 0.3, -0.2), (0.0, 0.3, -0.45), (-0.05, 0.3, -0.05)):
+                if abs(x - sx) < 0.022 and bot < y < top:
+                    c = shade(c, 0.6) * 0.5 + hexc("#5a3a1e") * 0.5       # 흘러내린 줄기
         if y < -0.88 and st != "fur":
             c = shade(c, 0.85)
         return c
@@ -174,9 +178,9 @@ def S(skin, style, color, accent, pants, hair, seed, height=1.0, shoes="#2a2a2a"
 STAFF_V, STAFF_T = "#1F4A3E", "#B89A4A"          # 백화점 직원 조끼 (진녹색) + 금색 넥타이
 DS_CAST = {
     # 도현 (20): 백화점 1층 알바생. 흰 셔츠 + 진녹색 조끼 + 이름표, 결 있는 부스스한 웨이브 흑갈색 머리
-    "ds_dohyun": D("#F2CDA8", "staff", STAFF_V, ("shaggy", "#2a1c14"), 71, pants="#22252b", tie=STAFF_T),
-    "ds_dohyun_c": D("#F2CDA8", "staff", STAFF_V, ("shaggy", "#2a1c14"), 71, pants="#22252b", tie=STAFF_T, stain=True),
-    "ds_dohyun_cn": D("#F2CDA8", "staff", STAFF_V, ("shaggy", "#2a1c14"), 71, pants="#22252b", tie=STAFF_T, tag=False,
+    "ds_dohyun": D("#F2CDA8", "staff", STAFF_V, ("messy_kid", "#2a1c14"), 71, pants="#22252b", tie=STAFF_T),
+    "ds_dohyun_c": D("#F2CDA8", "staff", STAFF_V, ("messy_kid", "#2a1c14"), 71, pants="#22252b", tie=STAFF_T, stain=True),
+    "ds_dohyun_cn": D("#F2CDA8", "staff", STAFF_V, ("messy_kid", "#2a1c14"), 71, pants="#22252b", tie=STAFF_T, tag=False,
                       stain=True),
     # 수아 (20): 같은 유니폼, 높게 묶은 포니테일
     "ds_sua": D("#F7D9BE", "staff", STAFF_V, ("high_pony", "#3a2418"), 72, height=0.95, pants="#22252b", tie=STAFF_T),

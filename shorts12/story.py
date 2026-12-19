@@ -52,7 +52,7 @@ LINES = [
     dict(spk="son", tag="tense", tts="엄마, 우리 카드 다 막혔대.", cap="엄마... 우리 카드 다 막혔대!"),
     dict(spk="narr", tag="calm", tts="경호원들이 두 사람을, 정문 밖까지 정중히 안내했다."),
     dict(spk="mgr", tag="pause tense", tts="사, 사장님. 저는 그냥 시키는 대로.", cap="사, 사장님... 저는 그냥 시키는 대로..."),
-    dict(spk="dohyun", tag="confident", tts="매니저님. 손님 따라 바뀌는 고개는, 이제 필요 없어요."),
+    dict(spk="dohyun", tag="confident", tts="매니저님. 사람을 카드 색깔로 보는 직원은, 이제 필요 없어요."),
     dict(spk="narr", tag="calm", tts="그날, 조끼를 벗은 사람은 내가 아니라 박 매니저였다."),
     dict(spk="narr", tag="pause warmly", tts="그날 밤, 수아와 직원들이 작은 케이크에 초를 켰다."),
     dict(spk="narr", tag="pause emotional slowly", tts="그리고 새 규칙이 생겼다. 카드 색깔 말고, 사람을 볼 것."),

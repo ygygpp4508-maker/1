@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""엔진 클립 만들기 (17편): "들어온 손님은 7명, 나간 손님은 6명".
+"""엔진 클립 만들기 (18편): "사형수 100명이 풀섬에 보내졌다".
 
 usage: python build_clip.py <engine_root> <voice_dir> [clip_name]
 writes <engine>/bounce/clips/<clip>/{plan.json, timings.json, captions.json, subs.json, audio/vo.wav, audio/music.wav}
@@ -159,463 +159,331 @@ THINK = {"rarm.swing": 120, "rarm.raise": -38, "larm.swing": 40, "larm.raise": -
 SCAN = {"rarm.swing": 70, "rarm.raise": -12, "head.nod": 14}
 HAND_ON = {"rarm.swing": 60, "rarm.raise": -10, "head.nod": 8}
 
-CAST_MAP = {"dh": "cv_doha", "sr": "cv_serin", "ms": "cv_mask", "tx": "cv_taxi", "rd": "cv_rider", "u0": "cv_uni0", "u1": "cv_uni1",
-            "gp": "cv_grandpa", "c0": "cv_cop0", "c1": "cv_cop1", "mm": "cv_mom"}
-STORE, COOL, STREET = "cv_store", "cv_cooler", "cv_street"
-CLERK = (-11.0, -2.0, 90)       # 알바 자리 (+x 를 봄)
-GUEST = (-6.6, -2.0, 270)       # 손님 자리
-RAMEN = (11.0, -1.0, 2.62)      # 창가 테이블 위 컵라면
-SEAT = (9.6, -1.0, 90)          # 창가 의자 (유리 쪽을 봄)
-INDOOR = (11.0, 7.0)            # 유리문 안쪽
-CDOOR = (10.5, -11.0)           # 냉장 창고 문 앞
-BELL = (-8.2, -1.2, 1.6)        # 계산대 밑 비상벨
-MONI = (-9.6, 0.6)              # CCTV 모니터
-CCTV = dict(cctv=True)          # overlay.py 가 이 줄을 CCTV 화면(흑백 + 시간 + REC)으로 그림
 
 
-def cam_top(at, on, **kw):
-    """천장 CCTV 카메라 시점 (왼쪽 뒤 위에서 내려다봄)."""
-    d = dict(at=at, on=on, size="wide", height="high", az=45, world_az=True, el=38, fov=70)
-    d.update(kw)
-    return d
+def run(who, x, y, at="w0"):
+    return dict(who=who, do="run", to=[x, y], at=at)
 
 
-def ramen(name="ramen", show=None, hide=None, open_=True, x=None, y=None, z=None):
-    d = P("cup_ramen" if open_ else "cup_ramen_closed", RAMEN[0] if x is None else x, RAMEN[1] if y is None else y,
-          RAMEN[2] if z is None else z, name=name)
-    if show is not None:
-        d["show"] = show
-    if hide is not None:
-        d["hide"] = hide
-    return d
+CAST_MAP = {"ry": "gr_ryu", "jn": "gr_jin", "ja": "gr_jin_ankle", "jg": "gr_jin_grass", "sh": "gr_soha", "of": "gr_officer",
+            "p0": "gr_pris0", "p1": "gr_pris1", "p2": "gr_pris2", "p3": "gr_pris3", "p4": "gr_pris4", "p5": "gr_pris5",
+            "g0": "gr_grassman", "g1": "gr_grassman_crouch"}
+COURT, ISLAND, GRAVE, HEART, SHORE = "gr_court", "gr_island", "gr_grave", "gr_heart", "gr_shore"
+W = dict(world_az=True)
+ROCK = (6.0, -6.0)             # 풀섬 평평한 바위 (윗면 2.2)
+SEED = (0.0, -9.5, 0.8)        # 고목 뿌리 사이 씨앗 자리
+BEAST = (0.0, -3.0)            # 풀 짐승 자리 (+y 를 봄)
+CRACK = (-6.0, -2.0, 1.2)      # 해안 바위 틈
+ROW = [-7.5, -4.5, -1.5, 1.5, 4.5, 7.5]
 
 
-def enter(who, at, to, start=None):
-    """유리문으로 들어와 걸어감."""
-    s = start or (INDOOR[0] + 1.2, INDOOR[1])
-    return [dict(who=who, do="show", at=at), walk(who, to[0], to[1], at)], [s[0], s[1], 270]
+def grow(prop, x, y, z, at, yaw=0.0, dur=0.9, name=None, s1=1.0):
+    """풀이 자라 오름: 크기 0.05 -> s1 (path scale)."""
+    return P(prop, x, y, z, name=name or prop, yaw=yaw,
+             path=[[at, x, y, yaw, z, 0.0, 0.05], [at + "+%.2f" % dur if isinstance(at, str) else at + dur, x, y, yaw, z, 0.0, s1]])
+
+
+def swap(a, b, at):
+    """a 를 감추고 같은 자리의 b 를 보여 줌 (풀이 덮인 모습 등)."""
+    return [dict(who=a, do="hide", at=at), dict(who=b, do="show", at=at)]
 
 
 BEATS = [
-    # 0 새벽 3시. CCTV에 손님 7명이 들어왔다 (CCTV 시점: 손님들이 줄줄이 들어오고 위에 IN 숫자가 올라감)
-    B(STORE, {"tx": [8.5, 5.5, 270], "rd": [10.0, 7.5, 250], "u0": [6.0, 3.0, 230], "u1": [7.0, 1.8, 230],
-              "gp": [11.8, 7.0, 270], "sr": [12.6, 7.4, 270], "ms": [12.8, 9.0, 270], "dh": list(CLERK)}, look="cv_store",
-      do=[walk("tx", 2.0, 4.0, 0), walk("rd", 4.0, 6.5, 0.1), walk("u0", 0.5, 0.5, 0), walk("u1", 1.5, -0.5, 0.05),
-          walk("gp", 7.0, 6.0, 0.3), walk("sr", 9.0, 2.0, 0.5), walk("ms", 10.6, 6.0, "w4"), fc("dh", "neutral"),
-          hold("dh", "barcode_scanner", 0), pose("dh", SCAN, 0, keep=True)],
-      props=[P("dog_small", 11.0, 7.6, 0, name="dog", path=[[0.3, 11.0, 7.6, 270], [2.0, 7.6, 6.6, 270]]),
-             P("counter_7_6", 2.0, 2.0, 8.0, name="count", show="w4")],
-      shots=[cam_top(0, ["tx", "rd", "u0", "u1", "gp", "sr"], move="push", amount=0.1)],
-      sfx=[["cv_door_chime", 0.05, 0.5], ["cv_footstep_tile", 0.3, 0.3], ["cv_door_chime", "w4", 0.5]], **CCTV),
-    # 1 그런데 나간 건, 6명이었다 (모니터 숫자판 OUT 6 클로즈업, 줌)
-    B(STORE, {"dh": list(CLERK)}, look="cv_store_dim",
-      do=[fc("dh", "shock", "w1")],
-      props=[P("counter_7_6", 0.0, 2.0, 5.0, name="count", yaw=0)],
-      shots=[sh(0, "prop:count", 0.7, "chest", 0, world_az=True, el=0, fov=44, move="push", amount=0.3),
-             sh("w2", "dh", "close", "chest", 20, el=0, fov=42)],
-      sfx=[["cv_reveal_sting", 0.1, 0.55], ["cv_heartbeat", "w2", 0.45]]),
-    # 2 나는 도하. 이 편의점의 야간 알바생이다 (계산대에서 바코드 찍기, 이름표)
-    B(STORE, {"dh": list(CLERK), "tx": list(GUEST)}, look="cv_store",
-      do=[hold("dh", "barcode_scanner", 0), pose("dh", SCAN, 0), fc("dh", "smile", "w1"), fc("tx", "neutral"),
-          pose("dh", WAVE_SMALL, "w3")],
-      shots=[sh(0, "dh", "medium", "chest", 40, el=4, fov=52, move="push", amount=0.15), sh("w3", "dh", "close", "chest", 10, el=2)],
-      sfx=[["cv_beep_scan", 0.4, 0.5], ["cv_register", 1.3, 0.4]]),
-    # 3 비 오는 밤엔 손님이 거의 없다. 그래서 창고에서 물건을 채우고 있었다 (밖: 빗속 가게 / 안: 진열대 채우기)
-    B(STREET, {"dh": [0.0, -12.0, 0]}, look="cv_rain",
-      do=[dict(who="dh", do="hide", at=0)],
-      props=[mk("shop", 0, -9, 4, 14, 8)],
-      shots=[sh(0, "prop:shop", 1.0, "chest", 0, world_az=True, el=10, fov=58, move="push", amount=0.2)],
-      sfx=[["cv_rain_tap", 0.0, 0.4], ["cv_rain_tap", 2.0, 0.35]]),
-    # 4 계산대로 돌아오니, 가게 안엔 아무도 없었다 (상자 들고 돌아와 텅 빈 가게를 둘러봄)
-    B(STORE, {"dh": [-4.5, -9.5, 0]}, look="cv_store",
-      do=[hold("dh", "drink_box", 0, "w2"), walk("dh", -9.5, -4.5, 0.1), fc("dh", "neutral"),
-          dict(who="dh", do="look", turn=40, at="w3"), fc("dh", "worried", "w3")],
-      shots=[sh(0, "dh", "medium", "chest", 30, el=6, fov=56), sh("w3", "dh", "wide", "high", 20, world_az=True, el=24, fov=66)],
-      sfx=[["cv_footstep_tile", 0.3, 0.3], ["cv_footstep_tile", 0.8, 0.3], ["cv_fridge_hum_short", "w3", 0.3]]),
-    # 5 창가 테이블 위에, 컵라면 하나만 김을 내고 있었다
-    B(STORE, {"dh": [4.5, -1.0, 90]}, look="cv_store",
-      do=[fc("dh", "worried")],
-      props=[ramen(), P("chopsticks_wrapped", RAMEN[0] - 0.2, RAMEN[1] + 0.9, RAMEN[2], name="chop")],
-      shots=[sh(0, "prop:ramen", 0.5, "chest", 150, world_az=True, el=18, fov=42, move="push", amount=0.3)],
-      sfx=[["cv_rain_tap", 0.0, 0.3]]),
-    # 6 손님? 라면 다 불어요.
-    B(STORE, {"dh": [7.0, 0.5, 60]}, look="cv_store",
-      do=[fc("dh", "neutral"), pose("dh", CHAT, 0.2), dict(who="dh", do="look", turn=-30, at="w2")],
-      props=[ramen()],
-      shots=[sh(0, "dh", "medium", "chest", 30, el=4, fov=50)]),
-    # 7 대답은 없었다. 나는 CCTV를 돌려 보았다 (모니터 앞, 되감기)
-    B(STORE, {"dh": list(CLERK)}, look="cv_store_dim",
-      do=[fc("dh", "determined", "w2"), pose("dh", PRESS, "w3")],
-      props=[mk("moni", MONI[0], MONI[1], 2.5, 1.6, 1.4)],
-      shots=[sh(0, "dh", "medium", "chest", 60, el=2, fov=50), sh("w3", "prop:moni", 0.6, "chest", 80, world_az=True, el=6, fov=44,
-                                                                    move="push", amount=0.25)],
-      sfx=[["cv_cctv_rewind", "w3", 0.5]]),
-    # 8 2시 40분. 택시 기사, 배달 기사, 대학생 둘 (CCTV: 셋이 차례로 들어옴)
-    B(STORE, {"tx": [11.8, 7.0, 270], "rd": [12.4, 8.4, 270], "u0": [12.6, 9.6, 270], "u1": [13.4, 9.6, 270]}, look="cv_store",
-      do=[walk("tx", 3.0, 3.0, "w1"), walk("rd", 6.0, 5.0, "w4"), walk("u0", 2.0, 0.0, "w6"), walk("u1", 3.0, -1.0, "w6+0.2"),
-          fc("tx", "neutral"), fc("u0", "laugh"), fc("u1", "smile")],
-      shots=[cam_top(0, ["tx", "rd"]), cam_top("w6", ["u0", "u1"], az=35)],
-      sfx=[["cv_door_chime", "w1", 0.4], ["cv_door_chime", "w4", 0.4], ["cv_door_chime", "w6", 0.4]], **CCTV),
-    # 9 강아지와 할아버지, 노란 비니의 여학생, 그리고 검은 마스크 남자
-    B(STORE, {"gp": [11.8, 7.0, 270], "sr": [12.6, 8.0, 270], "ms": [13.2, 9.4, 270]}, look="cv_store",
-      do=[walk("gp", 6.0, 5.0, 0), walk("sr", 9.0, 2.0, "w2"), walk("ms", 10.0, 5.0, "w5"), fc("gp", "smile"), fc("sr", "worried"),
-          fc("ms", "cold")],
-      props=[P("dog_small", 11.0, 7.8, 0, name="dog", path=[[0.0, 11.0, 7.8, 270], [1.6, 7.0, 5.8, 270]])],
-      shots=[cam_top(0, ["gp"]), cam_top("w2", ["sr"], size="medium", az=50), cam_top("w5", ["ms"], size="medium", az=40)],
-      sfx=[["cv_door_chime", 0.05, 0.4], ["cv_door_chime", "w2", 0.4], ["cv_door_chime", "w5", 0.4]], **CCTV),
-    # 10 하나, 둘, 셋... 나가는 사람을 세어 보니, 여섯 (나가는 사람마다 번호)
-    B(STORE, {"tx": [9.0, 6.0, 90], "rd": [7.5, 5.0, 90], "u0": [6.0, 4.0, 90], "u1": [5.0, 3.0, 90], "gp": [4.0, 6.0, 90],
-              "ms": [3.0, 5.0, 90]}, look="cv_store",
-      do=[walk("tx", 13.6, 8.0, 0), walk("rd", 13.6, 8.6, "w1"), walk("u0", 13.6, 9.0, "w2"), walk("u1", 13.8, 9.4, "w2+0.2"),
-          walk("gp", 13.6, 8.2, "w4"), walk("ms", 13.6, 8.4, "w5")],
-      props=[P("dog_small", 4.8, 6.4, 0, name="dog", path=[["w4", 4.8, 6.4, 90], ["w5", 12.0, 8.0, 90]])],
-      shots=[cam_top(0, ["tx", "rd", "u0"], az=20), cam_top("w4", ["gp", "ms"], az=30)],
-      sfx=[["cv_tick", 0.1, 0.4], ["cv_tick", "w1", 0.4], ["cv_tick", "w2", 0.4], ["cv_tick", "w5", 0.45]], **CCTV),
-    # 11 노란 비니의 여학생이, 나간 화면이 없었다 (빈 유리문 CCTV 정지, 도하 얼굴)
-    B(STORE, {"dh": list(CLERK)}, look="cv_store_dim",
-      do=[fc("dh", "shock", "w2"), pose("dh", PEER, 0)],
-      props=[mk("moni", MONI[0], MONI[1], 2.5, 1.6, 1.4)],
-      shots=[sh(0, "prop:moni", 0.5, "chest", 80, world_az=True, el=4, fov=42, move="push", amount=0.3),
-             sh("w2", "dh", "close", "chest", 70, el=0, fov=40, move="push", amount=0.2)],
-      sfx=[["cv_heartbeat", "w2", 0.5]]),
-    # 12 뒷문은 잠겨 있고, 화장실도 비어 있었다
-    B(STORE, {"dh": [-11.0, -9.0, 180]}, look="cv_store",
-      do=[pose("dh", TOUCH, 0.2), fc("dh", "worried"), walk("dh", -6.0, -9.5, "w3"), dict(who="dh", do="look", turn=-50, at="w4")],
-      props=[mk("backdoor", -12.4, -9.0, 3.0, 3, 6)],
-      shots=[sh(0, "dh", "medium", "chest", -30, el=4), sh("w3", "dh", "medium", "chest", 40, el=6)],
-      sfx=[["cv_glass_tap", 0.4, 0.35], ["cv_footstep_tile", "w3", 0.3]]),
-    # 13 그럼 그 애는, 대체 어디로 간 거지?
-    B(STORE, {"dh": [0.5, 2.5, 20]}, look="cv_store",
-      do=[fc("dh", "worried"), pose("dh", THINK, "w1", keep=True), dict(who="dh", do="look", turn=-35, at="w3")],
-      shots=[sh(0, "dh", "medium", "high", 0, el=30, fov=60, move="push", amount=0.25)],
-      sfx=[["cv_tick", "w3", 0.35]]),
-    # 14 첫 번째 단서는, 컵라면이었다
-    B(STORE, {"dh": [9.2, 1.8, 135]}, look="cv_store",
-      do=[fc("dh", "determined"), pose("dh", PEER, 0.1)],
-      props=[ramen()],
-      shots=[sh(0, "prop:ramen", 0.45, "chest", 160, world_az=True, el=14, fov=40, move="push", amount=0.3)],
-      sfx=[["cv_reveal_sting", "w2", 0.45]]),
-    # 15 물은 부어져 있는데, 젓가락은 포장도 안 뜯겨 있었다
-    B(STORE, {"dh": [9.2, 1.8, 135]}, look="cv_store",
-      do=[fc("dh", "neutral"), pose("dh", TOUCH, "w3")],
-      props=[ramen(), P("chopsticks_wrapped", RAMEN[0] - 0.2, RAMEN[1] + 0.9, RAMEN[2], name="chop")],
-      shots=[sh(0, "prop:ramen", 0.35, "chest", 150, world_az=True, el=40, fov=38), sh("w3", "prop:chop", 0.35, "chest", 170, world_az=True, el=28, fov=38)],
-      sfx=[["cv_kettle_pour", 0.0, 0.35]]),
-    # 16 면은 아직 덜 불어 있었다. 물 부은 지 3분도 안 됐다 (뚜껑 열어 보기 + 3분 타이머)
-    B(STORE, {"dh": [9.2, 1.8, 135]}, look="cv_store",
-      do=[fc("dh", "determined"), pose("dh", TOUCH, 0)],
-      props=[ramen(), P("timer_3min", RAMEN[0] - 0.6, RAMEN[1] + 1.5, 5.0, name="timer", show="w4", yaw=300)],
-      shots=[sh(0, "prop:ramen", 0.35, "chest", 140, world_az=True, el=45, fov=38), sh("w4", "prop:timer", 0.8, "chest", 160, world_az=True, el=6, fov=46)],
-      sfx=[["cv_tick", "w4", 0.4], ["cv_tick", "w5", 0.4]]),
-    # 17 먹으려던 라면을 두고, 갑자기 숨어야 할 일이 생긴 거다
-    B(STORE, {"dh": [8.0, 1.0, 60]}, look="cv_store_dim",
-      do=[fc("dh", "worried", "w3"), dict(who="dh", do="look", turn=-60, at="w3")],
-      props=[ramen()],
-      shots=[sh(0, "dh", "close", "chest", 20, el=2, fov=44, move="push", amount=0.25)],
-      sfx=[["cv_heartbeat", "w4", 0.4]]),
-    # 18 두 번째 단서는, 컵라면 밑에 깔린 영수증이었다
-    B(STORE, {"dh": [9.2, 1.8, 135]}, look="cv_store",
-      do=[fc("dh", "determined"), hold("dh", "receipt_hand", "w3"), pose("dh", HOLD_UP, "w3", keep=True)],
-      props=[ramen(), P("receipt_flat", RAMEN[0] + 0.3, RAMEN[1] - 0.6, RAMEN[2], name="rc", hide="w3")],
-      shots=[sh(0, "prop:rc", 0.5, "chest", 150, world_az=True, el=36, fov=38), sh("w3", "dh", "medium", "chest", 30, el=0, fov=46)],
-      sfx=[["cv_reveal_sting", "w3", 0.4]]),
-    # 19 컵라면 1개, 그리고 핫팩 3개 (영수증 확대, 형광펜)
-    B(STORE, {"dh": [0.0, 0.0, 0]}, look="cv_store",
-      do=[dict(who="dh", do="hide", at=0)],
-      props=[P("receipt", 0.0, 2.0, 4.0, name="rc", yaw=0, hide="w2"), P("receipt_hl", 0.0, 2.0, 4.0, name="rc2", yaw=0, show="w2")],
-      shots=[sh(0, "prop:rc", 0.35, "chest", 0, world_az=True, el=0, fov=36, move="push", amount=0.2)],
-      sfx=[["cv_highlight", "w2", 0.55]]),
-    # 20 실내에서 핫팩을 3개나? 추운 데 오래 있을 생각이었어
-    B(STORE, {"dh": [9.2, 1.8, 135]}, look="cv_store",
-      do=[hold("dh", "receipt_hand", 0), fc("dh", "awe"), pose("dh", THINK, "w4", keep=True), fc("dh", "determined", "w4")],
-      shots=[sh(0, "dh", "close", "chest", 10, el=2, fov=44), sh("w4", "dh", "medium", "chest", -30, el=4)]),
-    # 21 이 가게에서 제일 추운 곳은, 딱 한 군데다 (냉장 창고 문으로 천천히 밀어 들어가는 카메라)
-    B(STORE, {"dh": [6.0, -6.5, 140]}, look="cv_store_dim",
-      do=[fc("dh", "determined"), dict(who="dh", do="look", turn=-10, at="w2")],
-      props=[P("store_cooler_door", 10.5, -11.6, 0, name="cdoor"), mk("cd", 10.5, -11.4, 3.2, 3, 6)],
-      shots=[sh(0, "prop:cd", 1.0, "chest", 10, world_az=True, el=4, fov=50, move="push", amount=0.35)],
-      sfx=[["cv_fridge_hum_short", 0.2, 0.4]]),
-    # 22 나는 음료 냉장 창고의 문을, 조용히 열었다
-    B(STORE, {"dh": [10.0, -8.6, 180]}, look="cv_store_dim",
-      do=[pose("dh", TOUCH, 0.2), walk("dh", 10.3, -10.6, "w4"), fc("dh", "worried")],
-      props=[P("store_cooler_door", 10.5, -11.6, 0, name="cdoor", hide="w3"), P("store_cooler_door_open", 10.5, -11.6, 0, name="cdoor2", show="w3")],
-      shots=[sh(0, "dh", "medium", "chest", 160, el=6, fov=54)],
-      sfx=[["cv_door_creak", "w3", 0.5]]),
-    # 23 음료 상자 뒤에, 그 애가 핫팩을 꼭 쥐고 웅크리고 있었다
-    B(COOL, {"sr": [2.2, -5.0, 0], "dh": [0.0, 6.0, 180]}, look="cv_cold",
-      do=[pose("sr", CROUCH, 0, keep=True), fc("sr", "fear"), hold("sr", "hot_pack", 0), dict(who="sr", do="look", turn=-20, nod=-10, at="w3"),
-          walk("dh", -1.8, 0.5, 0)],
-      props=[P("drink_box_stack", 3.0, -3.0, 0, name="boxes")],
-      shots=[sh(0, "dh", "medium", "chest", 150, el=6, fov=56), sh("w3", "sr", "close", "chest", 35, el=10, fov=44, move="push", amount=0.25)],
-      sfx=[["cv_fridge_hum_short", 0.0, 0.3], ["cv_heartbeat", "w3", 0.4]]),
-    # 24 쉿. 그 아저씨... 아직 밖에 있어요?
-    B(COOL, {"sr": [2.2, -5.0, 20], "dh": [1.0, -2.6, 200]}, look="cv_cold",
-      do=[pose("sr", HUSH, 0), fc("sr", "fear"), fc("dh", "shock")],
-      props=[P("drink_box_stack", 3.0, -3.0, 0, name="boxes")],
-      shots=[sh(0, "sr", "close", "chest", 10, el=4, fov=44), sh("w3", "dh", "close", "chest", -20, el=2, fov=44)]),
-    # 25 창밖을 보니, 검은 마스크 남자가 빗속에 서서 가게 안을 보고 있었다 (밖에서 본 유리창 + 남자 등)
-    B(STREET, {"ms": [-2.0, -5.0, 180]}, look="cv_rain",
-      do=[fc("ms", "cold"), pose("ms", PEER, 0, keep=True), dict(who="ms", do="look", turn=15, at="w4")],
-      props=[mk("shop", 0, -9, 4, 14, 8)],
-      shots=[sh(0, "ms", "medium", "chest", 20, el=4, fov=52), sh("w4", "ms", "close", "chest", 190, el=0, fov=44, move="push", amount=0.25)],
-      sfx=[["cv_rain_tap", 0.0, 0.45], ["cv_rain_tap", 2.0, 0.45]]),
-    # 26 저 사람이 차 유리 깨는 걸 봤어요. 그래서 계속 따라와요 (깨진 차 유리 + 세린)
-    B(STREET, {"ms": [-3.0, 3.2, 90]}, look="cv_rain",
-      do=[fc("ms", "cold"), pose("ms", PEER, 0)],
-      props=[P("car_broken", -5.0, 1.0, 0, name="car", yaw=0)],
-      shots=[sh(0, "prop:car", 1.0, "chest", 20, world_az=True, el=8, fov=52, move="push", amount=0.2)],
-      sfx=[["cv_glass_tap", 0.3, 0.45], ["cv_rain_tap", 0.0, 0.35]]),
-    # 27 CCTV 속 그 남자는, 그 애가 들어오고 딱 1분 뒤에 들어왔다
-    B(STORE, {"sr": [9.0, 2.0, 200], "ms": [12.6, 8.0, 270]}, look="cv_store",
-      do=[walk("sr", 5.5, -6.0, 0), walk("ms", 8.0, 4.0, "w5"), fc("ms", "cold"), fc("sr", "worried")],
-      shots=[cam_top(0, ["sr", "ms"], az=35)],
-      sfx=[["cv_door_chime", "w5", 0.45]], **CCTV),
-    # 28 그리고 물건은 하나도 안 사고, 진열대만 훑고 나갔다
-    B(STORE, {"ms": [5.0, 3.0, 180]}, look="cv_store",
-      do=[walk("ms", 5.0, -6.0, 0), dict(who="ms", do="look", turn=40, at="w2"), dict(who="ms", do="look", turn=-40, at="w3"),
-          walk("ms", 13.6, 8.0, "w5")],
-      shots=[cam_top(0, ["ms"], size="medium", az=25)],
-      sfx=[["cv_footstep_tile", 0.4, 0.3], ["cv_door_chime", "w5+0.4", 0.4]], **CCTV),
-    # 29 여기 꼼짝 말고 있어. 내가 지킬게.
-    B(COOL, {"sr": [2.2, -5.0, 20], "dh": [1.2, -2.8, 200]}, look="cv_cold",
-      do=[fc("dh", "determined"), pose("dh", HAND_ON, 0.2), fc("sr", "teary", "w3"), pose("sr", CROUCH, 0, keep=True)],
-      props=[P("drink_box_stack", 3.0, -3.0, 0, name="boxes")],
-      shots=[sh(0, "dh", "close", "chest", -20, el=-4, fov=46), sh("w3", ["sr", "dh"], "medium", "chest", 60, el=8, fov=52)]),
-    # 30 계산대로 돌아오자마자, 문 종소리가 울렸다
-    B(STORE, {"dh": [-9.5, -6.0, 0], "ms": [12.6, 7.0, 270]}, look="cv_store_dim",
-      do=[walk("dh", CLERK[0], CLERK[1], 0), walk("ms", 9.0, 5.0, "w3"), fc("dh", "shock", "w3"), dict(who="dh", do="look", turn=-20, at="w3")],
-      props=[P("door_bell", 12.6, 7.0, 6.4, name="dbell")],
-      shots=[sh(0, "dh", "medium", "chest", 40, el=6), sh("w3", "prop:dbell", 0.4, "chest", 110, world_az=True, el=-10, fov=40)],
-      sfx=[["cv_footstep_tile", 0.3, 0.3], ["cv_door_chime", "w3", 0.6]]),
-    # 31 아까 노란 모자 쓴 여자애, 여기 들어왔지?
-    B(STORE, {"dh": list(CLERK), "ms": list(GUEST)}, look="cv_store_dim",
-      do=[fc("ms", "cold"), pose("ms", PEER, 0), fc("dh", "worried")],
-      shots=[sh(0, "ms", "close", "low", 0, el=-10, fov=46, move="push", amount=0.2), sh("w4", "dh", "close", "chest", 30, el=0)]),
-    # 32 아뇨. 오늘은 손님이 거의 없었는데요.
-    B(STORE, {"dh": list(CLERK), "ms": list(GUEST)}, look="cv_store_dim",
-      do=[fc("dh", "neutral"), hold("dh", "barcode_scanner", 0), pose("dh", SHRUG, "w1")],
-      shots=[sh(0, "dh", "medium", "chest", 20, el=2)]),
-    # 33 거짓말하지 마. 저 라면, 누가 먹던 거야?
-    B(STORE, {"dh": list(CLERK), "ms": list(GUEST)}, look="cv_store_dim",
-      do=[fc("ms", "scream"), pose("ms", POINT, "w2"), dict(who="ms", do="look", turn=-80, at="w2")],
-      props=[ramen()],
-      shots=[sh(0, "ms", "close", "chest", -20, el=0, fov=44), sh("w3", "prop:ramen", 0.5, "chest", 150, world_az=True, el=10, fov=40, move="push", amount=0.3)],
-      sfx=[["cv_heartbeat", "w3", 0.4]]),
-    # 34 나는 계산대 밑, 소리 없는 비상벨을 눌렀다
-    B(STORE, {"dh": list(CLERK)}, look="cv_store_dim",
-      do=[pose("dh", PRESS, "w2"), fc("dh", "grit")],
-      props=[mk("bell", BELL[0] - 0.3, BELL[1], BELL[2], 1.2, 1.0)],
-      shots=[sh(0, "prop:bell", 0.35, "chest", 90, world_az=True, el=10, fov=36, move="push", amount=0.25)],
-      sfx=[["cv_silent_alarm", "w3", 0.55]]),
-    # 35 경찰이 오는 데 걸리는 시간은, 약 3분
-    B(STORE, {"dh": list(CLERK), "ms": list(GUEST)}, look="cv_store_dim",
-      do=[fc("dh", "determined"), fc("ms", "cold")],
-      props=[P("timer_3min", -8.6, 1.2, 6.2, name="timer", yaw=0, show="w3")],
-      shots=[sh(0, ["dh", "ms"], "medium", "chest", 0, world_az=True, el=6, fov=56), sh("w3", "prop:timer", 0.7, "chest", 0, world_az=True, el=0, fov=44)],
-      sfx=[["cv_tick", "w3", 0.45], ["cv_tick", "w4", 0.45]]),
-    # 36 아, 그거 제 거예요. 손님도 하나 드실래요? 딱 3분이면 돼요.
-    B(STORE, {"dh": list(CLERK), "ms": list(GUEST)}, look="cv_store_dim",
-      do=[fc("dh", "smile"), hold("dh", "cup_ramen_hand", "w3"), pose("dh", OFFER, "w3", keep=True), fc("ms", "cold", "w5")],
-      shots=[sh(0, "dh", "close", "chest", 20, el=2), sh("w5", "ms", "close", "chest", -10, el=0)]),
-    # 37 비켜. 창고 좀 봐야겠어.
-    B(STORE, {"dh": list(CLERK), "ms": list(GUEST)}, look="cv_store_dim",
-      do=[fc("ms", "scream"), pose("ms", SHOVE, 0.1), dict(who="ms", do="look", turn=-120, at="w1")],
-      shots=[sh(0, "ms", "medium", "low", 10, el=-12, fov=50, move="push", amount=0.2)],
-      sfx=[["cv_footstep_tile", "w1", 0.4]]),
-    # 38 남자가 냉장 창고 쪽으로 성큼 걸어갔다. 나는 문 앞을 막아섰다
-    B(STORE, {"ms": [2.0, -2.0, 140], "dh": [6.0, -4.0, 160]}, look="cv_store_dim",
-      do=[walk("ms", 8.0, -7.0, 0), walk("dh", 10.3, -10.0, 0.3), dict(who="dh", do="look", turn=0, at="w5"), pose("dh", BLOCK, "w5", keep=True),
-          fc("dh", "grit", "w5"), fc("ms", "scream", "w5")],
-      props=[P("store_cooler_door", 10.5, -11.6, 0, name="cdoor")],
-      shots=[sh(0, ["ms", "dh"], "wide", "chest", 60, el=8, fov=60), sh("w5", ["dh", "ms"], "medium", "chest", 10, el=4, fov=52)],
-      sfx=[["cv_footstep_tile", 0.2, 0.4], ["cv_footstep_tile", 0.6, 0.4], ["cv_footstep_tile", 1.0, 0.4], ["cv_heartbeat", "w5", 0.45]]),
-    # 39 거긴 직원만 들어갈 수 있어요!
-    B(STORE, {"dh": [10.3, -10.0, 0], "ms": [8.4, -6.8, 160]}, look="cv_store_dim",
-      do=[pose("dh", BLOCK, 0, keep=True), fc("dh", "scream"), fc("ms", "scream", "w2"), pose("ms", SHOVE, "w3")],
-      shots=[sh(0, "dh", "close", "chest", -10, el=-6, fov=46, move="push", amount=0.15)],
-      sfx=[["cv_heartbeat", 0.2, 0.4]]),
-    # 40 그 순간, 유리문 밖으로 빨갛고 파란 불빛이 번쩍였다
-    B(STREET, {"c0": [2.0, 4.0, 180]}, look="cv_police",
-      do=[dict(who="c0", do="hide", at=0)],
-      props=[P("police_car", -12.0, 4.0, 0, name="pcar", yaw=90, path=[[0.0, -12.0, 4.0, 90], ["w3", 1.0, 4.0, 90]]),
-             P("police_light_on", -12.0, 4.0, 0, name="plight", yaw=90, path=[[0.0, -12.0, 4.0, 90], ["w3", 1.0, 4.0, 90]])],
-      shots=[sh(0, "prop:pcar", 1.0, "chest", 20, world_az=True, el=6, fov=56)],
-      sfx=[["cv_siren_far", 0.0, 0.6]]),
-    # 41 꼼짝 마! 차량 털이 신고 들어온 그 사람 맞지? (경찰 둘이 들어와 남자 팔을 잡음)
-    B(STORE, {"c0": [11.0, 6.5, 230], "c1": [12.0, 7.6, 230], "ms": [8.4, -6.8, 30], "dh": [10.3, -10.0, 20]}, look="cv_police",
-      do=[walk("c0", 9.0, -5.0, 0), walk("c1", 10.0, -4.6, 0.2), pose("c0", STOP, 0.1), fc("c0", "grit"), fc("ms", "shock", "w1"),
-          pose("ms", SCARED, "w2", keep=True), fc("dh", "awe", "w3")],
-      shots=[sh(0, ["c0", "c1"], "medium", "chest", 30, el=4, fov=56), sh("w3", ["ms", "c0"], "medium", "chest", 60, el=6, fov=54)],
-      sfx=[["cv_door_chime", 0.0, 0.5], ["cv_footstep_tile", 0.3, 0.4]]),
-    # 42 라면이 익는 3분. 경찰이 오기엔, 충분한 시간이었다 (경찰차로 가는 남자, 도하 숨 돌림)
-    B(STREET, {"ms": [0.0, -4.0, 180], "c0": [1.0, -4.0, 180], "dh": [4.0, -7.0, 0]}, look="cv_police",
-      do=[walk("ms", 0.6, 3.0, 0), walk("c0", 1.6, 3.0, 0), pose("ms", SAD, 0, keep=True), fc("ms", "calm_sad"), fc("dh", "smile", "w4")],
-      props=[P("police_car", 1.0, 4.0, 0, name="pcar", yaw=90), P("police_light_on", 1.0, 4.0, 0, name="plight", yaw=90)],
-      shots=[sh(0, ["ms", "c0"], "medium", "chest", 20, el=6, fov=56), sh("w4", "dh", "close", "chest", 10, el=2)],
-      sfx=[["cv_rain_tap", 0.0, 0.3]]),
-    # 43 그날 CCTV엔, 7명이 들어오고 7명이 나갔다. 경찰차까지 포함해서 (CCTV: 세린이 경찰과 나감)
-    B(STORE, {"sr": [9.0, -6.0, 60], "c1": [10.0, -4.6, 60]}, look="cv_store",
-      do=[walk("sr", 13.6, 8.2, 0), walk("c1", 13.6, 9.0, 0.3), fc("sr", "smile"), hold("sr", "hot_pack", 0)],
-      props=[P("counter_7_7", 2.0, 2.0, 8.0, name="count", show="w6")],
-      shots=[cam_top(0, ["sr", "c1"], az=30)],
-      sfx=[["cv_door_chime", "w6", 0.45], ["cv_reveal_sting", "w6", 0.4]], **CCTV),
-    # 44 다음 날 밤. 그 애가 엄마 손을 잡고 다시 왔다 (비 갠 밤, 유리문 앞)
-    B(STREET, {"sr": [3.0, 2.0, 180], "mm": [4.6, 2.4, 180]}, look="cv_clear",
-      do=[walk("sr", 4.0, -6.8, 0), walk("mm", 5.4, -6.6, 0), fc("sr", "smile"), fc("mm", "smile")],
-      props=[mk("shop", 0, -9, 4, 14, 8)],
-      shots=[sh(0, ["sr", "mm"], "medium", "chest", 200, el=6, fov=56), sh("w4", ["sr", "mm"], "wide", "chest", 20, world_az=True, el=8, fov=58)],
-      sfx=[["cv_door_chime", "w5", 0.45]]),
-    # 45 어제 라면은 다 불었죠? 오늘은 제가 살게요.
-    B(STORE, {"dh": list(CLERK), "sr": list(GUEST), "mm": [-5.2, -0.4, 250]}, look="cv_store",
-      do=[fc("sr", "laugh"), pose("sr", OFFER, "w4"), fc("dh", "laugh", "w4"), fc("mm", "smile")],
-      shots=[sh(0, "sr", "close", "chest", -20, el=2), sh("w4", "dh", "close", "chest", 30, el=2)]),
-    # 46 계산대 위엔, 컵라면 두 개와 핫팩 하나가 놓여 있었다
-    B(STORE, {"dh": list(CLERK)}, look="cv_store",
-      do=[fc("dh", "smile")],
-      props=[ramen("r1", x=-9.0, y=-2.6, z=2.42, open_=False), ramen("r2", x=-9.0, y=-1.4, z=2.42, open_=False),
-             P("hot_pack", -8.6, -0.6, 2.42, name="hp")],
-      shots=[sh(0, "prop:r1", 0.5, "chest", 0, world_az=True, el=35, fov=40, move="push", amount=0.25)],
-      sfx=[["sparkle", "w2", 0.3]]),
-    # 47 그날 이후 나는, 손님이 들어오면 꼭 세어 본다. 들어온 만큼, 무사히 나가는지.
-    B(STORE, {"dh": list(CLERK), "tx": [12.6, 7.0, 270]}, look="cv_store",
-      do=[walk("tx", 6.0, 3.0, "w3"), fc("dh", "smile"), pose("dh", WAVE_SMALL, "w4"), fc("tx", "smile")],
-      shots=[sh(0, "dh", "medium", "chest", 30, el=4, move="push", amount=0.15), sh("w7", ["dh"], "wide", "high", 60, el=20, fov=60, move="pull", amount=0.2)],
-      sfx=[["cv_door_chime", "w3", 0.45]]),
+    # 0 사형수 100명이 풀섬으로 보내졌다 (처형장: 줄 선 사형수들을 감독관 뒤에서, 숫자판 100)
+    B(COURT, dict({"p%d" % k: [ROW[k], 2.0, 180] for k in range(6)}, ry=[-3.0, 4.6, 180], jn=[0.0, 4.6, 180], sh=[3.0, 4.6, 180],
+                  of=[0.0, -5.5, 0]), look="gr_court",
+      do=[fc("ry", "worried"), fc("jn", "cold"), fc("sh", "cold"), fc("of", "cold")] + [fc("p%d" % k, "worried") for k in range(6)],
+      props=[P("counter_100", 0.0, 6.0, 8.5, name="count", yaw=0, show="w1")],
+      shots=[sh(0, ["p0", "p5", "ry", "sh"], "wide", "high", 180, el=26, fov=66, move="push", amount=0.15, **W)],
+      sfx=[["gr_gong", 0.05, 0.6], ["gr_chain", "w1", 0.4]]),
+    # 1 그리고 섬에서 돌아온 건, 단 1명이었다 (안개 바다 위 배 한 척이 홀로)
+    B(SHORE, {}, look="gr_fog",
+      props=[P("boat", 6.0, 14.0, 0, name="boat", yaw=90, path=[[0.0, 10.0, 12.0, 90], ["w5", 2.0, 12.0, 90]])],
+      shots=[sh(0, "prop:boat", 1.2, "chest", 0, el=6, fov=56, move="push", amount=0.1, **W)],
+      sfx=[["gr_wave", 0.0, 0.5], ["gr_boat_creak", "w2", 0.4], ["gr_sting", "w4", 0.4]]),
+    # 2 나는 류. 궁궐의 정원사였다 (회상: 풀 덤불을 다듬는 류)
+    B(COURT, {"ry": [-2.0, 0.0, 300]}, look="gr_dawn",
+      do=[fc("ry", "smile"), pose("ry", WORK, 0.2, keep=True), fc("ry", "proud", "w2")],
+      props=[P("grass_tuft", 0.2, -0.6, 0, name="t1", size="M"), P("grass_tuft", 1.6, 1.2, 0, name="t2", size="S"),
+             P("plum_tree", 3.0, -3.0, 0, name="plum")],
+      shots=[sh(0, "ry", "medium", "chest", 20, el=4, fov=52, move="push", amount=0.15)]),
+    # 3 왕의 매화나무를 죽였다는 누명을 쓰고, 사형수가 됐다
+    B(COURT, {"ry": [-2.0, 1.0, 330], "of": [3.0, 3.5, 120]}, look="gr_court",
+      do=[fc("ry", "shock"), pose("ry", SCARED, "w1"), fc("of", "cold"), pose("of", POINT, 0.3), fc("ry", "teary", "w5")],
+      props=[P("plum_tree_dead", 2.0, -3.0, 0, name="plum")],
+      shots=[sh(0, "prop:plum", 1.0, "chest", 20, el=8, fov=56, **W), sh("w3", "ry", "close", "chest", 10, el=2, fov=44, move="push", amount=0.2)],
+      sfx=[["gr_chain", "w5", 0.5]]),
+    # 4 감독관: 섬 한가운데의 천년 씨앗을 가져오는 자. 모든 죄를 사면한다
+    B(COURT, dict({"p%d" % k: [ROW[k], 2.0, 180] for k in range(6)}, ry=[-3.0, 4.6, 180], jn=[0.0, 4.6, 180], sh=[3.0, 4.6, 180],
+                  of=[0.0, -5.5, 0]), look="gr_court",
+      do=[hold("of", "scroll_decree", 0), pose("of", HOLD_UP, 0.1, keep=True), fc("of", "cold"), fc("ry", "worried"), fc("jn", "smug", "w5"),
+          fc("sh", "determined", "w5")],
+      shots=[sh(0, "of", "medium", "chest", 0, el=-6, fov=50, move="push", amount=0.15),
+             sh("w5", ["ry", "jn", "sh"], "medium", "chest", 180, el=4, fov=56, **W)],
+      sfx=[["gr_gong", "w5", 0.5]]),
+    # 5 그렇게 우리는, 안개 너머의 섬에 내던져졌다 (물가에서 해안으로 걸어 올라옴)
+    B(SHORE, {"ry": [-2.0, 7.6, 180], "jn": [1.5, 8.0, 180], "sh": [-5.0, 8.4, 180], "p0": [4.0, 8.6, 180], "p1": [-8.0, 8.8, 180],
+              "p2": [6.5, 8.8, 180]}, look="gr_fog",
+      do=[walk("ry", -2.0, 2.0, 0.1), walk("jn", 1.5, 2.6, 0.2), walk("sh", -5.0, 3.0, 0.3), walk("p0", 4.0, 3.2, 0.2),
+          walk("p1", -8.0, 3.4, 0.4), walk("p2", 6.5, 3.6, 0.3), fc("ry", "worried"), fc("jn", "cold"), fc("sh", "cold")],
+      props=[P("boat", 6.0, 14.0, 0, name="boat", yaw=90, path=[[0.0, 6.0, 14.0, 90], ["w4", 12.0, 16.0, 70]])],
+      shots=[sh(0, ["ry", "jn", "sh"], "wide", "chest", 0, el=8, fov=60, move="pull", amount=0.15)],
+      sfx=[["gr_wave", 0.0, 0.5], ["gr_footstep_grass", 0.6, 0.3]]),
+    # 6 섬은 숨이 멎을 만큼 아름다웠다. 온 땅이 눈부신 초록 풀로 덮여 있었다 (뒤에서 섬 전경, 그리고 류 얼굴)
+    B(ISLAND, {"ry": [-2.0, 10.0, 180], "jn": [1.0, 10.6, 180], "sh": [-4.6, 10.8, 180]}, look="gr_meadow",
+      do=[fc("ry", "awe"), fc("jn", "awe"), fc("sh", "awe"), dict(who="ry", do="look", turn=-20, at="w3")],
+      shots=[sh(0, ["ry", "jn", "sh"], "wide", "high", 180, el=18, fov=68, move="push", amount=0.2),
+             sh("w5", "ry", "close", "chest", 10, el=2, fov=44)],
+      sfx=[["gr_wind", 0.0, 0.4], ["gr_wind", 3.0, 0.35]]),
+    # 7 진: 이게 지옥이라고? 천국이잖아
+    B(ISLAND, {"jn": [-2.0, 2.0, 20], "ry": [2.0, 3.2, 300]}, look="gr_meadow",
+      do=[fc("jn", "laugh"), pose("jn", CHEER, "w1"), fc("ry", "worried")],
+      shots=[sh(0, "jn", "medium", "chest", 0, el=-4, fov=50, move="push", amount=0.15)],
+      sfx=[["gr_wind", 0.0, 0.3]]),
+    # 8 덩치 큰 사형수 진이, 웃으며 풀밭에 털썩 주저앉았다
+    B(ISLAND, {"jn": [-2.0, 2.0, 20], "ry": [2.0, 3.4, 300], "sh": [-5.6, 4.0, 40]}, look="gr_meadow",
+      do=[fc("jn", "laugh"), dict(who="jn", do="sit", on="floor", at="w3"), fc("ry", "worried"), fc("sh", "cold")],
+      shots=[sh(0, "jn", "wide", "chest", 15, el=8, fov=56)],
+      sfx=[["gr_footstep_grass", "w4", 0.5]]),
+    # 9 그리고 10초 뒤, 그의 발목을 풀이 감아 오르기 시작했다 (발목 풀이 자라 오름)
+    B(ISLAND, {"jn": [-2.0, 2.0, 20], "ja": [-2.0, 2.0, 20]}, look="gr_meadow",
+      do=[dict(who="jn", do="sit", on="floor", at=0), dict(who="ja", do="sit", on="floor", at=0), fc("jn", "smile"),
+          fc("ja", "worried", "w3")] + swap("jn", "ja", "w3"),
+      props=[grow("grass_tuft", -2.6, 3.4, 0, "w3", name="gt1", s1=0.8), grow("grass_tuft", -1.2, 3.6, 0, "w3+0.3", name="gt2", s1=0.6)],
+      shots=[sh(0, "jn", "medium", "chest", 10, el=6, fov=50), sh("w3", "ja", "close", "ground", 10, el=14, fov=46, move="push", amount=0.2)],
+      sfx=[["gr_grass_creep", "w3", 0.6], ["gr_heartbeat", "w5", 0.4]]),
+    # 10 진: 뭐야, 이거 안 떨어져!
+    B(ISLAND, {"ja": [-2.0, 2.0, 20]}, look="gr_meadow",
+      do=[dict(who="ja", do="sit", on="floor", at=0), fc("ja", "fear"), pose("ja", SCARED, 0.2)],
+      props=[P("grass_tuft", -2.6, 3.4, 0, name="gt1", scale=0.8)],
+      shots=[sh(0, "ja", "close", "chest", 0, el=2, fov=44, move="push", amount=0.15)],
+      sfx=[["gr_grass_creep", 0.2, 0.5]]),
+    # 11 나는 그의 팔을 잡아 일으켰다. 움직이자, 풀은 힘없이 끊어졌다
+    B(ISLAND, {"ja": [-2.0, 2.0, 20], "jn": [-2.0, 2.0, 20], "ry": [0.4, 2.6, 290]}, look="gr_meadow",
+      do=[dict(who="ja", do="sit", on="floor", at=0), dict(who="ry", do="help_up", target="ja", at="w1"), fc("ry", "determined"),
+          fc("ja", "fear"), fc("jn", "shock")] + swap("ja", "jn", "w4"),
+      props=[P("grass_tuft", -2.6, 3.4, 0, name="gt1", scale=0.8, hide="w4")],
+      shots=[sh(0, ["ry", "ja"], "medium", "chest", 20, el=6, fov=54)],
+      sfx=[["gr_grass_snap", "w4", 0.6]]),
+    # 12 류: 멈추지 마요. 이 섬에선, 멈추면 풀이 됩니다
+    B(ISLAND, {"ry": [0.4, 2.6, 330], "jn": [-2.0, 2.0, 60]}, look="gr_meadow",
+      do=[fc("ry", "determined"), pose("ry", STOP, 0.2), fc("jn", "shock")],
+      shots=[sh(0, "ry", "close", "chest", 0, el=0, fov=44, move="push", amount=0.15)]),
+    # 13 정원사는 안다. 풀은, 가만히 있는 곳에 뿌리를 내린다 (풀을 쓰다듬는 손)
+    B(ISLAND, {"ry": [0.0, 0.0, 0]}, look="gr_meadow",
+      do=[pose("ry", KNEEL, 0, keep=True), fc("ry", "calm_sad")],
+      props=[P("grass_tuft", 0.0, 1.4, 0, name="gt", size="M")],
+      shots=[sh(0, "ry", "close", "high", 20, el=20, fov=44, move="push", amount=0.15)]),
+    # 14 사형수들은 흩어져 걷기 시작했다. 하지만 밤이 되자, 문제가 생겼다
+    B(ISLAND, {"p0": [-6.0, 8.0, 180], "p1": [-2.0, 9.0, 180], "p2": [3.0, 8.4, 180], "p3": [7.0, 9.2, 180], "ry": [0.5, 6.0, 180],
+               "sh": [-3.0, 6.4, 180]}, look="gr_night",
+      do=[walk("p0", -10.0, -4.0, 0), walk("p1", -4.0, -6.0, 0.2), walk("p2", 6.0, -6.0, 0.1), walk("p3", 11.0, -3.0, 0.3),
+          walk("ry", 0.5, -2.0, 0.2), walk("sh", -3.0, -1.6, 0.3), fc("ry", "worried"), fc("sh", "cold")],
+      shots=[sh(0, ["ry", "sh", "p1", "p2"], "wide", "high", 0, el=26, fov=64, move="push", amount=0.1)],
+      sfx=[["gr_footstep_grass", 0.4, 0.3], ["gr_footstep_grass", 1.0, 0.3], ["gr_wind", "w4", 0.4]]),
+    # 15 소하: 계속 걸으면서 어떻게 자? 사람은 언젠가 멈춰야 해
+    B(ISLAND, {"ry": [0.5, 6.0, 180], "sh": [-2.2, 6.4, 180]}, look="gr_night",
+      do=[walk("ry", 0.5, -4.0, 0), walk("sh", -2.2, -3.6, 0), fc("sh", "worried"), fc("ry", "worried")],
+      shots=[sh(0, ["sh", "ry"], "medium", "chest", 10, el=4, fov=52, follow=True)],
+      sfx=[["gr_footstep_grass", 0.3, 0.3], ["gr_footstep_grass", 0.9, 0.3]]),
+    # 16 칼잡이 사형수 소하의 말이 맞았다. 그때, 풀이 한 포기도 없는 곳이 보였다 (달빛 바위)
+    B(ISLAND, {"ry": [2.0, 2.0, 225], "sh": [-0.6, 2.6, 225]}, look="gr_night",
+      do=[fc("sh", "worried"), fc("ry", "awe", "w4"), dict(who="ry", do="look", turn=-15, at="w4")],
+      props=[mk("rock", ROCK[0], ROCK[1], 1.1, 7, 2.2)],
+      shots=[sh(0, "sh", "close", "chest", 10, el=2, fov=44), sh("w4", "prop:rock", 1.0, "chest", 30, el=14, fov=56, move="push", amount=0.2, **W)],
+      sfx=[["gr_sting", "w5", 0.35]]),
+    # 17 류: 바위 위로 올라가요. 흙이 없으면, 뿌리도 못 내려요
+    B(ISLAND, {"ry": [2.0, 2.0, 225], "sh": [-0.6, 2.6, 225], "p1": [-4.0, 4.0, 225], "p2": [-1.0, 5.6, 225]}, look="gr_night",
+      do=[fc("ry", "determined"), dict(who="ry", do="point", xy=list(ROCK), at=0.2), run("sh", 3.6, -2.6, "w2"),
+          run("p1", 1.0, -3.6, "w2+0.2"), run("p2", 2.6, -1.0, "w3")],
+      shots=[sh(0, "ry", "medium", "chest", -20, el=4, fov=52)],
+      sfx=[["gr_footstep_grass", "w2", 0.4]]),
+    # 18 그날 밤, 바위에 오르지 못한 사람들은 아침에 풀무덤이 되어 있었다
+    B(ISLAND, {"ry": [3.0, -1.6, 0], "sh": [5.6, -1.2, 20]}, look="gr_meadow",
+      do=[fc("ry", "shock"), fc("sh", "fear")],
+      props=[P("grass_mound", -4.0, 2.0, 0, name="m1", var=0), P("grass_mound", -7.0, -1.0, 0, name="m2", var=1, yaw=40),
+             P("grass_mound", -1.0, 5.0, 0, name="m3", var=2, yaw=300), P("grass_mound", -9.0, 4.0, 0, name="m4", var=0, yaw=200)],
+      shots=[sh(0, "prop:m1", 1.4, "high", 330, el=30, fov=62, move="push", amount=0.15, **W), sh("w5", ["ry", "sh"], "medium", "chest", 0, el=4, fov=50)],
+      sfx=[["gr_wind", 0.0, 0.35], ["gr_heartbeat", "w5", 0.4]]),
+    # 19 100명이던 사형수는, 30명으로 줄어 있었다
+    B(ISLAND, {"ry": [3.0, -1.6, 0], "sh": [5.6, -1.2, 20], "jn": [0.6, -1.0, 340], "p0": [-1.6, -2.4, 0], "p3": [8.0, -2.0, 20]},
+      look="gr_meadow",
+      do=[fc("ry", "calm_sad"), fc("sh", "calm_sad"), fc("jn", "worried"), fc("p0", "worried"), fc("p3", "fear")],
+      props=[P("counter_100", 3.0, 3.0, 8.0, name="c1", yaw=0, hide="w2"), P("counter_30", 3.0, 3.0, 8.0, name="c2", yaw=0, show="w2")],
+      shots=[sh(0, ["p0", "ry", "sh", "p3"], "wide", "chest", 0, el=10, fov=62, move="pull", amount=0.1, **W)],
+      sfx=[["gr_sting", "w2", 0.45]]),
+    # 20 섬 한가운데로 갈수록, 풀이 이상해졌다 (풀무덤 길)
+    B(GRAVE, {"ry": [0.0, 8.0, 180], "sh": [-1.6, 9.2, 180], "jn": [1.6, 9.6, 180]}, look="gr_eerie",
+      do=[walk("ry", 0.0, 1.0, 0), walk("sh", -1.6, 2.2, 0.2), walk("jn", 1.6, 2.6, 0.3), fc("ry", "worried"), fc("sh", "worried")],
+      shots=[sh(0, ["ry", "sh", "jn"], "wide", "chest", 0, el=8, fov=60, follow=True)],
+      sfx=[["gr_footstep_grass", 0.3, 0.3], ["gr_footstep_grass", 1.0, 0.3]]),
+    # 21 풀덤불마다, 사람이 웅크린 모양이었다
+    B(GRAVE, {"g0": [-4.6, -1.0, 30], "g1": [4.6, -3.0, 330]}, look="gr_eerie",
+      props=[P("grass_mound", -5.0, 3.0, 0, name="m1", var=1, yaw=20)],
+      shots=[sh(0, "g1", "medium", "chest", 0, el=8, fov=48, move="push", amount=0.25)],
+      sfx=[["gr_heartbeat", 0.4, 0.35]]),
+    # 22 소하: 이 풀들... 설마 우리보다 먼저 온 사람들이야?
+    B(GRAVE, {"sh": [-1.6, 1.0, 140], "ry": [0.6, 0.4, 160], "g1": [4.6, -3.0, 330]}, look="gr_eerie",
+      do=[fc("sh", "fear"), pose("sh", SCARED, 0.3), fc("ry", "shock")],
+      shots=[sh(0, "sh", "close", "chest", 0, el=2, fov=44, move="push", amount=0.15)]),
+    # 23 꽃밭 사이엔 녹슨 죄수 팻말들이 꽂혀 있었다. 50년 전 날짜였다
+    B(GRAVE, {"ry": [-3.0, -2.4, 270]}, look="gr_eerie",
+      do=[pose("ry", KNEEL, 0, keep=True), fc("ry", "shock", "w5")],
+      props=[P("sign_rusty", -4.5, -4.0, 0, name="sign", var=0, yaw=0)],
+      shots=[sh(0, "prop:sign", 0.6, "chest", 10, el=4, fov=42, move="push", amount=0.25, **W), sh("w5", "ry", "close", "chest", 0, el=2, fov=44)],
+      sfx=[["gr_sting", "w5", 0.4]]),
+    # 24 이 섬은 해마다 사형수를 받아 삼키고, 더 넓게 자라나고 있었다 (높이서 본 풀무덤 들판)
+    B(GRAVE, {"ry": [0.0, 1.0, 180], "sh": [-1.6, 2.2, 180], "jn": [1.6, 2.6, 180]}, look="gr_eerie",
+      do=[fc("ry", "calm_sad")],
+      shots=[sh(0, ["ry", "sh", "jn"], "wide", "high", 0, el=50, fov=70, move="pull", amount=0.25, **W)],
+      sfx=[["gr_wind", 0.0, 0.4], ["gr_heartbeat", "w4", 0.35]]),
+    # 25 그리고 섬 한가운데, 거대한 나무 아래서 천년 씨앗이 빛나고 있었다
+    B(HEART, {"ry": [-1.6, 9.0, 180], "sh": [-4.0, 9.6, 180], "jn": [1.6, 9.8, 180]}, look="gr_heart",
+      do=[fc("ry", "awe"), fc("sh", "awe"), fc("jn", "awe")],
+      props=[P("seed_glow_big", *SEED, name="seed")],
+      shots=[sh(0, ["ry", "sh", "jn"], "wide", "high", 180, el=16, fov=66, **W),
+             sh("w6", "prop:seed", 0.5, "chest", 0, el=12, fov=40, move="push", amount=0.3, **W)],
+      sfx=[["gr_seed_glow", "w6", 0.45]]),
+    # 26 그 앞을, 풀로 된 거대한 짐승이 지키고 있었다
+    B(HEART, {"ry": [-1.6, 9.0, 180]}, look="gr_heart",
+      props=[P("seed_glow_big", *SEED, name="seed"), P("beast_grass", BEAST[0], BEAST[1], 0, name="beast", yaw=0, hide="w3"),
+             P("beast_grass_roar", BEAST[0], BEAST[1], 0, name="beast2", yaw=0, show="w3")],
+      shots=[sh(0, "prop:beast", 1.0, "chest", 0, el=-14, fov=62, move="push", amount=0.15, **W)],
+      sfx=[["gr_beast_roar", "w3", 0.7]]),
+    # 27 진: 저 씨앗만 있으면, 우린 자유다
+    B(HEART, {"jn": [1.6, 8.0, 180], "ry": [-1.6, 9.0, 180]}, look="gr_heart",
+      do=[fc("jn", "grit"), pose("jn", FIST, 0.2), fc("ry", "fear")],
+      shots=[sh(0, "jn", "close", "chest", 0, el=0, fov=44, move="push", amount=0.15)]),
+    # 28 진이 달려들었다. 짐승이 풀씨 바람을 뿜자, 진은 그 자리에 굳어 버렸다
+    B(HEART, {"jn": [1.6, 8.0, 180]}, look="gr_heart",
+      do=[run("jn", 1.0, 3.0, 0.1), fc("jn", "scream"), pose("jn", SCARED, "w5", keep=True), fc("jn", "shock", "w5")],
+      props=[P("beast_grass_roar", BEAST[0], BEAST[1], 0, name="beast", yaw=0), P("seed_wind", 0.6, 1.0, 3.0, name="wind", yaw=0, show="w3")],
+      shots=[sh(0, ["jn", "prop:beast"], "wide", "chest", 160, el=6, fov=62, **W), sh("w5", "jn", "medium", "chest", 0, el=2, fov=48)],
+      sfx=[["gr_footstep_grass", 0.3, 0.4], ["gr_beast_roar", "w3", 0.6], ["gr_seed_burst", "w3", 0.6]]),
+    # 29 멈춘 순간, 풀이 그의 온몸을 뒤덮었다
+    B(HEART, {"jn": [1.0, 3.0, 180], "jg": [1.0, 3.0, 180]}, look="gr_heart",
+      do=[pose("jn", SCARED, 0, keep=True), fc("jn", "shock")] + swap("jn", "jg", "w2"),
+      props=[grow("grass_tuft", 1.0, 3.0, 0, "w1", name="gw", s1=1.4, dur=0.6)],
+      shots=[sh(0, "jn", "close", "chest", 0, el=4, fov=46, move="pull", amount=0.2)],
+      sfx=[["gr_grass_creep", "w1", 0.7]]),
+    # 30 소하: 진! 안 돼!
+    B(HEART, {"sh": [-3.0, 8.0, 160], "jg": [1.0, 3.0, 180]}, look="gr_heart",
+      do=[fc("sh", "scream"), pose("sh", STOP, 0.1)],
+      shots=[sh(0, "sh", "close", "chest", 0, el=2, fov=44)]),
+    # 31 풀씨를 마시면 몸이 굳는다. 일부러 멈추게 해서, 풀로 만드는 거다
+    B(HEART, {"ry": [-1.6, 9.0, 160]}, look="gr_heart",
+      do=[fc("ry", "grit"), pose("ry", THINK, 0.3, keep=True), fc("ry", "determined", "w4")],
+      shots=[sh(0, "ry", "close", "chest", -15, el=2, fov=44, move="push", amount=0.2)],
+      sfx=[["gr_heartbeat", 0.3, 0.4]]),
+    # 32 류: 숨 참고, 바람을 등져요. 풀씨는 바람을 거슬러 못 날아요 (바람 방향 화살표)
+    B(HEART, {"ry": [-1.6, 9.0, 200], "sh": [-4.0, 9.4, 160]}, look="gr_heart",
+      do=[fc("ry", "determined"), dict(who="ry", do="point", xy=[12.0, 9.0], at=0.3), fc("sh", "determined", "w3")],
+      props=[P("wind_arrow", -2.0, 11.0, 6.0, name="arrow", yaw=0, show="w2")],
+      shots=[sh(0, ["ry", "sh"], "medium", "chest", 0, el=4, fov=54)],
+      sfx=[["gr_wind", "w2", 0.5]]),
+    # 33 바람의 방향을 읽는 것. 정원사가 매일 하던 일이었다
+    B(HEART, {"ry": [-1.6, 9.0, 270]}, look="gr_heart",
+      do=[pose("ry", HOLD_UP, 0.2, keep=True), fc("ry", "calm_sad"), fc("ry", "determined", "w4")],
+      shots=[sh(0, "ry", "close", "chest", 20, el=4, fov=46, move="push", amount=0.15)],
+      sfx=[["gr_wind", 0.0, 0.45]]),
+    # 34 소하가 짐승의 눈을 끌고, 나는 바람을 타고 나무 밑으로 뛰어들었다
+    B(HEART, {"sh": [-4.0, 9.4, 160], "ry": [4.0, 8.0, 200]}, look="gr_heart",
+      do=[hold("sh", "sword", 0), run("sh", -10.0, 2.0, 0.1), pose("sh", SLASH, "w2"), fc("sh", "grit"),
+          run("ry", 3.0, -7.0, "w4"), fc("ry", "grit")],
+      props=[P("beast_grass_roar", BEAST[0], BEAST[1], 0, name="beast", yaw=0, path=[[0.0, 0.0, -3.0, 0], ["w2", 0.0, -3.0, 50]])],
+      shots=[sh(0, ["sh", "prop:beast"], "wide", "chest", 200, el=8, fov=62, **W), sh("w4", "ry", "medium", "chest", 30, el=4, fov=56, follow=True)],
+      sfx=[["gr_sword_draw", 0.2, 0.6], ["gr_beast_roar", "w2", 0.5], ["gr_footstep_grass", "w4", 0.4]]),
+    # 35 씨앗을 뽑아 든 순간, 섬의 모든 풀이 한꺼번에 이쪽으로 누웠다
+    B(HEART, {"ry": [0.4, -7.6, 180]}, look="gr_heart",
+      do=[pose("ry", KNEEL, 0), hold("ry", "seed_glow", "w2"), pose("ry", HOLD_UP, "w2", keep=True), fc("ry", "awe", "w2")],
+      props=[P("seed_glow_big", *SEED, name="seed", hide="w2")],
+      fx=[spark("w2", 0.4, -8.4, 4.0, n=6, area=1.4)],
+      shots=[sh(0, "ry", "medium", "chest", 0, el=6, fov=50), sh("w3", "ry", "wide", "high", 0, el=30, fov=66, move="pull", amount=0.2)],
+      sfx=[["gr_seed_glow", "w2", 0.6], ["gr_wind", "w4", 0.5]]),
+    # 36 그리고 풀들이 누렇게 시들기 시작했다. 씨앗이, 이 섬의 심장이었던 거다
+    B(HEART, {"ry": [0.4, -7.6, 0]}, look="gr_wither",
+      do=[hold("ry", "seed_glow", 0), pose("ry", HOLD_UP, 0, keep=True), fc("ry", "awe")],
+      props=[P("beast_wither", BEAST[0], BEAST[1], 0, name="beast", yaw=0)],
+      shots=[sh(0, ["ry", "prop:beast"], "wide", "chest", 0, el=10, fov=62, move="push", amount=0.1, **W), sh("w5", "ry", "close", "chest", 0, el=2, fov=44)],
+      sfx=[["gr_wither", 0.2, 0.6], ["gr_sting", "w5", 0.4]]),
+    # 37 시든 풀 속에서, 사람들이 기침을 하며 깨어났다
+    B(GRAVE, {"p%d" % k: [(-5.0, 5.0, -4.6, 4.4, -5.2, 4.8)[k], (2.0, 0.0, -4.0, -6.0, -10.0, -12.0)[k], (30, 330, 40, 320, 20, 340)[k]]
+              for k in range(6)}, look="gr_wither",
+      do=[pose("p%d" % k, COUGH, "w1+%.1f" % (0.2 * k)) for k in range(6)] + [fc("p%d" % k, "pain") for k in range(6)] +
+         [fc("p%d" % k, "shock", "w3") for k in range(6)],
+      props=[P("grass_wither", -5.0, 2.6, 0, name="w1"), P("grass_wither", 5.0, 0.6, 0, name="w2"), P("grass_wither", -4.6, -3.4, 0, name="w3")],
+      shots=[sh(0, ["p0", "p1", "p2", "p3"], "wide", "chest", 0, el=12, fov=62, move="push", amount=0.15, **W)],
+      sfx=[["gr_cough", "w1", 0.5], ["gr_cough", "w2", 0.45], ["gr_wither", 0.0, 0.35]]),
+    # 38 진: 콜록. 나, 아직 살아 있냐?
+    B(HEART, {"jn": [1.0, 3.0, 20], "sh": [-1.6, 5.0, 160]}, look="gr_wither",
+      do=[pose("jn", COUGH, 0), fc("jn", "pain"), fc("jn", "smile", "w2"), fc("sh", "teary")],
+      props=[P("grass_wither", 1.0, 3.6, 0, name="w1")],
+      shots=[sh(0, "jn", "close", "chest", 10, el=2, fov=44, move="push", amount=0.15)],
+      sfx=[["gr_cough", 0.1, 0.6]]),
+    # 39 진도, 50년 전의 죄수들도. 풀은 사람을 죽인 게 아니라, 재우고 있었다
+    B(GRAVE, {"ry": [0.0, 1.0, 0], "sh": [-1.6, 1.4, 0], "jn": [1.8, 1.4, 0], "p0": [-4.0, -1.0, 0], "p1": [4.0, -1.0, 0],
+              "p2": [-2.4, -3.0, 0], "p3": [2.6, -3.0, 0]}, look="gr_wither",
+      do=[fc("ry", "smile"), fc("sh", "teary"), fc("jn", "laugh"), pose("jn", CHEER, "w1"), fc("p0", "smile"), fc("p1", "laugh"),
+          pose("p1", CHEER, "w2"), fc("p2", "teary"), fc("p3", "smile")],
+      shots=[sh(0, ["ry", "sh", "jn", "p0", "p1"], "wide", "chest", 0, el=8, fov=60, move="pull", amount=0.15, **W)]),
+    # 40 해안에는, 감독관의 배가 기다리고 있었다
+    B(SHORE, {"of": [5.0, 6.4, 180], "ry": [-2.0, -4.0, 0], "sh": [-4.4, -4.6, 0], "jn": [0.4, -4.8, 0]}, look="gr_dawn",
+      do=[fc("of", "cold"), fc("ry", "worried"), dict(who="ry", do="hide", at=0), dict(who="sh", do="hide", at=0), dict(who="jn", do="hide", at=0)],
+      props=[P("boat", 6.0, 14.0, 0, name="boat", yaw=90)],
+      shots=[sh(0, ["of", "prop:boat"], "wide", "chest", 0, el=8, fov=60, move="push", amount=0.15, **W)],
+      sfx=[["gr_wave", 0.0, 0.5], ["gr_boat_creak", "w2", 0.4]]),
+    # 41 감독관: 씨앗을 가진 자, 한 명만 태운다. 나머지는 섬에 남아라
+    B(SHORE, {"of": [5.0, 6.4, 180], "ry": [2.0, -1.0, 20]}, look="gr_dawn",
+      do=[fc("of", "cold"), dict(who="of", do="point", xy=[2.0, -1.0], at="w3"), fc("ry", "shock", "w4")],
+      props=[P("boat", 6.0, 14.0, 0, name="boat", yaw=90)],
+      shots=[sh(0, "of", "close", "chest", 0, el=-4, fov=44, move="push", amount=0.15), sh("w4", "ry", "medium", "chest", 0, el=2, fov=50)]),
+    # 42 그때 알았다. 왕은 이 씨앗을, 적국 땅에 심으려는 거였다
+    B(SHORE, {"ry": [2.0, -1.0, 20]}, look="gr_dawn",
+      do=[hold("ry", "seed_glow", 0), pose("ry", HANDS_LOOK, 0.2, keep=True), fc("ry", "shock"), fc("ry", "grit", "w4")],
+      shots=[sh(0, "ry", "close", "chest", 0, el=8, fov=44, move="push", amount=0.2)],
+      sfx=[["gr_heartbeat", "w2", 0.45]]),
+    # 43 류: 이 씨앗이 자라는 곳엔, 사람이 남지 않아요
+    B(SHORE, {"ry": [2.0, -1.0, 20], "of": [5.0, 6.4, 180]}, look="gr_dawn",
+      do=[hold("ry", "seed_glow", 0), fc("ry", "determined"), fc("of", "cold")],
+      props=[P("boat", 6.0, 14.0, 0, name="boat", yaw=90)],
+      shots=[sh(0, ["ry", "of"], "medium", "chest", 150, el=4, fov=56, **W), sh("w3", "ry", "close", "chest", 0, el=2, fov=44)]),
+    # 44 나는 씨앗을, 흙 한 줌 없는 바위 틈에 깊이 박아 넣었다
+    B(SHORE, {"ry": [-6.0, -0.4, 180]}, look="gr_dawn",
+      do=[hold("ry", "seed_glow", 0, "w4"), pose("ry", HAMMER_UP, "w2"), pose("ry", HAMMER_DN, "w4", keep=True), fc("ry", "grit")],
+      props=[mk("crack", CRACK[0], CRACK[1], CRACK[2], 1.2, 1.2), P("seed_glow_big", CRACK[0], CRACK[1] - 0.2, CRACK[2] - 0.3, name="sd", show="w4", scale=0.6)],
+      shots=[sh(0, "ry", "medium", "chest", 30, el=10, fov=52), sh("w4", "prop:crack", 0.5, "chest", 20, el=30, fov=40, **W)],
+      sfx=[["gr_seed_glow", "w4", 0.5], ["gr_chain", "w4+0.1", 0.25]]),
+    # 45 빈 손을 본 감독관은, 혼자 배를 돌렸다
+    B(SHORE, {"of": [5.0, 6.4, 180]}, look="gr_dawn",
+      do=[fc("of", "grit"), dict(who="of", do="turn", yaw=0, at="w2"), walk("of", 6.0, 10.5, "w2+0.4"), dict(who="of", do="hide", at="w3+0.4")],
+      props=[P("boat", 6.0, 14.0, 0, name="boat", yaw=90, path=[["w3+0.4", 6.0, 14.0, 90], [6.0, 12.0, 17.0, 60]])],
+      shots=[sh(0, "of", "medium", "chest", 0, el=4, fov=52), sh("w3", "prop:boat", 1.2, "chest", 180, el=6, fov=60, **W)],
+      sfx=[["gr_boat_creak", "w3", 0.4], ["gr_wave", 0.0, 0.4]]),
+    # 46 그날 기록엔 이렇게 적혔다. 풀섬에서 돌아온 자, 단 1명. 감독관.
+    B(SHORE, {}, look="gr_fog",
+      props=[P("boat", 6.0, 14.0, 0, name="boat", yaw=90, path=[[0.0, 6.0, 12.0, 90], ["w6", -2.0, 12.0, 90]]),
+             P("scroll_decree", 0.0, 4.0, 6.0, name="rec", yaw=0, show="w2", scale=3.0)],
+      shots=[sh(0, "prop:boat", 1.4, "chest", 0, el=6, fov=58, move="pull", amount=0.15, **W)],
+      sfx=[["gr_wave", 0.0, 0.45], ["gr_sting", "w7", 0.35]]),
+    # 47 우리는 돌아가지 않았다. 이제 이 섬엔, 풀 대신 사람이 산다 (새벽 해, 모두 함께)
+    B(ISLAND, {"ry": [0.0, 4.0, 0], "sh": [-2.2, 3.6, 10], "jn": [2.4, 3.4, 350], "p0": [-5.0, 1.0, 10], "p1": [5.0, 1.0, 350],
+               "p2": [-3.0, -1.0, 0], "p3": [3.2, -1.4, 0], "p4": [-7.0, -2.0, 15], "p5": [7.0, -2.0, 345]}, look="gr_dawn",
+      do=[fc("ry", "smile"), fc("sh", "smile"), fc("jn", "laugh"), pose("jn", CHEER, "w3"), fc("p1", "laugh"), pose("p1", CHEER, "w4"),
+          fc("p0", "smile"), fc("p2", "smile"), fc("p3", "laugh"), fc("p4", "smile"), fc("p5", "smile"), fc("ry", "proud", "w4")],
+      shots=[sh(0, "ry", "medium", "chest", 0, el=4, fov=50), sh("w4", ["ry", "sh", "jn", "p0", "p1"], "wide", "high", 0, el=24, fov=66,
+                                                                   move="pull", amount=0.3, **W)],
+      sfx=[["gr_wind", 0.0, 0.35]]),
 ]
-
-
-# ------------------------------------------------------------------ 1차 미리보기 뒤 카메라 고침 (벽·기둥·진열대 가림 없애기: 열린 +y 쪽에서 world_az)
-W = dict(world_az=True)
-SHOT_FIX = {
-    1: [sh(0, "prop:count", 0.4, "chest", 0, el=0, fov=48, move="push", amount=0.2, **W), sh("w2", "dh", "close", "chest", -50, el=2, fov=44, **W)],
-    3: [sh(0, "prop:shop", 0.8, "chest", -10, el=8, fov=60, move="push", amount=0.15, **W)],
-    6: [sh(0, "dh", "medium", "chest", 210, el=6, fov=52, **W)],
-    7: [sh(0, "dh", "medium", "chest", -50, el=4, fov=52, **W), sh("w3", "prop:moni", 0.9, "chest", -60, el=8, fov=46, move="push", amount=0.2, **W)],
-    11: [sh(0, "prop:moni", 0.8, "chest", -60, el=6, fov=44, move="push", amount=0.25, **W), sh("w2", "dh", "close", "chest", -50, el=0, fov=42, **W)],
-    12: [sh(0, "dh", "medium", "chest", -40, el=6, fov=54, **W), sh("w3", "dh", "medium", "chest", -20, el=8, fov=54, **W)],
-    14: [sh(0, "prop:ramen", 0.5, "chest", 20, el=24, fov=40, move="push", amount=0.3, **W)],
-    15: [sh(0, "prop:ramen", 0.4, "chest", 20, el=45, fov=38, **W), sh("w3", "prop:chop", 0.45, "chest", 10, el=40, fov=38, **W)],
-    16: [sh(0, "prop:ramen", 0.4, "chest", 15, el=50, fov=38, **W), sh("w4", "prop:timer", 0.9, "chest", 0, el=4, fov=46, **W)],
-    17: [sh(0, "dh", "close", "chest", 10, el=2, fov=44, move="push", amount=0.2, **W)],
-    18: [sh(0, "prop:rc", 0.6, "chest", 20, el=50, fov=38, **W), sh("w3", "dh", "medium", "chest", 0, el=2, fov=48, **W)],
-    20: [sh(0, "dh", "close", "chest", 0, el=2, fov=44, **W), sh("w4", "dh", "medium", "chest", 15, el=4, fov=50, **W)],
-    21: [sh(0, ["dh", "prop:cd"], "wide", "chest", 10, el=8, fov=56, move="push", amount=0.25, **W)],
-    22: [sh(0, "dh", "medium", "chest", 25, el=8, fov=54, **W)],
-    23: [sh(0, "dh", "medium", "chest", 10, el=8, fov=56, **W), sh("w3", "sr", "close", "chest", -35, el=12, fov=44, move="push", amount=0.2, **W)],
-    24: [sh(0, "sr", "close", "chest", -30, el=6, fov=44, **W), sh("w3", "dh", "close", "chest", 15, el=2, fov=44, **W)],
-    26: [sh(0, "prop:car", 0.9, "chest", 180, el=22, fov=56, move="push", amount=0.15, **W)],
-    29: [sh(0, "dh", "close", "chest", -25, el=0, fov=46, **W), sh("w3", ["sr", "dh"], "medium", "chest", -15, el=10, fov=52, **W)],
-    30: [sh(0, "dh", "wide", "chest", -40, el=8, fov=58, **W), sh("w3", ["ms"], "medium", "chest", -30, el=6, fov=54, **W)],
-    31: [sh(0, "ms", "close", "chest", 60, el=2, fov=46, move="push", amount=0.2, **W), sh("w4", "dh", "close", "chest", -50, el=0, fov=44, **W)],
-    32: [sh(0, "dh", "medium", "chest", -50, el=2, fov=50, **W)],
-    33: [sh(0, "ms", "close", "chest", 60, el=0, fov=44, **W), sh("w3", "prop:ramen", 0.5, "chest", 20, el=24, fov=40, move="push", amount=0.3, **W)],
-    34: [sh(0, "prop:bell", 0.3, "chest", 78, el=6, fov=40, move="push", amount=0.2, **W)],
-    35: [sh(0, ["dh", "ms"], "medium", "chest", 0, el=6, fov=56, **W), sh("w3", "prop:timer", 0.9, "chest", 0, el=0, fov=46, **W)],
-    36: [sh(0, "dh", "close", "chest", -50, el=2, fov=44, **W), sh("w5", "ms", "close", "chest", 60, el=0, fov=44, **W)],
-    37: [sh(0, "ms", "medium", "low", 60, el=-8, fov=50, move="push", amount=0.2, **W)],
-    38: [sh(0, ["ms", "dh"], "wide", "chest", -10, el=10, fov=60, **W), sh("w5", ["dh", "ms"], "medium", "chest", -10, el=4, fov=52, **W)],
-    39: [sh(0, "dh", "close", "chest", 0, el=-4, fov=46, move="push", amount=0.15, **W)],
-    40: [sh(0, "prop:pfin", 0.8, "chest", 15, el=8, fov=58, **W)],
-    41: [sh(0, ["c0", "c1"], "wide", "chest", -20, el=8, fov=58, **W), sh("w3", ["ms", "c0"], "medium", "chest", -15, el=6, fov=54, **W)],
-    42: [sh(0, ["ms", "c0"], "medium", "chest", 0, el=8, fov=56, **W), sh("w4", "dh", "close", "chest", 0, el=2, **W)],
-    47: [sh(0, "dh", "medium", "chest", -50, el=4, fov=52, move="push", amount=0.15, **W), sh("w7", ["dh", "tx"], "wide", "high", -30, el=18, fov=60, **W)],
-}
-for _i, _s in SHOT_FIX.items():
-    BEATS[_i]["shots"] = _s
-# 엔진 yaw: 90 = -x 를 봄, 270 = +x 를 봄 (처음 연출은 반대로 적었음) -> 사람·움직이는 소품 yaw 를 좌우 뒤집어 맞춤
-for _b in BEATS:
-    for _k, _v in _b["place"].items():
-        _v[2] = (360 - _v[2]) % 360
-    for _p in _b.get("props", []):
-        if "path" in _p:
-            for _q in _p["path"]:
-                _q[3] = (360 - _q[3]) % 360
-            _p["yaw"] = _p["path"][0][3]
-        elif _p.get("yaw") in (90, 270):
-            _p["yaw"] = (360 - _p["yaw"]) % 360
-# 소품 고침
-BEATS[1]["props"] = [P("counter_7_6", 0.0, 2.0, 5.0, name="count", yaw=0, hide="w2")]
-BEATS[16]["props"] = [ramen(), P("timer_3min", RAMEN[0] - 1.6, RAMEN[1] + 2.0, 4.6, name="timer", show="w4", yaw=0)]
-BEATS[18]["props"][1]["yaw"] = 0
-BEATS[35]["props"] = [P("timer_3min", -8.6, 3.0, 4.6, name="timer", yaw=0, show="w3")]
-BEATS[40]["props"].append(mk("pfin", 1.0, 4.0, 2.0, 10, 4))
-BEATS[43]["props"] = [P("counter_7_7", 4.0, 0.0, 7.0, name="count", show="w6")]
-BEATS[24]["place"]["dh"] = [-0.5, -3.2, 235]
-BEATS[29]["place"]["dh"] = [-0.3, -3.0, 230]
-BEATS[6]["place"]["dh"] = [8.0, 4.5, 210]
-BEATS[12]["place"]["dh"] = [-10.5, -8.5, 90]
-SHOT_FIX2 = {
-    2: [sh(0, "dh", "medium", "chest", -50, el=4, fov=52, move="push", amount=0.15, **W), sh("w3", "dh", "close", "chest", -55, el=2, fov=44, **W)],
-    21: [sh(0, ["dh", "prop:cd"], "medium", "chest", 15, el=6, fov=54, move="push", amount=0.25, **W)],
-    23: [sh(0, "dh", "medium", "chest", 10, el=8, fov=56, **W), sh("w3", "sr", "close", "chest", 0, el=12, fov=44, move="push", amount=0.2, **W)],
-    24: [sh(0, "sr", "close", "chest", 20, el=6, fov=44, **W), sh("w3", ["sr", "dh"], "medium", "chest", 20, el=8, fov=50, **W)],
-    29: [sh(0, ["sr", "dh"], "medium", "chest", 20, el=6, fov=50, **W), sh("w3", "sr", "close", "chest", 15, el=8, fov=44, **W)],
-    9: [cam_top(0, ["gp"]), cam_top("w2", ["sr", "gp"]), cam_top("w5", ["ms", "sr"])],
-    12: [sh(0, "dh", "medium", "chest", -40, el=6, fov=54, **W), sh("w3", "dh", "wide", "chest", -30, el=12, fov=58, **W)],
-    3: [sh(0, "prop:shop", 0.45, "chest", -10, el=4, fov=60, move="push", amount=0.15, **W)],
-}
-for _i, _s in SHOT_FIX2.items():
-    BEATS[_i]["shots"] = _s
-for _i in (14, 15, 16, 18, 20):                      # 도하가 컵라면 앞을 가리지 않게 테이블 옆(-y 쪽)에 섬
-    BEATS[_i]["place"]["dh"] = [9.2, -3.6, 315]
-BEATS[26]["props"][0]["yaw"] = 180
-# ---- 3차 고침 (미리보기 2차 점검 결과)
-# 타이머: 가운데 원점 소품 -> 화면 틀은 aim_z (상자 바닥) 기준, face_y 로 화면 가운데에
-for _i, _at in ((16, "w4"), (35, "w3")):
-    for _p in BEATS[_i]["props"]:
-        if _p["prop"] == "timer_3min":
-            _p["aim_z"] = _p["pos"][2] - 1.35
-            _p["yaw"] = 0
-    BEATS[_i]["shots"][-1] = sh(_at, "prop:timer", 0.5, "chest", 0, el=4, fov=46, face_y=0.3, amount=0.08, **W)
-# 26: 깨진 쪽(-y, 보도 쪽)을 보도에서 봄, 마스크 남자는 오른쪽 보도에서 차를 봄
-BEATS[26]["place"]["ms"] = [4.5, -4.5, 90]
-BEATS[26]["shots"] = [sh(0, "prop:car", 0.45, "chest", 165, el=14, fov=56, move="push", amount=0.15, **W)]
-# 40: 경찰차는 police_light_on 하나만 (겹침 금지), 차도 y=4 를 +x 방향으로 들어와 멈춤, 보도 쪽에서 봄
-BEATS[40]["props"] = [P("police_light_on", 1.0, 4.0, 0, name="pcar", yaw=0, path=[[0.0, -14.0, 4.0, 0], ["w3", 1.0, 4.0, 0]])]
-BEATS[40]["shots"] = [sh(0, "prop:pcar", 0.5, "chest", 160, el=12, fov=58, move="push", amount=0.1, **W)]
-# 41: 경찰이 다가오는 얼굴 쪽(-y)에서, 남자 팔 잡을 때는 사람 안 가리는 쪽에서
-BEATS[41]["shots"] = [sh(0, ["c0", "c1"], "medium", "chest", 185, el=8, fov=56, **W),
-                      sh("w3", ["ms", "c0"], "medium", "chest", 120, el=6, fov=54, **W)]
-# 42: 경찰차 하나만, 사람은 차 옆(보도 쪽)에서 멈춤
-BEATS[42]["props"] = [P("police_light_on", 1.0, 4.0, 0, name="pcar", yaw=0)]
-for _d in BEATS[42]["do"]:
-    if _d.get("do") == "walk":
-        _d["to"] = [_d["to"][0], 0.6]
-BEATS[42]["shots"] = [sh(0, ["ms", "c0"], "medium", "chest", 200, el=10, fov=56, **W), sh("w4", "dh", "close", "chest", 10, el=2, **W)]
-# 34: 종 클로즈업에 모니터 받침이 걸림 -> 도하
-BEATS[34]["shots"] = [sh(0, "dh", "medium", "chest", -50, el=4, fov=50, move="push", amount=0.2, **W)]
-BEATS[37]["shots"] = [sh(0, "ms", "medium", "chest", 120, el=-6, fov=50, move="push", amount=0.2, **W)]
-BEATS[39]["shots"] = [sh(0, "dh", "close", "chest", -30, el=-4, fov=46, move="push", amount=0.15, **W)]
-# 46: 모니터가 앞을 가리지 않게 손님 쪽(+x)에서
-BEATS[46]["shots"] = [sh(0, "prop:r1", 0.5, "chest", -70, el=32, fov=40, move="push", amount=0.25, **W)]
-# ---- 4차 고침
-BEATS[26]["shots"][0]["az"] = 190                     # 가로등 기둥이 앞을 가리지 않게
-BEATS[37]["shots"] = [sh(0, "ms", "medium", "chest", 140, el=-4, fov=50, move="push", amount=0.2, **W)]
-BEATS[41]["shots"] = [cam_top(0, ["c0", "c1", "ms"], az=30), cam_top("w3", ["ms", "c0"], az=60, el=30, size="medium")]
-BEATS[42]["shots"][0] = sh(0, ["ms", "c0"], "medium", "chest", 300, el=10, fov=56, **W)
-# ---- 5차 고침: 기둥·벽 밖 카메라, 빈 모니터 화면 클로즈업 없앰
-BEATS[6]["shots"] = [sh(0, "dh", "medium", "chest", 330, el=6, fov=52, **W)]
-BEATS[7]["shots"] = [sh(0, "dh", "medium", "chest", -50, el=4, fov=52, **W),
-                     sh("w3", "dh", "close", "chest", -35, el=2, fov=44, move="push", amount=0.2, **W)]
-BEATS[11]["shots"] = [sh(0, "dh", "medium", "chest", -60, el=4, fov=50, move="push", amount=0.2, **W),
-                      sh("w2", "dh", "close", "chest", -50, el=0, fov=42, **W)]
-# ---- 6차 고침: 마스크 남자 얼굴 앞을 모니터 뒷면이 가림 -> 보도 쪽(-y)에서 비스듬히
-BEATS[6]["shots"] = [sh(0, "dh", "medium", "chest", 150, el=6, fov=52, **W)]
-BEATS[26]["shots"] = [sh(0, "prop:car", 0.6, "chest", 190, el=18, fov=56, move="push", amount=0.12, **W)]
-BEATS[31]["shots"][0] = sh(0, "ms", "close", "chest", 165, el=10, fov=44, move="push", amount=0.2, **W)
-BEATS[36]["shots"][1] = sh("w5", "ms", "close", "chest", 165, el=10, fov=44, **W)
-BEATS[33]["shots"][0] = sh(0, "ms", "close", "chest", 165, el=10, fov=44, **W)
-BEATS[42]["shots"][0] = sh(0, "prop:pcar", 0.5, "chest", 160, el=12, fov=58, **W)
-# 0·2: 스캐너를 총처럼 들어 올리지 않게 (계산대 아래 높이로만)
-BEATS[2]["do"] = [d for d in BEATS[2]["do"] if not (d.get("do") == "pose" and d.get("pose") is WAVE_SMALL)] + [fc("dh", "smile", "w3")]
+assert len(BEATS) == 48, len(BEATS)
 
 # ------------------------------------------------------------------ 음악·목소리
-MUSIC_DIR = "/mnt/project-files/17편_편의점_알바의_밤샘_추리/music/"
-MUSIC = [(0, "1_새벽_lofi_chillhop.wav", 0.0, 0.0),
-         (7, "2_추리_noir_mystery.wav", 0.0, 0.0),
-         (22, "3_발견_tense_suspense.wav", 0.0, 0.0),
-         (34, "4_버티기_driving_tension.wav", 0.0, 0.0),
-         (42, "5_엔딩_warm_acoustic.wav", 0.0, 0.0)]
+MUSIC_DIR = "/mnt/project-files/18편_사형수_100명이_풀섬에_보내졌다/music/"
+MUSIC = [(0, "1_처형장_epic_ethnic_drums.wav", 0.0, 0.0),
+         (6, "2_섬_hypnotic_harp.wav", 0.0, 0.0),
+         (14, "3_풀무덤_eerie_night_orchestra.wav", 0.0, 0.0),
+         (26, "4_짐승_epic_danger.wav", 0.0, 0.0),
+         (36, "5_반전_mystical_wonder.wav", 0.0, 0.0),
+         (41, "6_엔딩_proud_orchestra.wav", 0.0, 0.0)]
 def fx_voice(x, spk):
     """게임 시스템 음성(sys): 아주 짧은 겹침 두 번 (맑은 울림)."""
     def rate(y, r):
@@ -662,7 +530,7 @@ def music_bed(subs, total, out):
 
 
 
-# ------------------------------------------------------------------ 표정: 일반 이름 -> 17편 표정 (cv_<인물>_<표정>)
+# ------------------------------------------------------------------ 표정: 일반 이름 -> 18편 표정 (gr_<인물>_<표정>)
 FACE_DIR = "/home/user/eng/assets/generated/faces"
 GEN = {"shock": "shock", "terror": "fear", "kg_fear": "fear", "worried": "worried", "kg_worry": "worried", "sus": "cold",
        "happy": "smile", "joy": "cheer", "kg_cheer": "cheer", "kg_wink": "smile", "neutral": "neutral", "pain": "pain",
@@ -674,7 +542,7 @@ FALLBACK = {"cheer": ["laugh", "smile", "proud"], "pain": ["struggle", "fear"], 
             "smug": ["proud", "laugh", "smile"], "grit": ["determined", "struggle"], "scream": ["shock", "grit"], "awe": ["shock", "smile"],
             "ashamed": ["calm_sad", "worried"], "cold": ["neutral"], "determined": ["grit", "proud"], "sleep": ["neutral"],
             "fear": ["worried", "shock"], "laugh": ["smile"], "smile": ["proud", "neutral"]}
-WHO = {"dh": "doha", "sr": "serin", "ms": "mask", "c0": "cop", "c1": "cop", "mm": "mom"}
+WHO = {"ry": "ryu", "jn": "jin", "ja": "jin", "jg": "jin", "sh": "soha", "of": "officer"}
 
 
 def _have(n):
@@ -682,13 +550,13 @@ def _have(n):
 
 
 def sp_face(who, f):
-    if not f or f.startswith("cv_"):
+    if not f or f.startswith("gr_"):
         return f
     base = WHO.get(who, "extra")
     e = GEN.get(f, f)
     for c in [e] + FALLBACK.get(e, []) + ["neutral"]:
-        if _have("cv_%s_%s" % (base, c)):
-            return "cv_%s_%s" % (base, c)
+        if _have("gr_%s_%s" % (base, c)):
+            return "gr_%s_%s" % (base, c)
     return f
 
 
@@ -701,7 +569,7 @@ def map_faces(beats):
 
 def main():
     eng, vdir = sys.argv[1], sys.argv[2]
-    name = sys.argv[3] if len(sys.argv) > 3 else "conv_night"
+    name = sys.argv[3] if len(sys.argv) > 3 else "grass_isle"
     clip = os.path.join(eng, "bounce", "clips", name)
     os.makedirs(os.path.join(clip, "audio"), exist_ok=True)
     wavs = []

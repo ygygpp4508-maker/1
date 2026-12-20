@@ -35,11 +35,11 @@ def build(eng, style, i):
         X.color_texture(os.path.join(out, "hair.png"), col[1], col[2], seed=300 + i, contrast=0.45)
         accs.append(("main", "hair.png", "#FFFFFF"))
     else:
-        ng_hair.strand_texture(os.path.join(out, "hair.png"), seed=300 + i, contrast=0.6 if dark(col[1]) else 0.25)
-        accs.append(("main", "hair.png", col[1]))
+        X.gloss_texture(os.path.join(out, "hair.png"), col[1], seed=300 + i)
+        accs.append(("main", "hair.png", "#FFFFFF"))
         if col[0] == "two":
-            ng_hair.strand_texture(os.path.join(out, "hair2.png"), seed=400 + i, contrast=0.6 if dark(col[2]) else 0.25)
-            accs.append(("accent", "hair2.png", col[2]))
+            X.gloss_texture(os.path.join(out, "hair2.png"), col[2], seed=400 + i)
+            accs.append(("accent", "hair2.png", "#FFFFFF"))
     for k, (grp, tex, tint) in enumerate(accs):
         if grp not in meshes:
             continue

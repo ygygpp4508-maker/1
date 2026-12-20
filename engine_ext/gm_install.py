@@ -5,7 +5,7 @@
 
 - render/: gm_kit.py(룩 gm_day/gm_sunset/gm_night/gm_glitch/gm_dungeon·부품), game_props.py(있으면), setlib/gm_*.py (+ .json)
 - sets.py 끝에서 gm_kit import (gm_ 룩 등록), kingdom_props 에 game_props BUILDERS/SIZES 합침
-- 인물: game_cast.py, 표정: make_faces_gm.py, 효과음: make_sfx_gm.py
+- 인물: game_cast.py, 표정: make_faces_gm_ct.py (만화 표정), 효과음: make_sfx_gm.py
 """
 import os
 import shutil

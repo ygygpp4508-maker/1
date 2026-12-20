@@ -458,9 +458,9 @@ BEATS = [
       shots=[sh(0, ["no", "by", "pn"], "wide", "chest", 0, el=10, fov=60, move="push", amount=0.15)],
       sfx=[["sp_crowd_cheer", 0.2, 0.35]]),
     # 46 많이 가진 사람이 아니라, 많이 나눈 사람 (노아가 아이에게 마지막 캔을 건네고, 하늘로 빠짐)
-    B(EARTH, {"no": [-1.2, 2, 270], "k2": [1.4, 2, 90], "by": [-3.8, 4.4, 320]},
+    B(EARTH, {"no": [-1.2, 2, 270], "k2": [1.4, 2, 90], "by": [-5.6, 3.6, 300]},
       do=[dict(who="no", do="give", to="k2", item="oxygen_can", at="w4"), fc("k2", "joy", "w6"), fc("no", "happy"), fc("by", "happy")],
-      shots=[sh(0, ["no", "k2"], "medium", "chest", 15, el=6), sh("w8", ["no", "k2", "by"], "wide", "high", 0, el=30, fov=62, move="push", amount=-0.3)],
+      shots=[sh(0, ["no", "k2"], "medium", "chest", 180, world_az=True, el=6), sh("w8", ["no", "k2", "by"], "wide", "high", 0, el=30, fov=62, move="push", amount=-0.3)],
       sfx=[["sparkle", "w6", 0.25]]),
 ]
 assert len(BEATS) == 47, len(BEATS)

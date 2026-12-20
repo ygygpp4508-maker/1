@@ -193,19 +193,18 @@ BEATS = [
     B(COURT, dict({"p%d" % k: [ROW[k], 2.0, 180] for k in range(6)}, ry=[-3.0, 4.6, 180], jn=[0.0, 4.6, 180], sh=[3.0, 4.6, 180],
                   of=[0.0, -5.5, 0]), look="gr_court",
       do=[fc("ry", "worried"), fc("jn", "cold"), fc("sh", "cold"), fc("of", "cold")] + [fc("p%d" % k, "worried") for k in range(6)],
-      props=[P("counter_100", 0.0, 6.0, 8.5, name="count", yaw=0, show="w1")],
-      shots=[sh(0, ["p0", "p5", "ry", "sh"], "wide", "high", 180, el=26, fov=66, move="push", amount=0.15, **W)],
+      props=[P("counter_100", 0.0, 7.0, 8.0, name="count", yaw=180, show="w1")],
+      shots=[sh(0, ["p0", "p5", "ry", "sh"], "wide", "high", 180, el=38, fov=60, move="push", amount=0.12, **W)],
       sfx=[["gr_gong", 0.05, 0.6], ["gr_chain", "w1", 0.4]]),
     # 1 그리고 섬에서 돌아온 건, 단 1명이었다 (안개 바다 위 배 한 척이 홀로)
     B(SHORE, {}, look="gr_fog",
-      props=[P("boat", 6.0, 14.0, 0, name="boat", yaw=90, path=[[0.0, 10.0, 12.0, 90], ["w5", 2.0, 12.0, 90]])],
-      shots=[sh(0, "prop:boat", 1.2, "chest", 0, el=6, fov=56, move="push", amount=0.1, **W)],
+      props=[P("boat", 6.0, 14.0, 0, name="boat", yaw=0, path=[[0.0, 10.0, 12.0, 0], ["w5", 2.0, 12.0, 0]]), mk("view", 6.0, 12.0, 0.0, 22, 10)],
+      shots=[sh(0, "prop:view", 1.0, "chest", 200, el=8, fov=56, move="push", amount=0.1, **W)],
       sfx=[["gr_wave", 0.0, 0.5], ["gr_boat_creak", "w2", 0.4], ["gr_sting", "w4", 0.4]]),
     # 2 나는 류. 궁궐의 정원사였다 (회상: 풀 덤불을 다듬는 류)
     B(COURT, {"ry": [-2.0, 0.0, 300]}, look="gr_dawn",
       do=[fc("ry", "smile"), pose("ry", WORK, 0.2, keep=True), fc("ry", "proud", "w2")],
-      props=[P("grass_tuft", 0.2, -0.6, 0, name="t1", size="M"), P("grass_tuft", 1.6, 1.2, 0, name="t2", size="S"),
-             P("plum_tree", 3.0, -3.0, 0, name="plum")],
+      props=[P("grass_tuft_m", 0.2, -0.6, 0, name="t1"), P("grass_tuft_s", 1.6, 1.2, 0, name="t2")],
       shots=[sh(0, "ry", "medium", "chest", 20, el=4, fov=52, move="push", amount=0.15)]),
     # 3 왕의 매화나무를 죽였다는 누명을 쓰고, 사형수가 됐다
     B(COURT, {"ry": [-2.0, 1.0, 330], "of": [3.0, 3.5, 120]}, look="gr_court",
@@ -216,9 +215,9 @@ BEATS = [
     # 4 감독관: 섬 한가운데의 천년 씨앗을 가져오는 자. 모든 죄를 사면한다
     B(COURT, dict({"p%d" % k: [ROW[k], 2.0, 180] for k in range(6)}, ry=[-3.0, 4.6, 180], jn=[0.0, 4.6, 180], sh=[3.0, 4.6, 180],
                   of=[0.0, -5.5, 0]), look="gr_court",
-      do=[hold("of", "scroll_decree", 0), pose("of", HOLD_UP, 0.1, keep=True), fc("of", "cold"), fc("ry", "worried"), fc("jn", "smug", "w5"),
+      do=[pose("of", OFFER, 0.2), fc("of", "cold"), fc("ry", "worried"), fc("jn", "smug", "w5"),
           fc("sh", "determined", "w5")],
-      shots=[sh(0, "of", "medium", "chest", 0, el=-6, fov=50, move="push", amount=0.15),
+      shots=[sh(0, "of", "medium", "chest", 0, el=8, fov=50, move="push", amount=0.15),
              sh("w5", ["ry", "jn", "sh"], "medium", "chest", 180, el=4, fov=56, **W)],
       sfx=[["gr_gong", "w5", 0.5]]),
     # 5 그렇게 우리는, 안개 너머의 섬에 내던져졌다 (물가에서 해안으로 걸어 올라옴)
@@ -226,7 +225,7 @@ BEATS = [
               "p2": [6.5, 8.8, 180]}, look="gr_fog",
       do=[walk("ry", -2.0, 2.0, 0.1), walk("jn", 1.5, 2.6, 0.2), walk("sh", -5.0, 3.0, 0.3), walk("p0", 4.0, 3.2, 0.2),
           walk("p1", -8.0, 3.4, 0.4), walk("p2", 6.5, 3.6, 0.3), fc("ry", "worried"), fc("jn", "cold"), fc("sh", "cold")],
-      props=[P("boat", 6.0, 14.0, 0, name="boat", yaw=90, path=[[0.0, 6.0, 14.0, 90], ["w4", 12.0, 16.0, 70]])],
+      props=[P("boat", 6.0, 14.0, 0, name="boat", yaw=180, path=[[0.0, 6.0, 14.0, 180], ["w4", 12.0, 16.0, 165]])],
       shots=[sh(0, ["ry", "jn", "sh"], "wide", "chest", 0, el=8, fov=60, move="pull", amount=0.15)],
       sfx=[["gr_wave", 0.0, 0.5], ["gr_footstep_grass", 0.6, 0.3]]),
     # 6 섬은 숨이 멎을 만큼 아름다웠다. 온 땅이 눈부신 초록 풀로 덮여 있었다 (뒤에서 섬 전경, 그리고 류 얼굴)
@@ -250,7 +249,7 @@ BEATS = [
       do=[dict(who="jn", do="sit", on="floor", at=0), dict(who="ja", do="sit", on="floor", at=0), fc("jn", "smile"),
           fc("ja", "worried", "w3")] + swap("jn", "ja", "w3"),
       props=[grow("grass_tuft", -2.6, 3.4, 0, "w3", name="gt1", s1=0.8), grow("grass_tuft", -1.2, 3.6, 0, "w3+0.3", name="gt2", s1=0.6)],
-      shots=[sh(0, "jn", "medium", "chest", 10, el=6, fov=50), sh("w3", "ja", "close", "ground", 10, el=14, fov=46, move="push", amount=0.2)],
+      shots=[sh(0, "jn", "medium", "chest", 10, el=6, fov=50), sh("w3", "ja", "medium", "chest", 15, el=22, fov=50, move="push", amount=0.15)],
       sfx=[["gr_grass_creep", "w3", 0.6], ["gr_heartbeat", "w5", 0.4]]),
     # 10 진: 뭐야, 이거 안 떨어져!
     B(ISLAND, {"ja": [-2.0, 2.0, 20]}, look="gr_meadow",
@@ -271,15 +270,15 @@ BEATS = [
       shots=[sh(0, "ry", "close", "chest", 0, el=0, fov=44, move="push", amount=0.15)]),
     # 13 정원사는 안다. 풀은, 가만히 있는 곳에 뿌리를 내린다 (풀을 쓰다듬는 손)
     B(ISLAND, {"ry": [0.0, 0.0, 0]}, look="gr_meadow",
-      do=[pose("ry", KNEEL, 0, keep=True), fc("ry", "calm_sad")],
-      props=[P("grass_tuft", 0.0, 1.4, 0, name="gt", size="M")],
-      shots=[sh(0, "ry", "close", "high", 20, el=20, fov=44, move="push", amount=0.15)]),
+      do=[pose("ry", HANDS_LOOK, 0, keep=True), fc("ry", "calm_sad")],
+      props=[P("grass_tuft_m", 0.0, 1.4, 0, name="gt")],
+      shots=[sh(0, "ry", "medium", "chest", 35, el=8, fov=48, move="push", amount=0.15)]),
     # 14 사형수들은 흩어져 걷기 시작했다. 하지만 밤이 되자, 문제가 생겼다
     B(ISLAND, {"p0": [-6.0, 8.0, 180], "p1": [-2.0, 9.0, 180], "p2": [3.0, 8.4, 180], "p3": [7.0, 9.2, 180], "ry": [0.5, 6.0, 180],
                "sh": [-3.0, 6.4, 180]}, look="gr_night",
       do=[walk("p0", -10.0, -4.0, 0), walk("p1", -4.0, -6.0, 0.2), walk("p2", 6.0, -6.0, 0.1), walk("p3", 11.0, -3.0, 0.3),
           walk("ry", 0.5, -2.0, 0.2), walk("sh", -3.0, -1.6, 0.3), fc("ry", "worried"), fc("sh", "cold")],
-      shots=[sh(0, ["ry", "sh", "p1", "p2"], "wide", "high", 0, el=26, fov=64, move="push", amount=0.1)],
+      shots=[sh(0, ["ry", "sh", "p1", "p2"], "wide", "chest", 180, el=14, fov=62, move="push", amount=0.1, **W)],
       sfx=[["gr_footstep_grass", 0.4, 0.3], ["gr_footstep_grass", 1.0, 0.3], ["gr_wind", "w4", 0.4]]),
     # 15 소하: 계속 걸으면서 어떻게 자? 사람은 언젠가 멈춰야 해
     B(ISLAND, {"ry": [0.5, 6.0, 180], "sh": [-2.2, 6.4, 180]}, look="gr_night",
@@ -290,7 +289,7 @@ BEATS = [
     B(ISLAND, {"ry": [2.0, 2.0, 225], "sh": [-0.6, 2.6, 225]}, look="gr_night",
       do=[fc("sh", "worried"), fc("ry", "awe", "w4"), dict(who="ry", do="look", turn=-15, at="w4")],
       props=[mk("rock", ROCK[0], ROCK[1], 1.1, 7, 2.2)],
-      shots=[sh(0, "sh", "close", "chest", 10, el=2, fov=44), sh("w4", "prop:rock", 1.0, "chest", 30, el=14, fov=56, move="push", amount=0.2, **W)],
+      shots=[sh(0, "sh", "close", "chest", 10, el=2, fov=44), sh("w4", ["ry", "sh", "prop:rock"], "wide", "chest", 160, el=12, fov=62, **W)],
       sfx=[["gr_sting", "w5", 0.35]]),
     # 17 류: 바위 위로 올라가요. 흙이 없으면, 뿌리도 못 내려요
     B(ISLAND, {"ry": [2.0, 2.0, 225], "sh": [-0.6, 2.6, 225], "p1": [-4.0, 4.0, 225], "p2": [-1.0, 5.6, 225]}, look="gr_night",
@@ -301,9 +300,9 @@ BEATS = [
     # 18 그날 밤, 바위에 오르지 못한 사람들은 아침에 풀무덤이 되어 있었다
     B(ISLAND, {"ry": [3.0, -1.6, 0], "sh": [5.6, -1.2, 20]}, look="gr_meadow",
       do=[fc("ry", "shock"), fc("sh", "fear")],
-      props=[P("grass_mound", -4.0, 2.0, 0, name="m1", var=0), P("grass_mound", -7.0, -1.0, 0, name="m2", var=1, yaw=40),
-             P("grass_mound", -1.0, 5.0, 0, name="m3", var=2, yaw=300), P("grass_mound", -9.0, 4.0, 0, name="m4", var=0, yaw=200)],
-      shots=[sh(0, "prop:m1", 1.4, "high", 330, el=30, fov=62, move="push", amount=0.15, **W), sh("w5", ["ry", "sh"], "medium", "chest", 0, el=4, fov=50)],
+      props=[P("grass_mound_a", -4.0, 2.0, 0, name="m1"), P("grass_mound_b", -7.0, -1.0, 0, name="m2", yaw=40),
+             P("grass_mound_c", -1.0, 5.0, 0, name="m3", yaw=300), P("grass_mound_a", -9.0, 4.0, 0, name="m4", yaw=200)],
+      shots=[sh(0, "prop:m1", 2.9, "high", 330, el=35, fov=62, move="push", amount=0.12, **W), sh("w5", ["ry", "sh"], "medium", "chest", 0, el=4, fov=50)],
       sfx=[["gr_wind", 0.0, 0.35], ["gr_heartbeat", "w5", 0.4]]),
     # 19 100명이던 사형수는, 30명으로 줄어 있었다
     B(ISLAND, {"ry": [3.0, -1.6, 0], "sh": [5.6, -1.2, 20], "jn": [0.6, -1.0, 340], "p0": [-1.6, -2.4, 0], "p3": [8.0, -2.0, 20]},
@@ -319,7 +318,7 @@ BEATS = [
       sfx=[["gr_footstep_grass", 0.3, 0.3], ["gr_footstep_grass", 1.0, 0.3]]),
     # 21 풀덤불마다, 사람이 웅크린 모양이었다
     B(GRAVE, {"g0": [-4.6, -1.0, 30], "g1": [4.6, -3.0, 330]}, look="gr_eerie",
-      props=[P("grass_mound", -5.0, 3.0, 0, name="m1", var=1, yaw=20)],
+      props=[P("grass_mound_b", -5.0, 3.0, 0, name="m1", yaw=20)],
       shots=[sh(0, "g1", "medium", "chest", 0, el=8, fov=48, move="push", amount=0.25)],
       sfx=[["gr_heartbeat", 0.4, 0.35]]),
     # 22 소하: 이 풀들... 설마 우리보다 먼저 온 사람들이야?
@@ -327,10 +326,10 @@ BEATS = [
       do=[fc("sh", "fear"), pose("sh", SCARED, 0.3), fc("ry", "shock")],
       shots=[sh(0, "sh", "close", "chest", 0, el=2, fov=44, move="push", amount=0.15)]),
     # 23 꽃밭 사이엔 녹슨 죄수 팻말들이 꽂혀 있었다. 50년 전 날짜였다
-    B(GRAVE, {"ry": [-3.0, -2.4, 270]}, look="gr_eerie",
-      do=[pose("ry", KNEEL, 0, keep=True), fc("ry", "shock", "w5")],
-      props=[P("sign_rusty", -4.5, -4.0, 0, name="sign", var=0, yaw=0)],
-      shots=[sh(0, "prop:sign", 0.6, "chest", 10, el=4, fov=42, move="push", amount=0.25, **W), sh("w5", "ry", "close", "chest", 0, el=2, fov=44)],
+    B(GRAVE, {"ry": [0.8, -3.0, 90]}, look="gr_eerie",
+      do=[pose("ry", PEER, 0, keep=True), fc("ry", "shock", "w5")],
+      props=[P("sign_rusty", -1.6, -3.4, 0, name="sign0", yaw=20), mk("sign", -1.6, -3.4, 1.2, 1.8, 2.4)],
+      shots=[sh(0, ["ry", "prop:sign"], "medium", "chest", 15, el=8, fov=52, move="push", amount=0.15, **W), sh("w5", "ry", "medium", "chest", 35, el=6, fov=50)],
       sfx=[["gr_sting", "w5", 0.4]]),
     # 24 이 섬은 해마다 사형수를 받아 삼키고, 더 넓게 자라나고 있었다 (높이서 본 풀무덤 들판)
     B(GRAVE, {"ry": [0.0, 1.0, 180], "sh": [-1.6, 2.2, 180], "jn": [1.6, 2.6, 180]}, look="gr_eerie",
@@ -341,7 +340,7 @@ BEATS = [
     B(HEART, {"ry": [-1.6, 9.0, 180], "sh": [-4.0, 9.6, 180], "jn": [1.6, 9.8, 180]}, look="gr_heart",
       do=[fc("ry", "awe"), fc("sh", "awe"), fc("jn", "awe")],
       props=[P("seed_glow_big", *SEED, name="seed")],
-      shots=[sh(0, ["ry", "sh", "jn"], "wide", "high", 180, el=16, fov=66, **W),
+      shots=[sh(0, ["ry", "sh", "jn"], "wide", "high", 0, el=14, fov=66, **W),
              sh("w6", "prop:seed", 0.5, "chest", 0, el=12, fov=40, move="push", amount=0.3, **W)],
       sfx=[["gr_seed_glow", "w6", 0.45]]),
     # 26 그 앞을, 풀로 된 거대한 짐승이 지키고 있었다
@@ -356,18 +355,18 @@ BEATS = [
       shots=[sh(0, "jn", "close", "chest", 0, el=0, fov=44, move="push", amount=0.15)]),
     # 28 진이 달려들었다. 짐승이 풀씨 바람을 뿜자, 진은 그 자리에 굳어 버렸다
     B(HEART, {"jn": [1.6, 8.0, 180]}, look="gr_heart",
-      do=[run("jn", 1.0, 3.0, 0.1), fc("jn", "scream"), pose("jn", SCARED, "w5", keep=True), fc("jn", "shock", "w5")],
-      props=[P("beast_grass_roar", BEAST[0], BEAST[1], 0, name="beast", yaw=0), P("seed_wind", 0.6, 1.0, 3.0, name="wind", yaw=0, show="w3")],
-      shots=[sh(0, ["jn", "prop:beast"], "wide", "chest", 160, el=6, fov=62, **W), sh("w5", "jn", "medium", "chest", 0, el=2, fov=48)],
+      do=[run("jn", 1.5, 7.0, 0.1), fc("jn", "scream"), pose("jn", SCARED, "w5", keep=True), fc("jn", "shock", "w5")],
+      props=[P("beast_grass_roar", BEAST[0], BEAST[1], 0, name="beast", yaw=0), P("seed_wind", 0.0, 4.5, 8.0, name="wind", yaw=0, show="w3")],
+      shots=[sh(0, ["jn", "prop:beast"], "wide", "chest", 20, el=6, fov=62, **W), sh("w5", "jn", "medium", "chest", 40, el=4, fov=50, **W)],
       sfx=[["gr_footstep_grass", 0.3, 0.4], ["gr_beast_roar", "w3", 0.6], ["gr_seed_burst", "w3", 0.6]]),
     # 29 멈춘 순간, 풀이 그의 온몸을 뒤덮었다
-    B(HEART, {"jn": [1.0, 3.0, 180], "jg": [1.0, 3.0, 180]}, look="gr_heart",
+    B(HEART, {"jn": [1.5, 7.0, 180], "jg": [1.5, 7.0, 180]}, look="gr_heart",
       do=[pose("jn", SCARED, 0, keep=True), fc("jn", "shock")] + swap("jn", "jg", "w2"),
-      props=[grow("grass_tuft", 1.0, 3.0, 0, "w1", name="gw", s1=1.4, dur=0.6)],
-      shots=[sh(0, "jn", "close", "chest", 0, el=4, fov=46, move="pull", amount=0.2)],
+      props=[grow("grass_tuft", 1.5, 7.0, 0, "w1", name="gw", s1=1.4, dur=0.6)],
+      shots=[sh(0, "jn", "close", "chest", 70, el=4, fov=46, move="pull", amount=0.2)],
       sfx=[["gr_grass_creep", "w1", 0.7]]),
     # 30 소하: 진! 안 돼!
-    B(HEART, {"sh": [-3.0, 8.0, 160], "jg": [1.0, 3.0, 180]}, look="gr_heart",
+    B(HEART, {"sh": [-3.0, 10.0, 160], "jg": [1.5, 7.0, 180]}, look="gr_heart",
       do=[fc("sh", "scream"), pose("sh", STOP, 0.1)],
       shots=[sh(0, "sh", "close", "chest", 0, el=2, fov=44)]),
     # 31 풀씨를 마시면 몸이 굳는다. 일부러 멈추게 해서, 풀로 만드는 거다
@@ -390,20 +389,20 @@ BEATS = [
     B(HEART, {"sh": [-4.0, 9.4, 160], "ry": [4.0, 8.0, 200]}, look="gr_heart",
       do=[hold("sh", "sword", 0), run("sh", -10.0, 2.0, 0.1), pose("sh", SLASH, "w2"), fc("sh", "grit"),
           run("ry", 3.0, -7.0, "w4"), fc("ry", "grit")],
-      props=[P("beast_grass_roar", BEAST[0], BEAST[1], 0, name="beast", yaw=0, path=[[0.0, 0.0, -3.0, 0], ["w2", 0.0, -3.0, 50]])],
-      shots=[sh(0, ["sh", "prop:beast"], "wide", "chest", 200, el=8, fov=62, **W), sh("w4", "ry", "medium", "chest", 30, el=4, fov=56, follow=True)],
+      props=[P("beast_grass_roar", BEAST[0], BEAST[1], 0, name="beast", yaw=0, path=[[0.0, 0.0, -3.0, 0], ["w2", 0.0, -3.0, 30], ["w3", -7.0, 1.0, 50]])],
+      shots=[sh(0, ["sh", "prop:beast"], "wide", "chest", 20, el=8, fov=62, **W), sh("w4", "ry", "medium", "chest", 30, el=4, fov=56, follow=True)],
       sfx=[["gr_sword_draw", 0.2, 0.6], ["gr_beast_roar", "w2", 0.5], ["gr_footstep_grass", "w4", 0.4]]),
     # 35 씨앗을 뽑아 든 순간, 섬의 모든 풀이 한꺼번에 이쪽으로 누웠다
     B(HEART, {"ry": [0.4, -7.6, 180]}, look="gr_heart",
       do=[pose("ry", KNEEL, 0), hold("ry", "seed_glow", "w2"), pose("ry", HOLD_UP, "w2", keep=True), fc("ry", "awe", "w2")],
       props=[P("seed_glow_big", *SEED, name="seed", hide="w2")],
       fx=[spark("w2", 0.4, -8.4, 4.0, n=6, area=1.4)],
-      shots=[sh(0, "ry", "medium", "chest", 0, el=6, fov=50), sh("w3", "ry", "wide", "high", 0, el=30, fov=66, move="pull", amount=0.2)],
+      shots=[sh(0, "ry", "medium", "chest", 90, el=8, fov=52), sh("w3", "ry", "wide", "high", 165, el=28, fov=66, move="pull", amount=0.2)],
       sfx=[["gr_seed_glow", "w2", 0.6], ["gr_wind", "w4", 0.5]]),
     # 36 그리고 풀들이 누렇게 시들기 시작했다. 씨앗이, 이 섬의 심장이었던 거다
     B(HEART, {"ry": [0.4, -7.6, 0]}, look="gr_wither",
       do=[hold("ry", "seed_glow", 0), pose("ry", HOLD_UP, 0, keep=True), fc("ry", "awe")],
-      props=[P("beast_wither", BEAST[0], BEAST[1], 0, name="beast", yaw=0)],
+      props=[P("beast_wither", -9.0, 2.0, 0, name="beast", yaw=40)],
       shots=[sh(0, ["ry", "prop:beast"], "wide", "chest", 0, el=10, fov=62, move="push", amount=0.1, **W), sh("w5", "ry", "close", "chest", 0, el=2, fov=44)],
       sfx=[["gr_wither", 0.2, 0.6], ["gr_sting", "w5", 0.4]]),
     # 37 시든 풀 속에서, 사람들이 기침을 하며 깨어났다
@@ -415,7 +414,7 @@ BEATS = [
       shots=[sh(0, ["p0", "p1", "p2", "p3"], "wide", "chest", 0, el=12, fov=62, move="push", amount=0.15, **W)],
       sfx=[["gr_cough", "w1", 0.5], ["gr_cough", "w2", 0.45], ["gr_wither", 0.0, 0.35]]),
     # 38 진: 콜록. 나, 아직 살아 있냐?
-    B(HEART, {"jn": [1.0, 3.0, 20], "sh": [-1.6, 5.0, 160]}, look="gr_wither",
+    B(HEART, {"jn": [1.0, 3.0, 20], "sh": [-3.0, 1.0, 300]}, look="gr_wither",
       do=[pose("jn", COUGH, 0), fc("jn", "pain"), fc("jn", "smile", "w2"), fc("sh", "teary")],
       props=[P("grass_wither", 1.0, 3.6, 0, name="w1")],
       shots=[sh(0, "jn", "close", "chest", 10, el=2, fov=44, move="push", amount=0.15)],
@@ -429,13 +428,13 @@ BEATS = [
     # 40 해안에는, 감독관의 배가 기다리고 있었다
     B(SHORE, {"of": [5.0, 6.4, 180], "ry": [-2.0, -4.0, 0], "sh": [-4.4, -4.6, 0], "jn": [0.4, -4.8, 0]}, look="gr_dawn",
       do=[fc("of", "cold"), fc("ry", "worried"), dict(who="ry", do="hide", at=0), dict(who="sh", do="hide", at=0), dict(who="jn", do="hide", at=0)],
-      props=[P("boat", 6.0, 14.0, 0, name="boat", yaw=90)],
+      props=[P("boat", 6.0, 14.0, 0, name="boat", yaw=0)],
       shots=[sh(0, ["of", "prop:boat"], "wide", "chest", 0, el=8, fov=60, move="push", amount=0.15, **W)],
       sfx=[["gr_wave", 0.0, 0.5], ["gr_boat_creak", "w2", 0.4]]),
     # 41 감독관: 씨앗을 가진 자, 한 명만 태운다. 나머지는 섬에 남아라
     B(SHORE, {"of": [5.0, 6.4, 180], "ry": [2.0, -1.0, 20]}, look="gr_dawn",
       do=[fc("of", "cold"), dict(who="of", do="point", xy=[2.0, -1.0], at="w3"), fc("ry", "shock", "w4")],
-      props=[P("boat", 6.0, 14.0, 0, name="boat", yaw=90)],
+      props=[P("boat", 6.0, 14.0, 0, name="boat", yaw=0)],
       shots=[sh(0, "of", "close", "chest", 0, el=-4, fov=44, move="push", amount=0.15), sh("w4", "ry", "medium", "chest", 0, el=2, fov=50)]),
     # 42 그때 알았다. 왕은 이 씨앗을, 적국 땅에 심으려는 거였다
     B(SHORE, {"ry": [2.0, -1.0, 20]}, look="gr_dawn",
@@ -445,7 +444,7 @@ BEATS = [
     # 43 류: 이 씨앗이 자라는 곳엔, 사람이 남지 않아요
     B(SHORE, {"ry": [2.0, -1.0, 20], "of": [5.0, 6.4, 180]}, look="gr_dawn",
       do=[hold("ry", "seed_glow", 0), fc("ry", "determined"), fc("of", "cold")],
-      props=[P("boat", 6.0, 14.0, 0, name="boat", yaw=90)],
+      props=[P("boat", 6.0, 14.0, 0, name="boat", yaw=0)],
       shots=[sh(0, ["ry", "of"], "medium", "chest", 150, el=4, fov=56, **W), sh("w3", "ry", "close", "chest", 0, el=2, fov=44)]),
     # 44 나는 씨앗을, 흙 한 줌 없는 바위 틈에 깊이 박아 넣었다
     B(SHORE, {"ry": [-6.0, -0.4, 180]}, look="gr_dawn",
@@ -456,14 +455,14 @@ BEATS = [
     # 45 빈 손을 본 감독관은, 혼자 배를 돌렸다
     B(SHORE, {"of": [5.0, 6.4, 180]}, look="gr_dawn",
       do=[fc("of", "grit"), dict(who="of", do="turn", yaw=0, at="w2"), walk("of", 6.0, 10.5, "w2+0.4"), dict(who="of", do="hide", at="w3+0.4")],
-      props=[P("boat", 6.0, 14.0, 0, name="boat", yaw=90, path=[["w3+0.4", 6.0, 14.0, 90], [6.0, 12.0, 17.0, 60]])],
-      shots=[sh(0, "of", "medium", "chest", 0, el=4, fov=52), sh("w3", "prop:boat", 1.2, "chest", 180, el=6, fov=60, **W)],
+      props=[P("boat", 6.0, 14.0, 0, name="boat", yaw=180, path=[["w3+0.4", 6.0, 14.0, 180], ["w3+3.0", 12.0, 17.0, 160]]), mk("view", 8.0, 14.0, 0.0, 22, 10)],
+      shots=[sh(0, "of", "medium", "chest", 0, el=4, fov=52), sh("w3", "prop:view", 1.0, "chest", 200, el=8, fov=60, **W)],
       sfx=[["gr_boat_creak", "w3", 0.4], ["gr_wave", 0.0, 0.4]]),
     # 46 그날 기록엔 이렇게 적혔다. 풀섬에서 돌아온 자, 단 1명. 감독관.
     B(SHORE, {}, look="gr_fog",
-      props=[P("boat", 6.0, 14.0, 0, name="boat", yaw=90, path=[[0.0, 6.0, 12.0, 90], ["w6", -2.0, 12.0, 90]]),
-             P("scroll_decree", 0.0, 4.0, 6.0, name="rec", yaw=0, show="w2", scale=3.0)],
-      shots=[sh(0, "prop:boat", 1.4, "chest", 0, el=6, fov=58, move="pull", amount=0.15, **W)],
+      props=[P("boat", 6.0, 14.0, 0, name="boat", yaw=0, path=[[0.0, 6.0, 12.0, 0], ["w6", -2.0, 12.0, 0]]),
+             mk("view", 2.0, 12.0, 0.0, 22, 10)],
+      shots=[sh(0, "prop:view", 1.0, "chest", 200, el=8, fov=58, move="pull", amount=0.12, **W)],
       sfx=[["gr_wave", 0.0, 0.45], ["gr_sting", "w7", 0.35]]),
     # 47 우리는 돌아가지 않았다. 이제 이 섬엔, 풀 대신 사람이 산다 (새벽 해, 모두 함께)
     B(ISLAND, {"ry": [0.0, 4.0, 0], "sh": [-2.2, 3.6, 10], "jn": [2.4, 3.4, 350], "p0": [-5.0, 1.0, 10], "p1": [5.0, 1.0, 350],

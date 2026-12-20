@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Final pass (17편, 10편 방식 + CCTV 화면): full-frame 9:16 1080x1920, 아래 큰 자막 하나 (자막 스타일과 테두리는 3편과 똑같이).
+"""Final pass (18편, 10편 방식 + CCTV 화면): full-frame 9:16 1080x1920, 아래 큰 자막 하나 (자막 스타일과 테두리는 3편과 똑같이).
 
 usage: python overlay.py <clip_dir> <fonts_dir> <out.mp4> [jobs]
 reads  <clip>/frames/NNNN.png (graded engine frames, no engine captions), <clip>/subs.json,

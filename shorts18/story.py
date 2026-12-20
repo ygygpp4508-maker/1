@@ -11,7 +11,7 @@ LINES = [
     # 0~5 훅과 유배
     dict(spk="narr", tag="intense", tts="사형수 백 명이 풀섬으로 보내졌다.", cap="사형수 100명이 풀섬으로 보내졌다."),
     dict(spk="narr", tag="mysterious", tts="그리고 돌아온 건, 단 한 명이었다.", cap="그리고 돌아온 건, 단 1명이었다."),
-    dict(spk="narr", tag="calm", tts="나는 류. 궁궐 정원사였다."),
+    dict(spk="narr", tag="calm", tts="나는 류. 왕궁의 정원사였다."),
     dict(spk="narr", tag="dark", tts="매화나무를 죽였다는 누명으로, 사형수가 됐다."),
     dict(spk="officer", tag="intense", tts="천년 씨앗을 가져오는 자, 죄를 사면한다."),
     dict(spk="narr", tag="dark", tts="그렇게 우리는, 안개 속 섬에 버려졌다."),
@@ -33,10 +33,10 @@ LINES = [
     dict(spk="narr", tag="dark", tts="백 명이던 사형수는, 서른 명으로 줄어 있었다.", cap="100명이던 사형수는, 30명으로 줄어 있었다."),
     # 20~25 풀의 정체
     dict(spk="narr", tag="pause mysterious", tts="섬 한가운데로 갈수록, 풀이 이상해졌다."),
-    dict(spk="narr", tag="mysterious", tts="풀덤불마다, 사람 모양이었다."),
+    dict(spk="narr", tag="mysterious", tts="풀 더미마다, 사람 모양이었다."),
     dict(spk="soha", tag="tense", tts="설마, 먼저 온 사람들이야?", cap="설마... 먼저 온 사람들이야?"),
     dict(spk="narr", tag="dark", tts="그 사이엔 녹슨 죄수 팻말. 오십 년 전 날짜였다.", cap="그 사이엔 녹슨 죄수 팻말. 50년 전 날짜였다."),
-    dict(spk="narr", tag="dark", tts="이 섬은 해마다 사형수를 삼키며 자라고 있었다."),
+    dict(spk="narr", tag="dark", tts="이 섬은 해마다, 사형수를 삼키며 커지고 있었다."),
     dict(spk="narr", tag="pause amazed", tts="섬 한가운데 고목 아래, 천년 씨앗이 빛나고 있었다."),
     # 26~35 풀 짐승
     dict(spk="narr", tag="tense", tts="그 앞을, 풀로 된 거대한 짐승이 지키고 있었다."),
@@ -45,7 +45,7 @@ LINES = [
     dict(spk="narr", tag="dark", tts="멈춘 순간, 풀이 온몸을 뒤덮었다."),
     dict(spk="soha", tag="shouting", tts="진, 안 돼.", cap="진! 안 돼!"),
     dict(spk="narr", tag="tense", tts="풀씨는 몸을 굳게 한다. 멈추게 해서, 풀로 만드는 거다."),
-    dict(spk="ryu", tag="intense", tts="숨 참고, 바람을 등져요."),
+    dict(spk="ryu", tag="intense", tts="숨 참고요. 바람을 등져요."),
     dict(spk="narr", tag="calm", tts="바람을 읽는 건, 정원사의 일이었다."),
     dict(spk="narr", tag="intense", tts="소하가 짐승을 끌고, 나는 나무 밑으로 뛰어들었다."),
     dict(spk="narr", tag="intense", tts="씨앗을 뽑는 순간, 섬의 모든 풀이 쓰러졌다."),
@@ -58,7 +58,7 @@ LINES = [
     # 41~47 결말
     dict(spk="officer", tag="intense", tts="씨앗을 가진 자만 태운다. 나머지는 남아라."),
     dict(spk="narr", tag="dark", tts="왕은 이 씨앗을, 적국 땅에 심으려는 거였다."),
-    dict(spk="ryu", tag="calm", tts="이 씨앗이 자라면, 사람이 남지 않아요."),
+    dict(spk="ryu", tag="calm", tts="이 씨앗이 심어지면, 사람이 살 수 없어요."),
     dict(spk="narr", tag="intense", tts="나는 씨앗을, 흙 없는 바위 틈에 박아 넣었다."),
     dict(spk="narr", tag="calm", tts="빈 손을 본 감독관은, 혼자 배를 돌렸다."),
     dict(spk="narr", tag="pause warmly", tts="그날 기록엔 이렇게 적혔다. 돌아온 자, 단 한 명. 감독관."),

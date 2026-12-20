@@ -411,7 +411,7 @@ BEATS = [
       sfx=[["ct_flex_slash", "w1", 0.55], ["ct_spring_ping", "w1+0.25", 0.5], ["ct_flex_slash", "w3", 0.55], ["ct_bone_rattle", "w3+0.2", 0.4]],
       fx=[spark("w3+0.1", 0.6, 5.0, 2.8, n=12, area=1.0)]),
     # 27 저, 저 부지깽이가... 방패를 베었어? (부서진 문 틈으로 본 두철)
-    B(SMITHY, {"dc": [-2.0, 10.0, 180], "db": [0, 3.0, 0]}, look="ct_forge_night",
+    B(SMITHY, {"dc": [-2.0, 10.0, 180], "db": [3.2, 3.0, 0]}, look="ct_forge_night",
       do=[fc("dc", "shock"), hold("db", "flex_sword", 0), fc("db", "determined")],
       props=smithy_base() + [P("door_broken", DOOR[0], DOOR[1] - 1.0, 0.0, name="door")],
       shots=[sh(0, "dc", "close", "chest", 0, el=0, fov=44, move="push", amount=0.2)]),

@@ -215,10 +215,10 @@ SKIN = ["#F5D0AE", "#F2C9A0", "#E8B48A", "#F7D7B8", "#D9A57B", "#EEC6A6", "#C98D
 
 GAME_CAST = {
     # 하루 13살 (주인공, 초보): 연회색 반팔 + 낡은 갈색 조끼, 파란 반바지, 흰·빨강 운동화. 꿀빛 금발 곱슬.
-    "gm_haru": G("#F3CDA8", ("curly_short", "#C9A060"), 151, height=0.86, kind="starter", tee="#D8DCE0", vest="#7A5A3E",
+    "gm_haru": G("#F3CDA8", ("messy_kid", "#8A5A34"), 151, height=0.86, kind="starter", tee="#D8DCE0", vest="#7A5A3E",
                  belt="#4A3A2C", shorts="#3E6AB0", shoe="#F2F2EE", shoe2="#D8443A"),
     # 하루 (1위가 된 뒤): 남색 가죽 갑옷 코트 + 은색 테, 짧은 남색 망토, 갈색 장화
-    "gm_haru_hero": G("#F3CDA8", ("curly_short", "#C9A060"), 151, height=0.86, kind="coat", coat="#26365E", trim="#C8CED8",
+    "gm_haru_hero": G("#F3CDA8", ("messy_kid", "#8A5A34"), 151, height=0.86, kind="coat", coat="#26365E", trim="#C8CED8",
                       belt="#5A3E28", pants="#2E3038", boots="#5A3E28",
                       extras=[("Torso", cape(1.6), "#1E2C50"), ("Torso", cape_clasp(), "#C8CED8")]
                       + [(l, boot_cuff(), "#6A4A30") for l in ("Left Leg", "Right Leg")]
@@ -236,7 +236,7 @@ GAME_CAST = {
                  extras=[("Torso", apron(-1.0, 0.5, 1.7), "#7A5232")] + [(l, apron_leg(), "#7A5232") for l in ("Left Leg", "Right Leg")]
                  + [("Torso", [(0.0, -0.5, -0.70, 0.7, 0.34, 0.04)], "#5E3E24")]),
     # 카이 15살 (서버 1위): 짙은 와인 레드 뾰족 머리, 검정·빨강 갑옷 재킷, 어깨 보호대
-    "gm_kai": G("#EFC6A2", ("spiky", "#7A1A26"), 154, height=0.94, kind="armor", coat="#1E1E24", trim="#B8262E", belt="#3A3A42",
+    "gm_kai": G("#EFC6A2", ("side_part", "#4A1A22"), 154, height=0.94, kind="armor", coat="#1E1E24", trim="#B8262E", belt="#3A3A42",
                 glove="#2A2A30", pants="#22222A", boots="#3A1A1E",
                 extras=[(a, shoulder_pad(1), "#B8262E") for a in ("Left Arm", "Right Arm")]
                 + [(l, boot_cuff(), "#B8262E") for l in ("Left Leg", "Right Leg")]),

@@ -248,7 +248,7 @@ BEATS = [
       do=[pose("hr", READY, 0, keep=True), fc("hr", "determined"), hold("hr", "sword_wood", 0),
           dict(who="hr", do="backwards", at="w1+0.1", dur=0.45, dist=2.5), dict(who="hr", do="fall_back", at="w1+0.4"),
           fc("hr", "pain", "w1+0.2")],
-      props=[slime("sl0", 4.5, 3, 0.0, hops=[(0.6, 2.4, 3), ("w1+0.1", 0.2, 3), ("w3", 2.6, 3)], yaw=270)],
+      props=[slime("sl0", 4.5, 3, 0.0, hops=[(0.6, 2.6, 3), ("w1+0.1", 1.0, 3), ("w1+0.6", 3.2, 3), ("w3", 4.6, 3)], yaw=270)],
       shots=[sh(0, ["hr"], "medium", "chest", 20, el=4), sh("w2", ["hr"], "wide", "chest", 30, el=10, fov=56)],
       sfx=[["gm_slime_squish", 0.6, 0.45], ["gm_slime_squish", "w1+0.1", 0.6], ["bodyfall_1", "w1+0.6", 0.45]]),
     # 5 야, 초보. 이 서버에서 나가. 눈에 거슬려. (카이, 뒤에서 비웃는 플레이어들)
@@ -429,7 +429,7 @@ BEATS = [
     # 33 서버의 고수들이 밤새 몰려옴
     B(ARENA, {"hh": [0, -5, 0], "p0": [-12, 6, 120], "p1": [12, 6, 240], "p2": [-9, 12, 150], "p3": [9, 12, 210]}, look="gm_night",
       do=[hold("hh", "sword_legend", 0), pose("hh", GUARD, "w3", keep=True), fc("hh", "grit")] +
-         [dict(who=a, do="run", to=to, at=0) for a, to in (("p0", [-3.5, -1]), ("p1", [3.5, -1]), ("p2", [-1.5, 2]), ("p3", [1.8, 2]))] +
+         [dict(who=a, do="run", to=to, at=0) for a, to in (("p0", [-5.0, -2.0]), ("p1", [5.0, -2.0]), ("p2", [-2.6, 3.0]), ("p3", [2.6, 3.0]))] +
          [fc(a, "grit") for a in ("p0", "p1", "p2", "p3")],
       props=[P("wish_chest", *CHEST, name="chest")],
       shots=[sh(0, ["p0", "p1", "hh"], "wide", "high", 0, world_az=True, el=22, fov=64), sh("w3", "hh", "wide", "high", 20, el=16, fov=58)],
@@ -500,7 +500,7 @@ BEATS = [
     B(FIELD, {"nb": [-1.5, 3, 90]}, look="gm_day",
       do=[hold("nb", "sword_wood", 0), pose("nb", READY, 0, keep=True), fc("nb", "determined"), fc("nb", "pain", "w4+0.2"),
           dict(who="nb", do="backwards", at="w4+0.1", dur=0.45, dist=2.5), dict(who="nb", do="fall_back", at="w4+0.4")],
-      props=[slime("sl1", 4.5, 3, 0.0, hops=[(0.8, 2.4, 3), ("w4+0.1", 0.2, 3), ("w6", 2.6, 3)], yaw=270),
+      props=[slime("sl1", 4.5, 3, 0.0, hops=[(0.8, 2.6, 3), ("w4+0.1", 1.0, 3), ("w4+0.6", 3.2, 3), ("w6", 4.6, 3)], yaw=270),
              P("name_tag_newbie", -1.5, 3, 5.2, name="tag2")],
       shots=[sh(0, "nb", "medium", "chest", 20, el=4), sh("w4", "nb", "medium", "ground", -30, el=-2)],
       sfx=[["gm_respawn", 0.0, 0.3], ["gm_slime_squish", 0.8, 0.45], ["gm_slime_squish", "w4+0.1", 0.6], ["bodyfall_1", "w4+0.6", 0.45]]),
@@ -512,6 +512,22 @@ BEATS = [
       sfx=[["sparkle", "w2", 0.25]]),
 ]
 assert len(BEATS) == 46, len(BEATS)
+DECO = {   # 15편 2차: 이야기 소품·꾸밈 더 넣기 (세트마다 늘 놓임, 인물 자리와 안 겹치게)
+    PLAZA: [("coin_pile", 12.4, 1.6, 0.0, 200), ("crystal", -12.6, -11.0, 0.0, 30), ("crystal", 12.8, -10.6, 0.0, 300)],
+    FIELD: [("slime", -8.5, -2.5, 0.0, 60), ("slime", 2.4, -6.6, 0.0, 300), ("crystal", 16.0, -6.0, 0.0, 20)],
+    DUNG: [("coin_pile", 6.8, -7.2, 0.0, 330), ("crystal", -7.2, -6.4, 0.0, 40), ("crystal", 8.6, 4.8, 0.0, 200),
+           ("torch", -4.0, -9.0, 0.0, 0)],
+    ARENA: [("banner", -9.0, -12.0, 0.0, 0), ("banner", 9.0, -12.0, 0.0, 0)],
+}
+for _i, _b in enumerate(BEATS):
+    _have = {p.get("name") for p in _b.get("props", [])}
+    _pos = [tuple(v[:2]) for v in _b.get("place", {}).values()]
+    for _k, (_pr, _x, _y, _z, _yaw) in enumerate(DECO.get(_b["set"], [])):
+        if _pr == "banner" and ("ban0" in _have or "ban1" in _have):
+            continue
+        if any((_x - px) ** 2 + (_y - py) ** 2 < 2.5 ** 2 for px, py in _pos):
+            continue
+        _b.setdefault("props", []).append(P(_pr, _x, _y, _z, name="deco%d" % _k, yaw=_yaw))
 for _i, _b in enumerate(BEATS):          # 빈 순위표 틀이 화면을 가리지 않게: 광장·경기장 장면에는 늘 순위표를 띄움
     _names = [p.get("prop") for p in _b.get("props", [])]
     if any(n and n.startswith("leaderboard") for n in _names):

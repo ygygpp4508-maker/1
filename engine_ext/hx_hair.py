@@ -57,7 +57,11 @@ class GHair(Hair):
             for j in range(nj - 1):
                 a, b = base + i * nj + j, base + (i + 1) * nj + j
                 c, d = base + (i + 1) * nj + j + 1, base + i * nj + j + 1
-                self.F += [[a, b, c], [a, c, d]]
+                pa, pb, pc = (np.array(self.V[q]) for q in (a, b, c))
+                if np.dot(np.cross(pb - pa, pc - pa), self.N[a]) < 0:     # 면 방향 = 바깥 법선 (뒷면 그늘 X)
+                    self.F += [[a, c, b], [a, d, c]]
+                else:
+                    self.F += [[a, b, c], [a, c, d]]
         self.fgrp += [self.grp] * (len(self.F) - n0)
 
     def meshes(self):

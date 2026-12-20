@@ -538,7 +538,8 @@ def P(skin, hair, seed, height=1.0, extras=(), hat=None, mask=False, strap=None,
     spec = dict(skin=skin, height=height, shirt=dict(style="plain", color=main, accent=main), sleeves="long",
                 pants=dict(color=cv.get("pants", "#3a3a44"), shoes=cv.get("shoe", "#2a2a2a")),
                 hair=dict(style="none", color=(hair or ("", "#222222"))[1]), cv=cv, extras=list(extras),
-                ng_hair=hair, seed=seed, glasses=False, hat=hat, mask=mask, strap=strap, leash=leash)
+                ng_hair=hair, seed=seed, glasses=False, hat=hat, mask=mask, strap=strap, leash=leash,
+                brow_cut=cv.pop("brow_cut", None))
     return spec
 
 
@@ -566,8 +567,7 @@ def pack_straps():
     """가방 어깨끈 (앞, 어깨 위)."""
     out = []
     for sx in (-0.5, 0.5):
-        out += [(sx, 0.3, -0.59, 0.22, 1.4, 0.06),                  # 앞: z -0.62..-0.56
-                (sx, 1.09, 0.0, 0.3, 0.06, 1.34)]                   # 어깨 위: y 1.06..1.12, z -0.67..0.67
+        out += [(sx, 0.3, -0.59, 0.22, 1.4, 0.06)]                  # 앞: z -0.62..-0.56 (어깨 위 띠는 목 옆에 떠 보여서 뺌)
     return out
 
 
@@ -592,7 +592,7 @@ CV_CAST = {
     "cv_doha": P("#F1C9A4", ("mop_kid", "#7C8A9E"), 171, height=1.0, kind="vest", name="도하", sweat="#9A9DA3",
                  vest="#8CCB4E", tag="#F7F7F4", tagtxt="#1E2A22", pants="#24252B", shoe="#F2F2EE", sole="#C9CBCF"),
     # 세린 16살: bob_bangs 짙은 밤색 + 노란 니트 비니, 남색 교복 위 크고 흰 롱패딩, 큰 남색 책가방
-    "cv_serin": P("#F6D6BE", ("bob_bangs", "#4A2C1E"), 172, height=0.9, hat=("beanie", "#E8B630", "#F2CC5A"),
+    "cv_serin": P("#F6D6BE", ("bob_bangs", "#4A2C1E"), 172, height=0.9, brow_cut=0.3, hat=("beanie", "#E8B630", "#F2CC5A"),
                   kind="padding", pad="#F1F2F4", zip="#B8BEC8", inner="#26305A", shirt="#F4F4F0", pants="#22263A",
                   shoe="#5A3A28",
                   extras=[("Torso", pad_skirt(-1.7), "#ECEEF1"), ("Torso", pad_hem(-1.7), "#DCE0E6"),
@@ -659,7 +659,20 @@ def hair_mesh(spec):
         if kind == "helmet":
             return None
         g = cut_hair(g, rim_line(*HATS[kind]["rim"]))
+    if spec.get("brow_cut"):
+        g = trim_bangs(g, spec["brow_cut"])
     return g
+
+
+def trim_bangs(g, y_cut):
+    """얼굴 앞(z < -0.3, |x| < 0.5) 에서 y_cut 아래로 내려온 앞머리 조각을 지워 만화 눈이 가리지 않게."""
+    V = np.array(g["verts"])
+    bad = (V[:, 2] < -0.3) & (np.abs(V[:, 0]) < 0.5) & (V[:, 1] < y_cut)
+    keepF = [f for f in g["faces"] if not (bad[f[0]] or bad[f[1]] or bad[f[2]])]
+    used = sorted({i for f in keepF for i in f})
+    remap = {o: k for k, o in enumerate(used)}
+    return dict(verts=[g["verts"][i] for i in used], normals=[g["normals"][i] for i in used],
+                uvs=[g["uvs"][i] for i in used], faces=[[remap[a], remap[b], remap[c]] for a, b, c in keepF])
 
 
 def build(eng, name, spec):

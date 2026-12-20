@@ -116,7 +116,8 @@ def push_body(p, off=OFF, offt=0.07, drape=1):
     return p
 
 
-def sim2(root, v0, length, off, steps=48, gravity=2.6, drag=0.8, stiff=0.0, drape=1, offt=None, tie=None, funnel=False):
+def sim2(root, v0, length, off, steps=48, gravity=2.6, drag=0.8, stiff=0.0, drape=1, offt=None, tie=None, funnel=False,
+         funnel_y=0.15):
     """ng_hair.simulate + 몸통 충돌: 어깨 위에 떨어진 가닥은 drape 쪽(등/가슴)으로 미끄러져 내려가 몸 면을 따라 늘어짐."""
     offt = 0.07 + (off - OFF) if offt is None else offt
     p = np.array(root, float)
@@ -153,9 +154,9 @@ def sim2(root, v0, length, off, steps=48, gravity=2.6, drag=0.8, stiff=0.0, drap
             if vn < 0:
                 v = v - dn * vn
             p = q
-        if funnel and abs(p[0]) < 1.0 and p[1] < 0.15:      # 어깨에 닿기 전에 미리 등(가슴) 쪽으로 비켜 감 (어깨 위 선반 모양 X)
+        if funnel and abs(p[0]) < 1.0 and p[1] < funnel_y:      # 어깨에 닿기 전에 미리 등(가슴) 쪽으로 비켜 감 (어깨 위 선반 모양 X)
             zt = drape * (0.5 + offt + 0.01)
-            t = min(1.0, (0.15 - p[1]) / 0.6)
+            t = min(1.0, (funnel_y - p[1]) / 0.6)
             if drape * p[2] < drape * zt:
                 p[2] += (zt - p[2]) * 0.3 * t * t
                 p = push_body(p, off, offt, drape)
@@ -550,7 +551,7 @@ def _guide(a, L, part_x, vol, drape, front, rng, off, frac=0.5):
         fl = np.array([s * 1.0, -0.35, -0.05])
     else:
         fl = np.array([math.sin(a) * 0.8, -0.5, -math.cos(a) * 0.8])
-    pts = sim2(root, fl, L, off, steps=70, gravity=2.6, drag=0.8, drape=drape, funnel=True)
+    pts = sim2(root, fl, L, off, steps=70, gravity=2.6, drag=0.8, drape=drape, funnel=True, funnel_y=-0.25)
     for p in pts:
         f = min(1.0, max(0.0, (0.6 - p[1]) / 0.7))
         if p[1] < -0.5:
@@ -558,7 +559,7 @@ def _guide(a, L, part_x, vol, drape, front, rng, off, frac=0.5):
         h = np.array([p[0], 0.0, p[2]])
         hn = np.linalg.norm(h)
         if hn > 1e-6:
-            d = h / hn if not (drape < 0 and p[1] < -0.3) else np.array([s, 0, 0])
+            d = h / hn if not front else np.array([s, 0, 0])           # 앞 판은 옆으로만 부풀림 (얼굴 앞으로 나오지 않게)
             p += d * vol * f
         if front and p[1] < 0.05:                                  # 가슴 앞: 판이 한 줄로 모이지 않게 가로로 펼침
             k = min(1.0, (0.05 - p[1]) / 0.55)
@@ -573,8 +574,11 @@ def _sheet(H, rng, L, a0, a1, drape, front, part_x=0.0, vol=0.2, cols=26, m=60, 
     """머리 판: 가르마에서 a0..a1 (0 = 얼굴 앞, pi = 뒤) 사이를 매끈한 곡면으로 덮어 내림. 결 홈(groove)과 들쭉날쭉한 끝(jag).
     wave: 물결, ends_in/out: 끝 C컬/바깥 뻗침, Lfn(a): 방향별 길이 배수."""
     rows = []
+    CL = 4                                                    # 뭉치 하나 = 가로 4줄
+    cj = [rng.uniform(0, 1) for _ in range(cols // CL + 2)]
     for i, a in enumerate(np.linspace(a0, a1, cols)):
-        Li = L * (Lfn(a) if Lfn else 1.0) * (1.0 - jag * (0.5 + 0.5 * math.sin(i * 2.3 + rng.uniform(0, 1))))
+        q = i % CL
+        Li = L * (Lfn(a) if Lfn else 1.0) * (1.0 - jag * cj[i // CL]) * (1.0 - 0.05 * abs(q - 1))
         g = _guide(a, Li, part_x, vol + layer, drape, front, rng, OFF + 0.02 + layer, i / (cols - 1))
         if wave:
             _wave(g, wave, 9, 0.0)
@@ -585,33 +589,103 @@ def _sheet(H, rng, L, a0, a1, drape, front, part_x=0.0, vol=0.2, cols=26, m=60, 
         rows.append(_resample(g, m))
     P = np.array(rows)
     ni = P.shape[0]
-    for i in range(ni):                                       # 결 홈: 가로로 바깥/안쪽 물결 (뿌리 쪽은 작게)
-        w = groove * math.sin(i * math.pi * 0.9)
+    for i in range(ni):                                       # 끝을 뭉치마다 모아 뾰족하게 (뭉치 사이 갈라짐)
+        c0 = min(ni - 1, (i // CL) * CL + CL // 2)
+        if c0 >= ni:
+            continue
+        for j in range(m):
+            s = j / (m - 1)
+            if s > 0.7:
+                k = ((s - 0.7) / 0.3) ** 1.5 * 0.6
+                P[i, j] = P[i, j] * (1 - k) + P[c0, j] * k
+    for i in range(ni):                                       # 결 홈: 뭉치 가운데가 솟고 사이가 파임
+        w = groove * math.cos(2 * math.pi * ((i % CL) - CL / 2) / CL)
         for j in range(m):
             s = j / (m - 1)
             n = _outward(P[i, j])
             P[i, j] = P[i, j] + n * w * min(1.0, s * 3)
-    for i in range(1, ni - 1):                                # 가로 이웃끼리 살짝 부드럽게
-        P[i] = P[i] * 0.6 + (P[i - 1] + P[i + 1]) * 0.2
     H.grp = "accent" if accent else "main"
     H.add_grid(P)
     H.grp = "main"
 
 
-def _fem_sheets(H, rng, L, part_x=0.0, vol=0.2, groove=0.03, wave=0.0, ends_in=0.0, ends_out=0.0, Lfn=None,
-                front_scale=1.05, accent_side=0, layers=(0.0, 0.05), a0=14):
-    """여자 기본 베이스 (코르소 참고 사진): 가운데 가르마, 앞 양옆 판(얼굴 감싸고 가슴 앞으로) + 뒤 판(등), 두 겹.
-    accent_side: +1/-1 이면 그쪽(오른/왼) 판을 포인트 색으로 (반반 염색)."""
-    r = math.radians
-    kw = dict(part_x=part_x, vol=vol, groove=groove, wave=wave, ends_in=ends_in, ends_out=ends_out, Lfn=Lfn)
-    for lay in layers:
-        _sheet(H, rng, L * front_scale, r(a0), r(100), -1, True, cols=22, layer=lay, accent=accent_side > 0, **kw)
-        _sheet(H, rng, L * front_scale, r(-a0), r(-100), -1, True, cols=22, layer=lay, accent=accent_side < 0, **kw)
-        if accent_side:
-            _sheet(H, rng, L, r(92), r(180), 1, False, cols=20, layer=lay, accent=accent_side > 0, **kw)
-            _sheet(H, rng, L, r(180), r(268), 1, False, cols=20, layer=lay, accent=accent_side < 0, **kw)
+def _col_path(theta, phi, s, y_end, part_x, vol, lay, front_grp, xf):
+    """여자 머리 한 줄(가르마 -> 머리 옆 phi 방향으로 내려옴 -> 어깨에서 가슴 앞/등으로 -> y_end)."""
+    off0 = OFF + 0.02 + lay
+    root = on_surface(np.array([part_x + s * 0.02, 1.0, -math.cos(theta) * 0.55 + 0.05]), off0)
+    pts = []
+    d0 = root / np.linalg.norm(root)
+    d1 = np.array([s * math.sin(phi), 0.1, -math.cos(phi)])
+    d1 /= np.linalg.norm(d1)
+    for u in np.linspace(0, 1, 18):                           # 머리 위를 옆으로 넘어감 (부피는 점점)
+        d = d0 * (1 - u) + d1 * u
+        o = off0 + (vol * 0.75) * u ** 1.5
+        pts.append(on_surface(d, o))
+    top = pts[-1]
+    R = math.hypot(top[0], top[2])
+    ang = math.atan2(top[0], -top[2])
+    ys = np.linspace(top[1], max(y_end, -0.42), 16)[1:]
+    for y in ys:                                              # 옆으로 늘어짐 (귀~턱 높이에서 가장 부풂)
+        k = (top[1] - y) / max(1e-6, top[1] + 0.42)
+        r = R + vol * 0.35 * math.sin(min(1.0, k) * math.pi * 0.8)
+        pts.append(np.array([math.sin(ang) * r, y, -math.cos(ang) * r]))
+    if y_end < -0.42:
+        a = pts[-1]
+        if front_grp:
+            b = np.array([s * xf, -0.62, -0.6 - lay])
         else:
-            _sheet(H, rng, L, r(92), r(268), 1, False, cols=40, layer=lay, **kw)
+            b = np.array([max(-0.9, min(0.9, a[0] * 0.95)), -0.62, 0.62 + lay])
+        mid = (a + b) / 2 + np.array([0, 0.03, 0])
+        for u in np.linspace(0, 1, 10)[1:]:                    # 어깨 위로 넘어감 (2차 곡선)
+            pts.append((1 - u) ** 2 * a + 2 * (1 - u) * u * mid + u * u * b)
+        for y in np.linspace(-0.62, y_end, 24)[1:]:
+            pts.append(np.array([b[0], y, b[2]]))
+    return [push_body(p, OFF + 0.01, 0.07 + lay, -1 if front_grp else 1) for p in pts]
+
+
+def _fem_sheets(H, rng, L, part_x=0.0, vol=0.26, groove=0.025, wave=0.0, ends_in=0.0, ends_out=0.0, Lfn=None,
+                front_scale=1.0, accent_side=0, layers=(0.0, 0.05), a0=14, phi0=52, split=112):
+    """여자 기본 베이스 (코르소 참고 사진): 가운데 가르마에서 양옆으로 넘어가 얼굴 가장자리를 감싸며 부피 있게 내려오고,
+    어깨에서 앞쪽 줄은 가슴 앞으로, 뒤쪽 줄은 등으로. 뭉치(4줄)마다 결 홈 + 끝이 모여 뾰족. 직접 그린 곡면 (시뮬레이션 X)."""
+    CL, m = 6, 70
+    y_base = 0.6 - L
+    for lay in layers:
+        for s in (-1.0, 1.0):
+            for grp, (t0, t1, n) in (("front", (0.0, 0.62, 28)), ("back", (0.62, 1.0, 22))):
+                rows = []
+                cj = [rng.uniform(0, 1) for _ in range(n // CL + 2)]
+                for i in range(n):
+                    t = t0 + (t1 - t0) * i / (n - 1)
+                    theta = t * math.pi
+                    phi = math.radians(phi0 + (180 - phi0) * t)
+                    fg = grp == "front"
+                    ln = (Lfn(s * phi) if Lfn else 1.0) * (front_scale if fg else 1.0)
+                    ye = 0.6 - L * ln * (1.0 - 0.07 * cj[i // CL]) * (1.0 - 0.03 * abs((i % CL) - 1.5))
+                    xf = 0.36 + 0.5 * (i / (n - 1)) if fg else 0.0
+                    pts = _col_path(theta, phi, s, ye, part_x, vol + lay, lay, fg, xf)
+                    if wave:
+                        _wave(pts, wave, 9, 0.0)
+                    if ends_in:
+                        _ends_in(pts, ends_in, 0.3)
+                    if ends_out:
+                        _ends_out(pts, ends_out, 0.3)
+                    rows.append(_resample(pts, m))
+                P = np.array(rows)
+                ni = len(P)
+                for i in range(ni):
+                    c0 = min(ni - 1, (i // CL) * CL + CL // 2)
+                    for j in range(m):
+                        u = j / (m - 1)
+                        if u > 0.75:
+                            k = ((u - 0.75) / 0.25) ** 1.5 * 0.55
+                            P[i, j] = P[i, j] * (1 - k) + P[c0, j] * k
+                        w = groove * math.cos(2 * math.pi * ((i % CL) - CL / 2) / CL) * min(1.0, u * 4)
+                        P[i, j] = P[i, j] + _outward(P[i, j]) * w
+                H.grp = "accent" if (accent_side and s == accent_side) else "main"
+                if s > 0:
+                    P = P[::-1]
+                H.add_grid(P)
+    H.grp = "main"
 
 
 def _blade(H, pts, width, ridge=0.04, curve=0.6):
@@ -633,6 +707,71 @@ def _blade(H, pts, width, ridge=0.04, curve=0.6):
             col.append(P[j] + b * c * w + nn * ridge * (1 - c * c) * (1 - s * 0.6))
         cols.append(col)
     H.add_grid(cols)
+
+
+def _dir(az_deg, y):
+    a = math.radians(az_deg)
+    r = math.sqrt(max(0.0, 1 - y * y))
+    return np.array([math.sin(a) * r, y, -math.cos(a) * r])
+
+
+def _mblade(H, rng, d0, d1, o0, o1, width, tip=0.25, bulge=0.06, ridge=0.07, curl=0.0, accent=False):
+    """남자 부시시 머리 뭉치: 머리 면 방향 d0 -> d1 을 따라 (띄움 o0 -> o1, 가운데 볼록) 가다가 끝을 tip 만큼 뻗어 뾰족하게."""
+    pts = []
+    for u in np.linspace(0, 1, 16):
+        d = d0 * (1 - u) + d1 * u
+        o = o0 + (o1 - o0) * u + bulge * math.sin(u * math.pi)
+        pts.append(on_surface(d, o))
+    t = pts[-1] - pts[-2]
+    t /= np.linalg.norm(t)
+    out = _outward(pts[-1])
+    for u in np.linspace(0, 1, 7)[1:]:
+        pts.append(pts[-1] + (t + out * curl) / np.linalg.norm(t + out * curl) * tip / 6)
+    H.grp = "accent" if accent else "main"
+    _blade(H, pts, width, ridge=ridge, curve=0.55)
+    H.grp = "main"
+
+
+def _male_base(H, rng, vol=0.14, fringe_y=0.36, side_y=-0.28, back_y=-0.4, length=1.0, spread=1.0, accent=None,
+               fringe_n=8, sweep=0.0, up=0.0):
+    """남자 기본 베이스 (코르소 참고 사진: 은발 부시시): 부피 있는 바탕 껍질 + 굵고 끝이 뾰족한 뭉치를 층층이.
+    정수리에서 사방으로 덮고, 옆은 귀를 덮어 턱 위까지, 앞머리는 눈썹 위까지 뾰족한 뭉치."""
+    H.cap(OFF + vol * 0.45, front_line=0.4, back_low=back_y + 0.1, side_low=side_y + 0.12)
+    wh = _dir(180, 0.8)
+    acc = accent or (lambda k: False)
+    k = 0
+    for az in np.linspace(70, 290, 16):                       # 뒤·옆 (정수리 가마에서)
+        az += rng.uniform(-5, 5)
+        ye = back_y if abs(az - 180) < 60 else side_y
+        d1 = _dir(az, ye * length)
+        _mblade(H, rng, wh, d1, OFF + vol * 0.7, OFF + vol * (0.9 + rng.uniform(-0.2, 0.3)), rng.uniform(0.5, 0.62),
+                tip=0.26 * length, bulge=vol * 0.5, curl=0.45 + up, accent=acc(k))
+        k += 1
+    for az in list(np.linspace(-110, -40, 5)) + list(np.linspace(40, 110, 5)):   # 위 -> 관자놀이·귀 덮음
+        az += rng.uniform(-5, 5) + sweep * 20
+        d0 = _dir(az * 0.3 + 180 * 0.0, 0.95)
+        d1 = _dir(az, (side_y + 0.25) * length)
+        _mblade(H, rng, d0, d1, OFF + vol * 0.8, OFF + vol * (1.0 + rng.uniform(-0.1, 0.3)), rng.uniform(0.48, 0.6),
+                tip=0.28 * length, bulge=vol * 0.6, curl=0.4 + up, accent=acc(k))
+        k += 1
+    for i in range(fringe_n):                                 # 앞머리: 이마 위로 뾰족한 뭉치
+        u = (i + 0.5) / fringe_n - 0.5
+        x = u * 1.1 * spread + sweep * 0.25
+        d0 = np.array([x * 0.25, 1.0, -0.15])
+        d0 /= np.linalg.norm(d0)
+        yy = fringe_y + 0.06 * (2 * abs(u)) ** 2 + rng.uniform(-0.04, 0.03) - (0.05 if abs(u) < 0.12 else 0.0)
+        d1 = np.array([x * 0.9 + sweep * 0.2, yy, -0.75])
+        d1 /= np.linalg.norm(d1)
+        _mblade(H, rng, d0, d1, OFF + vol * 0.8, OFF + vol * 0.55, rng.uniform(0.3, 0.4), tip=0.18 * length,
+                bulge=vol * 0.7, curl=-0.1, ridge=0.06, accent=acc(k))
+        k += 1
+    for az in np.linspace(0, 330, 14):                         # 정수리 위로 삐친 뭉치 (부시시)
+        az += rng.uniform(-12, 12)
+        d0 = _dir(180 + rng.uniform(-30, 30), 0.97)
+        d1 = _dir(az, rng.uniform(0.45, 0.7))
+        _mblade(H, rng, d0, d1, OFF + vol * 1.1, OFF + vol * 1.6, rng.uniform(0.36, 0.5), tip=0.26 * length,
+                bulge=vol * 0.6, curl=0.8 + up, accent=acc(k))
+        k += 1
 
 
 LONG_CAP = dict(front_line=0.3, back_low=-0.42, side_low=0.0)
@@ -977,29 +1116,18 @@ def hair(style, seed=1):
     elif s.startswith("hx_messy") or s in ("hx_bedhead", "hx_windswept"):
         H.cap(OFF * 0.8, front_line=0.34, back_low=-0.32, side_low=-0.1)
         if s in ("hx_messy_silver", "hx_messy_black", "hx_messy_tips"):
-            _messy(H, rng, 100, 0.95, up=-0.35, fringe=0.7, cut=0.27, fringe_n=12, width=(0.42, 0.58))
-        elif s == "hx_messy_wolf":
-            _messy(H, rng, 120, 1.0, flick=0.09)
-            for k in range(40):                                   # 목덜미로 길게 뻗는 뒷머리
-                az = math.radians(rng.uniform(110, 250))
-                root = on_surface(np.array([math.sin(az) * 0.8, 0.2, -math.cos(az)]), OFF + 0.02)
-                pts = sim2(root, (math.sin(az) * 0.3, -1, 0.4), 1.0 * rng.uniform(0.8, 1.1), OFF + 0.03, steps=24,
-                           gravity=2.6, drag=0.75)
-                _ends_out(pts, 0.08, 0.4)
-                H.add(pts, rng.uniform(0.17, 0.24), 0.07, _outward, taper=0.95)
-        elif s == "hx_bedhead":
-            _messy(H, rng, 150, 0.75, up=0.3, jitter=0.45, flick=0.1, cut=0.32, fringe=0.55)
-        elif s == "hx_messy_perm":
-            _messy(H, rng, 140, 0.75, jitter=0.4, flick=0.04, layers=(0.0, 0.07))
-            pass
-        elif s == "hx_windswept":
-            _messy(H, rng, 110, 0.85, sweep=0.7, jitter=0.25, cut=0.3)
-        elif s == "hx_messy_mop":
-            _messy(H, rng, 120, 0.95, up=0.0, jitter=0.2, flick=0.03, fringe=0.7, cut=0.26, fringe_n=18)
-        elif s == "hx_messy_spiky":
-            _messy(H, rng, 140, 0.7, up=0.6, jitter=0.35, flick=0.12, cut=0.3, fringe=0.6)
-        elif s == "hx_messy_long":
-            _messy(H, rng, 130, 1.35, up=0.0, jitter=0.25, flick=0.08, cut=0.27, fringe=0.68)
+            H.F, H.V, H.N, H.U, H.fgrp = [], [], [], [], []
+            _male_base(H, rng)
+        else:
+            H.F, H.V, H.N, H.U, H.fgrp = [], [], [], [], []
+            kw = {"hx_messy_wolf": dict(back_y=-0.8, length=1.15),
+                  "hx_bedhead": dict(up=0.5, vol=0.18),
+                  "hx_messy_perm": dict(vol=0.2, up=0.2, fringe_n=10),
+                  "hx_windswept": dict(sweep=1.0),
+                  "hx_messy_mop": dict(fringe_y=0.32, vol=0.1, up=-0.25, fringe_n=10),
+                  "hx_messy_spiky": dict(up=0.9, length=0.85),
+                  "hx_messy_long": dict(side_y=-0.7, back_y=-0.95, length=1.35)}[s]
+            _male_base(H, rng, **kw)
     else:
         raise KeyError(style)
     return H.meshes()

@@ -28,6 +28,16 @@ for it in argv[2:]:
     shutil.copytree(adir, tmp)
     shutil.copy(os.path.join(eng, "assets", "generated", "faces", face + ".png"), os.path.join(tmp, "face.png"))
     rig = rbx_import.import_avatar(tmp, name)
+    for ob in bpy.data.objects:                              # 머리카락 재질: 광택 (거칠기 낮춤 + 결 방향 이방성)
+        if ob.type == "MESH" and ("_Hair" in ob.name):
+            for m in ob.data.materials:
+                b = next((n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED"), None)
+                if b:
+                    b.inputs["Roughness"].default_value = float(os.environ.get("HXROUGH", "0.32"))
+                    for key in ("Specular IOR Level", "Specular"):
+                        if key in b.inputs:
+                            b.inputs[key].default_value = 0.6
+                            break
     w = bpy.data.worlds.new("w")
     sc.world = w
     w.use_nodes = True
@@ -38,6 +48,12 @@ for it in argv[2:]:
     s.data.angle = math.radians(1.5)
     s.rotation_euler = (math.radians(50), 0, math.radians(-25))
     sc.collection.objects.link(s)
+    if os.environ.get("HXRIM"):                               # 뒤에서 오는 테두리 빛 (참고 사진처럼 윤곽 광택)
+        r = bpy.data.objects.new("rim", bpy.data.lights.new("rim", "SUN"))
+        r.data.energy = float(os.environ.get("HXRIM"))
+        r.data.color = (1.0, 0.85, 0.6)
+        r.rotation_euler = (math.radians(-60), 0, math.radians(150))
+        sc.collection.objects.link(r)
     bpy.context.view_layer.update()
     head = rig["parts"]["Head"].matrix_world.translation.copy()
     cam = bpy.data.objects.new("cam", bpy.data.cameras.new("cam"))

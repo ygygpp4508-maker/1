@@ -57,3 +57,10 @@ price_sign(단비 노점 '휘는 검' 나무 팻말), queue_people_sign 없이 �
 - ct_gate: 성문 중심 (0, -8), 문 앞 돌길 [-8..8, -8..18], 양옆 횃불 (-5, -6) (5, -6).
 - ct_peak: 봉인석 자리 (0, -6) 지름 4 높이 12, 앞 평평한 바위 [-10..10, -2..16].
 - ct_alley: 골목 폭 x -4..4, y -10..18, 처마 아래 고양이 쓰러진 자리 (2.5, 2).
+
+## 렌더 창 "16편 렌더 N" (장면 1~2개씩)
+- 브랜치 `claude/project-thread-m5xbwo` 받고: `bash shorts16/remote_job.sh "<장면 번호들>" both`
+  (환경 설치 → render_pack/16 풀기 → 미리보기 프레임(540x960) → 본 렌더(720x1280, s8 final))
+- 미리보기 프레임: /mnt/project-files/16편_고양이가_된_전설의_검사/work/pv/<장면>/frames/*.png
+- 본 렌더: /mnt/project-files/16편_고양이가_된_전설의_검사/render/seg_XX.mp4
+- 미리보기가 끝나면 바로 16편 스레드에 알리고, 본 렌더가 끝나면 한 번 더 알리기. 브랜치 푸시 금지.

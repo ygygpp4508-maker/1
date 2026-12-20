@@ -1,0 +1,3 @@
+{"use": "16편 inside Danbi's worn little smithy: stone forge back-left (-6, -7) glowing, anvil on a stump centre (0, -3) top 2.0, back wall (5, -8.6) left free for the sword rack prop, workbench + tool board on the left wall (-8.6, 1), counter front-right (7, 4) top 2.4, Danbi's chair (-3, 2) seat 2.0, wooden door in the front wall (0, 11.1), two windows on the right wall (moonlight at night), hanging lantern; walls and ceiling cut away when the camera is outside (look ct_forge_night / ct_forge_day).",
+ "look": "ct_forge_night", "surface": "wood", "ambience": null, "stage": [-10, -9, 10, 10.5],
+ "regions": [[[-900, -900, 900, 900], "wood"]], "lanes": [[-8, 6, 8, 6]], "spots": [[0, -3, 200], [-3, 2, 160], [7, 4, 160]]}

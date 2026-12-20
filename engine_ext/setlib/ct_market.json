@@ -1,0 +1,3 @@
+{"use": "16편 mountain blacksmith village market: cobblestone square, master Ducheol's big smithy back-left (front (-7, -9) facing +y, sign '두철 대장간', glowing forge inside, Ducheol stands (-7, -5)), Danbi's small worn stall right (centre (5, -2), top 2.4, Danbi stands (5, -4), customers (5, 0)), striped market stalls around, well front-left (-6, 13), waterwheel mill back-right (13, -15), plaster+timber houses, pines, layered mountains and the snowy north peak behind (look ct_day / ct_dawn / ct_night_red).",
+ "look": "ct_day", "surface": "concrete", "ambience": null, "stage": [-13, -12, 13, 18],
+ "regions": [[[-30, -26, 30, 30], "concrete"]], "lanes": [[-12, 6, 12, 6]], "spots": [[-7, -5, 160], [5, -4, 200], [5, 0, 160]]}

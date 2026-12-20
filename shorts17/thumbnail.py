@@ -15,17 +15,25 @@ import overlay as O
 def make(src, out):
     im = Image.open(src).convert("RGB").resize((1080, 1920), Image.LANCZOS)
     im = ImageEnhance.Contrast(ImageEnhance.Color(im).enhance(1.2)).enhance(1.08).convert("RGBA")
+    # 글자 안전 구역 (코르소 규칙): 1080x1920 기준 세로 430~1500, 가운데 폭 880 안
+    SAFE_Y0, SAFE_Y1, SAFE_W = 430, 1500, 880
     g = Image.new("L", (1, 1920))
-    for y in range(1920):                       # 위쪽과 아래쪽을 어둡게 해서 글자가 잘 보이게
-        top = max(0.0, 1 - y / 760)
-        bot = max(0.0, (y - 1450) / 470)
-        g.putpixel((0, y), int(190 * max(top, bot)))
+    for y in range(1920):                       # 글자 줄 뒤만 어둡게 (위 430~720, 아래 1210~1500)
+        a = max(0.0, 1 - abs(y - 575) / 260) if y < 1000 else max(0.0, 1 - abs(y - 1355) / 260)
+        g.putpixel((0, y), int(170 * min(1.0, a * 1.4)))
     shade = Image.merge("RGBA", [Image.new("L", (1080, 1920), 0)] * 3 + [g.resize((1080, 1920))])
     im.alpha_composite(shade)
-    O.stroke_text(im, (540, 200), "들어온 건 7명", 116, (255, 255, 255), 12)
-    O.stroke_text(im, (540, 370), "나간 건 6명", 128, (255, 214, 90), 13)
-    O.stroke_text(im, (540, 1650), "새벽 3시 편의점", 108, (255, 255, 255), 11)
-    O.stroke_text(im, (540, 1800), "사라진 1명은 누구?", 112, (140, 230, 255), 12)
+    lines = [(510, "들어온 건 7명", 112, (255, 255, 255), 12), (650, "나간 건 6명", 124, (255, 214, 90), 13),
+             (1290, "새벽 3시 편의점", 100, (255, 255, 255), 11), (1425, "사라진 1명은 누구?", 104, (140, 230, 255), 12)]
+    for y, text, size, col, sw in lines:
+        while True:
+            t = O.outlined(text, size, col, sw)
+            if t.width <= SAFE_W and y - t.height / 2 >= SAFE_Y0 and y + t.height / 2 <= SAFE_Y1:
+                break
+            size -= 2
+            sw = max(8, int(size * 0.105))
+        im.alpha_composite(t, (int(540 - t.width / 2), int(y - t.height / 2)))
+        print("line", text, "size", size, "box", int(540 - t.width / 2), int(y - t.height / 2), t.width, t.height)
     im.convert("RGB").save(out, quality=95)
 
 

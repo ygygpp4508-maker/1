@@ -192,7 +192,7 @@ def crowd_hall(n=6, y=5.0, f=None):
 
 BEATS = [
     # 0 쾅! 원자로가 멈췄다: 폭발 섬광 + 사람들이 넘어짐 (훅)
-    B(HALL, {"no": [0, 3, 160], "a0": [-4, 1, 200], "a1": [4, 0, 150], "k0": [-2, 6, 180], "a2": [6, 5, 200]},
+    B(HALL, {"no": [0, 3, 160], "a0": [-4, 1, 200], "a1": [4, 0, 150], "k0": [2.5, 8.5, 180], "a2": [6, 5, 200]},
       look="sp_dark",
       do=[dict(who="a0", do="fall", at=0.05, direction=-1), dict(who="a1", do="fall", at=0.12),
           dict(who="k0", do="fall", at=0.2), fc("no", "shock", 0), pose("no", SCARED, 0.05, keep=True), fc("a2", "terror", 0)],
@@ -228,7 +228,7 @@ BEATS = [
       shots=[sh(0, "no", "medium", "chest", 40, el=6, follow=True), sh("w6", ["a4"], "medium", "chest", -20, el=4)],
       sfx=[["sp_score_flip", "w2", 0.3], ["sp_ui_beep", "w6", 0.3]]),
     # 5 서로의 포인트를 빼앗기 시작했다 (밀치고 넘어짐)
-    B(HALL, {"a0": [-3, 3, 90], "a1": [0, 3, 270], "a3": [5, 5, 200], "a5": [8, 4, 150]}, look="sp_day",
+    B(HALL, {"a0": [-3, 3, 270], "a1": [0, 3, 90], "a3": [4, 8.5, 200], "a5": [-6.5, 8, 160]}, look="sp_day",
       do=[fc("a0", "angry"), pose("a0", SHOVE, "w1", keep=True), dict(who="a1", do="backwards", at="w1+0.1", dur=0.5, dist=3.0),
           dict(who="a1", do="fall_back", at="w2"), fc("a3", "kg_rage"), pose("a3", SHOVE, "w2", keep=True), fc("a5", "shock")],
       props=[P("score_board_ma", *BOARD, name="board")],
@@ -250,17 +250,17 @@ BEATS = [
       shots=[sh(0, "no", "close", "chest", 15, el=2), sh("w2", "no", "medium", "chest", -20, el=2, move="push", amount=0.12)],
       sfx=[["sp_ui_beep", "w3", 0.3]]),
     # 9 아이들 산소값으로 다 내줬으니까 (노아가 아이에게 산소 캔을 줌)
-    B(HALL, {"no": [-1.5, 3, 270], "k2": [1.8, 3, 90], "k3": [3.4, 4.5, 110]}, look="sp_day",
+    B(HALL, {"no": [-1.5, 3, 270], "k2": [1.8, 3, 90], "k3": [4.8, 5.6, 110]}, look="sp_day",
       do=[dict(who="no", do="give", to="k2", item="oxygen_can", at="w0"), fc("k2", "joy", "w2"), fc("k3", "happy", "w2"),
           fc("no", "happy", "w2")],
-      shots=[sh(0, ["no", "k2"], "medium", "chest", 0, world_az=True, el=4, move="push", amount=0.15)],
+      shots=[sh(0, ["no", "k2"], "medium", "chest", 180, world_az=True, el=4, move="push", amount=0.15)],
       sfx=[["sp_air_hiss", "w2", 0.25]]),
     # 10 노아야, 이번엔 너도 포인트 좀 모아 (별이)
-    B(HALL, {"no": [1.4, 2, 110], "by": [-1.4, 2, 250]}, look="sp_day",
+    B(HALL, {"no": [1.8, 2, 110], "by": [-1.8, 2, 250]}, look="sp_day",
       do=[fc("by", "worried"), pose("by", {"rarm.swing": 40, "rarm.raise": -20}, "w2")],
-      shots=[sh(0, "by", "close", "chest", -30, el=2), sh("w4", ["by", "no"], "medium", "chest", 10, el=4)]),
+      shots=[sh(0, "by", "close", "chest", -30, el=2), sh("w4", ["by", "no"], "medium", "chest", 180, world_az=True, el=4)]),
     # 11 괜찮아. 너희가 숨 쉬면, 그걸로 됐어 (노아 미소)
-    B(HALL, {"no": [1.4, 2, 110], "by": [-1.4, 2, 250]}, look="sp_day",
+    B(HALL, {"no": [1.8, 2, 110], "by": [-1.8, 2, 250]}, look="sp_day",
       do=[fc("no", "happy"), fc("by", "teary", "w2")],
       shots=[sh(0, "no", "close", "chest", 30, el=2, move="push", amount=0.12)]),
     # 12 셔틀 비행 연습은 계속하고 있냐 (판 할아버지, 정비고)
@@ -289,7 +289,7 @@ BEATS = [
       shots=[sh(0, ["ma"], "medium", "chest", 25, el=6), sh("w5", ["ma"], "wide", "chest", -30, el=10)],
       sfx=[["sp_score_flip", "w3", 0.3]]),
     # 16 아이들이 숨이 막혀 쓰러짐 (별이도)
-    B(HALL, {"k0": [-3, 4, 10], "k1": [0, 5, -10], "by": [3, 3.5, 20]}, look="sp_dark",
+    B(HALL, {"k0": [-3, 4, 10], "k1": [0, 5, -10], "by": [4.6, 3.5, 20]}, look="sp_dark",
       do=[pose(k, COUGH, 0, keep=True) for k in ("k0", "k1", "by")] + [fc("k0", "pain"), fc("k1", "pain"), fc("by", "pain"),
           dict(who="k0", do="fall", at="w3"), dict(who="by", do="fall", at="w4", direction=1)],
       props=[mk("kids", 0, 4.5, 2, 10, 6)],
@@ -312,13 +312,13 @@ BEATS = [
       shots=[sh(0, "prop:throw", 0.4, "chest", 80, world_az=True, el=8, fov=62)],
       sfx=[["whoosh", "w1", 0.45], ["bodyfall_1", "w1+0.75", 0.7]]),
     # 20 마지막 산소 캔을 쓰러진 별이에게 씌워 줌
-    B(HALL, {"no": [-0.6, 3.6, 300]}, look="sp_dark",
+    B(HALL, {"no": [0.2, 6.3, 180]}, look="sp_dark",
       do=[lie("by", 1.2, 3.0, 90, 0, "pain"), pose("no", KNEEL, 0, keep=True), fc("no", "teary"),
           dict(who="no", do="hold", item="oxygen_can", at=0, until="w5"), fc("by", "sleep", "w5")],
       shots=[sh(0, ["no", "by"], "medium", "high", 30, el=30, fov=52, move="push", amount=0.12)],
       sfx=[["sp_air_hiss", "w5", 0.4]]),
     # 21 그리고, 탑승 시간이 되었다 (전광판 아래 모인 사람들)
-    B(HALL, dict({"ma": [0, -6, 0], "no": [6, 7, 200], "pn": [8, 8, 200], "by": [4.5, 8.5, 200]}, **crowd_hall(4, 3)[0]),
+    B(HALL, dict({"ma": [0, -6, 0], "no": [6, 7, 200], "pn": [8.8, 8.2, 200], "by": [3.6, 8.6, 200]}, **crowd_hall(4, 3)[0]),
       look="sp_day", do=crowd_hall(4, 3, "worried")[1] + [pose(a, LOOK_UP, 0, keep=True) for a in ("a0", "a1", "a2", "a3")],
       props=[mk("hallw", 0, -4, 6, 26, 16)],
       shots=[sh(0, "prop:hallw", 1.0, "high", 0, world_az=True, el=14, fov=62, move="push", amount=0.2)],
@@ -330,7 +330,7 @@ BEATS = [
       shots=[sh(0, "prop:board", 1.15, "chest", 0, world_az=True, el=2, fov=55), sh("w4", "ma", "medium", "chest", 15, el=4)],
       sfx=[["sp_score_flip", "w3", 0.4], ["sp_crowd_cheer", "w5", 0.15]]),
     # 23 비켜라, 가난뱅이들. 지구는 내가 간다 (탑승구로 걸어감)
-    B(DOCK, {"ma": [3, 6, 180], "a0": [-1, 2, 90], "a1": [1.5, 4, 90]}, look="sp_day",
+    B(DOCK, {"ma": [3, 6, 180], "a0": [-2.5, 2, 270], "a1": [5.2, 2.5, 90]}, look="sp_day",
       do=[fc("ma", "smug"), dict(who="ma", do="walk", to=[-5.5, -9.8], at="w1"), dict(who="a0", do="backwards", at="w0", dur=0.5, dist=1.5),
           fc("a0", "shock"), fc("a1", "angry")],
       shots=[sh(0, "ma", "medium", "chest", 20, el=4), sh("w4", "ma", "medium", "chest", 160, el=8)],
@@ -360,7 +360,7 @@ BEATS = [
     B(HALL, {"no": [-1.5, 3, 270], "k2": [1.8, 3, 90]}, look="sp_day",
       do=[dict(who="no", do="give", to="k2", item="oxygen_can", at="w1"), fc("k2", "joy", "w3"), fc("no", "happy", "w3")],
       props=[moa(0, -6, 7, scale=1.4)],
-      shots=[sh(0, ["no", "k2"], "medium", "chest", 0, world_az=True, el=6, fov=55, move="push", amount=0.15)],
+      shots=[sh(0, ["no", "k2"], "medium", "chest", 180, world_az=True, el=6, fov=55, move="push", amount=0.15)],
       sfx=[["sp_air_hiss", "w3", 0.25]]),
     # 29 전광판의 숫자가 뒤집혔다. 마 회장, 0점
     B(HALL, {"ma": [0, -6, 0]}, look="sp_day",
@@ -369,7 +369,7 @@ BEATS = [
       shots=[sh(0, "prop:board", 0.8, "chest", 0, world_az=True, el=2, fov=55), sh("w3", "ma", "close", "chest", 10, el=-2)],
       sfx=[["sp_score_flip", "w1+0.2", 0.6]], fx=[spark("w1+0.3", 0, -13, 10, n=10, area=6.0)]),
     # 30 그리고 1위는... 나였다 (모두가 노아를 돌아봄)
-    B(HALL, {"no": [0, 6, 0], "by": [-2, 7, 30], "pn": [2.5, 7.5, -20], "a0": [-5, 2, -40], "a1": [5, 2, 40], "a2": [-3, 0, -20]},
+    B(HALL, {"no": [0, 6, 0], "by": [-2.8, 7.4, 30], "pn": [3.2, 7.8, -20], "a0": [-5, 2, -40], "a1": [5, 2, 40], "a2": [-3, 0, -20]},
       look="sp_day",
       do=[fc("no", "kg_stunned"), fc("by", "joy", "w2"), fc("pn", "wz_elder_smile", "w2")] +
          [fc(a, "shock") for a in ("a0", "a1", "a2")],
@@ -447,18 +447,18 @@ BEATS = [
       shots=[sh(0, ["no", "by", "pn"], "wide", "chest", 0, world_az=True, el=8, fov=62, move="push", amount=0.2)],
       sfx=[["sparkle", "w2", 0.3]]),
     # 44 꼬마야, 미안하다. 그리고 고맙다 (마 회장이 고개 숙임)
-    B(DOCK, {"ma": [-1.3, 3, 260], "no": [1.5, 3, 100]}, look="sp_day",
+    B(DOCK, {"ma": [-2.2, 3, 260], "no": [2.2, 3, 100]}, look="sp_day",
       do=[fc("ma", "kg_regret"), pose("ma", BOW, "w2"), fc("no", "happy", "w3")],
-      shots=[sh(0, "ma", "medium", "chest", -30, el=4), sh("w3", ["ma", "no"], "medium", "chest", 20, el=6)]),
+      shots=[sh(0, "ma", "medium", "chest", -30, el=4), sh("w3", ["ma", "no"], "medium", "chest", 180, world_az=True, el=6)]),
     # 45 한 명도 빠짐없이 지구에 내렸다 (지구 공원, 사람들 환호)
-    B(EARTH, dict({"no": [0, 2, 0], "by": [-2, 3, 20], "pn": [2.4, 3.2, -20]}, **{"k0": [-5, 4, 10], "k1": [5, 4, -10], "a0": [-8, 1, 20], "a1": [8, 1, -20]}),
+    B(EARTH, dict({"no": [0, 2, 0], "by": [-3, 3.2, 20], "pn": [3.2, 3.4, -20]}, **{"k0": [-6.2, 4.6, 10], "k1": [6.2, 4.6, -10], "a0": [-9.6, 1.6, 20], "a1": [9.6, 1.6, -20]}),
       do=[pose(w, CHEER, "w2") for w in ("by", "k0", "k1", "a0", "a1")] + [fc(w, "joy") for w in ("by", "k0", "k1", "a0", "a1")] +
          [fc("no", "happy"), fc("pn", "wz_elder_smile")],
       props=[P("shuttle", 0, -26, 0, name="shuttle", yaw=90)],
       shots=[sh(0, ["no", "by", "pn"], "wide", "chest", 0, el=10, fov=60, move="push", amount=0.15)],
       sfx=[["sp_crowd_cheer", 0.2, 0.35]]),
     # 46 많이 가진 사람이 아니라, 많이 나눈 사람 (노아가 아이에게 마지막 캔을 건네고, 하늘로 빠짐)
-    B(EARTH, {"no": [-1.2, 2, 270], "k2": [1.4, 2, 90], "by": [-3, 3.5, 320]},
+    B(EARTH, {"no": [-1.2, 2, 270], "k2": [1.4, 2, 90], "by": [-3.8, 4.4, 320]},
       do=[dict(who="no", do="give", to="k2", item="oxygen_can", at="w4"), fc("k2", "joy", "w6"), fc("no", "happy"), fc("by", "happy")],
       shots=[sh(0, ["no", "k2"], "medium", "chest", 15, el=6), sh("w8", ["no", "k2", "by"], "wide", "high", 0, el=30, fov=62, move="push", amount=-0.3)],
       sfx=[["sparkle", "w6", 0.25]]),

@@ -54,3 +54,10 @@ append_once(os.path.join(eng, "bounce", "moves", "fall.py"), "# no floor fx", ""
 def _impact(scene, a, t, along, beside=2.2, n=4, burst=1.6):
     return
 """)
+# no floor fx 2: 무릎 꿇기·눕기·숙이기로 몸이 바닥 아래로 내려갈 때 생기던 구멍+바닥 조각(pit/chunk)도 끔
+_br = os.path.join(eng, "bounce", "render", "blender_render.py")
+_s = open(_br).read()
+if "if False and any(fr[\"actors\"]" not in _s:
+    _s = _s.replace('    if any(fr["actors"].get(aname, {}).get("loc", (0, 0, 0))[2] < -0.08 for fr in frames):\n        _make_hole(aname)',
+                    '    if False and any(fr["actors"].get(aname, {}).get("loc", (0, 0, 0))[2] < -0.08 for fr in frames):  # no floor fx\n        _make_hole(aname)')
+    open(_br, "w").write(_s)

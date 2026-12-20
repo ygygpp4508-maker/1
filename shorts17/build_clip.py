@@ -605,6 +605,7 @@ BEATS[26]["shots"] = [sh(0, "prop:car", 0.6, "chest", 190, el=18, fov=56, move="
 BEATS[31]["shots"][0] = sh(0, "ms", "close", "chest", 165, el=10, fov=44, move="push", amount=0.2, **W)
 BEATS[36]["shots"][1] = sh("w5", "ms", "close", "chest", 165, el=10, fov=44, **W)
 BEATS[33]["shots"][0] = sh(0, "ms", "close", "chest", 165, el=10, fov=44, **W)
+BEATS[42]["shots"][0] = sh(0, "prop:pcar", 0.5, "chest", 160, el=12, fov=58, **W)
 # 0·2: 스캐너를 총처럼 들어 올리지 않게 (계산대 아래 높이로만)
 BEATS[2]["do"] = [d for d in BEATS[2]["do"] if not (d.get("do") == "pose" and d.get("pose") is WAVE_SMALL)] + [fc("dh", "smile", "w3")]
 

@@ -16,9 +16,11 @@ fi
 /tmp/bvenv/bin/python -c "import cv2" 2>/dev/null || /tmp/bvenv/bin/pip install -q opencv-python-headless
 cp "$REPO/engine_ext/env/blender_shim.py" /tmp/bvenv/
 printf '#!/bin/sh\nexec /tmp/bvenv/bin/python /tmp/bvenv/blender_shim.py "$@"\n' > /usr/local/bin/blender; chmod +x /usr/local/bin/blender
-PACK=$(cat "$REPO"/render_pack/16/eng.tgz.part* | md5sum | cut -c1-12)
+PD="$REPO/render_pack/16"
+[ -f "$P16/work/pack/eng.tgz.partaa" ] && PD="$P16/work/pack"        # 새 팩은 공유 폴더 (GitHub 용량 문제)
+PACK=$(cat "$PD"/eng.tgz.part* | md5sum | cut -c1-12)
 if [ "$(cat /home/user/eng/.pack16 2>/dev/null)" != "$PACK" ]; then
-  rm -rf /home/user/eng /tmp/main16 /tmp/pv16; mkdir -p /home/user; cat "$REPO"/render_pack/16/eng.tgz.part* | tar xz -C /home/user
+  rm -rf /home/user/eng /tmp/main16 /tmp/pv16; mkdir -p /home/user; cat "$PD"/eng.tgz.part* | tar xz -C /home/user
   echo "$PACK" > /home/user/eng/.pack16
 fi
 mkdir -p /tmp/main16 /tmp/pv16 "$OUTD" "$PVD"

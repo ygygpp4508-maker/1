@@ -291,30 +291,30 @@ def head(k, pal, eyes="open", talk=False, ears="up", scar=True):
             _arc(k, x, z - 0.01, 0.13, 0.0, -0.05)
         elif eyes == "squint":                                              # 찡그림 > <
             _vee(k, x, z, sx)
-    # 귀 (매끈한 세모 귀, 안쪽 분홍은 0.05 앞에 떠 있음)
+    # 귀 (밑이 넓고 두툼한 세모 귀, 밑동이 머리 속으로 파묻혀 자연스럽게 이어짐. 안쪽 분홍은 앞면 기울기를 따라 살짝 앞)
     for sx in (-1, 1):
         if ears == "up":
-            rot = (-12, sx * -18, 0)
-            pos = (sx * 0.26, -0.04, 0.3)
+            rot = (-6, sx * -22, 0)
+            pos = (sx * 0.27, -0.03, 0.22)
         elif ears == "flat":
-            rot = (-55, sx * -50, 0)
-            pos = (sx * 0.3, -0.06, 0.26)
+            rot = (-38, sx * -45, 0)
+            pos = (sx * 0.29, -0.05, 0.2)
         else:                                                               # droop: 옆으로 처짐
-            rot = (-20, sx * -75, 0)
-            pos = (sx * 0.36, -0.04, 0.22)
+            rot = (-12, sx * -58, 0)
+            pos = (sx * 0.31, -0.04, 0.2)
         with Group(k, pos, rot):
-            _ear(k, 0.2, 0.4, 0.13, (0, 0, 0), pal["base"], pal["emit"])
-            _ear(k, 0.12, 0.27, 0.06, (0, 0.05, 0.02), pal["inner"], 0.0)
+            _ear(k, 0.23, 0.4, 0.24, (0, 0, 0), pal["base"], pal["emit"])
+            _ear(k, 0.15, 0.29, 0.06, (0, 0.1, 0.08), pal["inner"], 0.0, rot=(17.4, 0, 0))
 
 
-def _ear(k, w, h, d, loc, color, emit):
+def _ear(k, w, h, d, loc, color, emit, rot=(0, 0, 0)):
     """둥근 세모 귀: 밑변 반폭 w, 높이 h, 두께 d (원뿔을 납작하게)."""
     import bmesh
     bm = bmesh.new()
     bmesh.ops.create_cone(bm, cap_ends=True, cap_tris=False, segments=20, radius1=1.0, radius2=0.06, depth=1.0)
     bmesh.ops.scale(bm, vec=(w, d / 2, h), verts=bm.verts)
     bmesh.ops.translate(bm, vec=(0, 0, h / 2), verts=bm.verts)
-    return k._ob(bm, color, loc, (0, 0, 0), 0.75, emit, 0.0, True)
+    return k._ob(bm, color, loc, rot, 0.75, emit, 0.0, True)
 
 
 def _arc(k, x, z, w, tilt, bend):
@@ -456,7 +456,7 @@ def cat_curl(k):
     for sx in (-1, 1):
         k.sphere(0.12, (sx * 0.24, 0.66, 0.1), pal["paw"], scale=(1.3, 1.5, 0.8), rough=0.7)
     with Group(k, (0.12, 0.58, 0.47), (-14, 0, 18)):
-        head(k, pal, eyes="closed", ears="flat")
+        head(k, pal, eyes="closed", ears="up")
     tail(k, pal, [(-0.55, -0.55, 0.16), (-0.86, -0.05, 0.12), (-0.7, 0.5, 0.12), (-0.3, 0.86, 0.12), (0.2, 0.9, 0.12)],
          r0=0.12, r1=0.1)
     _finish(k)

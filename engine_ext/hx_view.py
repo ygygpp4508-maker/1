@@ -33,7 +33,7 @@ for it in argv[2:]:
             for m in ob.data.materials:
                 b = next((n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED"), None)
                 if b:
-                    b.inputs["Roughness"].default_value = float(os.environ.get("HXROUGH", "0.32"))
+                    b.inputs["Roughness"].default_value = float(os.environ.get("HXROUGH", "0.5"))
                     for key in ("Specular IOR Level", "Specular"):
                         if key in b.inputs:
                             b.inputs[key].default_value = 0.6

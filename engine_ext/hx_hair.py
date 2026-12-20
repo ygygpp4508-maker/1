@@ -612,14 +612,14 @@ def _sheet(H, rng, L, a0, a1, drape, front, part_x=0.0, vol=0.2, cols=26, m=60, 
 def _col_path(theta, phi, s, y_end, part_x, vol, lay, front_grp, xf):
     """여자 머리 한 줄(가르마 -> 머리 옆 phi 방향으로 내려옴 -> 어깨에서 가슴 앞/등으로 -> y_end)."""
     off0 = OFF + 0.02 + lay
-    root = on_surface(np.array([part_x + s * 0.02, 1.0, -math.cos(theta) * 0.55 + 0.05]), off0)
+    root = on_surface(np.array([part_x + s * 0.02, 1.0, -math.cos(theta) * 0.55 + 0.05]), off0 + vol * 0.2)
     pts = []
     d0 = root / np.linalg.norm(root)
     d1 = np.array([s * math.sin(phi), 0.1, -math.cos(phi)])
     d1 /= np.linalg.norm(d1)
     for u in np.linspace(0, 1, 18):                           # 머리 위를 옆으로 넘어감 (부피는 점점)
         d = d0 * (1 - u) + d1 * u
-        o = off0 + (vol * 0.75) * u ** 1.5
+        o = off0 + vol * (0.2 + 0.9 * u ** 0.8)
         pts.append(on_surface(d, o))
     top = pts[-1]
     R = math.hypot(top[0], top[2])
@@ -627,7 +627,7 @@ def _col_path(theta, phi, s, y_end, part_x, vol, lay, front_grp, xf):
     ys = np.linspace(top[1], max(y_end, -0.42), 16)[1:]
     for y in ys:                                              # 옆으로 늘어짐 (귀~턱 높이에서 가장 부풂)
         k = (top[1] - y) / max(1e-6, top[1] + 0.42)
-        r = R + vol * 0.35 * math.sin(min(1.0, k) * math.pi * 0.8)
+        r = R + vol * 0.75 * min(1.0, k * 1.6) ** 0.7
         pts.append(np.array([math.sin(ang) * r, y, -math.cos(ang) * r]))
     if y_end < -0.42:
         a = pts[-1]
@@ -643,8 +643,53 @@ def _col_path(theta, phi, s, y_end, part_x, vol, lay, front_grp, xf):
     return [push_body(p, OFF + 0.01, 0.07 + lay, -1 if front_grp else 1) for p in pts]
 
 
-def _fem_sheets(H, rng, L, part_x=0.0, vol=0.26, groove=0.025, wave=0.0, ends_in=0.0, ends_out=0.0, Lfn=None,
-                front_scale=1.0, accent_side=0, layers=(0.0, 0.05), a0=14, phi0=52, split=112):
+def _fem_fringe(H, rng, kind, vol, part_x=0.0, n=40, mirror=1.0):
+    """여자 앞머리 곡면: 가르마 근처 정수리에서 이마를 덮고 내려옴. 볼륨 위에 얹혀 시작해 끝은 이마에 붙음.
+    kind: full (눈썹 위 둥근 앞머리), curtain (가운데 살짝 갈라져 양옆으로 길게 흐름), side (한쪽으로 넘긴 앞머리)."""
+    CL, m = 4, 40
+    rows = []
+    cj = [rng.uniform(-1, 1) for _ in range(n // CL + 2)]
+    for i in range(n):
+        u = -1.0 + 2.0 * i / (n - 1)
+        j = cj[i // CL] * 0.025
+        if kind == "full":
+            xe, cut = u * 0.64, 0.17 - 0.07 * u * u + j
+        elif kind == "curtain":
+            sg = 1.0 if u >= part_x else -1.0
+            xe = u * 0.6 + sg * 0.16
+            cut = 0.2 - 0.28 * abs(u) ** 1.4 + j
+        else:
+            uu = u * mirror
+            xe = (uu * 0.58 + 0.22) * mirror
+            cut = 0.26 - 0.24 * (uu + 1) / 2 + j
+        d0 = np.array([part_x + u * 0.42, 1.0, -0.2])
+        d0 /= np.linalg.norm(d0)
+        yc = cut / 0.62
+        d1 = np.array([xe, yc, -1.0])
+        d1 /= np.linalg.norm(d1)
+        pts = []
+        for t in np.linspace(0, 1, m):
+            d = d0 * (1 - t) + d1 * t
+            o = OFF + 0.03 + vol * 0.45 * (1 - t) ** 1.3 + 0.025 * math.sin(t * math.pi)
+            pts.append(on_surface(d, o))
+        rows.append(pts)
+    P = np.array(rows)
+    ni = len(P)
+    for i in range(ni):
+        c0 = min(ni - 1, (i // CL) * CL + CL // 2)
+        for jj in range(m):
+            t = jj / (m - 1)
+            if t > 0.7:
+                k = ((t - 0.7) / 0.3) ** 1.4 * 0.6
+                P[i, jj] = P[i, jj] * (1 - k) + P[c0, jj] * k
+            w = 0.018 * math.cos(2 * math.pi * ((i % CL) - CL / 2) / CL) * min(1.0, t * 4)
+            P[i, jj] = P[i, jj] + _outward(P[i, jj]) * w
+    H.grp = "main"
+    H.add_grid(P)
+
+
+def _fem_sheets(H, rng, L, part_x=0.0, vol=0.32, groove=0.025, wave=0.0, ends_in=0.0, ends_out=0.0, Lfn=None,
+                front_scale=1.0, accent_side=0, layers=(0.0, 0.05), a0=14, phi0=52, split=112, fringe="full", mirror=1.0):
     """여자 기본 베이스 (코르소 참고 사진): 가운데 가르마에서 양옆으로 넘어가 얼굴 가장자리를 감싸며 부피 있게 내려오고,
     어깨에서 앞쪽 줄은 가슴 앞으로, 뒤쪽 줄은 등으로. 뭉치(4줄)마다 결 홈 + 끝이 모여 뾰족. 직접 그린 곡면 (시뮬레이션 X)."""
     CL, m = 6, 70
@@ -686,6 +731,8 @@ def _fem_sheets(H, rng, L, part_x=0.0, vol=0.26, groove=0.025, wave=0.0, ends_in
                     P = P[::-1]
                 H.add_grid(P)
     H.grp = "main"
+    if fringe:
+        _fem_fringe(H, rng, fringe, vol, part_x, mirror=mirror)
 
 
 def _blade(H, pts, width, ridge=0.04, curve=0.6):
@@ -732,7 +779,7 @@ def _mblade(H, rng, d0, d1, o0, o1, width, tip=0.25, bulge=0.06, ridge=0.07, cur
     H.grp = "main"
 
 
-def _male_base(H, rng, vol=0.14, fringe_y=0.36, side_y=-0.28, back_y=-0.4, length=1.0, spread=1.0, accent=None,
+def _male_base(H, rng, vol=0.2, fringe_y=0.36, side_y=-0.28, back_y=-0.4, length=1.0, spread=1.0, accent=None,
                fringe_n=8, sweep=0.0, up=0.0):
     """남자 기본 베이스 (코르소 참고 사진: 은발 부시시): 부피 있는 바탕 껍질 + 굵고 끝이 뾰족한 뭉치를 층층이.
     정수리에서 사방으로 덮고, 옆은 귀를 덮어 턱 위까지, 앞머리는 눈썹 위까지 뾰족한 뭉치."""
@@ -858,54 +905,54 @@ def hair(style, seed=1):
     # ---------------------------------------------------------------- 장발
     if s == "hx_long_seethru":
         H.cap(OFF * 0.8, front_line=0.3, back_low=-0.42, side_low=0.0)
-        _fem_sheets(H, rng, 2.5, a0=24)
+        _fem_sheets(H, rng, 2.5, a0=24, fringe=None)
         _bangs(H, rng, n=18, cut=0.31, width=0.1, length=0.62, span=0.66)
     elif s == "hx_long_curtain":
         H.cap(OFF * 0.8, front_line=0.42, back_low=-0.42, side_low=0.0)
-        _fem_sheets(H, rng, 2.2, ends_out=0.05)
+        _fem_sheets(H, rng, 2.2, ends_out=0.05, fringe=None)
         _bangs(H, rng, n=12, length=1.0, curtain=-0.2, width=0.18, span=0.44)
     elif s == "hx_long_scurl":
         H.cap(OFF * 0.8, front_line=0.42, back_low=-0.42, side_low=0.0)
         _fem_sheets(H, rng, 2.3, part_x=0.15, wave=0.07)
     elif s == "hx_long_hippie":
         H.cap(OFF * 0.8, front_line=0.42, back_low=-0.42, side_low=0.0)
-        _fem_sheets(H, rng, 2.1, vol=0.28, wave=0.05, groove=0.06)
+        _fem_sheets(H, rng, 2.1, vol=0.34, wave=0.05, groove=0.06)
     elif s == "hx_long_waist":
         H.cap(OFF * 0.8, front_line=0.42, back_low=-0.42, side_low=0.0)
-        _fem_sheets(H, rng, 3.0)
+        _fem_sheets(H, rng, 3.0, fringe="full")
     elif s == "hx_long_tuck":
         H.cap(OFF * 0.8, front_line=0.42, back_low=-0.42, side_low=0.0)
-        _fem_sheets(H, rng, 2.4, part_x=-0.18)
+        _fem_sheets(H, rng, 2.4, part_x=-0.18, fringe=None)
         _bangs(H, rng, n=10, cut=0.3, width=0.14, length=0.7, span=0.42, side=-0.6)
     elif s == "hx_man_long":
         H.cap(OFF * 0.8, front_line=0.42, back_low=-0.42, side_low=0.0)
-        _fem_sheets(H, rng, 1.55, vol=0.12, ends_out=0.04, front_scale=1.0)
+        _fem_sheets(H, rng, 1.55, vol=0.16, ends_out=0.04, fringe="side")
     elif s == "hx_long_hime":
         H.cap(OFF * 0.8, front_line=0.3, back_low=-0.42, side_low=0.0)
-        _fem_sheets(H, rng, 2.5, a0=24, Lfn=lambda a: 0.45 if abs(a) < math.radians(60) else 1.0)
+        _fem_sheets(H, rng, 2.5, a0=24, Lfn=lambda a: 0.45 if abs(a) < math.radians(60) else 1.0, fringe=None)
         _bangs(H, rng, n=18, cut=0.3, width=0.12, length=0.62, soft=False)
     elif s == "hx_bob_sleek":
         H.cap(OFF * 0.6, **SLEEK_CAP)
-        _fem_sheets(H, rng, 1.35, part_x=0.16, vol=0.04, ends_in=0.04, groove=0.015)
+        _fem_sheets(H, rng, 1.35, part_x=0.16, vol=0.08, ends_in=0.04, groove=0.015, fringe="side")
     elif s == "hx_bob_ccurl":
         H.cap(OFF * 0.8, front_line=0.42, back_low=-0.42, side_low=0.0)
-        _fem_sheets(H, rng, 1.35, part_x=0.1, vol=0.14, ends_in=0.12)
+        _fem_sheets(H, rng, 1.35, part_x=0.1, vol=0.24, ends_in=0.12, fringe="full")
     elif s == "hx_bob_blunt":
         H.cap(OFF * 0.8, front_line=0.3, back_low=-0.42, side_low=0.0)
-        _fem_sheets(H, rng, 1.3, a0=24, vol=0.1, groove=0.02)
+        _fem_sheets(H, rng, 1.3, a0=24, vol=0.2, groove=0.02, fringe=None)
         _bangs(H, rng, n=20, cut=0.31, width=0.12, length=0.62, span=0.74, soft=False)
     elif s == "hx_bob_asym":
         H.cap(OFF * 0.8, front_line=0.42, back_low=-0.42, side_low=0.0)
-        _fem_sheets(H, rng, 1.3, part_x=0.22, Lfn=lambda a: 1.35 if a > 0 else 0.85)
+        _fem_sheets(H, rng, 1.3, part_x=0.22, Lfn=lambda a: 1.35 if a > 0 else 0.85, fringe="side", mirror=-1.0)
     elif s == "hx_bob_aline":
         H.cap(OFF * 0.8, front_line=0.42, back_low=-0.42, side_low=0.0)
         _fem_sheets(H, rng, 1.2, Lfn=lambda a: 1.0 + 0.4 * max(0.0, math.cos(a)), ends_in=0.05)
     elif s == "hx_bob_tuck":
         H.cap(OFF * 0.8, front_line=0.42, back_low=-0.42, side_low=0.0)
-        _fem_sheets(H, rng, 1.35, part_x=-0.14, vol=0.1)
+        _fem_sheets(H, rng, 1.35, part_x=-0.14, vol=0.2, fringe="side")
     elif s == "hx_hush":
         H.cap(OFF * 0.8, front_line=0.42, back_low=-0.42, side_low=0.0)
-        _fem_sheets(H, rng, 1.6, vol=0.22, ends_out=0.1, groove=0.05)
+        _fem_sheets(H, rng, 1.6, vol=0.3, ends_out=0.1, groove=0.05, fringe=None)
         _bangs(H, rng, n=12, length=0.85, curtain=0.0, width=0.16, span=0.46)
     elif s == "hx_wolf":
         H.cap(OFF * 0.8, **LONG_CAP)
@@ -913,30 +960,34 @@ def hair(style, seed=1):
         _short(H, rng, 90, 0.75, front_len=0.66, gravity=2.6, offs=(0.03, 0.055), fringe_cut=0.31)
     elif s == "hx_mid_layer":
         H.cap(OFF * 0.8, front_line=0.42, back_low=-0.42, side_low=0.0)
-        _fem_sheets(H, rng, 1.85, part_x=0.12, vol=0.18, ends_out=0.06)
+        _fem_sheets(H, rng, 1.85, part_x=0.12, vol=0.28, ends_out=0.06, fringe="side")
     elif s == "hx_pixie":
         H.cap(OFF * 0.7, front_line=0.36, back_low=-0.28, side_low=0.0)
         _short(H, rng, 100, 0.55, side_part=0.2, front_len=0.62, gravity=2.4, front_side=-0.3, fringe_cut=0.32)
     # ---------------------------------------------------------------- 여성 묶음
     elif s == "hx_pony_sleek":
         H.cap(OFF * 0.6, **TIED_CAP)
+        _fem_fringe(H, rng, "curtain", 0.1)
         t = (0.0, 0.42, 0.62)
         _gathered(H, rng, 100, t, offs=(-0.018, -0.008), width=(0.17, 0.22), thick=0.04)
         _tail(H, t, 1.55, n=26, spread=0.07, back=0.2, swing=0.04, rng=rng)
         _tie_band(H, t)
     elif s == "hx_pony_low_sleek":
         H.cap(OFF * 0.6, **TIED_CAP)
+        _fem_fringe(H, rng, "side", 0.1)
         t = (0.0, -0.32, 0.62)
         _gathered(H, rng, 100, t, offs=(-0.018, -0.008), width=(0.17, 0.22), thick=0.04)
         _tail(H, t, 1.3, n=22, spread=0.05, back=0.1, rng=rng)
         _tie_band(H, t)
     elif s == "hx_bun_ballet":
         H.cap(OFF * 0.6, **TIED_CAP)
+        _fem_fringe(H, rng, "curtain", 0.1)
         t = (0.0, 0.5, 0.5)
         _gathered(H, rng, 100, t, offs=(-0.018, -0.008), width=(0.17, 0.22), thick=0.04)
         _bun(H, (0.0, 0.52, 0.5), 0.2, normal=(0, 0.6, 0.8))
     elif s == "hx_bun_low":
         H.cap(OFF * 0.6, **TIED_CAP)
+        _fem_fringe(H, rng, "side", 0.1)
         t = (0.0, -0.2, 0.6)
         _gathered(H, rng, 100, t, offs=(-0.018, -0.008), width=(0.17, 0.22), thick=0.04)
         _bun(H, (0.0, -0.22, 0.6), 0.2, normal=(0, -0.1, 1.0), flat=0.8)
@@ -950,6 +1001,7 @@ def hair(style, seed=1):
         _bangs(H, rng, n=12, cut=0.33, width=0.1, wisp=1.0, length=0.55)
     elif s == "hx_twin_braids":
         H.cap(OFF * 0.8, **TIED_CAP)
+        _fem_fringe(H, rng, "full", 0.1)
         ts = [(-0.62, -0.05, 0.2), (0.62, -0.05, 0.2)]
         _gathered(H, rng, 100, ts)
         for t in ts:
@@ -961,6 +1013,7 @@ def hair(style, seed=1):
         _bangs(H, rng, n=14, cut=0.32, width=0.1, wisp=1.0, length=0.58)
     elif s == "hx_crown_braid":
         H.cap(OFF * 0.6, **TIED_CAP)
+        _fem_fringe(H, rng, "curtain", 0.1)
         _gathered(H, rng, 90, (0.0, 0.2, 0.66), offs=(-0.018, -0.008), width=(0.17, 0.22), thick=0.04, ring=0.3, y=0.95)
         ring = [on_surface(np.array([math.sin(a) * 1.0, 0.55, -math.cos(a) * 1.0]), OFF + 0.06)
                 for a in np.linspace(math.radians(-150), math.radians(150), 70)]
@@ -968,12 +1021,13 @@ def hair(style, seed=1):
         _braid(H, ring, r=0.07, w=0.12, nrm_fn=lambda c_: grad(np.array(c_)), cross=6.0)
     elif s == "hx_halfup_bun":
         H.cap(OFF * 0.8, front_line=0.42, back_low=-0.42, side_low=0.0)
-        _fem_sheets(H, rng, 2.1, vol=0.16)
+        _fem_sheets(H, rng, 2.1, vol=0.24, fringe="full")
         t = (0.0, 0.42, 0.7)
         _tie_band(H, t, 0.07)
         _bun(H, (0.0, 0.45, 0.72), 0.15, normal=(0, 0.3, 1.0))
     elif s == "hx_side_pony":
         H.cap(OFF * 0.8, **TIED_CAP)
+        _fem_fringe(H, rng, "side", 0.1)
         t = (0.52, -0.3, 0.1)
         _gathered(H, rng, 100, t)
         _tail(H, t, 1.7, n=22, spread=0.08, back=-0.3, swing=0.0, rng=rng, wave=0.02, drape=-1, out=(0.2, 0.0, -0.9))
@@ -988,6 +1042,7 @@ def hair(style, seed=1):
         _bangs(H, rng, n=16, cut=0.31, width=0.11, length=0.6, wisp=0.6)
     elif s == "hx_messy_bun":
         H.cap(OFF * 0.8, **TIED_CAP)
+        _fem_fringe(H, rng, "full", 0.1)
         t = (0.0, 0.62, 0.3)
         _gathered(H, rng, 90, t, offs=(0.0, 0.04))
         tt = np.array(t)
@@ -1004,6 +1059,7 @@ def hair(style, seed=1):
                       taper=0.8)
     elif s == "hx_low_twins":
         H.cap(OFF * 0.6, **TIED_CAP)
+        _fem_fringe(H, rng, "full", 0.1)
         ts = [(-0.5, -0.38, 0.38), (0.5, -0.38, 0.38)]
         _gathered(H, rng, 100, ts, offs=(-0.018, -0.008), width=(0.17, 0.22), thick=0.04)
         for t, sw in zip(ts, (-0.08, 0.08)):
@@ -1077,7 +1133,7 @@ def hair(style, seed=1):
     # ---------------------------------------------------------------- 염색
     elif s == "hx_ombre_pink":
         H.cap(OFF * 0.8, front_line=0.42, back_low=-0.42, side_low=0.0)
-        _fem_sheets(H, rng, 2.4, wave=0.05)
+        _fem_sheets(H, rng, 2.4, wave=0.05, fringe="side")
     elif s == "hx_secret_mint":
         H.cap(OFF * 0.8, **LONG_CAP)
         H.grp = "accent"
@@ -1093,7 +1149,7 @@ def hair(style, seed=1):
         _flow(H, rng, 120, 1.15, part_x=0.04, offs=(0.02, 0.04))
     elif s == "hx_split_dye":
         H.cap(OFF * 0.8, front_line=0.42, back_low=-0.42, side_low=0.0)
-        _fem_sheets(H, rng, 1.6, accent_side=1)
+        _fem_sheets(H, rng, 1.6, accent_side=1, fringe="full")
     elif s == "hx_bridge_red":
         H.cap(OFF * 0.8, **LONG_CAP)
         _flow(H, rng, 120, 1.6, part_x=0.1, skip_front=True)
@@ -1103,7 +1159,7 @@ def hair(style, seed=1):
         _flow(H, rng, 130, 1.9, part_x=0.1, wave=0.05, accent=lambda k, r: k % 4 == 0, front_drape=True, width=(0.24, 0.32), thick=0.07, taper=0.22, offs=(0.005, 0.06))
     elif s == "hx_lavender_bob":
         H.cap(OFF * 0.8, front_line=0.3, back_low=-0.42, side_low=0.0)
-        _fem_sheets(H, rng, 1.3, a0=24, ends_in=0.07, vol=0.12)
+        _fem_sheets(H, rng, 1.3, a0=24, ends_in=0.07, vol=0.22, fringe=None)
         _bangs(H, rng, n=16, cut=0.32, width=0.11, length=0.6, wisp=0.8)
     elif s == "hx_sunset_twin":
         H.cap(OFF * 0.8, **TIED_CAP)
@@ -1152,7 +1208,7 @@ def color_texture(path, root_hex, tip_hex, t0=0.35, t1=0.85, seed=3, contrast=0.
     Image.fromarray((img * 255).astype(np.uint8), "RGB").save(path)
 
 
-def gloss_texture(path, base_hex, seed=3, hi=0.55, stripe=0.18):
+def gloss_texture(path, base_hex, seed=3, hi=0.3, stripe=0.1):
     """광택 결 텍스처 (색 포함, tint 흰색으로 씀): 매끈한 굵은 결 + 정수리 쪽 밝은 하이라이트 띠 (검은 머리도 빛남)."""
     from PIL import Image, ImageFilter
     rng = np.random.default_rng(seed)
@@ -1165,7 +1221,7 @@ def gloss_texture(path, base_hex, seed=3, hi=0.55, stripe=0.18):
     g = 0.82 + st[None, :] * stripe
     g = g * (0.8 + 0.2 * np.clip(v * 5, 0, 1))
     band = np.exp(-((v - 0.2 - 0.04 * np.sin(u[None, :] / w * 9 + 1)) / 0.07) ** 2)
-    band += 0.45 * np.exp(-((v - 0.55 - 0.05 * np.sin(u[None, :] / w * 7)) / 0.06) ** 2)
+    band += 0.25 * np.exp(-((v - 0.55 - 0.05 * np.sin(u[None, :] / w * 7)) / 0.06) ** 2)
     band *= 0.75 + 0.25 * np.sin(u[None, :] / w * 30)
     base = np.array([int(base_hex[i:i + 2], 16) for i in (1, 3, 5)], float) / 255.0
     lite = base + (np.array([1.0, 0.97, 0.92]) - base) * hi

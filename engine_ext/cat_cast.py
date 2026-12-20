@@ -337,7 +337,7 @@ CAT_CAST = {
     "ct_danbi": P("#F3CBA6", ("half_up", "#C2622A"), 181, height=0.86, kind="smith", shirt="#EFE4CC", belt="#4A3222",
                   pants="#6A4A32", boots="#4A3020",
                   extras=[("Torso", apron(-1.0, 0.5, 1.66), "#4A2E1E"), ("Torso", tool_pouch(), "#7A5638"),
-                          ("Torso", pouch_handle(), "#2E2A28"), ("Head", soot(), "#5A524C")]
+                          ("Torso", pouch_handle(), "#2E2A28")]  # 볼 그을음 판은 코르소 지시로 뺌 (얼굴 앞 블럭)
                   + [(l, apron_leg(0.8), "#4A2E1E") for l in ("Left Leg", "Right Leg")]
                   + [(l, boot_cuff(), "#5E3E28") for l in ("Left Leg", "Right Leg")]),
     # 두철 장인 (50대, 덩치 큼): swept_back 짙은 회색 + 짧은 수염, 붉은 갈색 조끼, 두꺼운 팔, 검은 가죽 앞치마

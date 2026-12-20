@@ -539,7 +539,7 @@ BEATS = [
       sfx=[["ct_crowd_chatter", 0.0, 0.35], ["ct_hammer_clang", "w3", 0.3]]),
     # 47 그리고 계산대 위엔, 뚱뚱한 고양이 한 마리가 졸고 있다. (계산대 위 cat_curl, 천천히 빠짐)
     B(SMITHY, {"db": [7.0, 6.2, 180]}, look="ct_forge_day",
-      do=[fc("db", "smile"), hold("db", "flex_sword", 0)],
+      do=[fc("db", "smile")],
       props=smithy_base() + [cat("cat_curl", COUNTER[0], COUNTER[1], 2.4, 200, name="c47"), mk("c47v", COUNTER[0], COUNTER[1], 2.4, 1.6, 1.7)],
       shots=[sh(0, "prop:c47v", 0.45, "chest", 200, world_az=True, el=10, fov=48, move="push", amount=-0.3)],
       sfx=[["ct_purr", 0.3, 0.35]]),

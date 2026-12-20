@@ -78,37 +78,114 @@ def _mats(ob, colors, emit=0.0, rough=0.7):
         ob.data.materials.append(proplib._m(c, rough, e))
 
 
+_FUR = {}
+
+
+def fur_mat(pal, region):
+    """부드러운 털 무늬 재질 (애니메이션 고양이처럼 경계가 매끈한 줄무늬, 면 단위 칠하기 없음).
+    Generated 좌표(-1..1 단위 타원체)로 줄무늬·배 크림색을 셰이더에서 그려 블럭/계단 무늬가 생기지 않는다."""
+    import bpy
+    import sets as S
+    key = (id(pal), region)
+    if key in _FUR:
+        try:
+            _FUR[key].name
+            return _FUR[key]
+        except ReferenceError:
+            pass
+    m = bpy.data.materials.new("ct_fur_%s_%s" % (pal["base"].strip("#"), region))
+    m.use_nodes = True
+    nt = m.node_tree
+    b = nt.nodes["Principled BSDF"]
+    L = nt.links.new
+    b.inputs["Roughness"].default_value = 0.8
+    try:
+        b.inputs["Specular IOR Level"].default_value = 0.25
+    except KeyError:
+        pass
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+    vm = nt.nodes.new("ShaderNodeVectorMath")
+    vm.operation = "MULTIPLY_ADD"
+    vm.inputs[1].default_value = (2, 2, 2)
+    vm.inputs[2].default_value = (-1, -1, -1)
+    L(tc.outputs["Generated"], vm.inputs[0])
+    L(vm.outputs[0], sep.inputs[0])
+    U, V, W = sep.outputs[0], sep.outputs[1], sep.outputs[2]
+
+    def mth(op, a, b2=None):
+        n = nt.nodes.new("ShaderNodeMath")
+        n.operation = op
+        for i, x in enumerate((a, b2)):
+            if x is None:
+                continue
+            if isinstance(x, (int, float)):
+                n.inputs[i].default_value = x
+            else:
+                L(x, n.inputs[i])
+        return n.outputs[0]
+
+    def ss(x, a, b2):                                   # 부드러운 계단 0..1 (a>b 면 반대)
+        n = nt.nodes.new("ShaderNodeMapRange")
+        n.interpolation_type = "SMOOTHSTEP"
+        n.clamp = True
+        L(x, n.inputs["Value"])
+        n.inputs["From Min"].default_value = a
+        n.inputs["From Max"].default_value = b2
+        return n.outputs[0]
+
+    def mul(*xs):
+        o = xs[0]
+        for x in xs[1:]:
+            o = mth("MULTIPLY", o, x)
+        return o
+
+    def mix(fac, c1, c2):
+        n = nt.nodes.new("ShaderNodeMix")
+        n.data_type = "RGBA"
+        L(fac, n.inputs["Factor"])
+        for sock, c in ((n.inputs[6], c1), (n.inputs[7], c2)):
+            if isinstance(c, str):
+                sock.default_value = S.hexcol(c)
+            else:
+                L(c, sock)
+        return n.outputs[2]
+
+    zero = mth("MULTIPLY", U, 0.0)
+    stripe, belly = zero, zero
+    if region == "body":
+        belly = mth("MAXIMUM", ss(W, -0.3, -0.52), mul(ss(V, 0.42, 0.62), ss(W, 0.35, 0.15)))
+        wav = mth("SINE", mth("ADD", mth("MULTIPLY", V, 7.5), mth("MULTIPLY", mth("SINE", mth("MULTIPLY", U, 3.0)), 0.5)))
+        stripe = mul(ss(wav, 0.35, 0.6), ss(W, -0.2, 0.05), ss(V, 0.25, -0.05))       # 등·옆구리에만 (가슴엔 없음)
+    elif region == "haunch":
+        belly = ss(W, -0.45, -0.6)
+        stripe = ss(mth("SINE", mth("ADD", mth("MULTIPLY", W, 6.0), mth("MULTIPLY", V, 1.5))), 0.45, 0.65)
+    elif region == "head":
+        belly = mul(ss(V, 0.45, 0.62), ss(W, 0.02, -0.12))
+        fore = mul(ss(W, 0.38, 0.52), ss(V, -0.3, -0.12), ss(mth("ABSOLUTE", U), 0.42, 0.3),
+                   ss(mth("SINE", mth("MULTIPLY", U, 11.0)), 0.2, 0.5))
+        cheek = mul(ss(mth("ABSOLUTE", U), 0.7, 0.82), ss(W, -0.35, -0.2), ss(V, 0.6, 0.3),
+                    ss(mth("SINE", mth("ADD", mth("MULTIPLY", W, 8.0), 1.0)), 0.45, 0.7))
+        stripe = fore
+    elif region == "belly":
+        belly = mth("ADD", zero, 1.0)
+    col = mix(belly, mix(stripe, pal["base"], pal["stripe"]), pal["belly"])
+    L(col, b.inputs["Base Color"])
+    if pal["emit"]:
+        L(col, b.inputs["Emission Color"])
+        b.inputs["Emission Strength"].default_value = pal["emit"]
+    _FUR[key] = m
+    return m
+
+
 def ell(k, c, r, pal, region="body", rot=(0, 0, 0), seg=(40, 22)):
-    """줄무늬 타원체. region: body(등 줄무늬 + 배 크림색) / head(이마 줄 + 볼·턱 크림색) / haunch / plain / belly."""
+    """털 무늬 타원체 (매끈한 셰이더 무늬). region: body / head / haunch / plain / belly."""
     import bmesh
     bm = bmesh.new()
     bmesh.ops.create_uvsphere(bm, u_segments=seg[0], v_segments=seg[1], radius=1.0)
-    for f in bm.faces:
-        u, v, w = f.calc_center_median()
-        m = 0
-        if region == "body":
-            if w < -0.42 or (v > 0.72 and w < 0.1):
-                m = 2                                                       # 배·가슴 크림색
-            elif w > -0.15 and math.sin(v * 9.5 + 0.6 * math.sin(u * 3.0)) > 0.35:
-                m = 1                                                       # 등 줄무늬 (넓게, 0.2 이상)
-        elif region == "haunch":
-            if w < -0.5:
-                m = 2
-            elif math.sin(w * 7.0 + v * 2.0) > 0.4:
-                m = 1
-        elif region == "head":
-            if v > 0.55 and w < -0.05:
-                m = 2                                                       # 주둥이 아래·턱
-            elif w > 0.45 and v > -0.2 and abs(u) < 0.5 and math.sin(u * 11.0) > 0.2:
-                m = 1                                                       # 이마 세 줄
-            elif abs(u) > 0.72 and w > -0.3 and math.sin(w * 8.0 + 1.0) > 0.45:
-                m = 1                                                       # 볼 옆 줄
-        elif region == "belly":
-            m = 2
-        f.material_index = m
     bmesh.ops.scale(bm, vec=r, verts=bm.verts)
     ob = k._ob(bm, pal["base"], c, rot, 0.75, pal["emit"], 0.0, True)
-    _mats(ob, [pal["stripe"], pal["belly"]], emit=pal["emit"], rough=0.75)
+    ob.data.materials[0] = fur_mat(pal, region)
     return ob
 
 
@@ -198,37 +275,24 @@ def head(k, pal, eyes="open", talk=False, ears="up", scar=True):
         y = _surf_y(0, z)
         k.sphere(0.11, (0, y - 0.01, z), MOUTH, scale=(1.0, 0.75, 0.85), rough=0.6)
         k.sphere(0.06, (0, y + 0.045, z - 0.04), TONGUE, scale=(1.1, 0.7, 0.6), rough=0.5)
-    # 눈
+    # 눈 (애니메이션 고양이: 크고 둥근 눈, 큰 반사광 + 작은 반사광)
     for sx in (-1, 1):
         x, z = sx * 0.2, 0.08
         y = _surf_y(x, z)
-        rz = sx * 12
         if eyes in ("open", "glow", "sad", "wide"):
-            sc = 1.15 if eyes == "wide" else 1.0
-            k.sphere(0.115 * sc, (x, y - 0.035, z), pal["eye"], scale=(1.0, 0.62, 1.12), rough=0.25, emit=pal["eye_emit"])
-            if True:
-                k.sphere(0.03 * sc, (x, y + 0.03, z), pal.get("pupil", PUPIL), scale=(1.0, 0.55, 2.6), rough=0.2)       # 세로 동공
-                k.sphere(0.022, (x - sx * 0.035, y + 0.05, z + 0.045), "#FFFFFF", rough=0.2, emit=0.3)
-            if eyes == "sad":                                               # 처진 눈썹 (젖은 모습)
-                prism(k, [(-0.1, -0.02), (0.1, -0.02), (0.1, 0.02), (-0.1, 0.02)], 0.08,
-                      (x + sx * 0.01, _surf_y(x, z + 0.17), z + 0.17), LINE, rot=(0, sx * 18, 0))
-        elif eyes == "closed":                                              # 잠: 아래로 굽은 선
-            for j, ang in ((-1, -18), (1, 18)):
-                xx = x + j * 0.055
-                prism(k, [(-0.065, -0.018), (0.065, -0.018), (0.065, 0.018), (-0.065, 0.018)], 0.1,
-                      (xx, _surf_y(xx, z) - 0.02, z - 0.012), LINE, rot=(0, j * ang * sx * sx, rz * 0))
+            sc = 1.12 if eyes == "wide" else 1.0
+            k.sphere(0.13 * sc, (x, y - 0.045, z), pal["eye"], scale=(1.0, 0.6, 1.12), rough=0.2, emit=pal["eye_emit"])
+            k.sphere(0.06 * sc, (x, y + 0.012, z - 0.005), pal.get("pupil", PUPIL), scale=(0.95, 0.5, 1.55), rough=0.15)
+            k.sphere(0.034, (x - sx * 0.035, y + 0.04, z + 0.05), "#FFFFFF", scale=(1.0, 0.6, 1.0), rough=0.1, emit=0.6)
+            k.sphere(0.016, (x + sx * 0.04, y + 0.035, z - 0.06), "#FFFFFF", scale=(1.0, 0.6, 1.0), rough=0.1, emit=0.6)
+            if eyes == "sad":                                               # 처진 눈썹 (매끈한 선)
+                _arc(k, x, z + 0.19, 0.1, sx * 0.05, 0.0)
+        elif eyes == "closed":                                              # 잠: 아래로 굽은 선 ‿
+            _arc(k, x, z - 0.01, 0.13, 0.0, -0.05)
         elif eyes == "squint":                                              # 찡그림 > <
-            for j in (-1, 1):
-                prism(k, [(-0.08, -0.02), (0.08, -0.02), (0.08, 0.02), (-0.08, 0.02)], 0.1,
-                      (x + sx * 0.03, _surf_y(x, z + j * 0.035) - 0.02, z + j * 0.035), LINE, rot=(0, -sx * j * 28, 0))
-    # 귀
+            _vee(k, x, z, sx)
+    # 귀 (매끈한 세모 귀, 안쪽 분홍은 0.05 앞에 떠 있음)
     for sx in (-1, 1):
-        cut = scar and sx == -1                                             # 왼쪽 귀(-x) 끝 흉터
-        outer = [(-0.2, 0.0), (0.2, 0.0), (0.03, 0.36), (-0.03, 0.36)]
-        inner = [(-0.12, 0.03), (0.12, 0.03), (0.0, 0.26)]
-        if cut:
-            outer = [(-0.2, 0.0), (0.2, 0.0), (0.07, 0.27), (0.02, 0.24), (-0.01, 0.29), (-0.07, 0.27)]
-            inner = [(-0.12, 0.03), (0.12, 0.03), (0.02, 0.2), (-0.03, 0.2)]
         if ears == "up":
             rot = (-12, sx * -18, 0)
             pos = (sx * 0.26, -0.04, 0.3)
@@ -239,17 +303,47 @@ def head(k, pal, eyes="open", talk=False, ears="up", scar=True):
             rot = (-20, sx * -75, 0)
             pos = (sx * 0.36, -0.04, 0.22)
         with Group(k, pos, rot):
-            prism(k, outer, 0.12, (0, 0, 0), pal["base"], rough=0.75, emit=pal["emit"])
-            prism(k, inner, 0.1, (0, 0.04, 0), pal["inner"], rough=0.7)     # 앞면이 귀 앞면보다 0.05 앞
-            if cut:
-                prism(k, [(-0.035, 0.25), (0.035, 0.25), (0.035, 0.29), (-0.035, 0.29)], 0.135, (0.005, 0, 0),
-                      "#C9A898", rough=0.8)                                 # 잘린 자리 흉터 (밝은 살색, 깊이 달라 겹침 없음)
+            _ear(k, 0.2, 0.4, 0.13, (0, 0, 0), pal["base"], pal["emit"])
+            _ear(k, 0.12, 0.27, 0.06, (0, 0.05, 0.02), pal["inner"], 0.0)
+
+
+def _ear(k, w, h, d, loc, color, emit):
+    """둥근 세모 귀: 밑변 반폭 w, 높이 h, 두께 d (원뿔을 납작하게)."""
+    import bmesh
+    bm = bmesh.new()
+    bmesh.ops.create_cone(bm, cap_ends=True, cap_tris=False, segments=20, radius1=1.0, radius2=0.06, depth=1.0)
+    bmesh.ops.scale(bm, vec=(w, d / 2, h), verts=bm.verts)
+    bmesh.ops.translate(bm, vec=(0, 0, h / 2), verts=bm.verts)
+    return k._ob(bm, color, loc, (0, 0, 0), 0.75, emit, 0.0, True)
+
+
+def _arc(k, x, z, w, tilt, bend):
+    """얼굴 표면 위 매끈한 선 (닫힌 눈·눈썹). bend<0 이면 아래로 굽음."""
+    pts = []
+    for i in range(9):
+        t = i / 8 * 2 - 1
+        xx = x + t * w / 2
+        zz = z + tilt * t + bend * (1 - t * t)
+        pts.append((xx, _surf_y(xx, zz) + 0.012, zz))
+    tube(k, pts, 0.02, LINE, sides=8, cap=True)
+
+
+def _vee(k, x, z, sx):
+    """찡그린 눈 > < (끝이 둥근 매끈한 선 두 개)."""
+    for j in (-1, 1):
+        pts = []
+        for i in range(6):
+            t = i / 5
+            xx = x - sx * 0.07 + sx * 0.14 * t
+            zz = z + j * 0.055 * (1 - t)
+            pts.append((xx, _surf_y(xx, zz) + 0.012, zz))
+        tube(k, pts, 0.02, LINE, sides=8, cap=True)
 
 
 def leg(k, pal, base, L=0.54, r=0.15, rot=(0, 0, 0)):
     """base(어깨/엉덩이)에서 아래로 L, 끝에 크림색 발."""
     with Group(k, base, rot):
-        k.cyl(r, L, (0, 0, -L / 2), pal["base"], sides=14, rough=0.75, emit=pal["emit"], bevel=0.0)
+        tube(k, [(0, 0, 0), (0, 0, -L * 0.5), (0, 0, -L + 0.05)], r, pal["base"], sides=14, emit=pal["emit"])
         k.sphere(0.12, (0, 0.05, -L + 0.0), pal["paw"], scale=(1.4, 1.75, 0.82), rough=0.7, emit=pal["emit"])
 
 
@@ -284,6 +378,25 @@ def _finish(k, rot=(0, 0, 0), loc=(0, 0, 0)):
         l = o.location.copy()
         o.parent = piv
         o.location = l
+    _smooth_all(k.root)
+
+
+def _smooth_all(root):
+    """모든 부품 매끈하게: 부드러운 음영 + 서브디비전 (블럭·각진 면 없음)."""
+    stack = list(root.children)
+    while stack:
+        o = stack.pop()
+        stack.extend(o.children)
+        if o.type != "MESH":
+            continue
+        for p in o.data.polygons:
+            p.use_smooth = True
+        for md in list(o.modifiers):
+            if md.type == "BEVEL":
+                o.modifiers.remove(md)
+        md = o.modifiers.new("smooth", "SUBSURF")
+        md.levels = 1
+        md.render_levels = 2
 
 
 def _sit_body(k, pal, eyes="open", talk=False, tail_on=True):

@@ -66,6 +66,11 @@ def setup():
 def build(name):
     import proplib
     import cat_props as G
+    import cat_creature as C
+    G.BUILDERS.update(C.BUILDERS)
+    G.SIZES.update(C.SIZES)
+    proplib._MATS.clear()
+    C._FUR.clear()
     proplib.BUILDERS.update(G.BUILDERS)
     k = proplib.Kit("prop_" + name)
     G.BUILDERS[name](k)

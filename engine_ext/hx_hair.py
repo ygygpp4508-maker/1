@@ -1027,7 +1027,7 @@ def gloss_texture(path, base_hex, seed=3, hi=0.55, stripe=0.18):
     w, h = 256, 1024
     u = np.arange(w)
     st = np.zeros(w)
-    for f, a in ((2, 0.3), (5, 0.25), (11, 0.18), (29, 0.1)):
+    for f, a in ((13, 0.22), (23, 0.2), (41, 0.14), (67, 0.1)):
         st += a * np.sin(2 * np.pi * (u / w * f + rng.uniform(0, 1)))
     v = np.linspace(0, 1, h)[:, None]
     g = 0.82 + st[None, :] * stripe

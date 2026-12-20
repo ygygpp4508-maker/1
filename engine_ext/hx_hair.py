@@ -73,6 +73,11 @@ def push_body(p, off=OFF, offt=0.07, drape=1):
         p = p + grad(p) * (off - s)
     if p[1] < -0.45:
         p[0] = max(-0.92, min(0.92, p[0]))
+    if p[1] < -0.2 and abs(p[0]) < 1.0:                     # 앞뒤로 멀리 뜨지 않게 (몸 면 가까이)
+        if drape < 0:
+            p[2] = max(p[2], -(0.5 + offt + (0.1 if p[1] < -0.5 else 0.25)))
+        else:
+            p[2] = min(p[2], 0.5 + offt + (0.15 if p[1] < -0.5 else 0.3))
     st = sdf_torso(p)
     if st < offt:
         if p[1] < -0.62 and abs(p[0]) < 1.0:
@@ -220,7 +225,7 @@ def _flow(H, rng, n, L, part_x=0.04, offs=(0.0, 0.025), wave=0.0, freq=13, curl=
             fl = np.array([math.copysign(0.45, root[0] or 1), -0.35, 0.85])
         Ls = L(root) if callable(L) else L
         off = OFF + rng.uniform(*offs)
-        dr = -1 if (front_drape and -root[2] > -0.05 and abs(root[0]) > 0.12) else 1
+        dr = -1 if (front_drape and Ls > 1.35 and root[2] < 0.15 and abs(root[0] - part_x) > 0.05) else 1
         pts = sim2(root, fl, Ls * rng.uniform(0.9, 1.06), off, steps=steps, gravity=gravity, drag=0.8, drape=dr,
                    funnel=Ls > 1.35)
         if face_clear is not None:                              # 얼굴(이마·눈) 앞으로 내려오는 가닥은 거기서 끝냄
@@ -245,8 +250,8 @@ def _flow(H, rng, n, L, part_x=0.04, offs=(0.0, 0.025), wave=0.0, freq=13, curl=
 
 
 def _bangs(H, rng, n=16, cut=0.3, width=0.13, side=0.0, wisp=0.0, length=0.62, span=0.7, accent=None, curtain=0.0,
-           off=0.012):
-    """앞머리. curtain>0 이면 가운데 가르마에서 양옆으로 갈라져 광대 쪽으로 흐르는 커튼 앞머리."""
+           off=0.012, soft=True):
+    """앞머리. soft: 가운데 짧고 옆으로 갈수록 길게 둥글린 선 + 끝이 가늘고 길이가 들쭉날쭉 (일자 컷 X). curtain>0 이면 가운데 가르마에서 양옆으로 갈라져 광대 쪽으로 흐르는 커튼 앞머리."""
     for k in range(n):
         u = (k + 0.5) / n - 0.5
         root = on_surface(np.array([u * span, 1.0, -0.42]), OFF)
@@ -256,13 +261,17 @@ def _bangs(H, rng, n=16, cut=0.3, width=0.13, side=0.0, wisp=0.0, length=0.62, s
             pts = simulate(root, fl, length * rng.uniform(0.95, 1.08), OFF + off, steps=28, gravity=3.0, drag=0.75)
             pts = [p for p in pts if p[1] > curtain or abs(p[0]) > 0.4] or pts[:2]
         else:
-            fl = np.array([u * 0.35 + side * 0.5, -0.25, -1.0])
-            pts = simulate(root, fl, length * rng.uniform(0.92, 1.06), OFF + off, steps=26, gravity=3.2, drag=0.7)
+            fl = np.array([u * 0.35 + side * 0.5 + (rng.uniform(-0.12, 0.12) if soft else 0.0), -0.25, -1.0])
+            pts = simulate(root, fl, length * rng.uniform(0.92, 1.06) * (1.15 if soft else 1.0), OFF + off, steps=26,
+                           gravity=3.2, drag=0.7)
             c = cut + rng.uniform(-0.015, 0.015) + wisp * math.sin(k * 2.1) * 0.04 - side * u * 0.12
+            if soft:
+                c = cut + 0.035 - 0.1 * (2 * abs(u)) ** 2 + rng.uniform(-0.035, 0.035)
             pts = [p for p in pts if p[1] > c or -p[2] < 0.4] or pts[:2]
         if len(pts) >= 3:
             H.grp = "accent" if accent and accent(k, u) else "main"
-            H.add(pts, width * rng.uniform(0.85, 1.1), 0.055, _outward, taper=0.8)
+            H.add(pts, width * (rng.uniform(0.75, 1.25) if soft else rng.uniform(0.85, 1.1)), 0.055, _outward,
+                  taper=0.95 if soft else 0.8)
     H.grp = "main"
 
 
@@ -418,6 +427,42 @@ def _wisps(H, rng, off=OFF, accent=False):
     H.grp = "main"
 
 
+def _messy(H, rng, n, L, fringe=0.62, cut=0.28, up=-0.1, layers=(0.0, 0.06), jitter=0.2, flick=0.06, side=0.0,
+           width=(0.24, 0.34), back_low=None, accent=None, fringe_n=14, sweep=0.0):
+    """부시시한 남자 머리: 끝이 뾰족한 굵은 뭉치가 여러 층(layers 만큼 띄움)으로 사방으로 뻗고, 끝은 바깥으로 살짝 튐.
+    앞머리는 이마 위로 뾰족한 뭉치(눈썹 위 cut 에서 끝). sweep: 전체를 한쪽으로 쓸어 넘김."""
+    wh = on_surface(np.array([0.0, 0.62, 0.3]), OFF)
+    for k in range(n):
+        az = 2 * math.pi * k / n + rng.uniform(-0.1, 0.1)
+        ring = rng.uniform(0.2, 0.6)
+        root = on_surface(np.array([math.sin(az) * ring, 1.0, -math.cos(az) * ring + 0.15]), OFF)
+        if -root[2] > 0.25:
+            continue
+        fl = root - wh
+        fl[1] = -0.1 + up
+        fl = fl / max(1e-6, np.linalg.norm(fl)) + np.array([rng.uniform(-jitter, jitter), rng.uniform(-0.2, 0.05),
+                                                           rng.uniform(-jitter, jitter)]) + np.array([sweep, 0, 0])
+        off = OFF + rng.uniform(*layers)
+        Ls = L * rng.uniform(0.75, 1.15) * (1.1 if root[2] > 0.1 else 1.0)
+        pts = sim2(root, fl, Ls, off, steps=26, gravity=2.8, drag=0.74, stiff=0.1)
+        _ends_out(pts, flick * rng.uniform(0.5, 1.5), 0.4)
+        pts = [push_body(p, off, 0.08) for p in pts]
+        H.grp = "accent" if accent and accent(k, root) else "main"
+        H.add(pts, rng.uniform(*width), 0.075, _outward, taper=0.9)
+    for k in range(fringe_n):                                   # 앞머리 뾰족 뭉치
+        u = (k + 0.5) / fringe_n - 0.5
+        root = on_surface(np.array([u * 0.8, 1.0, -0.3]), OFF)
+        fl = np.array([u * 0.6 + sweep * 0.8 + rng.uniform(-0.15, 0.15), -0.1, -1.0])
+        pts = simulate(root, fl, fringe * rng.uniform(0.85, 1.15), OFF + rng.uniform(0.02, 0.06), steps=24, gravity=3.0,
+                       drag=0.72, stiff=0.2)
+        c = cut - 0.08 * (2 * abs(u)) ** 2 + rng.uniform(-0.04, 0.04)
+        pts = [p for p in pts if p[1] > c or -p[2] < 0.4] or pts[:2]
+        if len(pts) >= 3:
+            H.grp = "accent" if accent and accent(k, root) else "main"
+            H.add(pts, rng.uniform(0.2, 0.3), 0.07, _outward, taper=0.92)
+    H.grp = "main"
+
+
 LONG_CAP = dict(front_line=0.3, back_low=-0.42, side_low=0.0)
 SLEEK_CAP = dict(front_line=0.4, back_low=-0.42, side_low=0.0)
 TIED_CAP = dict(front_line=0.32, back_low=-0.4, side_low=0.0)
@@ -480,6 +525,17 @@ STYLES = {
     "hx_highlight_ash": (48, "애쉬 하이라이트 웨이브", "염색", ("two", "#6A6A70", "#D8D2C4")),
     "hx_lavender_bob": (49, "라벤더 -> 화이트 단발", "염색", ("ombre", "#9A86D8", "#F2EEF8")),
     "hx_sunset_twin": (50, "선셋 양갈래 (오렌지 -> 옐로)", "염색", ("ombre", "#E0602A", "#FFD45A")),
+    # 부시시 남자 머리 (코르소 참고 사진 느낌: 볼륨 + 뾰족한 뭉치 + 이마 덮는 앞머리)
+    "hx_messy_silver": (51, "부시시 레이어드 (은발)", "부시시", ("solid", "#C8CCD6")),
+    "hx_messy_black": (52, "부시시 레이어드 (흑발)", "부시시", ("solid", "#1C1A1E")),
+    "hx_messy_wolf": (53, "부시시 울프 (뒷머리 김)", "부시시", ("solid", "#4A3A30")),
+    "hx_bedhead": (54, "자다 일어난 머리", "부시시", ("solid", "#6A4A34")),
+    "hx_messy_perm": (55, "부시시 펌", "부시시", ("solid", "#3A2C26")),
+    "hx_windswept": (56, "바람에 쓸린 머리", "부시시", ("solid", "#8A9AB8")),
+    "hx_messy_mop": (57, "부시시 덮은머리", "부시시", ("solid", "#2A2224")),
+    "hx_messy_spiky": (58, "삐죽삐죽 애니 머리", "부시시", ("solid", "#D8A040")),
+    "hx_messy_long": (59, "부시시 남자 중단발", "부시시", ("solid", "#30282A")),
+    "hx_messy_tips": (60, "부시시 + 끝 탈색", "부시시", ("ombre", "#26201E", "#E8D8B0")),
 }
 
 
@@ -491,31 +547,33 @@ def hair(style, seed=1):
     # ---------------------------------------------------------------- 장발
     if s == "hx_long_seethru":
         H.cap(OFF * 0.8, **LONG_CAP)
-        _flow(H, rng, 150, 2.3, skip_front=True, wave=0.01, front_drape=True, width=(0.17, 0.24), taper=0.35)
-        _bangs(H, rng, n=13, cut=0.32, width=0.085, wisp=1.0, length=0.6, span=0.62)
+        _flow(H, rng, 120, 2.4, skip_front=True, wave=0.01, part_x=0.0, front_drape=True, width=(0.24, 0.32), thick=0.07, taper=0.22, offs=(0.005, 0.06))
+        _bangs(H, rng, n=18, cut=0.31, width=0.1, length=0.62, span=0.66)
     elif s == "hx_long_curtain":
         H.cap(OFF * 0.8, **LONG_CAP)
-        _flow(H, rng, 150, lambda r: 2.0 if r[2] > -0.1 else 1.6, skip_front=True, wave=0.02, ends_out=0.05, front_drape=True, width=(0.17, 0.24), taper=0.35)
-        _bangs(H, rng, n=14, length=0.95, curtain=-0.15, width=0.13, span=0.5)
+        _flow(H, rng, 120, 2.1, skip_front=True, wave=0.02, part_x=0.0, ends_out=0.04, front_drape=True, width=(0.24, 0.32), thick=0.07, taper=0.22, offs=(0.005, 0.06))
+        _bangs(H, rng, n=14, length=1.0, curtain=-0.2, width=0.15, span=0.5)
     elif s == "hx_long_scurl":
         H.cap(OFF * 0.8, **LONG_CAP)
-        _flow(H, rng, 150, 2.1, wave=0.06, freq=9, part_x=0.18, front_drape=True, width=(0.17, 0.24), taper=0.35)
+        _flow(H, rng, 120, 2.2, wave=0.06, freq=9, part_x=0.18, front_drape=True, width=(0.24, 0.32), thick=0.07, taper=0.22, offs=(0.005, 0.06))
     elif s == "hx_long_hippie":
         H.cap(OFF * 0.8, **LONG_CAP)
-        _flow(H, rng, 170, 1.9, wave=0.03, curl=0.035, part_x=0.0, offs=(0.0, 0.04), front_drape=True, width=(0.17, 0.24), taper=0.35)
+        _flow(H, rng, 140, 2.0, wave=0.03, curl=0.035, part_x=0.0, front_drape=True, width=(0.2, 0.27), thick=0.07,
+              taper=0.25, offs=(0.01, 0.07))
     elif s == "hx_long_waist":
         H.cap(OFF * 0.8, **LONG_CAP)
-        _flow(H, rng, 160, 3.1, part_x=0.0, wave=0.006, steps=60, width=(0.17, 0.24), taper=0.35)
+        _flow(H, rng, 130, 3.1, part_x=0.0, wave=0.008, steps=60, front_drape=True, width=(0.24, 0.32), thick=0.07, taper=0.22, offs=(0.005, 0.06))
     elif s == "hx_long_tuck":
         H.cap(OFF * 0.8, **LONG_CAP)
-        _flow(H, rng, 150, 2.2, part_x=-0.2, tuck=1, wave=0.02, front_drape=True, width=(0.17, 0.24), taper=0.35)
+        _flow(H, rng, 120, 2.3, part_x=-0.2, tuck=1, wave=0.02, front_drape=True, width=(0.24, 0.32), thick=0.07, taper=0.22, offs=(0.005, 0.06))
+        _bangs(H, rng, n=10, cut=0.3, width=0.12, length=0.7, span=0.42, side=-0.6)
     elif s == "hx_man_long":
         H.cap(OFF * 0.8, front_line=0.36, back_low=-0.42, side_low=0.0)
-        _flow(H, rng, 120, 1.35, part_x=0.0, tuck=2, wave=0.015, ends_out=0.03)
+        _flow(H, rng, 120, 1.45, part_x=0.0, tuck=2, wave=0.015, ends_out=0.03, front_drape=True)
     elif s == "hx_long_hime":
         H.cap(OFF * 0.8, **LONG_CAP)
-        _flow(H, rng, 150, lambda r: 2.3 if r[2] > -0.05 else 0.95, skip_front=True, width=(0.14, 0.18), taper=0.3)
-        _bangs(H, rng, n=18, cut=0.3, width=0.12, length=0.62)
+        _flow(H, rng, 150, lambda r: 2.3 if r[2] > -0.05 else 0.95, skip_front=True, front_drape=True, width=(0.14, 0.18), taper=0.3)
+        _bangs(H, rng, n=18, cut=0.3, width=0.12, length=0.62, soft=False)
     # ---------------------------------------------------------------- 단발
     elif s == "hx_bob_sleek":
         H.cap(OFF * 0.6, **SLEEK_CAP)
@@ -527,7 +585,7 @@ def hair(style, seed=1):
     elif s == "hx_bob_blunt":
         H.cap(OFF * 0.8, **LONG_CAP)
         _flow(H, rng, 130, 0.95, skip_front=True, width=(0.14, 0.18), taper=0.15)
-        _bangs(H, rng, n=20, cut=0.31, width=0.12, length=0.62, span=0.74)
+        _bangs(H, rng, n=20, cut=0.31, width=0.12, length=0.62, span=0.74, soft=False)
     elif s == "hx_bob_asym":
         H.cap(OFF * 0.8, **LONG_CAP)
         _flow(H, rng, 130, lambda r: 1.25 if r[0] > 0.05 else 0.75, part_x=0.24)
@@ -548,7 +606,7 @@ def hair(style, seed=1):
         _short(H, rng, 90, 0.75, front_len=0.66, gravity=2.6, offs=(0.03, 0.055), fringe_cut=0.31)
     elif s == "hx_mid_layer":
         H.cap(OFF * 0.8, **LONG_CAP)
-        _flow(H, rng, 110, 1.4, part_x=0.12, ends_out=0.05)
+        _flow(H, rng, 110, 1.4, part_x=0.12, ends_out=0.05, front_drape=True)
         _flow(H, rng, 60, 0.85, part_x=0.12, offs=(0.03, 0.045), ends_in=0.05)
     elif s == "hx_pixie":
         H.cap(OFF * 0.7, front_line=0.36, back_low=-0.28, side_low=0.0)
@@ -604,7 +662,7 @@ def hair(style, seed=1):
         _braid(H, ring, r=0.07, w=0.12, nrm_fn=lambda c_: grad(np.array(c_)), cross=6.0)
     elif s == "hx_halfup_bun":
         H.cap(OFF * 0.8, **LONG_CAP)
-        _flow(H, rng, 140, 1.9, wave=0.02, part_x=0.04, width=(0.17, 0.24), taper=0.35)
+        _flow(H, rng, 140, 1.9, wave=0.02, part_x=0.04, front_drape=True, width=(0.17, 0.24), taper=0.35)
         t = (0.0, 0.42, 0.66)
         _tie_band(H, t, 0.07)
         _bun(H, (0.0, 0.45, 0.66), 0.15, normal=(0, 0.3, 1.0))
@@ -689,11 +747,11 @@ def hair(style, seed=1):
             c = []
             for t in np.linspace(0, 1, 24):
                 ang = t * math.pi * 1.1
-                c.append(root + np.array([u * 0.1 * t, math.sin(ang) * 0.22, -math.cos(ang) * 0.18 + 0.18 + t * 0.35]))
+                c.append(root + np.array([u * 0.1 * t, math.sin(ang) * 0.13, -math.cos(ang) * 0.1 + 0.1 + t * 0.4]))
             H.add([_push(p, OFF + 0.02) for p in c], 0.13, 0.06, _outward, taper=0.5)
     elif s == "hx_afro":
         H.cap(OFF * 0.8, front_line=0.36, back_low=-0.3, side_low=-0.05)
-        _short(H, rng, 170, 0.45, curl=0.05, gravity=1.0, up=0.5, offs=(0.0, 0.09), width=(0.12, 0.17))
+        _short(H, rng, 200, 0.5, curl=0.04, gravity=2.2, up=0.1, offs=(0.0, 0.04), width=(0.13, 0.18))
     elif s == "hx_mohawk":
         H.cap(OFF * 0.45, front_line=0.42, back_low=-0.2, side_low=-0.05)
         _short(H, rng, 140, 0.55, up=1.3, spike=1.0, gravity=1.0, mask=lambda r: abs(r[0]) < 0.2)
@@ -713,7 +771,7 @@ def hair(style, seed=1):
     # ---------------------------------------------------------------- 염색
     elif s == "hx_ombre_pink":
         H.cap(OFF * 0.8, **LONG_CAP)
-        _flow(H, rng, 150, 2.2, wave=0.05, part_x=0.12, front_drape=True, width=(0.17, 0.24), taper=0.35)
+        _flow(H, rng, 120, 2.3, wave=0.05, part_x=0.0, front_drape=True, width=(0.24, 0.32), thick=0.07, taper=0.22, offs=(0.005, 0.06))
     elif s == "hx_secret_mint":
         H.cap(OFF * 0.8, **LONG_CAP)
         H.grp = "accent"
@@ -736,7 +794,7 @@ def hair(style, seed=1):
         _bangs(H, rng, n=16, cut=0.31, width=0.12, length=0.6, accent=lambda k, u: -0.32 < u < -0.12)
     elif s == "hx_highlight_ash":
         H.cap(OFF * 0.8, **LONG_CAP)
-        _flow(H, rng, 150, 1.7, part_x=0.1, wave=0.05, accent=lambda k, r: k % 4 == 0, width=(0.17, 0.24), taper=0.35)
+        _flow(H, rng, 130, 1.9, part_x=0.1, wave=0.05, accent=lambda k, r: k % 4 == 0, front_drape=True, width=(0.24, 0.32), thick=0.07, taper=0.22, offs=(0.005, 0.06))
     elif s == "hx_lavender_bob":
         H.cap(OFF * 0.8, **LONG_CAP)
         _flow(H, rng, 130, 1.0, skip_front=True, ends_in=0.06)
@@ -749,6 +807,32 @@ def hair(style, seed=1):
             _tail(H, t, 1.25, n=20, spread=0.1, back=0.05, swing=sw * 2.0, rng=rng, wave=0.03)
             _tie_band(H, t, 0.08, normal=(math.copysign(1, t[0]), 0, 0.3))
         _bangs(H, rng, n=14, cut=0.32, width=0.1, wisp=1.0, length=0.56)
+    elif s.startswith("hx_messy") or s in ("hx_bedhead", "hx_windswept"):
+        H.cap(OFF * 0.8, front_line=0.34, back_low=-0.32, side_low=-0.05)
+        if s in ("hx_messy_silver", "hx_messy_black", "hx_messy_tips"):
+            _messy(H, rng, 150, 0.85)
+        elif s == "hx_messy_wolf":
+            _messy(H, rng, 120, 1.0, flick=0.09)
+            for k in range(40):                                   # 목덜미로 길게 뻗는 뒷머리
+                az = math.radians(rng.uniform(110, 250))
+                root = on_surface(np.array([math.sin(az) * 0.8, 0.2, -math.cos(az)]), OFF + 0.02)
+                pts = sim2(root, (math.sin(az) * 0.3, -1, 0.4), 1.0 * rng.uniform(0.8, 1.1), OFF + 0.03, steps=24,
+                           gravity=2.6, drag=0.75)
+                _ends_out(pts, 0.08, 0.4)
+                H.add(pts, rng.uniform(0.17, 0.24), 0.07, _outward, taper=0.95)
+        elif s == "hx_bedhead":
+            _messy(H, rng, 150, 0.75, up=0.3, jitter=0.45, flick=0.1, cut=0.32, fringe=0.55)
+        elif s == "hx_messy_perm":
+            _messy(H, rng, 140, 0.75, jitter=0.4, flick=0.04, layers=(0.0, 0.07))
+            pass
+        elif s == "hx_windswept":
+            _messy(H, rng, 110, 0.85, sweep=0.7, jitter=0.25, cut=0.3)
+        elif s == "hx_messy_mop":
+            _messy(H, rng, 120, 0.95, up=0.0, jitter=0.2, flick=0.03, fringe=0.7, cut=0.26, fringe_n=18)
+        elif s == "hx_messy_spiky":
+            _messy(H, rng, 140, 0.7, up=0.6, jitter=0.35, flick=0.12, cut=0.3, fringe=0.6)
+        elif s == "hx_messy_long":
+            _messy(H, rng, 130, 1.35, up=0.0, jitter=0.25, flick=0.08, cut=0.27, fringe=0.68)
     else:
         raise KeyError(style)
     return H.meshes()

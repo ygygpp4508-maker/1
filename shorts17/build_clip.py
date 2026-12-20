@@ -175,7 +175,7 @@ CCTV = dict(cctv=True)          # overlay.py 가 이 줄을 CCTV 화면(흑백 +
 
 def cam_top(at, on, **kw):
     """천장 CCTV 카메라 시점 (왼쪽 뒤 위에서 내려다봄)."""
-    d = dict(at=at, on=on, size="wide", height="high", az=225, world_az=True, el=38, fov=70)
+    d = dict(at=at, on=on, size="wide", height="high", az=45, world_az=True, el=38, fov=70)
     d.update(kw)
     return d
 
@@ -210,15 +210,14 @@ BEATS = [
     # 1 그런데 나간 건, 6명이었다 (모니터 숫자판 OUT 6 클로즈업, 줌)
     B(STORE, {"dh": list(CLERK)}, look="cv_store_dim",
       do=[fc("dh", "shock", "w1")],
-      props=[P("counter_7_6", -6.0, 0.6, 4.6, name="count", yaw=270)],
-      shots=[sh(0, "prop:count", 0.7, "chest", 90, world_az=True, el=0, fov=44, move="push", amount=0.3),
-             sh("w2", "dh", "close", "chest", 90, world_az=True, el=0, fov=42)],
+      props=[P("counter_7_6", 0.0, 2.0, 5.0, name="count", yaw=0)],
+      shots=[sh(0, "prop:count", 0.7, "chest", 0, world_az=True, el=0, fov=44, move="push", amount=0.3),
+             sh("w2", "dh", "close", "chest", 20, el=0, fov=42)],
       sfx=[["cv_reveal_sting", 0.1, 0.55], ["cv_heartbeat", "w2", 0.45]]),
     # 2 나는 도하. 이 편의점의 야간 알바생이다 (계산대에서 바코드 찍기, 이름표)
     B(STORE, {"dh": list(CLERK), "tx": list(GUEST)}, look="cv_store",
       do=[hold("dh", "barcode_scanner", 0), pose("dh", SCAN, 0), fc("dh", "smile", "w1"), fc("tx", "neutral"),
           pose("dh", WAVE_SMALL, "w3")],
-      props=[P("pos_register", -9.0, -4.2, 2.42, name="pos")],
       shots=[sh(0, "dh", "medium", "chest", 40, el=4, fov=52, move="push", amount=0.15), sh("w3", "dh", "close", "chest", 10, el=2)],
       sfx=[["cv_beep_scan", 0.4, 0.5], ["cv_register", 1.3, 0.4]]),
     # 3 비 오는 밤엔 손님이 거의 없다. 그래서 창고에서 물건을 채우고 있었다 (밖: 빗속 가게 / 안: 진열대 채우기)
@@ -231,7 +230,7 @@ BEATS = [
     B(STORE, {"dh": [-4.5, -9.5, 0]}, look="cv_store",
       do=[hold("dh", "drink_box", 0, "w2"), walk("dh", -9.5, -4.5, 0.1), fc("dh", "neutral"),
           dict(who="dh", do="look", turn=40, at="w3"), fc("dh", "worried", "w3")],
-      shots=[sh(0, "dh", "medium", "chest", 30, el=6, fov=56), sh("w3", "dh", "wide", "high", 200, world_az=True, el=24, fov=66)],
+      shots=[sh(0, "dh", "medium", "chest", 30, el=6, fov=56), sh("w3", "dh", "wide", "high", 20, world_az=True, el=24, fov=66)],
       sfx=[["cv_footstep_tile", 0.3, 0.3], ["cv_footstep_tile", 0.8, 0.3], ["cv_fridge_hum_short", "w3", 0.3]]),
     # 5 창가 테이블 위에, 컵라면 하나만 김을 내고 있었다
     B(STORE, {"dh": [4.5, -1.0, 90]}, look="cv_store",
@@ -247,7 +246,7 @@ BEATS = [
     # 7 대답은 없었다. 나는 CCTV를 돌려 보았다 (모니터 앞, 되감기)
     B(STORE, {"dh": list(CLERK)}, look="cv_store_dim",
       do=[fc("dh", "determined", "w2"), pose("dh", PRESS, "w3")],
-      props=[P("cctv_monitor", MONI[0], MONI[1], 2.42, name="moni", yaw=250)],
+      props=[mk("moni", MONI[0], MONI[1], 2.5, 1.6, 1.4)],
       shots=[sh(0, "dh", "medium", "chest", 60, el=2, fov=50), sh("w3", "prop:moni", 0.6, "chest", 80, world_az=True, el=6, fov=44,
                                                                     move="push", amount=0.25)],
       sfx=[["cv_cctv_rewind", "w3", 0.5]]),
@@ -255,14 +254,14 @@ BEATS = [
     B(STORE, {"tx": [11.8, 7.0, 270], "rd": [12.4, 8.4, 270], "u0": [12.6, 9.6, 270], "u1": [13.4, 9.6, 270]}, look="cv_store",
       do=[walk("tx", 3.0, 3.0, "w1"), walk("rd", 6.0, 5.0, "w4"), walk("u0", 2.0, 0.0, "w6"), walk("u1", 3.0, -1.0, "w6+0.2"),
           fc("tx", "neutral"), fc("u0", "laugh"), fc("u1", "smile")],
-      shots=[cam_top(0, ["tx", "rd"]), cam_top("w6", ["u0", "u1"], az=215)],
+      shots=[cam_top(0, ["tx", "rd"]), cam_top("w6", ["u0", "u1"], az=35)],
       sfx=[["cv_door_chime", "w1", 0.4], ["cv_door_chime", "w4", 0.4], ["cv_door_chime", "w6", 0.4]], **CCTV),
     # 9 강아지와 할아버지, 노란 비니의 여학생, 그리고 검은 마스크 남자
     B(STORE, {"gp": [11.8, 7.0, 270], "sr": [12.6, 8.0, 270], "ms": [13.2, 9.4, 270]}, look="cv_store",
       do=[walk("gp", 6.0, 5.0, 0), walk("sr", 9.0, 2.0, "w2"), walk("ms", 10.0, 5.0, "w5"), fc("gp", "smile"), fc("sr", "worried"),
           fc("ms", "cold")],
       props=[P("dog_small", 11.0, 7.8, 0, name="dog", path=[[0.0, 11.0, 7.8, 270], [1.6, 7.0, 5.8, 270]])],
-      shots=[cam_top(0, ["gp"]), cam_top("w2", ["sr"], size="medium", az=230), cam_top("w5", ["ms"], size="medium", az=220)],
+      shots=[cam_top(0, ["gp"]), cam_top("w2", ["sr"], size="medium", az=50), cam_top("w5", ["ms"], size="medium", az=40)],
       sfx=[["cv_door_chime", 0.05, 0.4], ["cv_door_chime", "w2", 0.4], ["cv_door_chime", "w5", 0.4]], **CCTV),
     # 10 하나, 둘, 셋... 나가는 사람을 세어 보니, 여섯 (나가는 사람마다 번호)
     B(STORE, {"tx": [9.0, 6.0, 90], "rd": [7.5, 5.0, 90], "u0": [6.0, 4.0, 90], "u1": [5.0, 3.0, 90], "gp": [4.0, 6.0, 90],
@@ -270,12 +269,12 @@ BEATS = [
       do=[walk("tx", 13.6, 8.0, 0), walk("rd", 13.6, 8.6, "w1"), walk("u0", 13.6, 9.0, "w2"), walk("u1", 13.8, 9.4, "w2+0.2"),
           walk("gp", 13.6, 8.2, "w4"), walk("ms", 13.6, 8.4, "w5")],
       props=[P("dog_small", 4.8, 6.4, 0, name="dog", path=[["w4", 4.8, 6.4, 90], ["w5", 12.0, 8.0, 90]])],
-      shots=[cam_top(0, ["tx", "rd", "u0"], az=200), cam_top("w4", ["gp", "ms"], az=210)],
+      shots=[cam_top(0, ["tx", "rd", "u0"], az=20), cam_top("w4", ["gp", "ms"], az=30)],
       sfx=[["cv_tick", 0.1, 0.4], ["cv_tick", "w1", 0.4], ["cv_tick", "w2", 0.4], ["cv_tick", "w5", 0.45]], **CCTV),
     # 11 노란 비니의 여학생이, 나간 화면이 없었다 (빈 유리문 CCTV 정지, 도하 얼굴)
     B(STORE, {"dh": list(CLERK)}, look="cv_store_dim",
       do=[fc("dh", "shock", "w2"), pose("dh", PEER, 0)],
-      props=[P("cctv_monitor", MONI[0], MONI[1], 2.42, name="moni", yaw=250)],
+      props=[mk("moni", MONI[0], MONI[1], 2.5, 1.6, 1.4)],
       shots=[sh(0, "prop:moni", 0.5, "chest", 80, world_az=True, el=4, fov=42, move="push", amount=0.3),
              sh("w2", "dh", "close", "chest", 70, el=0, fov=40, move="push", amount=0.2)],
       sfx=[["cv_heartbeat", "w2", 0.5]]),
@@ -317,8 +316,8 @@ BEATS = [
     # 18 두 번째 단서는, 컵라면 밑에 깔린 영수증이었다
     B(STORE, {"dh": [9.2, 1.8, 135]}, look="cv_store",
       do=[fc("dh", "determined"), hold("dh", "receipt_hand", "w3"), pose("dh", HOLD_UP, "w3", keep=True)],
-      props=[ramen(), P("receipt", RAMEN[0] + 0.3, RAMEN[1] - 0.6, RAMEN[2], name="rc", hide="w3")],
-      shots=[sh(0, "prop:rc", 0.4, "chest", 150, world_az=True, el=36, fov=38), sh("w3", "dh", "medium", "chest", 30, el=0, fov=46)],
+      props=[ramen(), P("receipt_flat", RAMEN[0] + 0.3, RAMEN[1] - 0.6, RAMEN[2], name="rc", hide="w3")],
+      shots=[sh(0, "prop:rc", 0.5, "chest", 150, world_az=True, el=36, fov=38), sh("w3", "dh", "medium", "chest", 30, el=0, fov=46)],
       sfx=[["cv_reveal_sting", "w3", 0.4]]),
     # 19 컵라면 1개, 그리고 핫팩 3개 (영수증 확대, 형광펜)
     B(STORE, {"dh": [0.0, 0.0, 0]}, look="cv_store",
@@ -345,9 +344,9 @@ BEATS = [
     # 23 음료 상자 뒤에, 그 애가 핫팩을 꼭 쥐고 웅크리고 있었다
     B(COOL, {"sr": [2.2, -5.0, 0], "dh": [0.0, 6.0, 180]}, look="cv_cold",
       do=[pose("sr", CROUCH, 0, keep=True), fc("sr", "fear"), hold("sr", "hot_pack", 0), dict(who="sr", do="look", turn=-20, nod=-10, at="w3"),
-          walk("dh", 0.5, 2.0, 0)],
+          walk("dh", -1.8, 0.5, 0)],
       props=[P("drink_box_stack", 3.0, -3.0, 0, name="boxes")],
-      shots=[sh(0, "dh", "medium", "chest", 150, el=6, fov=56), sh("w3", "sr", "close", "chest", 10, el=10, fov=44, move="push", amount=0.25)],
+      shots=[sh(0, "dh", "medium", "chest", 150, el=6, fov=56), sh("w3", "sr", "close", "chest", 35, el=10, fov=44, move="push", amount=0.25)],
       sfx=[["cv_fridge_hum_short", 0.0, 0.3], ["cv_heartbeat", "w3", 0.4]]),
     # 24 쉿. 그 아저씨... 아직 밖에 있어요?
     B(COOL, {"sr": [2.2, -5.0, 20], "dh": [1.0, -2.6, 200]}, look="cv_cold",
@@ -369,13 +368,13 @@ BEATS = [
     # 27 CCTV 속 그 남자는, 그 애가 들어오고 딱 1분 뒤에 들어왔다
     B(STORE, {"sr": [9.0, 2.0, 200], "ms": [12.6, 8.0, 270]}, look="cv_store",
       do=[walk("sr", 5.5, -6.0, 0), walk("ms", 8.0, 4.0, "w5"), fc("ms", "cold"), fc("sr", "worried")],
-      shots=[cam_top(0, ["sr", "ms"], az=215)],
+      shots=[cam_top(0, ["sr", "ms"], az=35)],
       sfx=[["cv_door_chime", "w5", 0.45]], **CCTV),
     # 28 그리고 물건은 하나도 안 사고, 진열대만 훑고 나갔다
     B(STORE, {"ms": [5.0, 3.0, 180]}, look="cv_store",
       do=[walk("ms", 5.0, -6.0, 0), dict(who="ms", do="look", turn=40, at="w2"), dict(who="ms", do="look", turn=-40, at="w3"),
           walk("ms", 13.6, 8.0, "w5")],
-      shots=[cam_top(0, ["ms"], size="medium", az=205)],
+      shots=[cam_top(0, ["ms"], size="medium", az=25)],
       sfx=[["cv_footstep_tile", 0.4, 0.3], ["cv_door_chime", "w5+0.4", 0.4]], **CCTV),
     # 29 여기 꼼짝 말고 있어. 내가 지킬게.
     B(COOL, {"sr": [2.2, -5.0, 20], "dh": [1.2, -2.8, 200]}, look="cv_cold",
@@ -386,7 +385,7 @@ BEATS = [
     B(STORE, {"dh": [-9.5, -6.0, 0], "ms": [12.6, 7.0, 270]}, look="cv_store_dim",
       do=[walk("dh", CLERK[0], CLERK[1], 0), walk("ms", 9.0, 5.0, "w3"), fc("dh", "shock", "w3"), dict(who="dh", do="look", turn=-20, at="w3")],
       props=[P("door_bell", 12.6, 7.0, 6.4, name="dbell")],
-      shots=[sh(0, "dh", "medium", "chest", 40, el=6), sh("w3", "prop:dbell", 0.4, "chest", 250, world_az=True, el=-10, fov=40)],
+      shots=[sh(0, "dh", "medium", "chest", 40, el=6), sh("w3", "prop:dbell", 0.4, "chest", 110, world_az=True, el=-10, fov=40)],
       sfx=[["cv_footstep_tile", 0.3, 0.3], ["cv_door_chime", "w3", 0.6]]),
     # 31 아까 노란 모자 쓴 여자애, 여기 들어왔지?
     B(STORE, {"dh": list(CLERK), "ms": list(GUEST)}, look="cv_store_dim",
@@ -400,13 +399,13 @@ BEATS = [
     B(STORE, {"dh": list(CLERK), "ms": list(GUEST)}, look="cv_store_dim",
       do=[fc("ms", "scream"), pose("ms", POINT, "w2"), dict(who="ms", do="look", turn=-80, at="w2")],
       props=[ramen()],
-      shots=[sh(0, "ms", "close", "chest", -20, el=0, fov=44), sh("w3", "prop:ramen", 0.5, "chest", 200, world_az=True, el=10, fov=40, move="push", amount=0.3)],
+      shots=[sh(0, "ms", "close", "chest", -20, el=0, fov=44), sh("w3", "prop:ramen", 0.5, "chest", 150, world_az=True, el=10, fov=40, move="push", amount=0.3)],
       sfx=[["cv_heartbeat", "w3", 0.4]]),
     # 34 나는 계산대 밑, 소리 없는 비상벨을 눌렀다
     B(STORE, {"dh": list(CLERK)}, look="cv_store_dim",
       do=[pose("dh", PRESS, "w2"), fc("dh", "grit")],
-      props=[P("emergency_button", BELL[0], BELL[1], BELL[2], name="bell", yaw=270)],
-      shots=[sh(0, "prop:bell", 0.35, "chest", 270, world_az=True, el=10, fov=36, move="push", amount=0.25)],
+      props=[mk("bell", BELL[0] - 0.3, BELL[1], BELL[2], 1.2, 1.0)],
+      shots=[sh(0, "prop:bell", 0.35, "chest", 90, world_az=True, el=10, fov=36, move="push", amount=0.25)],
       sfx=[["cv_silent_alarm", "w3", 0.55]]),
     # 35 경찰이 오는 데 걸리는 시간은, 약 3분
     B(STORE, {"dh": list(CLERK), "ms": list(GUEST)}, look="cv_store_dim",
@@ -458,7 +457,7 @@ BEATS = [
     B(STORE, {"sr": [9.0, -6.0, 60], "c1": [10.0, -4.6, 60]}, look="cv_store",
       do=[walk("sr", 13.6, 8.2, 0), walk("c1", 13.6, 9.0, 0.3), fc("sr", "smile"), hold("sr", "hot_pack", 0)],
       props=[P("counter_7_7", 2.0, 2.0, 8.0, name="count", show="w6")],
-      shots=[cam_top(0, ["sr", "c1"], az=210)],
+      shots=[cam_top(0, ["sr", "c1"], az=30)],
       sfx=[["cv_door_chime", "w6", 0.45], ["cv_reveal_sting", "w6", 0.4]], **CCTV),
     # 44 다음 날 밤. 그 애가 엄마 손을 잡고 다시 왔다 (비 갠 밤, 유리문 앞)
     B(STREET, {"sr": [3.0, 2.0, 180], "mm": [4.6, 2.4, 180]}, look="cv_clear",
@@ -475,7 +474,7 @@ BEATS = [
       do=[fc("dh", "smile")],
       props=[ramen("r1", x=-9.0, y=-2.6, z=2.42, open_=False), ramen("r2", x=-9.0, y=-1.4, z=2.42, open_=False),
              P("hot_pack", -8.6, -0.6, 2.42, name="hp")],
-      shots=[sh(0, "prop:r1", 0.5, "chest", 90, world_az=True, el=30, fov=40, move="push", amount=0.25)],
+      shots=[sh(0, "prop:r1", 0.5, "chest", 0, world_az=True, el=35, fov=40, move="push", amount=0.25)],
       sfx=[["sparkle", "w2", 0.3]]),
     # 47 그날 이후 나는, 손님이 들어오면 꼭 세어 본다. 들어온 만큼, 무사히 나가는지.
     B(STORE, {"dh": list(CLERK), "tx": [12.6, 7.0, 270]}, look="cv_store",
@@ -483,6 +482,131 @@ BEATS = [
       shots=[sh(0, "dh", "medium", "chest", 30, el=4, move="push", amount=0.15), sh("w7", ["dh"], "wide", "high", 60, el=20, fov=60, move="pull", amount=0.2)],
       sfx=[["cv_door_chime", "w3", 0.45]]),
 ]
+
+
+# ------------------------------------------------------------------ 1차 미리보기 뒤 카메라 고침 (벽·기둥·진열대 가림 없애기: 열린 +y 쪽에서 world_az)
+W = dict(world_az=True)
+SHOT_FIX = {
+    1: [sh(0, "prop:count", 0.4, "chest", 0, el=0, fov=48, move="push", amount=0.2, **W), sh("w2", "dh", "close", "chest", -50, el=2, fov=44, **W)],
+    3: [sh(0, "prop:shop", 0.8, "chest", -10, el=8, fov=60, move="push", amount=0.15, **W)],
+    6: [sh(0, "dh", "medium", "chest", 210, el=6, fov=52, **W)],
+    7: [sh(0, "dh", "medium", "chest", -50, el=4, fov=52, **W), sh("w3", "prop:moni", 0.9, "chest", -60, el=8, fov=46, move="push", amount=0.2, **W)],
+    11: [sh(0, "prop:moni", 0.8, "chest", -60, el=6, fov=44, move="push", amount=0.25, **W), sh("w2", "dh", "close", "chest", -50, el=0, fov=42, **W)],
+    12: [sh(0, "dh", "medium", "chest", -40, el=6, fov=54, **W), sh("w3", "dh", "medium", "chest", -20, el=8, fov=54, **W)],
+    14: [sh(0, "prop:ramen", 0.5, "chest", 20, el=24, fov=40, move="push", amount=0.3, **W)],
+    15: [sh(0, "prop:ramen", 0.4, "chest", 20, el=45, fov=38, **W), sh("w3", "prop:chop", 0.45, "chest", 10, el=40, fov=38, **W)],
+    16: [sh(0, "prop:ramen", 0.4, "chest", 15, el=50, fov=38, **W), sh("w4", "prop:timer", 0.9, "chest", 0, el=4, fov=46, **W)],
+    17: [sh(0, "dh", "close", "chest", 10, el=2, fov=44, move="push", amount=0.2, **W)],
+    18: [sh(0, "prop:rc", 0.6, "chest", 20, el=50, fov=38, **W), sh("w3", "dh", "medium", "chest", 0, el=2, fov=48, **W)],
+    20: [sh(0, "dh", "close", "chest", 0, el=2, fov=44, **W), sh("w4", "dh", "medium", "chest", 15, el=4, fov=50, **W)],
+    21: [sh(0, ["dh", "prop:cd"], "wide", "chest", 10, el=8, fov=56, move="push", amount=0.25, **W)],
+    22: [sh(0, "dh", "medium", "chest", 25, el=8, fov=54, **W)],
+    23: [sh(0, "dh", "medium", "chest", 10, el=8, fov=56, **W), sh("w3", "sr", "close", "chest", -35, el=12, fov=44, move="push", amount=0.2, **W)],
+    24: [sh(0, "sr", "close", "chest", -30, el=6, fov=44, **W), sh("w3", "dh", "close", "chest", 15, el=2, fov=44, **W)],
+    26: [sh(0, "prop:car", 0.9, "chest", 180, el=22, fov=56, move="push", amount=0.15, **W)],
+    29: [sh(0, "dh", "close", "chest", -25, el=0, fov=46, **W), sh("w3", ["sr", "dh"], "medium", "chest", -15, el=10, fov=52, **W)],
+    30: [sh(0, "dh", "wide", "chest", -40, el=8, fov=58, **W), sh("w3", ["ms"], "medium", "chest", -30, el=6, fov=54, **W)],
+    31: [sh(0, "ms", "close", "chest", 60, el=2, fov=46, move="push", amount=0.2, **W), sh("w4", "dh", "close", "chest", -50, el=0, fov=44, **W)],
+    32: [sh(0, "dh", "medium", "chest", -50, el=2, fov=50, **W)],
+    33: [sh(0, "ms", "close", "chest", 60, el=0, fov=44, **W), sh("w3", "prop:ramen", 0.5, "chest", 20, el=24, fov=40, move="push", amount=0.3, **W)],
+    34: [sh(0, "prop:bell", 0.3, "chest", 78, el=6, fov=40, move="push", amount=0.2, **W)],
+    35: [sh(0, ["dh", "ms"], "medium", "chest", 0, el=6, fov=56, **W), sh("w3", "prop:timer", 0.9, "chest", 0, el=0, fov=46, **W)],
+    36: [sh(0, "dh", "close", "chest", -50, el=2, fov=44, **W), sh("w5", "ms", "close", "chest", 60, el=0, fov=44, **W)],
+    37: [sh(0, "ms", "medium", "low", 60, el=-8, fov=50, move="push", amount=0.2, **W)],
+    38: [sh(0, ["ms", "dh"], "wide", "chest", -10, el=10, fov=60, **W), sh("w5", ["dh", "ms"], "medium", "chest", -10, el=4, fov=52, **W)],
+    39: [sh(0, "dh", "close", "chest", 0, el=-4, fov=46, move="push", amount=0.15, **W)],
+    40: [sh(0, "prop:pfin", 0.8, "chest", 15, el=8, fov=58, **W)],
+    41: [sh(0, ["c0", "c1"], "wide", "chest", -20, el=8, fov=58, **W), sh("w3", ["ms", "c0"], "medium", "chest", -15, el=6, fov=54, **W)],
+    42: [sh(0, ["ms", "c0"], "medium", "chest", 0, el=8, fov=56, **W), sh("w4", "dh", "close", "chest", 0, el=2, **W)],
+    47: [sh(0, "dh", "medium", "chest", -50, el=4, fov=52, move="push", amount=0.15, **W), sh("w7", ["dh", "tx"], "wide", "high", -30, el=18, fov=60, **W)],
+}
+for _i, _s in SHOT_FIX.items():
+    BEATS[_i]["shots"] = _s
+# 엔진 yaw: 90 = -x 를 봄, 270 = +x 를 봄 (처음 연출은 반대로 적었음) -> 사람·움직이는 소품 yaw 를 좌우 뒤집어 맞춤
+for _b in BEATS:
+    for _k, _v in _b["place"].items():
+        _v[2] = (360 - _v[2]) % 360
+    for _p in _b.get("props", []):
+        if "path" in _p:
+            for _q in _p["path"]:
+                _q[3] = (360 - _q[3]) % 360
+            _p["yaw"] = _p["path"][0][3]
+        elif _p.get("yaw") in (90, 270):
+            _p["yaw"] = (360 - _p["yaw"]) % 360
+# 소품 고침
+BEATS[1]["props"] = [P("counter_7_6", 0.0, 2.0, 5.0, name="count", yaw=0, hide="w2")]
+BEATS[16]["props"] = [ramen(), P("timer_3min", RAMEN[0] - 1.6, RAMEN[1] + 2.0, 4.6, name="timer", show="w4", yaw=0)]
+BEATS[18]["props"][1]["yaw"] = 0
+BEATS[35]["props"] = [P("timer_3min", -8.6, 3.0, 4.6, name="timer", yaw=0, show="w3")]
+BEATS[40]["props"].append(mk("pfin", 1.0, 4.0, 2.0, 10, 4))
+BEATS[43]["props"] = [P("counter_7_7", 4.0, 0.0, 7.0, name="count", show="w6")]
+BEATS[24]["place"]["dh"] = [-0.5, -3.2, 235]
+BEATS[29]["place"]["dh"] = [-0.3, -3.0, 230]
+BEATS[6]["place"]["dh"] = [8.0, 4.5, 210]
+BEATS[12]["place"]["dh"] = [-10.5, -8.5, 90]
+SHOT_FIX2 = {
+    2: [sh(0, "dh", "medium", "chest", -50, el=4, fov=52, move="push", amount=0.15, **W), sh("w3", "dh", "close", "chest", -55, el=2, fov=44, **W)],
+    21: [sh(0, ["dh", "prop:cd"], "medium", "chest", 15, el=6, fov=54, move="push", amount=0.25, **W)],
+    23: [sh(0, "dh", "medium", "chest", 10, el=8, fov=56, **W), sh("w3", "sr", "close", "chest", 0, el=12, fov=44, move="push", amount=0.2, **W)],
+    24: [sh(0, "sr", "close", "chest", 20, el=6, fov=44, **W), sh("w3", ["sr", "dh"], "medium", "chest", 20, el=8, fov=50, **W)],
+    29: [sh(0, ["sr", "dh"], "medium", "chest", 20, el=6, fov=50, **W), sh("w3", "sr", "close", "chest", 15, el=8, fov=44, **W)],
+    9: [cam_top(0, ["gp"]), cam_top("w2", ["sr", "gp"]), cam_top("w5", ["ms", "sr"])],
+    12: [sh(0, "dh", "medium", "chest", -40, el=6, fov=54, **W), sh("w3", "dh", "wide", "chest", -30, el=12, fov=58, **W)],
+    3: [sh(0, "prop:shop", 0.45, "chest", -10, el=4, fov=60, move="push", amount=0.15, **W)],
+}
+for _i, _s in SHOT_FIX2.items():
+    BEATS[_i]["shots"] = _s
+for _i in (14, 15, 16, 18, 20):                      # 도하가 컵라면 앞을 가리지 않게 테이블 옆(-y 쪽)에 섬
+    BEATS[_i]["place"]["dh"] = [9.2, -3.6, 315]
+BEATS[26]["props"][0]["yaw"] = 180
+# ---- 3차 고침 (미리보기 2차 점검 결과)
+# 타이머: 가운데 원점 소품 -> 화면 틀은 aim_z (상자 바닥) 기준, face_y 로 화면 가운데에
+for _i, _at in ((16, "w4"), (35, "w3")):
+    for _p in BEATS[_i]["props"]:
+        if _p["prop"] == "timer_3min":
+            _p["aim_z"] = _p["pos"][2] - 1.35
+            _p["yaw"] = 0
+    BEATS[_i]["shots"][-1] = sh(_at, "prop:timer", 0.5, "chest", 0, el=4, fov=46, face_y=0.3, amount=0.08, **W)
+# 26: 깨진 쪽(-y, 보도 쪽)을 보도에서 봄, 마스크 남자는 오른쪽 보도에서 차를 봄
+BEATS[26]["place"]["ms"] = [4.5, -4.5, 90]
+BEATS[26]["shots"] = [sh(0, "prop:car", 0.45, "chest", 165, el=14, fov=56, move="push", amount=0.15, **W)]
+# 40: 경찰차는 police_light_on 하나만 (겹침 금지), 차도 y=4 를 +x 방향으로 들어와 멈춤, 보도 쪽에서 봄
+BEATS[40]["props"] = [P("police_light_on", 1.0, 4.0, 0, name="pcar", yaw=0, path=[[0.0, -14.0, 4.0, 0], ["w3", 1.0, 4.0, 0]])]
+BEATS[40]["shots"] = [sh(0, "prop:pcar", 0.5, "chest", 160, el=12, fov=58, move="push", amount=0.1, **W)]
+# 41: 경찰이 다가오는 얼굴 쪽(-y)에서, 남자 팔 잡을 때는 사람 안 가리는 쪽에서
+BEATS[41]["shots"] = [sh(0, ["c0", "c1"], "medium", "chest", 185, el=8, fov=56, **W),
+                      sh("w3", ["ms", "c0"], "medium", "chest", 120, el=6, fov=54, **W)]
+# 42: 경찰차 하나만, 사람은 차 옆(보도 쪽)에서 멈춤
+BEATS[42]["props"] = [P("police_light_on", 1.0, 4.0, 0, name="pcar", yaw=0)]
+for _d in BEATS[42]["do"]:
+    if _d.get("do") == "walk":
+        _d["to"] = [_d["to"][0], 0.6]
+BEATS[42]["shots"] = [sh(0, ["ms", "c0"], "medium", "chest", 200, el=10, fov=56, **W), sh("w4", "dh", "close", "chest", 10, el=2, **W)]
+# 34: 종 클로즈업에 모니터 받침이 걸림 -> 도하
+BEATS[34]["shots"] = [sh(0, "dh", "medium", "chest", -50, el=4, fov=50, move="push", amount=0.2, **W)]
+BEATS[37]["shots"] = [sh(0, "ms", "medium", "chest", 120, el=-6, fov=50, move="push", amount=0.2, **W)]
+BEATS[39]["shots"] = [sh(0, "dh", "close", "chest", -30, el=-4, fov=46, move="push", amount=0.15, **W)]
+# 46: 모니터가 앞을 가리지 않게 손님 쪽(+x)에서
+BEATS[46]["shots"] = [sh(0, "prop:r1", 0.5, "chest", -70, el=32, fov=40, move="push", amount=0.25, **W)]
+# ---- 4차 고침
+BEATS[26]["shots"][0]["az"] = 190                     # 가로등 기둥이 앞을 가리지 않게
+BEATS[37]["shots"] = [sh(0, "ms", "medium", "chest", 140, el=-4, fov=50, move="push", amount=0.2, **W)]
+BEATS[41]["shots"] = [cam_top(0, ["c0", "c1", "ms"], az=30), cam_top("w3", ["ms", "c0"], az=60, el=30, size="medium")]
+BEATS[42]["shots"][0] = sh(0, ["ms", "c0"], "medium", "chest", 300, el=10, fov=56, **W)
+# ---- 5차 고침: 기둥·벽 밖 카메라, 빈 모니터 화면 클로즈업 없앰
+BEATS[6]["shots"] = [sh(0, "dh", "medium", "chest", 330, el=6, fov=52, **W)]
+BEATS[7]["shots"] = [sh(0, "dh", "medium", "chest", -50, el=4, fov=52, **W),
+                     sh("w3", "dh", "close", "chest", -35, el=2, fov=44, move="push", amount=0.2, **W)]
+BEATS[11]["shots"] = [sh(0, "dh", "medium", "chest", -60, el=4, fov=50, move="push", amount=0.2, **W),
+                      sh("w2", "dh", "close", "chest", -50, el=0, fov=42, **W)]
+# ---- 6차 고침: 마스크 남자 얼굴 앞을 모니터 뒷면이 가림 -> 보도 쪽(-y)에서 비스듬히
+BEATS[6]["shots"] = [sh(0, "dh", "medium", "chest", 150, el=6, fov=52, **W)]
+BEATS[26]["shots"] = [sh(0, "prop:car", 0.6, "chest", 190, el=18, fov=56, move="push", amount=0.12, **W)]
+BEATS[31]["shots"][0] = sh(0, "ms", "close", "chest", 165, el=10, fov=44, move="push", amount=0.2, **W)
+BEATS[36]["shots"][1] = sh("w5", "ms", "close", "chest", 165, el=10, fov=44, **W)
+BEATS[33]["shots"][0] = sh(0, "ms", "close", "chest", 165, el=10, fov=44, **W)
+# 0·2: 스캐너를 총처럼 들어 올리지 않게 (계산대 아래 높이로만)
+BEATS[2]["do"] = [d for d in BEATS[2]["do"] if not (d.get("do") == "pose" and d.get("pose") is WAVE_SMALL)] + [fc("dh", "smile", "w3")]
 
 # ------------------------------------------------------------------ 음악·목소리
 MUSIC_DIR = "/mnt/project-files/17편_편의점_알바의_밤샘_추리/music/"

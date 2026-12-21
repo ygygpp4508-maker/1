@@ -10,7 +10,10 @@ st() {   # name set cam tgt look lens
   cp "$OUT/still_$1/0000.png" "$OUT/스틸_$1.png"
 }
 mo() {   # name set cam0 cam1 tgt0 tgt1 look lens dummies
-  blender -b --python "$HERE/set_motion.py" -- "$ENG" "$2" "$OUT/motion_$1" "$3" "$4" "$5" "$6" 48 432x768 8 "$7" "$8" "$9" > "$OUT/motion_$1.log" 2>&1
+  for try in 1 2 3 4 5 6 7 8; do     # Blender 가 긴 렌더 도중 가끔 죽음 -> 있는 프레임은 건너뛰고 이어서
+    [ "$(ls "$OUT/motion_$1" 2>/dev/null | grep -c png)" -ge 48 ] && break
+    blender -b --python "$HERE/set_motion.py" -- "$ENG" "$2" "$OUT/motion_$1" "$3" "$4" "$5" "$6" 48 432x768 8 "$7" "$8" "$9" >> "$OUT/motion_$1.log" 2>&1 || true
+  done
   ffmpeg -v error -y -framerate 24 -i "$OUT/motion_$1/%04d.png" -c:v libx264 -crf 16 -pix_fmt yuv420p "$OUT/움직임_$1.mp4"
   /tmp/bvenv/bin/python "$HERE/flicker_check.py" "$OUT/motion_$1" "$OUT/깜빡임_$1.jpg" > "$OUT/깜빡임_$1.txt" 2>&1
 }
@@ -30,8 +33,8 @@ fi
 if [ "$MODE" = motion ] || [ "$MODE" = all ]; then
   printf '%s\n' \
    "광장 tw_plaza 14,30,7 4,18,5 0,-6,8 -1,-10,6 - 28 -5,2;3,6" \
-   "복도 tw_hall -3,14,6 2,6,4 0,-10,3 0,-16,4 - 26 0,8;0,-2" \
-   "이끼 tw_hall 3,12,5 -2,4,4 0,-12,3 0,-20,4 tw_moss 26 0,4" \
+   "복도 tw_hall -3,17,6 2,13,4.5 0,-8,3 0,-14,4 - 26 0,8;0,-2" \
+   "이끼 tw_hall 3,15,5 -2,10.5,4 0,-10,3 0,-18,4 tw_moss 26 0,4" \
    "보스홀 tw_boss 10,18,8 3,12,5 0,-6,5 0,-6,4 - 24 0,10;7,-1" \
    "꼭대기 tw_top -8,16,7 -3,9,4 0,-8,7 0,-12,9 - 26 0,10" \
    "수정방 tw_heart 6,12,5 1,8,3 0,-4,4 0,-4,5 - 24 0,7" \

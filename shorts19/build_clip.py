@@ -239,7 +239,7 @@ BEATS = [
           fc("t5", "calm_sad"), pose("t4", SAD, "w3", keep=True)],
       props=[P("door_plaza", DOOR[0], DOOR[1], 0, name="door"), P("notice_board", 9.0, -4.0, 0, name="board", yaw=330)],
       shots=[sh(0, ["t3", "t4", "t5"], "wide", "chest", 0, el=8, fov=60, follow=True)],
-      sfx=[["tw_crowd_step", 0.3, 0.3]]),
+      sfx=[]),
     # 4 레온: 또 왔냐, 레벨 1? 오늘은 몇 층에서 죽을래?
     B(PLAZA, {"le": [-3.0, 2.0, 40], "g0": [-6.0, 0.5, 40], "g1": [-1.0, -0.4, 30], "su": [3.0, 5.0, 230]}, look="tw_plaza",
       do=[fc("le", "smug"), pose("le", ARMS_X, 0.1, keep=True), fc("g0", "laugh"), fc("g1", "smug"), fc("su", "neutral")],
@@ -284,7 +284,7 @@ BEATS = [
       do=[fc(k, "fear") for k in GUILD] + [pose("mi", SCARED, "w1"), pose("g0", SCARED, "w1+0.2")],
       props=[P("golem_steel", GOLEM[0], GOLEM[1], 0, name="golem"), panel("floor_50", 0.0, 12.0, 9.0, name="fl", yaw=180)],
       shots=[sh(0, ["le", "mi", "bo", "prop:golem"], "wide", "high", 180, el=26, fov=68, move="push", amount=0.12, **W)],
-      sfx=[["tw_golem_step", 0.2, 0.6], ["tw_golem_roar", "w1", 0.6]]),
+      sfx=[["tw_golem_step", 0.2, 0.6], ["tw_golem_punch", "w1", 0.5]]),
     # 11 레온의 길드가, 강철 골렘에게 갇힌 거다 (골렘 주먹, 몰린 길드)
     B(BOSS, {"le": [-3.0, 5.0, 0], "mi": [0.0, 6.6, 0], "bo": [3.0, 5.0, 0], "g0": [-6.0, 7.0, 10], "g1": [6.0, 7.0, 350]}, look="tw_boss",
       do=[fc(k, "fear") for k in GUILD] + [hold("bo", "shield_bor", 0), pose("bo", BLOCK, 0.2, keep=True), fc("bo", "grit")],
@@ -449,7 +449,7 @@ BEATS = [
       do=[fc("su", "awe")],
       props=[P("heart_crystal", CORE[0], CORE[1], CORE[2], name="core")],
       shots=[sh(0, ["su", "prop:core"], "wide", "chest", 180, el=-6, fov=64, move="push", amount=0.15, **W)],
-      sfx=[["tw_crystal_hum", 0.0, 0.55], ["tw_heartbeat", 0.6, 0.4]]),
+      sfx=[["tw_crystal_hum", 0.0, 0.55], ["gr_heartbeat", 0.6, 0.4]]),
     # 39 탑의 주인: 안 된다! 거기서 나와라!
     B(TOP, {}, look="tw_top",
       props=[P("crystal_knight_reach", KNIGHT[0], KNIGHT[1], 0, name="knight", yaw=180), P("door_top_open", DOOR[0], DOOR[1], 0, name="door")],
@@ -525,7 +525,7 @@ MUSIC = [(0, "1_시작_8bit_adventure.wav", 0.0, 0.0),
          (6, "2_기억_mysterious_harp.wav", 0.0, 0.0),
          (10, "3_보스전_epic_heroism.wav", 0.0, 0.0),
          (23, "4_오르는길_inspirational.wav", 0.0, 0.0),
-         (28, "5_탑의주인_suspense_brass.wav", 0.0, 0.0),
+         (28, "5_탑의주인_dark_orchestral.wav", 0.0, 0.0),
          (36, "6_승리_epic_triumph.wav", 0.0, 0.0)]
 def fx_voice(x, spk):
     """게임 시스템 음성(sys): 아주 짧은 겹침 두 번 (맑은 울림)."""

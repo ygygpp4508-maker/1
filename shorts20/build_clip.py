@@ -225,6 +225,11 @@ def seated(*who):
     return out
 
 
+def quiz(*who):
+    """쪽지 시험지 (코르소: 쪽지시험인데 쪽지가 없음): 앉은 아이 책상 위 작은 종이 (책상 크기 시험지의 0.5배)."""
+    return [P("exam_desk_paper", SEAT[w][1], SEAT[w][2] - 1.4 + 0.15, 2.6, name="quiz_%s" % w, scale=0.5) for w in who]
+
+
 def splace(*who):
     return {w: [SEAT[w][1], SEAT[w][2] - 1.4 + 0.2, 180] for w in who}
 
@@ -311,7 +316,7 @@ BEATS = [
     B(CLASS, dict({"te": [-4.0, -8.6, 20]}, **splace("da", "so", "k0", "k1", "k2", "k3")), look="hp_class_noon",
       do=seated("da", "so", "k0", "k1", "k2", "k3") + [fc("te", "cold"), pose("te", POINT, "w3"), fc("te", "smug", "w4"),
           fc("da", "neutral"), fc("so", "worried"), fc("k0", "fear"), fc("k1", "worried")],
-      props=[P("chalk_quiz", 0.0, -11.7, 4.2, name="chalk")],
+      props=quiz("da", "so", "k0", "k1", "k2", "k3") + [P("chalk_quiz", 0.0, -11.7, 4.2, name="chalk")],
       shots=[sh(0, "te", "medium", "chest", -30, el=6, fov=60), sh("w3", ["so", "da", "k0", "k1"], "wide", "high", 180, el=20, fov=64, **W)],
       sfx=[["hp_chalk", 0.2, 0.4], ["hp_tick", "w3", 0.3]]),
     # 8 문제를 틀릴 때마다, 빨간 숫자가 머리 위로 튀었다
@@ -320,7 +325,7 @@ BEATS = [
          [pose(k, WRITE, 0.2, keep=True) for k in ("da", "so", "k2", "k5")] +
          [pose("k0", FLINCH, "w1"), fc("k0", "pain", "w1"), pose("k1", FLINCH, "w3"), fc("k1", "pain", "w3"),
           pose("k3", FLINCH, "w5"), fc("k3", "pain", "w5")],
-      props=[bar("dmg_20", -6.0, 0.4, BZS + 1.0, name="d0", show="w1", hide="w4"), bar("dmg_10", 6.0, 0.4, BZS + 1.0, name="d1", show="w3", hide="w6"),
+      props=quiz("da", "so", "k0", "k1", "k2", "k3", "k5") + [bar("dmg_20", -6.0, 0.4, BZS + 1.0, name="d0", show="w1", hide="w4"), bar("dmg_10", 6.0, 0.4, BZS + 1.0, name="d1", show="w3", hide="w6"),
              bar("dmg_50", 6.0, 8.4, BZS + 1.0, name="d2", show="w5")],
       shots=[sh(0, ["k0", "k1", "k3", "da"], "wide", "high", 200, el=30, fov=70, move="push", amount=0.1, **W)],
       sfx=[["hp_hit", "w1", 0.5], ["hp_hit", "w3", 0.5], ["hp_hit", "w5", 0.55], ["hp_tick", 0.0, 0.2]]),
@@ -328,25 +333,25 @@ BEATS = [
     B(CLASS, splace("da", "so"), look="hp_class_noon",
       do=seated("da", "so") + [hold("so", "pencil", 0), pose("so", WRITE, 0.1, keep=True), fc("so", "worried"), fc("so", "pain", "w5"),
           pose("so", SLUMP, "w6", keep=True), fc("so", "teary", "w7"), fc("da", "neutral"), fc("da", "worried", "w6")],
-      props=[bar("hp_bar_30", -2.0, 4.4, BZS, name="b30", hide="w5"), bar("dmg_20", -2.0, 4.5, BZS + 1.1, name="d", show="w5"),
+      props=quiz("da", "so") + [bar("hp_bar_30", -2.0, 4.4, BZS, name="b30", hide="w5"), bar("dmg_20", -2.0, 4.5, BZS + 1.1, name="d", show="w5"),
              bar("hp_bar_10", -2.0, 4.4, BZS, name="b10", show="w5")],
       shots=[sh(0, "so", "medium", "chest", 20, el=6, fov=50, move="push", amount=0.12)],
       sfx=[["hp_hit", "w5", 0.55], ["hp_drop", "w5+0.1", 0.4]]),
     # 10 소리: 다온아, 너는 안 아파?
     B(CLASS, splace("da", "so"), look="hp_class_noon",
       do=seated("da", "so") + [pose("so", SLUMP_TURN, -1.0, keep=True), fc("so", "teary")],
-      props=[bar("hp_bar_10", -2.0, 4.4, BZS, name="b10")],
+      props=quiz("da", "so") + [bar("hp_bar_10", -2.0, 4.4, BZS, name="b10")],
       shots=[sh(0, "so", "medium", "chest", 60, el=-4, fov=50, move="push", amount=0.1)]),
     # 11 다온: 응. 하나도 안 아파
     B(CLASS, splace("da", "so"), look="hp_class_noon",
       do=seated("da", "so") + [hold("da", "pencil", 0), fc("da", "smile"), dict(who="da", do="look", turn=-30, at=0.1),
           pose("so", SLUMP_TURN, -1.0, keep=True), fc("so", "teary")],
-      props=[bar("hp_bar_0", 2.0, 4.4, BZS, name="b0")],
+      props=quiz("da", "so") + [bar("hp_bar_0", 2.0, 4.4, BZS, name="b0")],
       shots=[sh(0, "da", "close", "chest", -20, el=2, fov=44)]),
     # 12 나도 이유를 몰랐다. 그날, 그 일이 있기 전까지는 (창밖을 보는 다온)
     B(CLASS, splace("da"), look="hp_class_noon",
       do=seated("da") + [fc("da", "calm_sad"), pose("da", LOOK_WIN, 0.3, keep=True)],
-      props=[bar("hp_bar_0", 2.0, 4.4, BZS, name="b0")],
+      props=quiz("da") + [bar("hp_bar_0", 2.0, 4.4, BZS, name="b0")],
       shots=[sh(0, "da", "medium", "chest", -50, el=4, fov=50, move="pull", amount=0.2)],
       sfx=[["hp_sting", "w4", 0.35]]),
     # 13 그리고 기말고사 날, 일이 터졌다 (강당 시험장 전경)
@@ -468,7 +473,7 @@ BEATS = [
     # 30 그때부터 막대는, 나를 아프게 하지 못했다 (숫자가 튀어도 웃는 다온)
     B(CLASS, splace("da", "so"), look="hp_class_noon",
       do=seated("da", "so") + [hold("da", "pencil", 0), pose("da", WRITE, 0.1, keep=True), fc("da", "smile"), fc("so", "awe", "w2")],
-      props=[bar("hp_bar_0", 2.0, 4.4, BZS, name="b0"), bar("dmg_20", 2.0, 4.6, BZS + 1.1, name="d0", show="w0+0.2", hide="w1+0.3"),
+      props=quiz("da", "so") + [bar("hp_bar_0", 2.0, 4.4, BZS, name="b0"), bar("dmg_20", 2.0, 4.6, BZS + 1.1, name="d0", show="w0+0.2", hide="w1+0.3"),
              bar("dmg_zero", 2.0, 4.6, BZS + 1.1, name="z0", show="w1+0.3", hide="w2+0.4"), bar("dmg_50", 2.0, 4.6, BZS + 1.1, name="d1", show="w2+0.4", hide="w3+0.4"),
              bar("dmg_zero", 2.0, 4.6, BZS + 1.1, name="z1", show="w3+0.4")],
       shots=[sh(0, ["da", "so"], "medium", "chest", -20, el=8, fov=54, move="push", amount=0.12)],

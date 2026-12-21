@@ -369,7 +369,7 @@ BEATS = [
     B(HALL, dict({"te": [-3.8, -9.2, 10]}, **hplace(*HKIDS)), look="hp_class",
       do=hseated(*HKIDS) + [fc("te", "scream"), pose("te", STOP, 0.1), fc("te", "grit", "w3")] + [fc(k, "fear") for k in HKIDS],
       props=HDESK_PAPERS + [P("exam_clock", 7.6, -11.7, 8.6, name="clock")],
-      shots=[sh(0, "te", "medium", "chest", 0, el=-2, fov=50), sh("w3", ["te", "k0", "eu"], "wide", "chest", 0, el=10, fov=66)],
+      shots=[sh(0, "te", "medium", "chest", 40, el=6, fov=50), sh("w3", ["te", "k0", "eu"], "wide", "chest", 0, el=10, fov=66)],
       sfx=[["hp_tick", 0.0, 0.25]]),
     # 16 문제를 넘길 때마다, 아이들의 체력이 뭉텅뭉텅 사라졌다
     B(HALL, hplace(*HKIDS), look="hp_class_dark",
@@ -482,10 +482,10 @@ BEATS = [
       frames=[dict(name="room", pos=[0.0, 0.0, 0.0], size=[20.0, 20.0, 7.0])]),
     # 32 점수를 무서워하는 마음이, 우리를 쓰러뜨리고 있었던 거다 (떨고 있는 아이들 얼굴)
     B(HALL, hplace(*HKIDS_NO_DA), look="hp_class_dark",
-      do=hseated(*HKIDS_NO_DA) + [pose(k, SLUMP_TURN, -1.0, keep=True) for k in ("so", "k1")] + [pose(k, SLUMP, -1.0, keep=True) for k in ("k0", "k3", "eu")] +
-         [fc("so", "teary"), fc("k1", "fear"), fc("k0", "sleep"), fc("k3", "sleep"), fc("eu", "teary")],
+      do=hseated(*HKIDS_NO_DA) + [pose(k, FLINCH, -1.0, keep=True) for k in ("so", "k1")] + [pose(k, SLUMP, -1.0, keep=True) for k in ("k0", "k3", "eu")] +
+         [fc("so", "fear"), fc("k1", "fear"), fc("k0", "sleep"), fc("k3", "sleep"), fc("eu", "teary")],
       props=HDESK_PAPERS + [bar("hp_bar_0", HS[k][1], HS[k][2], BZS - 0.6, name="z%s" % k) for k in ("so", "k1")],
-      shots=[sh(0, "k1", "medium", "chest", 60, el=-4, fov=50, move="push", amount=0.12)]),
+      shots=[sh(0, "so", "medium", "chest", 0, el=6, fov=52, move="push", amount=0.12)]),
     # 33 다온: 다들 막대 보지 마! 그건 그냥 숫자야!
     B(HALL, dict({"da": [DA_EU[0], DA_EU[1], DA_EU[2]]}, **hplace(*HKIDS_NO_DA)), look="hp_class_dark",
       do=hseated(*HKIDS_NO_DA) + [pose(k, SLUMP, -1.0, keep=True) for k in SLUMPED + ["eu"]] + [fc(k, "sleep") for k in SLUMPED] +

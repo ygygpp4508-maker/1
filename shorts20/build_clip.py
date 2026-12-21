@@ -490,7 +490,7 @@ BEATS = [
       do=hseated(*HKIDS_NO_DA) + [pose(k, SLUMP, -1.0, keep=True) for k in SLUMPED + ["eu"]] + [fc(k, "sleep") for k in SLUMPED] +
          [fc("da", "scream"), pose("da", SHOUT, 0.2), pose("da", CHEER, "w3")],
       props=HDESK_PAPERS + [bar("hp_bar_0", DA_EU[0], DA_EU[1], BZ, name="b0")],
-      shots=[sh(0, "da", "medium", "chest", -35, el=-4, fov=50, move="push", amount=0.15), sh("w3", ["da", "k1", "so", "eu"], "wide", "high", 180, el=20, fov=70, **W)]),
+      shots=[sh(0, "da", "close", "chest", 15, el=14, fov=46, move="push", amount=0.1), sh("w3", ["da", "k1", "so", "eu"], "wide", "high", 180, el=20, fov=70, **W)]),
     # 34 소리가 먼저 고개를 들었다. 그리고 은결도
     B(HALL, hplace("so", "eu", "k1", "k3"), look="hp_hall",
       do=hseated("so", "eu", "k1", "k3") + [pose(k, SLUMP, -1.0, keep=True) for k in ("so", "eu", "k1", "k3")] +

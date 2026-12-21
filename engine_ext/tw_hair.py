@@ -17,7 +17,7 @@ import wz_hair as W
 from ng_hair import Hair, on_surface, simulate, _outward
 
 OFF = W.OFF
-STYLES = ("curly_tousle", "curly_crop", "wavy_sweep", "undercut_v2", "long_front_v2", "wavy_front_v2", "side_front_v2",
+STYLES = ("straight_fringe", "curly_tousle", "curly_crop", "wavy_sweep", "undercut_v2", "long_front_v2", "wavy_front_v2", "side_front_v2",
           "braid_front_v2")
 
 FRONT_Z = -0.7          # 몸 앞으로 내린 머리가 지나가는 깊이 (몸통 앞면 -0.5 에서 0.2 앞, 고개를 돌려도 가슴에 덜 묻힘)
@@ -132,6 +132,42 @@ def _drape_n(c, sx):
     return _outward(c)
 
 
+def _cut_y(az):
+    """가지런한 끝선: 앞(이마) 0.27, 옆(귀 덮고 볼 위) -0.24, 뒤(목덜미) -0.46. 사이는 부드럽게."""
+    a = abs((az + math.pi) % (2 * math.pi) - math.pi)
+    def ss(x, e0, e1):
+        u = min(1, max(0, (x - e0) / (e1 - e0)))
+        return u * u * (3 - 2 * u)
+    y = 0.27 + (-0.24 - 0.27) * ss(a, math.radians(40), math.radians(75))
+    return y + (-0.46 + 0.24) * ss(a, math.radians(100), math.radians(160))
+
+
+def _straight(H, rng, n):
+    """곧은 결: 정수리 가마에서 사방으로 내려오는 가닥을 중력으로 곧게 떨어뜨리고, 방향별 끝선에서 똑같이 자름."""
+    whorl = on_surface(np.array((0.04, 0.62, 0.25)), OFF)
+    for k in range(n):
+        az = 2 * math.pi * k / n + rng.uniform(-0.04, 0.04)
+        rr = (0.12, 0.28, 0.45, 0.62)[k % 4]
+        root = on_surface(np.array([math.sin(az) * rr, 1.0, -math.cos(az) * rr + 0.15]), OFF)
+        fl = root - whorl
+        fl[1] = -0.3
+        pts = simulate(root, fl, 1.4, OFF + 0.006 + 0.022 * ((k * 7) % 5) / 4, steps=40, gravity=4.0, drag=0.65)
+        jit = rng.uniform(-0.012, 0.012)
+        out = [pts[0]]
+        for a, b in zip(pts[:-1], pts[1:]):                  # 끝선은 그 점이 있는 방향 기준 (얼굴 앞으로 넘어온 가닥도 눈 위에서 멈춤)
+            cb = _cut_y(math.atan2(b[0], -b[2])) + jit
+            if b[1] >= cb:
+                out.append(b)
+                continue
+            ca = _cut_y(math.atan2(a[0], -a[2])) + jit
+            if a[1] > ca:
+                t = (a[1] - ca) / max(1e-6, (a[1] - ca) - (b[1] - cb))
+                out.append(a + (b - a) * t)
+            break
+        if len(out) >= 3:
+            H.add(out, rng.uniform(0.15, 0.2), 0.06, _outward, taper=0.2)
+
+
 def _back_fall(H, rng, n, L, part_x=0.04, wave=0.0):
     """뒤·옆으로 흘러내리는 긴 머리 (wz _loose 와 같지만 앞쪽 뿌리는 앞머리·옆머리가 맡음)."""
     W._loose(H, rng, n, L, part_x=part_x, wave=wave, skip_front=True)
@@ -142,7 +178,11 @@ def hair(style, seed=1):
         return W.hair(style, seed)
     H = Hair(seed)
     rng = H.rng
-    if style == "curly_tousle":                         # 시우: curly_short 보다 길고 풍성한 곱슬, 이마를 덮는 곱슬 앞머리
+    if style == "straight_fringe":                      # 시우(코르소: 일자로): 곧게 떨어지는 머리, 끝을 가지런히 자름
+        H.cap(OFF * 0.8, front_line=0.3, back_low=-0.44, side_low=-0.22)
+        _straight(H, rng, 190)
+        _front_fill(H, rng, n=26, cut=0.27, width=0.14, length=0.7)
+    elif style == "curly_tousle":                         # 시우: curly_short 보다 길고 풍성한 곱슬, 이마를 덮는 곱슬 앞머리
         H.cap(OFF * 0.8, front_line=0.34, back_low=-0.36, side_low=-0.12)
         _curly_layer(H, rng, 170, 0.72, curl=0.04, up=0.1, gravity=2.2, ring=(0.3, 0.45, 0.6, 0.75, 0.9), front_cut=0.3)
         _curly_layer(H, rng, 60, 0.5, curl=0.045, up=0.0, gravity=2.4, ring=(0.18, 0.34), off_add=0.035, front_cut=0.36,

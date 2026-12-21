@@ -10,7 +10,7 @@
     python tw_cast.py <engine_root> [name ...]
     python tw_cast.py --check     # 상자 부품 간격(몸 0.06, 부품끼리 0.04) + 메시 부품 검사(gr_cast.mesh_check 그대로)
 
-주인공 시우: curly_tousle 은빛 흰머리 #D9DCE2 (999번 죽어서 하얗게 셈). 10~18편 주인공 헤어·색과 다름.
+주인공 시우: straight_fringe 은빛 일자 머리 (코르소 요청으로 곱슬에서 바꿈) 흰머리 #D9DCE2 (999번 죽어서 하얗게 셈). 10~18편 주인공 헤어·색과 다름.
 """
 import json
 import math
@@ -300,9 +300,9 @@ GUILD_BLUE, GUILD_GOLD = "#1F3B7A", "#D4AE4C"
 
 TW_CAST = {
     # 시우 14살 (주인공, 999번 죽음): 은빛 곱슬 curly_tousle, 낡은 초보 튜닉 + 가죽 띠, 붉은 목도리, 무릎 덧댄 바지, 낡은 장화, 허리 뒤 나무 검
-    "tw_siu": T("#F2CDA8", ("curly_tousle", "#D9DCE2"), 191, height=0.86, scarf=True, sword="wood", **STARTER),
+    "tw_siu": T("#F2CDA8", ("straight_fringe", "#D9DCE2"), 191, height=0.86, scarf=True, sword="wood", **STARTER),
     # 시우 (레벨 1000 보상): 같은 몸 + 흰 망토 금색 테 + 금색 어깨 장식
-    "tw_siu_hero": T("#F2CDA8", ("curly_tousle", "#D9DCE2"), 191, height=0.86, scarf=True, sword="wood",
+    "tw_siu_hero": T("#F2CDA8", ("straight_fringe", "#D9DCE2"), 191, height=0.86, scarf=True, sword="wood",
                      extras=[("Torso", [GM.cape(1.55)[0], (0, 1.05, 0.36, 1.9, 0.1, 0.72)], "#F4F1E8"), ("Torso", [(0, 0.2, 0.73, 2.2, 0.16, 0.06)], "#E8BE48"),
                              ("Torso", [(0, -0.62, 0.73, 2.2, 0.16, 0.06)], "#E8BE48"),
                              ("Torso", GM.cape_clasp(), "#E2B443")] + pads("#E2B443"), **STARTER),

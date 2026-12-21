@@ -229,6 +229,8 @@ def splace(*who):
 
 
 def bar(kind, x, y, z, name=None, show=None, hide=None, **kw):
+    if kind.startswith("hp_bar") and "scale" not in kw:
+        kw["scale"] = 0.65                         # 폭 4.0 막대를 머리 폭에 맞춤 (옆 사람 막대와 안 겹치게)
     return panel(kind, x, y, z, name=name or kind, show=show, hide=hide, **kw)
 
 

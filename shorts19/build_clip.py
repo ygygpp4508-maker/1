@@ -218,7 +218,7 @@ BEATS = [
       do=[fc("su", "determined"), dict(who="su", do="look", nod=-20, at="w1")],
       props=[panel("lv_1", 0.0, 6.0, 6.6, name="lv", show="w3")],
       shots=[sh(0, "su", "wide", "chest", 0, el=-18, fov=70, move="push", amount=0.12, **W)],
-      sfx=[["tw_wind_top", 0.0, 0.4], ["tw_levelup", "w3", 0.35]]),
+      sfx=[["tw_levelup", "w3", 0.35]]),
     # 1 그리고 나는, 999번 죽었다 (1층에서 쓰러지는 시우, 사망 999)
     B(HALL, {"su": [0.0, 2.0, 0]}, look="tw_dungeon",
       do=[fc("su", "shock"), dict(who="su", do="fall_back", at="w1"), fc("su", "pain", "w1")],

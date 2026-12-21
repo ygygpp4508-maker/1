@@ -1,3 +1,6 @@
+> 변경(코르소 결정): 괴물은 이야기에서 뺌. hp_basement, fail_beast 계열, crumpled_paper, claw_slash, fear_wisp 는 안 씀.
+> 추가 소품: exam_desk_paper, bar_melt, bar_shard_fade, exam_clock. 추가 룩: hp_class_eve.
+
 # 20편 도우미 창 공통 규칙 (성적이 체력(HP)으로 보이는 학교, 꼴찌가 사실 불사신이었다)
 
 - 저장소 ygygpp4508-maker/1, 브랜치 `claude/project-thread-cdb5sg` 받기. 대본 shorts20/story.py, 사람이 보는 대본 /mnt/project-files/20편_성적이_체력인_학교/대본.md

@@ -179,9 +179,9 @@ def pv(prop, at):
     return dict(show=at)
 
 
-def panel(prop, x, y, z, name=None, show=None, hide=None, yaw=0):
+def panel(prop, x, y, z, name=None, show=None, hide=None, yaw=0, **kw):
     """떠 있는 게임 UI 판 (반투명 아님): 살짝 커지며 나타남."""
-    d = P(prop, x, y, z, name=name or prop, yaw=yaw)
+    d = P(prop, x, y, z, name=name or prop, yaw=yaw, **kw)
     if show is not None:
         d["show"] = show
     if hide is not None:
@@ -216,28 +216,28 @@ BEATS = [
     # 0 이 탑에서 죽으면, 레벨 1로 돌아간다 (광장에서 올려다본 끝없는 탑, 작은 시우 뒷모습)
     B(PLAZA, {"su": [0.0, 6.0, 180], "t0": [-8.0, 2.0, 160], "t1": [9.0, 3.0, 200]}, look="tw_plaza",
       do=[fc("su", "determined"), dict(who="su", do="look", nod=-20, at="w1")],
-      props=[P("door_plaza", DOOR[0], DOOR[1], 0, name="door"), panel("lv_1", 0.0, 6.0, 6.6, name="lv", show="w3")],
-      shots=[sh(0, "su", "wide", "chest", 180, el=-18, fov=70, move="push", amount=0.12, **W)],
+      props=[panel("lv_1", 0.0, 6.0, 6.6, name="lv", show="w3")],
+      shots=[sh(0, "su", "wide", "chest", 0, el=-18, fov=70, move="push", amount=0.12, **W)],
       sfx=[["tw_wind_top", 0.0, 0.4], ["tw_levelup", "w3", 0.35]]),
     # 1 그리고 나는, 999번 죽었다 (1층에서 쓰러지는 시우, 사망 999)
     B(HALL, {"su": [0.0, 2.0, 0]}, look="tw_dungeon",
       do=[fc("su", "shock"), dict(who="su", do="fall_back", at="w1"), fc("su", "pain", "w1")],
-      props=[P("spear_trap", TRAP[0], TRAP[1] + 4.0, 0, name="spear", show="w1-0.2"),
+      props=[P("spear_trap_rise", TRAP[0], TRAP[1] + 4.0, 0, name="spear", show="w1-0.2", delay="w1-0.25"),
              panel("death_999", 0.0, 3.0, 4.2, name="d999", show="w2")],
       shots=[sh(0, "su", "medium", "chest", 20, el=6, fov=52), sh("w2", "su", "wide", "high", 10, el=40, fov=60, move="pull", amount=0.15)],
       sfx=[["tw_spear", "w1-0.2", 0.6], ["tw_death", "w1", 0.6], ["tw_counter_tick", "w2", 0.5]]),
     # 2 나는 시우. 레벨 1. 이 탑에서 제일 유명한 바보다 (손가락질하며 웃는 사람들)
-    B(PLAZA, {"su": [1.5, 6.0, 0], "t0": [-3.0, 2.0, 40], "t1": [5.0, 2.4, 320], "t2": [-1.0, 0.0, 10]}, look="tw_plaza",
+    B(PLAZA, {"su": [1.5, 6.0, 0], "t0": [-3.0, 3.0, 40], "t1": [5.0, 3.4, 320], "t2": [-1.0, 1.0, 10]}, look="tw_plaza",
       do=[fc("su", "smile"), pose("su", HEAD_TAP, "w3"), fc("t0", "laugh"), pose("t0", POINT, "w4"), fc("t1", "laugh"),
           pose("t1", LAUGH, "w5"), fc("t2", "smug")],
-      props=[panel("lv_1", 1.5, 6.0, 6.0, name="lv", show="w1")],
-      shots=[sh(0, "su", "close", "chest", 0, el=2, fov=44), sh("w4", ["su", "t0", "t1"], "medium", "chest", 160, el=6, fov=58, **W)],
+      props=[panel("lv_1", 1.5, 5.6, 6.6, name="lv", show="w1")],
+      shots=[sh(0, "su", "close", "chest", 0, el=2, fov=44, **W), sh("w4", ["su", "t0", "t1"], "medium", "chest", 10, el=6, fov=58, **W)],
       sfx=[["tw_levelup", "w1", 0.3]]),
     # 3 다들 한 번 죽으면 탑을 떠났다. 모은 레벨이 전부 사라지니까 (탑에서 나와 떠나는 모험가들)
-    B(PLAZA, {"t3": [-2.0, -9.0, 0], "t4": [1.5, -10.0, 0], "t5": [4.0, -9.4, 0]}, look="tw_plaza",
+    B(PLAZA, {"t3": [-2.0, -9.0, 0], "t4": [1.5, -10.0, 0], "t5": [4.0, -9.4, 0]}, look="tw_plaza+gate_open",
       do=[walk("t3", -3.0, 6.0, 0), walk("t4", 1.0, 7.0, 0.3), walk("t5", 5.0, 6.5, 0.5), fc("t3", "calm_sad"), fc("t4", "teary"),
           fc("t5", "calm_sad"), pose("t4", SAD, "w3", keep=True)],
-      props=[P("door_plaza", DOOR[0], DOOR[1], 0, name="door"), P("notice_board", 9.0, -4.0, 0, name="board", yaw=330)],
+      props=[P("notice_board", 9.0, -4.0, 0, name="board", yaw=330)],
       shots=[sh(0, ["t3", "t4", "t5"], "wide", "chest", 0, el=8, fov=60, follow=True)],
       sfx=[]),
     # 4 레온: 또 왔냐, 레벨 1? 오늘은 몇 층에서 죽을래?
@@ -246,10 +246,10 @@ BEATS = [
       props=[panel("lv_87", -3.0, 2.0, 6.8, name="lv", show=0.2)],
       shots=[sh(0, "le", "medium", "chest", 15, el=-6, fov=50, move="push", amount=0.15), sh("w5", ["le", "g0", "g1"], "medium", "chest", 30, el=4, fov=58)]),
     # 5 길드장 레온의 비웃음을 들으며, 나는 오늘도 탑 문을 열었다
-    B(PLAZA, {"su": [0.0, 4.0, 180], "le": [-5.0, 3.0, 120]}, look="tw_plaza",
+    B(PLAZA, {"su": [0.0, 4.0, 180], "le": [-5.0, 3.0, 120]}, look="tw_plaza+gate_open",
       do=[walk("su", 0.0, -10.5, 0.2), fc("su", "determined"), fc("le", "laugh"), pose("le", LAUGH, "w1")],
-      props=[P("door_plaza", DOOR[0], DOOR[1], 0, name="door")],
-      shots=[sh(0, "su", "wide", "chest", 180, el=10, fov=62, follow=True, **W)],
+      props=[],
+      shots=[sh(0, "su", "wide", "chest", 0, el=10, fov=62, follow=True, **W)],
       sfx=[["tw_door_rumble", "w6", 0.4]]),
     # 6 아무도 몰랐다. 레벨은 사라져도, 기억은 남는다는 걸
     B(HALL, {"su": [0.0, 4.0, 0]}, look="tw_dungeon",
@@ -261,23 +261,23 @@ BEATS = [
     # 7 1층 세 번째 돌을 밟으면 창이 솟는다. 12번 찔리고 외웠다 (함정 돌을 훌쩍 넘음)
     B(HALL, {"su": [0.0, 5.0, 180]}, look="tw_dungeon",
       do=[walk("su", 0.0, 0.2, 0), dict(who="su", do="jump", dy=-4.6, height=1.4, at="w2"), fc("su", "determined"), fc("su", "smug", "w6")],
-      props=[panel("floor_1", -3.4, -6.0, 6.0, name="fl"), P("spear_trap", TRAP[0], TRAP[1], 0, name="spear", show="w3+0.2")],
-      shots=[sh(0, "su", "wide", "chest", 90, el=12, fov=58, **W)],
+      props=[panel("floor_1", -3.4, -6.0, 6.0, name="fl"), P("spear_trap_rise", TRAP[0], TRAP[1], 0, name="spear", show="w3+0.2", delay="w3+0.15")],
+      shots=[sh(0, "su", "wide", "chest", 30, el=12, fov=60, follow=True, **W)],
       sfx=[["tw_spear", "w3+0.2", 0.55]]),
     # 8 7층 슬라임은 꼭 오른쪽으로만 뛴다. 그건 30번 (슬라임이 오른쪽으로, 시우는 왼쪽으로)
     B(HALL, {"su": [0.0, 4.0, 180]}, look="tw_moss",
       do=[walk("su", -2.6, -6.0, 0.4), pose("su", DODGE, "w2"), fc("su", "smug")],
       props=[panel("floor_7", 3.4, -8.0, 6.0, name="fl"),
              fly("slime", "slime", [(0.0, 0.0, -4.0, 0.0), ("w2", 2.0, -4.0, 1.2), ("w2+0.4", 3.6, -4.0, 0.0), ("w4", 5.2, -4.0, 1.0), ("w4+0.4", 6.6, -4.0, 0.0)])],
-      shots=[sh(0, "su", "wide", "chest", 30, el=14, fov=60, **W)],
+      shots=[sh(0, ["su", "prop:slime"], "wide", "chest", 20, el=14, fov=62, **W)],
       sfx=[["tw_slime_hop", "w2", 0.5], ["tw_slime_hop", "w4", 0.5]]),
     # 9 그렇게 999번, 나는 탑 전체를 머릿속에 그렸다 (빛나는 층 표시들 사이의 시우)
     B(HALL, {"su": [0.0, 2.0, 0]}, look="tw_dungeon",
       do=[fc("su", "determined"), pose("su", HEAD_TAP, 0.2, keep=True)],
-      props=[panel("floor_1", -3.0, 0.0, 6.4, name="f1", show="w1"), panel("floor_7", 3.0, 0.0, 6.8, name="f7", show="w2"),
-             panel("floor_50", -2.6, -1.0, 8.6, name="f50", show="w3"), panel("floor_100", 2.6, -1.0, 9.0, name="f100", show="w4"),
-             panel("death_999", 0.0, 2.6, 4.4, name="d999")],
-      shots=[sh(0, "su", "medium", "chest", 0, el=-8, fov=56, move="pull", amount=0.25)],
+      props=[panel("floor_1", -3.4, -1.0, 7.6, name="f1", show="w1"), panel("floor_7", 3.4, -1.0, 7.9, name="f7", show="w2"),
+             panel("floor_50", -2.8, -2.0, 9.8, name="f50", show="w3"), panel("floor_100", 2.8, -2.0, 10.2, name="f100", show="w4"),
+             panel("death_999", 0.0, 1.6, 6.4, name="d999", scale=0.6)],
+      shots=[sh(0, "su", "wide", "chest", 0, el=-6, fov=62, move="pull", amount=0.2, **W)],
       sfx=[["tw_counter_tick", "w1", 0.4], ["tw_counter_tick", "w2", 0.4], ["tw_counter_tick", "w3", 0.4], ["tw_levelup", "w4", 0.3]]),
     # 10 그날, 50층에서 비명이 터졌다 (보스 홀 전경, 골렘 울음)
     B(BOSS, {"le": [-3.0, 5.0, 0], "mi": [0.0, 6.6, 0], "bo": [3.0, 5.0, 0], "g0": [-6.0, 7.0, 10], "g1": [6.0, 7.0, 350]}, look="tw_boss",
@@ -294,8 +294,8 @@ BEATS = [
     # 12 레온: 공격이 안 먹혀! 레벨 87인데 왜!
     B(BOSS, {"le": [-2.0, 2.0, 190]}, look="tw_boss",
       do=[hold("le", "sword_leon", 0), pose("le", SLASH, 0.1), fc("le", "grit"), pose("le", SLASH2, "w2"), fc("le", "shock", "w3")],
-      props=[P("golem_steel", GOLEM[0], GOLEM[1], 0, name="golem"), panel("lv_87", -2.0, 2.0, 6.8, name="lv")],
-      shots=[sh(0, "le", "medium", "chest", -30, el=4, fov=52, move="push", amount=0.15)],
+      props=[P("golem_steel", GOLEM[0], GOLEM[1], 0, name="golem"), panel("lv_87", -2.0, 2.0, 6.8, name="lv", yaw=180)],
+      shots=[sh(0, "le", "medium", "chest", -50, el=6, fov=56, move="push", amount=0.12)],
       sfx=[["tw_sword_hit", 0.25, 0.6], ["tw_sword_hit", "w2+0.1", 0.6]]),
     # 13 그 문을 박차고 들어간 건, 레벨 1의 나였다
     B(BOSS, {"su": [0.0, 16.0, 180]}, look="tw_boss",
@@ -318,14 +318,14 @@ BEATS = [
     B(BOSS, {"su": [-1.6, 12.6, 180], "le": [-9.0, 2.6, 300]}, look="tw_boss",
       do=[fc("su", "determined"), fc("le", "shock", "w2")],
       props=[P("golem_steel", GOLEM[0], GOLEM[1], 0, name="golem")] +
-            [P("fire_pillar", x, y, 0, name="fire%d" % k, show="w2+%.1f" % (0.12 * k)) for k, (x, y) in enumerate(FIRE)],
-      shots=[sh(0, "prop:golem", 1.6, "high", 0, el=30, fov=70, move="pull", amount=0.12, **W)],
+            [mk("hall", 0.0, 2.0, 0.0, 26, 8)] + [P("fire_pillar_rise", x, y, 0, name="fire%d" % k, show="w2+%.2f" % (0.12 * k), delay="w2+%.2f" % (0.12 * k - 0.05)) for k, (x, y) in enumerate(FIRE)],
+      shots=[sh(0, "prop:hall", 1.0, "high", 0, el=34, fov=70, move="pull", amount=0.1, **W)],
       sfx=[["tw_fire_burst", "w2", 0.7], ["tw_fire_burst", "w2+0.3", 0.5]]),
     # 17 레온: 너... 어떻게 알았어?
-    B(BOSS, {"le": [-9.0, 2.6, 330]}, look="tw_boss",
+    B(BOSS, {"le": [-8.6, 4.4, 330]}, look="tw_boss",
       do=[fc("le", "awe"), hold("le", "sword_leon", 0)],
       props=[P("fire_pillar", FIRE[1][0], FIRE[1][1], 0, name="fire1")],
-      shots=[sh(0, "le", "close", "chest", 10, el=2, fov=44, move="push", amount=0.15)]),
+      shots=[sh(0, "le", "close", "chest", 10, el=2, fov=44, move="push", amount=0.15, **W)]),
     # 18 시우: 여기서만, 마흔 번 죽어 봤거든요
     B(BOSS, {"su": [-1.6, 12.6, 160]}, look="tw_boss",
       do=[fc("su", "smile"), pose("su", SHRUG, "w2")],
@@ -344,7 +344,7 @@ BEATS = [
       do=[hold("le", "sword_leon", 0), dict(who="le", do="jump", dx=5.0, dy=1.0, height=2.6, at=0.1), pose("le", SLASH, "w1"), fc("le", "scream")],
       props=[P("golem_steel_punch", GOLEM[0], GOLEM[1], 0, name="golem", hide="w4"), P("golem_broken", GOLEM[0], GOLEM[1], 0, name="broken", show="w4")],
       fx=[spark("w2", 0.0, -8.0, 6.0, n=8, area=1.6)],
-      shots=[sh(0, "le", "wide", "chest", 220, el=6, fov=62, **W), sh("w4", "prop:golem", 1.4, "chest", 0, el=8, fov=66, **W)],
+      shots=[sh(0, "le", "wide", "chest", 220, el=6, fov=62, **W), sh("w4", ["le", "prop:broken"], "wide", "high", 30, el=22, fov=66, **W)],
       sfx=[["tw_sword_hit", "w1+0.1", 0.6], ["tw_stone_crack", "w2", 0.7], ["tw_crumble", "w4", 0.7]]),
     # 22 그날 처음으로, 아무도 나를 비웃지 않았다
     B(BOSS, {"su": [0.0, 4.0, 0], "le": [-2.6, 2.0, 50], "mi": [2.6, 2.2, 310], "bo": [-4.6, 4.6, 70], "g0": [4.6, 4.8, 290], "g1": [0.0, 1.0, 10]},
@@ -360,7 +360,6 @@ BEATS = [
     B(HALL, {"su": [0.0, 8.0, 180], "le": [-1.8, 9.6, 180], "mi": [1.8, 10.0, 180], "bo": [0.0, 11.4, 180]}, look="tw_dungeon",
       do=[walk("su", 0.0, -20.0, 0), walk("le", -1.8, -18.4, 0.15), walk("mi", 1.8, -18.0, 0.25), walk("bo", 0.0, -16.6, 0.35),
           dict(who="su", do="point", xy=[0.0, -26.0], at="w4"), fc("su", "smile"), fc("le", "smile"), fc("mi", "smile")],
-      props=[panel("floor_50", -3.6, -10.0, 6.0, name="fl", hide="w5"), panel("floor_100", -3.6, -10.0, 6.0, name="fl2", show="w5")],
       shots=[sh(0, ["su", "le", "mi"], "wide", "chest", 0, el=10, fov=60, follow=True)],
       sfx=[["tw_counter_tick", "w5", 0.4]]),
     # 25 그리고 마침내, 100층 꼭대기 문 앞에 섰다 (구름 위 테라스, 거대한 돌문)
@@ -374,13 +373,13 @@ BEATS = [
     # 26 문에는 이렇게 새겨져 있었다. '천 번 죽은 자만, 이 문을 연다.'
     B(TOP, {"su": [0.0, 6.0, 180]}, look="tw_top",
       props=[P("door_top", DOOR[0], DOOR[1], 0, name="door"), mk("text", DOOR[0], DOOR[1] + 0.6, 11.0, 10, 4)],
-      shots=[sh(0, "prop:text", 0.7, "chest", 0, el=-6, fov=48, move="push", amount=0.15, **W)],
+      shots=[sh(0, "prop:door", 0.6, "chest", 0, el=2, fov=60, move="push", amount=0.06, **W)],
       sfx=[["tw_sting", "w3", 0.35]]),
     # 27 999. 딱 한 번이 모자랐다
     B(TOP, {"su": [0.0, 6.0, 0]}, look="tw_top",
       do=[fc("su", "calm_sad"), pose("su", SAD, "w1", keep=True)],
-      props=[panel("death_999", 0.0, 6.0, 6.2, name="d999")],
-      shots=[sh(0, "su", "close", "chest", 10, el=4, fov=44, move="push", amount=0.15)],
+      props=[panel("death_999", 0.0, 5.0, 7.4, name="d999", scale=0.7)],
+      shots=[sh(0, "su", "medium", "chest", 0, el=-4, fov=50, move="push", amount=0.12, **W)],
       sfx=[["tw_counter_tick", 0.1, 0.45]]),
     # 28 그때, 문을 지키던 수정 기사가 눈을 떴다. 탑의 주인이었다
     B(TOP, {"su": [0.0, 6.0, 180], "le": [-2.4, 7.4, 180]}, look="tw_top",
@@ -397,7 +396,7 @@ BEATS = [
       sfx=[["tw_crystal_hum", 0.0, 0.45]]),
     # 30 주인의 몸속에서, 수천 개의 레벨 숫자가 빛나고 있었다
     B(TOP, {}, look="tw_top",
-      props=[P("crystal_knight", KNIGHT[0], KNIGHT[1], 0, name="knight"), mk("chest", KNIGHT[0], KNIGHT[1], 9.0, 4, 4)],
+      props=[P("crystal_knight", KNIGHT[0], KNIGHT[1], 0, name="knight"), mk("chest", KNIGHT[0], KNIGHT[1], 6.5, 5, 5)],
       fx=[spark(0.4, 0.0, -7.0, 9.0, n=6, area=2.0), spark("w3", 0.0, -7.0, 8.0, n=6, area=2.2)],
       shots=[sh(0, "prop:chest", 0.6, "chest", 20, el=0, fov=44, move="push", amount=0.25, **W)],
       sfx=[["tw_crystal_hum", 0.0, 0.5]]),
@@ -414,12 +413,12 @@ BEATS = [
       props=[P("crystal_knight", KNIGHT[0], KNIGHT[1], 0, name="knight", hide="w1"),
              P("crystal_knight_reach", KNIGHT[0], KNIGHT[1], 0, name="knight2", show="w1")],
       fx=[spark("w2", 0.0, 2.0, 3.0, n=8, area=4.0)],
-      shots=[sh(0, ["le", "mi", "bo", "prop:knight"], "wide", "high", 160, el=14, fov=68, **W)],
+      shots=[sh(0, ["le", "mi", "bo", "prop:knight"], "wide", "high", 0, el=14, fov=68, **W)],
       sfx=[["tw_light_flow", "w1+0.2", 0.6], ["tw_death", "w2+0.2", 0.4]]),
     # 33 레온: 도망쳐, 시우! 너라도 살아!
-    B(TOP, {}, look="tw_top",
+    B(TOP, {"le": [-3.0, 2.0, 90]}, look="tw_top",
       do=[lie("le", -3.0, 2.0, yaw=90, at=0, f="pain"), fc("le", "scream", "w1")],
-      shots=[sh(0, "le", "close", "high", 0, el=30, fov=46)]),
+      shots=[sh(0, "le", "medium", "high", 0, el=40, fov=50, **W)]),
     # 34 시우: 아뇨. 죽는 건, 제가 제일 잘하거든요
     B(TOP, {"su": [0.0, 6.0, 180]}, look="tw_top",
       do=[fc("su", "smile"), fc("su", "determined", "w3")],
@@ -428,32 +427,32 @@ BEATS = [
     B(TOP, {"su": [0.0, 6.0, 180]}, look="tw_top",
       do=[walk("su", 0.0, -2.0, 0), fc("su", "determined"), dict(who="su", do="fall_back", at="w4"), fc("su", "sleep", "w4+0.3")],
       props=[P("crystal_knight_reach", KNIGHT[0], KNIGHT[1], 0, name="knight")],
-      shots=[sh(0, ["su", "prop:knight"], "wide", "chest", 150, el=6, fov=62, **W)],
+      shots=[sh(0, "su", "medium", "chest", 30, el=6, fov=58, follow=True, **W)],
       sfx=[["tw_death", "w4", 0.6]]),
     # 36 그 순간, 숫자가 1000으로 바뀌며 문이 열렸다
-    B(TOP, {}, look="tw_top",
+    B(TOP, {"su": [0.0, -2.0, 0]}, look="tw_top",
       do=[lie("su", 0.0, -2.0, yaw=0, at=0, f="sleep")],
       props=[P("crystal_knight", KNIGHT[0], KNIGHT[1], 0, name="knight"), panel("death_999", 0.0, -1.0, 4.0, name="d999", hide="w2"),
              panel("death_1000", 0.0, -1.0, 4.0, name="d1000", show="w2"),
-             P("door_top", DOOR[0], DOOR[1], 0, name="door", hide="w4"), P("door_top_open", DOOR[0], DOOR[1], 0, name="door2", show="w4")],
+             P("door_top", DOOR[0], DOOR[1], 0, name="door", hide="w4"), P("door_top_opening", DOOR[0], DOOR[1], 0, name="door2", show="w4", delay="w4-0.05")],
       fx=[spark("w2", 0.0, -1.0, 4.0, n=6, area=1.6)],
-      shots=[sh(0, "su", "medium", "high", 0, el=30, fov=52), sh("w3", "prop:door", 1.0, "chest", 0, el=4, fov=66, move="push", amount=0.15, **W)],
+      shots=[sh(0, "su", "medium", "high", 0, el=40, fov=56, **W), sh("w3", "prop:door", 1.0, "chest", 0, el=4, fov=66, move="push", amount=0.15, **W)],
       sfx=[["tw_counter_tick", "w2", 0.6], ["tw_sting", "w2+0.1", 0.5], ["tw_door_rumble", "w4", 0.7]]),
     # 37 나는 1층이 아니라, 문 안에서 눈을 떴다
-    B(HEART, {}, look="tw_heart",
+    B(HEART, {"su": [0.0, 7.0, 0]}, look="tw_heart",
       do=[lie("su", 0.0, 7.0, yaw=0, at=0, f="sleep"), fc("su", "awe", "w2"), dict(who="su", do="get_up", at="w3")],
-      shots=[sh(0, "su", "medium", "high", 20, el=34, fov=52)],
+      shots=[sh(0, "su", "medium", "high", 20, el=40, fov=56, **W)],
       sfx=[["tw_respawn", "w2", 0.5], ["tw_crystal_hum", 0.0, 0.3]]),
     # 38 그곳엔 탑의 심장이 뛰고 있었다. 주인의 힘이 나오는 수정이었다
     B(HEART, {"su": [0.0, 7.0, 180]}, look="tw_heart",
       do=[fc("su", "awe")],
       props=[P("heart_crystal", CORE[0], CORE[1], CORE[2], name="core")],
-      shots=[sh(0, ["su", "prop:core"], "wide", "chest", 180, el=-6, fov=64, move="push", amount=0.15, **W)],
+      shots=[sh(0, ["su", "prop:core"], "wide", "chest", 0, el=4, fov=64, move="push", amount=0.12, **W)],
       sfx=[["tw_crystal_hum", 0.0, 0.55], ["gr_heartbeat", 0.6, 0.4]]),
     # 39 탑의 주인: 안 된다! 거기서 나와라!
     B(TOP, {}, look="tw_top",
-      props=[P("crystal_knight_reach", KNIGHT[0], KNIGHT[1], 0, name="knight", yaw=180), P("door_top_open", DOOR[0], DOOR[1], 0, name="door")],
-      shots=[sh(0, "prop:knight", 0.7, "chest", 150, el=-14, fov=54, move="push", amount=0.2, **W)],
+      props=[P("crystal_knight_reach", KNIGHT[0], KNIGHT[1], 0, name="knight"), P("door_top_open", DOOR[0], DOOR[1], 0, name="door")],
+      shots=[sh(0, "prop:knight", 0.9, "chest", 20, el=-14, fov=58, move="push", amount=0.15, **W)],
       sfx=[["tw_golem_step", 0.2, 0.5]]),
     # 40 나는 수정을 향해, 레벨 1의 주먹을 날렸다
     B(HEART, {"su": [0.0, 7.0, 180]}, look="tw_heart",
@@ -465,7 +464,7 @@ BEATS = [
     B(HEART, {"su": [0.0, 0.6, 180]}, look="tw_heart",
       do=[pose("su", BLOCK, "w1", keep=True), fc("su", "awe", "w1")],
       props=[P("heart_crystal", CORE[0], CORE[1], CORE[2], name="core", hide="w1"),
-             P("heart_shatter", CORE[0], CORE[1], CORE[2], name="shatter", show="w1")] +
+             P("heart_shatter", CORE[0], CORE[1], CORE[2], name="shatter", show="w1", delay="w1-0.05")] +
             [fly("level_orb", "orb%d" % k, [("w1", 0.0, -4.0, 5.0), ("w5", (-9.0, -4.0, 4.0, 9.0, 0.0)[k], (2.0, 8.0, 9.0, 3.0, 10.0)[k], 14.0)], show="w1")
              for k in range(5)],
       fx=[spark("w1", 0.0, -4.0, 5.0, n=10, area=2.4), spark("w4", 0.0, -2.0, 8.0, n=8, area=4.0)],
@@ -484,18 +483,18 @@ BEATS = [
     B(TOP, {"le": [-3.0, 2.0, 160]}, look="tw_victory",
       do=[fc("le", "laugh", "w4")],
       props=[P("crystal_knight", KNIGHT[0], KNIGHT[1], 0, name="knight", hide="w2"),
-             fly("stone_doll", "doll", [("w2", 0.0, -8.0, 3.0), ("w3", 0.6, -5.0, 0.0), ("w4", 1.2, -2.0, 0.0)], show="w2"),
-             mk("view", 0.0, -6.0, 1.0, 8, 4)],
+             fly("stone_doll", "doll", [("w2", 0.0, -8.0, 3.0), ("w3", 0.8, -4.0, 0.0), ("w4", 1.6, -0.6, 0.0)], show="w2", scale=1.8),
+             mk("view", 1.2, -2.2, 0.5, 2.4, 1.2)],
       fx=[spark("w2", 0.0, -8.0, 6.0, n=8, area=3.0)],
-      shots=[sh(0, "prop:view", 1.0, "chest", 0, el=10, fov=60, move="push", amount=0.15, **W)],
+      shots=[sh(0, "le", "wide", "high", 40, el=30, fov=66, **W)],
       sfx=[["tw_crumble", "w2", 0.5], ["tw_slime_hop", "w3", 0.3], ["tw_slime_hop", "w4", 0.3]]),
     # 44 그리고 탑이, 문을 연 자에게 보상을 내렸다. 죽은 횟수만큼의 레벨 (Lv.1 -> Lv.1000, 영웅 망토)
     B(TOP, {"su": [0.0, 6.0, 0], "sx": [0.0, 6.0, 0]}, look="tw_victory",
       do=[fc("su", "awe"), fc("sx", "proud", "w5")] + swap("su", "sx", "w5"),
-      props=[P("door_top_open", DOOR[0], DOOR[1], 0, name="door"), panel("lv_1", 0.0, 6.0, 6.4, name="lv", hide="w6"),
-             panel("lv_1000", 0.0, 6.0, 6.4, name="lv2", show="w6")],
+      props=[P("door_top_open", DOOR[0], DOOR[1], 0, name="door"), panel("lv_1", 0.0, 5.4, 7.4, name="lv", hide="w6", scale=0.8),
+             panel("lv_1000", 0.0, 5.4, 7.4, name="lv2", show="w6", scale=0.7)],
       fx=[spark("w4", 0.0, 6.0, 3.0, n=10, area=2.0), spark("w6", 0.0, 6.0, 6.4, n=8, area=1.6)],
-      shots=[sh(0, "su", "medium", "chest", 0, el=4, fov=52, move="push", amount=0.2)],
+      shots=[sh(0, "su", "medium", "chest", 0, el=-4, fov=56, move="push", amount=0.15, **W)],
       sfx=[["tw_light_flow", "w3", 0.5], ["tw_levelup", "w6", 0.7], ["tw_counter_tick", "w6+0.1", 0.4]]),
     # 45 미아: 레벨 1000?! 천 번 죽은 값이야?
     B(TOP, {"mi": [3.0, 2.4, 300], "bo": [5.4, 1.0, 300]}, look="tw_victory",
@@ -507,14 +506,14 @@ BEATS = [
       look="tw_victory",
       do=[fc("sx", "smile"), fc("le", "proud"), fc("mi", "smile"), fc("bo", "laugh")] +
          [fc("t%d" % k, "laugh") for k in range(6)] + [pose("t%d" % k, CHEER, "w%d" % (1 + k % 3)) for k in range(6)],
-      props=[P("door_plaza", DOOR[0], DOOR[1], 0, name="door"), P("banner_guild", -9.0, -6.0, 0, name="banner")],
+      props=[P("banner_guild", -9.0, -6.0, 0, name="banner")],
       shots=[sh(0, ["sx", "le", "mi"], "wide", "chest", 0, el=8, fov=62, move="push", amount=0.12)],
       sfx=[["tw_levelup", "w4", 0.4]]),
     # 47 그러니까 죽어도 괜찮다. 포기만 하지 않는다면 (시우와 끝없는 탑)
     B(PLAZA, {"sx": [0.0, 4.0, 0]}, look="tw_victory",
       do=[fc("sx", "smile"), dict(who="sx", do="turn", yaw=180, at="w3"), dict(who="sx", do="look", nod=-20, at="w4")],
-      props=[P("door_plaza", DOOR[0], DOOR[1], 0, name="door"), panel("lv_1000", 0.0, 4.0, 6.4, name="lv")],
-      shots=[sh(0, "sx", "close", "chest", 0, el=2, fov=44), sh("w3", "sx", "wide", "chest", 180, el=-16, fov=70, move="pull", amount=0.2, **W)],
+      props=[panel("lv_1000", 0.0, 3.6, 7.2, name="lv", scale=0.7)],
+      shots=[sh(0, "sx", "close", "chest", 0, el=2, fov=44), sh("w3", "sx", "wide", "chest", 0, el=-16, fov=70, move="pull", amount=0.2, **W)],
       sfx=[["tw_wind_top", 0.0, 0.35]]),
 ]
 assert len(BEATS) == 48, len(BEATS)

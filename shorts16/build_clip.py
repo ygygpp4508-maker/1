@@ -552,10 +552,10 @@ assert len(BEATS) == 48, len(BEATS)
 MUSIC_DIR = "/mnt/project-files/16편_고양이가_된_전설의_검사/music/"
 # 10편부터: 장면마다 곡을 바꿈 (모두 CC0). (시작 줄, 파일, 곡 안 시작 초, 음량 dB)
 MUSIC = [(0, "1_정체_nostalgic_haunting.wav", 0.0, 0.0),
-         (5, "2_대장간_folk_guitar.wav", 0.0, -1.0),
-         (11, "3_습격_tension_cinematic.wav", 0.0, 0.0),
-         (21, "4_반격_brisk_orchestra.wav", 0.0, 0.0),
-         (34, "5_각성_epic_choir.wav", 0.0, 0.0),
+         (5, "2_대장간_solo_guitar.wav", 15.0, -1.0),
+         (11, "3_습격_suspense_build.wav", 0.0, 0.0),
+         (21, "4_반격_urgent_strings_brass.wav", 0.0, 0.0),
+         (34, "5_각성_epic_brass.wav", 0.0, 0.0),
          (41, "6_엔딩_uplifting_piano_harp.wav", 0.0, 0.0)]
 
 

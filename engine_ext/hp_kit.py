@@ -55,6 +55,20 @@ S.LOOKS["hp_class_eve"] = dict(      # 회상: 해 질 녘 주황빛, 텅 빈 �
     ambient=dict(color="#b098b0", strength=0.6), fill="#ffb878", fill_e=0.45, lamps_off=True,
     sky=[(-0.3, "#ffd8a0"), (0.0, "#ffc080"), (0.05, "#f8905e"), (0.16, "#e06a6e"), (0.4, "#8a5a98"), (1.0, "#302a62")],
     clouds=[(0.5, "#f09080"), (0.75, "#ffd0a8")])
+S.LOOKS["hp_class_dark"] = dict(     # 기말고사 위기 (같은 교실): 해 없음, 먹구름 낀 푸르스름한 교실 (붉은 빛 없음)
+    exposure=0.75, sat=0.9, contrast=0.1, lift=(0.0, 0.004, 0.014),
+    bloom=0.28, bloom_threshold=0.88, bloom_size=0.55, haze=None, dof=_DOF,
+    sun=dict(energy=0.0, elev=60.0, az=-30.0, color="#ffffff", angle=1.0, shadow=False),
+    ambient=dict(color="#3e5070", strength=0.85), fill="#9db6e0", fill_e=0.5, lamps_dim=True,
+    sky=[(0.0, "#2a3448"), (0.3, "#1a2232"), (1.0, "#0e1420")], clouds=[(0.5, "#222c3e"), (0.75, "#2e3a50")])
+S.LOOKS["hp_class_bright"] = dict(   # 막대가 깨진 뒤 (같은 교실): 창으로 금빛 햇살이 쏟아짐
+    exposure=0.24, sat=1.12, contrast=0.05, lift=(0.012, 0.008, 0.0),
+    bloom=0.5, bloom_threshold=0.84, bloom_size=0.65,
+    haze=dict(color="#f8e4b8", start=60.0, scale=200.0, max=0.7), dof=_DOF,
+    sun=dict(energy=3.6, elev=30.0, az=62.0, color="#ffd890", angle=2.5),
+    ambient=dict(color="#e8d4a8", strength=0.95), fill="#ffe0a0", fill_e=1.4,
+    sky=[(0.0, "#fff4d0"), (0.08, "#ffe4a0"), (0.3, "#f8c870"), (0.8, "#e8a850")],
+    clouds=[(0.5, "#fff0c8"), (0.75, "#fffae8")])
 S.LOOKS["hp_basement"] = dict(       # 지하 창고: 어둠 + 빨간 비상등
     exposure=0.75, sat=1.05, contrast=0.08, lift=(0.012, 0.0, 0.002),
     bloom=0.45, bloom_threshold=0.8, bloom_size=0.6, haze=None, dof=_DOF,
@@ -140,7 +154,7 @@ def plank_floor(B, x0, x1, y0, y1, mats, rng, w=2.0, z_top=0.0, lmin=6.0, lmax=1
             y += L
 
 
-def desk(B, x, y, dm, top=2.3, chair_dy=1.4, chair=True, w=2.4, d=1.6):
+def desk(B, x, y, dm, top=2.6, chair_dy=1.4, chair=True, w=2.6, d=1.6):
     """학생 책상 (윗면 top, 크기 w x d) + 의자 (책상 +y 쪽 chair_dy, 학생은 -y 를 봄)."""
     wood, metal, seat, bx = dm["wood"], dm["metal"], dm["seat"], dm["box"]
     B.box((x, y, top - 0.08), (w, d, 0.16), wood)                                  # 상판 (top-0.16 .. top)
@@ -154,7 +168,7 @@ def desk(B, x, y, dm, top=2.3, chair_dy=1.4, chair=True, w=2.4, d=1.6):
     if not chair:
         return
     cy = y + chair_dy
-    sz = 1.55                                                                      # 앉는 면 높이 (SEATS 와 같음)
+    sz = 1.0                                                                       # 앉는 면 높이 (SEATS 와 같음, 다리가 책상 판 아래로 들어감)
     B.box((x, cy, sz - 0.065), (1.3, 1.2, 0.13), seat)                             # 의자 앉는 판
     for sx in (-1, 1):
         for sy in (-1, 1):

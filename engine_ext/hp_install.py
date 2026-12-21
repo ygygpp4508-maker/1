@@ -36,8 +36,8 @@ except Exception as _e:
 """)
 CL_X, CL_Y = (-6.0, -2.0, 2.0, 6.0), (-5.0, -1.0, 3.0, 7.0)
 HL_X, HL_Y = (-9.0, -3.0, 3.0, 9.0), (-8.0, -3.0, 2.0, 7.0, 12.0)
-cl = {"c%d_%d" % (i, j): (x, round(y + 1.4, 2), 180.0, 1.55) for i, x in enumerate(CL_X) for j, y in enumerate(CL_Y)}
-hl = {"h%d_%d" % (i, j): (x, round(y + 1.4, 2), 180.0, 1.55) for i, x in enumerate(HL_X) for j, y in enumerate(HL_Y)}
+cl = {"c%d_%d" % (i, j): (x, round(y + 1.4, 2), 180.0, 1.0) for i, x in enumerate(CL_X) for j, y in enumerate(CL_Y)}
+hl = {"h%d_%d" % (i, j): (x, round(y + 1.4, 2), 180.0, 1.0) for i, x in enumerate(HL_X) for j, y in enumerate(HL_Y)}
 append_once(os.path.join(eng, "bounce", "core", "propinfo.py"), "# hp seats", "# hp seats (20편)\n"
             "SEATS[\"hp_classroom\"] = %r\nSEATS[\"hp_hall\"] = %r\n" % (cl, hl))
 print("hp installed ->", eng)

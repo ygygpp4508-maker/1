@@ -160,7 +160,7 @@ def build(rng, lk):
     C = K.Batch("hp_cl_ceil")
     C.box((0.0, 0.0, CEIL + 0.4), (W * 2 + 1.6, W * 2 + 1.6, 0.8), H.M("hp_cl_ceilm", "#f2eee6", 0.9))
     on = lk["name"] == "hp_class_noon"
-    panel = H.glow("#fff8ea", 3.0 if on else 1.6) if not lk.get("lamps_off") else H.M("hp_cl_lamp_off", "#e8e6e0", 0.5)
+    panel = H.glow("#fff8ea", 3.0 if on else (0.7 if lk.get("lamps_dim") else 1.6)) if not lk.get("lamps_off") else H.M("hp_cl_lamp_off", "#e8e6e0", 0.5)
     for x in (-5.0, 5.0):
         for y in (-6.5, 0.0, 6.5):
             C.box((x, y, CEIL - 0.2), (2.0, 4.4, 0.4), H.M("hp_cl_lamp_box", "#d8d4cc", 0.5))   # 조명 틀 (천장 속에서 시작)
@@ -183,7 +183,7 @@ def build(rng, lk):
         for y in (-5.0, -1.0, 3.0, 7.0):
             if (x, y) in ((2.0, 3.0), (-2.0, 3.0), (-2.0, -5.0)) or rng.random() < 0.4:
                 continue
-            P.box((x + rng.uniform(-0.6, 0.6), y + rng.uniform(-0.2, 0.2), 2.4), (1.1, 0.8, 0.2),
+            P.box((x + rng.uniform(-0.6, 0.6), y + rng.uniform(-0.2, 0.2), 2.7), (1.1, 0.8, 0.2),
                   H.M("hp_book%d" % (k % 4), bookc[k % 4], 0.7), yaw=rng.uniform(-15, 15))
             k += 1
     # 가방 (의자 옆 바닥, 큰 둥근 덩어리)

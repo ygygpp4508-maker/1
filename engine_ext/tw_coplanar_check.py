@@ -144,10 +144,15 @@ for nm in names:
                 ov = clip(pa, pb)
                 if len(ov) >= 3 and abs(area(ov)) > 5e-4:
                     hits += 1
-                    if len(rep) < 15:
+                    if True:
                         c = [round(sum(x[i] for x in a[3]) / len(a[3]), 2) for i in range(3)]
                         cb = [round(sum(x[i] for x in b[3]) / len(b[3]), 2) for i in range(3)]
                         rep.append((a[4], b[4], c, cb, [round(x, 2) for x in n], round(abs(area(ov)), 4)))
     print("COPLANAR", nm, "faces", len(polys), "hits", hits)
+    cnt = defaultdict(int)
     for r in rep:
+        cnt[(r[0].split(".")[0], r[1].split(".")[0], tuple(r[4]))] += 1
+    for k, v in sorted(cnt.items(), key=lambda kv: -kv[1]):
+        print("   pair", k, v)
+    for r in sorted(rep, key=lambda r: -r[5])[:int(os.environ.get("NREP", "25"))]:
         print("   ", r)

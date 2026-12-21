@@ -50,7 +50,7 @@ SP = 4.6 * HMAX
 RIGS = []
 for i, it in enumerate(items):
     name, face = it.split(":")
-    tmp = "/tmp/mc_%s" % name
+    tmp = "/tmp/mc_%s_%s" % (tag, name)          # 창마다 따로 (동시에 돌려도 서로 지우지 않게)
     shutil.rmtree(tmp, ignore_errors=True)
     shutil.copytree(os.path.join(eng, "assets", "avatars_classic", name), tmp)
     shutil.copy(os.path.join(eng, "assets", "generated", "faces", face + ".png"), os.path.join(tmp, "face.png"))

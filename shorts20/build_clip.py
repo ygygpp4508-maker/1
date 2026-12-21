@@ -431,7 +431,7 @@ BEATS = [
       do=hseated("eu") + [pose("eu", EU_UP, 0.0, keep=True), fc("eu", "worried"), fc("eu", "shock", "w8"),
           hold("da", "test_paper_zero", 0), fc("da", "smug"), pose("da", HOLD_UP, "w3", keep=True), fc("da", "determined", "w7")],
       props=HDESK_PAPERS + [bar("hp_bar_0", DA_EU[0], DA_EU[1], BZ, name="b0"), bar("dmg_9999", DA_EU[0], DA_EU[1] + 0.2, BZ + 1.2, name="d", show="w8")],
-      shots=[sh(0, ["da", "eu"], "medium", "high", 180, el=12, fov=58, **W), sh("w7", "da", "medium", "chest", -60, el=4, fov=56)],
+      shots=[sh(0, ["da", "eu"], "medium", "high", 180, el=12, fov=58, **W), sh("w7", "da", "medium", "chest", 20, el=8, fov=58)],
       sfx=[["hp_paper", "w3", 0.5], ["hp_hit", "w8", 0.6]]),
     # 25 -9999. 그런데 내 막대는, 꿈쩍도 하지 않았다
     B(HALL, {"da": [DA_EU[0], DA_EU[1], DA_EU[2]]}, look="hp_hall_dark",
@@ -439,7 +439,7 @@ BEATS = [
       props=HDESK_PAPERS + [bar("hp_bar_0", DA_EU[0], DA_EU[1], BZ, name="b0"), bar("dmg_9999", DA_EU[0], DA_EU[1] + 0.2, BZ + 1.2, name="d", hide="w5"),
              bar("dmg_zero", DA_EU[0], DA_EU[1] + 0.2, BZ + 1.2, name="z", show="w5")],
       fx=[spark("w5", DA_EU[0], DA_EU[1], BZ, n=6, area=1.4)],
-      shots=[sh(0, "da", "medium", "chest", -60, el=4, fov=58, move="push", amount=0.1)],
+      shots=[sh(0, "da", "medium", "chest", 20, el=8, fov=58, move="push", amount=0.1)],
       sfx=[["hp_nodamage", "w5", 0.6]]),
     # 26 은결: 어떻게... 왜 안 쓰러져?
     B(HALL, dict({"da": [DA_EU[0], DA_EU[1], DA_EU[2]]}, **hplace("eu")), look="hp_hall_dark",
@@ -484,7 +484,7 @@ BEATS = [
       do=hseated(*HKIDS_NO_DA) + [pose(k, SLUMP_TURN, -1.0, keep=True) for k in ("so", "k1")] + [pose(k, SLUMP, -1.0, keep=True) for k in ("k0", "k3", "eu")] +
          [fc("so", "teary"), fc("k1", "fear"), fc("k0", "sleep"), fc("k3", "sleep"), fc("eu", "teary")],
       props=HDESK_PAPERS + [bar("hp_bar_0", HS[k][1], HS[k][2], BZS - 0.6, name="z%s" % k) for k in ("so", "k1")],
-      shots=[sh(0, "so", "medium", "chest", 60, el=-4, fov=50), sh("w2", "k1", "medium", "chest", 60, el=-4, fov=50)]),
+      shots=[sh(0, "k1", "medium", "chest", 60, el=-4, fov=50, move="push", amount=0.12)]),
     # 33 다온: 다들 막대 보지 마! 그건 그냥 숫자야!
     B(HALL, dict({"da": [DA_EU[0], DA_EU[1], DA_EU[2]]}, **hplace(*HKIDS_NO_DA)), look="hp_hall_dark",
       do=hseated(*HKIDS_NO_DA) + [pose(k, SLUMP, -1.0, keep=True) for k in SLUMPED + ["eu"]] + [fc(k, "sleep") for k in SLUMPED] +

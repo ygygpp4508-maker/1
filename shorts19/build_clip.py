@@ -520,7 +520,8 @@ assert len(BEATS) == 48, len(BEATS)
 
 # ------------------------------------------------------------------ 음악·목소리
 MUSIC_DIR = "/mnt/project-files/19편_999번_죽은_소년/music/"
-MUSIC = [(0, "2_기억_mysterious_harp.wav", 0.0, 0.0),   # 첫 곡(8bit) 잡음 소리로 뺌
+MUSIC = [(0, "1_시작_8bit_adventure.wav", 0.0, 0.0),
+         (6, "2_기억_mysterious_harp.wav", 0.0, 0.0),
          (10, "3_보스전_epic_heroism.wav", 0.0, 0.0),
          (23, "4_오르는길_inspirational.wav", 0.0, 0.0),
          (28, "5_탑의주인_dark_orchestral.wav", 0.0, 0.0),

@@ -876,8 +876,8 @@ def _top_leaf(kk, side):
     al = "RIGHT" if side > 0 else "LEFT"
     # +x 가 화면 왼쪽이라 글씨 정렬: 왼쪽 짝은 문 틈 쪽(작은 x)으로 붙이고 오른쪽 짝도 틈 쪽으로
     tx = -side * 5.6
-    _txt(kk, a, (tx, 0.86 + 0.06 + 0.04, 11.9), 1.5, GOLD_HI, emit=4.0, extrude=0.04, align=al)
-    _txt(kk, b, (tx, 0.86 + 0.06 + 0.04, 10.1), 1.5, GOLD_HI, emit=4.0, extrude=0.04, align=al)
+    _txt(kk, a, (tx, 0.86 + 0.06 + 0.04, 11.9), 1.35, GOLD_HI, emit=4.0, extrude=0.04, align=al)
+    _txt(kk, b, (tx, 0.86 + 0.06 + 0.04, 10.1), 1.35, GOLD_HI, emit=4.0, extrude=0.04, align=al)
 
 
 def _door_top(k, ang):

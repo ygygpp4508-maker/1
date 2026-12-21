@@ -352,7 +352,7 @@ BEATS = [
     # 13 그리고 기말고사 날, 일이 터졌다 (강당 시험장 전경)
     B(HALL, hplace(*HKIDS), look="hp_class",
       do=hseated(*HKIDS) + [fc(k, "worried") for k in HKIDS] + [fc("da", "neutral")],
-      props=HDESK_PAPERS + [P("chalk_final", 0.0, -11.7, 4.2, name="banner"), P("exam_clock", 7.6, -11.7, 8.6, name="clock")],
+      props=HDESK_PAPERS + [P("chalk_final", 0.0, -11.7, 4.2, name="banner"), P("exam_clock", -8.4, -11.7, 9.0, name="clock")],
       shots=[sh(0, "prop:room", 1.0, "high", 180, el=26, fov=72, move="push", amount=0.12, **W)],
       frames=[dict(name="room", pos=[0.0, 0.0, 0.0], size=[20.0, 20.0, 7.0])],
       sfx=[["hp_bell", 0.0, 0.4], ["hp_sting", "w3", 0.4]]),
@@ -368,7 +368,7 @@ BEATS = [
     # 15 선생님: 다들 침착해! 체력이 0이 되면, 낙제반으로 떨어진다!
     B(HALL, dict({"te": [-3.8, -9.2, 10]}, **hplace(*HKIDS)), look="hp_class",
       do=hseated(*HKIDS) + [fc("te", "scream"), pose("te", STOP, 0.1), fc("te", "grit", "w3")] + [fc(k, "fear") for k in HKIDS],
-      props=HDESK_PAPERS + [P("exam_clock", 7.6, -11.7, 8.6, name="clock")],
+      props=HDESK_PAPERS + [P("exam_clock", -8.4, -11.7, 9.0, name="clock")],
       shots=[sh(0, "te", "medium", "chest", 40, el=6, fov=50), sh("w3", ["te", "k0", "eu"], "wide", "chest", 0, el=10, fov=66)],
       sfx=[["hp_tick", 0.0, 0.25]]),
     # 16 문제를 넘길 때마다, 아이들의 체력이 뭉텅뭉텅 사라졌다

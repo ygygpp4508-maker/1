@@ -120,6 +120,25 @@ class Hair:
         self.N += [list(map(float, x)) for x in n]
         self.U += [list(map(float, x)) for x in u]
         self.F += [[a + o, b + o, c + o] for a, b, c in f]
+        self._close(o, len(v) // 8, center, normal_fn, thick)
+
+    def _close(self, o, n, center, normal_fn, thick):
+        """가닥 양 끝 구멍을 살짝 볼록한 뚜껑으로 막음 (속이 비쳐 검은 점으로 보이던 것, 22편)."""
+        for i, j, th in ((0, 1, thick), (n - 1, n - 2, thick * 0.5)):
+            t = np.asarray(center[i], float) - np.asarray(center[j], float)
+            t /= max(1e-6, np.linalg.norm(t))
+            ring = np.array(self.V[o + i * 8:o + i * 8 + 8])
+            mid = ring.mean(0) + t * th * 0.35
+            nn = normal_fn(center[i]) * 0.8 + t * 0.35
+            m = len(self.V)
+            self.V.append(list(map(float, mid)))
+            self.N.append(list(map(float, nn / np.linalg.norm(nn))))
+            uv = np.array(self.U[o + i * 8:o + i * 8 + 8]).mean(0)
+            self.U.append(list(map(float, uv)))
+            for k in range(8):
+                p, q = o + i * 8 + k, o + i * 8 + (k + 1) % 8
+                g = np.cross(np.array(self.V[q]) - self.V[p], mid - np.array(self.V[p]))
+                self.F.append([p, q, m] if np.dot(g, t) > 0 else [q, p, m])
 
     def cap(self, off=0.035, front_line=0.32, back_low=-0.35, side_low=-0.05):
         """두피를 덮는 얇은 바탕 껍질. 머리선은 방향에 따라 부드럽게: 앞(얼굴)은 이마선, 옆은 귀 높이, 뒤는 목덜미."""

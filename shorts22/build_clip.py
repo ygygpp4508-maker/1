@@ -263,8 +263,8 @@ BEATS = [
       do=[fc("h0", "proud"), fc("h1", "smug"), fc("h2", "smile"), pose("h0", FIST, "w0"), pose("h1", FIST, "w1"), pose("h2", FIST, "w2"),
           fc("wo", "neutral"), fc("wo", "shock", "w5"), dict(who="wo", do="look", nod=-18, at="w5")],
       props=[panel("skill_fire", 6.0, -4.0, HZ, name="c0", show=0.05), panel("skill_bolt", 2.0, -4.0, HZ, name="c1", show="w1"),
-             panel("skill_ice", -2.0, -4.0, HZ, name="c2", show="w2", hide="w3"), panel("skill_clean", -6.0, -4.0, HZ, name="c3", show="w5")],
-      shots=[sh(0, ["h0", "h1", "h2"], "medium", "chest", 0, el=6, fov=60, **W), sh("w3", "wo", "medium", "chest", 0, el=-2, fov=60, move="push", amount=0.06, **W)],
+             panel("skill_ice", -2.0, -4.0, HZ, name="c2", show="w2", hide="w3"), panel("skill_clean", -6.0, -4.0, HZ - 0.45, name="c3", show="w5", scale=0.62)],
+      shots=[sh(0, ["h0", "h1", "h2"], "medium", "chest", 0, el=6, fov=60, **W), sh("w3", "wo", "medium", "chest", 0, el=-2, fov=67, move="push", amount=0.05, **W)],
       sfx=[["cl_fire", 0.05, 0.4], ["cl_bolt", "w1", 0.35], ["cl_ice", "w2", 0.4], ["cl_fail", "w5", 0.5]]),
     # 4 백도진: 청소? 푸하하, 걸레질이 스킬이라고?
     B(LOBBY, {"dj": [0.0, -3.0, 0], "h0": [-3.6, -4.6, 340], "h1": [3.6, -4.6, 20]}, look="cl_hall_day",
@@ -273,7 +273,7 @@ BEATS = [
     # 5 우리나라 1위 헌터, 백도진. S급이다
     B(LOBBY, {"dj": [0.0, -4.0, 0], "h2": [-4.0, -1.6, 220], "h3": [4.0, -1.6, 140], "h4": [-6.0, -3.6, 250], "h5": [6.0, -3.6, 110]}, look="cl_hall_day",
       do=[fc("dj", "proud"), pose("dj", ARMS_X, 0.0, keep=True)] + [fc(k, "awe") for k in ("h2", "h3", "h4", "h5")] + [pose("h4", CHEER, "w3"), pose("h5", CHEER, "w3+0.2")],
-      props=[panel("rank_s", 0.0, -4.0, HZ + 0.1, name="rank", show="w3")],
+      props=[panel("rank_s", 0.0, -4.0, HZ - 0.25, name="rank", show="w3", scale=0.7)],
       fx=[spark("w3", 0.0, -4.0, HZ + 0.1, n=6, area=2.0)],
       shots=[sh(0, "dj", "medium", "chest", 0, el=-8, fov=64, move="push", amount=0.05, **W)],
       sfx=[["cl_bolt", 0.1, 0.35], ["cl_card", "w3", 0.45]]),
@@ -482,7 +482,7 @@ BEATS = [
     # 39 우진: 스킬, 청소
     B(ST, {"wo": [0.0, -3.0, 180]}, look=NIGHT,
       do=[hold("wo", "mop", 0), dict(who="wo", do="fly", h=16.0, dur=0.3, at=-1.5), pose("wo", MOP_UP, -1.0, keep=True), fc("wo", "determined")],
-      props=[boss("ink_king_core"), mk("me", 0.0, -3.0, 16.0, 4, 7), P("light_step", 0.0, -3.0, 15.4, name="s4"), panel("skill_clean", 0.0, -3.0, 16.0 + HZ, name="card", show="w1", yaw=55)],
+      props=[boss("ink_king_core"), mk("me", 0.0, -3.0, 16.0, 4, 7), P("light_step", 0.0, -3.0, 15.4, name="s4"), panel("skill_clean", 0.0, -3.0, 15.6 + HZ, name="card", show="w1", yaw=55, scale=0.64)],
       fx=[spark("w1", 0.0, -3.0, 21.0, n=8, area=2.4)],
       shots=[sh(0, "prop:me", 1.0, "chest", 55, el=-4, fov=56, move="push", amount=0.15, **W)],
       sfx=[["cl_card", "w1", 0.55]]),
@@ -671,6 +671,8 @@ def main():
         wavs.append(x * 10 ** (g / 20))
     speech = sum(len(w) for w in wavs) / SR
     lead, tail = 0.6, 2.6
+    pin = os.path.join(os.path.dirname(os.path.abspath(__file__)), "t0.json")
+    PIN = json.load(open(pin)) if os.path.exists(pin) else None
     want = [0.3 + sum(PAUSE.get(t, 0.0) for t in LINES[i]["tag"].split()) for i in range(1, len(LINES))]
     scale = (TOTAL - speech - lead - tail) / sum(want)
     gaps = [w * scale for w in want]
@@ -680,6 +682,8 @@ def main():
     for i, (L, w) in enumerate(zip(LINES, wavs)):
         if i:
             t += gaps[i - 1]
+        if PIN:                                             # 본 렌더 시작 뒤에는 줄 시작 시각을 고정 (장면 길이가 안 바뀌게)
+            t = PIN[i]
         s = int(t * SR)
         vo[s:s + len(w)] += w[: len(vo) - s]
         d = len(w) / SR

@@ -298,8 +298,9 @@ RUBEYE = {"arms.swing": (135, 135), "arms.raise": (-34, -34), "head.nod": 10}
 CARRY_ON = {"torso.pitch": 14, "head.nod": -6}
 
 GROUP = {}
-for _r, _xs, _who in ((R1, (0.0, 3.0, -3.0), ("te", "ch", "ro")), (R2, (4.4, 1.5, -1.5, -4.4), ("m0", "m1", "m2", "m3")),
-                       (R3, (3.0, 0.0, -3.0), ("m4", "m5", "m6")), (R4, (4.4, 1.5, -1.5, -4.4), ("m7", "m8", "m9", "m10"))):
+# 옆 사람과 소매가 같은 면에서 겹치면 번갈아 깜빡이므로 4.2씩 띄운다 (팔 포함 몸 너비 4)
+for _r, _xs, _who in ((R1, (0.0, 4.2, -4.2), ("te", "ch", "ro")), (R2, (6.3, 2.1, -2.1, -6.3), ("m0", "m1", "m2", "m3")),
+                       (R3, (4.2, 0.0, -4.2), ("m4", "m5", "m6")), (R4, (6.3, 2.1, -2.1, -6.3), ("m7", "m8", "m9", "m10"))):
     GROUP.update(row(_r, _xs, _who))
 
 BEATS = [
@@ -584,7 +585,7 @@ BEATS = [
     # 39b 이번엔 선생님이, 맨 앞줄 가운데
     B(STEPS, GROUP, look="gp_steps_day", text="선생님은, 맨 앞줄 가운데.",
       do=[fc("te", "laugh")] + [fc(k, "smile") for k in ("ch", "ro", "m0", "m1", "m2", "m3", "m4", "m5", "m6", "m7", "m8", "m9", "m10")],
-      shots=[sh(0, ["te", "ch", "ro"], "wide", "chest", 0, el=8, fov=56, move="push", amount=0.08, **W)],
+      shots=[sh(0, ["te", "ch", "ro"], 0.245, "chest", 0, el=8, fov=56, move="push", amount=0.04, **W)],
       sfx=[["gp_warm", "w1", 0.4]]),
     # 40 사진사 할아버지: 자, 웃어요! 하나, 둘, 셋!
     B(STEPS, {"gr": [1.9, 11.6, 10]}, look="gp_steps_day",

@@ -412,7 +412,7 @@ BEATS = [
     B(HUB, {"ke": [0.0, 1.0, 20], "jo": [9.0, 3.4, 260]}, look=DUSK,
       do=[hold("ke", "dr_keyring", 0), fc("ke", "neutral"), fc("ke", "smug", "w4"), dict(who="ke", do="nod", at="w1"), fc("jo", "shock")],
       props=row(state="locked"),
-      shots=[sh(0, "ke", "medium", "chest", 6, el=2, fov=50, **W), sh("w3", "ke", "medium", "chest", 14, el=0, fov=52, move="push", amount=0.15, **W)],
+      shots=[sh(0, "ke", "medium", "chest", 10, el=2, fov=52, move="push", amount=0.15, **W)],
       sfx=[["dr_sting", "w4", 0.4]]),
     # 21 남은 시간은, 10분
     B(HUB, {"jo": [2.3, 8.0, 180], "yu": [-2.3, 8.0, 180]}, look=DUSK,
@@ -568,9 +568,9 @@ BEATS = [
       sfx=[["dr_sting", "w3", 0.35], ["dr_peng", "w5", 0.4]]),
     # 45 아빠: 지오야. 욕조에 왜, 펭귄이 있니?
     B(BATH, {"dh": [3.0, 1.4, 350]}, look="dr_bath",
-      do=[fc("dh", "shock"), dict(who="dh", do="turn", yaw=145, at="w2-0.3"), pose("dh", POINT, "w2", keep=True)],
+      do=[fc("dh", "shock"), dict(who="dh", do="turn", yaw=145, at="w2-0.3"), pose("dh", {"rarm.swing": 48, "rarm.raise": -4, "head.nod": 4}, "w2", keep=True)],
       props=[P("dr_peng_bath", 0.0, -2.6, 1.7, name="peng")],
-      shots=[sh(0, "dh", "medium", "chest", 6, el=2, fov=54, **W), sh("w2", ["prop:peng", "dh"], "wide", "chest", -6, el=8, fov=56, move="push", amount=0.15, **W)],
+      shots=[sh(0, "dh", "medium", "chest", 6, el=2, fov=54, **W), sh("w2", ["prop:peng", "dh"], 0.42, "chest", 16, el=8, fov=46, move="push", amount=0.15, **W)],
       sfx=[["dr_bubble", 0.0, 0.5], ["dr_peng", "w3", 0.55]]),
     # 46 보고 싶으면, 보고 싶다고 말하자. 문은 이미, 다 알고 있으니까
     B(HOME, {"jo": [0.0, 1.6, 0], "dh": [3.0, 0.4, 10], "yu": [-3.2, 0.6, 345]}, look="dr_home_eve",

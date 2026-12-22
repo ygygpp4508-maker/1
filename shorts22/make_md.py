@@ -28,7 +28,7 @@ head = """# 22편 대본: 모두가 비웃은 내 스킬은 '청소', 그런데 
 ## 배경음악 흐름
 | 줄 | 분위기 |
 |---|---|
-| 0~6 | 장난스럽고 경쾌한 |
+| 1~6 | 장난스럽고 경쾌한 |
 | 7~13 | 소박하고 따뜻한, 살짝 신비로운 |
 | 14~24 | 보스 등장, 웅장하고 긴박한 |
 | 25~32 | 얼룩의 정체, 조용히 끓어오르는 |
@@ -40,7 +40,7 @@ head = """# 22편 대본: 모두가 비웃은 내 스킬은 '청소', 그런데 
 | 번호 | 화자 | 대사(자막) |
 |---|---|---|
 """
-rows = "".join("| %d | %s | %s |\n" % (i, NAME[l["spk"]], l.get("cap", l["tts"])) for i, l in enumerate(LINES))
+rows = "".join("| %d | %s | %s |\n" % (i + 1, NAME[l["spk"]], l.get("cap", l["tts"])) for i, l in enumerate(LINES))
 d = "/mnt/project-files/22편_청소_스킬_헌터"
 os.makedirs(d + "/work", exist_ok=True)
 open(d + "/대본.md", "w").write(head + rows)

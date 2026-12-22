@@ -5,7 +5,7 @@
 set -e
 E=/home/user/eng/bounce; C=$E/clips/clean_skill
 RES=${RES:-"/mnt/project-files/22편_청소_스킬_헌터/render"}
-for i in ${SEGLIST:-$(seq 0 47)}; do
+for i in ${SEGLIST:-$(seq 0 46)}; do
   d=$C/segs/$i; rm -rf $d; mkdir -p $d/frames
   m="$RES/seg_$(printf %02d $i).mp4"
   if [ -f /tmp/main22/$i/frames/0001.png ] && [ ! -f "$m" ] && grep -q DONE$i /tmp/main22/$i.log; then

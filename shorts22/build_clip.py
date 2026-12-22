@@ -161,12 +161,8 @@ HAND_ON = {"rarm.swing": 60, "rarm.raise": -10, "head.nod": 8}
 
 
 
-def run(who, x, y, at="w0"):
-    return dict(who=who, do="run", to=[x, y], at=at)
-
-
-def run(who, x, y, at="w0"):
-    return dict(who=who, do="run", to=[x, y], at=at)
+def run(who, x, y, at="w0", **kw):
+    return dict(who=who, do="run", to=[x, y], at=at, **kw)
 
 
 def swap(a, b, at):
@@ -208,12 +204,13 @@ WRITE = {"rarm.swing": 48, "rarm.raise": -10, "larm.swing": 40, "larm.raise": -1
 LOOK_WIN = {"head.turn": 70, "head.nod": -4, "arms.swing": (40, 40), "arms.raise": (-8, -8)}
 READ_PAPER = {"rarm.swing": 70, "rarm.raise": -18, "head.nod": 20, "torso.pitch": 6}
 
-MOP_TWO = {"rarm.swing": 62, "rarm.raise": -22, "larm.swing": 58, "larm.raise": -26, "torso.pitch": 8, "head.nod": 10}      # 대걸레 두 손
-MOP_L = {"rarm.swing": 58, "rarm.raise": -40, "larm.swing": 60, "larm.raise": -6, "torso.twist": 22, "torso.pitch": 14, "head.nod": 14}
-MOP_R = {"rarm.swing": 62, "rarm.raise": 4, "larm.swing": 54, "larm.raise": -44, "torso.twist": -22, "torso.pitch": 14, "head.nod": 14}
+MOP_TWO = {"rarm.swing": 70, "rarm.raise": -22, "larm.swing": 68, "larm.raise": -26, "torso.pitch": 8, "head.nod": 10}      # 대걸레 두 손
+MOP_L = {"rarm.swing": 75, "rarm.raise": -40, "larm.swing": 74, "larm.raise": -6, "torso.twist": 22, "torso.pitch": 14, "head.nod": 14}
+MOP_R = {"rarm.swing": 75, "rarm.raise": 4, "larm.swing": 68, "larm.raise": -44, "torso.twist": -22, "torso.pitch": 14, "head.nod": 14}
 MOP_UP = {"rarm.swing": 125, "rarm.raise": -10, "larm.swing": 118, "larm.raise": -20, "torso.pitch": -8, "head.nod": -16, "lleg.swing": 18, "rleg.swing": -16}
-MOP_DN = {"rarm.swing": 55, "rarm.raise": -34, "larm.swing": 50, "larm.raise": -20, "torso.twist": 26, "torso.pitch": 14, "lleg.swing": 26, "rleg.swing": -22}
-STAND_MOP = {"rarm.swing": 50, "rarm.raise": 6, "larm.swing": 4, "head.nod": -4}
+MOP_DN = {"rarm.swing": 73, "rarm.raise": -34, "larm.swing": 66, "larm.raise": -20, "torso.twist": 26, "torso.pitch": 14, "lleg.swing": 26, "rleg.swing": -22}
+CARRY_MOP = {"rarm.swing": 150, "rarm.raise": 16, "larm.swing": 4}      # 걸레를 앞 위로 세워 들고 걷기
+STAND_MOP = {"rarm.swing": 60, "rarm.raise": 6, "larm.swing": 4, "head.nod": -4}
 CAST_ARMS = {"arms.swing": (105, 105), "arms.raise": (14, 14), "head.nod": -10, "torso.pitch": -2, "lleg.swing": 14, "rleg.swing": -12}
 
 CAST_MAP = {"wo": "cl_woojin", "dj": "cl_dojin", "dw": "cl_dojin_wash", "se": "cl_seoa", "ha": "cl_halmi",
@@ -246,14 +243,6 @@ HUNT = ["h0", "h1", "h2", "h3", "h4", "h5"]
 RING = {"h0": [-6.4, 1.0, 155], "h1": [6.4, 1.0, 205], "h2": [-8.4, 5.0, 150], "h3": [8.4, 5.0, 210], "h4": [-4.0, 5.0, 170], "h5": [4.0, 5.0, 190]}
 
 BEATS = [
-    # 0 모두가 비웃은 내 스킬은, 청소였다 (각성석 앞, 머리 위에 '청소' 카드, 웃는 사람들)
-    B(LOBBY, {"wo": [0.0, -5.0, 0], "h0": [-3.8, -2.6, 320], "h1": [3.8, -2.6, 40], "h2": [-6.0, -4.6, 300], "h3": [6.0, -4.6, 60]}, look="cl_hall_day",
-      do=[fc("wo", "shock"), fc("wo", "worried", "w3")] + [fc(k, "laugh") for k in ("h0", "h1", "h2", "h3")] +
-         [pose("h0", POINT, "w1"), pose("h1", LAUGH, 0.2), pose("h2", LAUGH, "w1"), pose("h3", POINT, "w2")],
-      props=[STONE, panel("skill_clean", 0.0, -5.0, HZ, name="card", show=0.15)],
-      fx=[spark(0.2, 0.0, -5.0, HZ, n=6, area=1.8)],
-      shots=[sh(0, "wo", "medium", "chest", 0, el=4, fov=52, move="push", amount=0.12, **W), sh("w3", ["wo", "h0", "h1"], "wide", "chest", 0, el=8, fov=60, **W)],
-      sfx=[["cl_awaken", 0.0, 0.5], ["cl_card", 0.15, 0.4], ["cl_fail", "w3", 0.45]]),
     # 1 하늘에 검은 문이 열리고, 괴물이 쏟아지는 세상
     B(ST, {"z0": [-3.0, 0.0, 350], "z1": [3.4, 1.0, 10], "h0": [0.0, 6.0, 180]}, look=DAY + "+no_gate",
       do=[fc("z0", "scream"), fc("z1", "fear"), run("z0", -7.0, 13.0, "w1"), run("z1", 7.0, 13.0, "w1+0.1"), fc("h0", "determined"), pose("h0", READY, 0.2, keep=True)],
@@ -417,10 +406,10 @@ BEATS = [
       shots=[sh(0, ["h0", "h1"], "wide", "chest", 0, el=-15, fov=86, **W)],
       sfx=[["cl_fire", "w1", 0.5], ["cl_boss_grow", "w3", 0.6]]),
     # 27 나는 대걸레 하나를 들고, 보스 앞으로 걸어갔다
-    B(ST, {"wo": [0.0, 14.0, 180]}, look=NIGHT,
-      do=[hold("wo", "mop", 0), walk("wo", 0.0, 6.0, 0.0), fc("wo", "determined")],
+    B(ST, {"wo": [0.0, 19.0, 180]}, look=NIGHT,
+      do=[hold("wo", "mop", 0), dict(walk("wo", 0.0, 6.0, 0.0), rarm=CARRY_MOP["rarm.swing"]), pose("wo", CARRY_MOP, 3.0, keep=True), fc("wo", "determined")],
       props=[tear(), boss()],
-      shots=[sh(0, "wo", "wide", "chest", 0, el=-14, fov=80, follow=True, **W)],
+      shots=[sh(0, "wo", "wide", "chest", -20, el=-14, fov=80, follow=True, **W)],
       sfx=[["cl_boss_roar", "w3", 0.4]]),
     # 28 백도진: 미쳤어? 대걸레로 뭘 하겠다고!
     B(ST, {"dj": [3.0, 8.0, 100], "se": [5.4, 9.0, 110]}, look=NIGHT,
@@ -451,7 +440,7 @@ BEATS = [
       sfx=[["cl_sting", 0.0, 0.35]]),
     # 33 팔을 닦으면 팔이, 다리를 닦으면 다리가 지워졌다
     B(ST, {"wo": [6.0, 4.0, 160]}, look=NIGHT,
-      do=[hold("wo", "mop", 0), pose("wo", MOP_UP, 0.0), pose("wo", MOP_DN, "w1", keep=True), run("wo", -5.0, 2.0, "w2"), pose("wo", MOP_DN, "w4", keep=True), fc("wo", "determined")],
+      do=[hold("wo", "mop", 0), pose("wo", MOP_UP, 0.0), pose("wo", MOP_DN, "w1", keep=True), run("wo", -5.0, 2.0, "w2", rarm=100), pose("wo", MOP_DN, "w4", keep=True), fc("wo", "determined")],
       props=[mk("view", 0.0, 3.0, 0.0, 8, 6), tear(), boss("ink_king_nofist", hide="w1+0.2"), boss("ink_king_noarm", name="b2", show="w1+0.2", hide="w4+0.2"), boss("ink_king_noarm_noleg", name="b3", show="w4+0.2"),
              P("wipe_arc", 9.0, -8.0, 14.0, name="a0", show="w1", delay="w1-0.05", scale=3.2), P("wipe_arc", -5.0, -7.0, 5.0, name="a1", show="w4", delay="w4-0.05", scale=3.0)],
       fx=[spark("w1+0.2", 9.0, -8.0, 14.0, n=8, area=3.0), spark("w4+0.2", -5.0, -8.0, 5.0, n=8, area=3.0)],
@@ -484,7 +473,7 @@ BEATS = [
       sfx=[["cl_step_light1", "w1", 0.5], ["cl_step_light2", "w2", 0.5]]),
     # 38 서아의 빛을 밟고, 나는 보스의 가슴까지 뛰어올랐다
     B(ST, {"wo": [0.0, 9.0, 180]}, look=NIGHT,
-      do=[hold("wo", "mop", 0), fc("wo", "determined"), run("wo", 0.0, -3.0, 0.1), dict(who="wo", do="fly", h=5.0, dur=0.7, at=0.2), dict(who="wo", do="fly", h=10.0, dur=0.7, at="w2"),
+      do=[hold("wo", "mop", 0), fc("wo", "determined"), run("wo", 0.0, -3.0, 0.1, rarm=100), dict(who="wo", do="fly", h=5.0, dur=0.7, at=0.2), dict(who="wo", do="fly", h=10.0, dur=0.7, at="w2"),
           dict(who="wo", do="fly", h=16.0, dur=0.9, at="w4"), pose("wo", MOP_UP, "w5", keep=True)],
       props=[mk("top", 0.0, -3.0, 13.5, 9, 9), tear(), boss("ink_king_core")] +
             [P("light_step", x, y, z, name="s%d" % k, show=t) for k, (x, y, z, t) in enumerate(((0.0, 6.0, 1.6, 0.0), (0.6, 4.0, 4.4, 0.3), (-0.6, 1.6, 7.6, "w2"), (0.6, -0.8, 11.0, "w3"), (0.0, -3.0, 15.4, "w4")))],
@@ -554,12 +543,14 @@ BEATS = [
       shots=[sh(0, "wo", "close", "chest", 0, el=2, fov=44, **W), sh("w3", ["wo", "se", "ha"], "medium", "chest", 0, el=-4, fov=62, move="pull", amount=0.1, **W)],
       sfx=[["cl_core", "w5", 0.35]]),
 ]
-assert len(BEATS) == 48, len(BEATS)
+assert len(BEATS) == 47, len(BEATS)
 
 # ------------------------------------------------------------------ 음악·목소리
 MUSIC_DIR = "/mnt/project-files/22편_청소_스킬_헌터/music/"
-MUSIC = [(0, "1_비웃음.wav", 0.0, 0.0), (7, "2_청소반.wav", 0.0, 0.0), (14, "3_먹물왕.wav", 0.0, 0.0), (25, "4_얼룩.wav", 0.0, 0.0),
-         (33, "5_청소시작.wav", 0.0, 0.0), (41, "6_별.wav", 0.0, 0.0), (44, "7_엔딩.wav", 0.0, 0.0)]
+MUSIC = [(0, "1_비웃음.wav", 0.0, 0.0), (6, "2_청소반.wav", 0.0, 0.0), (13, "3_먹물왕.wav", 0.0, 0.0), (24, "4_얼룩.wav", 0.0, 0.0),
+         (32, "5_청소시작.wav", 0.0, 0.0), (40, "6_별.wav", 0.0, 0.0), (43, "7_엔딩.wav", 0.0, 0.0)]
+
+
 def fx_voice(x, spk):
     """게임 시스템 음성(sys): 아주 짧은 겹침 두 번 (맑은 울림)."""
     def rate(y, r):
@@ -669,7 +660,7 @@ def main():
     os.makedirs(os.path.join(clip, "audio"), exist_ok=True)
     wavs = []
     for i, L in enumerate(LINES):
-        x, sr = sf.read(os.path.join(vdir, "line_%02d.wav" % i), dtype="float32")
+        x, sr = sf.read(os.path.join(vdir, "line_%02d.wav" % (i + 1)), dtype="float32")
         if x.ndim > 1:
             x = x.mean(1)
         if sr != SR:

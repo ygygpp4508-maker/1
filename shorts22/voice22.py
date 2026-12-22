@@ -43,12 +43,12 @@ def shape(x, sr):
 
 def main():
     model, out = sys.argv[1], sys.argv[2]
-    todo = [int(k) for k in sys.argv[3].split(",")] if len(sys.argv) > 3 else list(range(len(LINES)))
+    todo = [int(k) for k in sys.argv[3].split(",")] if len(sys.argv) > 3 else list(range(1, len(LINES) + 1))
     os.makedirs(out, exist_ok=True)
     eng = T.make_tts(model)
     rep = {}
     for i in todo:
-        ln = LINES[i]
+        ln = LINES[i - 1]          # 줄 번호는 1부터
         text = SAY.get(i, ln["tts"]).replace("!", "").replace("CCTV", "씨씨티비")
         g = sherpa_onnx.GenerationConfig()
         g.sid = T.VOICE[ln["spk"]]; g.num_steps = 24; g.extra = {"lang": "ko"}

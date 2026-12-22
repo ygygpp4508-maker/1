@@ -498,6 +498,8 @@ def build_beat(plan, i):
             continue
         a = actors[d["who"]]
         busy.add(d["who"])
+        if verb in ("sit", "lie") and isinstance(d.get("at"), (int, float)) and d["at"] < 0:
+            t = b["_t0"] - T0 + d["at"]                  # 20편 engine_ext: already seated / lying when the beat opens
         if verb == "tall":                               # hb8_verbs: grow / shrink the whole body
             if not getattr(a, "tall_keys", None):
                 a.tall_keys = [(0.0, 1.0, 0.0)]
@@ -525,6 +527,7 @@ def build_beat(plan, i):
             continue
         if verb in ("walk", "run", "scurry", "carry"):
             gait = "walk" if verb == "walk" else verb
+            a.rarm_lock = d.get("rarm")               # 손에 든 긴 물건이 바닥에 닿지 않게 오른팔 각도 고정 (22편)
             W.walk(a, t, d["to"][0], d["to"][1], scene=S, gait=gait, stop_at_end=d.get("stop", verb != "run"))
             walkers.append((t, a))
             if d.get("plow"):                        # sunk and moving: floor chunks and dust kick up along the path
@@ -858,6 +861,8 @@ def build_beat(plan, i):
                 lp["vis"] = [[0.0, sh <= 0.0]] + ([[sh, True]] if sh > 0 else [])
                 if pr.get("hide") is not None:
                     lp["vis"].append([at(pr["hide"]), False])
+            if pr.get("delay") is not None:          # 19편: keyframed prop starts at this time
+                lp["delay"] = at(pr["delay"])
             S.props.append(lp)
             continue
         # simple boxes: {"pos": [x, y, z_bottom], "size": [...], "color"}

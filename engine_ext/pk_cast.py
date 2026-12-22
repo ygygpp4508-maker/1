@@ -205,10 +205,18 @@ def coat(col, dark, gold, y0=-0.62):
         [("Torso", [(0, -0.72, 0, 2.18, 0.2, 1.4)], dark)]
 
 
-def coat_meshes(dark, gold):
+def _open_neck(a):
+    """앞이 트인 깃: 앞쪽은 몸통 속으로 내려가 숨어, 고개를 숙여도 수염을 뚫지 않음."""
+    p = np.array(DR._neck_path(0.7, 0.58, 1.0, 1.1)(a), float)
+    f = _ss(-p[2], 0.0, 0.42)                                    # 앞쪽 정도
+    return p + np.array([0.0, -0.45 * f, 0.26 * f])
+
+
+def coat_meshes(dark, gold, open_neck=False):
     """넓은 깃 + 큰 금빛 단추 4개."""
+    path = _open_neck if open_neck else DR._neck_path(0.7, 0.58, 1.0, 1.1)
     return MU.flaps(dark, z=-0.74, x0=0.34) + [("Torso", BTN(s * 0.74, y, 0.135, -0.61), gold, "plain") for s in (-1, 1) for y in (0.26, -0.3)] + \
-        [("Torso", lambda: DR.ring_tube(DR._neck_path(0.7, 0.58, 1.0, 1.1), lambda a, b: (0.12, 0.15 + 0.05 * (0.5 - 0.5 * math.cos(a)))), dark, "plain")]
+        [("Torso", lambda: DR.ring_tube(path, lambda a, b: (0.12, 0.15 + 0.05 * (0.5 - 0.5 * math.cos(a)))), dark, "plain")]
 
 
 def towel(col, dark):
@@ -323,8 +331,8 @@ def shade_hex(c, k=0.8):
     return "#%02X%02X%02X" % tuple(int(round(float(v) * k)) for v in hexc(c))
 
 
-def coated(skin, hair, seed, height, col, dark, gold, inner, waist, pants, light=0.4, meshes=(), **kw):
-    s = Q(skin, hair, seed, height, coat(col, dark, gold), coat_meshes(dark, gold) + list(meshes), ((-0.42, pants), (-0.9, "#4A3226"), (-2, "#2A1D17")), light,
+def coated(skin, hair, seed, height, col, dark, gold, inner, waist, pants, light=0.4, meshes=(), open_neck=False, **kw):
+    s = Q(skin, hair, seed, height, coat(col, dark, gold), coat_meshes(dark, gold, open_neck) + list(meshes), ((-0.42, pants), (-0.9, "#4A3226"), (-2, "#2A1D17")), light,
           kind="cardi", main=col, inner=inner, waist=waist, arm=col, sleeve=-0.68)
     return dict(s, **kw)
 
@@ -347,7 +355,7 @@ PK_CAST = {
     "pk_gramp_king": coated(G_SKIN, G_HAIR, 302, 1.0, NAVY, NAVY_D, GOLD, BEIGE, BROWN, "#7A6248", 0.2, pkhat=("tri",)),
     "pk_king_young": coated("#EFC39C", Y_HAIR, 302, 1.04, NAVY, NAVY_D, GOLD, "#F4EBD6", BROWN, "#4B4A55", 0.6, pkhat=("tri",)),
     # 쇠수염 선장: 철사처럼 갈라진 검푸른 수염, 붉은 외투, 넓은 검은 모자, 굵은 눈썹
-    "pk_cap": coated("#E2A982", ("wire_beard", "#34476B"), 303, 1.12, RED, RED_D, GOLD, "#EFE3CC", "#2B2A30", "#33343D", 0.6, pkhat=("wide",),
+    "pk_cap": coated("#E2A982", ("wire_beard", "#34476B"), 303, 1.12, RED, RED_D, GOLD, "#EFE3CC", "#2B2A30", "#33343D", 0.6, pkhat=("wide",), open_neck=True,
                      meshes=[("Head", (lambda s=s: GP.brow(s, 0.235, 0.34, 0.125)), "#22304D", "grass") for s in (-1, 1)]),
     # 선원 3명: 땅딸막한 형 / 키 큰 마른 형 / 옆으로 묶은 누나
     "pk_crew0": crew("#D9A074", ("wire_beard", "#4A2F25"), 304, 0.92, "#6E7F4A", "#F1E4C8", "#4E5A73", "#C8443C", "#9C312D", extras=[("Torso", CV.belly(), "#6E7F4A")]),

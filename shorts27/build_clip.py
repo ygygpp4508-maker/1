@@ -457,7 +457,7 @@ BEATS = [
       props=[mk("mv", -4.6, -3.4, 0.0, 7.0, 8.0)],
       shots=[sh(0, "prop:mv", 0.5, "chest", 28, el=4, fov=54, move="push", amount=0.05, **W)], sfx=[["ac_mirror", "w2", 0.5]]),
     # 23 38살. 25번이나, 재채기를 한 거였다
-    B(ADULT, one("dm"), look=AD, do=[fc("dm", "shock"), pose("dm", HANDS_LOOK, "w2", keep=True), fc("dm", "worried", "w3")],
+    B(ADULT, one("dm"), look=AD, do=[fc("dm", "shock"), pose("dm", dict(HANDS_LOOK, **{"head.nod": 9}), "w2", keep=True), fc("dm", "worried", "w3")],
       props=[P("ac_age38", 0.0, 5.6, 7.8, name="a38", show=0.0), mk("view", 0.0, 7.2, -2.2, 8.8, 11.4)], shots=[vshot(0, "view", 0.7, el=-4, fov=56)], sfx=[["ac_sting", 0.05, 0.4]]),
     # 24 봄이: 아빠, 거울 보고 뭐 해?
     B(ADULT, {"bo": [2.5, 7.0, 40], "dm": [-2.2, 6.6, 0]}, look=AD,
@@ -480,7 +480,7 @@ BEATS = [
     # 30 벽엔 낡은 목줄만, 걸려 있었다
     B(ADULT, {}, look=AK, props=[P("ac_leash", 4.5, -7.5, 5.0, name="ls"), mk("lv", 4.5, -7.2, 2.8, 4.6, 4.6)], shots=[vshot(0, "lv", 0.36, el=2)], sfx=[["ac_leash", "w2", 0.5]]),
     # 31 콩이의 마지막 날도, 나는 기억나지 않았다
-    B(ADULT, one("dm"), look=AK, do=[fc("dm", "calm_sad"), pose("dm", SAD, 0.2, keep=True), fc("dm", "teary", "w3")], shots=[cu(0, "dm", -8, amount=0.12)], sfx=[["ac_bell", 0.2, 0.25]]),
+    B(ADULT, one("dm"), look=AK, do=[fc("dm", "calm_sad"), pose("dm", dict(SAD, **{"head.nod": 7, "torso.pitch": 6}), 0.2, keep=True), fc("dm", "teary", "w3")], shots=[cu(0, "dm", -8, amount=0.12)], sfx=[["ac_bell", 0.2, 0.25]]),
     # 32 봄이: 아빠가, 열세 살 아빠가 오면, 이 공책 주랬어
     B(ADULT, {"bo": [2.2, 7.4, 45], "dm": [-2.0, 6.8, 325]}, look=AK,
       do=[hold("bo", "ac_note", 0), pose("bo", dict(LOWOFFER, **{"head.nod": -14}), 0.0, keep=True), fc("bo", "smile"), fc("dm", "teary"), look("dm", -26, 10, 0.0), fc("dm", "shock", "w1")],

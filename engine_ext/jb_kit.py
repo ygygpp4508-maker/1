@@ -256,7 +256,7 @@ def window(B, x, z, w, h, y, lk, frame, shutter=None, box=None):
     B.box((x, y, z), (w, 0.16, h), pane_mat(lk))                           # 앞면 y+0.08
     t = 0.26
     for sd in (-1, 1):
-        B.box((x + sd * (w / 2 + t / 2 - 0.03), y, z), (t, 0.44, h + 2 * t - 0.1), frame)
+        B.box((x + sd * (w / 2 + t / 2 - 0.03), y, z), (t, 0.44, h + 2 * t - 0.22), frame)
         B.box((x, y, z + sd * (h / 2 + t / 2 - 0.03)), (w + 2 * t + 0.1, 0.52, t), frame)
     B.box((x, y, z), (0.2, 0.3, h), frame)
     if shutter:
@@ -319,7 +319,7 @@ def house(name, lk, wall, roof, roof2, trim="#6e4a30", w=10.0, d=8.0, h=6.6, rh=
     for sx in (-1, 1):                                                     # 옆 창
         B.box((sx * w / 2, 0.0, 3.6), (0.16, 2.0, 2.0), pane_mat(lk))
         for s2 in (-1, 1):
-            B.box((sx * w / 2, s2 * 1.1, 3.6), (0.44, 0.26, 2.42), fr)
+            B.box((sx * w / 2, s2 * 1.1, 3.6), (0.44, 0.26, 2.3), fr)
             B.box((sx * w / 2, 0.0, 3.6 + s2 * 1.1), (0.52, 2.62, 0.26), fr)
         B.box((sx * w / 2, 0.0, 3.6), (0.3, 0.2, 2.0), fr)
     return B, f

@@ -169,7 +169,8 @@ def _leaf(kk, color):
     fr, lf, pn = COLORS[color]
     _bev(_prism(kk, _rect_x(0.0, LW, LZ0, LZ1), 0.28, lf, "xz", -0.14, rough=0.45), 0.04, 2)
     _panels(kk, color, pn, 0.0, 0.14)                                # 앞면 +0.07
-    _panels(kk, color, pn, -0.28, 0.14)                              # 뒷면 -0.35
+    if color != "white":                                             # 흰 문 뒷면은 민무늬 (눈밭 역광에서 판 테두리에 흰 점이 생김)
+        _panels(kk, color, pn, -0.28, 0.14)                          # 뒷면 -0.35
     if color == "wood":                                              # 굵은 쇠띠
         for z in (1.35, 5.9):
             _bev(_prism(kk, _rect_x(0.1, 2.75, z - 0.2, z + 0.2), 0.1, IRON, "xz", 0.08, rough=0.4), 0.03, 2)

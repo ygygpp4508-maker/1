@@ -329,7 +329,7 @@ BEATS = [
     B(SAND, {"jo": [1.4, 1.4, 0]}, look="dr_desert_day",
       do=[pose("jo", SHOUT, 0.0, keep=True), fc("jo", "scream")],
       props=[peng("", -2.2, 1.8, 0)],
-      shots=[sh(0, ["jo", "prop:peng"], 0.46, "chest", 0, el=1, fov=56, move="pull", amount=0.1, **W)],
+      shots=[sh(0, ["jo", "prop:peng"], 0.42, "chest", 0, el=1, fov=56, move="pull", amount=0.03, **W)],
       sfx=[["dr_sand", 0.0, 0.35]]),
     # 9 펭귄 한 마리가, 뒤뚱뒤뚱 나를 따라왔다
     B(SAND, {"jo": [1.6, -3.0, 0]}, look="dr_desert_day",

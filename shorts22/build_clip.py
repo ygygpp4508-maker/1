@@ -208,7 +208,7 @@ MOP_TWO = {"rarm.swing": 70, "rarm.raise": -22, "larm.swing": 68, "larm.raise": 
 MOP_L = {"rarm.swing": 75, "rarm.raise": -40, "larm.swing": 74, "larm.raise": -6, "torso.twist": 22, "torso.pitch": 14, "head.nod": 14}
 MOP_R = {"rarm.swing": 75, "rarm.raise": 4, "larm.swing": 68, "larm.raise": -44, "torso.twist": -22, "torso.pitch": 14, "head.nod": 14}
 MOP_UP = {"rarm.swing": 125, "rarm.raise": -10, "larm.swing": 118, "larm.raise": -20, "torso.pitch": -8, "head.nod": -16, "lleg.swing": 18, "rleg.swing": -16}
-MOP_DN = {"rarm.swing": 73, "rarm.raise": -34, "larm.swing": 66, "larm.raise": -20, "torso.twist": 26, "torso.pitch": 14, "lleg.swing": 26, "rleg.swing": -22}
+MOP_DN = {"rarm.swing": 84, "rarm.raise": -34, "larm.swing": 66, "larm.raise": -20, "torso.twist": 26, "torso.pitch": 14, "lleg.swing": 26, "rleg.swing": -22}
 CARRY_MOP = {"rarm.swing": 150, "rarm.raise": 16, "larm.swing": 4}      # 걸레를 앞 위로 세워 들고 걷기
 STAND_MOP = {"rarm.swing": 60, "rarm.raise": 6, "larm.swing": 4, "head.nod": -4}
 CAST_ARMS = {"arms.swing": (105, 105), "arms.raise": (14, 14), "head.nod": -10, "torso.pitch": -2, "lleg.swing": 14, "rleg.swing": -12}
@@ -424,7 +424,7 @@ BEATS = [
     B(ST, {"wo": [0.0, 7.0, 180]}, look=NIGHT,
       do=[hold("wo", "mop", 0), pose("wo", MOP_UP, "w1", keep=True), fc("wo", "grit"), pose("wo", MOP_DN, "w5", keep=True), fc("wo", "determined", "w5")],
       props=[tear(), boss("ink_king_punch", delay=0.0, hide="w5+0.2"), boss("ink_king_punch_nofist", name="b2", show="w5+0.2"), P("wipe_arc", 0.0, 4.6, 4.2, name="arc", show="w5", delay="w5-0.05", scale=1.6)],
-      shots=[sh(0, "wo", "wide", "chest", 22, el=-10, fov=80, **W), sh("w4", "wo", "wide", "chest", 100, el=2, fov=62, **W)],
+      shots=[sh(0, "wo", "wide", "chest", 22, el=-10, fov=80, **W), sh("w4", "wo", "wide", "chest", -38, el=-6, fov=74, **W)],
       sfx=[["cl_whoosh", "w0", 0.5], ["cl_boss_punch", "w2", 0.6], ["cl_wipe_big", "w5", 0.75]]),
     # 31 주먹이, 사라졌다
     B(ST, {"wo": [0.0, 7.0, 180]}, look=NIGHT,
@@ -439,9 +439,9 @@ BEATS = [
       shots=[sh(0, "dj", "close", "chest", -16, el=2, fov=44, move="push", amount=0.2)],
       sfx=[["cl_sting", 0.0, 0.35]]),
     # 33 팔을 닦으면 팔이, 다리를 닦으면 다리가 지워졌다
-    B(ST, {"wo": [6.0, 4.0, 160]}, look=NIGHT,
-      do=[hold("wo", "mop", 0), pose("wo", MOP_UP, 0.0), pose("wo", MOP_DN, "w1", keep=True), run("wo", -5.0, 2.0, "w2", rarm=100), pose("wo", MOP_DN, "w4", keep=True), fc("wo", "determined")],
-      props=[mk("view", 0.0, 3.0, 0.0, 8, 6), tear(), boss("ink_king_nofist", hide="w1+0.2"), boss("ink_king_noarm", name="b2", show="w1+0.2", hide="w4+0.2"), boss("ink_king_noarm_noleg", name="b3", show="w4+0.2"),
+    B(ST, {"wo": [3.6, 0.5, 170]}, look=NIGHT,
+      do=[hold("wo", "mop", 0), pose("wo", MOP_UP, 0.0), pose("wo", MOP_DN, "w1", keep=True), run("wo", -3.4, 0.0, "w2", rarm=100), pose("wo", MOP_DN, "w4", keep=True), fc("wo", "determined")],
+      props=[mk("view", 0.0, 5.0, 0.0, 17, 14), tear(), boss("ink_king_nofist", hide="w1+0.2"), boss("ink_king_noarm", name="b2", show="w1+0.2", hide="w4+0.2"), boss("ink_king_noarm_noleg", name="b3", show="w4+0.2"),
              P("wipe_arc", 9.0, -8.0, 14.0, name="a0", show="w1", delay="w1-0.05", scale=3.2), P("wipe_arc", -5.0, -7.0, 5.0, name="a1", show="w4", delay="w4-0.05", scale=3.0)],
       fx=[spark("w1+0.2", 9.0, -8.0, 14.0, n=8, area=3.0), spark("w4+0.2", -5.0, -8.0, 5.0, n=8, area=3.0)],
       shots=[sh(0, "prop:view", 1.0, "chest", 0, el=-14, fov=82, **W)],

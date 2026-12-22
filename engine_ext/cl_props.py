@@ -902,11 +902,19 @@ def _ic_ice(k, z, y):
 
 
 def _ic_mop(k, z, y):
-    _tube(k, [(-0.62, y, z + 0.85), (0.22, y, z - 0.3)], 0.09, WOOD, sides=10, emit=0.8)
-    for i in range(4):
-        u = (i - 1.5) * 0.24
-        _tube(k, [(0.24 + u * 0.55, y + 0.03, z - 0.3 + u * 0.4), (0.42 + u * 1.2, y + 0.03, z - 0.8 + u * 0.85)], [0.15, 0.2], ("#ffffff", "#d5ecff")[i % 2], sides=10,
-              emit=1.0)
+    """대걸레 그림: 자루 + 파란 물림쇠 + 부채꼴로 퍼진 실 다섯 가닥 (사이가 보이게 색을 번갈아)."""
+    ax = math.radians(24)                                         # 자루 기울기
+    dx, dz = math.sin(ax), -math.cos(ax)
+    hx, hz = 0.02, z + 0.02                                       # 물림쇠 자리
+    _tube(k, [(hx - 1.0 * dx, y, hz - 1.0 * dz), (hx, y, hz)], 0.085, WOOD, sides=10, emit=0.8)
+    for i in range(5):
+        a = ax + math.radians((i - 2) * 21)
+        ux, uz = math.sin(a), -math.cos(a)
+        _tube(k, [(hx + 0.14 * ux, y + 0.03, hz + 0.14 * uz), (hx + 0.78 * ux, y + 0.03 + 0.02 * (i % 2), hz + 0.78 * uz)], [0.07, 0.13],
+              ("#ffffff", "#8fc4ee")[i % 2], sides=10, emit=0.7)
+    px, pz = math.cos(ax), math.sin(ax)
+    _tube(k, [(hx - 0.27 * px + 0.1 * dx, y + 0.1, hz - 0.27 * pz + 0.1 * dz), (hx + 0.27 * px + 0.1 * dx, y + 0.1, hz + 0.27 * pz + 0.1 * dz)], 0.11, BLUE,
+          sides=10, emit=0.8)
     _star(k, 0.36, 0.2, YEL, (0.55, y + 0.05, z + 0.55), emit=2.4)
     _star(k, 0.24, 0.16, YEL, (-0.6, y + 0.05, z - 0.42), emit=2.4)
 

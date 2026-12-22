@@ -480,7 +480,7 @@ BEATS = [
     # 30 벽엔 낡은 목줄만, 걸려 있었다
     B(ADULT, {}, look=AK, props=[P("ac_leash", 4.5, -7.5, 5.0, name="ls"), mk("lv", 4.5, -7.2, 2.8, 4.6, 4.6)], shots=[vshot(0, "lv", 0.36, el=2)], sfx=[["ac_leash", "w2", 0.5]]),
     # 31 콩이의 마지막 날도, 나는 기억나지 않았다
-    B(ADULT, one("dm"), look=AK, do=[fc("dm", "calm_sad"), pose("dm", dict(SAD, **{"head.nod": 7, "torso.pitch": 6}), 0.2, keep=True), fc("dm", "teary", "w3")], shots=[cu(0, "dm", 8, amount=0.12)], sfx=[["ac_bell", 0.2, 0.25]]),
+    B(ADULT, one("dm"), look=AK, do=[fc("dm", "calm_sad"), pose("dm", dict(SAD, **{"head.nod": -3, "torso.pitch": 6}), 0.2, keep=True), fc("dm", "teary", "w3")], shots=[cu(0, "dm", 8, amount=0.12)], sfx=[["ac_bell", 0.2, 0.25]]),
     # 32 봄이: 아빠가, 열세 살 아빠가 오면, 이 공책 주랬어
     B(ADULT, {"bo": [2.2, 7.4, 45], "dm": [-2.0, 6.8, 325]}, look=AK,
       do=[hold("bo", "ac_note", 0), pose("bo", dict(LOWOFFER, **{"head.nod": -14}), 0.0, keep=True), fc("bo", "smile"), fc("dm", "teary"), look("dm", -26, 10, 0.0), fc("dm", "shock", "w1")],
@@ -519,8 +519,8 @@ BEATS = [
       tail=0.7, shots=[vshot(0, "cv2", 0.63, el=3, fov=52), vshot("w6-0.10", "view", 0.44, el=4, fov=56)], sfx=[["ac_blow", "w6+0.10", 0.6], ["ac_rewind", "w6+0.40", 0.55]]),
     # 43 에취! 눈을 떠 보니, 콩이가 내 얼굴을 핥고 있었다
     B(HILL, {"d3": [1.3, 6.0, 0]}, look=HM,
-      do=[sitf("d3"), pose("d3", {"larm.swing": 30, "larm.raise": 14, "rarm.swing": -28, "rarm.raise": 16, "head.nod": 14}, 0.05, keep=True), fc("d3", "sleep"), pose("d3", {"larm.swing": 30, "larm.raise": 10, "rarm.swing": -28, "rarm.raise": 16, "head.nod": -4}, "w1", keep=True), fc("d3", "shock", "w3"), fc("d3", "laugh", "w5")],
-      props=[P("ac_dog_lick", -0.45, 6.7, 1.0, name="dog", show="w1")], shots=[sh(0, "d3", 0.33, "chest", 0, el=4, fov=52, move="push", amount=0.1, **W)], sfx=[["ac_achoo", 0.05, 0.5], ["ac_lick", "w4", 0.5], ["ac_birds", 0.5, 0.35]]),
+      do=[sitf("d3"), pose("d3", {"larm.swing": 30, "larm.raise": 14, "rarm.swing": -46, "rarm.raise": 8, "head.nod": 14}, 0.05, keep=True), fc("d3", "sleep"), pose("d3", {"larm.swing": 30, "larm.raise": 10, "rarm.swing": -46, "rarm.raise": 8, "head.nod": 4, "head.tilt": 16}, "w1", keep=True), fc("d3", "shock", "w3"), fc("d3", "laugh", "w5")],
+      props=[P("ac_dog_lick", -0.42, 7.0, 1.4, name="dog", show="w1")], shots=[sh(0, "d3", 0.33, "chest", 0, el=4, fov=52, move="push", amount=0.1, **W)], sfx=[["ac_achoo", 0.05, 0.5], ["ac_lick", "w4", 0.5], ["ac_birds", 0.5, 0.35]]),
     # 44 나는, 다시 열세 살이었다
     B(HILL, {"d3": [1.4, 7.4, 0]}, look=HM, do=[fc("d3", "awe"), pose("d3", HANDS_LOOK, 0.0, keep=True), pose("d3", CHEER, "w2", keep=True), fc("d3", "laugh", "w2")],
       props=[dog("happy", -2.2, 7.6), P("ac_age13", 0.0, 5.4, 7.4, name="a13", show="w2"), mk("view", 0.0, 7.0, 0.0, 8.8, 10.8)], shots=[vshot(0, "view", 0.68, el=4, fov=54)], sfx=[["ac_warm", "w2", 0.5], ["ac_bark", 0.2, 0.45]]),
@@ -531,7 +531,7 @@ BEATS = [
     B(CLASS, one("ds"), look=C13, do=[fc("ds", "laugh"), pose("ds", CHEER, "w1", keep=True), fc("ds", "worried", "w3"), pose("ds", SHRUG, "w3", keep=True)],
       props=[P("ac_test", 3.0, 5.0, 4.6, name="ts", show=0.0, hide="w3"), P("ac_homework", -3.4, 5.0, 0.0, name="hw", show="w3")], shots=[sh(0, "ds", 0.33, "chest", 0, el=2, fov=54, move="push", amount=0.05, **W)], sfx=[["ac_pop", 0.05, 0.4], ["ac_comic", "w3", 0.45]]),
     # 47 다음 날, 옆자리 하늬가, 코를 찡긋했다
-    B(CLASS, {"ha": [-2.0, 8.0, 0], "ds": [2.1, 8.0, 0]}, look=C13, do=[fc("ds", "smile"), look("ds", 30, 0, "w2"), fc("ha", "neutral"), pose("ha", {"rarm.swing": 94, "rarm.raise": -10, "rarm.twist": 60, "head.nod": -8}, "w3", keep=True), fc("ha", "worried", "w3")], shots=[two(0, ["ha", "ds"], el=2)], sfx=[["ac_class_amb", 0.0, 0.3], ["ac_comic", "w3", 0.3]]),
+    B(CLASS, {"ha": [-2.2, 8.0, 0], "ds": [2.4, 8.0, 0]}, look=C13, do=[fc("ds", "smile"), look("ds", 30, 0, "w2"), fc("ha", "smile"), pose("ha", CUTE, "w3", keep=True), fc("ha", "laugh", "w3")], shots=[two(0, ["ha", "ds"], el=2)], sfx=[["ac_class_amb", 0.0, 0.3], ["ac_comic", "w3", 0.3]]),
     # 48 하늬: 에퓨!
     B(CLASS, one("ha"), look=C13, do=[pose("ha", SNIFF, -0.4, keep=True), pose("ha", SNEEZE, 0.1, keep=True), fc("ha", "sleep"), pose("ha", {"head.nod": 0}, 0.75, keep=True), fc("ha", "laugh", 0.75)], tail=0.4, shots=[cu(0, "ha", 0, size=0.44)], sfx=[["ac_comic", 0.1, 0.4]]),
     # 49 도하: 어? 방금, 그 소리는

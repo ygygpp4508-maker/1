@@ -498,6 +498,8 @@ def build_beat(plan, i):
             continue
         a = actors[d["who"]]
         busy.add(d["who"])
+        if verb in ("sit", "lie") and isinstance(d.get("at"), (int, float)) and d["at"] < 0:
+            t = b["_t0"] - T0 + d["at"]                  # 20편 engine_ext: already seated / lying when the beat opens
         if verb == "tall":                               # hb8_verbs: grow / shrink the whole body
             if not getattr(a, "tall_keys", None):
                 a.tall_keys = [(0.0, 1.0, 0.0)]
@@ -858,6 +860,10 @@ def build_beat(plan, i):
                 lp["vis"] = [[0.0, sh <= 0.0]] + ([[sh, True]] if sh > 0 else [])
                 if pr.get("hide") is not None:
                     lp["vis"].append([at(pr["hide"]), False])
+            if pr.get("delay") is not None:          # 19편: keyframed prop starts at this time
+                lp["delay"] = at(pr["delay"])
+            if pr.get("face_cam"):                   # 21편: card turns (about Z) to face the camera
+                lp["face_cam"] = True
             S.props.append(lp)
             continue
         # simple boxes: {"pos": [x, y, z_bottom], "size": [...], "color"}

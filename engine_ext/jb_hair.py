@@ -140,7 +140,7 @@ def _big_braid(H, path=BRAID, turns=4.6, a=0.105, b=0.062, width=0.21):
 def braid_ties():
     """땋은 머리 끈 자리 (중심, 축, 반지름): 뿌리와 끝."""
     out = []
-    for s, r in ((0.15, 0.2), (0.985, 0.13)):
+    for s, r in ((0.15, 0.245), (0.985, 0.13)):
         c = _bez(BRAID, s)
         t = _bez(BRAID, min(1, s + 0.01)) - _bez(BRAID, s - 0.01)
         out.append((c, t / np.linalg.norm(t), r))
@@ -281,7 +281,7 @@ def hair(style, seed=1):
             u = (k % 24 + 0.5) / 24 * 2 - 1
             row = k // 24
             root = on_surface(np.array([u * 0.62, (0.72, 0.95, 1.0, 1.0, 1.0)[row], (-0.6, -0.5, -0.25, 0.0, 0.25)[row]]), OFF + 0.012 + 0.006 * row)
-            pts = simulate(root, np.array([u * 0.25, 0.5 if row == 0 else 0.0, 1.0]), 0.95, OFF + 0.016 + 0.007 * row, steps=34, gravity=1.6, drag=0.85)
+            pts = simulate(root, np.array([u * 0.25, 0.5 if row == 0 else 0.0, 1.0]), (1.0, 1.05, 0.95, 0.8, 0.65)[row], OFF + 0.012 + 0.007 * row, steps=40, gravity=4.2, drag=0.62)
             H.add(pts, rng.uniform(0.15, 0.2), 0.06, _outward, taper=0.45)
     elif style == "short_brush":
         H.cap(OFF * 0.8, front_line=0.4, back_low=-0.34, side_low=-0.08)

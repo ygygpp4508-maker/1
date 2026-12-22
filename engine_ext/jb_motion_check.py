@@ -26,7 +26,7 @@ import rbx_import  # noqa: E402
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
 sc.render.engine = "BLENDER_EEVEE"
-sc.eevee.taa_render_samples = 16
+sc.eevee.taa_render_samples = int(os.environ.get("SPP", "8"))      # 본 렌더와 같은 8 샘플
 sc.view_settings.view_transform = "Standard"
 W = len(items)
 sc.render.resolution_x, sc.render.resolution_y = 300 * W, 500

@@ -234,6 +234,7 @@ SWEEP = {"arms.swing": (60, 60), "arms.raise": (-14, -14), "torso.pitch": 22, "h
 
 def card(kind, x, y, z, name=None, show=None, hide=None, **kw):
     kw.setdefault("scale", CS)
+    kw.setdefault("face_cam", True)
     return panel(kind, x, y + 0.1, z, name=name or kind, show=show, hide=hide, **kw)
 
 
@@ -299,7 +300,7 @@ BEATS = [
     # 3 나는 태오. 지금까지 뽑은 직업이, 365개다
     B(SQ, sqp("ta"), look="jb_morning",
       do=[fc("ta", "smile"), pose("ta", WAVE_SMALL, "w0+0.2"), fc("ta", "proud", "w3"), pose("ta", SHRUG, "w3")],
-      props=[panel("text_365", 2.2, 0.4, 5.6, name="n365", show="w4", scale=0.8)],
+      props=[panel("text_365", 1.2, 0.4, 5.6, name="n365", show="w4", scale=0.8)],
       shots=[sh(0, "ta", "close", "chest", 0, el=2, fov=44), sh("w3", "ta", "medium", "chest", -15, el=4, fov=54, move="pull", amount=0.15)],
       sfx=[["ding", "w4", 0.4]]),
     # 4 렌: 어제는 양치기, 그제는 빵집. 넌 잘하는 게 하나도 없잖아
@@ -352,7 +353,7 @@ BEATS = [
       shots=[sh(0, ["re", "t0", "ts"], "wide", "chest", 55, el=12, fov=66, **W), sh("w2", "ts", "medium", "chest", 0, el=6, fov=52)]),
     # 12 그날이 가장 긴 하루가 될 줄은, 아무도 몰랐다
     B(TH, {"ts": [0.0, -10.0, 0]}, look="jb_noon",
-      do=[dict(who="ts", do="sit", on="throne", at=-1.5), fc("ts", "calm_sad"), pose("ts", SAD, "w2")],
+      do=[dict(who="ts", do="sit", on="throne", at=-1.5), fc("ts", "calm_sad"), fc("ts", "worried", "w2")],
       shots=[sh(0, "ts", "medium", "chest", 0, el=8, fov=50, move="pull", amount=0.35)],
       sfx=[["jb_tick", 0.0, 0.25]]),
     # 13 정오, 광장의 큰 시계가 멈췄다
@@ -382,12 +383,12 @@ BEATS = [
       do=[run("t0", -4.0, -1.0, 0), run("t1", 1.0, -2.0, 0.15), run("t2", 4.6, 0.0, 0.3), run("ba", -6.8, 2.0, 0.2), run("t3", -0.6, 1.4, 0.4)] +
          [pose("t0", SCRATCH, "w4"), pose("t1", LOOK_UP, "w4"), pose("t2", SHRUG, "w5"), pose("ba", SCRATCH, "w5")] +
          [fc(w, "worried", "w4") for w in ("t0", "t1", "t2", "ba", "t3")],
-      shots=[sh(0, GEARS, "wide", "chest", 0, el=4, fov=72), sh("w4", ["t0", "t1", "t2", "ba"], "wide", "high", 180, el=16, fov=68, **W)],
+      shots=[sh(0, ["t0", "t1", "t2", "ba", "t3"], "wide", "chest", 180, el=6, fov=68, follow=True, **W)],
       sfx=[["jb_rush", 0.0, 0.4]]),
     # 18 렌: 난 오늘 목수인데, 망치를 처음 잡아 봐!
     B(TW, {"re": [-4.6, -2.4, 10]}, look="jb_tower_dim",
-      do=[hold("re", "hammer", 0), fc("re", "worried"), pose("re", HAMMER_UP, "w2"), pose("re", HAMMER_DN, "w3"), fc("re", "pain", "w3+0.2"),
-          pose("re", FLINCH, "w4")],
+      do=[hold("re", "hammer", 0), fc("re", "worried"), pose("re", HAMMER_UP, "w2"), pose("re", dict(HAMMER_DN, **{"head.nod": 0}), "w3"), fc("re", "pain", "w3+0.2"),
+          pose("re", dict(FLINCH, **{"head.nod": -2}), "w4")],
       props=[card("card_carpenter", -4.6, -2.4, CK, name="cr")],
       shots=[sh(0, "re", "medium", "chest", 20, el=2, fov=52)],
       sfx=[["jb_hammer", "w3", 0.5]]),
@@ -398,28 +399,28 @@ BEATS = [
       shots=[sh(0, GEARS, "wide", "chest", 0, el=2, fov=74, move="pull", amount=0.12), sh("w3", ["t0", "ba", "t3", "t1"], "wide", "chest", 50, el=10, fov=66, **W)],
       sfx=[["jb_gear_grind", "w3", 0.45]]),
     # 21 재상: 임금님! 명령을 내려 주십시오!
-    B(TW, {"sa": [1.2, -0.4, 140], "tk": [-1.6, 2.8, 200], "t0": [3.6, -1.6, 160], "t1": [-4.2, -1.2, 200]}, look="jb_tower_dim",
+    B(TW, {"sa": [1.2, -0.4, 140], "tk": [-1.6, 2.8, 20], "t0": [3.6, -1.6, 160], "t1": [-4.6, 1.0, 200]}, look="jb_tower_dim",
       do=[fc("sa", "worried"), pose("sa", PLEAD, "w1"), fc("tk", "shock"), dict(who="t0", do="turn", yaw=150, at=0.2),
           fc("t0", "worried"), fc("t1", "worried")],
       props=[card("card_king", -1.6, 2.8, CK, name="ck")],
-      shots=[sh(0, "sa", "medium", "chest", -30, el=2, fov=52), sh("w2", ["sa", "tk"], "medium", "chest", 25, el=6, fov=60, **W)]),
+      shots=[sh(0, "sa", "medium", "chest", 25, el=2, fov=52), sh("w2", ["sa", "tk"], "medium", "chest", 205, el=6, fov=60, **W)]),
     # 22 태오: 명령이라니... 난 아무것도 제대로 못 하는데
     B(TW, {"tk": [0.0, 2.0, 0]}, look="jb_tower_dim",
-      do=[fc("tk", "teary"), pose("tk", SAD, "w2")],
+      do=[fc("tk", "teary"), pose("tk", dict(SAD, **{"head.nod": 9}), "w2")],
       shots=[sh(0, "tk", "close", "chest", 10, el=4, fov=44, move="push", amount=0.12)]),
     # 23 그때, 빗자루를 든 진짜 왕이 내 옆에 섰다
     B(TW, {"tk": [-1.0, 2.0, 0], "ki": [4.6, 4.0, 250]}, look="jb_tower_dim",
       do=[hold("ki", "broom", 0), walk("ki", 1.2, 2.2, 0.2), dict(who="ki", do="turn", yaw=0, at="w5"), fc("ki", "smile"),
           fc("tk", "teary"), dict(who="tk", do="look", turn=40, at="w4")],
-      shots=[sh(0, ["tk", "ki"], "medium", "chest", 0, el=4, fov=58, follow=True, **W)],
+      shots=[sh(0, "tk", "close", "chest", 0, el=2, fov=46), sh("w5", ["tk", "ki"], "medium", "chest", 0, el=4, fov=58, **W)],
       sfx=[["jb_broom", "w2", 0.25]]),
     # 24 왕: 태오야. 왕은 다 잘하는 사람이 아니란다
-    B(TW, {"tk": [-1.0, 2.0, 30], "ki": [1.2, 2.2, 300]}, look="jb_tower_dim",
+    B(TW, {"tk": [-1.0, 2.0, 30], "ki": [1.2, 2.2, 330]}, look="jb_tower_dim",
       do=[hold("ki", "broom", 0), fc("ki", "calm_sad"), fc("ki", "smile", "w2"), fc("tk", "worried")],
       shots=[sh(0, "ki", "medium", "chest", -30, el=0, fov=50), sh("w2", ["ki", "tk"], "medium", "chest", 0, el=4, fov=56, **W)]),
     # 25 왕: 누가 무엇을 잘하는지, 알아보는 사람이지
-    B(TW, {"tk": [-1.0, 2.0, 30], "ki": [1.2, 2.2, 300]}, look="jb_tower_lit",
-      do=[hold("ki", "broom", 0), fc("ki", "smile"), pose("ki", HAND_ON, "w2"), fc("tk", "awe", "w2")],
+    B(TW, {"tk": [-1.0, 2.0, 30], "ki": [1.2, 2.2, 330]}, look="jb_tower_lit",
+      do=[hold("ki", "broom", 0), fc("ki", "smile"), pose("ki", {"larm.swing": 60, "larm.raise": -10, "head.nod": 8}, "w2"), fc("tk", "awe", "w2")],
       shots=[sh(0, "tk", "close", "chest", 20, el=2, fov=46), sh("w2", ["ki", "tk"], "medium", "chest", -20, el=4, fov=54, move="push", amount=0.1, **W)],
       sfx=[["jb_sting", "w2", 0.3]]),
     # 26 그 순간, 내가 해 본 365개의 직업이 떠올랐다 (태오 둘레에 카드들이 하나씩 떠오름)
@@ -457,7 +458,7 @@ BEATS = [
       do=[pose("tk", POINT, "w0"), fc("tk", "smile"), fc("ba", "shock"), hold("ba", "oil_can", "w2"), fc("ba", "laugh", "w3"),
           pose("ba", HOLD_UP, "w3")],
       props=[card("card_knight", 3.0, 1.6, CA, name="cb")],
-      shots=[sh(0, "tk", "medium", "chest", -30, el=2, fov=52), sh("w2", "ba", "medium", "chest", 20, el=2, fov=52)],
+      shots=[sh(0, "tk", "medium", "chest", -30, el=2, fov=52), sh("w2", ["ba", "tk"], "medium", "chest", 20, el=4, fov=60, **W)],
       sfx=[["jb_oil", "w3", 0.35]]),
     # 31 카드가 아니라 진짜 솜씨대로, 마을 전체가 움직이기 시작했다 (모두가 일함)
     B(TW, {"mi": [-6.0, -3.4, 180], "ba": [4.0, -3.6, 180], "t0": [-2.0, 5.0, 180], "t1": [2.4, 6.0, 180], "t2": [-7.2, 1.4, 160],
@@ -497,7 +498,7 @@ BEATS = [
     # 37 왕: 청소부도, 꽤 쓸모가 있지 않으냐?
     B(TW, {"ki": [-4.0, 0.6, 40], "tk": [-0.6, 2.2, 230]}, look="jb_tower_lit",
       do=[hold("ki", "broom", 0), fc("ki", "laugh"), fc("ki", "smile", "w2"), fc("tk", "laugh", "w3"), pose("tk", LAUGH, "w3")],
-      shots=[sh(0, "ki", "medium", "chest", 0, el=2, fov=50), sh("w3", ["ki", "tk"], "medium", "chest", 0, el=4, fov=56, **W)]),
+      shots=[sh(0, "ki", "medium", "chest", 0, el=2, fov=50), sh("w3", "tk", "medium", "chest", 0, el=2, fov=52)]),
     # 38 철컥. 시계가 다시 돌기 시작했다
     B(TW, {"tk": [0.0, 3.0, 180], "mi": [4.0, 0.0, 200], "ba": [-4.0, 0.4, 160], "t0": [-6.6, 2.2, 150]}, look="jb_tower_lit",
       do=[fc(w, "shock") for w in ("tk", "mi", "ba", "t0")] + [fc(w, "laugh", "w2") for w in ("tk", "mi", "ba", "t0")] +

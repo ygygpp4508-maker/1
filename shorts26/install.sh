@@ -8,6 +8,7 @@ for d in "$W"/*/code; do
   mkdir -p $X/setlib; [ -d "$d/setlib" ] && cp "$d"/setlib/gp_* $X/setlib/
 done
 sed -i "s/K.cut((0.0, YF - 0.3, 0.0), (0.0, -1.0, 0.0))/K.cut((0.0, YF - 2.6, 0.0), (0.0, -1.0, 0.0))/" $X/setlib/gp_class.py   # 카메라가 앞 벽 사물함 속에 들어가지 않게
+/tmp/bvenv/bin/python /home/user/1/shorts26/photo_back.py $X /tmp/fonts/fonts/NanumPenScript-Regular.ttf
 cd $X
 for f in gp_*install*.py; do echo "- $f"; $PY $f $E 2>&1 | tail -1; done
 if [ "$1" != nocast ] && [ -f gp_cast.py ]; then $PY make_faces_gp.py $E 2>&1 | tail -1; $PY gp_cast.py $E 2>&1 | tail -2; fi

@@ -269,7 +269,7 @@ def board(name, z=1.4, y=0.0, show=None, hide=None, **kw):
     return d
 
 
-def vshot(at, prop="cv", size=0.33, el=3, fov=50, **kw):
+def vshot(at, prop="cv", size=0.36, el=5, fov=50, **kw):
     return sh(at, "prop:" + prop, size, "chest", 0, el=el, fov=fov, move="push", amount=0.01, world_az=True, drift=0.05, **kw)
 
 
@@ -287,6 +287,7 @@ def row(r, xs, who):
 
 HOLDP = READ_PAPER
 STARE = {"rarm.swing": 88, "rarm.raise": -20, "larm.swing": 60, "larm.raise": -24, "head.nod": 14, "torso.pitch": 4}
+LOWOFFER = {"rarm.swing": 48, "rarm.raise": -6, "head.nod": 4}
 SNEAK = {"arms.swing": (60, 60), "arms.raise": (-20, -20), "torso.pitch": 16, "head.nod": -6}
 RUBEYE = {"arms.swing": (135, 135), "arms.raise": (-34, -34), "head.nod": 10}
 CARRY_ON = {"torso.pitch": 14, "head.nod": -6}
@@ -306,41 +307,41 @@ BEATS = [
     # 2a 그런데 졸업 사진엔,
     B(CLASS, {"ch": [0.0, 8.0, 0]}, look=CDAY, text="그런데 졸업 사진엔,",
       do=[hold("ch", "gp_ph_a", 0), pose("ch", HOLDP, 0.0, keep=True), fc("ch", "neutral"), fc("ch", "worried", "w2")],
-      shots=[sh(0, "ch", "medium", "chest", -8, el=2, fov=52, move="push", amount=0.1, **W)],
+      shots=[sh(0, "ch", 0.40, "chest", -8, el=2, fov=52, move="push", amount=0.1, **W)],
       sfx=[["gp_paper", 0.0, 0.5]]),
     # 2b 31명이 찍혀 있었다
     B(CLASS, {}, look=CDAY, text="서른한 명이 찍혀 있었다.",
-      props=[board("gp_pic_a", y=6.0), P("gp_num31", 0.0, 6.4, 10.0, name="n31", show="w0+0.2"), mk("cv", 0.0, 6.3, 0.9, 9.6, 11.6)],
-      shots=[vshot(0, size=0.52)],
+      props=[board("gp_pic_a", z=0.7, y=6.0), P("gp_num31", 0.0, 6.4, 8.5, name="n31", show="w0+0.2"), mk("cv", 0.0, 6.3, 0.2, 9.6, 9.8)],
+      shots=[vshot(0, size=0.47, fov=60)],
       sfx=[["gp_count", 0.0, 0.5], ["gp_sting", "w0+0.2", 0.4]]),
     # 3a 나는 채이. 세 번을 다시 셌다
     B(CLASS, {"ch": [0.0, 8.0, 0]}, look=CDAY, text="나는 채이. 세 번을 다시 셌다.",
       do=[fc("ch", "smile"), pose("ch", WAVE_SMALL, 0.0), hold("ch", "gp_ph_a", "w2"), pose("ch", STARE, "w2+0.1", keep=True), fc("ch", "determined", "w2")],
-      shots=[sh(0, "ch", "medium", "chest", 8, el=0, fov=52, move="push", amount=0.06, **W), sh("w3", "ch", "close", "chest", -6, el=2, fov=50, move="push", amount=0.08, **W)],
+      shots=[sh(0, "ch", 0.40, "chest", 8, el=0, fov=52, move="push", amount=0.06, **W), sh("w3", "ch", 0.46, "chest", -6, el=2, fov=50, move="push", amount=0.08, **W)],
       sfx=[["gp_count", "w3", 0.55]]),
     # 3b 그래도, 31명
     B(CLASS, {"ch": [1.6, 8.0, 0], "ro": [-3.0, 6.4, 330]}, look=CDAY, text="그래도, 서른한 명.",
       do=[hold("ch", "gp_ph_a", 0), pose("ch", STARE, 0.0, keep=True), fc("ch", "shock"), fc("ro", "worried"), look("ro", 30, 0, 0.0)],
-      shots=[sh(0, "ch", "medium", "chest", 0, el=-2, fov=54, move="push", amount=0.12, **W)],
+      shots=[sh(0, "ch", 0.42, "chest", 0, el=-2, fov=54, move="push", amount=0.12, **W)],
       sfx=[["gp_sting", "w1", 0.4]]),
     # 4 맨 뒷줄 끝. 처음 보는 남자애가, 웃고 있었다
     B(CLASS, {}, look=CDAY,
       props=[board("gp_pic_a", y=6.0, hide="w3"), board("gp_zoom_a", y=6.0, show="w3"), mk("cv", 0.0, 6.3, 1.2, 9.6, 6.6)],
-      shots=[vshot(0), vshot("w3", size=0.35)],
+      shots=[vshot(0), vshot("w3", size=0.37)],
       sfx=[["gp_paper", 0.0, 0.4], ["gp_eerie", "w3", 0.5]]),
     # 5 로운: 야, 얘 누구야? 넌 알아?
     B(CLASS, {"ro": [-2.3, 8.0, 335], "ch": [2.4, 8.0, 30]}, look=CDAY,
       do=[hold("ro", "gp_ph_a", 0), pose("ro", OFFER, 0.0, keep=True), fc("ro", "shock"), fc("ch", "worried"), pose("ch", SHRUG, "w3", keep=True)],
-      shots=[sh(0, "ro", "medium", "chest", -8, el=0, fov=52, move="push", amount=0.06, **W), sh("w3", ["ro", "ch"], 0.3, "chest", 0, el=4, fov=52, **W)],
+      shots=[sh(0, "ro", 0.40, "chest", -8, el=0, fov=52, move="push", amount=0.06, **W), sh("w3", ["ro", "ch"], 0.3, "chest", 0, el=4, fov=52, **W)],
       sfx=[["gp_comic", 0.0, 0.35]]),
     # 6a 반 애들한테 전부 물어봤다
-    B(CLASS, {"ch": [0.0, 9.4, 180], "m5": [0.0, 5.0, 0], "m6": [3.0, 5.4, 340], "m7": [-3.0, 5.4, 20]}, look=CDAY, text="반 애들한테 전부 물어봤다.",
-      do=[hold("ch", "gp_ph_a", 0), pose("ch", HOLD_UP, 0.0, keep=True), fc("ch", "determined")] + [fc(k, "neutral") for k in ("m5", "m6", "m7")],
-      shots=[sh(0, ["m5", "m6", "m7"], "wide", "chest", 0, el=12, fov=52, move="push", amount=0.05, **W)],
+    B(CLASS, {"ch": [2.6, 7.6, 55], "m6": [-2.4, 7.4, 330]}, look=CDAY, text="반 애들한테 전부 물어봤다.",
+      do=[hold("ch", "gp_ph_a", 0), pose("ch", LOWOFFER, 0.0, keep=True), fc("ch", "determined")] + [fc(k, "neutral") for k in ("m6",)] + [look("m6", -12, 12, 0.0), pose("m6", SHRUG, "w3", keep=True)],
+      shots=[sh(0, ["ch", "m6"], 0.3, "chest", 0, el=4, fov=52, move="push", amount=0.05, **W)],
       sfx=[["gp_class_amb", 0.0, 0.3]]),
     # 6b 아는 애가, 한 명도 없었다
-    B(CLASS, {"m8": [0.0, 6.4, 0], "m9": [2.9, 5.4, 0], "m10": [-2.9, 5.4, 0]}, look=CDAY, text="아는 애가, 한 명도 없었다.",
-      do=[pose(k, SHRUG, "w%d" % j, keep=True) for j, k in enumerate(("m9", "m8", "m10"))] + [fc(k, "worried") for k in ("m8", "m9", "m10")] + [look(k, 22, 0, "w2") for k in ("m8", "m9", "m10")] + [look(k, -22, 0, "w2+0.35") for k in ("m8", "m9", "m10")],
+    B(CLASS, {"m8": [0.0, 6.4, 0], "m9": [4.6, 5.0, 0], "m10": [-4.6, 5.0, 0]}, look=CDAY, text="아는 애가, 한 명도 없었다.",
+      do=[pose(k, SHRUG, "w%d" % j, keep=True) for j, k in enumerate(("m9", "m8", "m10"))] + [fc(k, "worried") for k in ("m8", "m9", "m10")] + [look(k, 14, 0, "w2") for k in ("m8", "m9", "m10")] + [look(k, -14, 0, "w2+0.35") for k in ("m8", "m9", "m10")],
       shots=[sh(0, ["m8", "m9", "m10"], "wide", "chest", 0, el=2, fov=52, move="push", amount=0.05, **W)],
       sfx=[["gp_comic", "w0", 0.3], ["gp_comic", "w1", 0.3], ["gp_comic", "w2", 0.35]]),
     # 7a 그런데 호랑이 담임 선생님은,
@@ -350,23 +351,23 @@ BEATS = [
       sfx=[["gp_whoosh", 0.0, 0.35]]),
     # 7b 사진을 보자마자 얼굴이 하얘졌다
     B(CLASS, {"te": [-2.2, 7.0, 330], "ch": [2.6, 7.6, 50]}, look=CDAY, text="사진을 보자 얼굴이 하얘졌다.",
-      do=[hold("ch", "gp_ph_a", 0), pose("ch", OFFER, 0.0, keep=True), fc("ch", "neutral"), fc("te", "cold"), fc("te", "fear", "w1"), pose("te", FLINCH, "w1", keep=True), fc("ch", "shock", "w2")],
-      shots=[sh(0, ["te", "ch"], 0.3, "chest", 0, el=4, fov=52, **W), sh("w1+0.3", "te", "close", "chest", -10, el=0, fov=50, move="push", amount=0.12, **W)],
+      do=[hold("ch", "gp_ph_a", 0), pose("ch", LOWOFFER, 0.0, keep=True), fc("ch", "neutral"), fc("te", "cold"), fc("te", "fear", "w1"), pose("te", FLINCH, "w1", keep=True), fc("ch", "shock", "w2")],
+      shots=[sh(0, ["te", "ch"], 0.3, "chest", 0, el=4, fov=52, **W), sh("w1+0.3", "te", 0.5, "chest", -10, el=0, fov=50, move="push", amount=0.12, **W)],
       sfx=[["gp_heart", "w1", 0.5], ["gp_sting", "w1", 0.4]]),
     # 8 담임: 이 사진, 당장 갖다 버려!
-    B(CLASS, {"te": [-2.2, 7.0, 330], "ch": [2.8, 7.4, 40], "ro": [5.2, 5.0, 40]}, look=CDAY,
+    B(CLASS, {"te": [-2.2, 7.0, 330], "ch": [2.8, 7.4, 40], "ro": [0.4, 4.7, 0]}, look=CDAY,
       do=[fc("te", "scream"), pose("te", POINT, 0.0, keep=True), fc("ch", "shock"), fc("ro", "fear"), pose("ro", SCARED, 0.2, keep=True)],
       shots=[sh(0, "te", "medium", "chest", -8, el=-4, fov=54, move="push", amount=0.06, **W), sh("w2", ["te", "ch"], 0.3, "chest", 0, el=4, fov=52, **W)],
       sfx=[["gp_whoosh", 0.0, 0.4]]),
     # 9 수상했다. 그래서 나는, 사진을 몰래 챙겼다
     B(CLASS, {"ch": [0.0, 8.0, 0]}, look="gp_class_sunset",
-      do=[hold("ch", "gp_ph_a", 0), fc("ch", "cold"), pose("ch", THINK, 0.0), pose("ch", STARE, "w1", keep=True), look("ch", 40, 0, "w2"), look("ch", -40, 0, "w3"), look("ch", 0, 0, "w4"), fc("ch", "smug", "w4")],
-      shots=[sh(0, "ch", "close", "chest", 8, el=0, fov=50, move="push", amount=0.05, **W), sh("w1", "ch", "wide", "chest", -6, el=6, fov=52, move="push", amount=0.08, **W)],
+      do=[hold("ch", "gp_ph_a", 0), fc("ch", "cold"), pose("ch", THINK, 0.0), pose("ch", STARE, "w1", keep=True), look("ch", 14, 0, "w2"), look("ch", -14, 0, "w3"), look("ch", 0, 0, "w4"), fc("ch", "smug", "w4")],
+      shots=[sh(0, "ch", 0.40, "chest", 8, el=0, fov=50, move="push", amount=0.05, **W), sh("w1", "ch", 0.36, "chest", -6, el=6, fov=52, move="push", amount=0.08, **W)],
       sfx=[["gp_paper", "w3", 0.55]]),
     # 10a 그날 밤, 사진을 다시 봤다
     B(ROOM, {"cp": [0.0, 7.0, 0]}, look=RNIGHT, text="그날 밤, 다시 봤다.",
-      do=[sitf("cp"), hold("cp", "gp_ph_a", 0), pose("cp", {"rarm.swing": 88, "rarm.raise": -20, "larm.swing": 60, "larm.raise": -24, "head.nod": 14}, 0.0, keep=True), fc("cp", "neutral"), fc("cp", "worried", "w2")],
-      shots=[sh(0, "cp", "wide", "chest", -8, el=8, fov=52, move="push", amount=0.1, **W)],
+      do=[hold("cp", "gp_ph_a", 0), pose("cp", STARE, 0.0, keep=True), fc("cp", "neutral"), fc("cp", "worried", "w2")],
+      shots=[sh(0, "cp", 0.40, "chest", -8, el=4, fov=52, move="push", amount=0.1, **W)],
       sfx=[["gp_cricket", 0.0, 0.35]]),
     # 10b 그 애가, 한 줄 앞에 서 있었다
     B(ROOM, {}, look=RNIGHT, text="그 애가, 한 줄 앞에 있었다.",
@@ -390,7 +391,7 @@ BEATS = [
     # 13b 그 애는 맨 앞줄까지 와 있었다
     B(ROOM, {}, look="gp_room_morning", 
       props=[board("gp_pic_c", y=6.0, hide="w1"), board("gp_pic_d", y=6.0, show="w1", hide="w3"), board("gp_zoom_d", y=6.0, show="w3"), mk("cv", 0.0, 6.3, 1.2, 9.6, 6.6)],
-      shots=[vshot(0), vshot("w3", size=0.36)],
+      shots=[vshot(0), vshot("w3", size=0.37)],
       sfx=[["gp_slide", "w1-0.1", 0.65], ["gp_eerie", "w3", 0.5]]),
     # 14 로운: 이거 귀신이잖아! 태우자!
     B(CLASS, {"ro": [-2.4, 8.0, 335], "ch": [2.6, 7.6, 35]}, look=CDAY,
@@ -399,19 +400,18 @@ BEATS = [
       sfx=[["gp_comic", 0.0, 0.4], ["gp_whoosh", "w2", 0.35]]),
     # 15 채이: 잠깐. 얘, 뭘 가리키고 있어
     B(CLASS, {"ch": [2.2, 8.0, 20], "ro": [-2.6, 7.6, 330]}, look=CDAY,
-      do=[hold("ch", "gp_ph_d", 0), pose("ch", STOP, 0.0), pose("ch", STARE, "w1", keep=True), fc("ch", "determined"), fc("ch", "awe", "w2"), fc("ro", "worried"), look("ro", -35, 10, "w1")],
-      shots=[sh(0, "ch", "medium", "chest", 8, el=0, fov=52, move="push", amount=0.1, **W)],
+      do=[hold("ch", "gp_ph_d", 0), pose("ch", STARE, 0.0, keep=True), fc("ch", "determined"), fc("ch", "awe", "w2"), fc("ro", "worried"), look("ro", -35, 10, "w1")],
+      shots=[sh(0, "ch", 0.40, "chest", 8, el=0, fov=52, move="push", amount=0.1, **W)],
       sfx=[["gp_truth", "w2", 0.35]]),
     # 16a 손끝이 가리킨 곳은,
     B(CLASS, {}, look=CDAY, text="손끝이 가리킨 곳은,",
       props=[board("gp_zoom_point", y=6.0), mk("cv", 0.0, 6.3, 1.2, 9.6, 6.6)],
-      shots=[vshot(0, size=0.35)],
+      shots=[vshot(0, size=0.37)],
       sfx=[["gp_slide", 0.0, 0.4]]),
     # 16b 학교 종탑이었다
-    B(STEPS, {"ch": [1.4, 14.0, 200], "ro": [-2.6, 14.6, 200]}, look="gp_steps_day", text="학교 종탑이었다.",
-      do=[fc("ch", "awe"), fc("ro", "awe"), pose("ch", {"larm.swing": 128, "larm.raise": 6, "head.nod": -14}, 0.0, keep=True), look("ro", 0, -16, 0.0)],
+    B(STEPS, {}, look="gp_steps_day", text="학교 종탑이었다.",
       props=[mk("tv", 5.0, 2.0, 0.0, 12.0, 21.0)],
-      shots=[sh(0, "prop:tv", 0.8, "chest", -25, el=-7, fov=66, move="pull", amount=0.03, **W)],
+      shots=[sh(0, "prop:tv", 0.8, "chest", 25, el=-7, fov=66, move="pull", amount=0.03, **W)],
       sfx=[["gp_bell", 0.1, 0.5]]),
     # 17 우리는 밤에, 몰래 학교로 숨어들었다
     B(STEPS, {"ch": [2.2, 14.0, 180], "ro": [-2.2, 15.6, 180]}, look="gp_steps_night",
@@ -420,12 +420,12 @@ BEATS = [
       sfx=[["gp_wind", 0.0, 0.4], ["gp_cricket", 0.0, 0.3]]),
     # 18 로운: 나 안 무서워. 진짜 안 무서워. 손만 잡아 줘
     B(CORR, {"ro": [-1.9, 4.0, 0], "ch": [1.9, 4.6, 0]}, look="gp_corr_night",
-      do=[fc("ro", "smug"), pose("ro", ARMS_X, 0.0, keep=True), fc("ro", "worried", "w3"), fc("ro", "teary", "w6"), pose("ro", {"larm.swing": 40, "larm.raise": 40, "rarm.swing": 60, "rarm.raise": -30, "head.tilt": 8}, "w6", keep=True), hold("ch", "gp_flash", 0), pose("ch", OFFER, 0.0, keep=True), fc("ch", "neutral"), look("ch", 35, 0, "w6"), fc("ch", "cold", "w6")],
+      do=[fc("ro", "smug"), pose("ro", ARMS_X, 0.0, keep=True), fc("ro", "worried", "w3"), fc("ro", "teary", "w6"), pose("ro", {"larm.swing": 40, "larm.raise": 40, "rarm.swing": 60, "rarm.raise": -30, "head.tilt": 8}, "w6", keep=True), fc("ch", "neutral"), look("ch", 14, 0, "w6"), fc("ch", "cold", "w6")],
       shots=[sh(0, "ro", "medium", "chest", -8, el=0, fov=54, move="push", amount=0.05, **W), sh("w5", ["ro", "ch"], 0.3, "chest", 0, el=4, fov=52, move="push", amount=0.05, **W)],
       sfx=[["gp_wind", 0.0, 0.3], ["gp_comic", "w6", 0.4]]),
     # 19 삐걱. 계단을 오르는데, 로운이가 멈춰 섰다
     B(STAIR, {"ch": [2.0, 1.0, 0], "ro": [-2.0, -1.0, 0]}, look="gp_stair_night",
-      do=[walk("ch", 2.0, 5.0, 0.0), walk("ro", -2.0, 2.2, 0.0), hold("ch", "gp_flash", 0), fc("ch", "worried"), fc("ro", "worried"), fc("ro", "fear", "w3"), look("ro", 45, 0, "w3"), fc("ch", "shock", "w4"), look("ch", 40, 0, "w4")],
+      do=[walk("ch", 2.0, 5.0, 0.0), walk("ro", -2.0, 2.2, 0.0), fc("ch", "worried"), fc("ro", "worried"), fc("ro", "fear", "w3"), look("ro", 30, 0, "w3"), fc("ch", "shock", "w4"), look("ch", 14, 0, "w4")],
       shots=[sh(0, ["ch", "ro"], 0.3, "chest", 0, el=8, fov=54, move="push", amount=0.05, **W)],
       sfx=[["gp_creak", 0.0, 0.65], ["gp_step_wood", "w1", 0.5]]),
     # 20 로운: 채이야. 우리 둘인데, 왜 발소리가 셋이야?
@@ -447,9 +447,9 @@ BEATS = [
       sfx=[["gp_wind", 0.0, 0.35], ["gp_truth", "w2", 0.3]]),
     # 23a 상자 안엔, 30년 전 졸업장
     B(BELFRY, {"ch": [2.8, -0.8, 15], "ro": [-2.8, -0.8, 345]}, look=BNIGHT, text="상자 안엔, 삼십 년 전 졸업장이 한 장.",
-      do=[pose("ch", LEAN, 0.0, keep=True), pose("ro", LEAN, 0.0, keep=True), fc("ch", "awe"), fc("ro", "awe")],
+      do=[pose("ch", PEER, 0.0, keep=True), pose("ro", PEER, 0.0, keep=True), fc("ch", "awe"), fc("ro", "awe")],
       props=[P("gp_box_open", 0.0, 2.6, 0, name="box"), P("gp_dust", 0.0, 2.6, 0, name="dust", hide=1.4)],
-      shots=[sh(0, ["ch", "ro"], 0.3, "chest", 0, el=20, fov=54, move="push", amount=0.08, **W)],
+      shots=[sh(0, ["ch", "ro"], 0.3, "chest", 0, el=25, fov=54, move="push", amount=0.08, **W)],
       sfx=[["gp_box", 0.0, 0.65], ["gp_dust", 0.15, 0.5]]),
     # 24a 그리고 별 모양 배지
     B(BELFRY, {}, look=BNIGHT, text="그리고 별 배지.",
@@ -459,7 +459,7 @@ BEATS = [
     # 24b 사진 속 그 애가, 달고 있던 거였다
     B(BELFRY, {}, look=BNIGHT, text="사진 속 그 애 거였다.",
       props=[board("gp_zoom_d", y=2.0), mk("cv", 0.0, 2.3, 1.2, 9.6, 6.6)],
-      shots=[vshot(0, size=0.36)],
+      shots=[vshot(0, size=0.37)],
       sfx=[["gp_truth", "w3", 0.45]]),
     # 25a 채이: 졸업장 이름이, 한가람?
     B(BELFRY, {}, look=BNIGHT, text="졸업장 이름이, 한가람?",
@@ -474,12 +474,12 @@ BEATS = [
     # 26a 그때, 문이 벌컥 열렸다
     B(BELFRY, {"ch": [3.8, 5.0, 60], "ro": [1.2, 6.6, 60]}, look=BNIGHT, text="그때, 문이 벌컥 열렸다.",
       do=[fc("ch", "shock"), fc("ro", "scream"), turn("ch", 120, "w1"), turn("ro", 120, "w1"), pose("ro", GUARD, "w2", keep=True)],
-      props=[P("gp_door", -8.0, -3.0, 0, name="d0", yaw=315, hide="w2"), P("gp_door_slam", -8.0, -3.0, 0, name="d1", yaw=315, show="w2", delay="w2"), mk("dv", -6.0, -1.0, 0.0, 6.0, 8.0)],
+      props=[P("gp_door", -8.0, -3.0, 0, name="d0", yaw=0, hide="w2"), P("gp_door_slam", -8.0, -3.0, 0, name="d1", yaw=0, show="w2", delay="w2"), mk("dv", -6.0, -1.0, 0.0, 6.0, 8.0)],
       shots=[sh(0, "prop:dv", 0.5, "chest", 25, el=4, fov=54, move="push", amount=0.06, **W)],
       sfx=[["gp_heart", 0.0, 0.5], ["gp_slam", "w2", 0.7]]),
     # 26b 세 번째 발소리의 주인이었다
     B(BELFRY, {"te": [-1.0, -2.0, 0]}, look=BNIGHT, text="세 번째 발소리였다.",
-      do=[walk("te", -0.4, 3.0, 0.0), hold("te", "gp_flash", 0), fc("te", "cold")],
+      do=[walk("te", -0.4, 3.0, 0.0), fc("te", "cold")],
       shots=[sh(0, "te", "wide", "chest", 0, el=-4, fov=54, move="push", amount=0.1, **W)],
       sfx=[["gp_step_wood", 0.0, 0.6]]),
     # 27 담임: 그 사진, 안 버렸구나
@@ -488,52 +488,52 @@ BEATS = [
       shots=[sh(0, "te", "medium", "chest", -8, el=2, fov=52, move="push", amount=0.08, **W)],
       sfx=[["gp_wind", 0.0, 0.3]]),
     # 28 선생님은 한참 만에, 입을 열었다
-    B(BELFRY, {"te": [0.0, 1.0, 0], "ch": [3.4, 3.4, 40], "ro": [-3.4, 3.4, 320]}, look=BNIGHT,
+    B(BELFRY, {"te": [0.0, -2.6, 0], "ch": [3.5, 4.0, 30], "ro": [-3.5, 4.0, 330]}, look=BNIGHT,
       do=[sitf("te"), sitf("ch"), sitf("ro"), fc("te", "calm_sad"), look("te", 0, 14, 0.0), look("te", 0, -2, "w3"), fc("ch", "worried"), fc("ro", "worried")],
       shots=[sh(0, ["te", "ch", "ro"], "wide", "chest", 0, el=8, fov=54, move="push", amount=0.08, **W)],
       sfx=[["gp_wind", 0.0, 0.3]]),
     # 29a 담임: 30년 전 졸업식 날, 눈이 엄청 왔어
     B(STEPS, {}, look="gp_steps_snow", text="삼십 년 전 졸업식 날, 눈이 엄청 왔어.",
-      props=[P("gp_snowfall", 0.0, 0.0, 0, name="snow"), mk("sv", 0.0, 0.0, 0.0, 12.0, 14.0)],
+      props=[P("gp_snowfall", 0.0, -9.0, 0, name="snow"), mk("sv", 0.0, 0.0, 0.0, 12.0, 14.0)],
       shots=[sh(0, "prop:sv", 0.6, "chest", 0, el=6, fov=54, move="push", amount=0.08, **W)],
       sfx=[["gp_snow_wind", 0.0, 0.5]]),
     # 29b 그날 아침, 동생이 쓰러졌지
     B(SNOW, {"ks": [0.0, 4.0, 15]}, look=SDAY, text="그날 아침, 동생이 쓰러졌지.",
       do=[fc("ks", "fear"), look("ks", 30, 0, "w2")],
-      props=[P("gp_snowfall", 0.0, 0.0, 0, name="snow")],
+      props=[P("gp_snowfall", 0.0, -9.0, 0, name="snow")],
       shots=[sh(0, "ks", "medium", "chest", 14, el=4, fov=52, move="push", amount=0.08, **W)],
       sfx=[["gp_snow_wind", 0.0, 0.4], ["gp_heart", "w2", 0.4]]),
     # 30 열세 살 선생님은, 동생을 업고 눈길을 달렸다
     B(SNOW, {"ks": [0.0, -16.0, 0]}, look=SDAY,
       do=[run("ks", 0.0, 6.0, 0.0), fc("ks", "grit")],
-      props=[P("gp_snowfall", 0.0, 0.0, 0, name="snow")],
+      props=[P("gp_snowfall", 0.0, -9.0, 0, name="snow")],
       shots=[sh(0, "ks", "wide", "chest", 12, el=8, fov=54, follow=True, **W), sh("w4", "ks", "medium", "chest", -20, el=2, fov=54, follow=True, **W)],
       sfx=[["gp_snow_step", 0.0, 0.6], ["gp_snow_step", 1.9, 0.6], ["gp_snow_wind", 0.0, 0.4]]),
     # 31a 동생은 살았다
     B(SNOW, {"ks": [0.0, 4.0, 340]}, look=SDAY, text="동생은 살았다.",
       do=[fc("ks", "teary"), fc("ks", "smile", "w1")],
-      props=[P("gp_snowfall", 0.0, 0.0, 0, name="snow")],
+      props=[P("gp_snowfall", 0.0, -9.0, 0, name="snow")],
       shots=[sh(0, "ks", "medium", "chest", -12, el=2, fov=52, move="push", amount=0.1, **W)],
       sfx=[["gp_warm", "w1", 0.45]]),
     # 31b 하지만 학교에 왔을 땐, 모두 떠난 뒤였다
     B(STEPS, {"ki": [0.0, 13.0, 180]}, look="gp_steps_snow", text="하지만 학교엔, 아무도 없었다.",
       do=[pose("ki", {"torso.pitch": 8, "head.nod": 16, "arms.swing": (4, 4)}, "w2", keep=True), fc("ki", "calm_sad")],
-      props=[P("gp_snowfall", 0.0, 4.0, 0, name="snow")],
+      props=[P("gp_snowfall", 0.0, -9.0, 0, name="snow")],
       shots=[sh(0, "ki", "wide", "chest", 0, el=6, fov=60, move="pull", amount=0.14, **W)],
       sfx=[["gp_snow_wind", 0.0, 0.5]]),
     # 32a 담임: 나만, 졸업 사진에 없어
     B(BELFRY, {"te": [0.0, 2.0, 0]}, look=BNIGHT, text="나만, 졸업 사진에 없어.",
-      do=[sitf("te"), hold("te", "gp_star", 0), pose("te", {"rarm.swing": 80, "rarm.raise": -16, "head.nod": 14}, 0.0, keep=True), fc("te", "calm_sad"), fc("te", "teary", "w2")],
-      shots=[sh(0, "te", "medium", "chest", 8, el=4, fov=52, move="push", amount=0.08, **W)]),
+      do=[sitf("te"), pose("te", {"rarm.swing": 80, "rarm.raise": -16, "head.nod": 14}, 0.0, keep=True), fc("te", "calm_sad"), fc("te", "teary", "w2")],
+      shots=[sh(0, "te", 0.33, "chest", 8, el=4, fov=52, move="push", amount=0.08, **W)]),
     # 32b 그게 참, 오래 남더라
     B(BELFRY, {"te": [-2.4, 2.0, 340], "ch": [2.6, 2.6, 30]}, look=BNIGHT, text="그게 참, 오래 남더라.",
-      do=[sitf("te"), sitf("ch"), fc("te", "teary"), fc("te", "smile", "w2"), fc("ch", "teary"), look("ch", 25, 0, 0.0)],
+      do=[sitf("te"), sitf("ch"), fc("te", "teary"), fc("te", "smile", "w2"), fc("ch", "teary"), look("ch", 12, 0, 0.0)],
       shots=[sh(0, ["te", "ch"], 0.3, "chest", 0, el=6, fov=52, move="push", amount=0.08, **W)],
       sfx=[["gp_wind", 0.0, 0.25]]),
     # 33 사진 속 그 애는, 귀신이 아니었다
     B(BELFRY, {}, look=BNIGHT,
       props=[board("gp_zoom_d", y=2.0), mk("cv", 0.0, 2.3, 1.2, 9.6, 6.6)],
-      shots=[vshot(0, size=0.36)],
+      shots=[vshot(0, size=0.37)],
       sfx=[["gp_truth", "w3", 0.5]]),
     # 34 30년 동안 졸업을 기다린, 선생님의 마음이었다
     B(STEPS, {"ki": [2.0, 9.0, 15], "te": [-2.2, 8.0, 345]}, look="gp_steps_day",
@@ -542,24 +542,24 @@ BEATS = [
       sfx=[["gp_warm", "w4", 0.5]]),
     # 35 채이: 로운아. 애들 다 불러
     B(CLASS, {"ch": [2.2, 8.0, 25], "ro": [-2.5, 7.8, 330]}, look=CDAY,
-      do=[fc("ch", "determined"), pose("ch", FIST, "w1", keep=True), fc("ro", "worried"), fc("ro", "smile", "w2"), pose("ro", THUMB, "w2", keep=True)],
+      do=[fc("ch", "determined"), pose("ch", FIST, "w1", keep=True), fc("ro", "worried"), fc("ro", "smile", "w2"), pose("ro", FIST, "w2", keep=True)],
       shots=[sh(0, ["ch", "ro"], 0.3, "chest", 0, el=0, fov=52, move="push", amount=0.12, **W)],
       sfx=[["gp_whoosh", 0.0, 0.35]]),
     # 36 다음 날, 우리는 졸업식을 하나 더 열었다
-    B(GYM, {"te": [0.0, 2.0, 0], "m0": [3.0, 0.4, 340], "m1": [-3.0, 0.4, 20], "m2": [5.0, 3.0, 320], "m3": [-5.0, 3.0, 40], "ro": [-1.7, -2.2, 0], "ch": [1.7, -2.2, 0]}, look=GDAY,
-      do=[fc("te", "shock"), pose("te", GUARD, "w2", keep=True)] + [fc(k, "laugh") for k in ("m0", "m1", "m2", "m3", "ro", "ch")] + [pose(k, CHEER, "w%d" % (1 + j % 3), keep=True) for j, k in enumerate(("m0", "m1", "m2", "m3", "ro", "ch"))],
-      props=[P("gp_confetti", 0.0, 2.0, 0, name="cf")],
-      shots=[sh(0, ["te", "m0", "m1"], "wide", "chest", 0, el=8, fov=58, move="pull", amount=0.08, **W)],
+    B(GYM, {"te": [0.0, 3.0, 0], "m0": [2.8, -1.6, 350], "m1": [-2.8, -1.6, 10], "ro": [-4.6, 3.4, 30], "ch": [4.6, 3.4, 330]}, look=GDAY,
+      do=[fc("te", "shock"), pose("te", GUARD, "w2", keep=True)] + [fc(k, "laugh") for k in ("m0", "m1", "ro", "ch")] + [pose(k, WAVE_SMALL, "w%d" % (1 + j % 3), keep=True) for j, k in enumerate(("m0", "m1", "ro", "ch"))],
+      props=[P("gp_confetti", 0.0, -2.0, 0, name="cf")],
+      shots=[sh(0, ["te", "ch", "ro"], 0.3, "chest", 0, el=8, fov=58, move="pull", amount=0.08, **W)],
       sfx=[["gp_popper", "w1", 0.55], ["gp_popper", "w3", 0.5], ["gp_clap", "w2", 0.5]]),
     # 37a 채이: 한가람. 30년 지각했지만,
     B(GYM, {"ch": [0.0, 4.0, 0]}, look=GDAY, text="한가람. 삼십 년 지각했지만,",
       do=[hold("ch", "gp_diploma_flat", 0), pose("ch", STARE, 0.0, keep=True), fc("ch", "proud")],
-      shots=[sh(0, "ch", "medium", "chest", 6, el=0, fov=52, move="push", amount=0.08, **W)],
+      shots=[sh(0, "ch", 0.40, "chest", 6, el=0, fov=52, move="push", amount=0.08, **W)],
       sfx=[["gp_paper", 0.0, 0.4]]),
     # 37b 졸업을 축하합니다!
     B(GYM, {"ch": [2.5, 4.0, 50], "te": [-2.4, 4.0, 320], "m0": [1.6, -1.6, 0], "m1": [-1.6, -1.6, 0]}, look=GDAY, text="졸업을 축하합니다.",
-      do=[hold("ch", "gp_diploma", 0), pose("ch", OFFER, 0.0, keep=True), fc("ch", "laugh"), fc("te", "teary"), fc("m0", "laugh"), fc("m1", "laugh"), pose("m0", CHEER, "w1", keep=True), pose("m1", CHEER, "w1", keep=True)],
-      props=[P("gp_confetti", 0.0, 2.0, 0, name="cf")],
+      do=[hold("ch", "gp_diploma", 0), pose("ch", LOWOFFER, 0.0, keep=True), fc("ch", "laugh"), fc("te", "teary"), fc("m0", "laugh"), fc("m1", "laugh"), pose("m0", WAVE_SMALL, "w1", keep=True), pose("m1", WAVE_SMALL, "w1", keep=True)],
+      props=[P("gp_confetti", 0.0, -2.0, 0, name="cf")],
       shots=[sh(0, ["ch", "te"], 0.3, "chest", 0, el=4, fov=52, move="push", amount=0.08, **W)],
       sfx=[["gp_popper", "w1", 0.55], ["gp_clap", 0.2, 0.55]]),
     # 38 호랑이 선생님이, 아이처럼 엉엉 울었다
@@ -581,39 +581,39 @@ BEATS = [
     # 40 사진사 할아버지: 자, 웃어요! 하나, 둘, 셋!
     B(STEPS, {"gr": [1.9, 11.6, 10]}, look="gp_steps_day",
       do=[fc("gr", "laugh"), pose("gr", CHEER, "w1"), pose("gr", HOLD_UP, "w2", keep=True)],
-      props=[P("gp_camera_old", -2.0, 12.4, 0, name="cam"), P("gp_flashpop", -2.0, 13.4, 4.4, name="fl", show="w4+0.1", delay="w4+0.1")],
+      props=[P("gp_camera_old", -2.0, 12.4, 0, name="cam", show="w2"), P("gp_flashpop", -2.0, 13.4, 4.4, name="fl", show="w4+0.1", delay="w4+0.1")],
       shots=[sh(0, "gr", "medium", "chest", 6, el=0, fov=52, **W), sh("w2", ["gr", "prop:cam"], "wide", "chest", 0, el=2, fov=52, move="push", amount=0.06, **W)],
       sfx=[["gp_shutter", "w4+0.1", 0.65]]),
     # 41 찰칵. 옛날 사진 속 그 애는, 손을 흔들며 사라졌다
     B(CLASS, {}, look="gp_class_sunset",
       props=[board("gp_zoom_wave", y=6.0, hide="w4"), board("gp_pic_wave", y=6.0, show="w4", hide="w6"), board("gp_pic_gone", y=6.0, show="w6"), mk("cv", 0.0, 6.3, 1.2, 9.6, 6.6)],
-      shots=[vshot(0, size=0.36), vshot("w4")],
+      shots=[vshot(0, size=0.37), vshot("w4")],
       sfx=[["gp_shutter", 0.0, 0.5], ["gp_vanish", "w6-0.2", 0.6]]),
     # 42a 새 사진엔 우리 반 30명, 선생님까지 31명
     B(CLASS, {}, look=CDAY, text="새 사진엔, 선생님까지 서른한 명.",
-      props=[board("gp_pic_new", y=6.0), P("gp_num31", 0.0, 6.4, 10.0, name="n31", show="w3"), mk("cv", 0.0, 6.3, 0.9, 9.6, 11.6)],
-      shots=[vshot(0, size=0.52)],
+      props=[board("gp_pic_new", z=0.7, y=6.0), P("gp_num31", 0.0, 6.4, 8.5, name="n31", show="w3"), mk("cv", 0.0, 6.3, 0.2, 9.6, 9.8)],
+      shots=[vshot(0, size=0.47, fov=60)],
       sfx=[["gp_paper", 0.0, 0.45], ["gp_pop", "w3", 0.45]]),
     # 42b 이제 딱 맞았다
-    B(CLASS, {"ch": [2.2, 8.0, 15], "ro": [-2.2, 8.0, 345]}, look=CDAY, text="이제 딱 맞았다.",
-      do=[fc("ch", "laugh"), fc("ro", "neutral"), hold("ro", "gp_ph_new2", 0), pose("ro", STARE, 0.0, keep=True), pose("ch", CHEER, "w1", keep=True)],
+    B(CLASS, {"ch": [2.5, 8.0, 15], "ro": [-2.7, 8.0, 345]}, look=CDAY, text="이제 딱 맞았다.",
+      do=[fc("ch", "laugh"), fc("ro", "neutral"), hold("ro", "gp_ph_new2", 0), pose("ro", STARE, 0.0, keep=True), pose("ch", FIST, "w1", keep=True)],
       shots=[sh(0, ["ch", "ro"], 0.3, "chest", 0, el=2, fov=52, move="push", amount=0.08, **W)],
       sfx=[["gp_warm", "w1", 0.4]]),
     # 43 로운: 채이야. 다시 세 봐. 32명이야
     B(CLASS, {"ro": [-2.2, 8.0, 345], "ch": [2.4, 7.8, 30]}, look=CDAY,
       do=[hold("ro", "gp_ph_new2", 0), pose("ro", STARE, 0.0, keep=True), fc("ro", "worried"), fc("ro", "fear", "w4"), fc("ch", "smile"), fc("ch", "shock", "w4")],
       props=[P("gp_num32", 0.0, 6.0, 7.6, name="n32", show="w4"), mk("view", 0.0, 7.4, 0.0, 8.8, 10.8)],
-      shots=[sh(0, "ro", "medium", "chest", -8, el=0, fov=52, move="push", amount=0.06, **W), vshot("w4-0.05", "view", 0.58, el=4, fov=54)],
+      shots=[sh(0, "ro", 0.40, "chest", -8, el=0, fov=52, move="push", amount=0.06, **W), vshot("w4-0.05", "view", 0.58, el=4, fov=54)],
       sfx=[["gp_heart", 0.0, 0.4], ["gp_sting", "w4", 0.5]]),
     # 44 맨 뒷줄 끝. 처음 보는 꼬마가, 낡은 카메라를 메고 웃고 있었다
     B(CLASS, {}, look=CDAY,
       props=[board("gp_pic_new2", y=6.0, hide="w3"), board("gp_zoom_new2", y=6.0, show="w3"), mk("cv", 0.0, 6.3, 1.2, 9.6, 6.6)],
-      shots=[vshot(0), vshot("w3", size=0.35)],
+      shots=[vshot(0), vshot("w3", size=0.37)],
       sfx=[["gp_eerie", 0.0, 0.35], ["gp_truth", "w6", 0.45]]),
     # 45 평생 남만 찍어 주느라, 사진엔 한 번도 못 들어간 사람
     B(STEPS, {"gr": [1.8, 12.0, 0]}, look="gp_steps_day",
       do=[fc("gr", "calm_sad"), look("gr", 30, 10, 0.0), fc("gr", "smile", "w6"), look("gr", 0, 0, "w6")],
-      props=[P("gp_camera_old", -2.0, 12.4, 0, name="cam")],
+      props=[P("gp_camera_old", -2.0, 12.4, 0, name="cam", hide="w4")],
       shots=[sh(0, ["gr", "prop:cam"], "wide", "chest", 0, el=4, fov=52, move="push", amount=0.04, **W), sh("w4", "gr", "medium", "chest", 6, el=0, fov=52, move="push", amount=0.05, **W)],
       sfx=[["gp_wind", 0.0, 0.2]]),
     # 46 사진사 할아버지였다
@@ -719,6 +719,24 @@ def map_faces(beats):
 SEAT_LEG = 98.0      # 의자에 앉은 다리 swing (sit.py 결과): 상체 pose 가 다리를 펴서 일어서 버리지 않게 유지
 
 
+def solo_hide(beats):
+    """한 사람만 잡는 샷에서는 옆 사람을 숨김 (화면 끝에 소매 조각만 걸리는 것 방지). 다음 샷이 시작될 때 다시 보임."""
+    for b in beats:
+        who = list(b["place"])
+        if len(who) < 2:
+            continue
+        vis = {w: True for w in who}
+        for s in b["shots"]:
+            on = s["on"]
+            solo = isinstance(on, str) and on in b["place"]
+            for w in who:
+                want = (w == on) if solo else True
+                if want != vis[w]:
+                    at = -1.0 if s["at"] == 0 else s["at"]
+                    b["do"].append(dict(who=w, do="show" if want else "hide", at=at))
+                    vis[w] = want
+
+
 def seat_legs(beats):
     """의자에 앉은 사람의 pose 에 다리 키를 넣음 (act._legs_comp 가 torso.pitch 만큼 다리를 펴서 몸이 뜨는 것 방지).
     stand 이후의 pose 는 건드리지 않음."""
@@ -812,6 +830,7 @@ def main():
     json.dump(dict(words=[], times=[]), open(os.path.join(clip, "captions.json"), "w"))
     json.dump(dict(title=list(TITLE), subs=subs), open(os.path.join(clip, "subs.json"), "w"), ensure_ascii=False, indent=1)
     beats = beat_texts()
+    solo_hide(beats)
     early(beats)
     seat_legs(beats)
     map_faces(beats)

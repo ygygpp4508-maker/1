@@ -17,14 +17,7 @@ def make(src, out):
     im = ImageEnhance.Contrast(ImageEnhance.Color(im).enhance(1.2)).enhance(1.08).convert("RGBA")
     # 글자 안전 구역 (코르소 규칙): 1080x1920 기준 세로 430~1500, 가운데 폭 880 안
     SAFE_Y0, SAFE_Y1, SAFE_W = 430, 1500, 880
-    g = Image.new("L", (1, 1920))
-    for y in range(1920):                       # 글자 줄 뒤만 어둡게 (위 430~720, 아래 1210~1500)
-        a = max(0.0, 1 - abs(y - 1370) / 330)    # 아래 두 줄 뒤만 살짝 어둡게
-        g.putpixel((0, y), int(70 * min(1.0, a * 1.4)))
-    shade = Image.merge("RGBA", [Image.new("L", (1080, 1920), 0)] * 3 + [g.resize((1080, 1920))])
-    im.alpha_composite(shade)
-    lines = [(490, "3년째 말도 안 하는", 96, (255, 255, 255), 10), (622, "라이벌과", 150, (255, 120, 96), 13),
-             (1290, "무인도에", 110, (255, 255, 255), 11), (1420, "단둘이 떨어졌다", 140, (255, 214, 90), 13)]
+    lines = [(494, "우리 반은 30명인데", 104, (255, 255, 255), 11), (628, "사진엔 31명?", 142, (255, 214, 90), 14)]
     for y, text, size, col, sw in lines:
         while True:
             t = O.outlined(text, size, col, sw)

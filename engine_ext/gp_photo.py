@@ -60,9 +60,11 @@ def _photo(k, img, s=1.0, d=1, th=0.12):
             M.append(1 if i == j == 1 else 0)
     F.append((n, n + 1, n + 3, n + 2))
     F += [(0, 1, 2, 3, n + 1, n), (15, 14, 13, 12, n + 2, n + 3), (3, 7, 11, 15, n + 3, n + 1), (12, 8, 4, 0, n, n + 2)]
-    M += [0] * 5
-    ob = G._mesh(k, V, F, PAPER, 0.9, 0.12, smooth=False, mats=M, extra=((PAPER, 0.9, 0.0),))
+    M += [2 if d < 0 else 0] + [0] * 4
+    ob = G._mesh(k, V, F, PAPER, 0.9, 0.12, smooth=False, mats=M, extra=((PAPER, 0.9, 0.0),) * (2 if d < 0 else 1))
     ob.data.materials[1] = _mat(img)
+    if d < 0:
+        ob.data.materials[2] = _mat("gp_back")
     uv = ob.data.uv_layers.new(name="UVMap")
     for p in ob.data.polygons:
         if p.material_index == 1:
@@ -70,6 +72,10 @@ def _photo(k, img, s=1.0, d=1, th=0.12):
                 c = ob.data.vertices[ob.data.loops[li].vertex_index].co
                 # +y 에서 보면 +x 가 화면 왼쪽
                 uv.data[li].uv = (0.5 - d * c.x / (2 * w), (c.z - b) / h)
+        if p.material_index == 2:                       # 뒷면 (반대쪽에서 보므로 좌우를 뒤집음)
+            for li in p.loop_indices:
+                c = ob.data.vertices[ob.data.loops[li].vertex_index].co
+                uv.data[li].uv = (0.5 + d * c.x / (2 * (w + b)), c.z / (h + 2 * b))
     return ob
 
 

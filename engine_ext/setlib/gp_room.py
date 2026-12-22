@@ -198,8 +198,9 @@ def build(rng, lk):
     if night:
         K.front_fill("#e8dcf4", 1.0)
         K.light((nx + 0.1, ny + 1.4, 3.9), "#ffc66e", 420.0, 0.6)
-        k = K.area((0.5, 2.5, CEIL - 0.9), "#ffe0b4", 520.0, size=6.0)
+        k = K.area((0.5, 8.5, CEIL - 0.9), "#ffe2bc", 540.0, size=8.0)                            # 인물 자리(y 4.6..9) 앞 위에서
         k.data.use_shadow = True
+        S.sun(0.7, 22.0, 8.0, "#ffe6cc", 20.0, False).data.specular_factor = 0.0                  # 얼굴 채움 (카메라 쪽, 그림자 없음)
         for y in (19.0, 33.0):                                                                    # 앞 벽(y=14)에 닿지 않게
             K.area((0.0, y, CEIL - 0.9), "#d8ccf0", 300.0, size=9.0)
         S.sun(0.35, 14.0, 180.0, "#c8d0ff", 20.0, False).data.specular_factor = 0.0

@@ -369,15 +369,15 @@ BEATS = [
       props=[fly("ac_dog_run", "dog", [(0.0, -1.8, -4.0, 0.0), (2.2, -1.8, 9.6, 0.0)])],
       shots=[sh(0, "d3", "wide", "chest", 8, el=8, fov=56, follow=True, **W)], sfx=[["ac_run", 0.0, 0.5], ["ac_bark", 0.3, 0.45], ["ac_birds", 0.0, 0.35]]),
     # 5b 내 얼굴만 한 민들레를 찾았다
-    B(HILL, {"d3": [2.9, 1.6, 300]}, look=HM, text="내 얼굴만 한 민들레를 찾았다.",
+    B(HILL, {"d3": [-2.9, 1.6, 60]}, look=HM, text="내 얼굴만 한 민들레를 찾았다.",
       do=[fc("d3", "awe"), pose("d3", GUARD, 0.2, keep=True)],
-      props=[P("ac_dandelion", -0.4, 0.0, 0, name="dd"), dog("sit", -3.2, 2.6), mk("view", 0.0, 1.2, 0.0, 9.0, 7.4)],
+      props=[P("ac_dandelion", 0.6, 0.0, 0, name="dd"), dog("sit", 3.4, 2.8), mk("view", 0.0, 1.2, 0.0, 9.0, 7.4)],
       shots=[vshot(0, "view", 0.5, el=4, fov=54)], sfx=[["ac_warm", 0.1, 0.45]]),
     # 6 도하: 빨리 어른이 되게 해 주세요! 후!
-    B(HILL, {"d3": [2.9, 1.6, 300]}, look=HM,
+    B(HILL, {"d3": [-2.9, 1.6, 60]}, look=HM,
       do=[fc("d3", "smile"), pose("d3", WISH, 0.0, keep=True), pose("d3", BLOW, "w5+0.00", keep=True), fc("d3", "determined", "w5+0.00")],
-      props=[P("ac_dandelion", -0.4, 0.0, 0, name="dd", hide="w5+0.20"), P("ac_dandelion_blow", -0.4, 0.0, 0, name="db", yaw=180, show="w5+0.20", delay="w5+0.20"), mk("view", 0.0, 1.2, 0.0, 9.0, 7.4)],
-      tail=0.5, shots=[cu(0, "d3", 20, el=2), vshot("w5-0.10", "view", 0.5, el=4, fov=54)], sfx=[["ac_blow", "w5+0.10", 0.6]]),
+      props=[P("ac_dandelion", 0.6, 0.0, 0, name="dd", hide="w5+0.20"), P("ac_dandelion_blow", 0.6, 0.0, 0, name="db", show="w5+0.20", delay="w5+0.20"), mk("view", 0.0, 1.2, 0.0, 9.0, 7.4)],
+      tail=0.5, shots=[cu(0, "d3", -20, el=2), vshot("w5-0.10", "view", 0.5, el=4, fov=54)], sfx=[["ac_blow", "w5+0.10", 0.6]]),
     # 7 그런데 홀씨 하나가, 내 콧속으로 쏙 들어왔다
     B(HILL, {"d3": [0.0, 7.0, 0]}, look=HM,
       do=[fc("d3", "awe"), look("d3", 0, -14, 0.0), fc("d3", "shock", "w4"), pose("d3", NOSE, "w4+0.2", keep=True), fc("d3", "worried", "w5")],
@@ -451,9 +451,9 @@ BEATS = [
              P("ac_yearwind", 0.0, 8.0, 1.0, name="y3", show="w3", delay="w3", hide="w3+0.8"), mk("view", 0.0, 6.4, 0.0, 8.8, 11.4)],
       shots=[vshot(0, "view", 0.58, el=4, fov=56)], sfx=[["ac_achoo_chain", 0.1, 0.6]]),
     # 22 겨우 멈췄을 땐, 거울 속에 수염 난 아저씨가 있었다
-    B(ADULT, {"dm": [-1.6, 2.4, 160], "dn": [-3.6, -7.0, 0]}, look=AD,
+    B(ADULT, {"dm": [-2.4, 0.6, 160], "dn": [-5.0, -7.6, 0]}, look=AD,
       do=[fc("dm", "shock"), fc("dn", "shock"), pose("dm", {"rarm.swing": 118, "rarm.raise": -30}, "w5", keep=True), pose("dn", {"larm.swing": 118, "larm.raise": -30}, "w5", keep=True)],
-      props=[P("ac_mirror", -3.6, -5.4, 0, name="mr"), mk("mv", -3.0, -2.0, 0.0, 7.4, 8.2)],
+      props=[mk("mv", -4.0, -3.0, 0.0, 7.4, 8.2)],
       shots=[vshot(0, "mv", 0.5, el=4, fov=54)], sfx=[["ac_mirror", "w2", 0.5]]),
     # 23 38살. 25번이나, 재채기를 한 거였다
     B(ADULT, one("dm"), look=AD, do=[fc("dm", "shock"), pose("dm", HANDS_LOOK, "w2", keep=True), fc("dm", "worried", "w3")],
@@ -477,7 +477,7 @@ BEATS = [
     B(ADULT, {"dm": [1.8, 6.4, 0]}, look=AD, do=[fc("dm", "laugh"), fc("dm", "worried", "w2"), look("dm", -34, 16, "w3"), look("dm", 24, 16, "w4")],
       props=[P("ac_bed_empty", -2.2, 5.6, 0, name="bed"), mk("view", 0.0, 6.0, 0.0, 7.6, 7.0)], shots=[vshot(0, "view", 0.48, el=8, fov=54)], sfx=[["ac_empty", "w3", 0.5]]),
     # 30 벽엔 낡은 목줄만, 걸려 있었다
-    B(ADULT, {}, look=AK, props=[P("ac_leash", 0.0, -7.2, 3.4, name="ls"), mk("lv", 0.0, -7.0, 2.4, 4.6, 4.6)], shots=[vshot(0, "lv", 0.36, el=2)], sfx=[["ac_leash", "w2", 0.5]]),
+    B(ADULT, {}, look=AK, props=[P("ac_leash", 4.5, -7.4, 3.8, name="ls"), mk("lv", 4.5, -7.2, 2.8, 4.6, 4.6)], shots=[vshot(0, "lv", 0.36, el=2)], sfx=[["ac_leash", "w2", 0.5]]),
     # 31 콩이의 마지막 날도, 나는 기억나지 않았다
     B(ADULT, one("dm"), look=AK, do=[fc("dm", "calm_sad"), pose("dm", SAD, 0.2, keep=True), fc("dm", "teary", "w3")], shots=[cu(0, "dm", -8, amount=0.12)], sfx=[["ac_bell", 0.2, 0.25]]),
     # 32 봄이: 아빠가, 열세 살 아빠가 오면, 이 공책 주랬어
@@ -512,10 +512,10 @@ BEATS = [
     # 41 봄이는, 끝까지 웃었다. 그래서 내가, 울어 버렸다
     B(HILL, {"dm": [-1.2, 6.4, 335], "bo": [1.2, 7.4, 25]}, look=HS, do=[sitf("dm"), fc("bo", "laugh"), fc("dm", "teary"), fc("dm", "cry", "w4"), look("dm", 0, 14, "w4")], shots=[two(0, ["dm", "bo"], size=0.34, amount=0.12)], sfx=[["ac_hug", 0.2, 0.4], ["ac_wind_sunset", 0.0, 0.3]]),
     # 42 도하: 이제, 하루도 건너뛰지 않게 해 주세요. 후!
-    B(HILL, {"dm": [2.9, 1.6, 300], "bo": [-3.4, 4.4, 200]}, look=HS,
+    B(HILL, {"dm": [-2.9, 1.6, 60], "bo": [-4.2, 4.6, 60]}, look=HS,
       do=[fc("dm", "teary"), pose("dm", WISH, 0.0, keep=True), pose("dm", BLOW, "w6+0.00", keep=True), fc("dm", "determined", "w6+0.00"), pose("bo", WAVE_SMALL, "w6-0.10", keep=True)],
-      props=[P("ac_dandelion", -0.4, 0.0, 0, name="dd", hide="w6+0.20"), P("ac_dandelion_blow", -0.4, 0.0, 0, name="db", yaw=180, show="w6+0.20", delay="w6+0.20"), mk("view", 0.0, 1.2, 0.0, 9.4, 8.0)],
-      tail=0.7, shots=[cu(0, "dm", 20, el=2), vshot("w6-0.10", "view", 0.52, el=4, fov=56)], sfx=[["ac_blow", "w6+0.10", 0.6], ["ac_rewind", "w6+0.40", 0.55]]),
+      props=[P("ac_dandelion", 0.6, 0.0, 0, name="dd", hide="w6+0.20"), P("ac_dandelion_blow", 0.6, 0.0, 0, name="db", show="w6+0.20", delay="w6+0.20"), mk("view", 0.0, 1.2, 0.0, 9.4, 8.0)],
+      tail=0.7, shots=[cu(0, "dm", -20, el=2), vshot("w6-0.10", "view", 0.52, el=4, fov=56)], sfx=[["ac_blow", "w6+0.10", 0.6], ["ac_rewind", "w6+0.40", 0.55]]),
     # 43 에취! 눈을 떠 보니, 콩이가 내 얼굴을 핥고 있었다
     B(HILL, {"d3": [-1.3, 6.0, 0]}, look=HM,
       do=[sitf("d3"), pose("d3", SNEEZE, 0.1, keep=True), fc("d3", "sleep"), pose("d3", {"arms.swing": (30, 30), "arms.raise": (12, 12)}, "w1", keep=True), fc("d3", "shock", "w3"), fc("d3", "laugh", "w5")],
@@ -542,6 +542,10 @@ BEATS = [
     B(HILL, {"d3": [0.0, 7.0, 0]}, look=HM, text="봄이가, 기다리니까.", tail=0.4, do=[fc("d3", "smile"), look("d3", 0, -14, 0.2), fc("d3", "laugh", "w1")],
       props=[P("ac_seed", 2.2, 5.0, 5.6, name="sd")], shots=[cu(0, "d3", 0, el=-4, amount=0.1, move="pull")], sfx=[["ac_warm", "w1", 0.5]]),
 ]
+
+for _b in BEATS:                                   # 어른 집: 붙박이장 가운데 칸엔 늘 전신 거울
+    if _b["set"] == ADULT:
+        _b["props"].append(P("ac_mirror", -5.0, -6.0, 0, name="mr"))
 
 # ------------------------------------------------------------------ 음악·목소리
 MUSIC_DIR = "/mnt/project-files/27편_재채기하면_1년이_지나가요/music/"

@@ -8,6 +8,6 @@ for d in "$W"/*/code; do
 done
 cd $X
 for f in ac_*install*.py; do echo "- $f"; $PY $f $E 2>&1 | tail -1; done
-if [ "$1" != nocast ] && [ -f ac_cast.py ]; then $PY make_faces_gp.py $E 2>&1 | tail -1; $PY ac_cast.py $E 2>&1 | tail -2; fi
+if [ "$1" != nocast ] && [ -f ac_cast.py ]; then $PY make_faces_ac.py $E 2>&1 | tail -1; $PY ac_cast.py $E 2>&1 | tail -2; fi
 $PY fix_tears.py $E
 cp "$W/27편 효과음/sfx/"*.wav $E/assets/sfx/

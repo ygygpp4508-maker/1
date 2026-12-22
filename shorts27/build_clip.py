@@ -540,7 +540,7 @@ BEATS = [
     B(HILL, {"d3": [1.6, 1.0, 0]}, look=HM, text="나는 천천히, 하루씩 가기로 했다.", do=[dict(walk("d3", 1.6, 11.6, 0.0), pace=0.42, stride=0.62), fc("d3", "smile")],
       props=[fly("ac_dog_run", "dog", [(0.0, -1.6, 1.4, 0.0), (2.55, -1.6, 9.3, 0.0)])], shots=[sh(0, "d3", 0.33, "chest", 0, el=6, fov=56, follow=True, **W)], sfx=[["ac_birds", 0.0, 0.4], ["ac_bell", 0.4, 0.3]]),
     # 50b 봄이가, 기다리니까
-    B(HILL, {"d3": [0.0, 7.0, 0]}, look=HM, text="봄이가, 기다리니까.", tail=0.4, do=[fc("d3", "smile"), look("d3", 0, -14, 0.2), fc("d3", "laugh", "w1"), pose("d3", WAVE_SMALL, "w1", keep=True)],
+    B(HILL, {"d3": [0.0, 7.0, 0]}, look=HM, text="봄이가, 기다리니까.", tail=0.4, do=[fc("d3", "smile"), look("d3", 0, -14, 0.2), fc("d3", "laugh", "w1"), dict(who="d3", do="wave", at="w1", n=8, face="laugh")],
       props=[dog("happy", -2.5, 7.4), fly("ac_seed", "sd", [(0.0, 3.4, 5.6, 5.2), (1.2, 2.3, 5.8, 6.0), (2.5, 0.7, 6.0, 6.6), (4.2, -1.4, 6.2, 7.4)])], shots=[cu(0, "d3", 0, el=-4, amount=0.1, move="pull")], sfx=[["ac_warm", "w1", 0.5]]),
 ]
 

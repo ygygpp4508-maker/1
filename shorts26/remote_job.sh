@@ -39,7 +39,7 @@ pv_one() {
 main_one() {
   i=$1; cd /home/user/eng/bounce
   RESUME=1 CHUNK=12 SEG=$i /tmp/bvenv/bin/python run.py clips/grad_photo/story.py --out /tmp/main26/$i \
-     --res 720x1280 --samples 8 --quality final --sheet-only > /tmp/main26/$i.log 2>&1
+     --res 720x1280 --samples ${SAMPLES:-8} --quality final --sheet-only > /tmp/main26/$i.log 2>&1
   ffmpeg -v error -y -framerate 24 -i /tmp/main26/$i/frames/%04d.png -c:v libx264 -crf 10 -preset slow -pix_fmt yuv444p \
      /tmp/main26/seg_$(printf %02d $i).mp4
   cp /tmp/main26/seg_$(printf %02d $i).mp4 "$OUTD/"

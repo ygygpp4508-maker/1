@@ -290,6 +290,8 @@ STARE = {"rarm.swing": 88, "rarm.raise": -20, "larm.swing": 60, "larm.raise": -2
 LOWOFFER = {"rarm.swing": 48, "rarm.raise": -6, "head.nod": 4}
 CLAP = {"arms.swing": (66, 66), "arms.raise": (-30, -30)}
 CLAP2 = {"arms.swing": (62, 62), "arms.raise": (-12, -12)}
+WAVE_L = {"rarm.swing": 12, "rarm.raise": 138, "head.tilt": 6}
+WAVE_M = {"rarm.swing": 12, "rarm.raise": 116, "head.tilt": 6}
 SHRUG_S = {"arms.swing": (52, 52), "arms.raise": (4, 4), "head.tilt": 10}
 SNEAK = {"arms.swing": (60, 60), "arms.raise": (-20, -20), "torso.pitch": 16, "head.nod": -6}
 RUBEYE = {"arms.swing": (135, 135), "arms.raise": (-34, -34), "head.nod": 10}
@@ -438,12 +440,12 @@ BEATS = [
       shots=[sh(0, "ro", "medium", "chest", -8, el=0, fov=54, move="push", amount=0.05, **W), vshot("w3", "view", 0.58, el=4, fov=54)],
       sfx=[["gp_heart", 0.0, 0.5], ["gp_step3", "w3", 0.65]]),
     # 21 우리는 종탑 꼭대기까지, 죽어라 뛰었다 (앞으로 달려오다가, 컷이 바뀌면 등을 보이며 계단 쪽으로)
-    B(STAIR, {"ch": [2.2, -8.6, 0], "ro": [-2.2, -9.4, 0], "c2": [2.0, 7.4, 180], "r2": [-2.0, 8.6, 180]}, look="gp_stair_night",
-      do=[run("ch", 2.2, 9.6, 0.0, pace=0.7, stride=0.59), run("ro", -2.2, 8.8, 0.0, pace=0.7, stride=0.59), fc("ch", "scream"), fc("ro", "scream"),
+    B(STAIR, {"ch": [2.8, -8.6, 0], "ro": [-2.8, -9.4, 0], "c2": [2.8, 7.4, 180], "r2": [-2.8, 8.6, 180]}, look="gp_stair_night",
+      do=[run("ch", 2.8, 9.6, 0.0, pace=0.7, stride=0.59), run("ro", -2.8, 8.8, 0.0, pace=0.7, stride=0.59), fc("ch", "scream"), fc("ro", "scream"),
           dict(who="c2", do="hide", at=-1.0), dict(who="r2", do="hide", at=-1.0), dict(who="ch", do="hide", at="w3"), dict(who="ro", do="hide", at="w3"),
           dict(who="c2", do="show", at="w3"), dict(who="r2", do="show", at="w3"),
-          run("c2", 2.0, -6.4, "w3-0.15", pace=0.66, stride=0.48), run("r2", -2.0, -5.2, "w3-0.15", pace=0.66, stride=0.48)],
-      shots=[sh(0, ["ch", "ro"], 0.3, "chest", 0, el=10, fov=56, follow=True, **W), sh("w3", ["c2", "r2"], 0.32, "chest", 0, el=15, fov=56, follow=True, **W)],
+          run("c2", 2.8, -6.4, "w3-0.15", pace=0.66, stride=0.48), run("r2", -2.8, -5.2, "w3-0.15", pace=0.66, stride=0.48)],
+      shots=[sh(0, ["ch", "ro"], 0.28, "chest", 0, el=10, fov=56, follow=True, **W), sh("w3", ["c2", "r2"], 0.29, "chest", 0, el=15, fov=56, follow=True, **W)],
       sfx=[["gp_run_wood", 0.0, 0.65], ["gp_heart", 0.0, 0.4]]),
     # 22 거기엔, 먼지 쌓인 나무 상자가 하나 있었다
     B(BELFRY, {"ch": [3.3, 1.2, 40], "ro": [-3.3, 1.2, 320]}, look=BNIGHT,
@@ -624,7 +626,7 @@ BEATS = [
       sfx=[["gp_wind", 0.0, 0.2]]),
     # 46 사진사 할아버지였다
     B(STEPS, {"gr": [-2.0, 9.0, 345], "gk": [2.0, 10.0, 15]}, look="gp_steps_day",
-      do=[fc("gr", "smile"), fc("gk", "laugh"), look("gr", -30, 12, 0.0), look("gk", 30, -12, 0.0), pose("gk", WAVE_SMALL, "w1", keep=True), look("gk", 0, 0, "w1+0.6"), look("gr", 0, 0, "w1+0.6"), fc("gr", "laugh", "w1+0.6")],
+      do=[fc("gr", "smile"), fc("gk", "laugh"), look("gr", -30, 12, 0.0), look("gk", 30, -12, 0.0), pose("gk", WAVE_L, "w1", keep=True), *[pose("gk", WAVE_M if k % 2 else WAVE_L, "w1+%.2f" % (0.35 * k), keep=True) for k in range(1, 9)], look("gk", 0, 0, "w1+0.6"), look("gr", 0, 0, "w1+0.6"), fc("gr", "laugh", "w1+0.6")],
       shots=[sh(0, ["gr", "gk"], 0.3, "chest", 0, el=2, fov=52, move="pull", amount=0.08, **W)],
       sfx=[["gp_warm", 0.2, 0.5], ["gp_shutter", "w1+1.6", 0.5]]),
 ]

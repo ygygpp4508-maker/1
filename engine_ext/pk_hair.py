@@ -45,12 +45,38 @@ def _back_gather(H, rng, tie, low=-0.42, front=0.8):
     GH._pull(H, rng, dirs, tie)
 
 
+def _side_sweep(H, rng, tie, n=17, a0=50, low=-0.4, drop=0.0):
+    """얼굴 옆선에서 뒤 묶은 자리까지 한 번에 이어지는 긴 결 (옆머리에 짧은 가닥 끝이 층져 보이지 않게)."""
+    for sx in (-1, 1):
+        for layer in range(2):
+            for k in range(n):
+                t = (k + 0.5 * layer) / (n - 1)
+                y0 = 0.46 + (low - 0.46) * t + rng.uniform(-0.01, 0.01)
+                a = math.radians(a0 + 26 * _ss(t, 0.45, 1.0) + 5 * layer)
+                y = lambda s: y0 + (tie[1] - y0) * _ss(s, 0.15, 1.0) + drop * math.sin(math.pi * s)
+                P = [(sx * math.sin(a + (math.pi - 0.06 - a) * s) * 0.66, y(s), -math.cos(a + (math.pi - 0.06 - a) * s) * 0.66) for s in (0, 0.2, 0.42, 0.65, 0.85, 1.0)]
+                H.add(curve(P, 36, OFF + 0.03 + 0.014 * layer + 0.02 * (1 - abs(2 * t - 1))), rng.uniform(0.11, 0.14), 0.05, _outward, taper=0.25)
+
+
+def _edge(H, rng, y0, y1):
+    """얼굴 옆선을 매끈하게 감싸는 세로 결 (옆 결의 시작점을 덮음)."""
+    for sx in (-1, 1):
+        for k in range(6):
+            a = math.radians(47 + 4 * k)
+            e = y1 + 0.035 * (5 - k) + rng.uniform(-0.01, 0.01)
+            P = [(sx * math.sin(a - 0.05) * 0.6, y0 + 0.12, -math.cos(a - 0.05) * 0.6), (sx * math.sin(a) * 0.66, y0 - 0.08, -math.cos(a) * 0.66),
+                 (sx * math.sin(a + 0.02) * 0.68, (y0 + e) / 2, -math.cos(a + 0.02) * 0.68), (sx * math.sin(a + 0.12) * 0.67, e, -math.cos(a + 0.12) * 0.67)]
+            H.add(curve(P, 28, OFF + 0.052 + 0.01 * (k % 2)), rng.uniform(0.1, 0.12), 0.05, _outward, taper=0.8)
+
+
 # ------------------------------------------------------------------ 마루
 def _sea(H, rng):
     H.cap(OFF * 0.8, front_line=0.34, back_low=-0.4, side_low=-0.06)
     d = np.array([0.0, 0.0, 1.0])
     tie = on_surface(d, OFF + 0.05)
     _back_gather(H, rng, tie)
+    _side_sweep(H, rng, tie)
+    _edge(H, rng, 0.45, -0.34)
     GH._wrap(H, tie, d, r=0.12)
     axis = curve([tie + d * 0.04, tie + np.array([0.02, 0.03, 0.2]), (0.07, -0.02, 1.02), (0.14, -0.13, 1.14), (0.21, -0.2, 1.22)], 34, 0.0)
     GH._bundle(H, rng, axis, rad=0.12, wave=0.02, tip=0.7)
@@ -69,7 +95,14 @@ def _sea(H, rng):
                 H.add(curve(P, 28, OFF + 0.012), rng.uniform(0.13, 0.16), 0.055, _outward, taper=0.85)
     TW._part_cover(H, rng, 26, part_x=-0.14)
     TW._front_fill(H, rng, n=30, cut=0.335, width=0.13, side=0.45, length=0.68, spread=0.95)
-    TW._front_fill(H, rng, n=13, cut=0.36, width=0.16, side=0.75, length=0.62, spread=0.72)
+    for k in range(20):                                         # 바람에 한쪽으로 쓸린 겉 앞머리: 가르마에서 +x 로, 끝이 층져 뾰족
+        t = (k + 0.5) / 20
+        x0 = -0.3 + 0.34 * t
+        a = math.radians(-34 + 92 * t)
+        b = a + math.radians(17)
+        y1 = 0.37 + 0.05 * math.sin(2.2 * k) * (1 - 0.5 * t) - 0.06 * _ss(t, 0.75, 1.0)
+        P = [(x0 * 0.7, 0.64, -0.12 + 0.1 * t), (x0 + 0.1 * t, 0.675, -0.36), (math.sin(a) * 0.62, 0.55, -math.cos(a) * 0.62), (math.sin(b) * 0.67, y1, -math.cos(b) * 0.67)]
+        H.add(curve(P, 28, OFF + 0.03 + 0.012 * (k % 2)), rng.uniform(0.15, 0.18), 0.06, _outward, taper=0.88)
 
 
 # ------------------------------------------------------------------ 할아버지 / 해적왕
@@ -113,23 +146,19 @@ def _silver(H, rng, beard=True):
     d /= np.linalg.norm(d)
     tie = on_surface(d, OFF + 0.05)
     _back_gather(H, rng, tie, front=0.7)
-    for row in range(5):                                        # 이마에서 뒤로 빗어 넘긴 윗머리
-        n = 23 - row
+    for layer in range(3):                                      # 가운데 가르마에서 양옆으로 흘러 뒤로 묶이는 결 (이마가 부드러운 세모로 보임)
+        n = 24
         for k in range(n):
-            u = -1 + 2 * (k + 0.5) / n
-            x = 0.53 * u
-            z0 = -math.sqrt(max(0.0, 0.36 - x * x)) * 0.98 + 0.12 * row
-            top = 0.66 + 0.035 * (1 - u * u) + 0.012 * (row % 3) + rng.uniform(-0.012, 0.012)
-            P = [(x, 0.42 + 0.05 * min(row, 3) - 0.04 * abs(u), z0), (x * 1.02, 0.58, z0 - 0.0), (x * 1.0, top, z0 + 0.22), (x * 0.95, top - 0.01, 0.2),
-                 (x * 0.8, 0.4, 0.62), (x * 0.35, 0.02, 0.72)]
-            H.add(curve(P, 34, OFF + 0.01), rng.uniform(0.12, 0.15), 0.06, _outward, taper=0.5)
-    for sx in (-1, 1):                                          # 귀 위로 넘어가는 옆머리
-        for k in range(9):
-            a = math.radians(50 + 6 * k)
-            y0 = 0.42 - 0.03 * k
-            P = [(sx * math.sin(a) * 0.62, y0, -math.cos(a) * 0.62), (sx * math.sin(a + 0.5) * 0.68, y0 - 0.12, -math.cos(a + 0.5) * 0.68),
-                 (sx * math.sin(a + 1.0) * 0.7, y0 - 0.28, -math.cos(a + 1.0) * 0.7), (sx * 0.1, -0.12, 0.7)]
-            H.add(curve(P, 28, OFF + 0.014 + 0.012 * (k % 2)), rng.uniform(0.13, 0.16), 0.055, _outward, taper=0.4)
+            for sx in (-1, 1):
+                t = (k + 0.33 * layer) / (n - 1)
+                z = -0.5 + 0.98 * t
+                f = 1 - _ss(t, 0.0, 0.45)                       # 앞쪽 가닥
+                j = rng.uniform(-0.012, 0.012)
+                P = [(sx * 0.015, 0.63, z), (sx * 0.24, 0.655 - 0.12 * f + j, z - 0.1 * f), (sx * (0.5 + 0.06 * (1 - f)), 0.47 - 0.11 * f + j, z * 0.82),
+                     (sx * 0.68, 0.24 - 0.1 * f + 0.1 * t, z * 0.35 + 0.1), (sx * 0.5, 0.02 + 0.06 * t, 0.52), (sx * 0.12, -0.1, 0.7)]
+                H.add(curve(P, 40, OFF + 0.012 + 0.012 * layer), rng.uniform(0.13, 0.16), 0.055, _outward, taper=0.3)
+    _side_sweep(H, rng, tie, a0=58, low=-0.38)
+    _edge(H, rng, 0.3, -0.36)
     GH._wrap(H, tie, d, r=0.13)
     axis = curve([tie + d * 0.04, tie + np.array([0, -0.02, 0.2]), (0.0, -0.4, 1.05), (0.02, -0.75, 1.1), (0.0, -1.1, 1.1), (0.02, -1.5, 1.08)], 50, 0.0)
     GH._bundle(H, rng, axis, rad=0.15, wave=0.03, tip=0.66)
@@ -167,7 +196,7 @@ def _wire(H, rng, beard=True):
             root = np.array([math.sin(a) * 0.6, y0, -math.cos(a) * 0.6])
             au = abs(u)
             L = (0.74 - 0.3 * au - 0.09 * row) * (1 + 0.1 * math.sin(5 * k + row))
-            dr = np.array([sg * (0.2 + 0.62 * au) + 0.02 * math.sin(7 * k), -0.92 + 0.42 * au, -0.62 * math.cos(a) - 0.16])
+            dr = np.array([sg * (0.2 + 0.55 * au) + 0.02 * math.sin(7 * k), -0.9 + 0.4 * au, -0.66 * math.cos(a) - 0.34])
             dr /= np.linalg.norm(dr)
             for j in range(4):                                  # 한 다발 = 가닥 넷
                 q = 2 * math.pi * j / 4 + 0.6 * k

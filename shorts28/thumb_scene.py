@@ -11,9 +11,9 @@ sys.path.insert(0, HERE)
 s = open(os.path.join(HERE, "build_clip.py"), encoding="utf8").read()
 i = s.index("    # 1 ", s.index("BEATS = ["))
 j = s.index("    # 2a ", i)
-s = s[:i] + '''    B(VF, {"ma": [0.0, 4.0, 0]}, look=VFL,
+s = s[:i] + '''    B(VF, {"ma": [1.9, 6.0, 0]}, look=VFL,
       do=[fc("ma", "shock"), pose("ma", SCARED, 0.0, keep=True)],
-      props=[P("pk_note_big", 0.0, 3.0, 6.2, name="nt", scale=0.92), P("pk_chest_open", 0.0, 7.4, 0, name="ch", scale=0.8), mk("view", 0.0, 5.0, 0.0, 9.4, 14.0)],
+      props=[P("pk_note_big", 0.0, 5.0, 5.7, name="nt", scale=0.86), P("pk_chest_open", -2.2, 6.0, 0, name="ch", scale=0.8), mk("view", 0.0, 5.0, 0.0, 9.4, 14.0)],
       shots=[sh(0, "prop:view", 0.72, "chest", 0, el=2, fov=50, **W)]),
 ''' + s[j:]
 sys.argv = ["build_clip.py", sys.argv[1], sys.argv[2], "pirate_thumb"]

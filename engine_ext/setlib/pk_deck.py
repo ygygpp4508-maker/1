@@ -46,8 +46,8 @@ def build(rng, lk):
     brass, iron = M("pk_brass", "#d8aa48", 0.35, spec=0.6), M("pk_iron", "#4c5260", 0.45, spec=0.5)
     rope, cloth = M("pk_rope", "#dcbc82", 0.9, spec=0.1), M("pk_canvas", "#f3e6c8", 0.92, spec=0.08)
     deck = K.planks("pk_dk_floor", ("#c08a54", "#b67f4a", "#ca9661"), 1.55, 0.5 if storm else 0.62, seam="#875a34")
-    amp = {"storm": 5.4, "sunset": 0.8, "morning": 0.85, "legend": 0.7}[mode]
-    P.sea("pk_dk_sea_" + mode, -5.5, SEA[mode], amp, (0.95, 1.32) if storm else (1.12, 1.32), ship=(11.0, -13.0, 48.0),
+    amp = {"storm": 6.2, "sunset": 0.8, "morning": 0.85, "legend": 0.7}[mode]
+    P.sea("pk_dk_sea_" + mode, -5.5, SEA[mode], amp, (1.12, 1.5) if storm else (1.12, 1.32), ship=(11.0, -13.0, 48.0),
           near_amp=0.17 if storm else 0.8, glint={"sunset": (25.0, "#ffe09a", 0.75), "legend": (-21.0, "#d8ccff", 0.6)}.get(mode))
     # ---------------- 갑판과 선체
     B = K.Batch("pk_dk_floor")
@@ -73,7 +73,7 @@ def build(rng, lk):
             K.rbox("pk_dk_rib", (sx * (X - 0.34), y, 1.28), (0.44, 0.6, 2.44), drk, bevel=0.07)
         K.rbox("pk_dk_post", (sx * X, YB, 1.7), (1.0, 1.0, 3.7), drk, bevel=0.12)
         G = P.SB("pk_dk_knob")
-        P.lathe(G, sx * X, YB, [(0.3, 3.5), (0.42, 3.62), (0.3, 3.76), (0.46, 4.05), (0.4, 4.36), (0.1, 4.6)], brass, 24)
+        P.lathe(G, sx * X, YB, P.curve([(0.32, 3.5), (0.42, 3.62), (0.3, 3.78), (0.46, 4.08), (0.38, 4.38), (0.06, 4.58)]), brass, 32)
         G.build()
     # ---------------- 키 받침과 키
     K.rbox("pk_dk_pod", (0.0, -7.3, 0.35), (5.2, 3.8, 0.7), mid, bevel=0.1)

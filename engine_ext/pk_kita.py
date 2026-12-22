@@ -174,6 +174,17 @@ def lathe(B, x, y, prof, m, seg=24):
     loft(B, [oval(x, y, z, r, r, seg) for r, z in prof], m)
 
 
+def curve(prof, sub=5):
+    """옆모습 점들을 매끈하게 이어 촘촘하게 (Catmull-Rom)."""
+    P, out = [prof[0]] + list(prof) + [prof[-1]], []
+    for i in range(1, len(P) - 2):
+        a, b, c, d = P[i - 1:i + 3]
+        for k in range(sub):
+            t = k / sub
+            out.append(tuple(max(0.02 if j == 0 else -99.0, 0.5 * (2 * b[j] + (c[j] - a[j]) * t + (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * t * t + (3 * b[j] - a[j] - 3 * c[j] + d[j]) * t ** 3)) for j in (0, 1)))
+    return out + [prof[-1]]
+
+
 def tube(B, pts, r, m, seg=14, sub=8):
     """점들을 매끈하게(Catmull-Rom) 잇는 굵은 밧줄."""
     P = [Vector(p) for p in pts]
@@ -340,6 +351,7 @@ def flag(name, x, y, z, w, h, sway=1.0, turns=2):
         drive(sk, "value", "%s(frame*2*pi*%d/48)" % (fn, turns))
     md = ob.modifiers.new("th", "SOLIDIFY")
     md.thickness = 0.05
+    ob.visible_shadow = False                                                             # 얇은 천에 제 그림자가 자글거리지 않게
     return ob
 
 
@@ -382,7 +394,7 @@ def fire(x, y, z, s, m0="#ff8a2c", m1="#ffd35a"):
     """화덕 속 불꽃: 불투명한 물방울 모양 혀 5개가 늘었다 줄었다 함 (48프레임 반복)."""
     for i, (dx, q, c, e) in enumerate(((-0.62, 0.72, m0, 2.4), (0.0, 1.0, m0, 2.4), (0.6, 0.78, m0, 2.4), (-0.28, 0.56, m1, 3.2), (0.3, 0.6, m1, 3.2))):
         B = SB("pk_fire%d" % i)
-        lathe(B, 0, 0, [(0.05, 0.0), (0.34, 0.12), (0.42, 0.36), (0.34, 0.72), (0.18, 1.1), (0.03, 1.45)], glow(c, e), 20)
+        lathe(B, 0, 0, curve([(0.05, 0.0), (0.34, 0.12), (0.42, 0.38), (0.33, 0.74), (0.17, 1.1), (0.03, 1.45)]), glow(c, e), 32)
         for o in B.build(shadows=False):
             o.location = (x + dx * s, y + (0.32 * s if i > 2 else 0.0), z)
             o.scale = (q * s, q * s * 0.7, q * s)

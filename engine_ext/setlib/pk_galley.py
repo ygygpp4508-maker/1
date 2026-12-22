@@ -21,7 +21,7 @@ X, YB, YE, H = 9.0, -6.0, 30.0, 10.2
 def pan(B, x, y, z, r, m, dark, hang):
     """들보에 매달린 프라이팬 (앞을 봄). z = 고리 자리."""
     K.capsule(B, (x, y, z + 0.05), (x, y, hang), 0.06, dark, 12)
-    K.capsule(B, (x, y, z), (x, y, z - 1.15), 0.12, dark, 14)
+    K.capsule(B, (x, y, z), (x, y, z - 0.99), 0.12, dark, 14)
     c = z - 1.1 - r
     n = 32
     rings = []

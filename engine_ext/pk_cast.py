@@ -120,7 +120,8 @@ def _corner(az, corners, p=1.0):
         z = az if az >= a else az + 2 * math.pi
         if a <= z <= b:
             t = (z - a) / (b - a)
-            return abs(2 * t - 1) ** (2.2 * p)
+            d = 1 - abs(2 * t - 1)                                # 모서리까지 거리 (모서리는 둥글게)
+            return (1 - (math.sqrt(d * d + 0.0625) - 0.25) / (math.sqrt(1.0625) - 0.25)) ** (2.0 * p)
     return 0.0
 
 
@@ -144,11 +145,10 @@ def wide_hat(off, col="#24252C", band="#8E2B2B"):
     """선장의 넓은 검은 모자 (무늬 없음): 양옆이 살짝 들린 넓은 챙 + 높은 몸통 + 붉은 띠."""
     rim = CV.rim_line(*WIDE_RIM)
     s = lambda a: math.sin(a) ** 2
-    br, _ = _brim(rim, off, lambda a: 0.6 + 0.12 * s(a), lambda a: 0.1 + 0.26 * s(a) ** 2, lambda a: 0.4, th=0.085)
+    br, _ = _brim(rim, off, lambda a: 0.44 + 0.26 * s(a), lambda a: 0.13 + 0.23 * s(a) ** 2, lambda a: 0.3 + 0.08 * s(a), th=0.085)
     b = CV.ring_band(rim, off + 0.06, h=0.3)
-    P_ = b
-    CV._fix_winding_outward(P_)
-    return [(_crown(rim, off, 0.32, 0.08), col), (br, col), (_norm(P_.mesh()), band)]
+    CV._fix_winding_outward(b)
+    return [(_crown(rim, off, 0.32, 0.08), col), (br, col), (_norm(b.mesh()), band)]
 
 
 def bandana(off, col, dark):
@@ -201,8 +201,8 @@ DR.hair_mesh, DR.mesh_accessories = hair_mesh, mesh_accessories
 # ------------------------------------------------------------------ 옷 부품
 def coat(col, dark, gold, y0=-0.62):
     """긴 외투: 앞을 연 겉판 + 소매 + 넓은 접은 소매단 + 다리를 따라 움직이는 긴 자락."""
-    return MU.open_shell(col) + MU.sleeves(col, dark, -0.5, 1.18, 0.3) + DR.skirt_tail(col, dark, y0) + \
-        [("Torso", [(0, -0.72, 0, 2.18, 0.2, 1.3)], dark)]
+    return MU.open_shell(col) + MU.sleeves(col, dark, -0.5, 1.32, 0.3) + DR.skirt_tail(col, dark, y0) + \
+        [("Torso", [(0, -0.72, 0, 2.18, 0.2, 1.4)], dark)]
 
 
 def coat_meshes(dark, gold):
@@ -224,7 +224,7 @@ def knee(col, dark):
 def drops():
     """머리와 어깨에 맺힌 큰 물방울 (불투명)."""
     out = []
-    for part, c, r in (("Head", (0.3, 0.1, -0.68), 0.075), ("Head", (-0.52, -0.12, -0.5), 0.085), ("Head", (0.62, -0.3, -0.42), 0.08), ("Torso", (-0.55, 0.25, -0.54), 0.12),
+    for part, c, r in (("Head", (0.42, 0.4, -0.62), 0.08), ("Head", (-0.52, -0.12, -0.5), 0.085), ("Head", (0.62, -0.3, -0.42), 0.08), ("Torso", (-0.55, 0.25, -0.54), 0.12),
                        ("Torso", (0.5, -0.3, -0.54), 0.13)):
         m = loft([(c[0], c[1] + r * 1.7, c[2]), (c[0], c[1] + r * 0.9, c[2]), (c[0], c[1], c[2]), (c[0], c[1] - r * 0.3, c[2])], (r * 0.12, r * 0.55, r, r * 0.95), 18)
         out.append((part, (lambda m=m: m), "#8FD0F5", "grass"))
@@ -252,7 +252,7 @@ def _place(m, keep=False):
     return dict(verts=[[round(float(v), 4) for v in p] for p in V], normals=[list(map(float, n)) for n in _turn(m["normals"])], uvs=m["uvs"], faces=m["faces"])
 
 
-def _headblock(R=0.6, H=0.6, E=0.2, nu=48):
+def _headblock(R=0.57, H=0.57, E=0.2, nu=48):
     """둥근 원통 머리."""
     prof = [(0.0, H)] + [(R - E + E * math.sin(q), H - E + E * math.cos(q)) for q in np.linspace(0, math.pi / 2, 8)] + \
            [(R - E + E * math.sin(q), -H + E + E * math.cos(q)) for q in np.linspace(math.pi / 2, math.pi, 8)] + [(0.0, -H)]
@@ -271,7 +271,7 @@ def _headblock(R=0.6, H=0.6, E=0.2, nu=48):
     return DR._finish(V, F)
 
 
-def _on_face(pts, r, R=0.6):
+def _on_face(pts, r, R=0.572):
     """얼굴 곡면 위의 굵은 선. pts: (x, y)."""
     return tube([(x, y, -math.sqrt(R * R - x * x)) for x, y in pts], r)
 
@@ -289,7 +289,7 @@ def gramp_back():
     a2 = [(0.28, 0.98, 1.12), (-0.4, 1.2, 0.95), (-0.92, 1.32, 0.3), (-0.9, 1.26, -0.34), (-0.7, 0.98, -0.86), (-0.34, 0.6, -1.04)]
     legs = [loft(smooth([(s * 0.4, -0.66, 1.14), (s * 0.86, -0.72, 0.9), (s * 0.98, -0.95, 0.74), (s * 0.98, -1.32, 0.84)], 16), list(np.linspace(0.3, 0.23, 16)), 20) for s in (-1, 1)]
     boots = [DR.ball((s * 0.98, -1.52, 0.74), (0.24, 0.19, 0.33), 22, 14) for s in (-1, 1)]
-    wrap = DR.ring_tube(lambda a: np.array([0.97 + 0.28 * math.sin(a), -1.0 + 0.05 * math.cos(a), 0.76 - 0.28 * math.cos(a)]), lambda a, b: (0.07, 0.13), 40, 12)
+    wrap = DR.ring_tube(lambda a: np.array([0.98 + 0.3 * math.sin(a), -1.17 + 0.03 * math.cos(a), 0.8 - 0.3 * math.cos(a)]), lambda a, b: (0.11, 0.1), 40, 12)
     hands = DR.join(DR.ball((0.2, 0.6, -1.04), 0.2), DR.ball((-0.24, 0.48, -1.05), 0.2))
     strap = loft(smooth([(0.3, -0.36, 1.78), (0.5, 0.2, 1.8), (0.78, 0.74, 1.66)], 10), [0.05] * 10, 10)
     return [("Torso", lambda: body, BEIGE, "grass"), ("Torso", lambda: DR.join(arm(a1), arm(a2)), BEIGE, "grass"), ("Torso", lambda: hands, G_SKIN, "grass"),
@@ -308,7 +308,7 @@ G_HAIR, Y_HAIR = ("silver_braid", SILVER), ("silver_braid", "#5A3828")
 
 def maru(extra=(), hair=M_HAIR, **kw):
     ex = DR.cuffs(ARMS, 0.02, 0.24, CREAM_D, 1.18) + towel(CLOTH, CLOTH_D) + list(kw.pop("extras", ()))
-    s = Q(M_SKIN, hair, 301, 0.88, ex, [("Torso", lambda: DR.ring_tube(DR._neck_path(0.64, 0.53, 0.97, 1.05), lambda a, b: (0.1, 0.1)), TEAL, "plain")] + list(extra),
+    s = Q(M_SKIN, hair, 301, 0.88, ex, [("Torso", lambda: DR.ring_tube(DR._neck_path(0.64, 0.53, 0.96, 1.05), lambda a, b: (0.12, 0.11)), TEAL, "plain")] + list(extra),
           ((-0.62, BROWN), (-0.72, shade_hex(BROWN)), (-0.9, "#4A3226"), (-2, "#2E2019")), 0.3, kind="stripe", main=CREAM, stripe=TEAL, belt=BROWN, sleeve=0.02)
     return dict(s, **kw)
 
@@ -344,7 +344,7 @@ PK_CAST = {
     "pk_cap": coated("#E2A982", ("wire_beard", "#34476B"), 303, 1.12, RED, RED_D, GOLD, "#EFE3CC", "#2B2A30", "#33343D", 0.6, pkhat=("wide",),
                      meshes=[("Head", (lambda s=s: GP.brow(s, 0.235, 0.34, 0.125)), "#22304D", "grass") for s in (-1, 1)]),
     # 선원 3명: 땅딸막한 형 / 키 큰 마른 형 / 옆으로 묶은 누나
-    "pk_crew0": crew("#D9A074", ("wire_beard", "#4A2F25"), 304, 0.92, "#6E7F4A", "#F1E4C8", "#4E5A73", "#C8443C", "#9C312D", extras=[("Torso", CV.belly(), "#F1E4C8")]),
+    "pk_crew0": crew("#D9A074", ("wire_beard", "#4A2F25"), 304, 0.92, "#6E7F4A", "#F1E4C8", "#4E5A73", "#C8443C", "#9C312D", extras=[("Torso", CV.belly(), "#6E7F4A")]),
     "pk_crew1": crew("#F0C8A2", ("short_salt", "#8A5A36"), 305, 1.1, "#8A5B3C", "#9FC4D6", "#5C4A3C", "#E0A43A", "#B9812A", sleeve=-0.4),
     "pk_crew2": crew("#C98F64", ("side_pony_front", "#3A2622"), 306, 0.98, "#5B4B86", "#F6EBD6", "#6A4A3A", "#3E8F6E", "#2D6E54"),
     # 다녀온 해적: 축 처진 젖은 머리, 큰 물방울

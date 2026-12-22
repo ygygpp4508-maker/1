@@ -512,7 +512,7 @@ BEATS = [
     # 30 열세 살 선생님은, 동생을 업고 눈길을 달렸다
     B(SNOW, {"ks": [0.0, -21.5, 0]}, look=SDAY,
       do=[run("ks", 0.0, 12.0, 0.0, pace=0.62, stride=0.56), fc("ks", "grit")],
-      props=[P("gp_snowfall", 0.0, -20.0, 0, name="snow")],
+      props=[P("gp_snowfall", 0.0, -35.5, 0, name="snow")],
       shots=[sh(0, "ks", "wide", "chest", 12, el=8, fov=54, follow=True, **W), sh("w4", "ks", "medium", "chest", -20, el=2, fov=54, follow=True, **W)],
       sfx=[["gp_snow_step", 0.0, 0.6], ["gp_snow_step", 1.9, 0.6], ["gp_snow_wind", 0.0, 0.4]]),
     # 31a 동생은 살았다

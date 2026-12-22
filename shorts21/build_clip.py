@@ -478,7 +478,7 @@ BEATS = [
       do=[hold("sa", "scroll", 0), fc("sa", "awe"), fc("sa", "smile", "w3"), pose("tk", POINT, "w1"), fc("tk", "determined"), fc("t0", "determined")],
       shots=[sh(0, "sa", "medium", "chest", 10, el=2, fov=50), sh("w3", ["tk", "t0"], "medium", "chest", 20, el=6, fov=60, **W)]),
     # 34 자정까지 남은 시간, 1분 (밤 광장, 시계)
-    B(SQ, sqp("t3", "t4", "t1", "t2"), look="jb_night+t_2359+clock_run",
+    B(SQ, sqp("t3", "t4", "t1", "t2"), look="jb_night+t_2359",
       do=[pose(w, LOOK_UP, 0.2) for w in ("t3", "t4", "t1", "t2")] + [fc(w, "worried") for w in ("t3", "t4", "t1", "t2")],
       props=[panel("text_1min", 0.0, -21.4, 28.6, name="n1", show="w3", scale=1.2)],
       shots=[sh(0, CLOCK, "medium", "chest", 0, el=-10, fov=60, move="hold", amount=0.0)],

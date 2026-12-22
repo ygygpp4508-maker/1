@@ -1,0 +1,1 @@
+{"use": "Jungle path, 10 wide (x -5..5), y -40..24, flat z=0. Side foliage (y>-24) hides when camera |x|>5. Looks: mu_jungle_day, mu_jungle_night.", "look": "mu_jungle_day", "surface": "dirt", "ambience": null, "stage": [-5, -40, 5, 24], "regions": [], "lanes": [[0, 24, 0, -40], [0, -40, 0, 24]], "spots": [[0, 0, 0], [-2.5, 2, 0], [2.5, 2, 0], [0, 8, 180]]}

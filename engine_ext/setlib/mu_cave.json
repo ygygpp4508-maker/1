@@ -1,0 +1,1 @@
+{"use": "Mountain cave looking out: mouth at y=-9 (16 wide, 13 high), sea far below z=-14. Flat floor [-10..10,-7..14]. Looks: mu_cave_dusk, mu_cave_storm.", "look": "mu_cave_dusk", "surface": "stone", "ambience": null, "stage": [-10, -7, 10, 14], "regions": [], "lanes": [[-9, 2, 9, 2], [0, 14, 0, -6]], "spots": [[0, 0, 0], [-3, 2, 0], [3, 2, 0], [0, 6, 180]]}

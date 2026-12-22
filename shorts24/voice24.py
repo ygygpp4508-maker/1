@@ -1,29 +1,24 @@
 # -*- coding: utf-8 -*-
-"""23편 내레이션: Supertonic 3 (OpenRAIL-M, 상업 이용 가능), 말 빠르기 1.1배 (12편부터 규칙).
+"""24편 내레이션: Supertonic 3 (OpenRAIL-M, 상업 이용 가능), 말 빠르기 1.1배 (12편부터 규칙).
 줄마다 여러 번 만들어 받아쓰기(자모 단위) 점수가 가장 높은 것을 고르고(씹힘 방지), 앞 무음 정리,
 말끝 뒤 0.35초 여유 + 부드러운 페이드 (뒤를 잘라 맞추지 않음). 읽기 문장엔 느낌표 없음 (자막은 그대로).
-usage: python voice15.py <model_dir> <out_dir> [lines comma]"""
+usage: python voice24.py <model_dir> <out_dir> [lines comma]"""
 import json, os, sys
 import numpy as np, soundfile as sf, sherpa_onnx
 from story import LINES
 import tts as T
 import revoice2 as R
 
-T.VOICE.update({"narr": 5, "jio": 5, "yuna": 1, "keeper": 4, "dad": 8, "news": 2})
-SPEEDF = {"dad": 0.96, "keeper": 0.95}
+T.VOICE.update({"narr": 5, "seo": 5, "kang": 7, "resc": 9})
+SPEEDF = {}
 SPEED = 1.1
 TAIL, FADE = 0.35, 0.18
 SAY = {          # 읽기 전용 문장 (씹히는 줄 고칠 때, 자막은 그대로)
-    23: "으악, 죄송, 합니다.",
-    9: "펭귄, 한 마리가, 뒤뚱, 뒤뚱, 나를 따라왔다.",
-    13: "내 친구, 유나였다. 광장엔, 길을 잃은, 사람이 가득했다.",
-    18: "열쇠, 꾸러미를 든, 아이. 문, 지기였다.",
-    21: "남은, 시간은, 십 분.",
-    22: "우리는, 문을, 닥치는 대로 열었다. 구름 위, 사막, 모르는 집, 욕실.",
-    32: "펭귄아, 네가, 온 문, 기억나?",
-    35: "지오야, 저기, 마지막, 문이야. 뛰어.",
-    40: "자정까지, 삼 초. 우리는, 손잡이를, 같이 잡았다.",
-    43: "유나네 언니는, 유나네, 옷장에서, 걸어 나왔다고 한다.",
+    20: "태풍이야. 오늘 밤이면, 이, 해변은, 전부 잠겨.",
+    40: "찾았다. 둘 다, 무사, 하다.",
+    37: "우리는 동시에, 바다를 봤다. 뗀목이, 혼자 떠나고 있었다.",
+    42: "땟목엔, 글씨가 두 줄 있었다.",
+    45: "야. 여기부터, 내 자리다. 넘어와도 돼.",
 }
 
 

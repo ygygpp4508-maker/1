@@ -435,8 +435,8 @@ BEATS = [
       sfx=[["nw_copy", 0.0, 0.6], ["nw_copy", 2.0, 0.5], ["nw_pop", "w3", 0.35], ["nw_pop", "w4", 0.35]]),
     # 24a 그리고 나는, 내가 제일 잘하는 걸 했다
     B(ALLEY, {"eu": [0.0, 2.0, 0]}, look=NOON, text="그리고 나는, 내가 제일 잘하는 걸 했다.",
-      do=[hold("eu", "nw_hand_bundle", 0), pose("eu", FIST, 0.0, keep=True), fc("eu", "determined"), fc("eu", "smug", "w4")],
-      shots=[sh(0, "eu", "medium", "chest", -10, el=-6, fov=56, move="push", amount=0.12, **W)],
+      do=[hold("eu", "nw_hand_flyer", 0), pose("eu", FIST, 0.0, keep=True), fc("eu", "determined"), fc("eu", "smug", "w4")],
+      shots=[sh(0, "eu", 0.4, "chest", -14, el=-6, fov=56, move="push", amount=0.04, **W)],
       sfx=[["nw_whoosh", 0.0, 0.35]]),
     # 24b 배달
     B(ALLEY, {"eu": [2.0, 0.0, 20]}, look=NOON, text="배달.",

@@ -493,7 +493,7 @@ BEATS = [
       shots=[sh(0, ["cp", "prop:ch"], "wide", "chest", 0, el=6, fov=54, move="push", amount=0.05, **W)],
       sfx=[["pk_kick", "w2", 0.65]]),
     # 23b 바닥이 열렸다
-    B(VF, {"cp": [0.0, 4.4, 0], "c0": [2.7, 3.6, 0], "c1": [-2.7, 3.6, 0]}, look=VFL, text="바닥이 열렸다.",
+    B(VF, {"cp": [0.0, 5.2, 0], "c0": [2.7, 2.2, 0], "c1": [-2.7, 2.2, 0]}, look=VFL, text="바닥이 열렸다.",
       do=fcs("shock", "cp", "c0", "c1") + fcs("scream", "cp") + [pose(k, SPREAD, "w1", keep=True) for k in ("cp", "c0", "c1")] + [sink(k, 9.0, "w1+0.25", 0.5) for k in ("cp", "c0", "c1")] + [dict(who=k, do="hide", at="w1+0.8") for k in ("cp", "c0", "c1")],
       props=[P("pk_chest_opened", 0.0, -2.2, 0, name="cho"), P("pk_trap", 0.0, 4.0, 0, name="tr", delay="w1"), mk("cv", 0.0, 4.0, 0.0, 8.8, 9.0)],
       shots=[vshot(0, size=0.50, el=16, fov=56)],

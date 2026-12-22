@@ -409,7 +409,7 @@ def nw_hand_bundle(k):
     """끈으로 묶은 신문 묶음 (2.1 x 1.6, 높이 1.1 + 손잡이 고리). 고리를 쥐면 손 아래로 늘어짐."""
     r = random.Random(4)
     for i in range(5):
-        _folded(k, 2.1, 1.6, 0.17, 0.21 * i, x=r.uniform(-0.03, 0.03), y=r.uniform(-0.03, 0.03), yaw=r.uniform(-2, 2), top="nw_hand_full" if i == 4 else None)
+        _folded(k, 2.1, 1.6, 0.17, 0.21 * i, x=r.uniform(-0.03, 0.03), y=r.uniform(-0.03, 0.03), yaw=r.uniform(-2, 2), top="nw_hand_old" if i == 4 else None)
         if i < 4:                                                       # 부수 사이 그늘진 속
             _prism(k, _round_rect(1.9, 1.4, 0.05, 3), 0.14, PAPER_DK, "xy", 0.21 * i + 0.19, rough=0.9)
     zt = 1.13

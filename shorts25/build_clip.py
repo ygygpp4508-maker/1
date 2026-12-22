@@ -296,7 +296,7 @@ BEATS = [
       sfx=[["nw_whoosh", 0.0, 0.35], ["nw_truth", "w3", 0.4]]),
     # 3a 나는 신문 배달부 은찬
     B(ALLEY, {"eu": [1.2, -9.0, 0]}, look=DAWN, text="나는 신문 배달부 은찬.",
-      do=[walk("eu", 1.2, 9.0, 0.0), hold("eu", "nw_hand_bundle", 0), fc("eu", "smile"), look("eu", -10, -4, "w2")],
+      do=[dict(walk("eu", 1.2, 9.0, 0.0), rarm=14), hold("eu", "nw_hand_bundle", 0), fc("eu", "smile"), look("eu", -10, -4, "w2")],
       shots=[sh(0, "eu", "wide", "chest", -8, el=4, fov=52, follow=True, **W)],
       sfx=[["nw_step", 0.0, 0.4], ["nw_bird", 0.0, 0.35]]),
     # 3b 일주일 전부터, 내일 신문이 하루 먼저 온다

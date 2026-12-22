@@ -493,7 +493,7 @@ BEATS = [
       shots=[sh(0, "dm", 0.33, "chest", 8, el=6, fov=52, move="push", amount=0.08, **W)], sfx=[["ac_bell", "w1", 0.3], ["ac_hug", "w2", 0.4]]),
     # 34b 그런데 그건, 네가 살았어야 할 날들이야
     B(HILL, {"dm": [-2.7, 7.0, 340], "d3": [2.7, 7.6, 25]}, look=HS, text="그런데 그건, 네가 살았어야 할 날들이야.",
-      do=[fc("dm", "smile"), look("dm", -30, 18, 0.0), pose("dm", OFFER, "w3", keep=True), fc("d3", "teary"), look("d3", 30, -14, 0.0)], shots=[two(0, ["dm", "d3"])], sfx=[["ac_letter", 0.0, 0.35]]),
+      do=[fc("dm", "smile"), look("dm", -28, 5, 0.0), pose("dm", OFFER, "w3", keep=True), fc("d3", "teary"), look("d3", 30, -14, 0.0)], shots=[two(0, ["dm", "d3"])], sfx=[["ac_letter", 0.0, 0.35]]),
     # 35 소원은, 빈 사람만 되돌릴 수 있어. 그 민들레를, 다시 불어
     B(ADULT, {"dm": [-2.5, 6.4, 350], "bo": [3.1, 7.2, 25]}, look=AK,
       do=[hold("dm", "ac_note_open", 0), pose("dm", STARE, 0.0, keep=True), fc("dm", "awe"), fc("dm", "determined", "w5"), fc("bo", "neutral"), look("bo", 26, -20, 0.0)],

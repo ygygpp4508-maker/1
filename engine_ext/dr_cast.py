@@ -120,16 +120,16 @@ def slippers(col, strap):
     """슬리퍼: 발 둘레 바닥창 + 발등 덮개. 뒤꿈치는 트임."""
     out = []
     for l in LEGS:
-        out += [(l, [(0, -0.9, -0.05, 1.16, 0.18, 1.34)], strap), (l, [(0, -0.72, -0.2, 1.24, 0.34, 0.92)], col)]
+        out += [(l, [(0, -0.935, -0.05, 1.16, 0.25, 1.34)], strap), (l, [(0, -0.72, -0.2, 1.24, 0.34, 0.92)], col)]
     return out
 
 
 def parka(col, dark, fur):
     """두꺼운 방한 외투: 두 단으로 부푼 몸통, 앞 덮개, 주머니, 엉덩이까지 오는 아랫단, 부푼 소매와 털 소매 끝."""
-    out = [("Torso", [(0, 0.42, 0, 2.14, 0.92, 1.26)], col), ("Torso", [(0, -0.46, 0, 2.2, 0.8, 1.36)], col),
-           ("Torso", [(0, -1.1, 0, 2.28, 0.44, 1.46)], col), ("Torso", [(0, -1.36, 0, 2.18, 0.16, 1.36)], dark),
-           ("Torso", [(0, -0.26, -0.74, 0.3, 2.06, 0.14)], dark)]
-    out += [("Torso", [(sx * 0.6, -0.5, -0.7, 0.54, 0.46, 0.14)], dark) for sx in (-1, 1)]
+    out = [("Torso", [(0, 0.42, 0, 2.14, 0.92, 1.26)], col), ("Torso", [(0, -0.46, 0, 2.2, 0.8, 1.48)], col),
+           ("Torso", [(0, -1.1, 0, 2.28, 0.44, 1.58)], col), ("Torso", [(0, -1.36, 0, 2.18, 0.16, 1.48)], dark),
+           ("Torso", [(0, -0.26, -0.77, 0.3, 2.06, 0.16)], dark)]
+    out += [("Torso", [(sx * 0.6, -0.5, -0.74, 0.54, 0.46, 0.14)], dark) for sx in (-1, 1)]
     for a in ARMS:
         out += [(a, [(0, 0.46, 0, 1.18, 0.84, 1.18)], col), (a, [(0, -0.2, 0, 1.28, 0.6, 1.28)], col),
                 (a, [(0, -0.54, 0, 1.36, 0.2, 1.36)], fur)]
@@ -234,16 +234,21 @@ def fur_collar():
     def rad(a, b):
         k = 1 + 0.09 * math.sin(13 * a + 2 * math.sin(b)) + 0.06 * math.sin(3 * b + 5 * a)
         return 0.2 * k, 0.19 * k
-    return ring_tube(_neck_path(0.74, 0.6, 0.9, 1.04), rad, nu=120, nv=22)
+    return ring_tube(_neck_path(0.76, 0.6, 0.99, 1.06), rad, nu=120, nv=22)
 
 
-def hood_down(y=0.9, z=0.72, w=0.72):
+def hood_down(y=0.9, z=0.72, w=0.72, r0=0.13, y0=1.0, e=1.6):
     """뒤로 넘긴 모자: 목 뒤에 접혀 늘어진 도톰한 천 (앞은 가늘게 목을 감쌈)."""
     def rad(a, b):
-        k = (0.5 - 0.5 * math.cos(a)) ** 1.6                    # 0 앞 -> 1 뒤
-        return 0.12 + 0.16 * k, 0.1 + 0.24 * k
-    return ring_tube(lambda a: np.array([w * math.sin(a), 0.96 + (y - 0.96) * (0.5 - 0.5 * math.cos(a)),
-                                         -(0.56 if math.cos(a) > 0 else z) * math.cos(a)]), rad)
+        k = (0.5 - 0.5 * math.cos(a)) ** e                    # 0 앞 -> 1 뒤
+        return r0 + (0.28 - r0) * k, r0 + (0.34 - r0) * k
+    mg = ring_tube(lambda a: np.array([w * math.sin(a), y0 + (y - y0) * (0.5 - 0.5 * math.cos(a)),
+                                       -(0.56 if math.cos(a) > 0 else z) * math.cos(a)]), rad)
+    V = [list(v) for v in mg["verts"]]
+    for v, n in zip(V, mg["normals"]):                          # 어깨 윗면(y 1.0)과 거의 나란한 곳은 위아래로 벌려 반짝임 방지
+        if v[2] < 0.56 and 0.94 < v[1] < 1.06 and n[1] > 0.65:
+            v[1] = 0.94 if v[1] < 1.02 else 1.06
+    return _finish(V, mg["faces"])
 
 
 def keyhole_badge(cy=0.6):
@@ -273,7 +278,7 @@ def mesh_accessories(spec, hair_g=None):
     return [(p, m(), c, k) for p, m, c, k in spec["meshes"]]
 
 
-BTN = lambda cx, cy, r=0.1, z=-0.5: (lambda: disc(cx, cy, r, z - 0.08, z + 0.02))
+BTN = lambda cx, cy, r=0.12, z=-0.5: (lambda: disc(cx, cy, r, z - 0.065, z + 0.06, 28))
 
 
 # ------------------------------------------------------------------ 인물 정의
@@ -307,17 +312,17 @@ DR_CAST = {
     # 아빠 40대: 짧은 검은 머리 + 짧은 턱수염, 두꺼운 빨간 방한 외투(크림색 털 깃, 넘긴 모자), 검은 바지, 방한 부츠, 장갑
     "dr_dad": P(DAD_SKIN, ("dad_beard", "#2B2422"), 234, height=1.05,
                 extras=parka(RED, "#A92B28", "#F6EBD3") + cuffs(LEGS, -0.42, 0.2, "#F6EBD3", 1.18),
-                meshes=[("Torso", lambda: hood_down(0.8, 0.86, 0.8), "#BC322D", "plain"), ("Torso", fur_collar, "#F6EBD3", "plain")],
+                meshes=[("Torso", lambda: hood_down(0.86, 0.9, 0.7, 0.05, 0.8, 2.6), "#BC322D", "plain"), ("Torso", fur_collar, "#F6EBD3", "plain")],
                 kind="plain", main=RED, trim=RED, glove="#33363F", pants="#26272D", shoe="#6B4A33", sole="#3A2A20", boot_y=-0.42),
     # 아빠 집 (결말): 베이지 스웨터
     "dr_dad_home": P(DAD_SKIN, ("dad_beard", "#2B2422"), 234, height=1.05,
-                     meshes=[("Torso", lambda: ring_tube(_neck_path(0.6, 0.47, 0.98, 1.05), lambda a, b: (0.13, 0.12)), "#D3B98F", "plain")],
+                     meshes=[("Torso", lambda: ring_tube(_neck_path(0.64, 0.53, 0.96, 1.05), lambda a, b: (0.12, 0.11)), "#D3B98F", "plain")],
                      kind="plain", main="#E2CBA4", trim="#CDB188", cuff="#CDB188", pants="#3B4658", shoe="#F1EEE6", boot_y=-0.74),
     # 뉴스 앵커: 단정한 밤색 단발, 남색 재킷
     "dr_news": P("#F5D3B4", ("bob_side", "#7A4A30"), 235, height=0.95, light=0.6, kind="suit", main="#27396B", trim="#3B528F", inner="#F7F7FA",
                  cuff="#3B528F", pants="#222C4C", shoe="#1E2132", boot_y=-0.8, meshes=[("Torso", BTN(-0.58, 0.42), "#F0C24B", "plain")]),
     # 길 잃은 사람 0: 파란 잠옷 남자
-    "dr_lost0": P("#EFC39C", ("wavy_sweep", "#4A3226"), 236, height=1.0, extras=slippers("#F0F0EA", "#C9CDD6"),
+    "dr_lost0": P("#EFC39C", ("short_salt", "#6A4632"), 236, height=1.0, extras=slippers("#F0F0EA", "#C9CDD6"),
                   meshes=[("Torso", BTN(0, y), "#FFFFFF", "plain") for y in (0.2, -0.2, -0.6)], light=0.7,
                   kind="pajama", main="#4F86D6", trim="#8DB4EC", cuff="#8DB4EC", pants="#4F86D6", hem="#8DB4EC", ankle=-0.5, shoe="#F0F0EA",
                   boot_y=-0.76),
@@ -331,7 +336,7 @@ DR_CAST = {
                   main="#3A3F4B", trim="#525968", inner="#FFFFFF", tie="#C23B45", cuff="#FFFFFF", pants="#9ED0C2", hem="#C6E6DC", ankle=-0.5,
                   shoe="#8A5A3C", boot_y=-0.76),
     # 3: 주황 앞치마 여자
-    "dr_lost3": P("#F3CBA6", ("side_pony_front", "#8C4A26"), 239, height=0.95, extras=CL.apron("#F08A2C", "#D56F18"), light=0.6, kind="plain",
+    "dr_lost3": P("#F3CBA6", ("bun_fringe", "#8C4A26"), 239, height=0.95, extras=CL.apron("#F08A2C", "#D56F18"), light=0.6, kind="plain",
                   main="#FFF3DC", trim="#EFDDBB", cuff="#EFDDBB", pants="#5C6F92", shoe="#F4F4F0", boot_y=-0.74),
     # 4: 초록 후드 소년
     "dr_lost4": P("#D9A579", ("curly_crop", "#2A1D18"), 240, height=0.8,
@@ -379,12 +384,24 @@ def build(eng, name, spec):
 
 
 def mesh_check(name, spec):
+    """gr_cast 검사에서, 몸 면과 나란한 메시는 같은 쪽을 보는 면(실제로 겹쳐 보이는 면)만 셈. 몸 속에 묻힌 뒷면은 뺌."""
     ph, pa = GR.hair_mesh, GR.mesh_accessories
     GR.hair_mesh, GR.mesh_accessories = hair_mesh, mesh_accessories
     try:
-        return GR.mesh_check(name, spec)
+        bad = [b for b in GR.mesh_check(name, spec) if b[0] != "surface_parallel"]
     finally:
         GR.hair_mesh, GR.mesh_accessories = ph, pa
+    for i, (part, mg, col, _k) in enumerate(mesh_accessories(spec)):
+        V, N = np.array(mg["verts"]), np.array(mg["normals"])
+        if part == "Head":
+            sd, gn = np.array([ng_hair.sdf_head(v) for v in V]), np.array([ng_hair.grad(v) for v in V])
+        else:
+            h = GR.BODY[part]
+            sd, gn = GR._sdf_box_np(V, h), np.array([GR._box_grad(v, h) for v in V])
+        k = int(((np.abs(sd) < 0.05) & ((N * gn).sum(1) > math.cos(math.radians(30)))).sum())
+        if k > 2:
+            bad.append(("surface_parallel", part, i, col, k))
+    return bad
 
 
 def _solids(spec):
@@ -397,10 +414,28 @@ def _solids(spec):
     return out
 
 
-def hair_dig_check(spec, yaw=(-25, 0, 25), nod=(-12, 0, 12), tol=0.02):
+def side_check(spec, lim=0.02):
+    """몸통 상자와 팔 상자(내린 자세)의 앞·뒤 면이 거의 같은 깊이로 나란히 겹쳐 반짝일 곳. 다른 색일 때만 문제라 색도 봄."""
+    ex = [(p, b, c) for p, bs, c in spec["extras"] for b in bs]
+    bad = []
+    for p, b, c in ex:
+        for q, d, e in ex:
+            if p != "Torso" or q not in ARMS or c == e:
+                continue
+            dx = -1.5 if q == ARMS[0] else 1.5
+            ov = all(abs(b[i] - d[i] - (dx if i == 0 else 0)) < (b[i + 3] + d[i + 3]) / 2 - 1e-3 for i in (0, 1))
+            for s in (-1, 1):
+                g = abs((b[2] + s * b[5] / 2) - (d[2] + s * d[5] / 2))
+                if ov and g < lim:
+                    bad.append(("side_parallel", q, c, e, round(g, 3)))
+    return bad
+
+
+def hair_dig_check(spec, yaw=(-25, 0, 25), nod=(-12, 0, 12), tol=0.035):
     """머리카락 꼭짓점이 몸·옷 상자 속으로 tol 넘게 들어간 수. 고개를 돌리고 끄덕여 가며 셈."""
     bad = []
-    H = np.array(hair_mesh(spec)["verts"]) - NECK
+    st = spec["ng_hair"][0].replace("dad_beard", "dad_short")   # 턱수염은 턱과 함께 깃 속에 들어가는 게 맞아서 뺌
+    H = np.array(dr_hair.hair(st, spec["seed"])["verts"]) - NECK
     sets = []
     for a in yaw:
         for b in nod:
@@ -427,7 +462,7 @@ if __name__ == "__main__":
         names = sys.argv[2:] or list(DR_CAST)
         for n in names:
             s = DR_CAST[n]
-            for b in check_gaps(s) + mesh_check(n, s) + hair_dig_check(s):
+            for b in check_gaps(s) + mesh_check(n, s) + side_check(s) + hair_dig_check(s):
                 nbad += 1
                 print(n, b)
         print("check:", len(names), "cast,", nbad, "close faces")

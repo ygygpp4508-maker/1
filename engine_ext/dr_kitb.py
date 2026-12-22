@@ -30,7 +30,7 @@ _DOF = ((18.0, 0.0), (10.0, 2.5), (5.5, 5.0))
 S.LOOKS["dr_hub_day"] = dict(
     exposure=0.0, sat=1.1, contrast=0.05, lift=(0.0, 0.0, 0.004),
     bloom=0.28, bloom_threshold=0.92, bloom_size=0.55,
-    haze=dict(color="#f4e2f2", start=60.0, scale=190.0, max=0.7), dof=_DOF,
+    haze=dict(color="#fbe6f0", start=60.0, scale=240.0, max=0.97), dof=_DOF,
     sun=dict(energy=2.5, elev=50.0, az=34.0, color="#fff0dc", angle=2.5),
     ambient=dict(color="#c4bff0", strength=0.7), hub="day",
     sky=[(0.0, "#fbe6f0"), (0.1, "#f0d4f0"), (0.28, "#c4c8f6"), (0.6, "#8fc4f2"), (1.0, "#6aa8ec")],
@@ -38,7 +38,7 @@ S.LOOKS["dr_hub_day"] = dict(
 S.LOOKS["dr_hub_dusk"] = dict(
     exposure=0.18, sat=1.12, contrast=0.06, lift=(0.008, 0.0, 0.01),
     bloom=0.4, bloom_threshold=0.86, bloom_size=0.6,
-    haze=dict(color="#e08a94", start=55.0, scale=170.0, max=0.68), dof=_DOF,
+    haze=dict(color="#ffb08c", start=60.0, scale=240.0, max=0.97), dof=_DOF,
     sun=dict(energy=2.5, elev=30.0, az=52.0, color="#ffb48a", angle=2.5),
     ambient=dict(color="#9a7cd0", strength=0.78), hub="dusk",
     sky=[(0.0, "#ffb08c"), (0.08, "#f58a92"), (0.24, "#b865b4"), (0.5, "#6c48a4"), (1.0, "#38297a")],
@@ -46,7 +46,7 @@ S.LOOKS["dr_hub_dusk"] = dict(
 S.LOOKS["dr_hub_night"] = dict(
     exposure=0.32, sat=1.1, contrast=0.06, lift=(0.0, 0.002, 0.016),
     bloom=0.46, bloom_threshold=0.86, bloom_size=0.6,
-    haze=dict(color="#2c3c80", start=50.0, scale=160.0, max=0.62), dof=_DOF,
+    haze=dict(color="#3c4c9c", start=55.0, scale=230.0, max=0.97), dof=_DOF,
     sun=dict(energy=1.8, elev=46.0, az=30.0, color="#ccd8ff", angle=3.0),
     ambient=dict(color="#6474c0", strength=0.78), hub="night", night=True, no_stars=True,
     sky=[(0.0, "#3c4c9c"), (0.12, "#28367e"), (0.4, "#17215c"), (1.0, "#0c1340")],
@@ -224,7 +224,7 @@ def door_mesh(name, color, frame, light_mat, arched=False, style=0, ajar=0.0, is
         if style == 1:
             circ = lambda r: [(r * math.cos(2 * math.pi * k / 24), 4.95 + r * math.sin(2 * math.pi * k / 24)) for k in range(24)]  # noqa: E731
             D.prism(circ(0.98), 0.04, 0.2, fm, bevel=0.04, xf=f)
-            D.prism(circ(0.68), 0.06, 0.28, light_mat, bevel=0.03, xf=f)
+            D.prism(circ(0.68), 0.1, 0.28, light_mat, bevel=0.03, xf=f)
         else:
             D.prism(_box_pts(-1.05, 1.05, 4.0, 5.6 if arched else 6.2), 0.04, 0.2, pm, bevel=0.05, xf=f)
     D.sphere((1.22, 0.36, 3.45), 0.25, gold, xf=f)

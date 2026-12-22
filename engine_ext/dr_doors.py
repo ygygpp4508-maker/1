@@ -345,9 +345,9 @@ def dr_key_appear(k):
     cl = lambda a: min(1.0, max(0.0, a))
     q, r = [], []
     for f in range(1, 31):
-        u = ez(cl((f - 7) / 23.0))
+        u = ez(cl((f - 12) / 18.0))                                 # 구름에 다 가려진 뒤에 커지기 시작
         q.append((f, (u,) * 3))
-        r.append((f, (0, -14 * (1 - u), 5 * (1 - u))))
+        r.append((f, (0, -2 * (1 - u), 0)))
     _keys(t, "scale", q, "LINEAR")
     _keys(t, "location", r, "LINEAR")
     puffs = ((0, 0, 4.6), (4.6, 0.6, 3.8), (-1.4, 3.0, 3.6), (3.6, 3.6, 3.0), (8.4, -0.4, 3.0), (2.6, -2.8, 3.2), (6.6, -2.4, 2.6))

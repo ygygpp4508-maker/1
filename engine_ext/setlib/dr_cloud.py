@@ -28,7 +28,7 @@ def windmill(x, y, z0):
     for z, s in ((6.4, 0.85), (10.4, 0.7)):                                               # 둥근 창 (앞)
         r = R(z) - 0.5
         D.cyl(B, (x, y + r, z0 + z), (0, 1, 0), s, 0.72, cap, sides=28)
-        D.cyl(B, (x, y + r, z0 + z), (0, 1, 0), s * 0.7, 0.84, blue, sides=28)
+        D.cyl(B, (x, y + r - 0.1, z0 + z), (0, 1, 0), s * 0.7, 0.94, blue, sides=28)
     yd = y + R(2.5)
     D.C.rbox("dr_wm_door", (x, yd - 0.1, z0 + 2.9), (2.2, 0.9, 3.6), wood, bevel=0.2)
     D.C.rbox("dr_wm_doorf", (x, yd - 0.25, z0 + 3.0), (2.8, 0.9, 4.1), cap, bevel=0.2)

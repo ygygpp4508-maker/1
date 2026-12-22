@@ -212,7 +212,7 @@ def dr_peng_slide(k):
     ft = _pivot(k, "peng_feet", (0, 0, 0), feet)
     ft.parent = p.hip
     _cyc(p.hip, "rotation_euler", lambda u: (-90 + 1.5 * _sin(u, 2), 3.5 * _sin(u), 2.5 * _sin(u, 1, 0.25)), 24, deg=True)
-    _cyc(p.hip, "location", lambda u: (0.05 * _sin(u), -1.15, 0.93 + 0.02 * _sin(u, 2)), 24)
+    _cyc(p.hip, "location", lambda u: (0.05 * _sin(u), -1.15, 0.955 + 0.02 * _sin(u, 2)), 24)
     _cyc(p.head, "rotation_euler", lambda u: (72 + 2 * _sin(u, 2), 0, -4 * _sin(u)), 24, deg=True)
     for s in (-1, 1):
         _cyc(p.wing[s], "rotation_euler", lambda u, s=s: (-16, -s * (34 + 5 * _sin(u, 2)), 0), 24, deg=True)

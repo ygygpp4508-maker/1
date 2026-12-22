@@ -926,7 +926,7 @@ def build_beat(plan, i):
             base_az = sh.get("az", 0)
             for daz in (0, 45, -45, 90, -90, 135, -135):      # auto-rotate until no cast member blocks the lens
                 c = C.shot(S, t, subj, size=sh.get("size", "medium"), height=sh.get("height", "chest"),
-                           az=base_az + daz, move=sh.get("move", "push"), amount=sh.get("amount", 0.25),
+                           az=base_az + daz, move=sh.get("move", "push"), amount=sh.get("amount", 0.25), drift=sh.get("drift"),
                            follow=sh.get("follow", False), pose_t=at(sh["pose_at"]) if "pose_at" in sh else None,
                            world_az=sh.get("world_az", False), el=sh.get("el"), fov=sh.get("fov"),
                            roll=sh.get("roll", 0.0), face_y=sh.get("face_y"))  # sand7_shot
@@ -936,7 +936,7 @@ def build_beat(plan, i):
                 c = None
             if c is None:
                 c = C.shot(S, t, subj, size=sh.get("size", "medium"), height=sh.get("height", "chest"),
-                           az=base_az, move=sh.get("move", "push"), amount=sh.get("amount", 0.25),
+                           az=base_az, move=sh.get("move", "push"), amount=sh.get("amount", 0.25), drift=sh.get("drift"),
                            follow=sh.get("follow", False), world_az=sh.get("world_az", False), el=sh.get("el"),
                            fov=sh.get("fov"), roll=sh.get("roll", 0.0), face_y=sh.get("face_y"))
             if "kick" in sh:

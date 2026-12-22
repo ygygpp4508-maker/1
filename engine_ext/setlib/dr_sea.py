@@ -52,7 +52,7 @@ def sea(mode):
         return (1 - D.smooth01((-y - 60.0) / 85.0)) * (1 - D.smooth01((abs(x) - 60.0) / 30.0))
 
     def shore(y):
-        return 0.12 + 0.88 * D.smooth01((-y - 4.0) / 14.0)
+        return 0.34 + 0.66 * D.smooth01((-y - 4.0) / 14.0)
     # (세기, 48프레임에 도는 횟수, 위상): 큰 물결은 마루 높이가 x 로 느리게 달라져 거품이 토막토막 끊김. 2차는 마루를 뾰족하게.
     main = lambda x, y: 2 * math.pi * y / 13.0 + 1.5 * math.sin(x * 0.07 + 0.4) + 0.5 * math.sin(x * 0.16 + 2.0)          # noqa: E731
     big = lambda x, y: 0.42 + 0.20 * math.sin(x * 0.19 + y * 0.10) + 0.10 * math.sin(x * 0.33 - y * 0.16 + 1.0)            # noqa: E731
@@ -90,7 +90,7 @@ def lighthouse(x, y, mode, rng):
     F.cone((x, y, 18.7), 1.5, 1.5, 2.6, D.glow("#ffe9a4", 1.6 if mode == "day" else 3.0), sides=32)
     for k in range(6):
         a = 2 * math.pi * k / 6 + 0.3
-        D.cyl(F, (x + 1.62 * math.cos(a), y + 1.62 * math.sin(a), 18.7), (0, 0, 1), 0.17, 2.7, wh, sides=10)
+        D.cyl(F, (x + 1.62 * math.cos(a), y + 1.62 * math.sin(a), 18.62), (0, 0, 1), 0.17, 2.75, wh, sides=10)
     F.cone((x, y, 21.2), 2.2, 2.2, 0.35, red, sides=48)
     F.cone((x, y, 21.45), 2.0, 0.25, 1.9, red, sides=48)
     D.ball(F, (x, y, 23.5), 0.42, 0.42, 0.42, D.M("dr_lh_gold", "#e8b84c", 0.4), 16, 10)
@@ -99,7 +99,7 @@ def lighthouse(x, y, mode, rng):
         d = (math.cos(math.radians(a)), math.sin(math.radians(a)))
         r = R(z) - 0.5
         D.cyl(F, (x + d[0] * r, y + d[1] * r, z), (d[0], d[1], 0.0), 0.72, 0.68, wh, sides=24)
-        D.cyl(F, (x + d[0] * r, y + d[1] * r, z), (d[0], d[1], 0.0), 0.5, 0.78, win, sides=24)
+        D.cyl(F, (x + d[0] * (r - 0.1), y + d[1] * (r - 0.1), z), (d[0], d[1], 0.0), 0.5, 0.88, win, sides=24)
     for ob in F.build():
         for p in ob.data.polygons:
             p.use_smooth = len(p.vertices) == 4
@@ -160,7 +160,7 @@ def parasol(x, y):
 
 
 def build(rng, lk):
-    rng = random.Random(2302)
+    rng = random.Random(2312)
     mode = lk.get("sea", "day")
     n = D.Nodes("dr_sea_sand", 0.92, 0.12)
     dry = n.blotch("#f2dcae", "#ecd3a0", 0.09)
@@ -176,7 +176,7 @@ def build(rng, lk):
     # ---------------- 바위·덤불
     B = D.SB("dr_sea_bits")
     rk = D.C.noise("dr_sea_rock", "#9a93a0", "#877f90", scale=0.35, rough=0.9)
-    for (x, y, s) in ((21.0, -9.0, 2.4), (25.5, -12.0, 3.2), (-20.0, 3.0, 1.5), (30.0, -30.0, 3.6), (17.5, 9.0, 1.0)):
+    for (x, y, s) in ((21.0, -9.0, 2.4), (25.5, -12.0, 3.1), (-20.0, 3.0, 1.5), (30.0, -30.0, 3.6), (17.5, 9.0, 1.0)):
         D.rock(B, x, y, ground(x, y) - 0.1, s, rk, rng)
     leaf = [D.M("dr_bush%d" % i, c, 0.9, spec=0.1) for i, c in enumerate(("#6cb060", "#5ba254", "#80bf6c"))]
     for i in range(30):

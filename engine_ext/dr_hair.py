@@ -7,7 +7,7 @@
 - wave_long (문지기): 물결 긴 머리 + 채운 앞머리. 머리에는 목 위까지만 붙고(hair), 등 뒤로 늘어진 부분은
   몸통에 붙임(back_fall). 고개를 돌리거나 젖혀도 긴 머리가 등을 파고들지 않음.
 - dad_beard (아빠): 짧은 머리 + 구레나룻에서 턱으로 이어지는 짧은 수염.
-- soft_bun (할머니): 부드럽게 빗어 올려 정수리 뒤에 둥글게 만 머리.
+- soft_bun (할머니): 부드럽게 빗어 올려 정수리 뒤에 둥글게 만 머리.  bun_fringe (앞치마 여자): 여기에 채운 앞머리.
 """
 import math
 
@@ -21,7 +21,7 @@ from cl_hair import curve, _ss
 from ng_hair import Hair, on_surface, simulate, _outward
 
 OFF = W.OFF
-STYLES = ("bed_hair", "bob_inward", "bob_side", "wave_long", "dad_beard", "soft_bun")
+STYLES = ("bed_hair", "bob_inward", "bob_side", "wave_long", "dad_beard", "dad_short", "soft_bun", "bun_fringe")
 
 
 # ------------------------------------------------------------------ 지오: 까치집
@@ -37,16 +37,15 @@ def _tuft(H, rng, az, el, lean, lift, L, r=0.1, n=7):
         down = -down
     t = math.cos(math.radians(lean)) * down + math.sin(math.radians(lean)) * east
     side = np.cross(d, t)
-    bend = rng.uniform(-0.25, 0.25) * L
-    ax = [root - t * 0.06, root + t * L * 0.3 + d * (0.06 + lift * 0.12), root + t * L * 0.66 + d * (0.05 + lift * 0.5) + side * bend * 0.3,
-          root + t * L * 0.95 + d * lift + side * bend]
-    for k in range(n):
-        ph = 2 * math.pi * k / n
-        w, h = r * math.cos(ph), r * 0.55 * math.sin(ph)
-        c = [p + side * w * s + d * h * s for p, s in zip(ax, (1.0, 1.25, 0.8, 0.12))]
-        c[-1] = c[-1] - t * rng.uniform(0.0, 0.08) * L
-        H.add(curve(c, 24, 0.012), rng.uniform(0.11, 0.135), 0.065,
-              lambda q, d=d, t=t, side=side, s0=math.cos(ph): d + side * 0.45 * s0, taper=0.8)
+    bend = rng.choice((-1, 1)) * rng.uniform(0.2, 0.42) * L      # 한쪽으로 부드럽게 휨
+    drop = np.array([0.0, -0.09 * L / 0.4, 0.0])                 # 끝이 제 무게로 살짝 처짐
+    ax = [root - t * 0.1 - d * 0.03, root + t * L * 0.28 + d * (0.05 + lift * 0.25), root + t * L * 0.58 + d * (0.05 + lift * 0.75) + side * bend * 0.3,
+          root + t * L * 0.84 + d * (0.03 + lift) + side * bend * 0.75 + drop * 0.4, root + t * L * 1.02 + d * lift * 1.02 + side * bend * 1.35 + drop]
+    ring = [(math.cos(2 * math.pi * k / n), math.sin(2 * math.pi * k / n)) for k in range(n)] + [(0.45, 0.6), (-0.45, 0.6), (0.0, 0.9)]
+    for cx, cy in ring:                                          # 겉 가닥 + 가운데를 메우는 가닥 (잎처럼 벌어지지 않게)
+        c = [p + side * r * 0.85 * cx * s + d * r * 0.55 * cy * s for p, s in zip(ax, (1.15, 1.1, 0.85, 0.5, 0.1))]
+        c[-1] = c[-1] - t * rng.uniform(0.0, 0.1) * L
+        H.add(curve(c, 28, 0.012), rng.uniform(0.12, 0.145), 0.075, lambda q, d=d, side=side, s0=cx: d + side * 0.45 * s0, taper=0.72)
 
 
 def _bed(H, rng):
@@ -56,8 +55,8 @@ def _bed(H, rng):
     TW._part_cover(H, rng, 22, part_x=0.06)
     TW._front_fill(H, rng, n=22, cut=0.32, width=0.13, side=0.25, length=0.62, spread=0.86)
     # (방위, 위각, 눕는 쪽, 뜨는 높이, 길이, 굵기): 자다 눌린 왼뒤는 납작하고, 정수리와 오른쪽이 크게 뻗침
-    for q in ((150, 72, 180, 0.42, 0.42, 0.12), (40, 66, 120, 0.36, 0.44, 0.12), (-35, 64, -130, 0.34, 0.42, 0.115), (-140, 66, -80, 0.26, 0.46, 0.115),
-              (5, 60, 60, 0.26, 0.42, 0.11), (85, 52, 40, 0.3, 0.42, 0.12), (100, 30, 100, 0.27, 0.42, 0.115), (70, 26, 30, 0.2, 0.38, 0.105),
+    for q in ((150, 72, 150, 0.36, 0.46, 0.125), (48, 64, 100, 0.27, 0.48, 0.125), (-50, 62, -70, 0.2, 0.5, 0.12), (-140, 66, -80, 0.24, 0.5, 0.12),
+              (5, 60, 70, 0.16, 0.44, 0.115), (85, 52, 40, 0.3, 0.42, 0.12), (100, 30, 100, 0.27, 0.42, 0.115), (70, 26, 30, 0.2, 0.38, 0.105),
               (125, 44, 70, 0.3, 0.44, 0.12), (-80, 46, -60, 0.27, 0.42, 0.115), (-100, 22, -110, 0.24, 0.4, 0.11), (-68, 24, -20, 0.17, 0.36, 0.1),
               (165, 40, 30, 0.24, 0.44, 0.12), (-165, 34, -40, 0.22, 0.44, 0.115), (180, 10, 60, 0.2, 0.4, 0.11), (145, 8, 50, 0.22, 0.38, 0.11),
               (-140, 4, -60, 0.2, 0.38, 0.105), (112, 2, 60, 0.19, 0.34, 0.1), (-112, 0, -50, 0.18, 0.32, 0.1),
@@ -68,7 +67,7 @@ def _bed(H, rng):
 # ------------------------------------------------------------------ 유나·앵커: 안으로 말린 단발
 def _bob(H, rng, side_front=False):
     px = 0.2 if side_front else 0.03
-    H.cap(OFF * 0.8, front_line=0.28, back_low=-0.46, side_low=-0.2)
+    H.cap(OFF * 0.8, front_line=0.28, back_low=-0.38, side_low=-0.2)
     a0 = 46 if side_front else 43
     for layer in range(3):
         n = 34
@@ -78,7 +77,7 @@ def _bob(H, rng, side_front=False):
                 j = rng.uniform(-0.012, 0.012)
                 s, c = sx * math.sin(a), -math.cos(a)
                 o = 0.035 * layer                                # 바깥 겹일수록 부풂
-                y1 = -0.4 + 0.03 * layer + j
+                y1 = -0.4 + 0.03 * layer + j + 0.075 * _ss(a, 1.2, 1.9)     # 뒤는 살짝 짧게 (고개를 젖혀도 어깨에 안 닿음)
                 # 뿌리: 앞·옆은 가르마, 뒤는 가마에서
                 z0 = max(-0.42, min(0.32, c * 0.42))
                 P = [(px * (1 - 0.4 * _ss(a, 1.6, 3.0)) + s * 0.05, 0.6, z0), (s * 0.4 + px * 0.4, 0.62 + o * 0.6, c * 0.42 + 0.02),
@@ -103,7 +102,7 @@ def _bob(H, rng, side_front=False):
 # ------------------------------------------------------------------ 문지기: 물결 긴 머리
 def _wave_head(H, rng):
     """머리에 붙는 부분: 정수리에서 목 바로 위까지 (어깨 -0.5 에 닿지 않음)."""
-    H.cap(OFF * 0.8, front_line=0.28, back_low=-0.48, side_low=-0.2)
+    H.cap(OFF * 0.8, front_line=0.28, back_low=-0.36, side_low=-0.18)
     for layer in range(3):
         n = 34
         for k in range(n):
@@ -112,48 +111,50 @@ def _wave_head(H, rng):
                 s, c = sx * math.sin(a), -math.cos(a)
                 o = 0.03 * layer
                 ph = 5.0 * a + layer
-                bk = _ss(a, 1.5, 2.5)                            # 뒤로 갈수록 아래가 뒤로 흘러 등 쪽 머리로 이어짐
+                bk = _ss(a, 2.4, 2.9)                            # 뒤로 갈수록 아래가 뒤로 흘러 등 쪽 머리로 이어짐
                 w = lambda y, amp: amp * math.sin(9 * y + ph)
                 P = [(s * 0.05, 0.6, max(-0.42, min(0.3, c * 0.42))), (s * 0.42, 0.62 + 0.5 * o, c * 0.42 + 0.02), (s * (0.64 + o), 0.36, c * (0.64 + o)),
                      (s * (0.7 + o) + w(0.05, 0.02), 0.05, c * (0.69 + o)), (s * (0.72 + o) + w(-0.2, 0.03), -0.2, c * (0.71 + o + 0.04 * bk)),
-                     (s * (0.7 + o - 0.03 * bk) + w(-0.4, 0.03), -0.39 - 0.1 * bk + 0.02 * layer + rng.uniform(-0.02, 0.02), c * (0.7 + o + 0.09 * bk))]
-                H.add(curve(P, 32, OFF + 0.006 + 0.01 * layer), rng.uniform(0.125, 0.155), 0.055, _outward, taper=0.45)
+                     (s * (0.7 + o - 0.03 * bk) + w(-0.4, 0.03), -0.3 + 0.055 * _ss(a, 1.2, 1.9) - 0.05 * bk + 0.02 * layer + rng.uniform(-0.02, 0.02), c * (0.7 + o + 0.09 * bk))]
+                H.add(curve(P, 32, OFF + 0.006 + 0.01 * layer), rng.uniform(0.125, 0.155), 0.055, _outward, taper=0.45 + 0.4 * _ss(a, 1.8, 2.4))
     TW._part_cover(H, rng, 26, part_x=0.0)
     TW._front_fill(H, rng, n=32, cut=0.29, width=0.13, length=0.7, spread=0.96)
     for sx in (-1, 1):
         for k in range(6):
             a = math.radians(38 + 4 * k)
             s, c = sx * math.sin(a), -math.cos(a)
-            y1 = 0.05 - 0.09 * k
+            y1 = 0.05 - 0.065 * k
             P = [(s * 0.45, 0.62, c * 0.45), (s * 0.66, 0.38, c * 0.66), (s * 0.7 + 0.02, (0.38 + y1) / 2, c * 0.69), (s * 0.7 - 0.01, y1, c * 0.69)]
             H.add(curve(P, 20, OFF + 0.012), 0.12, 0.05, _outward, taper=0.65)
 
 
-def back_fall(seed=1, y_end=-3.05):
+def back_fall(seed=1, y_end=-2.88):
     """등 뒤로 늘어진 물결 머리. 몸통 좌표(= 머리 좌표 y + 1.5)로 돌려줌. 뿌리는 뒷머리 속에 묻힘.
     안쪽 겹도 몸통 뒷면(0.5)과 망토(0.69)에서 떨어지고, 아래로 갈수록 뒤로 물러나 다리 흔들림을 피함."""
     H = Hair(seed + 77)
     rng = H.rng
     for layer in range(3):
-        n = 26 - 2 * layer
+        n = 30 - 2 * layer
         for k in range(n):
             u = -1 + 2 * (k + 0.5) / n
             ph = 1.1 * math.floor(k / 3) + 0.8 * layer            # 서너 가닥씩 같은 물결 (굵은 웨이브 덩어리)
             z0 = 0.9 + 0.075 * layer
             ye = y_end + 0.12 * layer + 0.4 * abs(u) ** 2.2 + rng.uniform(-0.06, 0.06)
-            w0 = 0.5 + 0.02 * layer
+            w0 = 0.6 + 0.02 * layer
             pts = []
             for i in range(46):
                 s = i / 45
                 y = -0.08 + (ye + 0.08) * s
-                t = _ss(-y, 0.08, 0.62)
-                z = (0.58 + 0.05 * layer) * (1 - t) + z0 * t - 0.07 * u * u * t + 0.2 * _ss(-y, 1.3, 3.0)
-                x = u * (w0 + 0.2 * _ss(-y, 0.4, 1.4) - 0.2 * _ss(-y, 2.1, 3.1))
-                a = 0.055 * _ss(-y, 0.3, 1.0)
+                t = _ss(-y, 0.08, 0.62 - 0.2 * abs(u))            # 0 뒷머리 속 -> 1 등 뒤 (가장자리는 더 일찍 뒤로 넘어감)
+                th = u * math.radians(72)
+                r = 0.6 + 0.05 * layer
+                z = r * math.cos(th) * (1 - t) + z0 * t - 0.07 * u * u * t + 0.2 * _ss(-y, 1.3, 3.0)
+                x = r * math.sin(th) * (1 - t) + u * (w0 + 0.12 * _ss(-y, 0.4, 1.4) - 0.2 * _ss(-y, 2.1, 3.1)) * t
+                a = 0.075 * _ss(-y, 0.3, 1.0) * (1 - 0.6 * s ** 4)
                 x += a * math.sin(5.2 * y + ph)
                 z += 0.4 * a * (1 + math.cos(5.2 * y + ph))
                 pts.append(np.array([x, y + 1.5, z]))
-            H.add(pts, rng.uniform(0.14, 0.17), 0.065, lambda q, u=u: np.array([0.45 * u, 0.0, 1.0]), taper=0.6)
+            H.add(pts, rng.uniform(0.14, 0.17), 0.065, lambda q, u=u: np.array([0.45 * u, 0.0, 1.0]), taper=0.86)   # 끝이 뭉툭한 점으로 보이지 않게 뾰족하게
     return H.mesh()
 
 
@@ -161,11 +162,11 @@ def back_fall(seed=1, y_end=-3.05):
 def _beard(H, rng):
     """머리 면을 따라 아래로 눕는 짧고 도톰한 털. 구레나룻 -> 턱선 -> 턱 끝. 입(y -0.4 위)은 비움."""
     def top(a):                                                 # 방향별 수염 윗선
-        return -0.43 + 0.45 * _ss(a, math.radians(24), math.radians(84))
+        return -0.405 + 0.425 * _ss(a, math.radians(24), math.radians(84))
     for row in range(5):
         n = 46
         for k in range(n):
-            az = math.radians(-88 + 176 * (k + 0.5 * (row % 2) + 0.25) / n)
+            az = math.radians(-100 + 200 * (k + 0.5 * (row % 2) + 0.25) / n)
             y0 = top(abs(az)) - 0.075 * row + rng.uniform(-0.01, 0.01)
             if y0 < -0.55:
                 continue
@@ -177,17 +178,19 @@ def _beard(H, rng):
             H.add(curve(c, 9, lambda s, row=row: 0.016 + 0.02 * s + 0.003 * row), rng.uniform(0.09, 0.11), 0.04, _outward, taper=0.5)
 
 
-def _dad(H, rng):
+def _dad(H, rng, beard=True):
     H.cap(OFF * 0.8, front_line=0.42, back_low=-0.26, side_low=0.0)
-    CH._crop_sides(H, rng, 120, side=-0.04, back=-0.26)
-    W._short(H, rng, 140, 0.5, side_part=0.22, gravity=3.2, front_len=0.46)
+    CH._crop_sides(H, rng, 130, side=0.05, back=-0.26)
+    W._short(H, rng, 140, 0.4, side_part=0.22, gravity=3.2, front_len=0.4)
     TW._part_cover(H, rng, 22, part_x=0.22)
-    _beard(H, rng)
+    TW._front_fill(H, rng, n=26, cut=0.4, width=0.14, side=-0.6, length=0.5, spread=0.95)   # 이마선을 채운 짧은 앞머리
+    if beard:
+        _beard(H, rng)
 
 
 # ------------------------------------------------------------------ 할머니: 올림머리
 def _soft_bun(H, rng):
-    H.cap(OFF * 0.8, front_line=0.38, back_low=-0.44, side_low=-0.04)
+    H.cap(OFF * 0.8, front_line=0.38, back_low=-0.4, side_low=-0.04)
     d = np.array([0.0, 0.86, 0.42])
     d /= np.linalg.norm(d)
     tie = on_surface(d, OFF + 0.03)
@@ -218,8 +221,10 @@ def hair(style, seed=1):
         _bob(H, rng, side_front=style == "bob_side")
     elif style == "wave_long":
         _wave_head(H, rng)
-    elif style == "dad_beard":
-        _dad(H, rng)
+    elif style in ("dad_beard", "dad_short"):                    # dad_short: 수염 뺀 것 (파고듦 검사용)
+        _dad(H, rng, beard=style == "dad_beard")
     else:
         _soft_bun(H, rng)
+        if style == "bun_fringe":
+            TW._front_fill(H, rng, n=30, cut=0.3, width=0.13, length=0.68, spread=0.94)
     return H.mesh()

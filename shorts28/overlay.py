@@ -44,11 +44,21 @@ def _px(line):
         return len(line) * 80
 
 
+# 자동 나누기가 어색한 줄은 직접 나눔 (합치면 원래 줄과 같아야 함)
+MANUAL = ["뚝, 뚝.|다리가, 뒤에서부터|무너졌다.", "보물은 앞에,|할아버지는 뒤에 있었다.|나는, 뒤로 뛰었다.", "못생긴 돌 병사들|너머에,|해적왕의 상자가|있었다.",
+          "선장이 뚜껑을 열었다.|안엔,|쪽지 한 장뿐이었다.", "뒤를 봐?|감히, 날 놀려!", "선장이 상자를|걷어차자,|바닥이 열렸다.|모두, 바다로|쓸려 갔다.",
+          "뒤를 봐.|나는, 천천히|뒤를 돌아봤다.", "폭풍 치던 밤,|뒤처진 친구가|나를 불렀지.|나는, 돌아보지 않았다.", "그래서 해적왕은,|다리를 저는|요리사인 척,|맨 뒤에서 걸었다.",
+          "마루야.|네가, 다음 해적왕이다.", "할아버지는, 한참 동안|말이 없었다."]
+MANUAL = {m.replace("|", " "): m.split("|") for m in MANUAL}
+
+
 def chunks(text, maxc=13):
     """Split a caption into short one-line chunks at word boundaries. Picks the split with the best score:
     lines near maxc, prefer breaking after , . ? !, never end a line on a word that leans on the next one
     (한 / 명, 내 / 쪽, 안 / 그러면) or start a line with a counter word (명, 번)."""
     text = text.replace('"', "").replace("\u201c", "").replace("\u201d", "")
+    if text in MANUAL:
+        return list(MANUAL[text])
     ws = text.split()
     n = len(ws)
     INF = 1e9

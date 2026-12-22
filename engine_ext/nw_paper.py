@@ -665,13 +665,83 @@ def nw_blanket(k):
     _blanket(k, 2.6, 1.45)
 
 
+def _duvet(k):
+    """침대에 앉은 은찬이 턱까지 끌어올린 진짜 이불: 몸 앞에서 다리를 덮고 침대 앞으로 늘어짐.
+    원점 = 매트리스 윗면의 앉은 자리. 위쪽 끝은 하얀 단을 접어 내림."""
+    from mathutils import Vector
+    X0, X1, nx, ns = -3.0, 3.3, 84, 64
+    # 옆에서 본 길 (y, z): 몸이 있는 가운데 / 몸 바깥 (매트리스에 납작)
+    C = [(0.86, 2.04), (1.02, 1.98), (1.16, 1.66), (1.42, 1.36), (1.9, 1.24), (2.4, 1.2), (2.78, 1.0), (2.9, 0.5), (2.92, -0.1), (2.95, -0.75)]
+    S = [(0.55, 0.3), (0.75, 0.33), (1.0, 0.34), (1.3, 0.34), (1.62, 0.33), (1.95, 0.3), (2.3, 0.2), (2.5, -0.05), (2.58, -0.4), (2.62, -0.8)]
+
+    def cr(P, u):                                                   # 부드러운 곡선 (캣멀롬)
+        q = u * (len(P) - 1)
+        a = min(len(P) - 2, int(q))
+        f = q - a
+        g = lambda n: P[max(0, min(len(P) - 1, n))]
+        return [0.5 * (2 * g(a)[c] + (g(a + 1)[c] - g(a - 1)[c]) * f + (2 * g(a - 1)[c] - 5 * g(a)[c] + 4 * g(a + 1)[c] - g(a + 2)[c]) * f * f
+                       + (3 * g(a)[c] - g(a - 1)[c] - 3 * g(a + 1)[c] + g(a + 2)[c]) * f ** 3) for c in (0, 1)]
+
+    def base(x, u):
+        w = 1 - _smooth((abs(x) - (1.75 - 0.3 * u)) / 1.05)
+        a, b = cr(C, u), cr(S, u)
+        y, z = b[0] + (a[0] - b[0]) * w, b[1] + (a[1] - b[1]) * w
+        z += 0.12 * w * (1 - _smooth(u / 0.25)) * min(1.0, abs(x) / 1.2) ** 2       # 어깨 쪽이 살짝 높음
+        r = _smooth((u - 0.12) / 0.15)
+        y += 0.055 * r * math.sin(2.6 * x + 1.0 + 1.5 * u) * _smooth((u - 0.55) / 0.3)   # 늘어진 앞자락 주름
+        z += 0.05 * r * w * math.sin(3.1 * x + 5.0 * u) * (1 - _smooth((u - 0.55) / 0.2))
+        return Vector((x, y, z))
+
+    def normal(x, u):
+        e = 0.01
+        a = base(x + e, u) - base(x - e, u)
+        b = base(x, min(1, u + e)) - base(x, max(0, u - e))
+        n = a.cross(b)
+        n.normalize()
+        return n if n.y + n.z > 0 else -n
+
+    def sheet(xa, xb, ua, ub, mx, ms, th, lift, col, puff):
+        T, Bt = [], []
+        for i in range(mx + 1):
+            fx = i / mx
+            x = xa + (xb - xa) * fx
+            for q in range(ms + 1):
+                fu = q / ms
+                u = ua + (ub - ua) * fu
+                n = normal(x, u)
+                ed = min(1.0, min(fx, 1 - fx) * (xb - xa) / 0.16, min(fu, 1 - fu) * (ub - ua) * 6.0 / 0.16)   # 가장자리는 둥글게
+                rd = math.sqrt(max(0.0, 1 - (1 - ed) ** 2))
+                pf = puff * abs(math.sin(math.pi * (x - X0) / 0.9)) ** 0.5 * abs(math.sin(math.pi * u * 6.0 / 0.95)) ** 0.5 if puff else 0.0
+                c = base(x, u) + n * lift
+                T.append(tuple(c + n * (th / 2 * rd + pf * rd)))
+                Bt.append(tuple(c - n * (th / 2 * rd)))
+        m, w = len(T), ms + 1
+        F = []
+        for i in range(mx):
+            for q in range(ms):
+                a, b, c, d = i * w + q, (i + 1) * w + q, (i + 1) * w + q + 1, i * w + q + 1
+                F += [(a, b, c, d), (m + a, m + d, m + c, m + b)]
+        for q in range(ms):
+            for i, s in ((0, 1), (mx, -1)):
+                a, b = i * w + q, i * w + q + 1
+                F.append((a, b, m + b, m + a) if s > 0 else (b, a, m + a, m + b))
+        for i in range(mx):
+            for q, s in ((0, -1), (ms, 1)):
+                a, b = i * w + q, (i + 1) * w + q
+                F.append((a, b, m + b, m + a) if s < 0 else (b, a, m + a, m + b))
+        return _mesh(k, T + Bt, F, col, 0.9)
+    sheet(X0, X1, 0.02, 1.0, nx, ns, 0.2, 0.0, QUILT, 0.075)
+    sheet(X0 - 0.06, X1 + 0.06, 0.0, 0.2, nx, 18, 0.12, 0.27, TRIM, 0.0)       # 접어 내린 하얀 단
+
+
 def nw_blanket_sit(k):
-    """앉은 은찬(키 0.9)용 높은 이불 (높이 3.9, 구멍 가운데 z 2.6, 뻗은 다리까지 덮음)."""
-    _blanket(k, 3.9, 2.62)
+    """앉은 은찬이 턱까지 끌어올린 이불."""
+    _duvet(k)
 
 
-def _blanket_off(k, H, hz):
-    p = _pivot(k, "blanket_fly", (0, 0, 0), lambda kk: _pivot(kk, "blanket_c", (0, 0, -H / 2), lambda k3: _blanket(k3, H, hz)))
+def _blanket_off(k, H, hz, fn=None):
+    fn = fn or (lambda k3: _blanket(k3, H, hz))
+    p = _pivot(k, "blanket_fly", (0, 0, 0), lambda kk: _pivot(kk, "blanket_c", (0, 0, -H / 2), fn))
     P, R, S = [], [], []
     for f in range(1, 15):
         t = (f - 1) / 13.0
@@ -693,7 +763,7 @@ def nw_blanket_off(k):
 
 def nw_blanket_sit_off(k):
     """1->14: 높은 이불(nw_blanket_sit)이 걷혀 날아감."""
-    _blanket_off(k, 3.9, 2.62)
+    _blanket_off(k, 2.2, 0.0, _duvet)
 
 
 # ------------------------------------------------------------------ 목록

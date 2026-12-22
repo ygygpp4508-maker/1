@@ -221,7 +221,7 @@ CAST_ARMS = {"arms.swing": (105, 105), "arms.raise": (14, 14), "head.nod": -10, 
 HANDS_UP = {"arms.swing": (165, 165), "arms.raise": (-24, -24), "head.nod": 12}      # 손으로 머리 가리기
 LEAN = {"torso.pitch": 16, "head.nod": 16, "arms.swing": (30, 30), "arms.raise": (-8, -8)}
 BEDSIT = {"arms.swing": (52, 52), "arms.raise": (-20, -20), "head.nod": 8}
-TUCK = {"arms.swing": (12, 12), "arms.raise": (-16, -16), "head.nod": 4}
+TUCK = {"arms.swing": (14, 14), "arms.raise": (-8, -8), "head.nod": 4}
 PHOTO = {"rarm.swing": 70, "larm.swing": -50, "arms.raise": (6, 6), "torso.pitch": 12, "lleg.swing": 44, "rleg.swing": -36, "head.nod": -8}      # 신문 사진: 달리는 순간
 
 CAST_MAP = {"eu": "nw_eun", "ep": "nw_eun_pj", "ed": "nw_eun_dust", "so": "nw_soi", "ma": "nw_mayor", "ki": "nw_kid",
@@ -372,8 +372,8 @@ BEATS = [
     # 13b 나는, 이불 속에 숨었다
     B(ROOM, {"ep": [0.0, 0.0, 0]}, look="nw_room_day", text="나는, 이불 속에 숨었다.",
       do=[dict(who="ep", do="sit", on="bed", at=-2.0), pose("ep", TUCK, 0.0, keep=True), fc("ep", "fear"), look("ep", 14, 0, "w2")],
-      props=[P("nw_blanket_sit", 0.0, 0.0, 1.4, scale=1.14, name="blk")],
-      shots=[sh(0, "prop:blk", 0.42, "chest", 0, el=6, fov=52, move="push", amount=0.1, **W)],
+      props=[P("nw_blanket_sit", 0.0, 0.0, 1.4, name="blk")],
+      shots=[sh(0, "prop:blk", 0.36, "chest", 0, el=6, fov=52, move="push", amount=0.1, **W)],
       sfx=[["nw_blanket", 0.0, 0.55]]),
     # 14 그러자 신문 글자가, 스르륵 바뀌었다
     B(ROOM, {}, look="nw_room_day", props=[rpage("nw_page_change", delay="w3-0.1"), ROOM_CV],
@@ -386,7 +386,7 @@ BEATS = [
     # 16a 나는 이불을 걷어찼다
     B(ROOM, {"ep": [0.0, 0.0, 0]}, look="nw_room_day", text="나는 이불을 걷어찼다.",
       do=[dict(who="ep", do="sit", on="bed", at=-2.0), pose("ep", TUCK, 0.0, keep=True), fc("ep", "grit"), fc("ep", "determined", "w1")],
-      props=[P("nw_blanket_sit", 0.0, 0.0, 1.4, scale=1.14, name="b0", hide="w1"), P("nw_blanket_sit_off", 0.0, 0.0, 1.4, scale=1.14, name="b1", show="w1", hide="w1+0.65", delay="w1")],
+      props=[P("nw_blanket_sit", 0.0, 0.0, 1.4, name="b0", hide="w1"), P("nw_blanket_sit_off", 0.0, 0.0, 1.4, scale=1.14, name="b1", show="w1", hide="w1+0.65", delay="w1")],
       shots=[sh(0, "ep", "wide", "chest", 6, el=4, fov=52, move="push", amount=0.1, **W)],
       sfx=[["nw_blanket", "w1-0.1", 0.7]]),
     # 16b 사라지는 것보다, 그게 더 무서웠다

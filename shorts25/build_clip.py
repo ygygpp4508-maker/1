@@ -564,14 +564,14 @@ BEATS = [
       props=[P("nw_press_off", 0.0, -5.0, 0, name="pr"), P("nw_stack", 5.4, 3.0, 0, name="s1"), P("nw_stack", -5.4, 3.0, 0, name="s2")],
       shots=[sh(0, ["ed", "ki"], 0.32, "chest", 0, el=10, fov=54, move="push", amount=0.06, **W)],
       sfx=[["nw_soft", 0.0, 0.5], ["nw_warm", "w4", 0.35]]),
-    # 39a 낡은 인쇄기엔, 이상한 단추가 있었다
-    B(PRESSR, {"ed": [3.0, 5.0, 160]}, look=DARK, text="낡은 인쇄기엔, 이상한 단추가 있었다.",
+    # 39a 내일 신문은 전부, 이 낡은 인쇄기에서 왔다
+    B(PRESSR, {"ed": [3.0, 5.0, 160]}, look=DARK, text="내일 신문은 전부, 이 낡은 인쇄기에서 왔다.",
       do=[pose("ed", PEER, 0.0, keep=True)],
       props=[P("nw_press_off", 0.0, -5.0, 0, name="pr")],
       shots=[sh(0, ["ed", "prop:pr"], "wide", "chest", -6, el=6, fov=54, move="push", amount=0.08, **W)],
       sfx=[["nw_drip", 0.0, 0.45]]),
     # 39b 어제로 보내기
-    B(PRESSR, {}, look=DARK, text="어제로 보내기.", props=[P("nw_button", 0.0, 0.0, 1.4, name="bt")],
+    B(PRESSR, {}, look=DARK, text="단추엔, 어제로 보내기.", props=[P("nw_button", 0.0, 0.0, 1.4, name="bt")],
       shots=[sh(0, "prop:bt", 0.5, "chest", 0, el=2, fov=48, move="push", amount=0.08, **CLOSE)],
       sfx=[["nw_truth", 0.0, 0.5]]),
     # 40 소이: 찾았다! 온 도시가 밤새, 너만 찾았어!
@@ -590,16 +590,16 @@ BEATS = [
     B(PLAZA, {}, look="nw_plaza_morning+no_flags", props=[page("nw_page_full", z=0.2), mk("cv", 0.0, 0.3, 0.0, 9.6, 8.4)],
       shots=[sh(0, "prop:cv", 0.42, "chest", 0, el=3, fov=48, move="push", amount=0.04, **CLOSE)],
       sfx=[["nw_truth", "w2", 0.5]]),
-    # 43a 그제야 알았다
-    B(PRESSR, {"ed": [0.0, 6.0, 0]}, look=LIGHT, text="그제야 알았다.",
-      do=[hold("ed", "nw_hand_full", 0), pose("ed", READ2, 0.0, keep=True), fc("ed", "shock"), fc("ed", "awe", "w1"), look("ed", 0, -8, "w1")],
+    # 43a 이걸 보내야, 어제의 내가 도시를 구한다
+    B(PRESSR, {"ed": [0.0, 6.0, 0]}, look=LIGHT, text="이걸 보내야, 어제의 내가 도시를 구한다.",
+      do=[hold("ed", "nw_hand_full", 0), pose("ed", READ2, 0.0, keep=True), fc("ed", "awe"), fc("ed", "determined", "w2"), look("ed", 0, -8, "w2")],
       props=[PFP, P("nw_press_off", 0.0, -5.0, 0, name="pr")],
       shots=[sh(0, "prop:pf", 0.5, "chest", -8, el=2, fov=52, move="push", amount=0.14, **W)],
-      sfx=[["nw_sting", 0.0, 0.4]]),
-    # 43b 신문을 보낸 건, 전부 나였다
-    B(PLAZA, {}, look="nw_plaza_morning+no_flags", text="신문을 보낸 건, 전부 나였다.", props=[page("nw_page_tear", delay="w3", z=0.2), mk("cv", 0.0, 0.3, 0.0, 10.4, 14.8)],
+      sfx=[["nw_warm", 0.0, 0.4]]),
+    # 43b 그래서, 아래쪽은 찢었다
+    B(PLAZA, {}, look="nw_plaza_morning+no_flags", text="그래서, 아래쪽은 찢었다.", props=[page("nw_page_tear", delay="w1", z=0.2), mk("cv", 0.0, 0.3, 0.0, 10.4, 14.8)],
       shots=[sh(0, "prop:cv", 0.74, "chest", 0, el=3, fov=48, move="push", amount=0.03, **CLOSE)],
-      sfx=[["nw_tear", "w3", 0.75]]),
+      sfx=[["nw_tear", "w1", 0.75]]),
     # 44 소이: 야! 살았다는 얘기를, 왜 찢어?
     B(PRESSR, {"so": [-2.1, 6.2, 330], "ed": [2.1, 6.2, 10]}, look=LIGHT,
       do=[hold("ed", "nw_hand_top", 0), pose("ed", READ_PAPER, 0.0, keep=True), fc("ed", "smile"), fc("so", "scream"), pose("so", FAN, 0.0, keep=True), pose("so", POINT, "w3", keep=True)],

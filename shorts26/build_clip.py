@@ -307,7 +307,7 @@ BEATS = [
     # 1 우리 반은, 30명이다
     B(CLASS, {"ch": [0.0, 9.0, 0], "ro": [-2.7, 7.4, 0], "m0": [2.7, 7.4, 0], "m1": [4.6, 5.2, 0], "m2": [-4.6, 5.2, 0], "m3": [1.5, 4.9, 0], "m4": [-1.5, 4.9, 0]}, look=CDAY,
       do=[fc("ch", "smile")] + [fc(k, "smile") for k in ("ro", "m0", "m1", "m2", "m3", "m4")] + [pose("ch", WAVE_SMALL, "w1", keep=True), pose("ro", CHEER, "w2", keep=True), pose("m0", WAVE_SMALL, "w2", keep=True)],
-      props=[P("gp_num30", 0.0, 6.0, 7.6, name="n30", show="w1+0.1"), mk("view", 0.0, 7.4, 0.0, 9.0, 11.0)],
+      props=[P("gp_num30", 0.0, 6.0, 7.6, name="n30", show="w1+0.1"), mk("view", 0.0, 7.4, -2.6, 9.0, 11.0)],
       shots=[vshot(0, "view", 0.64, el=2, fov=56)],
       sfx=[["gp_class_amb", 0.0, 0.35], ["gp_pop", "w1+0.1", 0.45]]),
     # 2a 그런데 졸업 사진엔,

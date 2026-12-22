@@ -404,7 +404,7 @@ BEATS = [
       shots=[sh(0, ["ke", "jo", "yu"], "wide", "chest", 0, el=-2, fov=66, move="push", amount=0.03, **W)],
       sfx=[["dr_lock", "w1", 0.35]]),
     # 19 지오: 집으로 가는 문은, 어디 있어?
-    B(HUB, {"jo": [1.6, 2.0, 45], "ke": [-2.6, 0.2, 290]}, look=DUSK,
+    B(HUB, {"jo": [1.6, 2.0, 45], "ke": [-9.0, 0.2, 290]}, look=DUSK,
       do=[fc("jo", "scream"), pose("jo", SHOUT, 0.0, keep=True), hold("ke", "dr_keyring", 0), fc("ke", "neutral")],
       props=row(state="locked"),
       shots=[sh(0, "jo", "medium", "chest", 12, el=2, fov=54, move="push", amount=0.06, **W)]),

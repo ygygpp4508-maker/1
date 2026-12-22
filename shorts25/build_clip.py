@@ -492,13 +492,13 @@ BEATS = [
       shots=[sh(0, ["f0", "f1", "f2"], "wide", "chest", 0, el=9, fov=66, follow=True, **W)],
       sfx=[["nw_stampede", 0.0, 0.7]]),
     # 29 소이: 됐어! 광장이 텅 비었어!
-    B(PLAZA, {"so": [-2.3, 3.0, 351], "eu": [2.3, 3.0, 10]}, look=DUSK,
+    B(PLAZA, {"so": [-2.3, 3.0, 351], "eu": [2.3, 3.0, 10]}, look=DUSK + "+no_front",
       do=[fc("so", "laugh"), pose("so", CHEER, 0.0, keep=True), fc("eu", "laugh"), pose("eu", FIST, "w1", keep=True)],
       props=[tower("558")],
       shots=[sh(0, ["so", "eu"], "wide", "chest", 0, el=-4, fov=60, move="push", amount=0.05, **W)],
       sfx=[["nw_warm", 0.0, 0.5]]),
     # 30 그때, 시계탑 꼭대기에서 우는 소리가 들렸다
-    B(PLAZA, {"so": [-2.2, 7.0, 180], "eu": [2.2, 7.0, 180]}, look="nw_plaza_dusk+no_cross",
+    B(PLAZA, {"so": [-2.2, 7.0, 180], "eu": [2.2, 7.0, 180]}, look="nw_plaza_dusk+no_cross+no_front",
       do=[look("so", 0, -24, "w1"), look("eu", 0, -24, "w1")],
       props=[tower("558")],
       shots=[sh(0, ["so", "eu"], "wide", "chest", 0, el=-9, fov=66, move="push", amount=0.06, **W)],
@@ -513,7 +513,7 @@ BEATS = [
       shots=[sh(0, "prop:ck", 0.62, "chest", 0, el=2, fov=50, move="push", amount=0.08, **CLOSE)],
       sfx=[["nw_tick", 0.0, 0.7], ["nw_crack", "w1", 0.5]]),
     # 33 소이: 가지 마! 너, 사라진다며!
-    B(PLAZA, {"so": [-2.3, 3.0, 330], "eu": [2.5, 1.0, 160]}, look=DUSK,
+    B(PLAZA, {"so": [-2.3, 3.0, 330], "eu": [2.5, 1.0, 160]}, look=DUSK + "+no_front",
       do=[fc("so", "scream"), pose("so", STOP, 0.0, keep=True), fc("so", "teary", "w2"), turn("eu", 20, "w2"), fc("eu", "calm_sad")],
       props=[tower("crack")],
       shots=[sh(0, ["so", "eu"], "wide", "chest", 0, el=2, fov=52, move="push", amount=0.08, **W)],
@@ -525,7 +525,7 @@ BEATS = [
       shots=[sh(0, "eu", "medium", "chest", -8, el=-2, fov=54, move="push", amount=0.12, **W)],
       sfx=[["nw_warm", "w1", 0.35], ["nw_rumble", 0.0, 0.35]]),
     # 35a 찰칵. 소이가 찍은 내 모습은,
-    B(PLAZA, {"so": [0.0, 4.0, 0]}, look=DUSK, text="찰칵. 소이가 찍은 내 모습은,",
+    B(PLAZA, {"so": [0.0, 4.0, 0]}, look=DUSK + "+no_front", text="찰칵. 소이가 찍은 내 모습은,",
       do=[pose("so", CAM, 0.0, keep=True), fc("so", "teary")],
       shots=[sh(0, "so", "medium", "chest", 6, el=0, fov=52, move="push", amount=0.1, **W)],
       sfx=[["nw_shutter", 0.0, 0.75]]),
@@ -547,7 +547,7 @@ BEATS = [
       shots=[sh(0, "eu", "wide", "chest", 0, el=18, fov=54, **W)],
       sfx=[["nw_crack", 0.0, 0.7], ["nw_fall", 0.4, 0.6]]),
     # 36c 도시는 살았고, 나는 사라졌다
-    B(PLAZA, {"so": [-4.6, 6.0, 170]}, look="nw_plaza_dusk+no_cross", text="도시는 살았고, 나는 사라졌다.",
+    B(PLAZA, {"so": [-4.6, 6.0, 170]}, look="nw_plaza_dusk+no_cross+no_front", text="도시는 살았고, 나는 사라졌다.",
       do=[pose("so", GUARD, 0.6, keep=True)],
       props=[P("nw_tower_fall", 0.0, -20.0, 0, name="tw", delay=0.0), mk("tv", 0.0, -20.0, 0.0, 14.0, 30.0)],
       shots=[sh(0, "prop:tv", 0.6, "chest", 0, el=-3, fov=58, move="pull", amount=0.03, **W)],

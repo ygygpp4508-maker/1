@@ -383,7 +383,7 @@ BEATS = [
       do=[run("t0", -4.0, -1.0, 0), run("t1", 1.0, -2.0, 0.15), run("t2", 4.6, 0.0, 0.3), run("ba", -6.8, 2.0, 0.2), run("t3", -0.6, 1.4, 0.4)] +
          [pose("t0", SCRATCH, "w4"), pose("t1", LOOK_UP, "w4"), pose("t2", SHRUG, "w5"), pose("ba", SCRATCH, "w5")] +
          [fc(w, "worried", "w4") for w in ("t0", "t1", "t2", "ba", "t3")],
-      shots=[sh(0, ["t0", "t1", "t2", "ba", "t3"], "wide", "chest", 180, el=6, fov=68, follow=True, **W)],
+      shots=[sh(0, GEARS, "wide", "chest", 0, el=4, fov=72), sh(1.3, ["t0", "t1", "t2", "ba", "t3"], "wide", "chest", 180, el=6, fov=68, follow=True, **W)],
       sfx=[["jb_rush", 0.0, 0.4]]),
     # 18 렌: 난 오늘 목수인데, 망치를 처음 잡아 봐!
     B(TW, {"re": [-4.6, -2.4, 10]}, look="jb_tower_dim",
@@ -478,9 +478,9 @@ BEATS = [
       do=[hold("sa", "scroll", 0), fc("sa", "awe"), fc("sa", "smile", "w3"), pose("tk", POINT, "w1"), fc("tk", "determined"), fc("t0", "determined")],
       shots=[sh(0, "sa", "medium", "chest", 10, el=2, fov=50), sh("w3", ["tk", "t0"], "medium", "chest", 20, el=6, fov=60, **W)]),
     # 34 자정까지 남은 시간, 1분 (밤 광장, 시계)
-    B(SQ, sqp("t3", "t4", "t1", "t2"), look="jb_night",
+    B(SQ, sqp("t3", "t4", "t1", "t2"), look="jb_night+t_2359+clock_run",
       do=[pose(w, LOOK_UP, 0.2) for w in ("t3", "t4", "t1", "t2")] + [fc(w, "worried") for w in ("t3", "t4", "t1", "t2")],
-      props=[panel("text_1min", 0.0, -21.6, 23.4, name="n1", show="w3", scale=1.5)],
+      props=[panel("text_1min", 0.0, -21.4, 28.6, name="n1", show="w3", scale=1.2)],
       shots=[sh(0, CLOCK, "medium", "chest", 0, el=-10, fov=60, move="hold", amount=0.0)],
       sfx=[["jb_tick", 0.0, 0.45]]),
     # 35 미루: 태오야! 마지막 톱니가 안 맞아!
@@ -592,11 +592,11 @@ BEATS[37]["look"] = "jb_midnight+bell_swing"
 
 # ------------------------------------------------------------------ 음악·목소리
 MUSIC_DIR = "/mnt/project-files/21편_직업이_매일_바뀌는_마을/music/"
-MUSIC = [(0, "1_마을_lively_accordion_folk.wav", 0.0, 0.0),
-         (13, "2_시계멈춤_dramatic_tension.wav", 0.0, 0.0),
+MUSIC = [(0, "1_마을_joyful_piano_flute.wav", 0.0, 0.0),
+         (13, "2_시계멈춤_mysterious_piano_strings.wav", 0.0, 0.0),
          (22, "3_진짜왕_heartwarming_piano.wav", 0.0, -1.0),
-         (27, "4_솜씨대로_adventurous_orchestra.wav", 0.0, 0.0),
-         (32, "5_자정_inspirational_climax.wav", 0.0, 0.0),
+         (27, "4_솜씨대로_warm_guitar_piano_strings.wav", 0.0, 0.0),
+         (32, "5_자정_hopeful_strings_piano.wav", 0.0, 0.0),
          (38, "6_엔딩_dreamy_harp_strings.wav", 0.0, 0.0)]
 def fx_voice(x, spk):
     """게임 시스템 음성(sys): 아주 짧은 겹침 두 번 (맑은 울림)."""

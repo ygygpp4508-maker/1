@@ -435,6 +435,9 @@ CL_CAST.update({
                      pants="#4A5468", shoe="#EDEDEA", boot_y=-0.72),
     "cl_citizen1": P("#F7D6BC", ("long_front_v2", "#8A4E2C"), 232, height=0.92, kind="casual", main="#F0A08A", scoop=True, short=True,
                      pants="#3E5C8A", shoe="#F2F2EE", boot_y=-0.72),
+    # 뒷모습 장면(14·15번)용: 긴 뒷머리가 등에 파고들지 않게 목 위에서 끝나는 단발
+    "cl_citizen3": P("#F7D6BC", ("bob_kid", "#8A4E2C"), 232, height=0.92, kind="casual", main="#F0A08A", scoop=True, short=True,
+                     pants="#3E5C8A", shoe="#F2F2EE", boot_y=-0.72),
     "cl_citizen2": P("#D9A57B", ("curly_short", "#241A14"), 233, height=0.97, kind="casual", main="#E4C255", band="#F4F1E4",
                      pants="#5A4A3E", shoe="#C8503C", boot_y=-0.72),
 })

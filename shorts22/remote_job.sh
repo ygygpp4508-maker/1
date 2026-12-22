@@ -16,11 +16,11 @@ fi
 /tmp/bvenv/bin/python -c "import cv2" 2>/dev/null || /tmp/bvenv/bin/pip install -q opencv-python-headless
 cp "$REPO/engine_ext/env/blender_shim.py" /tmp/bvenv/
 printf '#!/bin/sh\nexec /tmp/bvenv/bin/python /tmp/bvenv/blender_shim.py "$@"\n' > /usr/local/bin/blender; chmod +x /usr/local/bin/blender
-PATCH="$REPO/render_pack/22/patch.tgz"      # 큰 묶음 뒤에 바뀐 파일만 담은 작은 묶음
-PACK=$(cat "$REPO"/render_pack/22/eng.tgz.part* $(ls "$PATCH" 2>/dev/null) | md5sum | cut -c1-12)
+PATCH="$REPO/render_pack/22/patch*.tgz"      # 큰 묶음 뒤에 바뀐 파일만 담은 작은 묶음
+PACK=$(cat "$REPO"/render_pack/22/eng.tgz.part* $(ls $PATCH 2>/dev/null) | md5sum | cut -c1-12)
 if [ "$(cat /home/user/eng/.pack22 2>/dev/null)" != "$PACK" ]; then
   rm -rf /home/user/eng /tmp/main22 /tmp/pv22r; mkdir -p /home/user; cat "$REPO"/render_pack/22/eng.tgz.part* | tar xz -C /home/user
-  [ -f "$PATCH" ] && tar xzf "$PATCH" -C /home/user
+  for p in $PATCH; do [ -f "$p" ] && tar xzf "$p" -C /home/user; done
   echo "$PACK" > /home/user/eng/.pack22
 fi
 mkdir -p /tmp/main22 /tmp/pv22r "$OUTD" "$PVD"

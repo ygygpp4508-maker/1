@@ -215,7 +215,8 @@ CAST_ARMS = {"arms.swing": (105, 105), "arms.raise": (14, 14), "head.nod": -10, 
 
 CAST_MAP = {"wo": "cl_woojin", "dj": "cl_dojin", "dw": "cl_dojin_wash", "se": "cl_seoa", "ha": "cl_halmi",
             "h0": "cl_hunter0", "h1": "cl_hunter1", "h2": "cl_hunter2", "h3": "cl_hunter3", "h4": "cl_hunter4", "h5": "cl_hunter5",
-            "z0": "cl_citizen0", "z1": "cl_citizen1", "z2": "cl_citizen2"}
+            "z0": "cl_citizen0", "z1": "cl_citizen1", "z2": "cl_citizen2",
+            "z3": "cl_citizen3"}
 ST, LOBBY, CAVE, WC = "cl_street", "cl_hall", "cl_cave", "cl_toilet"
 DAY, NIGHT, STARS, DAWN = "cl_street_day", "cl_street_night", "cl_street_stars", "cl_street_dawn"
 W = dict(world_az=True)
@@ -326,16 +327,16 @@ BEATS = [
       fx=[spark(0.3, 2.4, 1.4, 4.0, n=5, area=1.6)],
       shots=[sh(0, ["se", "wo"], "medium", "chest", 0, el=4, fov=52, move="push", amount=0.12, **W)]),
     # 14 그리고 그날 밤, 하늘이 통째로 찢어졌다
-    B(ST, {"z0": [-3.0, 6.0, 180], "z1": [2.0, 7.0, 180], "z2": [5.0, 5.0, 170]}, look=NIGHT,
-      do=[fc(k, "shock") for k in ("z0", "z1", "z2")] + [dict(who=k, do="look", nod=-26, at="w2") for k in ("z0", "z1", "z2")] + [pose("z0", SCARED, "w4", keep=True)],
+    B(ST, {"z0": [-3.0, 6.0, 180], "z3": [2.0, 7.0, 180], "z2": [5.0, 5.0, 170]}, look=NIGHT,
+      do=[fc(k, "shock") for k in ("z0", "z3", "z2")] + [dict(who=k, do="look", nod=-26, at="w2") for k in ("z0", "z3", "z2")] + [pose("z0", SCARED, "w4", keep=True)],
       props=[tear("sky_tear", show="w3", delay="w3-0.05")],
-      shots=[sh(0, ["z0", "z1", "z2"], "wide", "chest", 0, el=-16, fov=74, move="pull", amount=0.1, **W)],
+      shots=[sh(0, ["z0", "z3", "z2"], "wide", "chest", 0, el=-16, fov=74, move="pull", amount=0.1, **W)],
       sfx=[["cl_sky_tear", "w3", 0.7]]),
     # 15 나타난 건 검은 보스, 먹물왕. 빌딩보다 컸다
-    B(ST, {"z0": [-3.0, 9.0, 180], "z1": [3.0, 9.6, 180]}, look=NIGHT,
-      do=[fc("z0", "fear"), fc("z1", "fear"), pose("z0", SCARED, "w3", keep=True), pose("z1", SCARED, "w3+0.2", keep=True)],
+    B(ST, {"z0": [-3.0, 9.0, 180], "z3": [3.0, 9.6, 180]}, look=NIGHT,
+      do=[fc("z0", "fear"), fc("z3", "fear"), pose("z0", SCARED, "w3", keep=True), pose("z3", SCARED, "w3+0.2", keep=True)],
       props=[tear(), boss("ink_king_rise", 1.25, delay=0.0, hide=2.0), boss("ink_king", 1.25, name="boss2", show=2.0, delay=2.0)],
-      shots=[sh(0, ["z0", "z1"], "wide", "chest", 0, el=-12, fov=78, move="push", amount=0.1, **W)],
+      shots=[sh(0, ["z0", "z3"], "wide", "chest", 0, el=-12, fov=78, move="push", amount=0.1, **W)],
       sfx=[["cl_boss_rise", 0.0, 0.65], ["cl_boss_roar", "w4", 0.6]]),
     # 16 백도진: 비켜! 저건 내가 한 방에 끝낸다!
     B(ST, {"dj": [0.0, 4.0, 180], "h0": [-3.6, 6.0, 180], "h1": [3.6, 6.0, 180]}, look=NIGHT,
@@ -357,7 +358,7 @@ BEATS = [
       sfx=[["cl_boss_grow", "w2", 0.7]]),
     # 19 백도진: 뭐야?! 왜 때릴수록 커지는 거야!
     B(ST, {"dj": [0.0, 6.0, 180]}, look=NIGHT,
-      do=[fc("dj", "shock"), pose("dj", DODGE, 0.1), fc("dj", "scream", "w1")],
+      do=[fc("dj", "shock"), pose("dj", DODGE, 0.1, keep=True), fc("dj", "scream", "w1")],
       shots=[sh(0, "dj", "close", "chest", 195, el=0, fov=46, move="push", amount=0.15, **W)]),
     # 20 헌터 100명이 공격을 퍼부었다. 보스는 그때마다 더 커졌다
     B(ST, dict(RING), look=NIGHT,
@@ -377,7 +378,7 @@ BEATS = [
     # 22 서아: 안 돼, 치유도 안 통해!
     B(ST, {"se": [0.0, 1.6, 0], "dj": [1.6, 5.0, 90]}, look=NIGHT,
       do=[pose("se", HAND_ON, 0.1, keep=True), fc("se", "scream"), fc("se", "teary", "w2"), lie("dj", 1.6, 5.0, yaw=90, at=-1.0, f="pain"), dict(who="se", do="look", nod=18, at=0.0)],
-      props=[P("light_heal", 0.4, 5.0, 0.1, name="heal", hide="w2")],
+      props=[P("light_heal", 0.4, 5.0, 0.1, name="heal", path=[[0.0, 0.4, 5.0, 0, 0.1, 0, 1.0], [0.45, 0.4, 5.0, 40, 0.1, 0, 1.0], [0.95, 0.4, 5.0, 150, 0.1, 0, 0.02]], hide=0.96)],
       shots=[sh(0, ["se", "dj"], "medium", "chest", 25, el=14, fov=58, move="push", amount=0.12, **W)],
       sfx=[["cl_fail", "w2", 0.35]]),
     # 23 모두가 도망칠 때, 나는 바닥을 봤다

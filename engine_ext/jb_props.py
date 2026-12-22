@@ -546,7 +546,7 @@ def dust_puff(k):
     """먼지가 +x (화면 왼쪽) 로 쓸려 나감: 불투명 덩어리 14개가 1 부터 부풀며 낮게 굴러가고 32 까지 작아져 사라짐."""
     rnd = random.Random(7)
     for i in range(14):
-        r = rnd.uniform(0.2, 0.38)
+        r = rnd.uniform(0.3, 0.5)
         p = _pivot(k, "dust_%02d" % i, (0, 0, 0), lambda kk: kk.sphere(r, (0, 0, 0), DUST[i % 3], rough=1.0))
         f0 = 1 + i % 5
         x0, y0 = rnd.uniform(-0.3, 0.3), rnd.uniform(-0.4, 0.4)
@@ -583,8 +583,8 @@ def oil_drip(k, drop=1.8):
 def gear_spark(k):
     """톱니 맞물림 금빛 불꽃 (원점 = 맞물린 곳): 별 번쩍 1 -> 7, 굵은 불꽃 덩어리 18개가 사방으로 튀고 떨어지며 24 에 다 사라짐."""
     def star(kk):
-        _prism(kk, G._star_pts(0, 0, 1.0, 0.36, n=6), 0.1, GLOW, "xz", 0.0, emit=4.0)
-        _prism(kk, G._star_pts(0, 0, 0.6, 0.26, n=6, rot=60), 0.1, "#fffbe0", "xz", 0.1, emit=6.0)
+        _prism(kk, G._star_pts(0, 0, 1.0, 0.36, n=6), 0.1, "#ffb020", "xz", 0.0, emit=1.0)
+        _prism(kk, G._star_pts(0, 0, 0.6, 0.26, n=6, rot=60), 0.1, "#fff3b8", "xz", 0.1, emit=2.0)
     p = _pivot(k, "spark_star", (0, -0.15, 0), star)
     _keys(p, "scale", [_all(1, 0.2), _all(3, 1.25), _all(5, 0.9), _all(8, 0.0)])
     _keys(p, "rotation_euler", [(1, (0, 0, 0)), (8, (0, 40, 0))], deg=True)
@@ -593,8 +593,8 @@ def gear_spark(k):
     for i in range(18):
         a = 2 * math.pi * (i + rnd.uniform(-0.3, 0.3)) / 18
         v = (0.9, 2.8, 1.8)[i % 3] + rnd.uniform(-0.3, 0.3)
-        r = rnd.uniform(0.15, 0.25)
-        col, em = (("#ffcf4a", 3.5), ("#fff2b0", 4.5), ("#ff9a2a", 3.0))[i % 3]
+        r = rnd.uniform(0.22, 0.34)
+        col, em = (("#ffc02e", 0.8), ("#ffe690", 1.2), ("#ff8a1a", 0.8))[i % 3]
         q = _pivot(k, "spark_%02d" % i, (0, 0, 0),
                    lambda kk: _rock(kk, r, (0, 0, 0), col, 100 + i, squash=(1, 1, 1.5), emit=em))
         fe = 15 + i % 10

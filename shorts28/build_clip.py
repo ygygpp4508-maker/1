@@ -308,6 +308,17 @@ CARRY_ON = {"torso.pitch": 14, "head.nod": -6}
 KNEELZ = 1.55                       # 무릎 꿇은 높이 (다리는 바닥 아래로, 화면은 허리 위만)
 CARRY = {"arms.swing": (-35, -35), "arms.raise": (4, 4), "torso.pitch": 12, "head.nod": -6}
 HAT_ON = {"arms.swing": (150, 150), "arms.raise": (-22, -22), "head.nod": 4}
+def ramp(who, a, b, at, d=0.0, n=6, step=0.07):
+    """자세 a 에서 b 로 천천히: 짧은 자세로 잘게 나눠 팔이 한 번에 튀지 않게. at = "w3" 처럼 낱말 시각."""
+    out = []
+    for i in range(1, n + 1):
+        u = i / n
+        u = u * u * (3 - 2 * u)
+        p = {k: tuple(x + (y - x) * u for x, y in zip(a.get(k, (0, 0)), v)) if isinstance(v, tuple) else a.get(k, 0) + (v - a.get(k, 0)) * u for k, v in b.items()}
+        out.append(pose(who, p, "%s+%.2f" % (at, d + step * (i - 1)), keep=True))
+    return out
+
+
 def lift(who, t, n=6, step=0.08):
     """모자를 천천히 들어 올림: 낮게 내민 자세 -> 높이 내민 자세를 잘게 나눠 팔이 튀지 않게."""
     out = []
@@ -321,6 +332,7 @@ def lift(who, t, n=6, step=0.08):
 GIVE_HAT = {"arms.swing": (104, 104), "arms.raise": (-12, -12), "head.nod": -6}
 TORCH_UP = {"rarm.swing": 106, "rarm.raise": 26, "larm.swing": 6, "head.nod": -4}
 HAT_TIP = {"rarm.swing": 86, "rarm.raise": 30, "larm.swing": 6, "head.nod": -4, "head.tilt": 5}
+SIDE_UP = {"arms.swing": (10, 10), "arms.raise": (138, 138), "head.nod": -6}      # 얼굴을 가리지 않는 만세
 CHEER_HAT = {"arms.swing": (14, 14), "arms.raise": (112, 112), "head.nod": -6}      # 챙 넓은 모자를 쓴 사람의 만세 (팔이 챙을 뚫지 않게 옆으로)
 BUCKET = {"arms.swing": (68, 68), "arms.raise": (-16, -16), "torso.pitch": -4, "head.nod": 2}
 KICK = {"rleg.swing": 70, "lleg.swing": -8, "torso.pitch": -10, "arms.swing": (30, -30), "arms.raise": (24, 24)}
@@ -565,7 +577,7 @@ BEATS = [
       sfx=[["pk_gold", 0.0, 0.5]]),
     # 29 마루: 할아버지가, 해적왕이었어요?
     B(VF, {"ma": [0.0, 6.0, 0]}, look=VFL,
-      do=[fc("ma", "awe"), pose("ma", GUARD, 0.0), fc("ma", "shock", "w1")],
+      do=[fc("ma", "awe"), pose("ma", GUARD, 0.0, keep=True), *ramp("ma", GUARD, {"arms.swing": (16, 16), "arms.raise": (6, 6), "torso.pitch": 0}, "w1", 0.3), fc("ma", "shock", "w1")],
       shots=[sh(0, "ma", 0.42, "chest", 6, el=0, fov=52, move="push", amount=0.1, **W)],
       sfx=[["pk_cave", 0.0, 0.25]]),
     # 30 할아버지: 나도 옛날엔, 앞만 보고 달렸다
@@ -657,7 +669,7 @@ BEATS = [
       sfx=[["pk_warm", 0.2, 0.4]]),
     # 43 할아버지: 가거라. 이제, 네 배다
     B(DECK, {"gr": [-2.3, 6.0, 340], "mk": [2.3, 6.4, 20]}, look=MORN,
-      do=[fc("gr", "smile"), pose("gr", {"rarm.swing": 80, "rarm.raise": 30}, "w1", keep=True), fc("mk", "awe")],
+      do=[fc("gr", "smile"), *ramp("gr", {}, {"rarm.swing": 80, "rarm.raise": 30}, "w1"), fc("mk", "awe")],
       shots=[sh(0, ["gr", "mk"], 0.3, "chest", 0, el=4, fov=52, move="push", amount=0.08, **W)],
       sfx=[["pk_sea", 0.0, 0.4], ["pk_gull", 0.3, 0.35]]),
     # 44 마루: 같이 가요. 이번엔, 제 옆자리예요
@@ -671,9 +683,9 @@ BEATS = [
       shots=[sh(0, "mk", "medium", "chest", 6, el=-4, fov=54, move="push", amount=0.08, **W)],
       sfx=[["pk_cheer_bell", 0.0, 0.4]]),
     # 46 하지만 내 배에선, 아무도 뒤처지지 않는다
-    B(DECK, {"mk": [2.3, 5.4, 0], "gr": [-2.3, 5.4, 0], "cp": [0.0, 2.2, 0], "c0": [4.3, 1.8, 0], "c1": [-4.3, 1.8, 0]}, look=MORN,
-      do=[fc("mk", "laugh"), fc("gr", "laugh"), fc("cp", "flustered"), hold("cp", "pk_bucket", 0), pose("cp", BUCKET, 0.0, keep=True), pose("mk", CHEER_HAT, "w3", keep=True), pose("c0", CHEER, "w4", keep=True), pose("c1", CHEER, "w4", keep=True)] + fcs("cheer", "c0", "c1"),
-      shots=[sh(0, ["mk", "gr", "c0", "c1"], 0.29, "chest", 0, el=10, fov=56, move="pull", amount=0.05, **W)],
+    B(DECK, {"mk": [1.9, 6.6, 0], "gr": [-1.9, 6.6, 0], "cp": [0.0, 1.2, 0], "c0": [5.7, 1.6, 0], "c1": [-5.7, 1.6, 0]}, look=MORN,
+      do=[fc("mk", "laugh"), fc("gr", "laugh"), fc("cp", "flustered"), hold("cp", "pk_bucket", 0), pose("cp", BUCKET, 0.0, keep=True), *ramp("mk", {}, {"rarm.swing": 14, "rarm.raise": 108, "larm.raise": 8, "head.nod": -6}, "w3"), *ramp("c0", {}, SIDE_UP, "w4"), *ramp("c1", {}, SIDE_UP, "w4", 0.1)] + fcs("cheer", "c0", "c1"),
+      shots=[sh(0, ["mk", "gr"], 0.265, "chest", 0, el=14, fov=56, move="pull", amount=0.05, **W)],
       sfx=[["pk_sea", 0.0, 0.4], ["pk_cheer_bell", "w3", 0.45], ["pk_warm", "w4", 0.45]]),
 ]
 

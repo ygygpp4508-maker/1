@@ -113,6 +113,10 @@ for name in names:
     if PAIR:
         import proplib
         proplib.build(PAIR).parent = root
+    if os.environ.get("HEAD"):                                                 # 정수리 소품: 반지름 HEAD 인 공을 머리 대신 밑에
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=float(os.environ["HEAD"]), location=(0, 0, -float(os.environ["HEAD"])))
+        bpy.ops.object.shade_smooth()
+        bpy.context.object.parent = root
     sc.frame_set(int(os.environ.get("FRAME", "1")))                  # 키프레임 소품은 그 프레임 모습으로 맞춤
     lo, hi = bbox(root)
     if (lo.z < -0.55 and not os.environ.get("NOLIFT")) or bpy.data.objects.get("hold") is not None:

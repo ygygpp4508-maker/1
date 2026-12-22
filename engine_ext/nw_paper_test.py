@@ -124,7 +124,7 @@ for name in names:
     else:
         sc.render.resolution_x = sc.render.resolution_y = int(os.environ.get("RES", "300"))
         sc.eevee.taa_render_samples = int(os.environ.get("SAMP", "8"))
-        sc.render.use_motion_blur = True                                   # 본 렌더와 같은 조건 (모션 블러 0.5, 레이트레이싱)
+        sc.render.use_motion_blur = os.environ.get("MB", "1") == "1"                                   # 본 렌더와 같은 조건 (모션 블러 0.5, 레이트레이싱)
         sc.render.motion_blur_shutter = 0.5
         sc.eevee.use_raytracing = os.environ.get("RT", "1") == "1"
         if os.environ.get("BOX"):                                         # 움직이는 소품: 화면에 담을 상자 크기 (가로,세로)

@@ -332,11 +332,11 @@ def _cloud(k, spec, F0, F1):
             e = 1 - (1 - tt) ** 2.4
             d = d0 + (d1 - d0) * e
             L.append((f, (d * math.sin(a), d * math.cos(a), r * 0.45 + h * math.sin(math.pi * min(1.0, 0.15 + 0.75 * e)) - r * 0.25 * tt)))
-            s = 0.0 if t <= 0 or t >= 1 else min(1.0, (t / 0.22) ** 0.6) * (0.75 + 0.45 * tt) * (1 - _smooth((tt - 0.55) / 0.45))
+            s = 0.0 if t <= 0 or t >= 1 else min(1.0, (t / 0.22) ** 0.6) * (0.75 + 0.45 * tt) * (1 - _smooth((tt - 0.65) / 0.35))
             S.append((f, (s, s, s)))
             RR.append((f, (0, 40 * e * (1 if i % 2 else -1), 25 * e)))
         _keys(q, "location", L, "LINEAR")
-        _keys(q, "scale", S, "LINEAR")
+        _keys(q, "scale", [(F0 - 1, (0, 0, 0))] + S, "LINEAR")                       # delay 로 늦추면 그때까지 안 보임
         _keys(q, "rotation_euler", RR, "LINEAR", deg=True)
 
 
@@ -634,6 +634,7 @@ def nw_pigeon_fly(k):
 
 
 POO = "#fbfaf3"
+DOME = 0.70                       # 시장 머리(공 꼴) 반지름
 
 
 def nw_poop(k):
@@ -642,7 +643,7 @@ def nw_poop(k):
         _lathe(kk, [(0.0, -0.2), (0.12, -0.17), (0.2, -0.06), (0.2, 0.06), (0.14, 0.2), (0.07, 0.34), (0.02, 0.46), (0.0, 0.48)], POO, sides=24, rough=0.45, emit=0.1)
         kk.sphere(0.085, (0.06, 0.15, -0.02), "#a9b08c", scale=(1, 0.7, 1), rough=0.6)
     p = _pivot(k, "poop", (0, 0, 7), b)
-    L, S = [], []
+    L, S = [(0, (0, 0, 7.0))], [(0, (0, 0, 0))]                                     # delay 로 늦추면 그때까지 안 보임
     for f in range(1, 12):
         t = min(1.0, (f - 1) / 9.0)
         L.append((f, (0.05 * math.sin(f * 1.3) * (1 - t), 0, 7.0 - 6.85 * (0.25 * t + 0.75 * t * t))))
@@ -657,8 +658,8 @@ def nw_poop_head(k):
         n, V, F = 48, [], []
         lob = [0.36 + 0.055 * math.sin(5 * TAU * j / n + 0.4) + 0.03 * math.sin(3 * TAU * j / n) for j in range(n)]
         prof = ((1.0, -0.10), (1.06, -0.02), (1.0, 0.055), (0.8, 0.10), (0.5, 0.125))
-        for q, z in prof:
-            V += [(lob[j] * q * math.cos(TAU * j / n), lob[j] * q * math.sin(TAU * j / n), z) for j in range(n)]
+        for q, z in prof:                                                          # 둥근 머리에 맞춰 가장자리를 내림
+            V += [(lob[j] * q * math.cos(TAU * j / n), lob[j] * q * math.sin(TAU * j / n), z - DOME + math.sqrt(DOME ** 2 - (lob[j] * q) ** 2)) for j in range(n)]
         for a in range(len(prof) - 1):
             for j in range(n):
                 F.append((a * n + j, a * n + (j + 1) % n, (a + 1) * n + (j + 1) % n, (a + 1) * n + j))
@@ -669,13 +670,17 @@ def nw_poop_head(k):
         _lathe(kk, [(0.0, 0.06), (0.2, 0.07), (0.21, 0.14), (0.17, 0.19), (0.10, 0.245), (0.045, 0.285), (0.0, 0.295)], POO, sides=24, rough=0.45, emit=0.1)
         kk.sphere(0.07, (0.13, 0.17, 0.12), "#a9b08c", scale=(1.2, 1, 0.5), rough=0.6)
     p = _pivot(k, "splat", (0, 0, 0), b)
-    _keys(p, "scale", [(1, (0.42, 0.42, 2.1)), (2, (0.85, 0.85, 1.1)), (3, (1.18, 1.18, 0.6)), (4, (1.08, 1.08, 0.85)), (5, (0.97, 0.97, 1.08)), (6, (1, 1, 1))], "LINEAR")
-    for i, (a, ln, f0) in enumerate(((78, 0.24, 4), (118, 0.15, 6), (30, 0.17, 7), (-60, 0.18, 6))):               # 흘러내리는 방울
+    _keys(p, "scale", [(0, (0, 0, 0)), (1, (0.42, 0.42, 2.1)), (2, (0.85, 0.85, 1.1)), (3, (1.18, 1.18, 0.6)), (4, (1.08, 1.08, 0.85)), (5, (0.97, 0.97, 1.08)), (6, (1, 1, 1))], "LINEAR")
+    for i, (a, ln, f0) in enumerate(((78, 0.40, 4), (118, 0.24, 6), (30, 0.28, 7), (-60, 0.30, 6))):               # 머리를 타고 흘러내리는 방울
         t = math.radians(a)
-        q = _pivot(k, "drip%d" % i, (0.375 * math.cos(t), 0.375 * math.sin(t), -0.01), lambda kk: _tube(kk, [(0, 0, 0.02), (0.035 * math.cos(t), 0.035 * math.sin(t), -ln * 0.45), (0.045 * math.cos(t), 0.045 * math.sin(t), -ln)],
-                                                                                                      [0.06, 0.055, 0.055], POO, sides=20, rough=0.45, emit=0.1) and
-                    _ball(kk, (0.045 * math.cos(t), 0.045 * math.sin(t), -ln), POO, (0.085, 0.085, 0.095), rough=0.45, emit=0.1))
-        _keys(q, "scale", [(1, (0, 0, 0)), (2, (0, 0, 0)), (3, (0.8, 0.8, 0.15)), (f0 + 3, (1, 1, 0.6)), (f0 + 10, (1, 1, 1))], "LINEAR")
+
+        def on(q, rr):                                                             # 머리 면 위의 점 (q = 정수리에서 잰 각도)
+            return (rr * math.sin(q) * math.cos(t), rr * math.sin(q) * math.sin(t), rr * math.cos(q) - DOME)
+        o = on(0.46, DOME)
+        P = [tuple(u - v for u, v in zip(on(0.46 + ln / DOME * j / 6.0, DOME + 0.015), o)) for j in range(7)]
+        q = _pivot(k, "drip%d" % i, o, lambda kk: (_tube(kk, P, [0.075, 0.068, 0.062, 0.058, 0.056, 0.056, 0.05], POO, sides=20, rough=0.45, emit=0.1),
+                                                   _ball(kk, P[-1], POO, (0.082, 0.082, 0.09), rough=0.45, emit=0.1)))
+        _keys(q, "scale", [(1, (0, 0, 0)), (2, (0, 0, 0)), (3, (0.2,) * 3), (f0 + 3, (0.65,) * 3), (f0 + 10, (1, 1, 1))], "LINEAR")
 
 
 # ================================================================== 인쇄기
@@ -845,7 +850,8 @@ def nw_sendpaper(k):
             a = j * m + i
             F.append((a, a + 1, B + a + 1, B + a))
             MI.append(0)
-    S0, S1 = H + 0.35, acc[-1] - 0.02
+    S0 = H + 0.35
+    S1 = next(a for a, p in zip(acc, pts) if p[0] < 1.1)                           # 뒤 끝이 입구 안 (y 1.1) 까지 들어가면 끝
     frames = list(range(1, 31))
 
     def s_at(f):
@@ -854,7 +860,7 @@ def nw_sendpaper(k):
         return S0 + (S1 + H - S0) * (0.35 * t + 0.65 * t * t)
     ob = _mesh(k, shape(S0, 0.0), F, PAPER, 0.8, smooth=False, mats=MI, extra=((INK, 0.8, 0.0), (INK_DK, 0.8, 0.0), ("#7fa3bd", 0.8, 0.0)))
     for i, (c, w) in enumerate(((PAPER, "#ffd873"), (INK, "#c98f2c"), (INK_DK, "#7a4c10"), ("#7fa3bd", "#e0b050"))):
-        ob.data.materials[i] = _glowpaper(str(i), c, w, 0.05, 0.75)
+        ob.data.materials[i] = _glowpaper(str(i), c, w, 0.05, (1.0, 0.7, 0.5, 0.8)[i])
     ob.shape_key_add(name="Basis")
     for f in frames:
         sk = ob.shape_key_add(name="f%02d" % f)

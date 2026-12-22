@@ -189,11 +189,11 @@ def _title(k, body, x0, x1, z01, y, W=L.W, dz=0.0, col=INK, name="ch"):
     return out
 
 
-def _quad(k, x0, x1, z0, z1, y, th, img, uv):
+def _quad(k, x0, x1, z0, z1, y, th, img, uv, side=INK):
     """그림 붙은 얇은 판 (지면 좌표가 아닌 결과 좌표, x0 = 화면 왼쪽 = 큰 x). uv = (u0, u1)."""
     V = [(x, yy, z) for yy in (y + th / 2, y - th / 2) for x, z in ((x0, z0), (x1, z0), (x1, z1), (x0, z1))]
-    ob = _mesh(k, V, [(0, 1, 2, 3), (7, 6, 5, 4), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)], INK, 0.9, smooth=False,
-               mats=[1, 0, 0, 0, 0, 0], extra=((INK, 0.9, 0.0),))
+    ob = _mesh(k, V, [(0, 1, 2, 3), (7, 6, 5, 4), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)], side, 0.9, smooth=False,
+               mats=[1, 0, 0, 0, 0, 0], extra=((side, 0.9, 0.0),))
     ob.data.materials[1] = _imgmat(img)
     u = ob.data.uv_layers.new(name="uv")
     for p in ob.data.polygons:
@@ -217,7 +217,7 @@ def _photo(k, img, box, dz=0.0, old=None):
         n = 8
         for i in range(n):
             a, g = X0 + 0.04 + (X1 - X0 - 0.08) * i / n, 0.04                  # 사진보다 사방 0.04 크게 (옆면이 안 겹치게)
-            P.append(_pivot(k, "nw_slat%d" % i, (a, 0, z + dz), lambda kk: _quad(kk, 0, (X1 - X0 - 2 * g) / n, -g, h + g, FY + 0.11, 0.1, old, (i / n, (i + 1) / n))))   # 앞면 0.22
+            P.append(_pivot(k, "nw_slat%d" % i, (a, 0, z + dz), lambda kk: _quad(kk, 0, (X1 - X0 - 2 * g) / n, -g, h + g, FY + 0.11, 0.1, old, (i / n, (i + 1) / n), "#a8a497")))   # 앞면 0.22
     return P
 
 
@@ -338,6 +338,11 @@ def nw_hand_top(k):
 def nw_hand_full(k):
     """손에 든 온전한 신문 (2.1 x 3.36)."""
     _sheet(k, L.W, L.H, "nw_hand_full", "nw_hand_full", th=0.06, s=HS, bend=_bow, nx=14, ny=12)
+
+
+def nw_hand_old(k):
+    """지난주 온전한 신문 (소나기 예보, 2.1 x 3.36)."""
+    _sheet(k, L.W, L.H, "nw_hand_old", "nw_hand_old", th=0.06, s=HS, bend=_bow, nx=14, ny=12)
 
 
 def nw_hand_half(k):
@@ -677,7 +682,7 @@ def nw_blanket_sit_off(k):
 
 
 # ------------------------------------------------------------------ 목록
-NAMES = ("nw_page_top nw_page_change nw_page_bad nw_page_full nw_page_tear nw_page_corner nw_hand_top nw_hand_full nw_hand_half nw_hand_flyer nw_hand_bundle "
+NAMES = ("nw_page_top nw_page_change nw_page_bad nw_page_full nw_page_tear nw_page_corner nw_hand_top nw_hand_full nw_hand_old nw_hand_half nw_hand_flyer nw_hand_bundle "
          "nw_umbrella nw_tray nw_camera nw_flyers nw_flyer nw_flyer_shot nw_copystream nw_stack nw_blanket nw_blanket_sit nw_blanket_off nw_blanket_sit_off").split()
 
 
@@ -701,6 +706,7 @@ SIZES = {
     "nw_page_tear": dict(size=(9.0, 0.4, 14.4)), "nw_page_corner": dict(size=(9.0, 0.4, 10.0)),
     "nw_hand_top": dict(size=(2.1, 0.2, 2.1), hand=True, grip=(0.0, -0.55, -1.2), hold_rot=_R),
     "nw_hand_full": dict(size=(2.1, 0.2, 3.36), hand=True, grip=(0.0, -1.2, -1.2), hold_rot=_R),
+    "nw_hand_old": dict(size=(2.1, 0.2, 3.36), hand=True, grip=(0.0, -1.2, -1.2), hold_rot=_R),
     "nw_hand_half": dict(size=(2.1, 0.2, 1.4), hand=True, grip=(0.0, -0.5, -1.2), hold_rot=_R),
     "nw_hand_flyer": dict(size=(1.5, 0.15, 2.0), hand=True, grip=(0.0, -0.55, -1.12), hold_rot=_R),
     "nw_hand_bundle": dict(size=(2.3, 1.8, 1.7), hand=True, grip=(0.0, -2.0, -0.75), hold_rot=_R),

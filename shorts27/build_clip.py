@@ -298,9 +298,10 @@ HILL, STREET, CLASS, HOME, ADULT = "ac_hill", "ac_street", "ac_class", "ac_home"
 HM, HS, SD, HD, AD, AK = "ac_hill_morning", "ac_hill_sunset", "ac_street_day", "ac_home_day", "ac_adult_day", "ac_adult_dusk"
 C13, C14, C16 = "ac_class_13", "ac_class_14", "ac_class_16"
 
-SNIFF = {"torso.pitch": -12, "head.nod": -18, "rarm.swing": 100, "rarm.raise": -34, "larm.swing": 20}       # 재채기 직전, 고개가 뒤로
-SNEEZE = {"torso.pitch": 34, "head.nod": 22, "arms.swing": (-24, -24), "arms.raise": (24, 24)}              # 에취, 몸이 앞으로
-NOSE = {"rarm.swing": 128, "rarm.raise": -34, "larm.swing": 14, "head.nod": 4}                              # 코 막기
+SNIFF = {"torso.pitch": -12, "head.nod": -18, "rarm.swing": 100, "rarm.raise": -34, "rarm.twist": 0, "larm.swing": 20}       # 재채기 직전, 고개가 뒤로
+SNEEZE = {"torso.pitch": 26, "head.nod": 6, "arms.swing": (-24, -24), "arms.raise": (24, 24)}              # 에취, 몸이 앞으로
+NOSE = {"rarm.swing": 118, "rarm.raise": -10, "rarm.twist": 60, "larm.swing": 14, "head.nod": 6}                              # 코 막기
+CUTE = {"arms.swing": (62, 62), "arms.raise": (0, 0), "arms.twist": (48, 48), "head.tilt": 12, "head.nod": 6}      # 두 손 모으고 코 찡긋 웃기
 BLOW = {"torso.pitch": 14, "head.nod": -8, "arms.swing": (30, 30), "arms.raise": (-20, -20)}
 WISH = {"arms.swing": (92, 92), "arms.raise": (-38, -38), "head.nod": 8}
 REACH = {"rarm.swing": 95, "rarm.raise": 6, "torso.pitch": 8, "head.nod": 6}
@@ -356,27 +357,27 @@ BEATS = [
     # 3 오늘 벌써, 세 번이나 했다
     B(CLASS, one("d6"), look=C16,
       do=[fc("d6", "ashamed"), pose("d6", HANDS_LOOK, "w1", keep=True), fc("d6", "shock", "w2")],
-      props=[P("ac_count1", 0.0, 6.0, 7.4, name="c1", show=0.0, hide="w1"), P("ac_count2", 0.0, 6.0, 7.4, name="c2", show="w1", hide="w2"), P("ac_count3", 0.0, 6.0, 7.4, name="c3", show="w2"), mk("view", 0.0, 7.4, 0.0, 8.8, 10.8)],
-      shots=[vshot(0, "view", 0.58, el=4, fov=54)], sfx=[["ac_pop", 0.05, 0.4], ["ac_pop", "w1", 0.4], ["ac_pop", "w2", 0.5]]),
+      props=[P("ac_count1", 0.0, 6.0, 7.4, name="c1", show=0.0, hide="w1"), P("ac_count2", 0.0, 6.0, 7.4, name="c2", show="w1", hide="w2"), P("ac_count3", 0.0, 6.0, 7.4, name="c3", show="w2"), mk("view", 0.0, 7.4, -2.2, 8.8, 10.8)],
+      shots=[vshot(0, "view", 0.7, el=-4, fov=54)], sfx=[["ac_pop", 0.05, 0.4], ["ac_pop", "w1", 0.4], ["ac_pop", "w2", 0.5]]),
     # 4 나는 도하. 오늘 아침까지만 해도, 열세 살이었다
     B(HILL, {"d3": [0.0, 8.0, 0]}, look=HM,
       do=[fc("d3", "smile"), pose("d3", WAVE_SMALL, 0.1, keep=True), pose("d3", THUMB, "w4", keep=True), fc("d3", "proud", "w4")],
       props=[P("ac_age13", 0.0, 6.0, 7.4, name="a13", show="w5"), mk("view", 0.0, 7.4, 0.0, 8.8, 10.8)],
-      shots=[cu(0, "d3", 6), vshot("w5", "view", 0.58, el=4, fov=54)], sfx=[["ac_birds", 0.0, 0.4], ["ac_pop", "w5", 0.4]]),
+      shots=[cu(0, "d3", 6), vshot("w5", "view", 0.68, el=4, fov=54)], sfx=[["ac_birds", 0.0, 0.4], ["ac_pop", "w5", 0.4]]),
     # 5a 강아지 콩이랑 언덕에 갔다가,
-    B(HILL, {"d3": [1.6, -5.0, 0]}, look=HM, text="강아지 콩이랑 언덕에 갔다가,",
+    B(HILL, {"d3": [1.6, 2.4, 0]}, look=HM, text="강아지 콩이랑 언덕에 갔다가,",
       do=[run("d3", 1.6, 9.0, 0.0, pace=0.62, stride=0.56), fc("d3", "laugh")],
-      props=[fly("ac_dog_run", "dog", [(0.0, -1.8, -4.0, 0.0), (2.2, -1.8, 9.6, 0.0)])],
-      shots=[sh(0, "d3", "wide", "chest", 8, el=8, fov=56, follow=True, **W)], sfx=[["ac_run", 0.0, 0.5], ["ac_bark", 0.3, 0.45], ["ac_birds", 0.0, 0.35]]),
+      props=[fly("ac_dog_run", "dog", [(0.0, -1.8, 3.0, 0.0), (2.4, -1.8, 9.86, 0.0)])],
+      shots=[sh(0, "d3", 0.33, "chest", 8, el=8, fov=56, follow=True, **W)], sfx=[["ac_run", 0.0, 0.5], ["ac_bark", 0.3, 0.45], ["ac_birds", 0.0, 0.35]]),
     # 5b 내 얼굴만 한 민들레를 찾았다
-    B(HILL, {"d3": [-2.9, 1.6, 60]}, look=HM, text="내 얼굴만 한 민들레를 찾았다.",
+    B(HILL, {"d3": [-2.7, 1.8, 305]}, look=HM, text="내 얼굴만 한 민들레를 찾았다.",
       do=[fc("d3", "awe"), pose("d3", GUARD, 0.2, keep=True)],
-      props=[P("ac_dandelion", 0.6, 0.0, 0, name="dd"), dog("sit", 3.4, 2.8), mk("view", 0.0, 1.2, 0.0, 9.0, 7.4)],
+      props=[P("ac_dandelion", 0.6, 0.0, 0, name="dd"), dog("sit", 3.0, 2.6), mk("view", 0.0, 1.2, 0.0, 10.6, 7.8)],
       shots=[vshot(0, "view", 0.5, el=4, fov=54)], sfx=[["ac_warm", 0.1, 0.45]]),
     # 6 도하: 빨리 어른이 되게 해 주세요! 후!
-    B(HILL, {"d3": [-2.9, 1.6, 60]}, look=HM,
+    B(HILL, {"d3": [-2.7, 1.8, 305]}, look=HM,
       do=[fc("d3", "smile"), pose("d3", WISH, 0.0, keep=True), pose("d3", BLOW, "w5+0.00", keep=True), fc("d3", "determined", "w5+0.00")],
-      props=[P("ac_dandelion", 0.6, 0.0, 0, name="dd", hide="w5+0.20"), P("ac_dandelion_blow", 0.6, 0.0, 0, name="db", show="w5+0.20", delay="w5+0.20"), mk("view", 0.0, 1.2, 0.0, 9.0, 7.4)],
+      props=[P("ac_dandelion", 0.6, 0.0, 0, name="dd", hide="w5+0.20"), P("ac_dandelion_blow", 0.6, 0.0, 0, name="db", show="w5+0.20", delay="w5+0.20"), mk("view", 0.0, 1.2, 0.0, 10.6, 7.8)],
       tail=0.5, shots=[cu(0, "d3", -20, el=2), vshot("w5-0.10", "view", 0.5, el=4, fov=54)], sfx=[["ac_blow", "w5+0.10", 0.6]]),
     # 7 그런데 홀씨 하나가, 내 콧속으로 쏙 들어왔다
     B(HILL, {"d3": [0.0, 7.0, 0]}, look=HM,
@@ -391,7 +392,7 @@ BEATS = [
       shots=[two(0, ["d4", "m0", "m1"], el=4)], sfx=[["ac_class_amb", 0.0, 0.35]]),
     # 9b 달력은, 1년 뒤였다
     B(CLASS, {}, look=C14, text="달력은, 일 년 뒤였다.",
-      props=[P("ac_calendar_flip", 0.0, 5.0, 1.6, name="cf", hide="w1"), P("ac_calendar", 0.0, 5.0, 1.6, name="ca", show="w1"), mk("cv", 0.0, 5.2, 1.2, 6.2, 5.4)],
+      props=[P("ac_calendar_flip", 0.0, 5.0, 3.9, name="cf", hide="w1"), P("ac_calendar", 0.0, 5.0, 3.9, name="ca", show="w1"), mk("cv", 0.0, 5.2, 1.2, 6.2, 5.4)],
       shots=[vshot(0)], sfx=[["ac_calendar", 0.0, 0.5], ["ac_sting", "w1", 0.35]]),
     # 10 하늬: 왜 그렇게 놀라? 우리 이제, 중학교 2학년이잖아
     B(CLASS, {"ha": [-2.3, 8.0, 340], "d4": [2.4, 7.8, 25]}, look=C14,
@@ -399,7 +400,7 @@ BEATS = [
       shots=[cu(0, "ha", -8), two("w3", ["ha", "d4"])], sfx=[["ac_class_amb", 0.0, 0.3]]),
     # 11 하늬는, 웃을 때마다 코를 찡긋하는, 내 짝꿍이다
     B(CLASS, one("ha"), look=C14,
-      do=[fc("ha", "laugh"), pose("ha", {"rarm.swing": 124, "rarm.raise": -36, "head.tilt": 8}, "w3", keep=True), fc("ha", "smile", "w5")],
+      do=[fc("ha", "laugh"), pose("ha", CUTE, "w3", keep=True), fc("ha", "smile", "w5")],
       shots=[cu(0, "ha", 4, size=0.48, fov=48)], sfx=[["ac_comic", "w3", 0.35]]),
     # 12 하늬도, 친구들도, 다들 1년을 살았는데, 나만 기억이 없었다
     B(CLASS, {"d4": [0.0, 8.4, 0], "ha": [3.4, 5.0, 0], "m2": [-3.4, 5.0, 0], "m3": [0.0, 3.4, 0]}, look=C14,
@@ -411,20 +412,20 @@ BEATS = [
       props=[P("ac_test", 3.0, 5.0, 4.6, name="ts", show="w2", hide="w4+0.3"), P("ac_homework", -3.4, 5.0, 0.0, name="hw", show="w3", hide="w4+0.3")],
       shots=[sh(0, "d4", 0.33, "chest", 0, el=2, fov=54, move="push", amount=0.05, **W)], sfx=[["ac_pop", "w2", 0.4], ["ac_pop", "w3", 0.4], ["ac_whoosh", "w4+0.2", 0.45]]),
     # 14 에취! 두 번째. 이번엔, 엄마보다 키가 커졌다
-    B(HOME, {"d4": [-1.9, 7.0, 0], "d5": [-1.9, 7.0, 0], "mo": [2.0, 7.0, 0]}, look=HD,
+    B(HOME, {"d4": [-2.4, 7.0, 0], "d5": [-2.4, 7.0, 0], "mo": [2.4, 7.0, 0]}, look=HD,
       do=[dict(who="d5", do="hide", at=-1.0), pose("d4", SNIFF, -0.5, keep=True), pose("d4", SNEEZE, 0.12, keep=True), fc("d4", "scream")] + swap("d4", "d5", 0.6)
          + [fc("d5", "awe", 0.6), look("d5", -30, 10, "w3"), fc("d5", "proud", "w4"), fc("mo", "smile"), fc("mo", "shock", "w3"), look("mo", 30, -14, "w3")],
-      props=boom("w0+0.1", x=-1.9, y=8.4) + [P("ac_age15", 0.0, 5.0, 7.8, name="a15", show="w3"), mk("view", 0.0, 6.4, 0.0, 8.8, 11.0)],
-      shots=[vshot(0, "view", 0.58, el=4, fov=54)], sfx=boomsfx("w0+0.1") + [["ac_grow", "w3", 0.5]]),
+      props=boom("w0+0.1", x=-2.4, y=8.4) + [P("ac_age15", 0.0, 5.0, 7.8, name="a15", show="w3"), mk("view", 0.0, 6.4, -2.2, 8.8, 11.0)],
+      shots=[vshot(0, "view", 0.7, el=-4, fov=54)], sfx=boomsfx("w0+0.1") + [["ac_grow", "w3", 0.5]]),
     # 15a 에취! 세 번째. 열여섯 살
     B(CLASS, {"d5": [0.0, 8.0, 0], "d6": [0.0, 8.0, 0]}, look=C16, text="에취. 세 번째. 열여섯 살.",
       do=[dict(who="d6", do="hide", at=-1.0), pose("d5", SNIFF, -0.5, keep=True), pose("d5", SNEEZE, 0.12, keep=True), fc("d5", "scream")] + swap("d5", "d6", 0.6) + [fc("d6", "smile", 0.6), look("d6", 30, 0, "w2+0.4")],
-      props=boom("w0+0.1") + [P("ac_age16", 0.0, 5.6, 7.8, name="a16", show="w2"), mk("view", 0.0, 7.4, 0.0, 8.8, 11.0)],
-      shots=[vshot(0, "view", 0.58, el=4, fov=54)], sfx=boomsfx("w0+0.1") + [["ac_pop", "w2", 0.4]]),
+      props=boom("w0+0.1") + [P("ac_age16", 0.0, 5.6, 7.8, name="a16", show="w2"), mk("view", 0.0, 7.4, -2.2, 8.8, 11.0)],
+      shots=[vshot(0, "view", 0.7, el=-4, fov=54)], sfx=boomsfx("w0+0.1") + [["ac_pop", "w2", 0.4]]),
     # 15b 그런데, 하늬 자리가 비어 있었다
-    B(CLASS, {"d6": [-2.6, 4.0, 50]}, look=C16, text="그런데, 하늬 자리가 비어 있었다.",
+    B(CLASS, {"d6": [-1.7, 5.4, 312]}, look=C16, text="그런데, 하늬 자리가 비어 있었다.",
       do=[fc("d6", "smile"), fc("d6", "worried", "w2"), look("d6", 14, 18, "w1")],
-      props=[mk("dv", 0.6, 2.8, 0.0, 7.4, 6.4)], shots=[vshot(0, "dv", 0.46, el=8, fov=54)], sfx=[["ac_empty", "w2", 0.5]]),
+      props=[mk("dv", 0.15, 2.8, 0.0, 7.4, 6.4)], shots=[vshot(0, "dv", 0.42, el=8, fov=54)], sfx=[["ac_empty", "w2", 0.5]]),
     # 16 반 친구: 하늬? 작년에 전학 갔잖아. 네가 제일 많이 울었어
     B(CLASS, {"fr": [-2.4, 7.8, 335], "d6": [2.5, 7.8, 30]}, look=C16,
       do=[fc("fr", "neutral"), pose("fr", CHAT, 0.1, keep=True), fc("fr", "worried", "w4"), fc("d6", "worried"), fc("d6", "shock", "w4")],
@@ -449,17 +450,17 @@ BEATS = [
          + [q for k in range(4) for q in (pose("dm", SNIFF, "w2+%.2f" % (0.1 + 0.62 * k), keep=True), pose("dm", SNEEZE, "w2+%.2f" % (0.42 + 0.62 * k), keep=True))] + [fc("d6", "scream"), fc("dm", "scream")],
       props=[P("ac_age_roll", 0.0, 5.0, 7.8, name="ar"), P("ac_yearwind", 0.0, 8.0, 1.0, name="y1", show=0.3, delay=0.3, hide=1.1), P("ac_yearwind", 0.0, 8.0, 1.0, name="y2", show="w2", delay="w2", hide="w2+0.8"),
              P("ac_yearwind", 0.0, 8.0, 1.0, name="y3", show="w3", delay="w3", hide="w3+0.8"), mk("view", 0.0, 6.4, 0.0, 8.8, 11.4)],
-      shots=[vshot(0, "view", 0.58, el=4, fov=56)], sfx=[["ac_achoo_chain", 0.1, 0.6]]),
+      shots=[vshot(0, "view", 0.68, el=4, fov=56)], sfx=[["ac_achoo_chain", 0.1, 0.6]]),
     # 22 겨우 멈췄을 땐, 거울 속에 수염 난 아저씨가 있었다
-    B(ADULT, {"dm": [-2.4, 0.6, 160], "dn": [-5.0, -7.6, 0]}, look=AD,
+    B(ADULT, {"dm": [-5.0, -2.2, 180], "dn": [-5.0, -7.6, 0]}, look=AD,
       do=[fc("dm", "shock"), fc("dn", "shock"), pose("dm", {"rarm.swing": 118, "rarm.raise": -30}, "w5", keep=True), pose("dn", {"larm.swing": 118, "larm.raise": -30}, "w5", keep=True)],
-      props=[mk("mv", -4.0, -3.0, 0.0, 7.4, 8.2)],
-      shots=[vshot(0, "mv", 0.5, el=4, fov=54)], sfx=[["ac_mirror", "w2", 0.5]]),
+      props=[mk("mv", -4.6, -3.4, 0.0, 7.0, 8.0)],
+      shots=[sh(0, "prop:mv", 0.5, "chest", 28, el=4, fov=54, move="push", amount=0.05, **W)], sfx=[["ac_mirror", "w2", 0.5]]),
     # 23 38살. 25번이나, 재채기를 한 거였다
     B(ADULT, one("dm"), look=AD, do=[fc("dm", "shock"), pose("dm", HANDS_LOOK, "w2", keep=True), fc("dm", "worried", "w3")],
-      props=[P("ac_age38", 0.0, 5.6, 7.8, name="a38", show=0.0), mk("view", 0.0, 7.2, 0.0, 8.8, 11.4)], shots=[vshot(0, "view", 0.58, el=4, fov=56)], sfx=[["ac_sting", 0.05, 0.4]]),
+      props=[P("ac_age38", 0.0, 5.6, 7.8, name="a38", show=0.0), mk("view", 0.0, 7.2, -2.2, 8.8, 11.4)], shots=[vshot(0, "view", 0.7, el=-4, fov=56)], sfx=[["ac_sting", 0.05, 0.4]]),
     # 24 봄이: 아빠, 거울 보고 뭐 해?
-    B(ADULT, {"bo": [2.0, 7.0, 40], "dm": [-1.6, 6.6, 0]}, look=AD,
+    B(ADULT, {"bo": [2.5, 7.0, 40], "dm": [-2.2, 6.6, 0]}, look=AD,
       do=[fc("bo", "neutral"), pose("bo", TUG, 0.0, keep=True), fc("dm", "worried"), look("dm", -40, 22, "w1"), fc("dm", "shock", "w1")],
       shots=[two(0, ["bo", "dm"], size=0.32)], sfx=[["ac_tug", 0.0, 0.5]]),
     # 25 도하: 아, 아빠? 내가?
@@ -467,17 +468,17 @@ BEATS = [
     # 26 여덟 살 봄이. 내 딸이라고 했다
     B(ADULT, one("bo"), look=AD, do=[fc("bo", "smile"), pose("bo", WAVE_SMALL, "w2", keep=True), fc("bo", "laugh", "w3")], shots=[cu(0, "bo", 6, el=2)], sfx=[["ac_warm", "w2", 0.45]]),
     # 27 봄이: 에퓨! 헤헤, 나 이 소리, 엄마랑 똑같대
-    B(ADULT, {"bo": [2.0, 7.6, 20], "dm": [-2.0, 6.0, 340]}, look=AD,
+    B(ADULT, {"bo": [2.5, 7.4, 20], "dm": [-2.3, 6.2, 340]}, look=AD,
       do=[pose("bo", SNIFF, -0.4, keep=True), pose("bo", SNEEZE, 0.1, keep=True), fc("bo", "sleep"), pose("bo", CHAT, "w1", keep=True), fc("bo", "laugh", "w1"), fc("dm", "awe"), look("dm", -26, 16, 0.0), fc("dm", "laugh", "w4")],
       shots=[cu(0, "bo", 0, el=2), two("w4", ["bo", "dm"], size=0.32)], sfx=[["ac_comic", 0.1, 0.45]]),
     # 28 봄이가, 코를 찡긋하며 웃었다. 어디서 본 얼굴 같았다
-    B(ADULT, one("bo"), look=AD, do=[fc("bo", "laugh"), pose("bo", {"rarm.swing": 124, "rarm.raise": -36, "head.tilt": 8}, "w1", keep=True), fc("bo", "smile", "w4")],
+    B(ADULT, one("bo"), look=AD, do=[fc("bo", "laugh"), pose("bo", CUTE, "w1", keep=True), fc("bo", "smile", "w4")],
       shots=[cu(0, "bo", 4, size=0.48, fov=48)], sfx=[["ac_comic", "w1", 0.3], ["ac_empty", "w4", 0.3]]),
     # 29 웃다가, 나는 멈칫했다. 콩이가, 달려 나오지 않았다
     B(ADULT, {"dm": [1.8, 6.4, 0]}, look=AD, do=[fc("dm", "laugh"), fc("dm", "worried", "w2"), look("dm", -34, 16, "w3"), look("dm", 24, 16, "w4")],
       props=[P("ac_bed_empty", -2.2, 5.6, 0, name="bed"), mk("view", 0.0, 6.0, 0.0, 7.6, 7.0)], shots=[vshot(0, "view", 0.48, el=8, fov=54)], sfx=[["ac_empty", "w3", 0.5]]),
     # 30 벽엔 낡은 목줄만, 걸려 있었다
-    B(ADULT, {}, look=AK, props=[P("ac_leash", 4.5, -7.4, 3.8, name="ls"), mk("lv", 4.5, -7.2, 2.8, 4.6, 4.6)], shots=[vshot(0, "lv", 0.36, el=2)], sfx=[["ac_leash", "w2", 0.5]]),
+    B(ADULT, {}, look=AK, props=[P("ac_leash", 4.5, -7.5, 5.0, name="ls"), mk("lv", 4.5, -7.2, 2.8, 4.6, 4.6)], shots=[vshot(0, "lv", 0.36, el=2)], sfx=[["ac_leash", "w2", 0.5]]),
     # 31 콩이의 마지막 날도, 나는 기억나지 않았다
     B(ADULT, one("dm"), look=AK, do=[fc("dm", "calm_sad"), pose("dm", SAD, 0.2, keep=True), fc("dm", "teary", "w3")], shots=[cu(0, "dm", -8, amount=0.12)], sfx=[["ac_bell", 0.2, 0.25]]),
     # 32 봄이: 아빠가, 열세 살 아빠가 오면, 이 공책 주랬어
@@ -488,56 +489,56 @@ BEATS = [
     B(ADULT, one("dm"), look=AK, do=[hold("dm", "ac_note_open", 0), pose("dm", STARE, 0.0, keep=True), fc("dm", "calm_sad"), fc("dm", "awe", "w5")], shots=[cu(0, "dm", 8, amount=0.12)], sfx=[["ac_note", 0.0, 0.5], ["ac_letter", 0.3, 0.35]]),
     # 34a 콩이도, 끝까지 꼭 안아 줬어
     B(HOME, {"dm": [0.0, 5.0, 0]}, look=HD, text="콩이도, 끝까지 꼭 안아 줬어.",
-      do=[sitf("dm"), pose("dm", HUG, 0.0, keep=True), fc("dm", "calm_sad"), look("dm", 0, 20, 0.2)], props=[P("ac_dog_held", 0.0, 6.3, 1.1, name="dog")],
+      do=[sitf("dm"), pose("dm", {"arms.swing": (58, 58), "arms.raise": (-4, -4), "arms.twist": (42, 42), "head.nod": 10}, 0.05, keep=True), fc("dm", "calm_sad"), look("dm", 0, 20, 0.2)], props=[P("ac_dog_held", 0.0, 6.3, 1.1, name="dog")],
       shots=[sh(0, "dm", 0.33, "chest", 8, el=6, fov=52, move="push", amount=0.08, **W)], sfx=[["ac_bell", "w1", 0.3], ["ac_hug", "w2", 0.4]]),
     # 34b 그런데 그건, 네가 살았어야 할 날들이야
-    B(HILL, {"dm": [-2.2, 7.0, 340], "d3": [2.3, 7.6, 25]}, look=HS, text="그런데 그건, 네가 살았어야 할 날들이야.",
+    B(HILL, {"dm": [-2.7, 7.0, 340], "d3": [2.7, 7.6, 25]}, look=HS, text="그런데 그건, 네가 살았어야 할 날들이야.",
       do=[fc("dm", "smile"), look("dm", -30, 18, 0.0), pose("dm", OFFER, "w3", keep=True), fc("d3", "teary"), look("d3", 30, -14, 0.0)], shots=[two(0, ["dm", "d3"])], sfx=[["ac_letter", 0.0, 0.35]]),
     # 35 소원은, 빈 사람만 되돌릴 수 있어. 그 민들레를, 다시 불어
-    B(ADULT, {"dm": [-1.6, 6.8, 0], "bo": [2.0, 7.0, 25]}, look=AK,
+    B(ADULT, {"dm": [-2.5, 6.4, 350], "bo": [3.1, 7.2, 25]}, look=AK,
       do=[hold("dm", "ac_note_open", 0), pose("dm", STARE, 0.0, keep=True), fc("dm", "awe"), fc("dm", "determined", "w5"), fc("bo", "neutral"), look("bo", 26, -20, 0.0)],
       shots=[cu(0, "dm", -8), two("w5", ["dm", "bo"], size=0.32)], sfx=[["ac_letter", 0.0, 0.35], ["ac_sting", "w5", 0.3]]),
     # 36 공책 마지막 장엔, 콩이 발자국이, 꾹 찍혀 있었다
-    B(ADULT, {}, look=AK, props=[P("ac_note_big", 0.0, 6.0, 1.4, name="nb"), mk("cv", 0.0, 6.3, 1.2, 9.6, 6.6)], shots=[vshot(0)], sfx=[["ac_note", 0.0, 0.45], ["ac_paw", "w4", 0.55]]),
+    B(ADULT, {}, look=AK, props=[P("ac_note_big", 0.0, 6.0, 1.4, name="nb"), mk("cv", 0.0, 6.3, 1.2, 9.6, 6.6)], shots=[vshot(0, size=0.40)], sfx=[["ac_note", 0.0, 0.45], ["ac_paw", "w4", 0.55]]),
     # 37 언덕엔 정말, 그 민들레가 그대로 있었다
-    B(HILL, {"dm": [2.9, 3.6, 200], "bo": [-3.0, 3.8, 160]}, look=HS, do=[hold("bo", "ac_note", 0)],
-      props=[P("ac_dandelion", 0.0, -1.0, 0, name="dd"), mk("view", 0.0, 1.4, 0.0, 9.4, 8.4)], shots=[vshot(0, "view", 0.54, el=6, fov=56)], sfx=[["ac_wind_sunset", 0.0, 0.45]]),
+    B(HILL, {"dm": [2.3, 3.0, 200], "bo": [-2.3, 3.2, 160]}, look=HS, do=[hold("bo", "ac_note", 0)],
+      props=[P("ac_dandelion", 0.0, -1.0, 0, name="dd"), mk("view", 0.0, 1.4, 0.0, 11.0, 8.6)], shots=[vshot(0, "view", 0.54, el=6, fov=56)], sfx=[["ac_wind_sunset", 0.0, 0.45]]),
     # 38 불면, 전부 돌아간다. 그럼, 봄이는?
-    B(HILL, {"dm": [-1.8, 7.0, 0], "bo": [2.0, 7.0, 0]}, look=HS, do=[fc("dm", "worried"), fc("dm", "shock", "w3"), look("dm", -34, 22, "w4"), fc("bo", "smile"), look("bo", 26, -20, "w4")],
+    B(HILL, {"dm": [-2.3, 7.0, 0], "bo": [2.4, 7.0, 0]}, look=HS, do=[fc("dm", "worried"), fc("dm", "shock", "w3"), look("dm", -34, 22, "w4"), fc("bo", "smile"), look("bo", 26, -20, "w4")],
       shots=[cu(0, "dm", 6), two("w3", ["dm", "bo"], size=0.32)], sfx=[["ac_wind_sunset", 0.0, 0.4]]),
     # 39 도하: 봄아. 아빠가 가면, 우리 아주 오래 못 봐
-    B(HILL, {"dm": [-1.9, 6.4, 325], "bo": [2.0, 7.4, 45]}, look=HS, do=[sitf("dm"), fc("dm", "teary"), fc("bo", "neutral"), pose("dm", REACH, "w2", keep=True)], shots=[cu(0, "dm", -10, size=0.33, el=4), two("w3", ["dm", "bo"], size=0.32)], sfx=[["ac_wind_sunset", 0.0, 0.35]]),
+    B(HILL, {"dm": [-2.3, 6.4, 325], "bo": [2.5, 7.4, 45]}, look=HS, do=[sitf("dm"), fc("dm", "teary"), fc("bo", "neutral"), look("dm", -14, -6, "w2")], shots=[cu(0, "dm", -10, size=0.33, el=4), two("w3", ["dm", "bo"], size=0.32)], sfx=[["ac_wind_sunset", 0.0, 0.35]]),
     # 40 봄이: 괜찮아. 천천히 와. 나, 기다리는 거 잘해
     B(HILL, one("bo", y=7.0), look=HS, do=[fc("bo", "smile"), fc("bo", "teary", "w1"), fc("bo", "laugh", "w3"), pose("bo", FIST, "w5", keep=True)], shots=[cu(0, "bo", 6, el=2, size=0.44, amount=0.14)], sfx=[["ac_warm", "w1", 0.45]]),
     # 41 봄이는, 끝까지 웃었다. 그래서 내가, 울어 버렸다
-    B(HILL, {"dm": [-1.2, 6.4, 335], "bo": [1.2, 7.4, 25]}, look=HS, do=[sitf("dm"), fc("bo", "laugh"), fc("dm", "teary"), fc("dm", "cry", "w4"), look("dm", 0, 14, "w4")], shots=[two(0, ["dm", "bo"], size=0.34, amount=0.12)], sfx=[["ac_hug", 0.2, 0.4], ["ac_wind_sunset", 0.0, 0.3]]),
+    B(HILL, {"dm": [-2.1, 6.4, 335], "bo": [2.3, 7.0, 25]}, look=HS, do=[sitf("dm"), fc("bo", "laugh"), fc("dm", "teary"), fc("dm", "cry", "w4"), look("dm", 0, 14, "w4")], shots=[two(0, ["dm", "bo"], size=0.34, amount=0.12)], sfx=[["ac_hug", 0.2, 0.4], ["ac_wind_sunset", 0.0, 0.3]]),
     # 42 도하: 이제, 하루도 건너뛰지 않게 해 주세요. 후!
-    B(HILL, {"dm": [-2.9, 1.6, 60], "bo": [-4.2, 4.6, 60]}, look=HS,
+    B(HILL, {"dm": [-2.7, 1.8, 305], "bo": [3.6, 1.6, 35]}, look=HS,
       do=[fc("dm", "teary"), pose("dm", WISH, 0.0, keep=True), pose("dm", BLOW, "w6+0.00", keep=True), fc("dm", "determined", "w6+0.00"), pose("bo", WAVE_SMALL, "w6-0.10", keep=True)],
-      props=[P("ac_dandelion", 0.6, 0.0, 0, name="dd", hide="w6+0.20"), P("ac_dandelion_blow", 0.6, 0.0, 0, name="db", show="w6+0.20", delay="w6+0.20"), mk("view", 0.0, 1.2, 0.0, 9.4, 8.0)],
-      tail=0.7, shots=[cu(0, "dm", -20, el=2), vshot("w6-0.10", "view", 0.52, el=4, fov=56)], sfx=[["ac_blow", "w6+0.10", 0.6], ["ac_rewind", "w6+0.40", 0.55]]),
+      props=[P("ac_dandelion", 0.6, 0.0, 0, name="dd", hide="w6+0.20"), P("ac_dandelion_blow", 0.6, 0.0, 0, name="db", show="w6+0.20", delay="w6+0.20"), mk("view", 0.5, 1.2, 0.0, 10.8, 8.2)],
+      tail=0.7, shots=[cu(0, "dm", -20, el=2), vshot("w6-0.10", "view", 0.44, el=4, fov=56)], sfx=[["ac_blow", "w6+0.10", 0.6], ["ac_rewind", "w6+0.40", 0.55]]),
     # 43 에취! 눈을 떠 보니, 콩이가 내 얼굴을 핥고 있었다
-    B(HILL, {"d3": [-1.3, 6.0, 0]}, look=HM,
-      do=[sitf("d3"), pose("d3", SNEEZE, 0.1, keep=True), fc("d3", "sleep"), pose("d3", {"arms.swing": (30, 30), "arms.raise": (12, 12)}, "w1", keep=True), fc("d3", "shock", "w3"), fc("d3", "laugh", "w5")],
-      props=[P("ac_dog_lick", 1.5, 6.2, 0, name="dog", show="w1")], shots=[sh(0, "d3", 0.33, "chest", 0, el=4, fov=52, move="push", amount=0.1, **W)], sfx=[["ac_achoo", 0.05, 0.5], ["ac_lick", "w4", 0.5], ["ac_birds", 0.5, 0.35]]),
+    B(HILL, {"d3": [1.3, 6.0, 0]}, look=HM,
+      do=[sitf("d3"), pose("d3", {"larm.swing": 30, "larm.raise": 14, "rarm.swing": -28, "rarm.raise": 16, "head.nod": 14}, 0.05, keep=True), fc("d3", "sleep"), pose("d3", {"larm.swing": 30, "larm.raise": 10, "rarm.swing": -28, "rarm.raise": 16, "head.nod": -4}, "w1", keep=True), fc("d3", "shock", "w3"), fc("d3", "laugh", "w5")],
+      props=[P("ac_dog_lick", -0.45, 6.7, 1.0, name="dog", show="w1")], shots=[sh(0, "d3", 0.33, "chest", 0, el=4, fov=52, move="push", amount=0.1, **W)], sfx=[["ac_achoo", 0.05, 0.5], ["ac_lick", "w4", 0.5], ["ac_birds", 0.5, 0.35]]),
     # 44 나는, 다시 열세 살이었다
     B(HILL, {"d3": [1.4, 7.4, 0]}, look=HM, do=[fc("d3", "awe"), pose("d3", HANDS_LOOK, 0.0, keep=True), pose("d3", CHEER, "w2", keep=True), fc("d3", "laugh", "w2")],
-      props=[dog("happy", -2.2, 7.6), P("ac_age13", 0.0, 5.4, 7.4, name="a13", show="w2"), mk("view", 0.0, 7.0, 0.0, 8.8, 10.8)], shots=[vshot(0, "view", 0.58, el=4, fov=54)], sfx=[["ac_warm", "w2", 0.5], ["ac_bark", 0.2, 0.45]]),
+      props=[dog("happy", -2.2, 7.6), P("ac_age13", 0.0, 5.4, 7.4, name="a13", show="w2"), mk("view", 0.0, 7.0, 0.0, 8.8, 10.8)], shots=[vshot(0, "view", 0.68, el=4, fov=54)], sfx=[["ac_warm", "w2", 0.5], ["ac_bark", 0.2, 0.45]]),
     # 45 집까지 뛰어가서, 엄마를 꽉 안았다
-    B(HOME, {"d3": [2.4, 6.6, 65], "mo": [-0.4, 6.4, 300]}, look=HD, do=[walk("d3", 1.7, 6.5, 0.0), pose("d3", HUG, "w2", keep=True), fc("d3", "teary"), fc("d3", "smile", "w3"), fc("mo", "shock"), fc("mo", "smile", "w3"), pose("mo", {"arms.swing": (50, 50), "arms.raise": (10, 10), "head.nod": 12}, "w3", keep=True)],
+    B(HOME, {"d3": [2.4, 6.6, 65], "mo": [-0.7, 6.2, 325]}, look=HD, do=[walk("d3", 1.7, 6.5, 0.0), pose("d3", HUG, "w2", keep=True), fc("d3", "teary"), fc("d3", "smile", "w3"), fc("mo", "shock"), fc("mo", "smile", "w3"), pose("mo", {"arms.swing": (50, 50), "arms.raise": (10, 10), "head.nod": 12}, "w3", keep=True)],
       props=[dog("sit", -3.2, 7.4)], shots=[two(0, ["d3", "mo"], amount=0.1)], sfx=[["ac_run", 0.0, 0.4], ["ac_hug", "w3", 0.5]]),
     # 46 시험도, 이제는 반가웠다. 숙제는, 아주 조금만
     B(CLASS, one("ds"), look=C13, do=[fc("ds", "laugh"), pose("ds", CHEER, "w1", keep=True), fc("ds", "worried", "w3"), pose("ds", SHRUG, "w3", keep=True)],
       props=[P("ac_test", 3.0, 5.0, 4.6, name="ts", show=0.0, hide="w3"), P("ac_homework", -3.4, 5.0, 0.0, name="hw", show="w3")], shots=[sh(0, "ds", 0.33, "chest", 0, el=2, fov=54, move="push", amount=0.05, **W)], sfx=[["ac_pop", 0.05, 0.4], ["ac_comic", "w3", 0.45]]),
     # 47 다음 날, 옆자리 하늬가, 코를 찡긋했다
-    B(CLASS, {"ha": [-2.0, 8.0, 0], "ds": [2.1, 8.0, 0]}, look=C13, do=[fc("ds", "smile"), look("ds", 30, 0, "w2"), fc("ha", "neutral"), pose("ha", {"rarm.swing": 124, "rarm.raise": -36, "head.nod": -8}, "w3", keep=True), fc("ha", "worried", "w3")], shots=[two(0, ["ha", "ds"], el=2)], sfx=[["ac_class_amb", 0.0, 0.3], ["ac_comic", "w3", 0.3]]),
+    B(CLASS, {"ha": [-2.0, 8.0, 0], "ds": [2.1, 8.0, 0]}, look=C13, do=[fc("ds", "smile"), look("ds", 30, 0, "w2"), fc("ha", "neutral"), pose("ha", {"rarm.swing": 116, "rarm.raise": -10, "rarm.twist": 60, "head.nod": -8}, "w3", keep=True), fc("ha", "worried", "w3")], shots=[two(0, ["ha", "ds"], el=2)], sfx=[["ac_class_amb", 0.0, 0.3], ["ac_comic", "w3", 0.3]]),
     # 48 하늬: 에퓨!
     B(CLASS, one("ha"), look=C13, do=[pose("ha", SNIFF, -0.4, keep=True), pose("ha", SNEEZE, 0.1, keep=True), fc("ha", "sleep"), pose("ha", {"head.nod": 0}, 0.75, keep=True), fc("ha", "laugh", 0.75)], tail=0.4, shots=[cu(0, "ha", 0, size=0.44)], sfx=[["ac_comic", 0.1, 0.4]]),
     # 49 도하: 어? 방금, 그 소리는
     B(CLASS, one("ds"), look=C13, do=[fc("ds", "shock"), look("ds", 24, 0, 0.0), fc("ds", "awe", "w1")], shots=[cu(0, "ds", -6, size=0.46, amount=0.18)], sfx=[["ac_sting", 0.0, 0.45]]),
     # 50a 나는 천천히, 하루씩 가기로 했다
-    B(HILL, {"d3": [1.6, 6.0, 0]}, look=HM, text="나는 천천히, 하루씩 가기로 했다.", do=[walk("d3", 1.6, 11.0, 0.0), fc("d3", "smile")],
-      props=[fly("ac_dog_run", "dog", [(0.0, -1.8, 6.4, 0.0), (3.2, -1.8, 11.4, 0.0)])], shots=[sh(0, "d3", "wide", "chest", 0, el=6, fov=56, follow=True, **W)], sfx=[["ac_birds", 0.0, 0.4], ["ac_bell", 0.4, 0.3]]),
+    B(HILL, {"d3": [1.6, 3.4, 0]}, look=HM, text="나는 천천히, 하루씩 가기로 했다.", do=[walk("d3", 1.6, 11.0, 0.0), fc("d3", "smile")],
+      props=[fly("ac_dog_run", "dog", [(0.0, -1.8, 3.8, 0.0), (2.8, -1.8, 11.8, 0.0)])], shots=[sh(0, "d3", 0.33, "chest", 0, el=6, fov=56, follow=True, **W)], sfx=[["ac_birds", 0.0, 0.4], ["ac_bell", 0.4, 0.3]]),
     # 50b 봄이가, 기다리니까
     B(HILL, {"d3": [0.0, 7.0, 0]}, look=HM, text="봄이가, 기다리니까.", tail=0.4, do=[fc("d3", "smile"), look("d3", 0, -14, 0.2), fc("d3", "laugh", "w1")],
       props=[P("ac_seed", 2.2, 5.0, 5.6, name="sd")], shots=[cu(0, "d3", 0, el=-4, amount=0.1, move="pull")], sfx=[["ac_warm", "w1", 0.5]]),
@@ -731,6 +732,19 @@ def talking(beats, times, subs):
                 b["do"] += talk(who, f, round(lo, 3), round(hi - 0.02, 3), seed=i)
 
 
+def settle(beats):
+    """재채기로 숙인 몸이 다음 자세에 남지 않게, 재채기한 사람의 다음 자세엔 몸통·고개 각도를 꼭 적음."""
+    for b in beats:
+        bent = set()
+        for d in b["do"]:
+            if d.get("do") != "pose" or not isinstance(d.get("pose"), dict):
+                continue
+            if d["pose"] in (SNIFF, SNEEZE):
+                bent.add(d["who"])
+            elif d["who"] in bent:
+                d["pose"] = dict({"torso.pitch": 0, "head.nod": 0, "arms.raise": (0, 0), "arms.swing": (0, 0)}, **d["pose"])
+
+
 def main():
     eng, vdir = sys.argv[1], sys.argv[2]
     name = sys.argv[3] if len(sys.argv) > 3 else "achoo"
@@ -786,6 +800,7 @@ def main():
     json.dump(dict(title=list(TITLE), subs=subs), open(os.path.join(clip, "subs.json"), "w"), ensure_ascii=False, indent=1)
     solo_hide(beats)
     early(beats)
+    settle(beats)
     seat_legs(beats)
     map_faces(beats)
     if TALK:

@@ -351,9 +351,9 @@ PK_CAST = {
     # 요리사 할아버지 / 해적왕
     "pk_gramp": P(G_SKIN, G_HAIR, 302, height=1.0, extras=DR.CL.apron(APRON, "#E4E2D8") + knee(CLOTH, CLOTH_D), light=0.2, kind="plain", main=BEIGE, trim=BEIGE_D, cuff=BEIGE_D,
                   pants="#7A6248", shoe=BOOT, boot_y=-0.62),
-    "pk_gramp_coat": coated(G_SKIN, G_HAIR, 302, 1.0, NAVY, NAVY_D, GOLD, BEIGE, BROWN, "#7A6248", 0.2),
-    "pk_gramp_king": coated(G_SKIN, G_HAIR, 302, 1.0, NAVY, NAVY_D, GOLD, BEIGE, BROWN, "#7A6248", 0.2, pkhat=("tri",)),
-    "pk_king_young": coated("#EFC39C", Y_HAIR, 302, 1.04, NAVY, NAVY_D, GOLD, "#F4EBD6", BROWN, "#4B4A55", 0.6, pkhat=("tri",)),
+    "pk_gramp_coat": coated(G_SKIN, G_HAIR, 302, 1.0, NAVY, NAVY_D, GOLD, BEIGE, BROWN, "#7A6248", 0.2, open_neck=True),
+    "pk_gramp_king": coated(G_SKIN, G_HAIR, 302, 1.0, NAVY, NAVY_D, GOLD, BEIGE, BROWN, "#7A6248", 0.2, pkhat=("tri",), open_neck=True),
+    "pk_king_young": coated("#EFC39C", Y_HAIR, 302, 1.04, NAVY, NAVY_D, GOLD, "#F4EBD6", BROWN, "#4B4A55", 0.6, pkhat=("tri",), open_neck=True),
     # 쇠수염 선장: 철사처럼 갈라진 검푸른 수염, 붉은 외투, 넓은 검은 모자, 굵은 눈썹
     "pk_cap": coated("#E2A982", ("wire_beard", "#34476B"), 303, 1.12, RED, RED_D, GOLD, "#EFE3CC", "#2B2A30", "#33343D", 0.6, pkhat=("wide",), open_neck=True,
                      meshes=[("Head", (lambda s=s: GP.brow(s, 0.235, 0.34, 0.125)), "#22304D", "grass") for s in (-1, 1)]),

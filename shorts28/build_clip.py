@@ -308,6 +308,16 @@ CARRY_ON = {"torso.pitch": 14, "head.nod": -6}
 KNEELZ = 1.55                       # 무릎 꿇은 높이 (다리는 바닥 아래로, 화면은 허리 위만)
 CARRY = {"arms.swing": (-35, -35), "arms.raise": (4, 4), "torso.pitch": 12, "head.nod": -6}
 HAT_ON = {"arms.swing": (150, 150), "arms.raise": (-22, -22), "head.nod": 4}
+def lift(who, t, n=6, step=0.08):
+    """모자를 천천히 들어 올림: 낮게 내민 자세 -> 높이 내민 자세를 잘게 나눠 팔이 튀지 않게."""
+    out = []
+    for i in range(1, n + 1):
+        u = i / n
+        u = u * u * (3 - 2 * u)
+        out.append(pose(who, {"rarm.swing": 48 + 56 * u, "rarm.raise": -6 - 6 * u, "larm.swing": 60 * u, "larm.raise": -4 * u, "head.nod": 4 - 10 * u}, "w0+%.2f" % (t + step * (i - 1)), keep=True))
+    return out
+
+
 GIVE_HAT = {"arms.swing": (104, 104), "arms.raise": (-12, -12), "head.nod": -6}
 TORCH_UP = {"rarm.swing": 106, "rarm.raise": 26, "larm.swing": 6, "head.nod": -4}
 HAT_TIP = {"rarm.swing": 86, "rarm.raise": 30, "larm.swing": 6, "head.nod": -4, "head.tilt": 5}
@@ -483,7 +493,7 @@ BEATS = [
       sfx=[["pk_paper", 0.0, 0.5], ["pk_sting", "w2", 0.4]]),
     # 22 선장: 뒤를 봐? 감히, 날 놀려!
     B(VF, dict({"cp": [0.0, 6.0, 0]}, c0=[3.8, 3.0, 340], c1=[-3.8, 3.0, 20]), look=VFL,
-      do=[hold("cp", "pk_note", 0), pose("cp", STARE, 0.0, keep=True), fc("cp", "suspicious"), fc("cp", "rage", "w2"), pose("cp", FIST, "w2", keep=True)] + fcs("shock", "c0", "c1"),
+      do=[hold("cp", "pk_note", 0), pose("cp", STARE, 0.0, keep=True), fc("cp", "suspicious"), fc("cp", "rage", "w2"), pose("cp", dict(FIST, **{"larm.swing": 16, "larm.raise": 14}), "w2", keep=True)] + fcs("shock", "c0", "c1"),
       shots=[sh(0, "cp", 0.36, "chest", -6, el=0, fov=52, move="push", amount=0.05, **W), sh("w2", "cp", 0.38, "chest", -4, el=-4, fov=54, move="push", amount=0.05, **W)],
       sfx=[["pk_comic", "w1", 0.35], ["pk_crumple", "w2", 0.5]]),
     # 23a 선장이 상자를 걷어차자,
@@ -565,7 +575,7 @@ BEATS = [
       shots=[sh(0, "ky", 0.38, "chest", 8, el=-4, fov=56, move="push", amount=0.12, **W)],
       sfx=[["pk_storm", 0.0, 0.45]]),
     # 31a 폭풍 치던 밤, 뒤처진 친구가 나를 불렀지
-    B(DECK, {"fr": [0.0, 3.0, 0]}, look=STORM, text="폭풍 치던 밤, 뒤처진 친구가 나를 불렀지.",
+    B(DECK, {"fr": [2.6, 0.0, 6]}, look=STORM, text="폭풍 치던 밤, 뒤처진 친구가 나를 불렀지.",
       do=[fc("fr", "fear"), pose("fr", {"rarm.swing": 95, "rarm.raise": 10, "torso.pitch": 14, "larm.swing": 30}, 0.0, keep=True), fc("fr", "scream", "w3")],
       props=[P("pk_rain", 0.0, -3.0, 0, name="rain")],
       shots=[sh(0, "fr", 0.38, "chest", 0, el=8, fov=54, move="push", amount=0.14, **W)],
@@ -613,14 +623,14 @@ BEATS = [
       shots=[sh(0, "gk", 0.40, "chest", -8, el=0, fov=52, move="push", amount=0.05, **W), sh("w2", ["gk", "ma"], 0.3, "chest", 0, el=4, fov=52, move="push", amount=0.05, **W)],
       sfx=[["pk_warm", "w2", 0.45]]),
     # 38a 할아버지는 무릎을 꿇고,
-    B(VG, {"gc": [-2.2, 4.0, 315, KNEELZ], "ma": [2.4, 4.0, 45]}, look=VGL, text="할아버지는 무릎을 꿇고,",
+    B(VG, {"gc": [-2.7, 4.0, 315, KNEELZ], "ma": [2.9, 4.0, 45]}, look=VGL, text="할아버지는 무릎을 꿇고,",
       do=[hold("gc", "pk_hat", 0), pose("gc", LOWOFFER, 0.0, keep=True), fc("gc", "smile"), fc("ma", "shock"), look("ma", 0, 10, 0.0)],
       shots=[sh(0, ["gc", "ma"], 0.3, "high", 0, el=4, fov=50, move="push", amount=0.06, **W)],
       sfx=[["pk_step_stone", 0.0, 0.3]]),
     # 38b 내 머리에 모자를 씌워 줬다
-    B(VG, {"gc": [-2.2, 4.0, 315, KNEELZ], "ma": [2.4, 4.0, 45], "mk": [2.1, 4.0, 10]}, look=VGL, text="내 머리에 모자를 씌워 줬다.",
-      do=[dict(who="mk", do="hide", at=-1.0), dict(who="ma", do="hide", at="w2"), dict(who="mk", do="show", at="w2"), hold("gc", "pk_hat", 0, "w2"), pose("gc", LOWOFFER, 0.0, keep=True),
-          pose("gc", GIVE_HAT, "w0+0.15", keep=True), fc("gc", "smile"), fc("ma", "shock"), look("ma", 0, 10, 0.0), fc("mk", "awe"), fc("mk", "teary", "w3")],
+    B(VG, {"gc": [-2.7, 4.0, 315, KNEELZ], "ma": [2.9, 4.0, 45], "mk": [2.6, 4.0, 10]}, look=VGL, text="내 머리에 모자를 씌워 줬다.",
+      do=[dict(who="mk", do="hide", at=-1.0), dict(who="ma", do="hide", at="w2"), dict(who="mk", do="show", at="w2"), dict(hold("gc", "pk_hat", 0, "w2"), arm="down"), pose("gc", LOWOFFER, 0.0, keep=True),
+          *lift("gc", 0.1), fc("gc", "smile"), fc("ma", "shock"), look("ma", 0, 10, 0.0), fc("mk", "awe"), fc("mk", "teary", "w3")],
       shots=[sh(0, ["gc", "ma"], 0.3, "high", 0, el=4, fov=50, move="push", amount=0.05, **W), sh("w2", "mk", 0.42, "chest", 6, el=0, fov=52, move="push", amount=0.05, **W)],
       sfx=[["pk_hat", "w2-0.15", 0.6], ["pk_gold", "w2", 0.4]]),
     # 39 할아버지: 마루야. 네가, 다음 해적왕이다

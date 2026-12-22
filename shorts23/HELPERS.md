@@ -70,3 +70,12 @@ make_sfx_dr.py (numpy 합성, 48k 모노, 사람 목소리 없음): dr_open(문 
 dr_wind_ice(찬바람 3초, 앞뒤 이음매 부드럽게), dr_storm(눈보라 4초), dr_sand(모래바람 2초), dr_wave(파도 3초), dr_cloud(맑은 바람 풍경 소리 2초), dr_peng(펭귄 꽥 0.4초, 귀여운 합성음), dr_peng_step(뒤뚱 발소리 1.5초), dr_slide(얼음·돌 위 미끄러짐 1.2초), dr_step_run(달리는 발소리 2초),
 dr_tick(똑딱 3초), dr_gong(자정 종 2.5초), dr_news(뉴스 시작 신호음 1초, 오리지널), dr_idea(번쩍 띵 0.6초), dr_truth(진실이 풀리는 맑은 울림 1.5초), dr_warm(따뜻한 반짝 1.5초), dr_whoosh, dr_oops(민망한 뿅), dr_bubble(욕조 거품 보글 2초), dr_sting(반전 띵).
 피크 0.4~0.65, 앞뒤 페이드, README 에 길이·용도·충격 시점 표.
+
+
+## 렌더 창 규칙 (장면 0~50, 창 하나에 2개)
+- 받기: `git clone --depth 1 --filter=blob:none --no-checkout -b claude/project-thread-jtjf2g <저장소 1>` 뒤 `git sparse-checkout set shorts23 engine_ext render_pack/22 render_pack/23` 그리고 `git checkout`. 이미 받은 창은 `git pull` 만.
+- 미리보기: `bash shorts23/remote_job.sh "<장면 장면>" pv` / 본 렌더: `bash shorts23/remote_job.sh "<장면 장면>" main` (백그라운드로 돌리고 끝날 때까지 지켜보기).
+- 로그: 미리보기 /tmp/pv23r/<장면>.log, 본 렌더 /tmp/main23/<장면>.log. 멈추면 같은 명령을 다시 돌리면 이어서 함 (RESUME=1).
+- 바꾸지 말 것: 해상도 720x1280, samples 8, quality final, CHUNK=12, 24fps, crf 10. 메모리 부족이면 장면을 하나씩만 돌리기. 코드와 저장소는 고치지 않고 커밋하지 않음.
+- 결과: /mnt/project-files/23편_모든_문이_뒤섞인_날/work/pv/<장면>/frames/*.png, 같은 폴더의 render/seg_XX.mp4. 다른 장면 파일은 건드리지 않음.
+- 끝나면 23편 영상 만들기 창에 장면 번호와 프레임 수만 알려 주기.

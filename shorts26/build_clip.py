@@ -290,8 +290,8 @@ STARE = {"rarm.swing": 88, "rarm.raise": -20, "larm.swing": 60, "larm.raise": -2
 LOWOFFER = {"rarm.swing": 48, "rarm.raise": -6, "head.nod": 4}
 CLAP = {"arms.swing": (66, 66), "arms.raise": (-30, -30)}
 CLAP2 = {"arms.swing": (62, 62), "arms.raise": (-12, -12)}
-WAVE_L = {"rarm.swing": 12, "rarm.raise": 138, "head.tilt": 6}
-WAVE_M = {"rarm.swing": 12, "rarm.raise": 116, "head.tilt": 6}
+WAVE_L = {"rarm.swing": 12, "rarm.raise": 120, "head.tilt": 6}
+WAVE_M = {"rarm.swing": 12, "rarm.raise": 98, "head.tilt": 6}
 SHRUG_S = {"arms.swing": (52, 52), "arms.raise": (4, 4), "head.tilt": 10}
 SNEAK = {"arms.swing": (60, 60), "arms.raise": (-20, -20), "torso.pitch": 16, "head.nod": -6}
 RUBEYE = {"arms.swing": (135, 135), "arms.raise": (-34, -34), "head.nod": 10}
@@ -483,8 +483,8 @@ BEATS = [
     # 26a 그때, 문이 벌컥 열렸다
     B(BELFRY, {"ch": [3.8, 5.0, 60], "ro": [1.2, 6.6, 60]}, look=BNIGHT, text="그때, 문이 벌컥 열렸다.",
       do=[fc("ch", "shock"), fc("ro", "scream"), turn("ch", 120, "w1"), turn("ro", 120, "w1"), pose("ro", GUARD, "w2", keep=True)],
-      props=[P("gp_door", -8.0, -3.0, 0, name="d0", yaw=0, hide="w2"), P("gp_door_slam", -8.0, -3.0, 0, name="d1", yaw=0, show="w2", delay="w2"), mk("dv", -6.0, -1.0, 0.0, 6.0, 8.0)],
-      shots=[sh(0, "prop:dv", 0.5, "chest", 25, el=4, fov=54, move="push", amount=0.06, **W)],
+      props=[P("gp_door", -8.0, -3.0, 0, name="d0", yaw=0, hide="w2"), P("gp_door_slam", -8.0, -3.0, 0, name="d1", yaw=0, show="w2", delay="w2"), mk("dv", -6.2, -1.6, 0.0, 6.0, 8.0)],
+      shots=[sh(0, "prop:dv", 0.46, "chest", -12, el=4, fov=54, move="push", amount=0.06, **W)],
       sfx=[["gp_heart", 0.0, 0.5], ["gp_slam", "w2", 0.7]]),
     # 26b 세 번째 발소리의 주인이었다
     B(BELFRY, {"te": [-1.0, -2.0, 0]}, look=BNIGHT, text="세 번째 발소리였다.",

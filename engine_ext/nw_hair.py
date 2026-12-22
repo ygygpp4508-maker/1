@@ -141,6 +141,17 @@ def _braid_head(H, rng):
                 y += (tie[1] - y) * _ss(t, 0.8, 1.0)
                 P.append(pt(d, 0.69 + o - (0.09 + o) * _ss(t, 0.8, 1.0), y))
             H.add(curve(P, 44, OFF + 0.006 + 0.01 * layer), rng.uniform(0.13, 0.165), 0.055, _outward, taper=0.3)
+    for row in range(2):                                         # 뒤통수 다발: 정수리에서 묶는 쪽으로 비스듬히 휘어 내려오는 굵은 결 (뒤에서 봐도 머릿결이 보이게)
+        n = 9
+        for k in range(n):
+            a = 92 + (276 - 92) * (k + 0.5 * row + 0.25) / n
+            j = rng.uniform(-0.03, 0.03)
+            pt = lambda d, r, y: (sx * math.sin(math.radians(d)) * r, y, -math.cos(math.radians(d)) * r)
+            q = 0.16 + 0.14 * _ss(a, 100, 270)                   # 묶는 쪽에서 멀수록 더 많이 쓸림
+            f = lambda s: a + (at - a) * q * s
+            y1 = -0.27 + 0.16 * row + j
+            P = [pt(a, 0.2, 0.66), pt(f(0.1), 0.5, 0.6), pt(f(0.3), 0.69, 0.36), pt(f(0.6), 0.73, 0.1 + 0.06 * row), pt(f(1.0), 0.72, y1)]
+            _lock(H, rng, P, r=0.115, n=7, width=(0.1, 0.13), off=OFF + 0.03 + 0.014 * row, tip=0.12)
     TW._part_cover(H, rng, 28, part_x=-sx * 0.12)
     TW._front_fill(H, rng, n=32, cut=0.29, width=0.13, side=sx * 0.25, length=0.7, spread=0.96)
     for s2 in (-1, 1):                                           # 관자놀이 옆머리: 볼 옆으로 부드럽게 흘러내림

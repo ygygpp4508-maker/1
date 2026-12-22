@@ -13,8 +13,8 @@ i = s.index("    # 1 ", s.index("BEATS = ["))
 j = s.index("    # 2 ", i)
 s = s[:i] + '''    B(PLAZA, {"eu": [0.0, 2.0, 0]}, look=DUSK,
       do=[hold("eu", "nw_hand_top", 0), pose("eu", READ2, 0.0, keep=True), fc("eu", "shock"), look("eu", 0, -12, 0.0)],
-      props=[tower("crack")],
-      shots=[sh(0, "eu", 0.40, "chest", -8, el=0, fov=52, **W)]),
+      props=[mk("pf", 0.75, 2.0, 0.0, 3.8, 5.6), tower("crack")],
+      shots=[sh(0, "prop:pf", 0.46, "chest", -8, el=0, fov=52, **W)]),
 ''' + s[j:]
 sys.argv = ["build_clip.py", sys.argv[1], sys.argv[2], "early_thumb"]
 exec(compile(s, os.path.join(HERE, "build_clip.py"), "exec"), {"__name__": "__main__", "__file__": os.path.join(HERE, "build_clip.py")})

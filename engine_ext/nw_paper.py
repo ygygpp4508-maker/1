@@ -345,6 +345,21 @@ def nw_hand_old(k):
     _sheet(k, L.W, L.H, "nw_hand_old", "nw_hand_old", th=0.06, s=HS, bend=_bow, nx=14, ny=12)
 
 
+def _land(k, fn, a=66.0):
+    """바닥에 툭 떨어진 신문: 뒤로 많이 기울여 눕힘 (카메라에서 제목이 읽힐 만큼만)."""
+    _pivot(k, "nw_land", (0.0, 0.6, 0.06), fn).rotation_euler[0] = math.radians(a)
+
+
+def nw_land_old(k):
+    """바닥에 떨어진 지난주 신문."""
+    _land(k, nw_hand_old)
+
+
+def nw_land_top(k):
+    """바닥에 떨어진 찢긴 신문 위쪽."""
+    _land(k, nw_hand_top)
+
+
 def nw_hand_half(k):
     """손에 든 아래쪽 절반 (2.1 x 1.35, 위가 찢김)."""
     _sheet(k, L.W, L.H, "nw_hand_full", "nw_hand_full", th=0.06, s=HS, hi=L.tear(), bend=_bow, ny=6)
@@ -682,7 +697,7 @@ def nw_blanket_sit_off(k):
 
 
 # ------------------------------------------------------------------ 목록
-NAMES = ("nw_page_top nw_page_change nw_page_bad nw_page_full nw_page_tear nw_page_corner nw_hand_top nw_hand_full nw_hand_old nw_hand_half nw_hand_flyer nw_hand_bundle "
+NAMES = ("nw_page_top nw_page_change nw_page_bad nw_page_full nw_page_tear nw_page_corner nw_hand_top nw_hand_full nw_hand_old nw_land_old nw_land_top nw_hand_half nw_hand_flyer nw_hand_bundle "
          "nw_umbrella nw_tray nw_camera nw_flyers nw_flyer nw_flyer_shot nw_copystream nw_stack nw_blanket nw_blanket_sit nw_blanket_off nw_blanket_sit_off").split()
 
 
@@ -707,10 +722,11 @@ SIZES = {
     "nw_hand_top": dict(size=(2.1, 0.2, 2.1), hand=True, grip=(0.0, -0.55, -1.2), hold_rot=_R),
     "nw_hand_full": dict(size=(2.1, 0.2, 3.36), hand=True, grip=(0.0, -1.2, -1.2), hold_rot=_R),
     "nw_hand_old": dict(size=(2.1, 0.2, 3.36), hand=True, grip=(0.0, -1.2, -1.2), hold_rot=_R),
+    "nw_land_old": dict(size=(2.1, 3.2, 1.5)), "nw_land_top": dict(size=(2.1, 2.1, 1.0)),
     "nw_hand_half": dict(size=(2.1, 0.2, 1.4), hand=True, grip=(0.0, -0.5, -1.2), hold_rot=_R),
     "nw_hand_flyer": dict(size=(1.5, 0.15, 2.0), hand=True, grip=(0.0, -0.55, -1.12), hold_rot=_R),
     "nw_hand_bundle": dict(size=(2.3, 1.8, 1.7), hand=True, grip=(0.0, -2.0, -0.75), hold_rot=_R),
-    "nw_umbrella": dict(size=(4.5, 4.5, 4.3), hand=True, grip=(0.0, -0.75, -1.1), hold_rot=_R),
+    "nw_umbrella": dict(size=(4.5, 4.5, 4.3), hand=True, grip=(0.0, -0.75, -1.1), hold_rot=(-90.0, 0.0, 42.0)),
     "nw_tray": dict(size=(2.9, 2.0, 0.65), hand=True, grip=(-0.8, -0.05, -1.9), hold_rot=_R),
     "nw_camera": dict(size=(1.2, 0.95, 0.95), hand=True, grip=(0.0, -0.35, -1.22), hold_rot=_R),
     "nw_flyers": dict(size=(20.0, 16.0, 14.0)), "nw_flyer": dict(size=(1.5, 0.15, 2.0)), "nw_flyer_shot": dict(size=(1.6, 11.0, 4.8)),

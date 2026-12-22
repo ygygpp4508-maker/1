@@ -553,7 +553,7 @@ BEATS = [
       shots=[sh(0, "prop:tv", 0.6, "chest", 0, el=-3, fov=58, move="pull", amount=0.03, **W)],
       sfx=[["nw_collapse", 0.0, 0.85], ["nw_silence", 2.0, 0.5]]),
     # 37 눈을 떠 보니, 시계탑 밑 지하 인쇄소였다
-    B(PRESSR, {"ed": [0.0, 5.0, 0]}, look=DARK,
+    B(PRESSR, {"ed": [0.0, 3.3, 0]}, look=DARK,
       do=[sitf("ed"), fc("ed", "sleep"), fc("ed", "worried", "w1"), look("ed", 24, -8, "w3"), look("ed", -24, -8, "w5"), fc("ed", "awe", "w5")],
       props=[P("nw_press_off", 0.0, -5.0, 0, name="pr")],
       shots=[sh(0, "ed", "medium", "chest", -8, el=4, fov=52, **W), sh("w3", "ed", "wide", "chest", 0, el=10, fov=58, move="pull", amount=0.12, **W)],

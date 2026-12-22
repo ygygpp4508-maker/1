@@ -91,7 +91,7 @@ def dr_color(part, p, n, spec):
         return C["cuff"] if y < -0.52 and "cuff" in C else M
     if part in LEGS:
         P_ = C["pants"]
-        if "ankle" in g and -0.76 < y < g["ankle"]:
+        if "ankle" in g and g["boot_y"] < y < g["ankle"]:
             return skin
         if y < g.get("boot_y", -0.72):
             S = C["shoe"]
@@ -359,10 +359,33 @@ def fall_mesh(spec):
     return dr_hair.back_fall(spec["seed"]) if spec["ng_hair"][0] == "wave_long" else None
 
 
+def bleed(path, parts, px=14):
+    """몸 텍스처의 칠한 조각 가장자리 색을 바깥으로 번지게 함 (다리 윗면 모서리 등에 바탕색이 가는 선으로 비치던 것 방지)."""
+    from PIL import Image, ImageDraw, ImageFilter
+    im = Image.open(path)
+    a = np.array(im)
+    m = Image.new("L", im.size, 0)
+    d = ImageDraw.Draw(m)
+    for p in parts.values():
+        if p.get("texture") == "body.png":
+            uv = np.array(p["uvs"]) * np.array(im.size)
+            for f in p["faces"]:
+                d.polygon([tuple(uv[i]) for i in f], fill=255)
+    ok = np.array(m.filter(ImageFilter.MinFilter(3))) > 0
+    for _ in range(px):
+        for ax, sh in ((0, 1), (0, -1), (1, 1), (1, -1)):
+            src, so = np.roll(a, sh, ax), np.roll(ok, sh, ax)
+            new = so & ~ok
+            a[new] = src[new]
+            ok = ok | new
+    Image.fromarray(a).save(path)
+
+
 def build(eng, name, spec):
     MC.build(eng, name, spec)
     out = os.path.join(eng, "assets", "avatars_classic", name)
     av = json.load(open(os.path.join(out, "avatar.json")))
+    bleed(os.path.join(out, "body.png"), av["parts"])
     hc = hexc(spec["ng_hair"][1])
     tex = os.path.join(out, "hair.png")
     ng_hair.strand_texture(tex, seed=spec["seed"], contrast=0.6 if hc.mean() < 120 else 0.25)

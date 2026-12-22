@@ -316,7 +316,7 @@ BEATS = [
     # 6 남극으로 뛰어든 순간, 등 뒤에서 문이 닫혔다
     B(ICE, {"jo": [0.6, -5.4, 0]}, look="dr_ice_day",
       do=[run("jo", 1.0, -2.2, 0.0), fc("jo", "grit"), fc("jo", "shock", "w6"), dict(who="jo", do="turn", yaw=180, at="w6+0.1")],
-      props=[door("white", "wide_home", 0.0, -7.0, None, "w5", name="a"), door("white", "shut_home", 0.0, -7.0, "w5", None, name="b"), peng("flap", -3.4, -4.0, 20)],
+      props=[door("white", "wide_home", 0.0, -7.0, None, "w5", name="a"), door("white", "shut_home", 0.0, -7.0, "w5", None, name="b"), peng("flap", -4.9, -3.6, 20)],
       shots=[sh(0, ["jo", "prop:peng"], "wide", "chest", 6, el=8, fov=62, move="push", amount=0.03, **W)],
       sfx=[["dr_step_run", 0.0, 0.45], ["dr_wind_ice", 0.2, 0.35], ["dr_shut", "w6", 0.65]]),
     # 7 얼른 다시 열자, 우리 집이 아니었다. 사막이었다

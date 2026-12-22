@@ -170,7 +170,7 @@ def _fish(k, col, belly, sc=1.0):
 
 
 def mu_fish_swim(k):
-    """물속 물고기 3마리가 맴돎 (48프레임 반복). 원점 = 물 바닥(z 0), 물 면 z 0.55 위로 등과 등지느러미가 보임. 반지름 약 2.6."""
+    """물속 물고기 3마리가 맴돎 (헤엄 48프레임, 한 바퀴 96프레임, 이음매 없이 반복). 원점 = 물 바닥(z 0), 물 면 z 0.55 위로 등과 등지느러미가 보임. 반지름 약 2.6."""
     for i, (R, a0, sc) in enumerate(((1.15, 20, 0.95), (1.85, 150, 1.05), (2.5, 265, 1.0))):
         def one(kk, i=i, R=R, sc=sc):
             p, t = _fish(kk, *FISH[i], sc=sc)
@@ -179,7 +179,7 @@ def mu_fish_swim(k):
             _cyc(p, "rotation_euler", lambda u: (0, 0, 9 + 7 * _sin(u, 4, i * 0.2)), 48, deg=True)
             _cyc(t, "rotation_euler", lambda u: (0, 0, 26 * _sin(u, 4, i * 0.2 - 0.2)), 48, deg=True)
         o = _pivot(k, "fish_orbit%d" % i, (0, 0, 0), one)
-        _keys(o, "rotation_euler", [(1, (0, 0, a0)), (49, (0, 0, a0 + 360))], "LINEAR", cyc=True, deg=True)
+        _keys(o, "rotation_euler", [(1, (0, 0, a0)), (97, (0, 0, a0 + 360))], "LINEAR", cyc=True, deg=True)
 
 
 def _splash(k, tag, seed, core, drops, H, Rr, r0, f1, sheet=0):
@@ -214,21 +214,21 @@ def mu_splash_big(k):
 
 
 def mu_fish_jump(k):
-    """물고기가 튀어 올랐다 떨어짐 (1->20프레임, 화면 왼쪽(+x)에서 오른쪽으로, 높이 약 3.4). 원점 = 물 바닥(z 0), 물 면 z 0.55."""
+    """물고기가 튀어 올랐다 떨어짐 (1->20프레임, 떨어진 뒤 물방울은 28까지, 화면 왼쪽(+x)에서 오른쪽으로, 높이 약 3.4). 원점 = 물 바닥(z 0), 물 면 z 0.55."""
     def one(kk):
         p, t = _fish(kk, *FISH[0], sc=1.25)
         L, R = [], []
         for f in range(1, 21):
             u = (f - 1) / 19.0
-            x, z = 1.7 - 3.4 * u, -0.75 + 4 * 3.9 * u * (1 - u)
-            an = math.degrees(math.atan2(4 * 3.9 * (1 - 2 * u), 3.4))                  # 나는 방향으로 머리를 둠
+            x, z = 1.7 - 3.4 * u, -1.25 + 4 * 4.35 * u * (1 - u)
+            an = math.degrees(math.atan2(4 * 4.35 * (1 - 2 * u), 3.4))                  # 나는 방향으로 머리를 둠
             L.append((f, (x, 0, z)))
             R.append((f, (an, 0, 90)))
         _keys(p, "location", L, "LINEAR")
         _keys(p, "rotation_euler", R, "LINEAR", deg=True)
         _cyc(t, "rotation_euler", lambda u: (0, 0, 30 * _sin(u)), 6, 1, deg=True)
     _pivot(k, "fishjump", (0, 0, 0), one)
-    for tag, x, s, f0 in (("in", 1.45, 11, 1), ("out", -1.45, 12, 14)):
+    for tag, x, s, f0 in (("in", 1.45, 11, 1), ("out", -1.4, 12, 15)):
         r = random.Random(s)
         for i in range(12):
             a = TAU * i / 12
@@ -682,7 +682,7 @@ def mu_coconut(k):
 def mu_bigleaf(k):
     """바닥 잠자리용 큰 잎 더미 (폭 6, 깊이 약 5.4, 눕는 면 z 약 0.4)."""
     k.sphere(1.0, (0, 0, 0.0), LEAF_DK, scale=(2.35, 2.0, 0.3), rough=0.8)
-    r = random.Random(6)
+    r = random.Random(7)
     n = 0
     for ring, (cnt, R, z, L, tilt) in enumerate(((11, 0.95, 0.2, 2.15, 5), (8, 0.35, 0.33, 2.0, 5), (5, 0.05, 0.45, 1.5, 3))):
         for i in range(cnt):

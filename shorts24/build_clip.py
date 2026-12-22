@@ -335,7 +335,7 @@ BEATS = [
     # 11 대신 강두는, 물고기를 한 마리도 못 잡았다
     B(BEACH, {"ka": [-0.8, -13.0, 0]}, look=DAY,
       do=[hold("ka", "mu_spear", 0), pose("ka", SPEAR_UP, 0.0, keep=True), pose("ka", SPEAR_DN, "w1", keep=True), pose("ka", SPEAR_UP, "w2", keep=True), pose("ka", SPEAR_DN, "w4", keep=True), fc("ka", "determined"), fc("ka", "grit", "w2"), fc("ka", "teary", "w5")],
-      props=[P("mu_fish_swim", 3.7, -11.6, -0.35, name="fish"), P("mu_splash", -0.8, -11.2, 0.55, name="s1", show="w1+0.1", hide="w3", delay="w1+0.1"), P("mu_splash", -1.4, -11.2, 0.55, name="s2", show="w4+0.1", delay="w4+0.1")],
+      props=[P("mu_fish_swim", 3.7, -11.6, -0.15, name="fish"), P("mu_splash", -0.8, -11.2, 0.55, name="s1", show="w1+0.1", hide="w3", delay="w1+0.1"), P("mu_splash", -1.4, -11.2, 0.55, name="s2", show="w4+0.1", delay="w4+0.1")],
       shots=[sh(0, "ka", 0.4, "chest", -6, el=6, fov=54, move="push", amount=0.04, **W)],
       sfx=[["mu_wave", 0.0, 0.3], ["mu_splash", "w1+0.1", 0.55], ["mu_splash", "w4+0.1", 0.55]]),
     # 12 서준: 물속 물고기는 떠 보여. 보이는 곳보다, 아래를 노려
@@ -490,8 +490,8 @@ BEATS = [
       sfx=[["mu_cricket", 0.0, 0.4]]),
     # 33a 뗏목을 깎아 글씨를 새기고,
     B(BEACH, {}, look=NIGHT, text="뗏목을 깎아 글씨를 새기고,",
-      props=[P("mu_carve1", 0.0, 0.0, 0.2, name="carve")],
-      shots=[sh(0, "prop:carve", 0.33, "chest", 0, el=2, fov=50, move="push", amount=0.01, world_az=True, drift=0.03)],
+      props=[P("mu_carve1", 0.0, 0.0, 0.2, name="carve"), mk("cv", 0.0, 0.3, -2.0, 9.4, 6.2)],
+      shots=[sh(0, "prop:cv", 0.33, "chest", 0, el=5, fov=50, move="push", amount=0.01, world_az=True, drift=0.03)],
       sfx=[["mu_carve", 0.0, 0.65]]),
     # 33b 산으로 숨었다. 녀석이 타야 하니까
     B(JUNGLE, {"se": [0.6, 3.0, 180]}, look="mu_jungle_night", text="산으로 숨었다. 녀석이 타야 하니까.",
@@ -555,8 +555,8 @@ BEATS = [
       sfx=[["mu_truth", "w2", 0.45]]),
     # 43 강두를 구해 주세요. 그 아래엔, 서준이를 구해 주세요
     B(DECK, {}, look="mu_deck_day",
-      props=[P("mu_carve2_b", 0.0, 0.0, 0.2, name="carve", delay="w4")],
-      shots=[sh(0, "prop:carve", 0.33, "chest", 0, el=2, fov=50, move="push", amount=0.01, world_az=True, drift=0.03)],
+      props=[P("mu_carve2_b", 0.0, 0.0, 0.2, name="carve", delay="w4"), mk("cv", 0.0, 0.3, -2.0, 9.4, 6.2)],
+      shots=[sh(0, "prop:cv", 0.33, "chest", 0, el=5, fov=50, move="push", amount=0.01, world_az=True, drift=0.03)],
       sfx=[["mu_carve", "w0", 0.35], ["mu_truth", "w4", 0.55]]),
     # 44a 37번 비긴 이유도, 그제야 알았다
     B(DECK, {"se": [2.4, 1.6, 30], "ka": [-2.4, 1.6, 330]}, look="mu_deck_day", text="서른일곱 번 비긴 이유도, 그제야 알았다.",

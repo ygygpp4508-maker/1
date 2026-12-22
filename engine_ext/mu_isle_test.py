@@ -38,8 +38,10 @@ def setup(col, gz):
     sc = bpy.context.scene
     sc.render.engine = "BLENDER_EEVEE"
     sc.eevee.taa_render_samples = int(os.environ.get("SAMP", "8"))
-    for a, v in (("use_shadows", True), ("shadow_ray_count", 2), ("shadow_step_count", 8), ("use_raytracing", os.environ.get("RT", "0") == "1")):
+    for a, v in (("use_shadows", True), ("shadow_ray_count", int(os.environ.get("SRAY", "2"))), ("shadow_step_count", int(os.environ.get("SSTEP", "8"))), ("use_raytracing", os.environ.get("RT", "0") == "1")):
         setattr(sc.eevee, a, v)
+    s_ = float(os.environ.get("SHR", "1"))                                                 # 그림자 해상도 배율 (점검용 빠른 렌더 0.25)
+    sc.render.use_simplify, sc.eevee.shadow_resolution_scale = False, s_
     sc.view_settings.view_transform = "Standard"
     w = bpy.data.worlds.new("w")
     sc.world = w
@@ -111,7 +113,7 @@ for it in argv[3:]:
         for f in (1, nf):
             cam.location = c0 + (c - c0) * 0.12 * (f - 1) / (nf - 1.0)
             cam.keyframe_insert("location", frame=f)
-        sc.render.use_motion_blur = True
+        sc.render.use_motion_blur = os.environ.get("MB", "1") == "1"
         sc.render.motion_blur_shutter = 0.5
         sc.frame_start, sc.frame_end = 1, nf
         od = os.path.join(outd, "move_%s" % name)

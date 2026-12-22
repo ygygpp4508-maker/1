@@ -10,11 +10,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 s = open(os.path.join(HERE, "build_clip.py"), encoding="utf8").read()
 i = s.index("    # 1 ", s.index("BEATS = ["))
-j = s.index("    # 2a ", i)
-s = s[:i] + '''    B(BEACH, {"se": [2.35, 2.0, 35], "ka": [-2.35, 2.0, 325]}, look=DAY,
-      do=[fc("se", "cold"), fc("ka", "smug")],
-      props=[LINE, mk("view", 0.0, 2.0, -3.6, 10.4, 12)],
-      shots=[sh(0, "prop:view", 1.0, "chest", 0, el=8, fov=46, **W)]),
+j = s.index("    # 2 ", i)
+s = s[:i] + '''    B(PLAZA, {"eu": [0.0, 2.0, 0]}, look=DUSK,
+      do=[hold("eu", "nw_hand_top", 0), pose("eu", READ2, 0.0, keep=True), fc("eu", "shock"), look("eu", 0, -12, 0.0)],
+      props=[tower("crack")],
+      shots=[sh(0, "eu", 0.40, "chest", -8, el=0, fov=52, **W)]),
 ''' + s[j:]
 sys.argv = ["build_clip.py", sys.argv[1], sys.argv[2], "early_thumb"]
 exec(compile(s, os.path.join(HERE, "build_clip.py"), "exec"), {"__name__": "__main__", "__file__": os.path.join(HERE, "build_clip.py")})

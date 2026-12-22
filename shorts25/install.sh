@@ -9,4 +9,4 @@ done
 cd $X
 for f in nw_*install*.py; do echo "- $f"; $PY $f $E 2>&1 | tail -1; done
 if [ "$1" != nocast ] && [ -f nw_cast.py ]; then $PY make_faces_nw.py $E 2>&1 | tail -1; $PY nw_cast.py $E 2>&1 | tail -2; fi
-cp "$W/25편 효과음/sfx/"*.wav $E/assets/sfx/
+cp "$W/25편 효과음·음악/sfx/"*.wav $E/assets/sfx/

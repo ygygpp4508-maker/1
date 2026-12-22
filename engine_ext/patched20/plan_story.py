@@ -526,7 +526,8 @@ def build_beat(plan, i):
             S.effect(t, "sfx", name=d.get("sfx", "boing"), gain=d.get("gain", 0.7))
             continue
         if verb in ("walk", "run", "scurry", "carry"):
-            gait = "walk" if verb == "walk" else verb
+            gait = d.get("gait") or ("walk" if verb == "walk" else verb)
+            a.rarm_lock = d.get("rarm")               # 손에 든 긴 물건이 바닥에 닿지 않게 오른팔 각도 고정 (22편)
             W.walk(a, t, d["to"][0], d["to"][1], scene=S, gait=gait, stop_at_end=d.get("stop", verb != "run"))
             walkers.append((t, a))
             if d.get("plow"):                        # sunk and moving: floor chunks and dust kick up along the path

@@ -408,7 +408,7 @@ BEATS = [
       sfx=[["cl_fire", "w1", 0.5], ["cl_boss_grow", "w3", 0.6]]),
     # 27 나는 대걸레 하나를 들고, 보스 앞으로 걸어갔다
     B(ST, {"wo": [0.0, 19.0, 180]}, look=NIGHT,
-      do=[hold("wo", "mop", 0), dict(walk("wo", 0.0, 6.0, 0.0), rarm=CARRY_MOP["rarm.swing"]), pose("wo", CARRY_MOP, 3.0, keep=True), fc("wo", "determined")],
+      do=[hold("wo", "mop", 0), dict(walk("wo", 0.0, 6.0, 0.0), gait="stroll", rarm=CARRY_MOP["rarm.swing"]), pose("wo", CARRY_MOP, 3.0, keep=True), fc("wo", "determined")],
       props=[tear(), boss()],
       shots=[sh(0, "wo", "wide", "chest", -20, el=-14, fov=80, follow=True, **W)],
       sfx=[["cl_boss_roar", "w3", 0.4]]),

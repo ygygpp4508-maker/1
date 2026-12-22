@@ -79,6 +79,10 @@ P = dict(
         walk=dict(step=5 * F, amp=30.0, lean=7.0, bob=0.035, bob_delay=0.0, pitch_bob=1.5,
                   arm=30.0, arm_fwd=0.0, arm_raise=4.0, arm_lag=1.0 * F, head_nod=-3.0, head_bob=3.0,
                   roll=-3.0, swing_raise=0.0, accel=3 * F, decel=5 * F, stop_extra=9.0),
+        # 22편: 천천히 묵직하게 걷기 (24fps 에서 한 걸음 7프레임)
+        stroll=dict(step=8.75 * F, amp=28.0, lean=4.0, bob=0.05, bob_delay=0.0, pitch_bob=1.2,
+                    arm=24.0, arm_fwd=0.0, arm_raise=4.0, arm_lag=1.5 * F, head_nod=-2.0, head_bob=2.0,
+                    roll=-2.5, swing_raise=0.0, accel=6 * F, decel=9 * F, stop_extra=4.0),
         carry=dict(step=5 * F, amp=25.0, lean=6.0, bob=0.035, bob_delay=0.0, pitch_bob=1.0,
                    arm=0.0, carry_swing=82.0, carry_raise=-6.0, load_bob=6.0, head_nod=-4.0, head_bob=2.5,
                    roll=-3.0, swing_raise=3.0, accel=3 * F, decel=5 * F, stop_extra=6.0),

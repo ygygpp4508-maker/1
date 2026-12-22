@@ -5,6 +5,7 @@
 set -e
 E=/home/user/eng/bounce; C=$E/clips/clean_skill
 RES=${RES:-"/mnt/project-files/22편_청소_스킬_헌터/render"}
+[ -n "$SKIPSEG" ] && SEGLIST=" "
 for i in ${SEGLIST:-$(seq 0 46)}; do
   d=$C/segs/$i; rm -rf $d; mkdir -p $d/frames
   m="$RES/seg_$(printf %02d $i).mp4"

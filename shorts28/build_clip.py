@@ -305,7 +305,8 @@ CARRY = {"arms.swing": (-35, -35), "arms.raise": (4, 4), "torso.pitch": 12, "hea
 HAT_ON = {"arms.swing": (150, 150), "arms.raise": (-22, -22), "head.nod": 4}
 GIVE_HAT = {"arms.swing": (104, 104), "arms.raise": (-12, -12), "head.nod": -6}
 TORCH_UP = {"rarm.swing": 106, "rarm.raise": 26, "larm.swing": 6, "head.nod": -4}
-HAT_TIP = {"rarm.swing": 128, "rarm.raise": 22, "larm.swing": 6, "head.nod": 6, "head.tilt": 6}
+HAT_TIP = {"rarm.swing": 86, "rarm.raise": 30, "larm.swing": 6, "head.nod": -4, "head.tilt": 5}
+CHEER_HAT = {"arms.swing": (14, 14), "arms.raise": (112, 112), "head.nod": -6}      # 챙 넓은 모자를 쓴 사람의 만세 (팔이 챙을 뚫지 않게 옆으로)
 BUCKET = {"arms.swing": (68, 68), "arms.raise": (-16, -16), "torso.pitch": -4, "head.nod": 2}
 KICK = {"rleg.swing": 70, "lleg.swing": -8, "torso.pitch": -10, "arms.swing": (30, -30), "arms.raise": (24, 24)}
 HOLD2 = {"arms.swing": (74, 74), "arms.raise": (-20, -20), "head.nod": 16, "torso.pitch": 4}
@@ -381,7 +382,7 @@ BEATS = [
     # 8a 나는 매일 무거운 물통을 대신 들고,
     B(DECK, {"ma": [1.5, 3.0, 0], "gr": [-2.7, 0.6, 0]}, look=SUN, text="나는 매일 무거운 물통을 대신 들고,",
       do=[hold("ma", "pk_bucket", 0), pose("ma", BUCKET, 0.0, keep=True), dict(who="ma", do="carry", to=[1.5, 7.0], at=0.0), walk("gr", -2.7, 4.6, 0.0), fc("ma", "grit"), fc("ma", "smile", "w3"), fc("gr", "smile")],
-      shots=[sh(0, ["ma", "gr"], 0.3, "chest", 0, el=6, fov=54, move="push", amount=0.05, **W)],
+      shots=[sh(0, ["ma", "gr"], 0.255, "chest", 0, el=6, fov=54, move="push", amount=0.05, **W)],
       sfx=[["pk_bucket", 0.2, 0.45], ["pk_step_stone", 0.0, 0.25]]),
     # 8b 내 빵을 나눠 드렸다
     B(GAL, {"ma": [2.4, 6.6, 35], "gr": [-2.4, 6.4, 325]}, look=GW, text="내 빵을 나눠 드렸다.",
@@ -395,8 +396,8 @@ BEATS = [
       sfx=[["pk_kitchen", 0.0, 0.3]]),
     # 10 마루: 혼자 뒤에 있으면, 외롭잖아요
     B(GAL, {"ma": [2.3, 6.6, 25], "gr": [-2.4, 6.4, 335]}, look=GW,
-      do=[sitf("ma"), sitf("gr"), hold("ma", "pk_bread", 0), pose("ma", {"rarm.swing": 58, "rarm.raise": -20}, 0.0, keep=True), fc("ma", "smile"), look("ma", -20, 0, 0.0), fc("gr", "awe")],
-      shots=[sh(0, "ma", 0.36, "chest", 8, el=2, fov=52, move="push", amount=0.08, **W)],
+      do=[sitf("ma"), sitf("gr"), hold("ma", "pk_bread", 0), pose("ma", {"rarm.swing": 74, "rarm.raise": -30}, 0.0, keep=True), fc("ma", "smile"), look("ma", -20, 0, 0.0), fc("gr", "awe")],
+      shots=[sh(0, "ma", 0.32, "chest", 8, el=2, fov=52, move="push", amount=0.08, **W)],
       sfx=[["pk_kitchen", 0.0, 0.3]]),
     # 11 할아버지는, 한참 동안 말이 없었다
     B(GAL, {"gr": [-2.3, 6.6, 345], "ma": [2.4, 6.6, 15]}, look=GW,
@@ -472,7 +473,7 @@ BEATS = [
       sfx=[["pk_chest", "w1-0.1", 0.6]]),
     # 21b 안엔, 쪽지 한 장뿐이었다
     B(VF, {}, look=VFL, text="안엔, 쪽지 한 장뿐이었다.",
-      props=[P("pk_note_big", 0.0, 5.0, 1.0, name="nt"), mk("cv", 0.0, 5.2, 0.9, 8.6, 6.4)],
+      props=[P("pk_note_big", 0.0, 5.0, 2.05, name="nt"), mk("cv", 0.0, 5.2, 0.9, 8.6, 6.4)],
       shots=[vshot(0, size=0.37, el=3)],
       sfx=[["pk_paper", 0.0, 0.5], ["pk_sting", "w2", 0.4]]),
     # 22 선장: 뒤를 봐? 감히, 날 놀려!
@@ -494,7 +495,7 @@ BEATS = [
       sfx=[["pk_trap", "w1-0.1", 0.65], ["pk_whoosh", "w1+0.3", 0.45]]),
     # 23c 모두, 바다로 쓸려 갔다
     B(ISLE, {"cp": [0.0, 6.0, 0, 2.3], "c0": [3.2, 4.4, 345, 2.4], "c1": [-3.2, 4.4, 15, 2.4]}, look="pk_isle_day", text="모두, 바다로 쓸려 갔다.",
-      do=fcs("dizzy", "c0", "c1") + fcs("rage", "cp") + [pose("cp", CHEER, "w1", keep=True)],
+      do=fcs("dizzy", "c0", "c1") + fcs("rage", "cp") + [pose("cp", CHEER_HAT, "w1", keep=True)],
       props=[P("pk_splash", x, y, 0.0, name="s%d" % k, delay=0.1 * k) for k, (x, y) in enumerate(((0.0, 7.6), (3.2, 5.9), (-3.2, 5.9)))],
       shots=[sh(0, ["cp", "c0", "c1"], 0.3, "chest", 0, el=8, fov=54, move="pull", amount=0.05, **W)],
       sfx=[["pk_slide", 0.0, 0.4], ["pk_splash", 0.05, 0.6], ["pk_splash", 0.3, 0.5], ["pk_comic", "w2", 0.3]]),
@@ -506,7 +507,7 @@ BEATS = [
       sfx=[["pk_step_stone", 0.0, 0.35], ["pk_paper", "w3-0.3", 0.5]]),
     # 25a 뒤를 봐.
     B(VF, {}, look=VFL, text="뒤를 봐.",
-      props=[P("pk_note_big", 0.0, 5.0, 1.0, name="nt"), mk("cv", 0.0, 5.2, 0.9, 8.6, 6.4)],
+      props=[P("pk_note_big", 0.0, 5.0, 2.05, name="nt"), mk("cv", 0.0, 5.2, 0.9, 8.6, 6.4)],
       shots=[vshot(0, size=0.40, el=3)],
       sfx=[["pk_heart", 0.0, 0.55]]),
     # 25b 나는, 천천히 뒤를 돌아봤다
@@ -579,9 +580,9 @@ BEATS = [
       do=[fc("gk", "calm_sad"), look("gk", 0, 14, "w1"), fc("gk", "teary", "w2")],
       shots=[sh(0, "gk", 0.44, "chest", -6, el=2, fov=50, move="push", amount=0.08, **W)]),
     # 33 그래서 해적왕은, 다리를 저는 요리사인 척, 맨 뒤에서 걸었다
-    B(DECK, {"gr": [0.0, -1.0, 0], "c0": [2.4, 6.0, 0], "c1": [-2.4, 6.6, 0], "cp": [0.0, 9.0, 0]}, look=SUN,
-      do=[walk("gr", 0.0, 3.4, 0.0), walk("c0", 2.4, 12.0, 0.0), walk("c1", -2.4, 12.6, 0.0), walk("cp", 0.0, 16.0, 0.0), fc("gr", "neutral"), fc("cp", "smug"), fc("gr", "calm_sad", "w5")] + fcs("neutral", "c0", "c1"),
-      shots=[sh(0, ["gr", "c0", "c1"], "wide", "chest", 0, el=10, fov=56, **W), sh("w4", "gr", "medium", "chest", 6, el=2, fov=52, move="push", amount=0.05, **W)],
+    B(DECK, {"gr": [0.0, -1.0, 0], "c0": [2.6, 3.2, 0], "c1": [-2.6, 3.8, 0], "cp": [0.0, 5.0, 0]}, look=SUN,
+      do=[walk("gr", 0.0, 2.4, 0.0), walk("c0", 2.6, 7.4, 0.0), walk("c1", -2.6, 8.0, 0.0), walk("cp", 0.0, 10.0, 0.0), fc("gr", "neutral"), fc("cp", "smug"), fc("gr", "calm_sad", "w5")] + fcs("neutral", "c0", "c1"),
+      shots=[sh(0, ["gr", "c0", "c1"], "wide", "chest", 0, el=15, fov=56, **W), sh("w4", "gr", "medium", "chest", 6, el=2, fov=52, move="push", amount=0.05, **W)],
       sfx=[["pk_sea", 0.0, 0.35], ["pk_run_wood", 0.0, 0.2]]),
     # 34 누가 돌아봐 주는지, 10년을 기다리면서
     B(DECK, {"gr": [0.0, 5.0, 0]}, look=LEG,
@@ -607,12 +608,12 @@ BEATS = [
       shots=[sh(0, "gk", 0.40, "chest", -8, el=0, fov=52, move="push", amount=0.05, **W), sh("w2", ["gk", "ma"], 0.3, "chest", 0, el=4, fov=52, move="push", amount=0.05, **W)],
       sfx=[["pk_warm", "w2", 0.45]]),
     # 38a 할아버지는 무릎을 꿇고,
-    B(VG, {"gc": [-1.9, 4.0, 315, KNEELZ], "ma": [2.1, 4.0, 45]}, look=VGL, text="할아버지는 무릎을 꿇고,",
+    B(VG, {"gc": [-2.2, 4.0, 315, KNEELZ], "ma": [2.4, 4.0, 45]}, look=VGL, text="할아버지는 무릎을 꿇고,",
       do=[hold("gc", "pk_hat", 0), pose("gc", LOWOFFER, 0.0, keep=True), fc("gc", "smile"), fc("ma", "shock"), look("ma", 0, 10, 0.0)],
       shots=[sh(0, ["gc", "ma"], 0.3, "high", 0, el=4, fov=50, move="push", amount=0.06, **W)],
       sfx=[["pk_step_stone", 0.0, 0.3]]),
     # 38b 내 머리에 모자를 씌워 줬다
-    B(VG, {"gc": [-1.9, 4.0, 315, KNEELZ], "ma": [2.1, 4.0, 45], "mk": [2.1, 4.0, 10]}, look=VGL, text="내 머리에 모자를 씌워 줬다.",
+    B(VG, {"gc": [-2.2, 4.0, 315, KNEELZ], "ma": [2.4, 4.0, 45], "mk": [2.1, 4.0, 10]}, look=VGL, text="내 머리에 모자를 씌워 줬다.",
       do=[dict(who="mk", do="hide", at=-1.0), dict(who="ma", do="hide", at="w2"), dict(who="mk", do="show", at="w2"), hold("gc", "pk_hat", 0, "w2"), pose("gc", LOWOFFER, 0.0, keep=True),
           pose("gc", GIVE_HAT, "w0+0.15", keep=True), fc("gc", "smile"), fc("ma", "shock"), look("ma", 0, 10, 0.0), fc("mk", "awe"), fc("mk", "teary", "w3")],
       shots=[sh(0, ["gc", "ma"], 0.3, "high", 0, el=4, fov=50, move="push", amount=0.05, **W), sh("w2", "mk", 0.42, "chest", 6, el=0, fov=52, move="push", amount=0.05, **W)],
@@ -630,7 +631,7 @@ BEATS = [
       sfx=[["pk_paper", 0.0, 0.5]]),
     # 41 할아버지: 돌아봐 줘서, 고맙다
     B(VG, {}, look=VGL,
-      props=[P("pk_note_back", 0.0, 5.0, 1.0, name="nt"), mk("cv", 0.0, 5.2, 0.9, 8.6, 6.4)],
+      props=[P("pk_note_back", 0.0, 5.0, 2.05, name="nt"), mk("cv", 0.0, 5.2, 0.9, 8.6, 6.4)],
       shots=[vshot(0, size=0.38, el=3)],
       sfx=[["pk_warm", 0.2, 0.4]]),
     # 42 나는 할아버지를 안고, 한참을 울었다
@@ -655,9 +656,9 @@ BEATS = [
       shots=[sh(0, "mk", "medium", "chest", 6, el=-4, fov=54, move="push", amount=0.08, **W)],
       sfx=[["pk_cheer_bell", 0.0, 0.4]]),
     # 46 하지만 내 배에선, 아무도 뒤처지지 않는다
-    B(DECK, {"mk": [2.3, 5.4, 0], "gr": [-2.3, 5.4, 0], "cp": [0.0, 1.2, 0], "c0": [4.0, 0.6, 0], "c1": [-4.0, 0.6, 0]}, look=MORN,
-      do=[fc("mk", "laugh"), fc("gr", "laugh"), fc("cp", "flustered"), hold("cp", "pk_bucket", 0), pose("cp", BUCKET, 0.0, keep=True), pose("mk", CHEER, "w3"), pose("c0", CHEER, "w4"), pose("c1", CHEER, "w4")] + fcs("cheer", "c0", "c1"),
-      shots=[sh(0, ["mk", "gr", "c0", "c1"], "wide", "chest", 0, el=13, fov=56, move="pull", amount=0.05, **W)],
+    B(DECK, {"mk": [2.3, 5.4, 0], "gr": [-2.3, 5.4, 0], "cp": [0.0, 2.2, 0], "c0": [4.3, 1.8, 0], "c1": [-4.3, 1.8, 0]}, look=MORN,
+      do=[fc("mk", "laugh"), fc("gr", "laugh"), fc("cp", "flustered"), hold("cp", "pk_bucket", 0), pose("cp", BUCKET, 0.0, keep=True), pose("mk", CHEER_HAT, "w3", keep=True), pose("c0", CHEER, "w4", keep=True), pose("c1", CHEER, "w4", keep=True)] + fcs("cheer", "c0", "c1"),
+      shots=[sh(0, ["mk", "gr", "c0", "c1"], 0.29, "chest", 0, el=10, fov=56, move="pull", amount=0.05, **W)],
       sfx=[["pk_sea", 0.0, 0.4], ["pk_cheer_bell", "w3", 0.45], ["pk_warm", "w4", 0.45]]),
 ]
 

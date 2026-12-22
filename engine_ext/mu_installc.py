@@ -32,7 +32,7 @@ try:
 except Exception as _e:
     print("mu_kitc:", _e)
 """)
-seats = {"front_l": (1.7, 1.5, 0.0, 1.0), "front_r": (-1.7, 1.5, 0.0, 1.0)}
+seats = {"front_l": (2.25, 1.5, 0.0, 1.0), "front_r": (-2.25, 1.5, 0.0, 1.0)}
 for j, y in enumerate((-3.4, -7.2)):
     for i, x in enumerate((-6.3, -2.1, 2.1, 6.3)):
         seats["r%d_%d" % (j, i)] = (x, y, 0.0, 1.0)

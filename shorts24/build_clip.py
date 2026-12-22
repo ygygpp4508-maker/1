@@ -569,14 +569,14 @@ BEATS = [
       shots=[sh(0, ["se", "ka"], 0.4, "chest", 0, el=2, fov=50, move="push", amount=0.06, **W)],
       sfx=[["mu_warm", 0.1, 0.5]]),
     # 45 강두: 야. 여기부터 내 자리다. 넘어와도 돼
-    B(CLASS, {"ka": [-1.7, 1.5, 0], "se": [1.7, 1.5, 0]}, look="mu_class_day",
-      do=[dict(who="ka", do="sit", on="front_r", at=-1.0), dict(who="se", do="sit", on="front_l", at=-1.0), pose("se", DESK, 0.0, keep=True), pose("ka", DESK, 0.0, keep=True), fc("ka", "cold"), look("ka", -25, 0, 0.0), fc("ka", "smug", "w4"), fc("se", "shock"), look("se", 25, 0, 0.0), fc("se", "smile", "w5")],
+    B(CLASS, {"ka": [-2.25, 1.5, 0], "se": [2.25, 1.5, 0]}, look="mu_class_day",
+      do=[dict(who="ka", do="sit", on="front_r", at=-2.0), dict(who="se", do="sit", on="front_l", at=-2.0), pose("se", DESK, 0.0, keep=True), pose("ka", DESK, 0.0, keep=True), fc("ka", "cold"), look("ka", -25, 0, 0.0), fc("ka", "smug", "w4"), fc("se", "shock"), look("se", 25, 0, 0.0), fc("se", "smile", "w5")],
       props=[P("mu_chalkline", 0.0, 3.2, 2.6, name="chalk")],
       shots=[sh(0, "ka", "medium", "chest", -8, el=4, fov=52, **W), sh("w4", ["se", "ka"], "wide", "chest", 0, el=12, fov=50, move="push", amount=0.05, **W)],
       sfx=[["mu_chalk", "w1", 0.5], ["mu_warm", "w4", 0.4]]),
     # 46 혼자면 3%. 둘이면, 계산할 필요도 없었다
-    B(CLASS, {"ka": [-1.7, 1.5, 0], "se": [1.7, 1.5, 0]}, look="mu_class_day",
-      do=[dict(who="ka", do="sit", on="front_r", at=-1.0), dict(who="se", do="sit", on="front_l", at=-1.0), pose("se", DESK, 0.0, keep=True), pose("ka", DESK, 0.0, keep=True), fc("ka", "neutral"), fc("se", "smile"), fc("se", "laugh", "w4"), fc("ka", "laugh", "w4"), look("se", 25, 0, "w3"), look("ka", -25, 0, "w3")],
+    B(CLASS, {"ka": [-2.25, 1.5, 0], "se": [2.25, 1.5, 0]}, look="mu_class_day",
+      do=[dict(who="ka", do="sit", on="front_r", at=-2.0), dict(who="se", do="sit", on="front_l", at=-2.0), pose("se", DESK, 0.0, keep=True), pose("ka", DESK, 0.0, keep=True), fc("ka", "neutral"), fc("se", "smile"), fc("se", "laugh", "w4"), fc("ka", "laugh", "w4"), look("se", 25, 0, "w3"), look("ka", -25, 0, "w3")],
       props=[P("mu_chalkline", 0.0, 3.2, 2.6, name="chalk")],
       shots=[sh(0, "se", "medium", "chest", 8, el=4, fov=52, **W), sh("w3", ["se", "ka"], "wide", "chest", 0, el=8, fov=50, move="pull", amount=0.05, **W)],
       sfx=[["mu_warm", "w3", 0.5]]),

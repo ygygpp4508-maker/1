@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""엔진 클립 만들기 (20편): "성적이 체력으로 보이는 학교, 꼴찌가 사실 불사신이었다".
+"""엔진 클립 만들기 (21편): "매일 아침 직업이 바뀌는 마을, 오늘 내 카드는 '왕'이었다".
 
 usage: python build_clip.py <engine_root> <voice_dir> [clip_name]
 writes <engine>/bounce/clips/<clip>/{plan.json, timings.json, captions.json, subs.json, audio/vo.wav, audio/music.wav}
@@ -11,6 +11,7 @@ writes <engine>/bounce/clips/<clip>/{plan.json, timings.json, captions.json, sub
 - 음악: 10편부터 장면마다 곡을 바꿈 (CC0 곡 7개, 줄 번호에서 1.5초 겹치며 넘어감)
 """
 import json
+import math
 import os
 import subprocess
 import sys
@@ -206,397 +207,396 @@ WRITE = {"rarm.swing": 48, "rarm.raise": -10, "larm.swing": 40, "larm.raise": -1
 LOOK_WIN = {"head.turn": 70, "head.nod": -4, "arms.swing": (40, 40), "arms.raise": (-8, -8)}
 READ_PAPER = {"rarm.swing": 70, "rarm.raise": -18, "head.nod": 20, "torso.pitch": 6}
 
-CAST_MAP = {"da": "hp_daon", "eu": "hp_eun", "so": "hp_sori", "te": "hp_teacher",
-            "k0": "hp_class0", "k1": "hp_class1", "k2": "hp_class2", "k3": "hp_class3", "k4": "hp_class4", "k5": "hp_class5"}
-CLASS, FIELD = "hp_classroom", "hp_field"
-HALL = CLASS                         # 코르소: 시험도 같은 교실에서 (강당 안 씀)
+CAST_MAP = {"ta": "jb_taeo", "tk": "jb_taeo_king", "ts": "jb_taeo_king_sit", "ki": "jb_king", "kr": "jb_king_robe", "mi": "jb_miru", "re": "jb_ren",
+            "sa": "jb_sage", "ba": "jb_baker", "t0": "jb_town0", "t1": "jb_town1", "t2": "jb_town2", "t3": "jb_town3",
+            "t4": "jb_town4", "t5": "jb_town5"}
+SQ, TW, TH = "jb_square", "jb_tower_in", "jb_throne"
 W = dict(world_az=True)
-BZ, BZS, BZK = 6.3, 4.35, 4.4        # 체력 막대 높이: 서 있음 / 의자에 앉음 / 바닥에 주저앉음
-SEAT = {"da": ("c2_2", 2.0, 4.4), "so": ("c1_2", -2.0, 4.4), "eu": ("c1_0", -2.0, -3.6), "k0": ("c0_1", -6.0, 0.4),
-        "k1": ("c3_1", 6.0, 0.4), "k2": ("c0_3", -6.0, 8.4), "k3": ("c3_3", 6.0, 8.4), "k4": ("c2_0", 2.0, -3.6),
-        "k5": ("c0_2", -6.0, 4.4)}
+CK, CA = 6.5, 7.4                     # 머리 위 카드 가운데 높이: 아이 / 어른
+CS = 0.6                              # 카드 크기 (폭 1.6 x 높이 2.2 의 0.6배)
+KIDS = ("ta", "tk", "ts", "mi", "re")
+CLOCK = mk("clockface", 0.0, -23.0, 24.0, 9.0, 9.0)
+GEARS = mk("gears", 0.0, -7.0, 13.0, 16.0, 14.0)
+GEAR_C = mk("gearC", 5.76, -7.0, 20.68, 7.2, 7.2)
+GEAR_B = mk("gearB", -5.67, -7.0, 6.02, 6.0, 6.0)
+MESH_AC = (3.6, -6.6, 17.8)
+MESH_AB = mk("meshAB", -3.78, -7.0, 8.35, 4.0, 4.0)
+
+CLIMB = {"arms.swing": (165, 150), "arms.raise": (10, 10), "head.nod": -20, "lleg.swing": 30, "rleg.swing": -10}
+PUSH_G = {"arms.swing": (92, 92), "arms.raise": (-6, -6), "torso.pitch": 20, "lleg.swing": 26, "rleg.swing": -20, "head.nod": -4}
+SCRATCH = {"rarm.swing": 150, "rarm.raise": -36, "head.tilt": 12, "larm.swing": 10}
+PLEAD = {"torso.pitch": 24, "head.nod": -12, "arms.swing": (70, 70), "arms.raise": (-20, -20)}
+CRADLE = {"arms.swing": (70, 70), "arms.raise": (-22, -22), "head.nod": 18, "torso.pitch": 6}
+SWEEP_HI = {"rarm.swing": 165, "rarm.raise": -10, "larm.swing": 150, "larm.raise": -10, "head.nod": -22, "torso.pitch": -6}
+SWEEP_HI2 = {"rarm.swing": 150, "rarm.raise": 14, "larm.swing": 135, "larm.raise": 14, "head.nod": -22, "torso.pitch": -4, "torso.twist": 14}
+SWEEP = {"arms.swing": (60, 60), "arms.raise": (-14, -14), "torso.pitch": 22, "head.nod": 16}
 
 
-def seated(*who):
-    """의자에 이미 앉아 있음 (장면 시작 전에 앉기를 끝냄)."""
+def card(kind, x, y, z, name=None, show=None, hide=None, **kw):
+    kw.setdefault("scale", CS)
+    return panel(kind, x, y + 0.1, z, name=name or kind, show=show, hide=hide, **kw)
+
+
+def cz(who):
+    return CK if who in KIDS else CA
+
+
+def cards(place, kinds, show=None):
+    """place 의 사람들 머리 위에 카드 (kinds: who -> card kind)."""
+    return [card(k, place[w][0], place[w][1], cz(w), name="c_" + w, show=show) for w, k in kinds.items()]
+
+
+def falls(place, kinds, at=0.0, step=0.35):
+    """카드가 위에서 살랑이며 내려와 머리 위에 멈춤 (2초): card_fall_<직업>."""
     out = []
-    for w in who:
-        out.append(dict(who=w, do="sit", on=SEAT[w][0], at=-1.5))
+    for n, (w, k) in enumerate(kinds.items()):
+        out.append(card("card_fall_" + k, place[w][0], place[w][1], cz(w), name="f_" + w, delay=at + n * step))
     return out
 
 
-def quiz(*who):
-    """쪽지 시험지 (코르소: 쪽지시험인데 쪽지가 없음): 앉은 아이 책상 위 작은 종이 (책상 크기 시험지의 0.5배)."""
-    return [P("exam_desk_paper", SEAT[w][1], SEAT[w][2] - 1.4 + 0.15, 2.6, name="quiz_%s" % w, scale=0.5) for w in who]
+def fall_sfx(at=0.0, n=1, step=0.35, gain=0.35):
+    s = []
+    for k in range(n):
+        s.append(["jb_card_fall", at + k * step if isinstance(at, (int, float)) else at, gain])
+    s.append(["jb_card_ding", (at + 1.75 + (n - 1) * step) if isinstance(at, (int, float)) else at, 0.4])
+    return s
 
 
-def splace(*who):
-    return {w: [SEAT[w][1], SEAT[w][2] - 1.4 + 0.2, 180] for w in who}
+def kids_in(set_, look, place, **kw):
+    return B(set_, place, look=look, **kw)
 
 
-def bar(kind, x, y, z, name=None, show=None, hide=None, **kw):
-    if kind.startswith("hp_bar") and "scale" not in kw:
-        kw["scale"] = 0.65                         # 폭 4.0 막대를 머리 폭에 맞춤 (옆 사람 막대와 안 겹치게)
-    return panel(kind, x, y, z, name=name or kind, show=show, hide=hide, **kw)
+# 광장 자리
+SQP = {"ta": [0.0, 0.0, 0], "re": [3.4, 1.6, 330], "mi": [-3.2, 1.4, 20], "ba": [-5.2, -2.6, 30], "t0": [5.4, -3.0, 330],
+       "t1": [-7.0, 0.6, 40], "t2": [7.0, 0.4, 320], "t3": [-2.8, -5.0, 10], "t4": [2.8, -5.4, 350], "kr": [0.4, -7.6, 0]}
 
 
+def sqp(*who, **over):
+    d = {w: list(SQP[w]) for w in who}
+    d.update({k: list(v) for k, v in over.items()})
+    return d
 
-HS = {"eu": ("c1_1", -2.0, 0.4), "da": ("c2_1", 2.0, 0.4), "so": ("c2_2", 2.0, 4.4), "k0": ("c0_1", -6.0, 0.4),
-      "k1": ("c1_2", -2.0, 4.4), "k3": ("c0_2", -6.0, 4.4), "k4": ("c3_2", 6.0, 4.4), "k2": ("c3_1", 6.0, 0.4), "k5": ("c1_3", -2.0, 8.4)}
-HKIDS = ["eu", "da", "so", "k0", "k1", "k3", "k4", "k2", "k5"]
-HKIDS_NO_DA = [k for k in HKIDS if k != "da"]
-SLUMPED = ["k0", "k1", "so", "k3"]
-DA_EU = (0.0, 0.7, 80.0)          # 은결 옆 통로에 선 다온 (은결을 봄)
-HDESK_PAPERS = [P("exam_desk_paper", x, y, 2.6, name="ppr%d_%d" % (c, r)) for c, x in enumerate((-6.0, -2.0, 2.0, 6.0))
-                for r, y in enumerate((-5.0, -1.0, 3.0, 7.0))]
-SIT_UP = {"torso.pitch": 2, "head.nod": -6, "arms.swing": (48, 48), "arms.raise": (-8, -8)}
-EU_UP = {"torso.pitch": 6, "head.nod": -14, "arms.swing": (60, 60), "arms.raise": (-8, -8)}   # 앉은 채 앞에 선 다온을 올려다봄
-SHOVE_SIT = {"rarm.swing": 80, "rarm.raise": 6, "head.nod": -12, "torso.pitch": -4}
-
-
-def hseated(*who):
-    return [dict(who=w, do="sit", on=HS[w][0], at=-1.5) for w in who]
-
-
-def hplace(*who):
-    return {w: [HS[w][1], HS[w][2] - 0.2, 180] for w in who}
 
 BEATS = [
-    # 0 이 학교에선, 성적이 머리 위에 체력으로 뜬다 (교실, 아이들 머리 위로 막대가 하나씩 뜸)
-    B(CLASS, {"da": [2.0, 9.0, 180], "so": [-4.0, 4.0, 30], "k0": [-6.0, 6.0, 40], "k1": [5.0, 6.0, 320], "k2": [-4.0, 1.5, 10]}, look="hp_class",
-      do=[walk("da", 1.6, 6.4, 0), fc("da", "smile"), fc("so", "smile"), fc("k0", "laugh"), fc("k1", "smile"), fc("k2", "neutral"),
-          dict(who="da", do="turn", yaw=0, at="w3")],
-      props=[bar("hp_bar_80", -6.0, 6.0, BZ, name="b0", show="w2"), bar("hp_bar_55", 5.0, 6.0, BZ, name="b1", show="w2+0.3"),
-             bar("hp_bar_80", -4.0, 1.5, BZ, name="b2", show="w3"), bar("hp_bar_30", -4.0, 4.0, BZ, name="b3", show="w3+0.3"),
-             bar("hp_bar_0", 1.6, 6.4, BZ, name="b4", show="w4")],
-      shots=[sh(0, ["so", "k0", "k1", "da"], "wide", "chest", 0, el=10, fov=66, move="push", amount=0.15, **W)],
-      sfx=[["hp_bell", 0.0, 0.35], ["ding", "w2", 0.3], ["ding", "w3", 0.3], ["ding", "w4", 0.35]]),
-    # 1 시험을 망치면 체력이 깎이고, 0이 되면 그 자리에서 쓰러진다 (k3 가 시험지를 보다 쓰러짐)
-    B(CLASS, {"k3": [4.0, 3.0, 0], "k4": [0.0, 1.5, 40], "k5": [8.6, 1.0, 320]}, look="hp_class",
-      do=[hold("k3", "test_paper", 0), pose("k3", READ_PAPER, 0.1, keep=True), fc("k3", "worried"), fc("k3", "shock", "w2"),
-          pose("k3", FLINCH, "w2"), fc("k3", "pain", "w4"), dict(who="k3", do="fall_back", at="w7"),
-          fc("k4", "worried"), fc("k4", "shock", "w7"), fc("k5", "fear", "w7")],
-      props=[bar("hp_bar_80", 4.0, 3.0, BZ, name="b80", hide="w2"), bar("dmg_50", 4.0, 3.2, BZ + 1.2, name="d1", show="w2", hide="w4"),
-             bar("hp_bar_10", 4.0, 3.0, BZ, name="b10", show="w2", hide="w4"), bar("dmg_10", 4.0, 3.2, BZ + 1.2, name="d2", show="w4", hide="w7"),
-             bar("hp_bar_0", 4.0, 3.0, BZ, name="b0", show="w4", hide="w7")],
-      shots=[sh(0, "k3", "medium", "chest", 10, el=4, fov=50), sh("w6", ["k3", "k4"], "wide", "high", 20, el=30, fov=62)],
-      sfx=[["hp_hit", "w2", 0.6], ["hp_drop", "w2+0.1", 0.45], ["hp_hit", "w4", 0.6], ["hp_zero", "w4+0.25", 0.55]]),
-    # 2 나는 다온. 체력 0. 전교 꼴찌다
-    B(CLASS, {"da": [0.0, 4.0, 0], "k0": [-4.0, 1.0, 30], "k1": [4.0, 1.0, 330]}, look="hp_class",
-      do=[fc("da", "smile"), pose("da", WAVE_SMALL, "w0+0.2"), fc("da", "laugh", "w3"), pose("da", HEAD_TAP, "w3"),
-          fc("k0", "smug"), fc("k1", "laugh")],
-      props=[bar("hp_bar_0", 0.0, 4.0, BZ, name="b0", show="w1"), bar("hp_bar_80", -4.0, 1.0, BZ, name="b1"), bar("hp_bar_55", 4.0, 1.0, BZ, name="b2")],
-      shots=[sh(0, "da", "close", "chest", 0, el=2, fov=44), sh("w3", ["da", "k0", "k1"], "medium", "chest", 0, el=6, fov=58)],
-      sfx=[["hp_zero", "w1+0.1", 0.4]]),
-    # 3 그런데 이상하다. 나는 한 번도 쓰러진 적이 없다
-    B(CLASS, {"da": [0.0, 4.0, 0]}, look="hp_class",
-      do=[fc("da", "neutral"), pose("da", SHRUG, "w1"), fc("da", "smile", "w3")],
-      props=[bar("hp_bar_0", 0.0, 4.0, BZ, name="b0")],
-      shots=[sh(0, "da", "medium", "chest", 20, el=4, fov=52, move="pull", amount=0.18)],
-      sfx=[["hp_sting", "w1", 0.35]]),
-    # 4 은결: 체력 0이 아직도 학교에 붙어 있네?
-    B(CLASS, {"eu": [0.0, -2.0, 0], "k0": [-4.0, -3.0, 20], "k1": [4.0, -3.0, 340], "da": [0.0, 5.0, 180]}, look="hp_class",
-      do=[fc("eu", "smug"), pose("eu", ARMS_X, 0.1, keep=True), fc("k0", "laugh"), pose("k0", LAUGH, "w2"), fc("k1", "smug"), fc("da", "neutral")],
-      props=[bar("hp_bar_9999", 0.0, -2.0, BZ + 0.3, name="b9"), bar("hp_bar_0", 0.0, 5.0, BZ, name="b0")],
-      shots=[sh(0, "eu", "medium", "chest", 30, el=-6, fov=50, move="push", amount=0.15), sh("w3", ["eu", "k0", "k1"], "medium", "chest", 30, el=4, fov=58)]),
-    # 5 전교 1등 은결. 체력 9999. 이 학교의 왕이다 (환호하는 아이들 사이의 은결)
-    B(CLASS, {"eu": [0.0, -2.0, 0], "k0": [-3.4, 0.6, 30], "k1": [3.4, 0.6, 330], "k2": [-5.4, -1.2, 40], "k3": [5.4, -1.4, 320]}, look="hp_class",
-      do=[fc("eu", "proud"), pose("eu", ARMS_X, 0.1, keep=True)] + [fc(k, "laugh") for k in ("k0", "k1", "k2", "k3")] +
-         [pose("k0", CHEER, "w4"), pose("k1", CHEER, "w4+0.2"), pose("k2", CHEER, "w5")],
-      props=[bar("hp_bar_9999", 0.0, -2.0, BZ + 0.3, name="b9", show="w3")],
-      fx=[spark("w3", 0.0, -2.0, BZ + 0.3, n=6, area=1.8)],
-      shots=[sh(0, "eu", "medium", "chest", 0, el=-14, fov=50, move="push", amount=0.15), sh("w4", ["eu", "k0", "k1"], "wide", "chest", 0, el=6, fov=62)],
-      sfx=[["ding", "w3", 0.4], ["hp_infinity", "w3+0.1", 0.25]]),
-    # 6 다들 내 체력 막대가, 고장 난 줄 알았다 (빈 막대를 가리키며 웃는 아이들)
-    B(CLASS, {"da": [0.0, 3.0, 0], "k0": [-3.0, 5.6, 150], "k1": [3.2, 5.4, 210]}, look="hp_class",
-      do=[fc("da", "smile"), pose("da", SHRUG, "w3"), fc("k0", "laugh"), pose("k0", POINT, "w1"), fc("k1", "laugh"), pose("k1", LAUGH, "w2")],
-      props=[bar("hp_bar_0", 0.0, 3.0, BZ, name="b0")],
-      shots=[sh(0, ["da", "k0", "k1"], "medium", "chest", 0, el=8, fov=58, **W), sh("w3", "da", "close", "chest", 0, el=2, fov=46)]),
-    # 7 선생님: 쪽지 시험 시작한다. 틀리면 아픈 거, 다들 알지?
-    B(CLASS, dict({"te": [-4.0, -8.6, 20]}, **splace("da", "so", "k0", "k1", "k2", "k3")), look="hp_class_noon",
-      do=seated("da", "so", "k0", "k1", "k2", "k3") + [fc("te", "cold"), pose("te", POINT, "w3"), fc("te", "smug", "w4"),
-          fc("da", "neutral"), fc("so", "worried"), fc("k0", "fear"), fc("k1", "worried")],
-      props=quiz("da", "so", "k0", "k1", "k2", "k3") + [P("chalk_quiz", 0.0, -11.7, 4.2, name="chalk")],
-      shots=[sh(0, "te", "medium", "chest", -30, el=6, fov=60), sh("w3", ["so", "da", "k0", "k1"], "wide", "high", 180, el=20, fov=64, **W)],
-      sfx=[["hp_chalk", 0.2, 0.4], ["hp_tick", "w3", 0.3]]),
-    # 8 문제를 틀릴 때마다, 빨간 숫자가 머리 위로 튀었다
-    B(CLASS, splace("da", "so", "k0", "k1", "k2", "k3", "k5"), look="hp_class_noon",
-      do=seated("da", "so", "k0", "k1", "k2", "k3", "k5") + [hold(k, "pencil", 0) for k in ("da", "so", "k0", "k1", "k2")] +
-         [pose(k, WRITE, 0.2, keep=True) for k in ("da", "so", "k2", "k5")] +
-         [pose("k0", FLINCH, "w1"), fc("k0", "pain", "w1"), pose("k1", FLINCH, "w3"), fc("k1", "pain", "w3"),
-          pose("k3", FLINCH, "w5"), fc("k3", "pain", "w5")],
-      props=quiz("da", "so", "k0", "k1", "k2", "k3", "k5") + [bar("dmg_20", -6.0, 0.4, BZS + 1.0, name="d0", show="w1", hide="w4"), bar("dmg_10", 6.0, 0.4, BZS + 1.0, name="d1", show="w3", hide="w6"),
-             bar("dmg_50", 6.0, 8.4, BZS + 1.0, name="d2", show="w5")],
-      shots=[sh(0, ["k0", "k1", "k3", "da"], "wide", "high", 200, el=30, fov=70, move="push", amount=0.1, **W)],
-      sfx=[["hp_hit", "w1", 0.5], ["hp_hit", "w3", 0.5], ["hp_hit", "w5", 0.55], ["hp_tick", 0.0, 0.2]]),
-    # 9 내 짝 소리는 한 문제를 틀리고, 책상에 엎드렸다
-    B(CLASS, splace("da", "so"), look="hp_class_noon",
-      do=seated("da", "so") + [hold("so", "pencil", 0), pose("so", WRITE, 0.1, keep=True), fc("so", "worried"), fc("so", "pain", "w5"),
-          pose("so", SLUMP, "w6", keep=True), fc("so", "teary", "w7"), fc("da", "neutral"), fc("da", "worried", "w6")],
-      props=quiz("da", "so") + [bar("hp_bar_30", -2.0, 4.4, BZS, name="b30", hide="w5"), bar("dmg_20", -2.0, 4.5, BZS + 1.1, name="d", show="w5"),
-             bar("hp_bar_10", -2.0, 4.4, BZS, name="b10", show="w5")],
-      shots=[sh(0, "so", "medium", "chest", 20, el=6, fov=50, move="push", amount=0.12)],
-      sfx=[["hp_hit", "w5", 0.55], ["hp_drop", "w5+0.1", 0.4]]),
-    # 10 소리: 다온아, 너는 안 아파?
-    B(CLASS, splace("da", "so"), look="hp_class_noon",
-      do=seated("da", "so") + [pose("so", SLUMP_TURN, -1.0, keep=True), fc("so", "teary")],
-      props=quiz("da", "so") + [bar("hp_bar_10", -2.0, 4.4, BZS, name="b10")],
-      shots=[sh(0, "so", "medium", "chest", 60, el=-4, fov=50, move="push", amount=0.1)]),
-    # 11 다온: 응. 하나도 안 아파
-    B(CLASS, splace("da", "so"), look="hp_class_noon",
-      do=seated("da", "so") + [hold("da", "pencil", 0), fc("da", "smile"), dict(who="da", do="look", turn=-30, at=0.1),
-          pose("so", SLUMP_TURN, -1.0, keep=True), fc("so", "teary")],
-      props=quiz("da", "so") + [bar("hp_bar_0", 2.0, 4.4, BZS, name="b0")],
-      shots=[sh(0, "da", "close", "chest", -20, el=2, fov=44)]),
-    # 12 나도 이유를 몰랐다. 그날, 그 일이 있기 전까지는 (창밖을 보는 다온)
-    B(CLASS, splace("da"), look="hp_class_noon",
-      do=seated("da") + [fc("da", "calm_sad"), pose("da", LOOK_WIN, 0.3, keep=True)],
-      props=quiz("da") + [bar("hp_bar_0", 2.0, 4.4, BZS, name="b0")],
-      shots=[sh(0, "da", "medium", "chest", -50, el=4, fov=50, move="pull", amount=0.2)],
-      sfx=[["hp_sting", "w4", 0.35]]),
-    # 13 그리고 기말고사 날, 일이 터졌다 (강당 시험장 전경)
-    B(HALL, hplace(*HKIDS), look="hp_class",
-      do=hseated(*HKIDS) + [fc(k, "worried") for k in HKIDS] + [fc("da", "neutral")],
-      props=HDESK_PAPERS + [P("chalk_final", 0.0, -11.7, 4.2, name="banner"), P("exam_clock", -8.4, -11.7, 9.0, name="clock")],
-      shots=[sh(0, "prop:room", 1.0, "high", 180, el=26, fov=72, move="push", amount=0.12, **W)],
-      frames=[dict(name="room", pos=[0.0, 0.0, 0.0], size=[20.0, 20.0, 7.0])],
-      sfx=[["hp_bell", 0.0, 0.4], ["hp_sting", "w3", 0.4]]),
-    # 14 역대 가장 어려운 시험이었다. 첫 문제부터, 막대들이 녹아내렸다
-    B(HALL, hplace(*HKIDS), look="hp_class",
-      do=hseated(*HKIDS) + [hold(k, "pencil", 0) for k in HKIDS] + [pose(k, WRITE, 0.2, keep=True) for k in HKIDS] +
-         [fc(k, "worried") for k in HKIDS] + [fc(k, "fear", "w6") for k in ("k0", "k1", "so", "k3")],
-      props=HDESK_PAPERS + [P("bar_melt", HS[k][1], HS[k][2], BZS, name="m%s" % k, show="w6", delay="w6+%.1f" % (0.2 * n))
-                            for n, k in enumerate(("k0", "k1", "so", "k3", "k4"))],
-      shots=[sh(0, ["k0", "k1", "so"], "medium", "chest", 160, el=14, fov=60, move="push", amount=0.1, **W),
-             sh("w6", ["k0", "k1", "so", "k3"], "wide", "high", 200, el=28, fov=66, **W)],
-      sfx=[["hp_pencil", 0.2, 0.4], ["hp_tick", 0.5, 0.25], ["hp_drop", "w6", 0.5]]),
-    # 15 선생님: 다들 침착해! 체력이 0이 되면, 낙제반으로 떨어진다!
-    B(HALL, dict({"te": [-3.8, -9.2, 10]}, **hplace(*HKIDS)), look="hp_class",
-      do=hseated(*HKIDS) + [fc("te", "scream"), pose("te", STOP, 0.1), fc("te", "grit", "w3")] + [fc(k, "fear") for k in HKIDS],
-      props=HDESK_PAPERS + [P("exam_clock", -8.4, -11.7, 9.0, name="clock")],
-      shots=[sh(0, "te", "medium", "chest", 40, el=6, fov=50), sh("w3", ["te", "k0", "eu"], "wide", "chest", 0, el=10, fov=66)],
-      sfx=[["hp_tick", 0.0, 0.25]]),
-    # 16 문제를 넘길 때마다, 아이들의 체력이 뭉텅뭉텅 사라졌다
-    B(HALL, hplace(*HKIDS), look="hp_class_dark",
-      do=hseated(*HKIDS) + [hold(k, "pencil", 0) for k in HKIDS] + [pose(k, WRITE, 0.1, keep=True) for k in HKIDS] +
-         [pose("k0", FLINCH, "w1"), fc("k0", "pain", "w1"), pose("k1", FLINCH, "w2"), fc("k1", "pain", "w2"),
-          pose("so", FLINCH, "w3"), fc("so", "pain", "w3"), pose("k3", FLINCH, "w4"), fc("k3", "pain", "w4")],
-      props=HDESK_PAPERS + [bar("dmg_50", HS[k][1], HS[k][2] + 0.2, BZS + 1.0, name="d%s" % k, show="w%d" % (n + 1), hide="w%d+0.9" % (n + 1))
-                            for n, k in enumerate(("k0", "k1", "so", "k3"))] +
-            [bar("hp_bar_10", HS[k][1], HS[k][2], BZS, name="b%s" % k, show="w%d" % (n + 1)) for n, k in enumerate(("k0", "k1", "so", "k3"))],
-      shots=[sh(0, ["k0", "k1", "so", "k3"], "wide", "high", 180, el=22, fov=68, move="push", amount=0.1, **W)],
-      sfx=[["hp_hit", "w1", 0.5], ["hp_hit", "w2", 0.5], ["hp_hit", "w3", 0.55], ["hp_hit", "w4", 0.55], ["hp_paper", 0.1, 0.4]]),
-    # 17 하나, 둘, 아이들이 책상 위로 쓰러졌다
-    B(HALL, hplace(*HKIDS), look="hp_class_dark",
-      do=hseated(*HKIDS) + [fc(k, "pain") for k in ("k0", "k1", "so", "k3")] +
-         [pose("k0", SLUMP, "w0", keep=True), fc("k0", "sleep", "w0+0.3"), pose("k1", SLUMP, "w1", keep=True), fc("k1", "sleep", "w1+0.3"),
-          pose("so", SLUMP, "w2+0.3", keep=True), fc("so", "teary", "w2+0.6"), pose("k3", SLUMP, "w3", keep=True), fc("k3", "sleep", "w3+0.3"),
-          fc("eu", "fear"), fc("da", "worried")],
-      props=HDESK_PAPERS,
-      shots=[sh(0, ["k0", "k1", "so", "k3"], "wide", "high", 200, el=30, fov=68, move="pull", amount=0.1, **W)],
-      sfx=[["hp_zero", "w0", 0.4], ["hp_zero", "w1", 0.4], ["hp_zero", "w3", 0.4]]),
-    # 18 은결: 내 체력이... 9999가 10이 됐어!
-    B(HALL, hplace(*HKIDS), look="hp_class_dark",
-      do=hseated(*HKIDS) + [pose(k, SLUMP, -1.0, keep=True) for k in SLUMPED] + [fc(k, "sleep") for k in SLUMPED] +
-         [hold("eu", "pencil", 0), fc("eu", "fear"), pose("eu", FLINCH, "w3"), fc("eu", "scream", "w3")],
-      props=HDESK_PAPERS + [bar("hp_bar_9999", HS["eu"][1], HS["eu"][2], BZS, name="b9", hide="w3"),
-             bar("dmg_9989", HS["eu"][1], HS["eu"][2] + 0.2, BZS + 1.1, name="d", show="w3"), bar("hp_bar_10", HS["eu"][1], HS["eu"][2], BZS, name="b10", show="w3")],
-      shots=[sh(0, "eu", "close", "chest", 0, el=4, fov=46), sh("w3", "eu", "medium", "chest", 20, el=10, fov=54)],
-      sfx=[["hp_hit", "w3", 0.6], ["hp_drop", "w3+0.1", 0.55]]),
-    # 19 전교 1등 은결마저, 마지막 문제 앞에서 무릎을 꿇었다
-    B(HALL, hplace(*HKIDS), look="hp_class_dark",
-      do=hseated(*HKIDS) + [pose(k, SLUMP, -1.0, keep=True) for k in SLUMPED] + [fc(k, "sleep") for k in SLUMPED] +
-         [fc("eu", "fear"), pose("eu", SLUMP, "w5", keep=True), fc("eu", "teary", "w5+0.3"), fc("da", "worried")],
-      props=HDESK_PAPERS + [bar("hp_bar_10", HS["eu"][1], HS["eu"][2], BZS, name="b10")],
-      shots=[sh(0, ["eu", "da"], "wide", "high", 180, el=24, fov=66, move="push", amount=0.12, **W)],
-      sfx=[["hp_zero", "w5", 0.35]]),
-    # 20 은결: 이거 틀리면 난 끝이야. 1등이 아니면, 난 아무것도 아니야
-    B(HALL, hplace("eu", "da"), look="hp_class_dark",
-      do=hseated("eu", "da") + [pose("eu", SLUMP_TURN, -1.0, keep=True), fc("eu", "teary"), fc("eu", "cry", "w4")],
-      props=HDESK_PAPERS + [bar("hp_bar_10", HS["eu"][1], HS["eu"][2], BZS, name="b10")],
-      shots=[sh(0, "eu", "medium", "chest", 60, el=-4, fov=50, move="push", amount=0.1)]),
-    # 21 그때, 나는 은결 옆으로 걸어갔다
-    B(HALL, hplace(*HKIDS), look="hp_class_dark",
-      do=hseated(*HKIDS) + [pose(k, SLUMP, -1.0, keep=True) for k in SLUMPED + ["eu"]] + [fc(k, "sleep") for k in SLUMPED] +
-         [fc("eu", "teary"), dict(who="da", do="stand", at=0.1), fc("da", "determined"), walk("da", DA_EU[0], DA_EU[1], 0.8)],
-      props=HDESK_PAPERS,
-      shots=[sh(0, ["da", "eu"], "medium", "high", 180, el=22, fov=60, **W)],
-      sfx=[]),
-    # 22 은결: 저리 가, 꼴찌! 넌 체력이 0이잖아!
-    B(HALL, dict({"da": [DA_EU[0], DA_EU[1], DA_EU[2]]}, **hplace("eu")), look="hp_class_dark",
-      do=hseated("eu") + [pose("eu", EU_UP, 0.0, keep=True), fc("eu", "scream"), pose("eu", SHOVE_SIT, "w1"), fc("da", "neutral")],
-      props=HDESK_PAPERS + [bar("hp_bar_0", DA_EU[0], DA_EU[1], BZ, name="b0"), bar("hp_bar_10", HS["eu"][1], HS["eu"][2], BZS, name="b10")],
-      shots=[sh(0, "eu", "close", "chest", 195, el=8, fov=46, **W)]),
-    # 23 다온: 응. 그래서 아는 게 있어
-    B(HALL, dict({"da": [DA_EU[0], DA_EU[1], DA_EU[2]]}, **hplace("eu")), look="hp_class_dark",
-      do=hseated("eu") + [pose("eu", EU_UP, 0.0, keep=True), fc("eu", "teary"), fc("da", "smile"), dict(who="da", do="nod", at="w0")],
-      props=HDESK_PAPERS + [bar("hp_bar_0", DA_EU[0], DA_EU[1], BZ, name="b0")],
-      shots=[sh(0, "da", "close", "chest", -35, el=2, fov=44, move="push", amount=0.15)]),
-    # 24 나는 마지막 문제를, 일부러 크게 틀렸다. 머리 위로 숫자가 떴다
-    B(HALL, dict({"da": [DA_EU[0], DA_EU[1], DA_EU[2]]}, **hplace("eu")), look="hp_class_dark",
-      do=hseated("eu") + [pose("eu", EU_UP, 0.0, keep=True), fc("eu", "worried"), fc("eu", "shock", "w8"),
-          hold("da", "test_paper_zero", 0), fc("da", "smug"), pose("da", HOLD_UP, "w3", keep=True), fc("da", "determined", "w7")],
-      props=HDESK_PAPERS + [bar("hp_bar_0", DA_EU[0], DA_EU[1], BZ, name="b0"), bar("dmg_9999", DA_EU[0], DA_EU[1] + 0.2, BZ + 1.2, name="d", show="w8")],
-      shots=[sh(0, ["da", "eu"], "medium", "high", 180, el=12, fov=58, **W), sh("w7", "da", "medium", "chest", 20, el=8, fov=58)],
-      sfx=[["hp_paper", "w3", 0.5], ["hp_hit", "w8", 0.6]]),
-    # 25 -9999. 그런데 내 막대는, 꿈쩍도 하지 않았다
-    B(HALL, {"da": [DA_EU[0], DA_EU[1], DA_EU[2]]}, look="hp_class_dark",
-      do=[hold("da", "test_paper_zero", 0), pose("da", HOLD_UP, 0.0, keep=True), fc("da", "determined")],
-      props=HDESK_PAPERS + [bar("hp_bar_0", DA_EU[0], DA_EU[1], BZ, name="b0"), bar("dmg_9999", DA_EU[0], DA_EU[1] + 0.2, BZ + 1.2, name="d", hide="w5"),
-             bar("dmg_zero", DA_EU[0], DA_EU[1] + 0.2, BZ + 1.2, name="z", show="w5")],
-      fx=[spark("w5", DA_EU[0], DA_EU[1], BZ, n=6, area=1.4)],
-      shots=[sh(0, "da", "medium", "chest", 20, el=8, fov=58, move="push", amount=0.1)],
-      sfx=[["hp_nodamage", "w5", 0.6]]),
-    # 26 은결: 어떻게... 왜 안 쓰러져?
-    B(HALL, dict({"da": [DA_EU[0], DA_EU[1], DA_EU[2]]}, **hplace("eu")), look="hp_class_dark",
-      do=hseated("eu") + [pose("eu", EU_UP, 0.0, keep=True), fc("eu", "awe")],
-      props=HDESK_PAPERS + [bar("hp_bar_0", DA_EU[0], DA_EU[1], BZ, name="b0")],
-      shots=[sh(0, "eu", "close", "chest", 195, el=8, fov=46, move="push", amount=0.12, **W)]),
-    # 27 다온: 이미 0인 걸, 어떻게 더 깎아?
-    B(HALL, dict({"da": [DA_EU[0], DA_EU[1], DA_EU[2]]}, **hplace("eu")), look="hp_class_dark",
-      do=hseated("eu") + [pose("eu", EU_UP, 0.0, keep=True), fc("eu", "awe"), fc("da", "smug"), pose("da", SHRUG, "w1")],
-      props=HDESK_PAPERS + [bar("hp_bar_0", DA_EU[0], DA_EU[1], BZ, name="b0")],
-      shots=[sh(0, "da", "close", "chest", -35, el=2, fov=44)]),
-    # 28 그 순간, 처음 체력이 0이 된 날이 떠올랐다 (회상: 해 질 녘 빈 교실)
-    B(CLASS, splace("da"), look="hp_class_eve",
-      do=seated("da") + [hold("da", "test_paper_zero", 0), pose("da", READ_PAPER, 0.1, keep=True), fc("da", "worried"), fc("da", "teary", "w4")],
-      props=[bar("hp_bar_10", 2.0, 4.4, BZS, name="b10", hide="w4"), bar("dmg_10", 2.0, 4.6, BZS + 1.1, name="d", show="w4"),
-             bar("hp_bar_0", 2.0, 4.4, BZS, name="b0", show="w4")],
-      shots=[sh(0, "da", "medium", "chest", 30, el=8, fov=52, move="push", amount=0.15)],
-      sfx=[["hp_hit", "w4", 0.45], ["hp_zero", "w4+0.25", 0.5]]),
-    # 29 그날 나는 울지 않고, 이렇게 생각했다. 점수는, 내가 아니라고
-    B(CLASS, splace("da"), look="hp_class_eve",
-      do=seated("da") + [hold("da", "test_paper_zero", 0, until="w4"), pose("da", READ_PAPER, 0.0, keep=True), fc("da", "teary"),
-          fc("da", "calm_sad", "w2"), pose("da", HAND_ON, "w4"), fc("da", "smile", "w5")],
-      props=[bar("hp_bar_0", 2.0, 4.4, BZS, name="b0"), P("exam_desk_paper_zero", 2.0, 3.0, 2.6, name="paper", show="w4")],
-      shots=[sh(0, "da", "close", "chest", 10, el=2, fov=44, move="push", amount=0.12)]),
-    # 30 그때부터 막대는, 나를 아프게 하지 못했다 (숫자가 튀어도 웃는 다온)
-    B(CLASS, splace("da", "so"), look="hp_class_noon",
-      do=seated("da", "so") + [hold("da", "pencil", 0), pose("da", WRITE, 0.1, keep=True), fc("da", "smile"), fc("so", "awe", "w2")],
-      props=quiz("da", "so") + [bar("hp_bar_0", 2.0, 4.4, BZS, name="b0"), bar("dmg_20", 2.0, 4.6, BZS + 1.1, name="d0", show="w0+0.2", hide="w1+0.3"),
-             bar("dmg_zero", 2.0, 4.6, BZS + 1.1, name="z0", show="w1+0.3", hide="w2+0.4"), bar("dmg_50", 2.0, 4.6, BZS + 1.1, name="d1", show="w2+0.4", hide="w3+0.4"),
-             bar("dmg_zero", 2.0, 4.6, BZS + 1.1, name="z1", show="w3+0.4")],
-      shots=[sh(0, ["da", "so"], "medium", "chest", -20, el=8, fov=54, move="push", amount=0.12)],
-      sfx=[["hp_nodamage", "w1+0.3", 0.45], ["hp_nodamage", "w3+0.4", 0.45]]),
-    # 31 그리고 알았다. 막대를 깎는 건, 틀린 답이 아니었다 (쓰러진 시험장을 둘러보는 다온)
-    B(HALL, dict({"da": [DA_EU[0], DA_EU[1], DA_EU[2]]}, **hplace(*HKIDS_NO_DA)), look="hp_class_dark",
-      do=hseated(*HKIDS_NO_DA) + [pose(k, SLUMP, -1.0, keep=True) for k in SLUMPED + ["eu"]] + [fc(k, "sleep") for k in SLUMPED] +
-         [fc("eu", "teary"), fc("da", "calm_sad"), dict(who="da", do="look", turn=40, at="w1"), dict(who="da", do="look", turn=-40, at="w3"), fc("da", "determined", "w4")],
-      props=HDESK_PAPERS,
-      shots=[sh(0, "prop:room", 1.0, "high", 180, el=30, fov=72, move="push", amount=0.1, **W)],
-      frames=[dict(name="room", pos=[0.0, 0.0, 0.0], size=[20.0, 20.0, 7.0])]),
-    # 32 점수를 무서워하는 마음이, 우리를 쓰러뜨리고 있었던 거다 (떨고 있는 아이들 얼굴)
-    B(HALL, hplace(*HKIDS_NO_DA), look="hp_class_dark",
-      do=hseated(*HKIDS_NO_DA) + [pose(k, FLINCH, -1.0, keep=True) for k in ("so", "k1")] + [pose(k, SLUMP, -1.0, keep=True) for k in ("k0", "k3", "eu")] +
-         [fc("so", "fear"), fc("k1", "fear"), fc("k0", "sleep"), fc("k3", "sleep"), fc("eu", "teary")],
-      props=HDESK_PAPERS + [bar("hp_bar_0", HS[k][1], HS[k][2], BZS - 0.6, name="z%s" % k) for k in ("so", "k1")],
-      shots=[sh(0, "so", "medium", "chest", 0, el=6, fov=52, move="push", amount=0.12)]),
-    # 33 다온: 다들 막대 보지 마! 그건 그냥 숫자야!
-    B(HALL, dict({"da": [DA_EU[0], DA_EU[1], DA_EU[2]]}, **hplace(*HKIDS_NO_DA)), look="hp_class_dark",
-      do=hseated(*HKIDS_NO_DA) + [pose(k, SLUMP, -1.0, keep=True) for k in SLUMPED + ["eu"]] + [fc(k, "sleep") for k in SLUMPED] +
-         [fc("da", "scream"), pose("da", SHOUT, 0.2), pose("da", CHEER, "w3")],
-      props=HDESK_PAPERS + [bar("hp_bar_0", DA_EU[0], DA_EU[1], BZ, name="b0")],
-      shots=[sh(0, "da", "close", "chest", 15, el=14, fov=46, move="push", amount=0.1), sh("w3", ["da", "k1", "so", "eu"], "wide", "high", 180, el=20, fov=70, **W)]),
-    # 34 소리가 먼저 고개를 들었다. 그리고 은결도
-    B(HALL, hplace("so", "eu", "k1", "k3"), look="hp_class",
-      do=hseated("so", "eu", "k1", "k3") + [pose(k, SLUMP, -1.0, keep=True) for k in ("so", "eu", "k1", "k3")] +
-         [pose("so", SIT_UP, "w1", keep=True), fc("so", "awe", "w1+0.3"), pose("eu", SIT_UP, "w4", keep=True), fc("eu", "awe", "w4+0.3")],
-      props=HDESK_PAPERS,
-      shots=[sh(0, "so", "medium", "chest", 20, el=8, fov=52), sh("w3", "eu", "medium", "chest", 0, el=6, fov=50)]),
-    # 35 은결: 그냥... 숫자일 뿐이라고?
-    B(HALL, hplace("eu"), look="hp_class",
-      do=hseated("eu") + [pose("eu", SIT_UP, -1.0, keep=True), fc("eu", "awe"), fc("eu", "smile", "w1")],
-      props=HDESK_PAPERS + [bar("hp_bar_10", HS["eu"][1], HS["eu"][2], BZS, name="b10")],
-      shots=[sh(0, "eu", "close", "chest", 10, el=4, fov=46, move="push", amount=0.12)]),
-    # 36 아이들이 하나둘 일어설 때마다, 머리 위 막대가 유리처럼 깨졌다
-    B(HALL, dict({"da": [DA_EU[0], DA_EU[1], DA_EU[2]]}, **hplace(*HKIDS_NO_DA)), look="hp_class",
-      do=hseated(*HKIDS_NO_DA) + [pose(k, SLUMP, -1.0, keep=True) for k in ("k0", "k1", "k3", "k4")] + [pose(k, SIT_UP, -1.0, keep=True) for k in ("so", "eu")] +
-         [pose("k0", SIT_UP, "w0", keep=True), pose("k1", SIT_UP, "w1", keep=True), pose("k3", SIT_UP, "w1+0.4", keep=True), pose("k4", SIT_UP, "w2", keep=True)] +
-         [fc(k, "determined", "w2") for k in ("k0", "k1", "k3", "k4", "so", "eu")] + [fc("da", "smile")],
-      props=HDESK_PAPERS + [bar("hp_bar_shatter", HS[k][1], HS[k][2], BZS, name="s%s" % k, show=sw, delay=sw) for k, sw in
-             zip(("k0", "k1", "so", "k3", "eu"), ("w3", "w3+0.3", "w4", "w4+0.3", "w5"))],
-      shots=[sh(0, ["k0", "k1", "so", "k3", "eu"], "wide", "chest", 180, el=14, fov=70, **W)],
-      sfx=[["hp_glass", "w3", 0.5], ["hp_glass", "w4", 0.5], ["hp_glass", "w5", 0.55]]),
-    # 37 선생님: 이럴 수가... 막대가 전부 깨지다니
-    B(HALL, dict({"te": [-3.8, -9.2, 10]}, **hplace(*HKIDS_NO_DA)), look="hp_class_bright",
-      do=hseated(*HKIDS_NO_DA) + [pose(k, SIT_UP, -1.0, keep=True) for k in HKIDS_NO_DA] + [fc("te", "awe"), pose("te", LOOK_UP, 0.3)],
-      props=HDESK_PAPERS + [P("bar_shard_fade", 0.0, -2.0, 6.0, name="shards", delay=0.0)],
-      shots=[sh(0, "te", "medium", "chest", 0, el=-4, fov=50, move="push", amount=0.12)],
-      sfx=[["hp_sting", 0.2, 0.3]]),
-    # 38 시험장을 누르던 무거운 공기가, 거짓말처럼 걷혔다 (햇살이 쏟아지는 강당)
-    B(HALL, dict({"da": [DA_EU[0], DA_EU[1], DA_EU[2]]}, **hplace(*HKIDS_NO_DA)), look="hp_class_bright",
-      do=hseated(*HKIDS_NO_DA) + [pose(k, SIT_UP, -1.0, keep=True) for k in HKIDS_NO_DA] + [fc(k, "smile") for k in HKIDS_NO_DA] +
-         [fc("da", "laugh"), pose("k1", CHEER, "w3")],
-      props=HDESK_PAPERS,
-      fx=[spark("w2", 0.0, 0.0, 9.0, n=8, area=8.0)],
-      shots=[sh(0, "prop:room", 1.0, "high", 180, el=22, fov=72, move="pull", amount=0.12, **W)],
-      frames=[dict(name="room", pos=[0.0, 0.0, 0.0], size=[20.0, 20.0, 7.0])],
-      sfx=[["hp_infinity", "w2", 0.2]]),
-    # 39 은결은 떨리는 손으로, 마지막 문제를 다시 풀었다
-    B(HALL, hplace("eu"), look="hp_class_bright",
-      do=hseated("eu") + [hold("eu", "pencil", 0), pose("eu", WRITE, 0.2, keep=True), fc("eu", "determined")],
-      props=HDESK_PAPERS,
-      shots=[sh(0, "eu", "medium", "high", 30, el=24, fov=50, move="push", amount=0.15)],
-      sfx=[["hp_pencil", 0.5, 0.45], ["hp_pencil", "w3", 0.45]]),
-    # 40 은결: 틀려도... 괜찮은 거지?
-    B(HALL, dict({"da": [DA_EU[0], DA_EU[1], DA_EU[2]]}, **hplace("eu")), look="hp_class_bright",
-      do=hseated("eu") + [pose("eu", EU_UP, 0.0, keep=True), fc("eu", "smile"), fc("da", "smile"), dict(who="da", do="nod", at="w1")],
-      props=HDESK_PAPERS,
-      shots=[sh(0, "eu", "close", "chest", 195, el=6, fov=46, **W), sh("w1", ["eu", "da"], "medium", "chest", 180, el=8, fov=54, **W)]),
-    # 41 그날 은결은 처음으로, 웃으면서 시험을 끝냈다
-    B(HALL, dict({"da": [DA_EU[0], DA_EU[1], DA_EU[2]]}, **hplace(*HKIDS_NO_DA)), look="hp_class_bright",
-      do=hseated(*HKIDS_NO_DA) + [pose(k, SIT_UP, -1.0, keep=True) for k in HKIDS_NO_DA] + [fc(k, "smile") for k in HKIDS_NO_DA] +
-         [fc("eu", "laugh", "w2"), pose("eu", LAUGH, "w3"), fc("da", "laugh")],
-      props=HDESK_PAPERS,
-      shots=[sh(0, ["eu", "da"], "medium", "chest", 180, el=8, fov=56, move="pull", amount=0.2, **W)],
-      sfx=[["hp_bell", "w4", 0.3]]),
-    # 42 그날 이후, 우리 학교에서 머리 위 숫자가 사라졌다 (노을 운동장)
-    B(FIELD, {"da": [-2.0, 4.0, 0], "so": [2.0, 4.0, 0], "k0": [-8.0, -4.0, 30], "k1": [-5.0, -6.0, 300], "k2": [6.0, -3.0, 210], "k3": [9.0, -5.0, 150]},
-      look="hp_field",
-      do=[fc("da", "laugh"), fc("so", "laugh"), walk("da", -2.0, 8.0, 0.2), walk("so", 2.0, 8.0, 0.3)] + [fc(k, "laugh") for k in ("k0", "k1", "k2", "k3")] +
-         [pose("k0", CHEER, "w2"), pose("k2", WAVE_SMALL, "w3")],
-      shots=[sh(0, ["da", "so"], "wide", "chest", 0, el=6, fov=64, follow=True, **W)],
-      sfx=[["hp_bell", 0.3, 0.25]]),
-    # 43 은결: 야, 다온. 다음 시험... 같이 공부할래?
-    B(FIELD, {"eu": [1.2, 4.0, 270], "da": [-1.4, 4.0, 90]}, look="hp_field",
-      do=[fc("eu", "smile"), hold("eu", "test_paper", 0), pose("eu", OFFER, "w2"), fc("da", "awe"), fc("da", "laugh", "w4")],
-      shots=[sh(0, "eu", "close", "chest", 0, el=2, fov=46), sh("w3", ["eu", "da"], "medium", "chest", 0, el=4, fov=54, **W)]),
-    # 44 그런데 딱 한 사람, 내 머리 위에만 숫자가 다시 떴다
-    B(FIELD, {"da": [-1.4, 4.0, 0], "eu": [1.2, 4.0, 300]}, look="hp_field",
-      do=[fc("da", "smile"), dict(who="da", do="look", nod=-24, at="w6"), fc("da", "shock", "w9"), fc("eu", "shock", "w9")],
-      props=[bar("hp_bar_inf", -1.4, 4.0, BZ, name="inf", show="w9")],
-      fx=[spark("w9", -1.4, 4.0, BZ, n=7, area=1.8)],
-      shots=[sh(0, "da", "medium", "chest", 0, el=4, fov=52, move="push", amount=0.12), sh("w8", "da", "medium", "chest", 0, el=-8, fov=56)],
-      sfx=[["hp_sting", "w6", 0.35], ["hp_infinity", "w9", 0.6]]),
-    # 45 소리: 다온아, 네 체력... 무한대야?!
-    B(FIELD, {"so": [2.6, 6.0, 230], "da": [-1.4, 4.0, 0]}, look="hp_field",
-      do=[fc("so", "shock"), pose("so", POINT, 0.2), fc("so", "awe", "w2")],
-      props=[bar("hp_bar_inf", -1.4, 4.0, BZ, name="inf")],
-      shots=[sh(0, "so", "close", "chest", 0, el=4, fov=46)]),
-    # 46 꼴찌의 체력은 0이 아니었다. 처음부터, 끝이 없었던 거다
-    B(FIELD, {"da": [-1.4, 4.0, 0], "so": [2.6, 6.0, 230], "eu": [1.6, 2.0, 300]}, look="hp_field",
-      do=[fc("da", "laugh"), pose("da", CHEER, "w4"), fc("so", "laugh"), fc("eu", "smile")],
-      props=[bar("hp_bar_inf", -1.4, 4.0, BZ, name="inf")],
-      fx=[spark("w4", -1.4, 4.0, BZ + 0.5, n=8, area=2.4)],
-      shots=[sh(0, "da", "medium", "chest", -30, el=-6, fov=52, move="push", amount=0.15), sh("w4", ["da", "so", "eu"], "wide", "chest", 0, el=4, fov=62, **W)],
-      sfx=[["hp_infinity", "w4", 0.35]]),
-    # 47 그러니 숫자에 쓰러지지 마. 너는 점수보다, 훨씬 크니까 (카메라를 보고 웃는 다온, 노을 운동장)
-    B(FIELD, {"da": [0.0, 4.0, 0], "so": [3.0, 3.0, 330], "eu": [-3.0, 3.0, 30]}, look="hp_field",
-      do=[fc("da", "smile"), pose("da", WAVE_SMALL, "w3"), fc("so", "smile"), fc("eu", "smile")],
-      props=[bar("hp_bar_inf", 0.0, 4.0, BZ, name="inf")],
-      shots=[sh(0, "da", "close", "chest", 0, el=2, fov=44), sh("w3", ["da", "so", "eu"], "wide", "chest", 0, el=-4, fov=66, move="pull", amount=0.2, **W)]),
+    # 0 우리 마을에선, 매일 아침 직업이 바뀐다 (시계탑 광장 아침, 태오가 걸어 들어옴)
+    B(SQ, dict(sqp("t0", "t1", "t2", "t3", "ba"), ta=[2.0, 9.0, 180]), look="jb_morning",
+      do=[walk("ta", 0.0, 2.0, 0), dict(who="ta", do="turn", yaw=0, at="w3"), fc("ta", "smile"), fc("t0", "smile"), fc("t1", "neutral"),
+          fc("t2", "smile"), fc("t3", "neutral"), fc("ba", "smile")],
+      shots=[sh(0, ["t0", "t1", "t2", "ta"], "wide", "high", 0, el=14, fov=70, move="push", amount=0.12, **W)],
+      sfx=[["jb_tick", 0.0, 0.18]]),
+    # 1 아침 종이 울리면, 머리 위로 오늘의 직업 카드가 떨어진다
+    B(SQ, sqp("t0", "t1", "t2", "t3", "t4", "ba"), look="jb_morning",
+      do=[pose(w, LOOK_UP, "w1") for w in ("t0", "t1", "t2", "t3", "t4", "ba")] + [fc(w, "awe", "w2") for w in ("t0", "t1", "t2", "ba")],
+      props=falls(SQP, {"t0": "knight", "t1": "shepherd", "t2": "smith", "ba": "knight"}, at=1.4, step=0.3),
+      shots=[sh(0, CLOCK, "medium", "chest", 0, el=-18, fov=50), sh("w3", ["t0", "t2"], "medium", "chest", -10, el=4, fov=60, **W)],
+      sfx=[["jb_bell", 0.0, 0.5]] + fall_sfx(1.4, 4, 0.3)),
+    # 2 어제의 빵집 주인이 오늘은 기사가 되고, 어제의 기사는 양치기가 된다
+    B(SQ, dict(sqp("ba"), t1=[3.0, 1.0, 340]), look="jb_morning",
+      do=[fc("ba", "shock"), pose("ba", SHRUG, "w2"), fc("ba", "smile", "w4"), fc("t1", "worried"), pose("t1", SCRATCH, "w4")],
+      props=cards(dict(ba=SQP["ba"], t1=[3.0, 1.0]), {"ba": "card_knight", "t1": "card_shepherd"}) + [P("sheep", 5.0, 2.4, 0.0, yaw=320)],
+      shots=[sh(0, "ba", "medium", "chest", -30, el=4, fov=54), sh("w3", ["t1"], "medium", "chest", -10, el=6, fov=62)],
+      sfx=[["jb_sheep_bell", "w4", 0.4]]),
+    # 3 나는 태오. 지금까지 뽑은 직업이, 365개다
+    B(SQ, sqp("ta"), look="jb_morning",
+      do=[fc("ta", "smile"), pose("ta", WAVE_SMALL, "w0+0.2"), fc("ta", "proud", "w3"), pose("ta", SHRUG, "w3")],
+      props=[panel("text_365", 2.2, 0.4, 5.6, name="n365", show="w4", scale=0.8)],
+      shots=[sh(0, "ta", "close", "chest", 0, el=2, fov=44), sh("w3", "ta", "medium", "chest", -15, el=4, fov=54, move="pull", amount=0.15)],
+      sfx=[["ding", "w4", 0.4]]),
+    # 4 렌: 어제는 양치기, 그제는 빵집. 넌 잘하는 게 하나도 없잖아
+    B(SQ, {"re": [1.6, -1.0, 340], "ta": [-1.8, 2.4, 160], "t3": [4.4, -2.6, 330]}, look="jb_morning",
+      do=[fc("re", "smug"), pose("re", ARMS_X, 0.1, keep=True), fc("re", "laugh", "w4"), pose("re", POINT, "w4"), fc("t3", "laugh"),
+          fc("ta", "neutral")],
+      shots=[sh(0, "re", "medium", "chest", 20, el=-4, fov=52, move="push", amount=0.12), sh("w4", ["re", "ta"], "medium", "chest", 40, el=4, fov=58)]),
+    # 5 맞는 말이었다. 같은 직업이 두 번 나온 적이 없으니까
+    B(SQ, sqp("ta"), look="jb_morning",
+      do=[fc("ta", "calm_sad"), pose("ta", SHRUG, "w1"), fc("ta", "smile", "w3")],
+      shots=[sh(0, "ta", "medium", "chest", 25, el=4, fov=52, move="pull", amount=0.15)]),
+    # 6 그런데 그날 아침, 내 카드에 적힌 글자는
+    B(SQ, sqp("ta", "re", "mi"), look="jb_morning",
+      do=[pose("ta", LOOK_UP, "w1"), fc("ta", "awe", "w1"), fc("re", "neutral"), fc("mi", "worried"), pose("mi", LOOK_UP, "w2")],
+      props=falls(SQP, {"ta": "king"}, at=0.6),
+      shots=[sh(0, "ta", "medium", "low", 0, el=-20, fov=56, move="push", amount=0.12)],
+      sfx=[["jb_card_fall", 0.6, 0.4], ["jb_tick", 0.2, 0.2]]),
+    # 7 왕이었다
+    B(SQ, sqp("ta"), look="jb_morning",
+      do=[fc("ta", "shock"), pose("ta", SCARED, 0.1)],
+      props=[card("card_king", 0.0, 0.0, CK, name="ck")],
+      fx=[spark(0.1, 0.0, 0.0, CK, n=8, area=1.6)],
+      shots=[sh(0, "ta", "close", "chest", 0, el=-8, fov=46)],
+      sfx=[["jb_card_king", 0.0, 0.55]]),
+    # 8 마을 사람: 왕이라고?! 저 꼬마가?
+    B(SQ, dict(sqp("ta", "re", "mi", "ba", "t0", "t1", "t2")), look="jb_morning",
+      do=[fc(w, "shock") for w in ("re", "mi", "ba", "t0", "t1", "t2")] + [pose("t0", POINT, "w1"), pose("ba", SCARED, "w0"),
+          pose("re", SCRATCH, "w2"), fc("ta", "worried")],
+      props=[card("card_king", 0.0, 0.0, CK, name="ck")],
+      shots=[sh(0, ["ta", "re", "mi", "ba", "t0"], "wide", "chest", 0, el=8, fov=68, move="push", amount=0.1, **W)],
+      sfx=[["jb_sting", 0.0, 0.4]]),
+    # 9 그리고 진짜 왕의 카드엔, 청소부라고 적혀 있었다 (왕 머리 위로 청소부 카드)
+    B(SQ, {"kr": [0.0, -2.0, 0], "sa": [-3.4, -3.2, 20], "t3": [3.6, -2.8, 340]}, look="jb_morning",
+      do=[fc("kr", "neutral"), pose("kr", LOOK_UP, "w1"), fc("kr", "awe", "w4"), fc("sa", "shock", "w4"), pose("sa", SCARED, "w4"),
+          fc("t3", "shock", "w4")],
+      props=falls({"kr": [0.0, -2.0]}, {"kr": "cleaner"}, at=0.3),
+      shots=[sh(0, "kr", "medium", "chest", 0, el=-6, fov=52), sh("w4", ["kr", "sa", "t3"], "medium", "chest", 10, el=4, fov=60)],
+      sfx=fall_sfx(0.3) + [["jb_sting", "w4", 0.35]]),
+    # 10 왕: 허허, 오늘은 빗자루로구나. 잘 부탁하네, 꼬마 임금님 (청소부 차림 왕, 망토 입은 태오)
+    B(SQ, {"ki": [1.8, -0.6, 300], "tk": [-1.8, 0.6, 60]}, look="jb_morning",
+      do=[hold("ki", "broom", 0), fc("ki", "laugh"), fc("ki", "smile", "w3"), pose("ki", BOW, "w4"), fc("tk", "worried"), fc("tk", "awe", "w4")],
+      props=[card("card_cleaner", 1.8, -0.6, CA + 0.1, name="cc"), card("card_king", -1.8, 0.6, CK, name="ck")],
+      shots=[sh(0, "ki", "medium", "chest", -20, el=2, fov=50), sh("w4", ["ki", "tk"], "medium", "chest", 0, el=4, fov=56, **W)],
+      sfx=[["jb_broom", 0.3, 0.3]]),
+    # 11 사람들은 웃었다. 하루짜리 왕이라고 (왕좌에 앉은 꼬마 왕, 웃는 사람들)
+    B(TH, {"ts": [0.0, -10.0, 0], "re": [-3.4, -4.0, 160], "t0": [3.4, -4.4, 200], "t1": [-4.6, -0.6, 150], "t2": [4.6, -0.8, 210],
+           "sa": [5.6, -9.6, 250]}, look="jb_noon",
+      do=[dict(who="ts", do="sit", on="throne", at=-1.5), fc("ts", "worried")] + [fc(w, "laugh") for w in ("re", "t0", "t1", "t2")] +
+         [pose("re", LAUGH, "w0"), pose("t0", POINT, "w1"), pose("t1", LAUGH, "w2"), fc("sa", "smug")],
+      shots=[sh(0, ["re", "t0", "ts"], "wide", "chest", 55, el=12, fov=66, **W), sh("w2", "ts", "medium", "chest", 0, el=6, fov=52)]),
+    # 12 그날이 가장 긴 하루가 될 줄은, 아무도 몰랐다
+    B(TH, {"ts": [0.0, -10.0, 0]}, look="jb_noon",
+      do=[dict(who="ts", do="sit", on="throne", at=-1.5), fc("ts", "calm_sad"), pose("ts", SAD, "w2")],
+      shots=[sh(0, "ts", "medium", "chest", 0, el=8, fov=50, move="pull", amount=0.35)],
+      sfx=[["jb_tick", 0.0, 0.25]]),
+    # 13 정오, 광장의 큰 시계가 멈췄다
+    B(SQ, sqp("t0", "t1", "t2", "t3", "ba"), look="jb_noon",
+      do=[pose(w, LOOK_UP, "w2") for w in ("t0", "t1", "t2", "t3", "ba")] + [fc(w, "shock", "w3") for w in ("t0", "t1", "t2", "ba")],
+      shots=[sh(0, CLOCK, "medium", "chest", 0, el=-16, fov=46, move="push", amount=0.15), sh("w3", ["t0", "t1", "t2", "ba"], "wide", "low", 0, el=-10, fov=66, **W)],
+      sfx=[["jb_tick", 0.0, 0.3], ["jb_clock_stop", 0.0, 0.6]]),
+    # 14 재상: 큰일입니다! 자정까지 시계가 멈추면, 오늘 직업이 영원히 굳어 버립니다!
+    B(SQ, {"sa": [3.0, -6.0, 200], "tk": [-1.4, 1.0, 20], "ki": [-4.4, -0.6, 30]}, look="jb_noon",
+      do=[run("sa", 0.8, -1.0, 0), fc("sa", "fear"), pose("sa", SHOUT, "w2"), fc("tk", "shock", "w1"), fc("ki", "worried", "w5"), hold("ki", "broom", 0)],
+      props=[card("card_sage", 0.8, -1.0, CA, name="cs", show="w1"), card("card_king", -1.4, 1.0, CK, name="ck")],
+      shots=[sh(0, ["sa", "tk"], "medium", "chest", 0, el=4, fov=60, **W), sh("w4", ["sa", "tk"], "medium", "chest", -20, el=4, fov=56, **W)],
+      sfx=[["jb_rush", 0.0, 0.25], ["jb_sting", "w5", 0.4]]),
+    # 15 빵집 주인은 영원히 기사로, 왕은 영원히 청소부로
+    B(SQ, {"ba": [-2.0, 0.0, 20], "ki": [2.4, -0.4, 340]}, look="jb_noon",
+      do=[fc("ba", "worried"), pose("ba", SCRATCH, "w1"), hold("ki", "broom", 0), fc("ki", "calm_sad", "w3")],
+      props=[card("card_knight", -2.0, 0.0, CA, name="cb"), card("card_cleaner", 2.4, -0.4, CA + 0.1, name="cc")],
+      shots=[sh(0, "ba", "medium", "chest", -30, el=4, fov=52), sh("w3", "ki", "medium", "chest", -15, el=4, fov=52, move="push", amount=0.1)]),
+    # 16 그리고 나는, 영원히 아무것도 모르는 왕으로
+    B(SQ, {"tk": [0.0, 0.0, 0]}, look="jb_noon",
+      do=[fc("tk", "fear"), pose("tk", SAD, "w2")],
+      props=[card("card_king", 0.0, 0.0, CK, name="ck")],
+      shots=[sh(0, "tk", "close", "chest", 0, el=4, fov=44, move="push", amount=0.18)],
+      sfx=[["jb_sting", "w3", 0.3]]),
+    # 17 사람들이 시계탑으로 몰려갔지만, 아무도 고칠 줄 몰랐다 (탑 안)
+    B(TW, {"t0": [-3.0, 8.0, 180], "t1": [2.0, 8.4, 180], "t2": [4.6, 7.6, 180], "ba": [-5.0, 8.6, 180], "t3": [0.0, 8.8, 180]}, look="jb_tower_dim",
+      do=[run("t0", -4.0, -1.0, 0), run("t1", 1.0, -2.0, 0.15), run("t2", 4.6, 0.0, 0.3), run("ba", -6.8, 2.0, 0.2), run("t3", -0.6, 1.4, 0.4)] +
+         [pose("t0", SCRATCH, "w4"), pose("t1", LOOK_UP, "w4"), pose("t2", SHRUG, "w5"), pose("ba", SCRATCH, "w5")] +
+         [fc(w, "worried", "w4") for w in ("t0", "t1", "t2", "ba", "t3")],
+      shots=[sh(0, GEARS, "wide", "chest", 0, el=4, fov=72), sh("w4", ["t0", "t1", "t2", "ba"], "wide", "high", 180, el=16, fov=68, **W)],
+      sfx=[["jb_rush", 0.0, 0.4]]),
+    # 18 렌: 난 오늘 목수인데, 망치를 처음 잡아 봐!
+    B(TW, {"re": [-4.6, -2.4, 10]}, look="jb_tower_dim",
+      do=[hold("re", "hammer", 0), fc("re", "worried"), pose("re", HAMMER_UP, "w2"), pose("re", HAMMER_DN, "w3"), fc("re", "pain", "w3+0.2"),
+          pose("re", FLINCH, "w4")],
+      props=[card("card_carpenter", -4.6, -2.4, CK, name="cr")],
+      shots=[sh(0, "re", "medium", "chest", 20, el=2, fov=52)],
+      sfx=[["jb_hammer", "w3", 0.5]]),
+    # 20 해가 지기 시작했다. 톱니바퀴는 꿈쩍도 하지 않았다 (노을빛 탑 안, 톱니를 밀어 보는 사람들)
+    B(TW, {"t0": [-6.4, -2.6, 180], "ba": [-4.6, -2.8, 180], "t3": [5.6, -2.8, 180], "t1": [3.6, -2.6, 180]}, look="jb_tower_dim",
+      do=[pose(w, PUSH_G, 0.2, keep=True) for w in ("t0", "ba", "t3", "t1")] + [fc(w, "grit") for w in ("t0", "ba", "t3", "t1")] +
+         [fc(w, "worried", "w5") for w in ("t0", "ba")],
+      shots=[sh(0, GEARS, "wide", "chest", 0, el=2, fov=74, move="pull", amount=0.12), sh("w3", ["t0", "ba", "t3", "t1"], "wide", "chest", 50, el=10, fov=66, **W)],
+      sfx=[["jb_gear_grind", "w3", 0.45]]),
+    # 21 재상: 임금님! 명령을 내려 주십시오!
+    B(TW, {"sa": [1.2, -0.4, 140], "tk": [-1.6, 2.8, 200], "t0": [3.6, -1.6, 160], "t1": [-4.2, -1.2, 200]}, look="jb_tower_dim",
+      do=[fc("sa", "worried"), pose("sa", PLEAD, "w1"), fc("tk", "shock"), dict(who="t0", do="turn", yaw=150, at=0.2),
+          fc("t0", "worried"), fc("t1", "worried")],
+      props=[card("card_king", -1.6, 2.8, CK, name="ck")],
+      shots=[sh(0, "sa", "medium", "chest", -30, el=2, fov=52), sh("w2", ["sa", "tk"], "medium", "chest", 25, el=6, fov=60, **W)]),
+    # 22 태오: 명령이라니... 난 아무것도 제대로 못 하는데
+    B(TW, {"tk": [0.0, 2.0, 0]}, look="jb_tower_dim",
+      do=[fc("tk", "teary"), pose("tk", SAD, "w2")],
+      shots=[sh(0, "tk", "close", "chest", 10, el=4, fov=44, move="push", amount=0.12)]),
+    # 23 그때, 빗자루를 든 진짜 왕이 내 옆에 섰다
+    B(TW, {"tk": [-1.0, 2.0, 0], "ki": [4.6, 4.0, 250]}, look="jb_tower_dim",
+      do=[hold("ki", "broom", 0), walk("ki", 1.2, 2.2, 0.2), dict(who="ki", do="turn", yaw=0, at="w5"), fc("ki", "smile"),
+          fc("tk", "teary"), dict(who="tk", do="look", turn=40, at="w4")],
+      shots=[sh(0, ["tk", "ki"], "medium", "chest", 0, el=4, fov=58, follow=True, **W)],
+      sfx=[["jb_broom", "w2", 0.25]]),
+    # 24 왕: 태오야. 왕은 다 잘하는 사람이 아니란다
+    B(TW, {"tk": [-1.0, 2.0, 30], "ki": [1.2, 2.2, 300]}, look="jb_tower_dim",
+      do=[hold("ki", "broom", 0), fc("ki", "calm_sad"), fc("ki", "smile", "w2"), fc("tk", "worried")],
+      shots=[sh(0, "ki", "medium", "chest", -30, el=0, fov=50), sh("w2", ["ki", "tk"], "medium", "chest", 0, el=4, fov=56, **W)]),
+    # 25 왕: 누가 무엇을 잘하는지, 알아보는 사람이지
+    B(TW, {"tk": [-1.0, 2.0, 30], "ki": [1.2, 2.2, 300]}, look="jb_tower_lit",
+      do=[hold("ki", "broom", 0), fc("ki", "smile"), pose("ki", HAND_ON, "w2"), fc("tk", "awe", "w2")],
+      shots=[sh(0, "tk", "close", "chest", 20, el=2, fov=46), sh("w2", ["ki", "tk"], "medium", "chest", -20, el=4, fov=54, move="push", amount=0.1, **W)],
+      sfx=[["jb_sting", "w2", 0.3]]),
+    # 26 그 순간, 내가 해 본 365개의 직업이 떠올랐다 (태오 둘레에 카드들이 하나씩 떠오름)
+    B(TW, {"tk": [0.0, 1.0, 0]}, look="jb_tower_lit",
+      do=[fc("tk", "awe"), pose("tk", LOOK_UP, "w1")],
+      props=[card("card_" + k, 3.0 * math.sin(math.radians(a)), 1.0 - 1.4 * math.cos(math.radians(a)) + 1.4, 3.6 + 1.1 * (n % 2),
+                  name="ring%d" % n, show="w1+%.2f" % (0.25 * n)) for n, (k, a) in
+             enumerate([("carpenter", -90), ("smith", -55), ("shepherd", -20), ("knight", 20), ("baker", 55), ("cleaner", 90)])],
+      fx=[spark("w1", 0.0, 1.0, 4.0, n=8, area=3.0)],
+      shots=[sh(0, "tk", "medium", "chest", 0, el=2, fov=62, move="pull", amount=0.15)],
+      sfx=[["jb_sparkle", "w1", 0.45]]),
+    # 27 나는 모든 일을 하루씩 해 봤다. 그래서 모두의 진짜 솜씨를 안다
+    B(TW, {"tk": [0.0, 1.0, 0]}, look="jb_tower_lit",
+      do=[fc("tk", "neutral"), fc("tk", "determined", "w4"), pose("tk", FIST, "w5")],
+      props=[card("card_" + k, 3.0 * math.sin(math.radians(a)), 1.0 - 1.4 * math.cos(math.radians(a)) + 1.4, 3.6 + 1.1 * (n % 2),
+                  name="ring%d" % n, hide="w4") for n, (k, a) in
+             enumerate([("carpenter", -90), ("smith", -55), ("shepherd", -20), ("knight", 20), ("baker", 55), ("cleaner", 90)])],
+      shots=[sh(0, "tk", "medium", "chest", 30, el=4, fov=56), sh("w4", "tk", "close", "chest", 0, el=0, fov=44)],
+      sfx=[["jb_sting", "w4", 0.35]]),
+    # 28 태오: 미루! 넌 오늘 양치기지만, 쇠는 네가 제일 잘 다뤄. 톱니를 맡아 줘!
+    B(TW, {"tk": [-2.0, 2.4, 60], "mi": [2.6, 1.0, 250]}, look="jb_tower_lit",
+      do=[pose("tk", POINT, "w0"), fc("tk", "determined"), hold("mi", "shepherd_staff", 0, "w5"), fc("mi", "shock"), fc("mi", "determined", "w5"),
+          dict(who="mi", do="nod", at="w7")],
+      props=[card("card_shepherd", 2.6, 1.0, CK, name="cm")],
+      shots=[sh(0, "tk", "medium", "chest", -30, el=2, fov=52), sh("w4", "mi", "medium", "chest", 20, el=2, fov=50)]),
+    # 29 태오: 렌, 망치 내려놔! 넌 나무 타기 선수잖아. 시곗바늘로 올라가!
+    B(TW, {"tk": [-2.0, 2.4, 60], "re": [2.4, 1.2, 250]}, look="jb_tower_lit",
+      do=[pose("tk", POINT, "w0"), fc("tk", "determined"), hold("re", "hammer", 0, "w2"), fc("re", "shock"), fc("re", "smug", "w4"),
+          run("re", 8.0, -4.8, "w4"), pose("re", CLIMB, "w6+0.4")],
+      props=[card("card_carpenter", 2.4, 1.2, CK, name="cr", hide="w4")],
+      shots=[sh(0, ["tk", "re"], "medium", "chest", 20, el=4, fov=60, **W), sh("w5", "re", "wide", "chest", 30, el=10, fov=64, **W)],
+      sfx=[["jb_climb", "w6+0.4", 0.4]]),
+    # 30 태오: 빵집 아저씨! 반죽 기계 기름 좀 주세요!
+    B(TW, {"tk": [-2.0, 2.4, 60], "ba": [3.0, 1.6, 250]}, look="jb_tower_lit",
+      do=[pose("tk", POINT, "w0"), fc("tk", "smile"), fc("ba", "shock"), hold("ba", "oil_can", "w2"), fc("ba", "laugh", "w3"),
+          pose("ba", HOLD_UP, "w3")],
+      props=[card("card_knight", 3.0, 1.6, CA, name="cb")],
+      shots=[sh(0, "tk", "medium", "chest", -30, el=2, fov=52), sh("w2", "ba", "medium", "chest", 20, el=2, fov=52)],
+      sfx=[["jb_oil", "w3", 0.35]]),
+    # 31 카드가 아니라 진짜 솜씨대로, 마을 전체가 움직이기 시작했다 (모두가 일함)
+    B(TW, {"mi": [-6.0, -3.4, 180], "ba": [4.0, -3.6, 180], "t0": [-2.0, 5.0, 180], "t1": [2.4, 6.0, 180], "t2": [-7.2, 1.4, 160],
+           "tk": [0.0, 2.6, 180]}, look="jb_tower_lit",
+      do=[hold("mi", "hammer", 0), pose("mi", HAMMER_UP, 0.3), pose("mi", HAMMER_DN, 0.7), pose("mi", HAMMER_UP, 1.1), pose("mi", HAMMER_DN, 1.5),
+          pose("mi", HAMMER_UP, 1.9), pose("mi", HAMMER_DN, 2.3), fc("mi", "determined"),
+          hold("ba", "oil_can", 0), pose("ba", WORK, 0.3, keep=True), fc("ba", "smile"),
+          run("t0", -3.0, -0.6, 0.2), run("t1", 1.6, -0.4, 0.4), fc("t0", "determined"), fc("t1", "smile"), pose("t2", PUSH_G, 0.4, keep=True),
+          pose("tk", POINT, "w2")],
+      props=[P("gear_spark", -5.7, -5.2, 3.4, name="sp1", delay=0.7), P("gear_spark", -5.7, -5.2, 3.4, name="sp2", delay=1.5),
+             P("oil_drip", 4.6, -5.2, 5.0, name="oil", delay=0.4)],
+      shots=[sh(0, ["mi", "ba", "t0", "t1"], "wide", "high", 0, el=16, fov=74, move="push", amount=0.1, **W),
+             sh("w4", ["mi", "ba"], "wide", "high", 30, el=20, fov=64, **W)],
+      sfx=[["jb_hammer", 0.7, 0.4], ["jb_hammer", 1.5, 0.4], ["jb_hammer", 2.3, 0.4], ["jb_rush", 0.2, 0.3], ["jb_gear_turn", "w4", 0.3]]),
+    # 33 재상: 이럴 수가... 저 아이가 모두의 솜씨를 알고 있다니
+    B(TW, {"sa": [2.4, 4.4, 330], "tk": [-2.2, -0.6, 340], "t0": [-5.0, -2.6, 20]}, look="jb_tower_lit",
+      do=[hold("sa", "scroll", 0), fc("sa", "awe"), fc("sa", "smile", "w3"), pose("tk", POINT, "w1"), fc("tk", "determined"), fc("t0", "determined")],
+      shots=[sh(0, "sa", "medium", "chest", 10, el=2, fov=50), sh("w3", ["tk", "t0"], "medium", "chest", 20, el=6, fov=60, **W)]),
+    # 34 자정까지 남은 시간, 1분 (밤 광장, 시계)
+    B(SQ, sqp("t3", "t4", "t1", "t2"), look="jb_night",
+      do=[pose(w, LOOK_UP, 0.2) for w in ("t3", "t4", "t1", "t2")] + [fc(w, "worried") for w in ("t3", "t4", "t1", "t2")],
+      props=[panel("text_1min", 0.0, -21.6, 23.4, name="n1", show="w3", scale=1.5)],
+      shots=[sh(0, CLOCK, "medium", "chest", 0, el=-10, fov=60, move="hold", amount=0.0)],
+      sfx=[["jb_tick", 0.0, 0.45]]),
+    # 35 미루: 태오야! 마지막 톱니가 안 맞아!
+    B(TW, {"mi": [4.0, -3.0, 200], "tk": [0.6, 2.2, 140]}, look="jb_tower_lit",
+      do=[hold("mi", "clock_gear_hand", 0), pose("mi", HOLD_UP, 0.1), fc("mi", "fear"), fc("tk", "shock", "w1")],
+      shots=[sh(0, "mi", "medium", "chest", -20, el=2, fov=52), sh("w2", GEAR_C, "medium", "chest", 0, el=-10, fov=56)],
+      sfx=[["jb_gear_grind", "w1", 0.5]]),
+    # 36 그때 진짜 왕이, 빗자루로 톱니를 쓱쓱 쓸어냈다 (A-B 맞물림 먼지를 머리 위로 든 빗자루로)
+    B(TW, {"ki": [-4.6, -3.6, 180], "tk": [4.6, 3.2, 210]}, look="jb_tower_lit",
+      do=[hold("ki", "broom", 0), pose("ki", SWEEP_HI, "w2"), pose("ki", SWEEP_HI2, "w3"), pose("ki", SWEEP_HI, "w3+0.4"), pose("ki", SWEEP_HI2, "w4"),
+          fc("ki", "determined"), fc("tk", "awe", "w3")],
+      props=[P("dust_puff", -3.8, -6.0, 8.0, name="dust", yaw=180, delay="w4")],
+      shots=[sh(0, "ki", "medium", "chest", 25, el=6, fov=62, **W), sh("w3", ["ki"], "wide", "chest", -35, el=6, fov=66, **W)],
+      sfx=[["jb_broom", "w2", 0.45], ["jb_broom", "w4", 0.45]]),
+    # 37 왕: 청소부도, 꽤 쓸모가 있지 않으냐?
+    B(TW, {"ki": [-4.0, 0.6, 40], "tk": [-0.6, 2.2, 230]}, look="jb_tower_lit",
+      do=[hold("ki", "broom", 0), fc("ki", "laugh"), fc("ki", "smile", "w2"), fc("tk", "laugh", "w3"), pose("tk", LAUGH, "w3")],
+      shots=[sh(0, "ki", "medium", "chest", 0, el=2, fov=50), sh("w3", ["ki", "tk"], "medium", "chest", 0, el=4, fov=56, **W)]),
+    # 38 철컥. 시계가 다시 돌기 시작했다
+    B(TW, {"tk": [0.0, 3.0, 180], "mi": [4.0, 0.0, 200], "ba": [-4.0, 0.4, 160], "t0": [-6.6, 2.2, 150]}, look="jb_tower_lit",
+      do=[fc(w, "shock") for w in ("tk", "mi", "ba", "t0")] + [fc(w, "laugh", "w2") for w in ("tk", "mi", "ba", "t0")] +
+         [dict(who=w, do="turn", yaw=y, at="w1+0.3") for w, y in (("tk", 10), ("mi", 330), ("ba", 30), ("t0", 40))] +
+         [pose("mi", CHEER, "w2"), pose("ba", CHEER, "w2+0.2"), pose("t0", CHEER, "w3")],
+      props=[P("gear_spark", 3.6, -6.6, 17.8, name="spC", delay=0.15)],
+      fx=[spark(0.2, 3.6, -6.6, 17.8, n=6, area=3.0)],
+      shots=[sh(0, GEAR_C, "medium", "chest", 0, el=-8, fov=54), sh("w2", ["tk", "mi", "ba", "t0"], "wide", "chest", 40, el=8, fov=66, **W)],
+      sfx=[["jb_clunk", 0.05, 0.7], ["jb_gear_turn", 0.3, 0.5]]),
+    # 39 자정의 종이 울렸고, 마을 사람들은 서로를 끌어안았다 (밤 광장 축제)
+    B(SQ, dict(sqp("t0", "t1", "t2", "t3", "ba", "re"), tk=[-0.6, 2.0, 90], mi=[1.0, 2.0, 270]), look="jb_midnight",
+      do=[dict(who="mi", do="hug", to="tk", at="w3", until="w5"), fc("t0", "laugh"),
+          fc("t1", "laugh"), fc("t2", "laugh"), fc("t3", "smile"), fc("ba", "laugh"), fc("re", "laugh"),
+          pose("ba", CHEER, "w1"), pose("re", CHEER, "w2"), pose("t1", CHEER, "w3"), pose("t2", CHEER, "w3+0.2")],
+      fx=[spark("w1", 0.0, -20.0, 30.0, n=10, area=6.0), spark("w4", 0.0, 2.0, 6.0, n=6, area=2.4)],
+      shots=[sh(0, CLOCK, "wide", "chest", 0, el=-10, fov=62), sh("w2", ["tk", "mi", "re", "ba"], "medium", "chest", 0, el=4, fov=60, **W)],
+      sfx=[["jb_midnight_bell", 0.0, 0.6], ["jb_cheer_bells", "w2", 0.4]]),
+    # 40 다음 날 아침, 다시 카드가 떨어졌다
+    B(SQ, sqp("t0", "t1", "t2", "ba", "kr"), look="jb_dawn",
+      do=[pose(w, LOOK_UP, "w1") for w in ("t0", "t1", "t2", "ba", "kr")] + [fc(w, "smile", "w2") for w in ("t0", "t1", "t2", "ba", "kr")],
+      props=falls(SQP, {"t0": "baker", "t1": "smith", "ba": "baker", "kr": "king"}, at=0.6, step=0.3),
+      shots=[sh(0, ["t0", "t1", "t2", "ba"], "wide", "chest", 0, el=10, fov=70, move="push", amount=0.1, **W)],
+      sfx=fall_sfx(0.6, 4, 0.3)),
+    # 41 그런데 내 카드에는, 아무것도 적혀 있지 않았다
+    B(SQ, sqp("ta"), look="jb_dawn",
+      do=[pose("ta", LOOK_UP, 0.1), fc("ta", "awe"), fc("ta", "shock", "w3")],
+      props=falls(SQP, {"ta": "blank"}, at=0.0),
+      shots=[sh(0, "ta", "medium", "low", 0, el=-18, fov=54, move="push", amount=0.12)],
+      sfx=fall_sfx(0.0) + [["jb_sting", "w3", 0.35]]),
+    # 42 렌: 태오... 네 카드 백지잖아?
+    B(SQ, sqp("ta", "re", "mi"), look="jb_dawn",
+      do=[fc("re", "shock"), pose("re", POINT, "w1"), fc("mi", "awe"), fc("ta", "worried")],
+      props=[card("card_blank", 0.0, 0.0, CK, name="cb"), card("card_carpenter", 3.4, 1.6, CK, name="cr"), card("card_shepherd", -3.2, 1.4, CK, name="cm")],
+      shots=[sh(0, "re", "medium", "chest", -20, el=2, fov=52), sh("w2", ["ta", "re", "mi"], "medium", "chest", 0, el=6, fov=60, **W)]),
+    # 43 왕: 백지가 아니란다. 시계가 묻는 거야. 무엇이 되고 싶으냐고
+    B(SQ, {"ta": [-1.0, 1.0, 40], "kr": [1.6, 0.0, 300]}, look="jb_dawn",
+      do=[fc("kr", "smile"), pose("kr", HAND_ON, "w2"), fc("kr", "laugh", "w4"), fc("ta", "awe")],
+      props=[card("card_blank", -1.0, 1.0, CK, name="cb"), card("card_king", 1.6, 0.0, CA + 0.1, name="ck")],
+      shots=[sh(0, "kr", "medium", "chest", -30, el=2, fov=50), sh("w4", ["kr", "ta"], "medium", "chest", 0, el=4, fov=56, **W)],
+      sfx=[["jb_sparkle", "w3", 0.35]]),
+    # 44 365개의 직업을 거친 아이에게, 시계는 처음으로 선택을 맡겼다
+    B(SQ, sqp("ta"), look="jb_dawn",
+      do=[fc("ta", "awe"), pose("ta", HOLD_UP, "w4"), fc("ta", "smile", "w5")],
+      props=[card("card_blank_reveal", 0.0, 0.0, CK, name="cb", scale=0.45)],
+      fx=[spark("w4", 0.0, 0.0, CK, n=8, area=1.8)],
+      shots=[sh(0, ["ta"], "wide", "low", 0, el=-14, fov=64, move="push", amount=0.15), sh("w4", "ta", "close", "chest", 0, el=-4, fov=46)],
+      sfx=[["jb_sparkle", "w4", 0.45]]),
+    # 45 태오: 그럼 저는, 모두의 솜씨를 알아봐 주는 사람이 될래요
+    B(SQ, sqp("ta", "re", "mi"), look="jb_dawn",
+      do=[fc("ta", "smile"), pose("ta", FIST, "w4"), fc("ta", "laugh", "w5"), fc("re", "smile", "w5"), fc("mi", "laugh", "w5")],
+      props=[card("card_blank", 0.0, 0.0, CK, name="cb")],
+      shots=[sh(0, "ta", "close", "chest", 10, el=2, fov=46), sh("w4", ["ta", "re", "mi"], "medium", "chest", 0, el=6, fov=60, **W)]),
+    # 46 그날 이후, 우리 마을은 카드보다 서로의 솜씨를 먼저 보게 됐다
+    B(SQ, {"ba": [-4.0, -1.6, 70], "t0": [-1.4, -1.0, 280], "mi": [3.6, -0.6, 330], "re": [6.0, -3.0, 300], "t2": [1.4, -4.6, 10]}, look="jb_morning",
+      do=[dict(who="ba", do="give", to="t0", item="bread_basket", at="w2"), fc("ba", "laugh"), fc("t0", "smile"), hold("mi", "shepherd_staff", 0),
+          fc("mi", "smile"), fc("re", "laugh"), pose("re", WAVE_SMALL, "w4"), fc("t2", "smile")],
+      props=[P("sheep", 5.2, 1.0, 0.0, yaw=300), P("bread_basket", -5.0, 0.2, 0.0)],
+      shots=[sh(0, ["ba", "t0", "mi", "re"], "wide", "chest", 0, el=10, fov=70, move="push", amount=0.1, **W)],
+      sfx=[["jb_sheep_bell", "w5", 0.35]]),
+    # 47 아무것도 못 한다던 하루들이, 사실은 전부 연습이었다 (시계탑 앞 세 친구)
+    B(SQ, {"ta": [0.0, 2.0, 0], "mi": [-2.6, 2.4, 15], "re": [2.6, 2.4, 345]}, look="jb_dawn",
+      do=[fc("ta", "smile"), pose("ta", WAVE_SMALL, "w3"), fc("mi", "smile"), fc("re", "smile")],
+      props=[card("card_blank", 0.0, 2.0, CK, name="cb")],
+      shots=[sh(0, "ta", "close", "chest", 0, el=2, fov=46), sh("w2", ["ta", "mi", "re"], "medium", "chest", 0, el=-4, fov=62, move="pull", amount=0.2, **W)],
+      sfx=[["jb_cheer_bells", "w3", 0.25]]),
 ]
-assert len(BEATS) == 48, len(BEATS)
+assert len(BEATS) == 46, len(BEATS)
+
+# 틀잡이 상자를 샷에 쓰면 prop:<name> 으로 바꾸고 소품 목록에 넣음
+for _b in BEATS:
+    for _s in _b["shots"]:
+        _on = _s.get("on")
+        if isinstance(_on, dict) and "name" in _on:
+            _b.setdefault("frames", [])
+            if not any(p.get("name") == _on["name"] for p in _b["frames"]):
+                _b["frames"].append(dict(name=_on["name"], pos=_on["pos"], size=_on["size"]))
+            _s["on"] = "prop:" + _on["name"]
+
+# 세트 키 (룩 + 키): 시계 째깍/멈춤, 종 흔들림, 톱니 부러짐·먼지·고침·돎
+for _i, _b in enumerate(BEATS):
+    lk = _b.get("look", "")
+    if _b["set"] == SQ and lk in ("jb_morning", "jb_dawn", "jb_night"):
+        _b["look"] = lk + "+clock_run"
+    if _b["set"] == TW:
+        _b["look"] = lk + ("+gear_broken" if _i < 36 else "+gear_fixed+gears_turn")
+BEATS[1]["look"] = "jb_morning+clock_run+bell_swing"
+BEATS[13]["look"] = "jb_noon+clock_stop_30"
+BEATS[34]["look"] = "jb_tower_lit+gear_broken+gear_dust_ab"
+BEATS[36]["look"] = "jb_tower_lit+gear_fixed+gears_start_4"
+BEATS[37]["look"] = "jb_midnight+bell_swing"
 
 # ------------------------------------------------------------------ 음악·목소리
-MUSIC_DIR = "/mnt/project-files/20편_성적이_체력인_학교/music/"
-MUSIC = [(0, "1_학교_whimsical_pizzicato.wav", 0.0, 0.0),
-         (7, "2_쪽지시험_anxious_pizzicato.wav", 0.0, -1.0),
-         (13, "3_위기_eerie_cinematic.wav", 0.0, 0.0),
-         (21, "4_막아서기_intense_cinematic.wav", 0.0, 0.0),
-         (28, "5_비밀_reflective_piano.wav", 0.0, 0.0),
-         (33, "6_반격_epic_triumph.wav", 0.0, 0.0),
-         (42, "7_엔딩_hopeful_kalimba.wav", 0.0, 0.0)]
+MUSIC_DIR = "/mnt/project-files/21편_직업이_매일_바뀌는_마을/music/"
+MUSIC = [(0, "1_마을_lively_accordion_folk.wav", 0.0, 0.0),
+         (13, "2_시계멈춤_dramatic_tension.wav", 0.0, 0.0),
+         (22, "3_진짜왕_heartwarming_piano.wav", 0.0, -1.0),
+         (27, "4_솜씨대로_adventurous_orchestra.wav", 0.0, 0.0),
+         (32, "5_자정_inspirational_climax.wav", 0.0, 0.0),
+         (38, "6_엔딩_dreamy_harp_strings.wav", 0.0, 0.0)]
 def fx_voice(x, spk):
     """게임 시스템 음성(sys): 아주 짧은 겹침 두 번 (맑은 울림)."""
     def rate(y, r):
@@ -643,7 +643,7 @@ def music_bed(subs, total, out):
 
 
 
-# ------------------------------------------------------------------ 표정: 일반 이름 -> 20편 표정 (hp_<인물>_<표정>)
+# ------------------------------------------------------------------ 표정: 일반 이름 -> 21편 표정 (jb_<인물>_<표정>)
 FACE_DIR = "/home/user/eng/assets/generated/faces"
 GEN = {"shock": "shock", "terror": "fear", "kg_fear": "fear", "worried": "worried", "kg_worry": "worried", "sus": "cold",
        "happy": "smile", "joy": "cheer", "kg_cheer": "cheer", "kg_wink": "smile", "neutral": "neutral", "pain": "pain",
@@ -655,7 +655,7 @@ FALLBACK = {"cheer": ["laugh", "smile", "proud"], "pain": ["struggle", "fear"], 
             "smug": ["proud", "laugh", "smile"], "grit": ["determined", "struggle"], "scream": ["shock", "grit"], "awe": ["shock", "smile"],
             "ashamed": ["calm_sad", "worried"], "cold": ["neutral"], "determined": ["grit", "proud"], "sleep": ["neutral"],
             "fear": ["worried", "shock"], "laugh": ["smile"], "smile": ["proud", "neutral"]}
-WHO = {"da": "daon", "eu": "eun", "so": "sori", "te": "teacher"}
+WHO = {"ta": "taeo", "tk": "taeo", "ts": "taeo", "ki": "king", "kr": "king", "mi": "miru", "re": "ren", "sa": "sage", "ba": "baker"}
 
 
 def _have(n):
@@ -663,13 +663,13 @@ def _have(n):
 
 
 def sp_face(who, f):
-    if not f or f.startswith("hp_"):
+    if not f or f.startswith("jb_"):
         return f
     base = WHO.get(who, "extra")
     e = GEN.get(f, f)
     for c in [e] + FALLBACK.get(e, []) + ["neutral"]:
-        if _have("hp_%s_%s" % (base, c)):
-            return "hp_%s_%s" % (base, c)
+        if _have("jb_%s_%s" % (base, c)):
+            return "jb_%s_%s" % (base, c)
     return f
 
 
@@ -701,7 +701,7 @@ def seat_legs(beats):
 
 def main():
     eng, vdir = sys.argv[1], sys.argv[2]
-    name = sys.argv[3] if len(sys.argv) > 3 else "hp_school"
+    name = sys.argv[3] if len(sys.argv) > 3 else "job_town"
     clip = os.path.join(eng, "bounce", "clips", name)
     os.makedirs(os.path.join(clip, "audio"), exist_ok=True)
     wavs = []

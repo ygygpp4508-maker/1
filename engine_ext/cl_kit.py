@@ -62,7 +62,7 @@ S.LOOKS["cl_street_dawn"] = dict(
 S.LOOKS["cl_hall_day"] = dict(
     exposure=0.12, sat=1.06, contrast=0.06, lift=(0.0, 0.002, 0.004),
     bloom=0.3, bloom_threshold=0.92, bloom_size=0.55, haze=None, dof=_DOF,
-    sun=dict(energy=2.4, elev=44.0, az=142.0, color="#fff2dc", angle=2.0),
+    sun=dict(energy=1.8, elev=44.0, az=142.0, color="#fff2dc", angle=2.0),
     ambient=dict(color="#ccd6ea", strength=0.8),
     sky=[(0.0, "#dcf0fa"), (0.08, "#b8def6"), (0.3, "#72b6ee"), (0.8, "#4088de")],
     clouds=[(0.5, "#dce8f2"), (0.75, "#ffffff")])

@@ -484,8 +484,7 @@ BEATS = [
       sfx=[["mu_fire", 0.0, 0.4], ["mu_warm", "w3", 0.3]]),
     # 32 강두가 잠들자, 나는 몰래 일어났다
     B(BEACH, {"se": [3.2, 0.0, 30], "ka": [-1.6, 2.4, 0]}, look=NIGHT,
-      do=[lie("ka", -1.6, 2.4, 90, -1.0, f="sleep", z=0.9), fc("ka", "sleep"), fc("se", "calm_sad"), look("se", 30, 14, 0.0), pose("se", HUSH, "w3", keep=True)],
-      props=[P("mu_bigleaf", -2.0, 2.4, 0, name="leaf", yaw=90, scale=1.45)],
+      do=[lie("ka", -1.6, 2.4, 90, -1.0, f="sleep", z=-0.24), fc("ka", "sleep"), fc("se", "calm_sad"), look("se", 30, 14, 0.0), pose("se", HUSH, "w3", keep=True)],
       shots=[sh(0, ["se", "ka"], "wide", "chest", 0, el=9, fov=48, move="push", amount=0.05, **W)],
       sfx=[["mu_cricket", 0.0, 0.4]]),
     # 33a 뗏목을 깎아 글씨를 새기고,

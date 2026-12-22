@@ -247,11 +247,11 @@ def cards(place, kinds, show=None):
     return [card(k, place[w][0], place[w][1], cz(w), name="c_" + w, show=show) for w, k in kinds.items()]
 
 
-def falls(place, kinds, at=0.0, step=0.35):
+def falls(place, kinds, at=0.0, step=0.35, **kw):
     """카드가 위에서 살랑이며 내려와 머리 위에 멈춤 (2초): card_fall_<직업>."""
     out = []
     for n, (w, k) in enumerate(kinds.items()):
-        out.append(card("card_fall_" + k, place[w][0], place[w][1], cz(w), name="f_" + w, delay=at + n * step))
+        out.append(card("card_fall_" + k, place[w][0], place[w][1], cz(w), name="f_" + w, delay=at + n * step, **kw))
     return out
 
 
@@ -315,7 +315,7 @@ BEATS = [
     # 6 그런데 그날 아침, 내 카드에 적힌 글자는
     B(SQ, sqp("ta", "re", "mi"), look="jb_morning",
       do=[pose("ta", LOOK_UP, "w1"), fc("ta", "awe", "w1"), fc("re", "neutral"), fc("mi", "worried"), pose("mi", LOOK_UP, "w2")],
-      props=falls(SQP, {"ta": "king"}, at=0.6),
+      props=falls(SQP, {"ta": "king"}, at=0.6, scale=0.85),
       shots=[sh(0, "ta", "medium", "low", 0, el=-20, fov=56, move="push", amount=0.12)],
       sfx=[["jb_card_fall", 0.6, 0.4], ["jb_tick", 0.2, 0.2]]),
     # 7 왕이었다
@@ -396,30 +396,30 @@ BEATS = [
     B(TW, {"t0": [-6.4, -2.6, 180], "ba": [-4.6, -2.8, 180], "t3": [5.6, -2.8, 180], "t1": [3.6, -2.6, 180]}, look="jb_tower_dim",
       do=[pose(w, PUSH_G, 0.2, keep=True) for w in ("t0", "ba", "t3", "t1")] + [fc(w, "grit") for w in ("t0", "ba", "t3", "t1")] +
          [fc(w, "worried", "w5") for w in ("t0", "ba")],
-      shots=[sh(0, GEARS, "wide", "chest", 0, el=2, fov=74, move="pull", amount=0.12), sh("w3", ["t0", "ba", "t3", "t1"], "wide", "chest", 50, el=10, fov=66, **W)],
+      shots=[sh(0, GEARS, "wide", "chest", 0, el=2, fov=74, move="pull", amount=0.12), sh("w3", ["t0", "ba", "t3", "t1"], "wide", "high", 0, el=18, fov=70, **W)],
       sfx=[["jb_gear_grind", "w3", 0.45]]),
     # 21 재상: 임금님! 명령을 내려 주십시오!
     B(TW, {"sa": [1.2, -0.4, 140], "tk": [-1.6, 2.8, 20], "t0": [3.6, -1.6, 160], "t1": [-4.6, 1.0, 200]}, look="jb_tower_dim",
       do=[fc("sa", "worried"), pose("sa", PLEAD, "w1"), fc("tk", "shock"), dict(who="t0", do="turn", yaw=150, at=0.2),
           fc("t0", "worried"), fc("t1", "worried")],
       props=[card("card_king", -1.6, 2.8, CK, name="ck")],
-      shots=[sh(0, "sa", "medium", "chest", 25, el=2, fov=52), sh("w2", ["sa", "tk"], "medium", "chest", 205, el=6, fov=60, **W)]),
+      shots=[sh(0, "sa", "medium", "chest", 25, el=2, fov=52), sh("w2", "tk", "medium", "chest", 0, el=2, fov=52)]),
     # 22 태오: 명령이라니... 난 아무것도 제대로 못 하는데
     B(TW, {"tk": [0.0, 2.0, 0]}, look="jb_tower_dim",
       do=[fc("tk", "teary"), pose("tk", dict(SAD, **{"head.nod": 9}), "w2")],
       shots=[sh(0, "tk", "close", "chest", 10, el=4, fov=44, move="push", amount=0.12)]),
     # 23 그때, 빗자루를 든 진짜 왕이 내 옆에 섰다
     B(TW, {"tk": [-1.0, 2.0, 0], "ki": [4.6, 4.0, 250]}, look="jb_tower_dim",
-      do=[hold("ki", "broom", 0), walk("ki", 1.2, 2.2, 0.2), dict(who="ki", do="turn", yaw=0, at="w5"), fc("ki", "smile"),
+      do=[hold("ki", "broom", 0), walk("ki", 1.9, 2.3, 0.2), dict(who="ki", do="turn", yaw=0, at="w5"), fc("ki", "smile"),
           fc("tk", "teary"), dict(who="tk", do="look", turn=40, at="w4")],
       shots=[sh(0, "tk", "close", "chest", 0, el=2, fov=46), sh("w5", ["tk", "ki"], "medium", "chest", 0, el=4, fov=58, **W)],
       sfx=[["jb_broom", "w2", 0.25]]),
     # 24 왕: 태오야. 왕은 다 잘하는 사람이 아니란다
-    B(TW, {"tk": [-1.0, 2.0, 30], "ki": [1.2, 2.2, 330]}, look="jb_tower_dim",
+    B(TW, {"tk": [-1.2, 2.0, 30], "ki": [1.9, 2.3, 330]}, look="jb_tower_dim",
       do=[hold("ki", "broom", 0), fc("ki", "calm_sad"), fc("ki", "smile", "w2"), fc("tk", "worried")],
       shots=[sh(0, "ki", "medium", "chest", -30, el=0, fov=50), sh("w2", ["ki", "tk"], "medium", "chest", 0, el=4, fov=56, **W)]),
     # 25 왕: 누가 무엇을 잘하는지, 알아보는 사람이지
-    B(TW, {"tk": [-1.0, 2.0, 30], "ki": [1.2, 2.2, 330]}, look="jb_tower_lit",
+    B(TW, {"tk": [-1.2, 2.0, 30], "ki": [1.9, 2.3, 330]}, look="jb_tower_lit",
       do=[hold("ki", "broom", 0), fc("ki", "smile"), pose("ki", {"larm.swing": 60, "larm.raise": -10, "head.nod": 8}, "w2"), fc("tk", "awe", "w2")],
       shots=[sh(0, "tk", "close", "chest", 20, el=2, fov=46), sh("w2", ["ki", "tk"], "medium", "chest", -20, el=4, fov=54, move="push", amount=0.1, **W)],
       sfx=[["jb_sting", "w2", 0.3]]),
@@ -430,7 +430,7 @@ BEATS = [
                   name="ring%d" % n, show="w1+%.2f" % (0.25 * n)) for n, (k, a) in
              enumerate([("carpenter", -90), ("smith", -55), ("shepherd", -20), ("knight", 20), ("baker", 55), ("cleaner", 90)])],
       fx=[spark("w1", 0.0, 1.0, 4.0, n=8, area=3.0)],
-      shots=[sh(0, "tk", "medium", "chest", 0, el=2, fov=62, move="pull", amount=0.15)],
+      shots=[sh(0, "tk", "medium", "chest", 0, el=2, fov=70, move="pull", amount=0.15)],
       sfx=[["jb_sparkle", "w1", 0.45]]),
     # 27 나는 모든 일을 하루씩 해 봤다. 그래서 모두의 진짜 솜씨를 안다
     B(TW, {"tk": [0.0, 1.0, 0]}, look="jb_tower_lit",
@@ -506,7 +506,7 @@ BEATS = [
          [pose("mi", CHEER, "w2"), pose("ba", CHEER, "w2+0.2"), pose("t0", CHEER, "w3")],
       props=[P("gear_spark", 3.6, -6.6, 17.8, name="spC", delay=0.15)],
       fx=[spark(0.2, 3.6, -6.6, 17.8, n=6, area=3.0)],
-      shots=[sh(0, GEAR_C, "medium", "chest", 0, el=-8, fov=54), sh("w2", ["tk", "mi", "ba", "t0"], "wide", "chest", 40, el=8, fov=66, **W)],
+      shots=[sh(0, GEAR_C, "medium", "chest", 0, el=-8, fov=54), sh("w2", ["tk", "mi", "ba", "t0"], "wide", "chest", -10, el=12, fov=72, **W)],
       sfx=[["jb_clunk", 0.05, 0.7], ["jb_gear_turn", 0.3, 0.5]]),
     # 39 자정의 종이 울렸고, 마을 사람들은 서로를 끌어안았다 (밤 광장 축제)
     B(SQ, dict(sqp("t0", "t1", "t2", "t3", "ba", "re"), tk=[-0.6, 2.0, 90], mi=[1.0, 2.0, 270]), look="jb_midnight",

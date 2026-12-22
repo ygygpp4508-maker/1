@@ -626,7 +626,7 @@ def build_beat(plan, i):
             item = d.get("item", "phone")
             hold_item(a, item, t, t_end)
             if item not in ("phone", "camera") and d.get("arm") != "down":   # classic Roblox tool hold
-                A.pose(a, t, {"rarm.swing": 88, "rarm.raise": -4}, face=d.get("face"))
+                A.pose(a, t - 0.4 if t < 0.05 else t, {"rarm.swing": 88, "rarm.raise": -4}, face=d.get("face"))   # 21편: already gripped at beat start
                 if t_end < dur - 0.2:
                     A.pose(a, t_end, {"rarm.swing": 0, "rarm.raise": 0})
         elif verb == "selfie":                       # arm up, flash, click, sinks a notch

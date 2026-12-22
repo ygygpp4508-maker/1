@@ -436,7 +436,7 @@ BEATS = [
     # 24b 배달
     B(ALLEY, {"eu": [2.0, 0.0, 20]}, look=NOON, text="배달.",
       do=[pose("eu", FIST, 0.0, keep=True), pose("eu", THROW, 0.15, keep=True), fc("eu", "scream")],
-      props=[fly("nw_flyer", "f1", [(0.15, 1.0, 2.0, 4.2), (0.8, -3.0, 9.0, 3.2)], show=0.15), fly("nw_flyer", "f2", [(0.3, 1.0, 2.0, 4.6), (0.95, 3.6, 10.0, 4.6)], show=0.3)],
+      props=[fly("nw_flyer", "f1", [(0.15, 0.2, 2.4, 3.4), (0.8, -4.0, 9.0, 2.6)], show=0.15), fly("nw_flyer", "f2", [(0.3, 3.6, 2.4, 4.4), (0.95, 7.0, 9.0, 6.4)], show=0.3)],
       shots=[sh(0, "eu", "wide", "chest", 0, el=0, fov=58, **W)],
       sfx=[["nw_throw", 0.1, 0.6], ["nw_throw", 0.35, 0.5]]),
     # 25a 지붕 위로,
@@ -554,7 +554,7 @@ BEATS = [
       shots=[sh(0, "ed", "medium", "chest", -8, el=4, fov=52, **W), sh("w3", "ed", "wide", "chest", 0, el=10, fov=58, move="pull", amount=0.12, **W)],
       sfx=[["nw_drip", 0.0, 0.6]]),
     # 38 산더미 같은 옛날 신문이, 우리를 받아 준 거였다
-    B(PRESSR, {"ed": [2.0, 4.4, 31], "ki": [-1.8, 4.8, 330]}, look=DARK,
+    B(PRESSR, {"ed": [2.5, 4.4, 18], "ki": [-2.5, 4.8, 342]}, look=DARK,
       do=[sitf("ed"), sitf("ki"), fc("ki", "teary"), fc("ki", "smile", "w4"), fc("ed", "smile"), look("ed", 25, 8, "w4")],
       props=[P("nw_press_off", 0.0, -5.0, 0, name="pr"), P("nw_stack", 5.4, 3.0, 0, name="s1"), P("nw_stack", -5.4, 3.0, 0, name="s2")],
       shots=[sh(0, ["ed", "ki"], 0.32, "chest", 0, el=10, fov=54, move="push", amount=0.06, **W)],

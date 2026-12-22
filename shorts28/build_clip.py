@@ -162,6 +162,11 @@ HAND_ON = {"rarm.swing": 60, "rarm.raise": -10, "head.nod": 8}
 
 
 
+def stroll(who, x, y, pace=0.6, stride=0.7, do="walk"):
+    """장면 내내 천천히 걷기 (중간에 멈춰 서지 않게 거리를 넉넉히 둠)."""
+    return dict(who=who, do=do, to=[x, y], at=0.0, pace=pace, stride=stride, stop=False)
+
+
 def run(who, x, y, at="w0", **kw):
     return dict(who=who, do="run", to=[x, y], at=at, **kw)
 
@@ -360,9 +365,9 @@ BEATS = [
       shots=[sh(0, "ma", 0.40, "chest", 8, el=0, fov=52, move="push", amount=0.08, **W)],
       sfx=[["pk_sea", 0.0, 0.3], ["pk_gull", 0.6, 0.3]]),
     # 5b 힘도 없고, 제일 느렸다
-    B(DECK, {"ma": [0.0, 2.0, 0], "c0": [3.4, 7.6, 0], "c1": [-3.4, 7.2, 0]}, look=SUN, text="힘도 없고, 제일 느렸다.",
-      do=[hold("ma", "pk_bucket", 0), pose("ma", BUCKET, 0.0, keep=True), dict(who="ma", do="carry", to=[0.0, 4.4], at=0.0), fc("ma", "grit"), run("c0", 3.4, 15.0, 0.0, pace=0.7, stride=0.6), run("c1", -3.4, 15.0, 0.0, pace=0.7, stride=0.6)] + fcs("laugh", "c0", "c1"),
-      shots=[sh(0, "ma", 0.38, "chest", 0, el=8, fov=54, move="push", amount=0.05, **W)],
+    B(DECK, {"ma": [0.0, 1.0, 0], "c0": [3.4, 7.6, 0], "c1": [-3.4, 7.2, 0]}, look=SUN, text="힘도 없고, 제일 느렸다.",
+      do=[hold("ma", "pk_bucket", 0), pose("ma", BUCKET, 0.0, keep=True), stroll("ma", 0.0, 7.0, 0.5, 0.7, "carry"), fc("ma", "grit"), run("c0", 3.4, 15.0, 0.0, pace=0.7, stride=0.6), run("c1", -3.4, 15.0, 0.0, pace=0.7, stride=0.6)] + fcs("laugh", "c0", "c1"),
+      shots=[sh(0, "ma", 0.38, "chest", 0, el=8, fov=54, follow=True, **W)],
       sfx=[["pk_run_wood", 0.0, 0.4], ["pk_bucket", "w2", 0.45]]),
     # 6 선장: 너 같은 느림보는, 절대 해적왕 못 돼!
     B(DECK, {"cp": [-2.2, 6.6, 330], "ma": [2.6, 7.6, 40]}, look=SUN,
@@ -381,8 +386,8 @@ BEATS = [
       sfx=[["pk_kitchen", 0.0, 0.4]]),
     # 8a 나는 매일 무거운 물통을 대신 들고,
     B(DECK, {"ma": [1.5, 3.0, 0], "gr": [-2.7, 0.6, 0]}, look=SUN, text="나는 매일 무거운 물통을 대신 들고,",
-      do=[hold("ma", "pk_bucket", 0), pose("ma", BUCKET, 0.0, keep=True), dict(who="ma", do="carry", to=[1.5, 7.0], at=0.0), walk("gr", -2.7, 4.6, 0.0), fc("ma", "grit"), fc("ma", "smile", "w3"), fc("gr", "smile")],
-      shots=[sh(0, ["ma", "gr"], 0.255, "chest", 0, el=6, fov=54, move="push", amount=0.05, **W)],
+      do=[hold("ma", "pk_bucket", 0), pose("ma", BUCKET, 0.0, keep=True), stroll("ma", 1.5, 9.0, 0.5, 0.7, "carry"), stroll("gr", -2.7, 6.6, 0.5, 0.7), fc("ma", "grit"), fc("ma", "smile", "w3"), fc("gr", "smile")],
+      shots=[sh(0, ["ma", "gr"], 0.255, "chest", 0, el=6, fov=54, follow=True, **W)],
       sfx=[["pk_bucket", 0.2, 0.45], ["pk_step_stone", 0.0, 0.25]]),
     # 8b 내 빵을 나눠 드렸다
     B(GAL, {"ma": [2.4, 6.6, 35], "gr": [-2.4, 6.4, 325]}, look=GW, text="내 빵을 나눠 드렸다.",
@@ -456,9 +461,9 @@ BEATS = [
       shots=[sh(0, "mc", 0.38, "chest", 6, el=8, fov=54, follow=True, **W)],
       sfx=[["pk_run_wood", 0.0, 0.6], ["pk_fall", 0.0, 0.5], ["pk_warm", "w1", 0.4]]),
     # 19 우리는 맨 꼴찌로, 마지막 방에 도착했다
-    B(VG, {"ma": [2.3, -3.0, 0], "gr": [-2.3, -4.2, 0]}, look="pk_vault_dark",
-      do=[walk("ma", 2.3, 3.2, 0.0), walk("gr", -2.3, 2.0, 0.0), fc("ma", "awe"), fc("gr", "neutral")],
-      shots=[sh(0, ["ma", "gr"], "wide", "chest", 0, el=4, fov=52, move="push", amount=0.05, **W)],
+    B(VG, {"ma": [2.3, -9.6, 0], "gr": [-2.3, -10.8, 0]}, look="pk_vault_dark",
+      do=[stroll("ma", 2.3, 3.4), stroll("gr", -2.3, 2.2), fc("ma", "awe"), fc("gr", "neutral")],
+      shots=[sh(0, ["ma", "gr"], "wide", "chest", 0, el=4, fov=52, follow=True, **W)],
       sfx=[["pk_step_stone", 0.0, 0.5], ["pk_cave", 0.0, 0.35]]),
     # 20 못생긴 돌 병사들 너머에, 해적왕의 상자가 있었다
     B(VF, {}, look=VFL,
@@ -521,8 +526,8 @@ BEATS = [
       shots=[sh(0, "gr", 0.38, "chest", 0, el=-2, fov=52, move="push", amount=0.12, **W)],
       sfx=[["pk_truth", 0.0, 0.45]]),
     # 26b 다리도, 절지 않고
-    B(VG, {"gr": [0.0, 0.0, 0]}, look="pk_vault_dark", text="다리도, 절지 않고.",
-      do=[walk("gr", 0.0, 4.2, 0.0), fc("gr", "smile")],
+    B(VG, {"gr": [0.0, -6.4, 0]}, look="pk_vault_dark", text="다리도, 절지 않고.",
+      do=[stroll("gr", 0.0, 3.1, 0.75, 0.75), fc("gr", "smile")],
       shots=[sh(0, "gr", 0.38, "chest", 0, el=2, fov=52, follow=True, **W)],
       sfx=[["pk_step_stone", 0.0, 0.6]]),
     # 27a 할아버지가 횃불을 들었다
@@ -581,8 +586,8 @@ BEATS = [
       shots=[sh(0, "gk", 0.44, "chest", -6, el=2, fov=50, move="push", amount=0.08, **W)]),
     # 33 그래서 해적왕은, 다리를 저는 요리사인 척, 맨 뒤에서 걸었다
     B(DECK, {"gr": [0.0, -1.0, 0], "c0": [2.6, 3.2, 0], "c1": [-2.6, 3.8, 0], "cp": [0.0, 5.0, 0]}, look=SUN,
-      do=[walk("gr", 0.0, 2.4, 0.0), walk("c0", 2.6, 7.4, 0.0), walk("c1", -2.6, 8.0, 0.0), walk("cp", 0.0, 10.0, 0.0), fc("gr", "neutral"), fc("cp", "smug"), fc("gr", "calm_sad", "w5")] + fcs("neutral", "c0", "c1"),
-      shots=[sh(0, ["gr", "c0", "c1"], "wide", "chest", 0, el=15, fov=56, **W), sh("w4", "gr", "medium", "chest", 6, el=2, fov=52, move="push", amount=0.05, **W)],
+      do=[stroll("gr", 0.0, 9.0, 0.45, 0.5), stroll("c0", 2.6, 13.2, 0.45, 0.5), stroll("c1", -2.6, 13.8, 0.45, 0.5), stroll("cp", 0.0, 15.0, 0.45, 0.5), fc("gr", "neutral"), fc("cp", "smug"), fc("gr", "calm_sad", "w5")] + fcs("neutral", "c0", "c1"),
+      shots=[sh(0, ["gr", "c0", "c1"], "wide", "chest", 0, el=15, fov=56, follow=True, **W), sh("w4", "gr", "medium", "chest", 6, el=2, fov=52, follow=True, **W)],
       sfx=[["pk_sea", 0.0, 0.35], ["pk_run_wood", 0.0, 0.2]]),
     # 34 누가 돌아봐 주는지, 10년을 기다리면서
     B(DECK, {"gr": [0.0, 5.0, 0]}, look=LEG,

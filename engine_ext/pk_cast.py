@@ -306,9 +306,15 @@ M_SKIN, M_HAIR = "#F6CFA9", ("sea_tail", "#F2835D")
 G_HAIR, Y_HAIR = ("silver_braid", SILVER), ("silver_braid", "#5A3828")
 
 
+def hair_tie():
+    """꽁지를 묶은 끈 (도톰한 고리)."""
+    c = pk_hair.SEA_TIE
+    return DR.ring_tube(lambda a: c + np.array([0.15 * math.sin(a), 0.03 * math.cos(a), 0.145 * math.cos(a)]), lambda a, b: (0.055, 0.07), 40, 14)
+
+
 def maru(extra=(), hair=M_HAIR, **kw):
     ex = DR.cuffs(ARMS, 0.02, 0.24, CREAM_D, 1.18) + towel(CLOTH, CLOTH_D) + list(kw.pop("extras", ()))
-    s = Q(M_SKIN, hair, 301, 0.88, ex, [("Torso", lambda: DR.ring_tube(DR._neck_path(0.64, 0.53, 0.96, 1.05), lambda a, b: (0.12, 0.11)), TEAL, "plain")] + list(extra),
+    s = Q(M_SKIN, hair, 301, 0.88, ex, [("Torso", lambda: DR.ring_tube(DR._neck_path(0.64, 0.53, 0.96, 1.05), lambda a, b: (0.12, 0.11)), TEAL, "plain"), ("Head", hair_tie, TEAL, "grass")] + list(extra),
           ((-0.62, BROWN), (-0.72, shade_hex(BROWN)), (-0.9, "#4A3226"), (-2, "#2E2019")), 0.3, kind="stripe", main=CREAM, stripe=TEAL, belt=BROWN, sleeve=0.02)
     return dict(s, **kw)
 

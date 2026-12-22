@@ -70,16 +70,50 @@ def _edge(H, rng, y0, y1):
 
 
 # ------------------------------------------------------------------ 마루
+SEA_TIE = np.array([0.0, 0.05, 0.87])                             # 끈 자리 (pk_cast 의 끈 메시도 이 값을 씀)
+SEA_AX = [(0, 0.17, 0.8), (0, 0.05, 0.88), (0.01, -0.12, 0.97), (0.03, -0.38, 1.0), (0.05, -0.62, 0.96)]
+
+
+def _fan(H, rng, tie, z0, off, n=31, wide=0.4):
+    """정수리 뒤쪽에서 부채꼴로 내려와 끈 자리로 모이는 빈틈없는 겉머리."""
+    for layer in range(2):
+        for k in range(n):
+            u = -1 + 2 * (k + 0.5 + 0.5 * layer) / n
+            c = 1 - 0.5 * u * u                                 # 가장자리 가닥은 낮고 안쪽으로 (뒤통수 모서리가 뿔처럼 솟지 않게)
+            P = [(0.7 * wide * u, 0.61, z0), (wide * u, 0.5 + 0.1 * c, 0.36 + 0.1 * c), (0.9 * wide * u, 0.5 + 0.5 * (tie[1] - 0.5), 0.58 + 0.06 * c),
+                 (0.4 * wide * u, tie[1] + 0.12, tie[2] - 0.1), (0.07 * u, tie[1] + 0.01, tie[2])]
+            H.add(curve(P, 34, lambda q: OFF + (off + 0.01 * layer) * _ss(q, 0.1, 0.5)), rng.uniform(0.12, 0.14), 0.055, _outward, taper=0.3)
+
+
+def _back_fall(H, rng):
+    """뒤통수: 정수리에서 목덜미까지 곧게 내려오는 매끈한 결 + 끈으로 묶어 아래로 늘어진 짧은 꽁지."""
+    for layer in range(3):
+        n = 30 - layer
+        for k in range(n):
+            u = -1 + 2 * (k + 0.5 + 0.5 * (layer % 2)) / n
+            a = math.pi - math.radians(74) * u
+            s, c = math.sin(a), -math.cos(a)
+            o = 0.012 * layer
+            y1 = -0.37 + 0.04 * layer + 0.02 * u * u + rng.uniform(-0.008, 0.008)
+            P = [(s * 0.1, 0.62, 0.02 + 0.1 * abs(c)), (s * 0.42, 0.62, 0.05 + c * 0.38), (s * 0.63, 0.5, c * 0.63), (s * 0.67, 0.2, c * 0.67), (s * 0.67, -0.12, c * 0.67), (s * 0.655, y1, c * 0.655)]
+            H.add(curve(P, 40, lambda q, o=o: OFF + 0.004 + (0.048 + o) * _ss(q, 0.12, 0.4)), rng.uniform(0.14, 0.165), 0.055, _outward, taper=0.45)
+    _fan(H, rng, SEA_TIE, 0.3, 0.075)
+    ax = curve(SEA_AX, 34, 0.0)
+    GH._bundle(H, rng, ax, rad=0.15, wave=0.012, tip=0.78, r0=0.05)
+
+
 def _sea(H, rng):
     H.cap(OFF * 0.8, front_line=0.34, back_low=-0.4, side_low=-0.06)
     d = np.array([0.0, 0.0, 1.0])
-    tie = on_surface(d, OFF + 0.05)
+    tie = on_surface(d, OFF + 0.05)                             # 옆 결이 모이는 자리
     _back_gather(H, rng, tie)
     _side_sweep(H, rng, tie)
     _edge(H, rng, 0.45, -0.34)
+    n0 = [len(q) for q in (H.V, H.N, H.U, H.F)]                 # 첫 판 꽁지: 앞머리 난수 순서만 지키려고 돌리고 모양은 버림
     GH._wrap(H, tie, d, r=0.12)
-    axis = curve([tie + d * 0.04, tie + np.array([0.02, 0.03, 0.2]), (0.07, -0.02, 1.02), (0.14, -0.13, 1.14), (0.21, -0.2, 1.22)], 34, 0.0)
-    GH._bundle(H, rng, axis, rad=0.12, wave=0.02, tip=0.7)
+    GH._bundle(H, rng, curve([tie + d * 0.04, tie + np.array([0.02, 0.03, 0.2]), (0.07, -0.02, 1.02), (0.14, -0.13, 1.14), (0.21, -0.2, 1.22)], 34, 0.0), rad=0.12, wave=0.02, tip=0.7)
+    for q, n in zip((H.V, H.N, H.U, H.F), n0):
+        del q[n:]
     for sx in (-1, 1):                                          # 바람에 뒤로 날리는 옆머리: 관자놀이에서 귀 위를 지나 뒤·바깥으로 들림
         for layer in range(3):
             for k in range(9):
@@ -103,6 +137,7 @@ def _sea(H, rng):
         y1 = 0.37 + 0.05 * math.sin(2.2 * k) * (1 - 0.5 * t) - 0.06 * _ss(t, 0.75, 1.0)
         P = [(x0 * 0.7, 0.64, -0.12 + 0.1 * t), (x0 + 0.1 * t, 0.675, -0.36), (math.sin(a) * 0.62, 0.55, -math.cos(a) * 0.62), (math.sin(b) * 0.67, y1, -math.cos(b) * 0.67)]
         H.add(curve(P, 28, OFF + 0.03 + 0.012 * (k % 2)), rng.uniform(0.15, 0.18), 0.06, _outward, taper=0.88)
+    _back_fall(H, np.random.default_rng(2801))                  # 맨 끝에 더해 앞모습은 첫 판과 똑같게
 
 
 # ------------------------------------------------------------------ 할아버지 / 해적왕
@@ -176,6 +211,7 @@ def _silver(H, rng, beard=True):
             u = np.array([math.cos(q), 0, math.sin(q)])
             H.add(curve([e + u * 0.02 + [0, 0.05, 0], e + u * 0.075 + [0, -0.05, 0], e + u * 0.07 + [0, -0.13, 0], e + u * 0.02 + [0, -0.22, 0]], 12, 0.0), 0.075, 0.045,
                   lambda c, u=u: u, taper=0.8)
+    _fan(H, np.random.default_rng(2802), tie, 0.1, 0.055, n=41, wide=0.53)   # 맨 끝에 더해 앞모습은 그대로
 
 
 # ------------------------------------------------------------------ 쇠수염 선장

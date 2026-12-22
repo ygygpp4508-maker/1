@@ -11,9 +11,9 @@ sys.path.insert(0, HERE)
 s = open(os.path.join(HERE, "build_clip.py"), encoding="utf8").read()
 i = s.index("    # 1 ", s.index("BEATS = ["))
 j = s.index("    # 2a ", i)
-s = s[:i] + '''    B(BEACH, {"se": [2.0, 2.0, 40], "ka": [-2.0, 2.0, 320]}, look=DAY,
-      do=[pose("se", ARMS_X, 0.0, keep=True), pose("ka", FIST, 0.0, keep=True), fc("se", "cold"), fc("ka", "grit")],
-      props=[LINE, mk("view", 0.0, 2.0, -3.4, 9, 12)],
+s = s[:i] + '''    B(BEACH, {"se": [2.35, 2.0, 35], "ka": [-2.35, 2.0, 325]}, look=DAY,
+      do=[fc("se", "cold"), fc("ka", "smug")],
+      props=[LINE, mk("view", 0.0, 2.0, -3.6, 10.4, 12)],
       shots=[sh(0, "prop:view", 1.0, "chest", 0, el=8, fov=46, **W)]),
 ''' + s[j:]
 sys.argv = ["build_clip.py", sys.argv[1], sys.argv[2], "isle_thumb"]

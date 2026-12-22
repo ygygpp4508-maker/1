@@ -211,7 +211,7 @@ def desk_set(x, y, chair_y, w=2.7, d=1.9, top=2.6, face=1):
         B.box((x + sx * lx, y + face * ly, (top - 0.2) / 2), (0.24, 0.24, top - 0.2), steel)      # ㄷ자 다리: 기둥은 앞쪽에만 (앉은 다리와 안 닿음)
         B.box((x + sx * lx, y - face * 0.12, 0.09), (0.34, 2 * ly + 0.2, 0.24), steel)
         B.box((x + sx * lx, y - face * 0.05, top - 0.28), (0.16, 2 * ly + 0.1, 0.16), steel)
-    B.box((x, y + face * ly, top - 0.6), (2 * lx, 0.08, 0.72), tray)               # 앞 가림판
+    B.box((x, y + face * ly, top - 1.24), (2 * lx, 0.08, 2.0), tray)               # 앞 가림판 (앉은 다리가 안 보이게 아래까지)
     s = 1.0
     for sx in (-1, 1):
         for sy in (-1, 1):

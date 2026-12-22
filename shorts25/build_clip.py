@@ -165,6 +165,11 @@ def run(who, x, y, at="w0", **kw):
     return dict(who=who, do="run", to=[x, y], at=at, **kw)
 
 
+def jog(who, x, y, at="w0"):
+    """짧은 보폭 달리기 (초당 약 12칸): 장면 끝까지 멈추지 않게 멀리 잡음."""
+    return dict(who=who, do="jog", to=[x, y], at=at)
+
+
 def swap(a, b, at):
     """a 를 감추고 같은 자리의 b 를 보여 줌."""
     return [dict(who=a, do="hide", at=at), dict(who=b, do="show", at=at)]
@@ -291,7 +296,7 @@ BEATS = [
       sfx=[["nw_whoosh", 0.0, 0.35], ["nw_truth", "w3", 0.4]]),
     # 3a 나는 신문 배달부 은찬
     B(ALLEY, {"eu": [1.2, -9.0, 0]}, look=DAWN, text="나는 신문 배달부 은찬.",
-      do=[walk("eu", 1.2, 2.0, 0.0), hold("eu", "nw_hand_bundle", 0), fc("eu", "smile"), look("eu", -10, -4, "w2")],
+      do=[walk("eu", 1.2, 9.0, 0.0), hold("eu", "nw_hand_bundle", 0), fc("eu", "smile"), look("eu", -10, -4, "w2")],
       shots=[sh(0, "eu", "wide", "chest", -8, el=4, fov=52, follow=True, **W)],
       sfx=[["nw_step", 0.0, 0.4], ["nw_bird", 0.0, 0.35]]),
     # 3b 일주일 전부터, 내일 신문이 하루 먼저 온다
@@ -307,15 +312,15 @@ BEATS = [
       shots=[sh(0, "prop:pf", 0.5, "chest", 8, el=0, fov=52, move="push", amount=0.1, **W)],
       sfx=[["nw_paper", 0.0, 0.45]]),
     # 5 소나기가 온다던 날엔, 나만 우산을 썼다
-    B(ALLEY, {"eu": [1.9, 2.6, 0], "f0": [-2.8, -9.0, 0], "f1": [6.6, -11.0, 0]}, look=RAIN,
-      do=[hold("eu", "nw_umbrella", 0), pose("eu", UMB, 0.0, keep=True), fc("eu", "smug"), run("f0", -2.8, 7.0, 0.0), run("f1", 6.6, 4.0, 0.4), fc("f0", "scream"), fc("f1", "teary"),
+    B(ALLEY, {"eu": [1.9, 2.6, 0], "f0": [-3.6, -9.0, 0], "f1": [6.6, -11.0, 0]}, look=RAIN,
+      do=[hold("eu", "nw_umbrella", 0), pose("eu", UMB, 0.0, keep=True), fc("eu", "smug"), run("f0", -3.6, 30.0, 0.0), run("f1", 6.6, 30.0, 0.4), fc("f0", "scream"), fc("f1", "teary"),
           pose("f0", HANDS_UP, 0.0, keep=True), look("eu", -20, 0, "w3")],
       props=[P("nw_rainfall", 0.0, 0.0, 0, name="rain")],
       shots=[sh(0, "eu", 0.4, "chest", 0, el=4, fov=54, move="push", amount=0.05, **W)],
       sfx=[["nw_umbrella", 0.1, 0.5]] + loopsfx("nw_rain", 3.2, 0.5) + [["nw_run", 0.3, 0.35]]),
     # 6a 급식에 돈가스가 나온 날엔,
-    B(LUNCH, {"eu": [0.0, -2.0, 0], "f2": [2.8, -7.0, 0], "f3": [-2.8, -7.6, 0]}, look="nw_lunch_day", text="급식에 돈가스가 나온 날엔,",
-      do=[run("eu", 0.0, 12.0, 0.0), run("f2", 2.8, 5.0, 0.0), run("f3", -2.8, 4.4, 0.0), fc("eu", "laugh"), fc("f2", "scream"), fc("f3", "grit")],
+    B(LUNCH, {"eu": [0.0, 0.5, 0], "f2": [2.8, -3.2, 0], "f3": [-2.8, -3.6, 0]}, look="nw_lunch_day", text="급식에 돈가스가 나온 날엔,",
+      do=[jog("eu", 0.0, 27.0, 0.0), jog("f2", 2.8, 23.0, 0.0), jog("f3", -2.8, 22.6, 0.0), fc("eu", "laugh"), fc("f2", "scream"), fc("f3", "grit")],
       shots=[sh(0, "eu", "wide", "chest", 0, el=4, fov=56, follow=True, **W)],
       sfx=[["nw_lunchbell", 0.0, 0.45], ["nw_run", 0.1, 0.5]]),
     # 6b 내가 일등으로 달렸다
@@ -386,7 +391,7 @@ BEATS = [
       sfx=[["nw_blanket", "w1-0.1", 0.7]]),
     # 16b 사라지는 것보다, 그게 더 무서웠다
     B(ALLEY, {"eu": [0.0, -12.0, 0]}, look=NOON, text="사라지는 것보다, 그게 더 무서웠다.",
-      do=[run("eu", 0.0, 8.0, 0.0), fc("eu", "determined")],
+      do=[jog("eu", 0.0, 24.0, 0.0), fc("eu", "determined")],
       shots=[sh(0, "eu", "wide", "chest", -6, el=2, fov=54, follow=True, **W)],
       sfx=[["nw_run", 0.0, 0.5]]),
     # 17 은찬: 다들 피하세요! 시계탑이 무너져요!
@@ -441,7 +446,7 @@ BEATS = [
       sfx=[["nw_throw", 0.1, 0.6], ["nw_throw", 0.35, 0.5]]),
     # 25a 지붕 위로,
     B(ROOF, {"eu": [0.0, -8.0, 0]}, look="nw_roof_day", text="지붕 위로,",
-      do=[run("eu", 0.0, 4.0, 0.0), fc("eu", "laugh")],
+      do=[jog("eu", 0.0, 14.0, 0.0), fc("eu", "laugh")],
       props=[P("nw_flyers", 0.0, -2.0, 0, name="fl")],
       shots=[sh(0, "eu", "wide", "chest", 8, el=8, fov=56, follow=True, **W)],
       sfx=[["nw_run", 0.0, 0.5], ["nw_throw", 0.2, 0.4]]),
@@ -481,10 +486,10 @@ BEATS = [
       shots=[sh(0, ["f0", "f1", "f2"], "wide", "chest", 0, el=4, fov=52, move="push", amount=0.08, **W)],
       sfx=[["nw_silence", 0.0, 0.7]]),
     # 28b 그리고 모두가, 뛰기 시작했다
-    B(PLAZA, {"f0": [5.4, -4.0, 0], "f1": [0.0, -3.0, 0], "f2": [-5.4, -4.0, 0], "f4": [2.7, -8.0, 0], "f5": [-2.7, -8.0, 0], "ma": [0.0, -10.0, 0]}, look="nw_plaza_gold+no_flags", text="그리고 모두가, 뛰기 시작했다.",
-      do=[run("f0", 5.4, 12.0, 0.1), run("f1", 0.0, 13.0, 0.0), run("f2", -5.4, 12.0, 0.15), run("f4", 2.7, 8.0, 0.1), run("f5", -2.7, 8.0, 0.2), run("ma", 0.0, 5.0, 0.1)] + [fc(k, "scream") for k in ("f0", "f1", "f2", "f4", "f5", "ma")],
+    B(PLAZA, {"f0": [5.4, -10.5, 0], "f1": [0.0, -9.5, 0], "f2": [-5.4, -10.5, 0], "f4": [2.7, -13.5, 0], "f5": [-2.7, -13.5, 0], "ma": [0.0, -15.0, 0]}, look="nw_plaza_gold+no_flags", text="그리고 모두가, 뛰기 시작했다.",
+      do=[jog("f0", 5.4, 29.0, 0.1), jog("f1", 0.0, 30.0, 0.0), jog("f2", -5.4, 29.0, 0.15), jog("f4", 2.7, 25.0, 0.1), jog("f5", -2.7, 25.0, 0.2), jog("ma", 0.0, 22.0, 0.1)] + [fc(k, "scream") for k in ("f0", "f1", "f2", "f4", "f5", "ma")],
       props=[tower("5"), P("nw_flyers", 0.0, 0.0, 0, name="fl")],
-      shots=[sh(0, ["f0", "f1", "f2"], "wide", "chest", 0, el=9, fov=58, follow=True, **W)],
+      shots=[sh(0, ["f0", "f1", "f2"], "wide", "chest", 0, el=9, fov=66, follow=True, **W)],
       sfx=[["nw_stampede", 0.0, 0.7]]),
     # 29 소이: 됐어! 광장이 텅 비었어!
     B(PLAZA, {"so": [-2.3, 3.0, 351], "eu": [2.3, 3.0, 10]}, look=DUSK,

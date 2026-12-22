@@ -261,7 +261,7 @@ def tower(kind):
 
 def page(prop, **kw):
     """신문 클로즈업: 세워 둔 큰 신문 (폭 9)."""
-    return P(prop, 0.0, 0.0, 0.2, name="page", **kw)
+    return P(prop, 0.0, 0.0, kw.pop("z", 0.2), name="page", **kw)
 
 
 CLOSE = dict(world_az=True, drift=0.05)
@@ -275,7 +275,7 @@ BEATS = [
       sfx=[["nw_paper", 0.0, 0.5], ["nw_sting", "w4", 0.45], ["nw_bird", 0.6, 0.25]]),
     # 2 제목은, 도시를 구하고 사라진 소년
     B(ALLEY, {}, look=DAWN, props=[page("nw_page_top"), PV_TOP],
-      shots=[sh(0, "prop:cv", 0.4, "chest", 0, el=3, fov=48, move="push", amount=0.03, **CLOSE)],
+      shots=[sh(0, "prop:cv", 0.5, "chest", 0, el=3, fov=48, move="push", amount=0.03, **CLOSE)],
       sfx=[["nw_whoosh", 0.0, 0.35], ["nw_truth", "w3", 0.4]]),
     # 3a 나는 신문 배달부 은찬
     B(ALLEY, {"eu": [1.2, -9.0, 0]}, look=DAWN, text="나는 신문 배달부 은찬.",
@@ -312,7 +312,7 @@ BEATS = [
       sfx=[["nw_warm", 0.1, 0.5]]),
     # 7 소이: 너 요즘, 왜 이렇게 운이 좋아?
     B(CLUB, {"so": [0.0, 3.0, 0]}, look="nw_club_day",
-      do=[fc("so", "cold"), pose("so", THINK, 0.0, keep=True), look("so", 12, 0, "w2")],
+      do=[fc("so", "cold"), pose("so", CHAT, 0.0, keep=True), look("so", 12, 0, "w2")],
       shots=[sh(0, "so", "medium", "chest", -10, el=0, fov=52, move="push", amount=0.12, **W)],
       sfx=[["nw_whoosh", 0.0, 0.3]]),
     # 8 학교 신문 기자, 소이. 눈치가 너무 빠르다
@@ -327,7 +327,7 @@ BEATS = [
       sfx=[["nw_silence", 0.0, 0.5], ["nw_sting", "w3", 0.35]]),
     # 10 하필 신문은, 아래쪽 절반이 찢겨 있었다
     B(ALLEY, {}, look=DAWN, props=[page("nw_page_top"), mk("cv2", 0.0, 0.3, -2.6, 8.4, 6.4)],
-      shots=[sh(0, "prop:cv2", 0.44, "chest", 0, el=2, fov=48, move="push", amount=0.03, **CLOSE)],
+      shots=[sh(0, "prop:cv2", 0.52, "chest", 0, el=2, fov=48, move="push", amount=0.03, **CLOSE)],
       sfx=[["nw_tear", "w3", 0.4]]),
     # 11a 은찬: 저녁 여섯 시. 축제 광장의
     B(ALLEY, {"eu": [0.0, 2.0, 350]}, look=DAWN, text="저녁 여섯 시. 축제 광장의",
@@ -335,13 +335,13 @@ BEATS = [
       shots=[sh(0, "eu", "medium", "chest", 10, el=2, fov=52, move="push", amount=0.08, **W)],
       sfx=[["nw_tick", 0.0, 0.4]]),
     # 11b 시계탑이, 무너진다고?
-    B(PLAZA, {"f0": [5.0, -4.0, 30], "f3": [-5.0, -3.0, 330]}, look=DAY, text="시계탑이, 무너진다고?",
+    B(PLAZA, {"f0": [5.0, -4.0, 30], "f3": [-5.0, -3.0, 330]}, look="nw_plaza_day+no_cross", text="시계탑이, 무너진다고?",
       props=[tower("day"), mk("tv", 0.0, -20.0, 0.0, 12.0, 34.0)],
       do=[fc("f0", "smile"), fc("f3", "laugh")],
       shots=[sh(0, "prop:tv", 0.82, "chest", 6, el=-6, fov=58, move="push", amount=0.05, **W)],
       sfx=[["nw_bell", 0.0, 0.5]]),
     # 12 온 도시가 모이는, 바로 그 시간이었다
-    B(PLAZA, {"f0": [6.4, 0.0, 330], "f1": [2.2, 1.0, 30], "f2": [-2.2, 1.0, 330], "f3": [-6.4, 0.0, 30], "f4": [4.4, -4.6, 0], "f5": [-4.4, -4.6, 0]}, look=GOLD,
+    B(PLAZA, {"f0": [6.4, 0.0, 330], "f1": [2.2, 1.0, 30], "f2": [-2.2, 1.0, 330], "f3": [-6.4, 0.0, 30], "f4": [4.4, -4.6, 0], "f5": [-4.4, -4.6, 0]}, look="nw_plaza_gold+no_flags",
       do=[fc(k, "laugh") for k in ("f0", "f2", "f4")] + [fc(k, "smile") for k in ("f1", "f3", "f5")] + [pose("f4", CHEER, 0.3, keep=True), pose("f5", CHEER, 0.5, keep=True)],
       props=[tower("day")],
       shots=[sh(0, ["f0", "f1", "f2", "f3"], "wide", "chest", 0, el=6, fov=56, move="pull", amount=0.08, **W)],
@@ -353,21 +353,21 @@ BEATS = [
     # 13b 나는, 이불 속에 숨었다
     B(ROOM, {"ep": [0.0, 0.0, 0]}, look="nw_room_day", text="나는, 이불 속에 숨었다.",
       do=[dict(who="ep", do="sit", on="bed", at=-2.0), pose("ep", BEDSIT, 0.0, keep=True), fc("ep", "fear"), look("ep", 14, 0, "w2")],
-      props=[P("nw_blanket", 0.0, 0.0, 1.4, name="blk")],
+      props=[P("nw_blanket_sit", 0.0, 0.0, 1.4, name="blk")],
       shots=[sh(0, "prop:blk", 0.42, "chest", 0, el=6, fov=52, move="push", amount=0.1, **W)],
       sfx=[["nw_blanket", 0.0, 0.55]]),
     # 14 그러자 신문 글자가, 스르륵 바뀌었다
     B(ROOM, {}, look="nw_room_day", props=[page("nw_page_change", delay="w3-0.1"), PV_TOP],
-      shots=[sh(0, "prop:cv", 0.4, "chest", 0, el=3, fov=48, move="push", amount=0.02, **CLOSE)],
+      shots=[sh(0, "prop:cv", 0.5, "chest", 0, el=3, fov=48, move="push", amount=0.02, **CLOSE)],
       sfx=[["nw_morph", "w3-0.1", 0.65]]),
     # 15 아무도 구하지 못했다
     B(ROOM, {}, look="nw_room_day", props=[page("nw_page_bad"), PV_TOP],
-      shots=[sh(0, "prop:cv", 0.46, "chest", 0, el=2, fov=48, move="push", amount=0.08, **CLOSE)],
+      shots=[sh(0, "prop:cv", 0.53, "chest", 0, el=2, fov=48, move="push", amount=0.08, **CLOSE)],
       sfx=[["nw_sting", 0.1, 0.5]]),
     # 16a 나는 이불을 걷어찼다
     B(ROOM, {"ep": [0.0, 0.0, 0]}, look="nw_room_day", text="나는 이불을 걷어찼다.",
       do=[dict(who="ep", do="sit", on="bed", at=-2.0), pose("ep", BEDSIT, 0.0, keep=True), fc("ep", "grit"), fc("ep", "determined", "w1")],
-      props=[P("nw_blanket", 0.0, 0.0, 1.4, name="b0", hide="w1"), P("nw_blanket_off", 0.0, 0.0, 1.4, name="b1", show="w1", hide="w1+0.65", delay="w1")],
+      props=[P("nw_blanket_sit", 0.0, 0.0, 1.4, name="b0", hide="w1"), P("nw_blanket_sit_off", 0.0, 0.0, 1.4, name="b1", show="w1", hide="w1+0.65", delay="w1")],
       shots=[sh(0, "ep", "wide", "chest", 6, el=4, fov=52, move="push", amount=0.1, **W)],
       sfx=[["nw_blanket", "w1-0.1", 0.7]]),
     # 16b 사라지는 것보다, 그게 더 무서웠다
@@ -400,7 +400,7 @@ BEATS = [
       sfx=[["nw_whoosh", 0.0, 0.35]]),
     # 21 신문 구석에, 아주 작은 기사가 있었다
     B(CLUB, {}, look="nw_club_day", props=[page("nw_page_corner"), PV_TOP],
-      shots=[sh(0, "prop:cv", 0.4, "chest", 0, el=3, fov=48, move="push", amount=0.05, **CLOSE)],
+      shots=[sh(0, "prop:cv", 0.5, "chest", 0, el=3, fov=48, move="push", amount=0.05, **CLOSE)],
       sfx=[["nw_paper", 0.0, 0.45], ["nw_truth", "w2", 0.4]]),
     # 22 은찬: 다섯 시 정각. 시장님 머리에, 비둘기가 똥을 싼다?
     B(CLUB, {"eu": [2.2, 3.0, 340], "so": [-2.3, 3.0, 20]}, look="nw_club_day",
@@ -410,7 +410,7 @@ BEATS = [
     # 23 우리는 그 기사를, 수백 장 찍어 냈다
     B(CLUB, {"eu": [4.0, 0.4, 20], "so": [-4.0, 0.4, 340]}, look="nw_club_day",
       do=[fc("eu", "laugh"), fc("so", "laugh"), pose("eu", FIST, 0.2, keep=True), pose("so", CHEER, 0.3, keep=True)],
-      props=[P("nw_copystream", 0.0, 0.0, 0, name="cs"), P("nw_stack", 1.7, 3.4, 0, name="s1", show="w3"), P("nw_stack", -1.7, 3.6, 0, name="s2", show="w4")],
+      props=[P("nw_copystream", 0.0, -1.55, 0, name="cs"), P("nw_stack", 1.9, 3.0, 0, name="s1", show="w3"), P("nw_stack", -1.9, 3.0, 0, name="s2", show="w4")],
       shots=[sh(0, ["eu", "so"], "wide", "chest", 0, el=8, fov=52, move="push", amount=0.06, **W)],
       sfx=[["nw_copy", 0.0, 0.6], ["nw_copy", 2.0, 0.5], ["nw_pop", "w3", 0.35], ["nw_pop", "w4", 0.35]]),
     # 24a 그리고 나는, 내가 제일 잘하는 걸 했다
@@ -437,7 +437,7 @@ BEATS = [
       shots=[sh(0, "f1", 0.38, "chest", 0, el=4, fov=52, **W)],
       sfx=[["nw_glass", 0.0, 0.5], ["nw_throw", 0.1, 0.5]]),
     # 25c 시장님 손에도 한 장
-    B(PLAZA, {"eu": [2.4, 2.4, 60], "ma": [-2.6, 2.0, 320]}, look=GOLD, text="시장님 손에도 한 장.",
+    B(PLAZA, {"eu": [2.4, 2.4, 25], "ma": [-2.6, 2.0, 330]}, look=GOLD, text="시장님 손에도 한 장.",
       do=[hold("eu", "nw_hand_flyer", 0, "w2"), pose("eu", OFFER, 0.0, keep=True), hold("ma", "nw_hand_flyer", "w2"), pose("ma", READ_PAPER, "w2", keep=True), fc("eu", "smile"), fc("ma", "neutral"), fc("ma", "shock", "w2")],
       props=[tower("day")],
       shots=[sh(0, ["eu", "ma"], "wide", "chest", 0, el=4, fov=52, move="push", amount=0.06, **W)],
@@ -455,18 +455,18 @@ BEATS = [
     # 27b 철퍽
     B(PLAZA, {"ma": [0.0, 2.0, 0]}, look=GOLD, text="철퍽.",
       do=[fc("ma", "smug"), fc("ma", "shock", 0.35), pose("ma", ARMS_X, 0.0, keep=True), pose("ma", {"arms.swing": (20, 20), "arms.raise": (24, 24)}, 0.4, keep=True)],
-      props=[tower("5"), P("nw_poop", 0.0, 2.0, 5.5, name="po", hide=0.4), P("nw_poop_head", 0.0, 2.0, 5.42, name="ph", show=0.4, delay=0.4), P("nw_pigeon_fly", 0.6, 1.0, 9.4, name="pg", path=[[0.0, 0.6, 1.0, 270, 9.2], [1.6, -7.0, -3.0, 270, 11.0]])],
+      props=[tower("5"), P("nw_poop", 0.0, 2.0, 5.42, name="po", hide=0.42), P("nw_poop_head", 0.0, 2.0, 5.42, name="ph", show=0.375, delay=0.375), P("nw_pigeon_fly", 0.6, 1.0, 9.4, name="pg", path=[[0.0, 0.6, 1.0, 270, 9.2], [1.6, -7.0, -3.0, 270, 11.0]])],
       shots=[sh(0, "ma", 0.4, "chest", 0, el=2, fov=54, move="push", amount=0.1, **W)],
       sfx=[["nw_splat", 0.37, 0.8], ["nw_flap", 0.5, 0.4]]),
     # 28a 광장이 조용해졌다
-    B(PLAZA, {"f0": [4.6, 1.6, 0], "f1": [0.0, 3.0, 0], "f2": [-4.6, 1.6, 0], "f4": [2.4, -3.4, 0], "f5": [-2.4, -3.4, 0]}, look=GOLD, text="광장이 조용해졌다.",
+    B(PLAZA, {"f0": [4.6, 1.6, 0], "f1": [0.0, 3.0, 0], "f2": [-4.6, 1.6, 0], "f4": [2.4, -3.4, 0], "f5": [-2.4, -3.4, 0]}, look="nw_plaza_gold+no_flags", text="광장이 조용해졌다.",
       do=[hold("f0", "nw_hand_flyer", 0), hold("f1", "nw_hand_flyer", 0), hold("f2", "nw_hand_flyer", 0)] + [pose(k, READ_PAPER, 0.0, keep=True) for k in ("f0", "f1", "f2")]
       + [fc(k, "shock") for k in ("f0", "f1", "f2", "f4", "f5")],
       props=[tower("5")],
       shots=[sh(0, ["f0", "f1", "f2"], "wide", "chest", 0, el=4, fov=52, move="push", amount=0.08, **W)],
       sfx=[["nw_silence", 0.0, 0.7]]),
     # 28b 그리고 모두가, 뛰기 시작했다
-    B(PLAZA, {"f0": [5.4, -4.0, 0], "f1": [0.0, -3.0, 0], "f2": [-5.4, -4.0, 0], "f4": [2.7, -8.0, 0], "f5": [-2.7, -8.0, 0], "ma": [0.0, -10.0, 0]}, look=GOLD, text="그리고 모두가, 뛰기 시작했다.",
+    B(PLAZA, {"f0": [5.4, -4.0, 0], "f1": [0.0, -3.0, 0], "f2": [-5.4, -4.0, 0], "f4": [2.7, -8.0, 0], "f5": [-2.7, -8.0, 0], "ma": [0.0, -10.0, 0]}, look="nw_plaza_gold+no_flags", text="그리고 모두가, 뛰기 시작했다.",
       do=[run("f0", 5.4, 12.0, 0.1), run("f1", 0.0, 13.0, 0.0), run("f2", -5.4, 12.0, 0.15), run("f4", 2.7, 8.0, 0.1), run("f5", -2.7, 8.0, 0.2), run("ma", 0.0, 5.0, 0.1)] + [fc(k, "scream") for k in ("f0", "f1", "f2", "f4", "f5", "ma")],
       props=[tower("5"), P("nw_flyers", 0.0, 0.0, 0, name="fl")],
       shots=[sh(0, ["f0", "f1", "f2"], "wide", "chest", 0, el=9, fov=58, follow=True, **W)],
@@ -478,7 +478,7 @@ BEATS = [
       shots=[sh(0, ["so", "eu"], "wide", "chest", 0, el=2, fov=54, move="push", amount=0.05, **W)],
       sfx=[["nw_warm", 0.0, 0.5]]),
     # 30 그때, 시계탑 꼭대기에서 우는 소리가 들렸다
-    B(PLAZA, {"so": [-2.2, 7.0, 180], "eu": [2.2, 7.0, 180]}, look=DUSK,
+    B(PLAZA, {"so": [-2.2, 7.0, 180], "eu": [2.2, 7.0, 180]}, look="nw_plaza_dusk+no_cross",
       do=[look("so", 0, -24, "w1"), look("eu", 0, -24, "w1")],
       props=[tower("558")],
       shots=[sh(0, ["so", "eu"], "wide", "chest", 0, el=-9, fov=66, move="push", amount=0.06, **W)],
@@ -523,11 +523,11 @@ BEATS = [
     # 36b 바닥이 무너졌다
     B(TOP, {"eu": [0.0, -0.6, 0], "ki": [0.0, 1.5, 180]}, look="nw_top_dusk_hole", text="바닥이 무너졌다.", belly=False,
       do=[pose("eu", HUG, 0.0, keep=True), fc("eu", "scream"), fc("ki", "scream"), dict(who="eu", do="sink", to=13.0, dur=0.9, at=0.45), dict(who="ki", do="sink", to=13.0, dur=0.9, at=0.45)],
-      props=[P("nw_floor_break", 0.0, 0.0, 0.05, name="fb", delay=0.2)],
+      props=[P("nw_floor_break", 0.0, 0.0, 0.0, name="fb", delay=0.2)],
       shots=[sh(0, "eu", "wide", "chest", 0, el=18, fov=54, **W)],
       sfx=[["nw_crack", 0.0, 0.7], ["nw_fall", 0.4, 0.6]]),
     # 36c 도시는 살았고, 나는 사라졌다
-    B(PLAZA, {"so": [0.0, 12.0, 180]}, look=DUSK, text="도시는 살았고, 나는 사라졌다.",
+    B(PLAZA, {"so": [0.0, 12.0, 180]}, look="nw_plaza_dusk+no_cross", text="도시는 살았고, 나는 사라졌다.",
       do=[pose("so", GUARD, 0.6, keep=True)],
       props=[P("nw_tower_fall", 0.0, -20.0, 0, name="tw", delay=0.0)],
       shots=[sh(0, "so", "wide", "chest", 0, el=-4, fov=64, move="pull", amount=0.08, **W)],
@@ -551,7 +551,7 @@ BEATS = [
       shots=[sh(0, ["ed", "prop:pr"], "wide", "chest", -6, el=6, fov=54, move="push", amount=0.08, **W)],
       sfx=[["nw_drip", 0.0, 0.45]]),
     # 39b 어제로 보내기
-    B(PRESSR, {}, look=DARK, text="어제로 보내기.", props=[P("nw_button", 0.0, 0.0, 0.3, name="bt")],
+    B(PRESSR, {}, look=DARK, text="어제로 보내기.", props=[P("nw_button", 0.0, 0.0, 1.4, name="bt")],
       shots=[sh(0, "prop:bt", 0.5, "chest", 0, el=2, fov=48, move="push", amount=0.08, **CLOSE)],
       sfx=[["nw_truth", 0.0, 0.5]]),
     # 40 소이: 찾았다! 온 도시가 밤새, 너만 찾았어!
@@ -567,7 +567,7 @@ BEATS = [
       shots=[sh(0, ["so", "ed"], "wide", "chest", 0, el=4, fov=52, **W), sh("w5", "ed", "medium", "chest", 6, el=2, fov=52, move="push", amount=0.08, **W)],
       sfx=[["nw_paper", "w4", 0.5], ["nw_sting", "w6", 0.35]]),
     # 42 사라진 소년, 지하에서 무사히 발견
-    B(PRESSR, {}, look=LIGHT, props=[page("nw_page_full"), mk("cv", 0.0, 0.3, -1.6, 9.6, 8.4)],
+    B(PRESSR, {}, look=LIGHT, props=[page("nw_page_full", z=1.6), mk("cv", 0.0, 0.3, -0.2, 9.6, 8.4)],
       shots=[sh(0, "prop:cv", 0.42, "chest", 0, el=3, fov=48, move="push", amount=0.04, **CLOSE)],
       sfx=[["nw_truth", "w2", 0.5]]),
     # 43a 그제야 알았다
@@ -577,7 +577,7 @@ BEATS = [
       shots=[sh(0, "ed", "medium", "chest", -8, el=2, fov=52, move="push", amount=0.14, **W)],
       sfx=[["nw_sting", 0.0, 0.4]]),
     # 43b 신문을 보낸 건, 전부 나였다
-    B(PRESSR, {}, look=LIGHT, text="신문을 보낸 건, 전부 나였다.", props=[page("nw_page_tear", delay="w3"), mk("cv", 0.0, 0.3, -0.4, 10.4, 12.4)],
+    B(PRESSR, {}, look=LIGHT, text="신문을 보낸 건, 전부 나였다.", props=[page("nw_page_tear", delay="w3", z=1.6), mk("cv", 0.0, 0.3, 1.0, 10.4, 12.4)],
       shots=[sh(0, "prop:cv", 0.66, "chest", 0, el=3, fov=48, move="push", amount=0.03, **CLOSE)],
       sfx=[["nw_tear", "w3", 0.75]]),
     # 44 소이: 야! 살았다는 얘기를, 왜 찢어?
@@ -593,13 +593,13 @@ BEATS = [
       shots=[sh(0, "ed", "medium", "chest", -8, el=0, fov=52, move="push", amount=0.12, **W)],
       sfx=[["nw_warm", 0.0, 0.45], ["nw_press", 0.0, 0.25]]),
     # 46a 나는 단추를 눌렀다
-    B(PRESSR, {}, look=LIGHT, text="나는 단추를 눌렀다.", props=[P("nw_button_push", 0.0, 0.0, 0.3, name="bt", delay="w1")],
+    B(PRESSR, {}, look=LIGHT, text="나는 단추를 눌렀다.", props=[P("nw_button_push", 0.0, 0.0, 1.4, name="bt", delay="w1")],
       shots=[sh(0, "prop:bt", 0.5, "chest", 0, el=2, fov=48, move="push", amount=0.05, **CLOSE)],
       sfx=[["nw_button", "w1", 0.75]]),
     # 46b 오늘의 마지막 배달
     B(PRESSR, {"ed": [3.4, 2.6, 200], "so": [-3.4, 2.6, 160]}, look=LIGHT, text="오늘의 마지막 배달.",
       do=[pose("ed", WAVE_SMALL, 0.3, keep=True)],
-      props=[P("nw_press", 0.0, -5.0, 0, name="pr"), P("nw_sendpaper", 0.0, -2.4, 0, name="sp", delay=0.1)],
+      props=[P("nw_press", 0.0, -5.0, 0, name="pr"), P("nw_sendpaper", 0.0, -5.0, 0, name="sp", delay=0.1)],
       shots=[sh(0, ["ed", "so"], "wide", "chest", 0, el=6, fov=54, move="push", amount=0.06, **W)],
       sfx=[["nw_press", 0.0, 0.5], ["nw_send", 0.2, 0.7]]),
     # 46c 받는 사람은, 어제의 나
@@ -796,6 +796,9 @@ def main():
     json.dump(dict(title=list(TITLE), subs=subs), open(os.path.join(clip, "subs.json"), "w"), ensure_ascii=False, indent=1)
     beats = beat_texts()
     early(beats)
+    for b in beats:                                         # 꼬마는 실제로 작게 (엔진은 avatar height 를 쓰지 않음)
+        if "ki" in b["place"]:
+            b["talls"] = {"ki": 0.62}
     seat_legs(beats)
     map_faces(beats)
     json.dump(dict(cast=CAST_MAP, beats=beats), open(os.path.join(clip, "plan.json"), "w"), ensure_ascii=False, indent=1)

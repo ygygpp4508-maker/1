@@ -4,6 +4,7 @@ W="/mnt/project-files/25편_하루_먼저_오는_신문/work"; X=/home/user/1/en
 for d in "$W"/*/code; do
   [ -d "$d" ] || continue
   for p in "$d"/*.{py,json}; do [ -f "$p" ] && [ "$(basename "$p")" != check.py ] && cp "$p" $X/; done
+  [ -d "$d/nw_paper_art" ] && cp -r "$d/nw_paper_art" $X/
   mkdir -p $X/setlib; [ -d "$d/setlib" ] && cp "$d"/setlib/nw_* $X/setlib/
 done
 cd $X

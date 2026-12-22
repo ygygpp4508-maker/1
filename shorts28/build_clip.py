@@ -315,7 +315,7 @@ def ramp(who, a, b, at, d=0.0, n=6, step=0.07):
         u = i / n
         u = u * u * (3 - 2 * u)
         p = {k: tuple(x + (y - x) * u for x, y in zip(a.get(k, (0, 0)), v)) if isinstance(v, tuple) else a.get(k, 0) + (v - a.get(k, 0)) * u for k, v in b.items()}
-        out.append(pose(who, p, "%s+%.2f" % (at, d + step * (i - 1)), keep=True))
+        out.append(pose(who, p, "%s%+.2f" % (at, d + step * (i - 1)), keep=True))
     return out
 
 
@@ -332,7 +332,7 @@ def lift(who, t, n=6, step=0.08):
 GIVE_HAT = {"arms.swing": (104, 104), "arms.raise": (-12, -12), "head.nod": -6}
 TORCH_UP = {"rarm.swing": 106, "rarm.raise": 26, "larm.swing": 6, "head.nod": -4}
 HAT_TIP = {"rarm.swing": 86, "rarm.raise": 30, "larm.swing": 6, "head.nod": -4, "head.tilt": 5}
-SIDE_UP = {"arms.swing": (10, 10), "arms.raise": (138, 138), "head.nod": -6}      # 얼굴을 가리지 않는 만세
+SIDE_UP = {"arms.swing": (10, 10), "arms.raise": (112, 112), "head.nod": -4}      # 얼굴을 가리지 않는 만세
 CHEER_HAT = {"arms.swing": (14, 14), "arms.raise": (112, 112), "head.nod": -6}      # 챙 넓은 모자를 쓴 사람의 만세 (팔이 챙을 뚫지 않게 옆으로)
 BUCKET = {"arms.swing": (68, 68), "arms.raise": (-16, -16), "torso.pitch": -4, "head.nod": 2}
 KICK = {"rleg.swing": 70, "lleg.swing": -8, "torso.pitch": -10, "arms.swing": (30, -30), "arms.raise": (24, 24)}
@@ -373,7 +373,7 @@ BEATS = [
     # 3 그런데 보물섬에 다녀온 해적들은, 전부 쫄딱 젖은 빈손이었다
     B(DECK, {"wt": [0.0, 7.0, 0], "c0": [3.6, 4.4, 345], "c1": [-3.6, 4.4, 15]}, look=SUN,
       do=fcs("sulky", "wt") + fcs("calm_sad", "c0", "c1") + [pose("wt", SHRUG, "w5", keep=True), look("c0", 0, 16, "w4"), look("c1", 0, 16, "w4")],
-      props=[P("pk_splash", 0.0, 5.4, 0.0, name="spl", show="w4", delay="w4", hide="w4+0.7")],
+      props=[P("pk_splash", 0.0, 7.0, 0.0, name="spl", show="w4", delay="w4", hide="w4+0.7")],
       shots=[sh(0, ["wt", "c0", "c1"], 0.3, "chest", 0, el=6, fov=54, move="push", amount=0.08, **W)],
       sfx=[["pk_gull", 0.0, 0.35], ["pk_splash", "w4", 0.4], ["pk_comic", "w6", 0.35]]),
     # 4 다녀온 해적: 속았어! 보물 같은 건 없어!
@@ -565,8 +565,8 @@ BEATS = [
       sfx=[["pk_gold", 0.0, 0.65]]),
     # 28a 그리고 할아버지는, 낡은 모자를 꺼내 썼다
     B(VG, {"gc": [0.0, 4.0, 0], "gk": [0.0, 4.0, 0]}, look=VGL, text="그리고 할아버지는, 낡은 모자를 꺼내 썼다.",
-      do=[dict(who="gk", do="hide", at=-1.0), hold("gc", "pk_hat", 0, "w5"), pose("gc", LOWOFFER, 0.0, keep=True), pose("gc", HAT_ON, "w4", keep=True), pose("gk", HAT_ON, 0.0, keep=True), dict(who="gc", do="hide", at="w5"), dict(who="gk", do="show", at="w5"),
-          pose("gk", {"arms.swing": (4, 4), "arms.raise": (6, 6), "head.nod": -4}, "w5+0.25", keep=True)] + fcs("calm_sad", "gc") + fcs("smug", "gk"),
+      do=[dict(who="gk", do="hide", at=-1.0), dict(hold("gc", "pk_hat", 0, "w5"), arm="down"), pose("gc", dict(LOWOFFER, **{"larm.swing": 0, "larm.raise": 0}), 0.0, keep=True), *ramp("gc", dict(LOWOFFER), {"rarm.swing": 150, "rarm.raise": -22, "larm.swing": 150, "larm.raise": -22, "head.nod": 4}, "w4", -0.12, n=7, step=0.06), pose("gk", HAT_ON, 0.0, keep=True), dict(who="gc", do="hide", at="w5"), dict(who="gk", do="show", at="w5"),
+          *ramp("gk", HAT_ON, {"arms.swing": (4, 4), "arms.raise": (6, 6), "head.nod": -4}, "w5", 0.25)] + fcs("calm_sad", "gc") + fcs("smug", "gk"),
       shots=[sh(0, "gk", 0.36, "chest", 0, el=0, fov=52, move="push", amount=0.08, **W)],
       sfx=[["pk_hat", "w5-0.15", 0.6]]),
     # 28b 해적왕의 모자였다
@@ -683,9 +683,9 @@ BEATS = [
       shots=[sh(0, "mk", "medium", "chest", 6, el=-4, fov=54, move="push", amount=0.08, **W)],
       sfx=[["pk_cheer_bell", 0.0, 0.4]]),
     # 46 하지만 내 배에선, 아무도 뒤처지지 않는다
-    B(DECK, {"mk": [1.9, 6.6, 0], "gr": [-1.9, 6.6, 0], "cp": [0.0, 1.2, 0], "c0": [5.7, 1.6, 0], "c1": [-5.7, 1.6, 0]}, look=MORN,
-      do=[fc("mk", "laugh"), fc("gr", "laugh"), fc("cp", "flustered"), hold("cp", "pk_bucket", 0), pose("cp", BUCKET, 0.0, keep=True), *ramp("mk", {}, {"rarm.swing": 14, "rarm.raise": 108, "larm.raise": 8, "head.nod": -6}, "w3"), *ramp("c0", {}, SIDE_UP, "w4"), *ramp("c1", {}, SIDE_UP, "w4", 0.1)] + fcs("cheer", "c0", "c1"),
-      shots=[sh(0, ["mk", "gr"], 0.265, "chest", 0, el=14, fov=56, move="pull", amount=0.05, **W)],
+    B(DECK, {"mk": [2.4, 6.6, 0], "gr": [-2.4, 6.6, 0], "cp": [0.0, 1.2, 0], "c0": [6.0, 1.6, 0], "c1": [-6.0, 1.6, 0]}, look=MORN,
+      do=[fc("mk", "laugh"), fc("gr", "laugh"), fc("cp", "flustered"), hold("cp", "pk_bucket", 0), pose("cp", BUCKET, 0.0, keep=True), *ramp("mk", {}, {"rarm.swing": 14, "rarm.raise": 108, "larm.raise": 8, "head.nod": -6}, "w3"), *ramp("c0", {}, {"rarm.swing": 24, "rarm.raise": 46, "larm.swing": 24, "larm.raise": 46, "head.nod": -4}, "w4"), *ramp("c1", {}, SIDE_UP, "w4", 0.1)] + fcs("cheer", "c0", "c1"),
+      shots=[sh(0, ["mk", "gr"], 0.255, "chest", 0, el=14, fov=56, move="pull", amount=0.05, **W)],
       sfx=[["pk_sea", 0.0, 0.4], ["pk_cheer_bell", "w3", 0.45], ["pk_warm", "w4", 0.45]]),
 ]
 

@@ -461,7 +461,7 @@ BEATS = [
       props=[P("ac_age38", 0.0, 5.6, 7.8, name="a38", show=0.0), mk("view", 0.0, 7.2, -2.2, 8.8, 11.4)], shots=[vshot(0, "view", 0.7, el=-4, fov=56)], sfx=[["ac_sting", 0.05, 0.4]]),
     # 24 봄이: 아빠, 거울 보고 뭐 해?
     B(ADULT, {"bo": [2.5, 7.0, 40], "dm": [-2.2, 6.6, 0]}, look=AD,
-      do=[fc("bo", "neutral"), pose("bo", TUG, 0.0, keep=True), fc("dm", "worried"), look("dm", -40, 22, "w1"), fc("dm", "shock", "w1")],
+      do=[fc("bo", "neutral"), pose("bo", TUG, 0.0, keep=True), fc("dm", "worried"), look("dm", -40, 10, "w1"), fc("dm", "shock", "w1")],
       shots=[two(0, ["bo", "dm"], size=0.32, az=-7)], sfx=[["ac_tug", 0.0, 0.5]]),
     # 25 도하: 아, 아빠? 내가?
     B(ADULT, one("dm"), look=AD, do=[fc("dm", "shock"), pose("dm", THUMB, "w2", keep=True), fc("dm", "scream", "w2")], shots=[cu(0, "dm", -6, amount=0.16)], sfx=[["ac_comic", "w2", 0.4]]),
@@ -483,7 +483,7 @@ BEATS = [
     B(ADULT, one("dm"), look=AK, do=[fc("dm", "calm_sad"), pose("dm", SAD, 0.2, keep=True), fc("dm", "teary", "w3")], shots=[cu(0, "dm", -8, amount=0.12)], sfx=[["ac_bell", 0.2, 0.25]]),
     # 32 봄이: 아빠가, 열세 살 아빠가 오면, 이 공책 주랬어
     B(ADULT, {"bo": [2.2, 7.4, 45], "dm": [-2.0, 6.8, 325]}, look=AK,
-      do=[hold("bo", "ac_note", 0), pose("bo", dict(LOWOFFER, **{"head.nod": -14}), 0.0, keep=True), fc("bo", "smile"), fc("dm", "teary"), look("dm", -20, 20, 0.0), fc("dm", "shock", "w1")],
+      do=[hold("bo", "ac_note", 0), pose("bo", dict(LOWOFFER, **{"head.nod": -14}), 0.0, keep=True), fc("bo", "smile"), fc("dm", "teary"), look("dm", -26, 10, 0.0), fc("dm", "shock", "w1")],
       shots=[two(0, ["bo", "dm"], size=0.32, az=-7)], sfx=[["ac_warm", "w4", 0.35]]),
     # 33 열세 살의 나에게. 네가 건너뛴 날들은, 내가 대신 살았어
     B(ADULT, one("dm"), look=AK, do=[hold("dm", "ac_note_open", 0), pose("dm", STARE, 0.0, keep=True), fc("dm", "calm_sad"), fc("dm", "awe", "w5")], shots=[cu(0, "dm", 8, amount=0.12)], sfx=[["ac_note", 0.0, 0.5], ["ac_letter", 0.3, 0.35]]),
@@ -499,12 +499,12 @@ BEATS = [
       do=[hold("dm", "ac_note_open", 0), pose("dm", STARE, 0.0, keep=True), fc("dm", "awe"), fc("dm", "determined", "w5"), fc("bo", "neutral"), look("bo", 26, -20, 0.0)],
       shots=[cu(0, "dm", -8), two("w5", ["dm", "bo"], size=0.32, az=-7)], sfx=[["ac_letter", 0.0, 0.35], ["ac_sting", "w5", 0.3]]),
     # 36 공책 마지막 장엔, 콩이 발자국이, 꾹 찍혀 있었다
-    B(ADULT, {}, look=AK, props=[P("ac_note_big", 0.0, 6.0, 1.4, name="nb"), mk("cv", 0.0, 6.3, 1.2, 9.6, 6.6)], shots=[vshot(0, size=0.40)], sfx=[["ac_note", 0.0, 0.45], ["ac_paw", "w4", 0.55]]),
+    B(ADULT, {}, look=AK, props=[P("ac_note_big", 0.0, 6.0, 1.4, name="nb"), mk("cv", 0.0, 6.3, -1.4, 9.6, 6.6)], shots=[vshot(0, size=0.9, el=0)], sfx=[["ac_note", 0.0, 0.45], ["ac_paw", "w4", 0.55]]),
     # 37 언덕엔 정말, 그 민들레가 그대로 있었다
     B(HILL, {"dm": [2.3, 3.0, 200], "bo": [-2.3, 3.2, 160]}, look=HS, do=[hold("bo", "ac_note", 0)],
-      props=[P("ac_dandelion", 0.0, -1.0, 0, name="dd"), mk("view", 0.0, 1.4, 0.0, 11.0, 8.6)], shots=[vshot(0, "view", 0.54, el=6, fov=56)], sfx=[["ac_wind_sunset", 0.0, 0.45]]),
+      props=[P("ac_dandelion", 0.0, -1.0, 0, name="dd"), mk("view", 0.0, 1.4, 0.0, 11.0, 8.6)], shots=[vshot(0, "view", 0.49, el=6, fov=56)], sfx=[["ac_wind_sunset", 0.0, 0.45]]),
     # 38 불면, 전부 돌아간다. 그럼, 봄이는?
-    B(HILL, {"dm": [-2.3, 7.0, 0], "bo": [2.4, 7.0, 0]}, look=HS, do=[fc("dm", "worried"), fc("dm", "shock", "w3"), look("dm", -34, 22, "w4"), fc("bo", "smile"), look("bo", 26, -20, "w4")],
+    B(HILL, {"dm": [-2.3, 7.0, 0], "bo": [2.4, 7.0, 0]}, look=HS, do=[fc("dm", "worried"), fc("dm", "shock", "w3"), look("dm", -36, 2, "w4"), fc("bo", "smile"), look("bo", 26, -20, "w4")],
       shots=[cu(0, "dm", 6), two("w3", ["dm", "bo"], size=0.32)], sfx=[["ac_wind_sunset", 0.0, 0.4]]),
     # 39 도하: 봄아. 아빠가 가면, 우리 아주 오래 못 봐
     B(HILL, {"dm": [-2.3, 6.4, 325], "bo": [2.5, 7.4, 45]}, look=HS, do=[sitf("dm"), fc("dm", "teary"), fc("bo", "neutral"), look("dm", -14, -6, "w2")], shots=[cu(0, "dm", -10, size=0.33, el=4), two("w3", ["dm", "bo"], size=0.32)], sfx=[["ac_wind_sunset", 0.0, 0.35]]),

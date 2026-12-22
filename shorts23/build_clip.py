@@ -305,7 +305,7 @@ BEATS = [
     B(HOME, {"ne": [0.0, -0.9, 0]}, look="dr_home_day",
       do=[fc("ne", "worried"), pose("ne", CHAT, "w1"), fc("ne", "scream", "w4"), pose("ne", STOP, "w5", keep=True)],
       props=[P("dr_news_desk", 0.0, 0.0, 0, name="desk")],
-      shots=[sh(0, "ne", 0.44, "chest", 0, el=2, fov=56, move="push", amount=0.02, world_az=True, drift=0.05)],
+      shots=[sh(0, "ne", 0.44, "chest", 0, el=2, fov=56, face_y=0.49, move="push", amount=0.02, world_az=True, drift=0.05)],
       sfx=[["dr_news", 0.0, 0.5]]),
     # 5 하지만 나는 이미, 화장실이 너무 급했다
     B(HOME, {"jo": [0.6, 1.4, 0]}, look="dr_home_day",

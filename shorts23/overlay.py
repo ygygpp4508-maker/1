@@ -30,7 +30,7 @@ def font(name, size):
     return ImageFont.truetype(os.path.join(ctx["fonts"], name), size)
 
 
-DANGLE = {"한", "내", "나", "안", "이", "그", "저", "반", "우리", "다", "좀", "너", "네", "두", "세", "첫", "이제", "진짜",
+DANGLE = {"서", "속지", "걸어", "닥치는", "찾고", "모든", "나를", "한", "내", "나", "안", "이", "그", "저", "반", "우리", "다", "좀", "너", "네", "두", "세", "첫", "이제", "진짜",
           "제일", "꽉", "더", "못", "잘", "쪽", "날", "뭘", "그냥", "같이", "대"}
 BOUND = ("명", "번", "쪽", "개", "살", "센티", "자리")
 
@@ -61,6 +61,7 @@ def chunks(text, maxc=13):
         c = max(0, L - maxc) * 6 + (0 if last else (maxc - L) ** 2 * 0.15)
         if last and L <= 3 and a > 0:
             c += 40
+        c += sum(14 if w[-1] in ".?!" else 9 for w in ws[a:b - 1] if w[-1] in ",.?!" and len(w) > 2)   # 쉼표·마침표를 사이에 두고 이어 붙이지 않기
         if not last:
             end = ws[b - 1]
             if end[-1] in ",.?!…":

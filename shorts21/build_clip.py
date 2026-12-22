@@ -442,13 +442,13 @@ BEATS = [
       sfx=[["jb_sting", "w4", 0.35]]),
     # 28 태오: 미루! 넌 오늘 양치기지만, 쇠는 네가 제일 잘 다뤄. 톱니를 맡아 줘!
     B(TW, {"tk": [-2.0, 2.4, 60], "mi": [2.6, 1.0, 250]}, look="jb_tower_lit",
-      do=[pose("tk", POINT, "w0"), fc("tk", "determined"), hold("mi", "shepherd_staff", 0, "w5"), fc("mi", "shock"), fc("mi", "determined", "w5"),
+      do=[pose("tk", POINT, "w0"), fc("tk", "determined"), hold("mi", "shepherd_staff", 0), fc("mi", "shock"), fc("mi", "determined", "w5"),
           dict(who="mi", do="nod", at="w7")],
       props=[card("card_shepherd", 2.6, 1.0, CK, name="cm")],
       shots=[sh(0, "tk", "medium", "chest", -30, el=2, fov=52), sh("w4", "mi", "medium", "chest", 20, el=2, fov=50)]),
     # 29 태오: 렌, 망치 내려놔! 넌 나무 타기 선수잖아. 시곗바늘로 올라가!
     B(TW, {"tk": [-2.0, 2.4, 60], "re": [2.4, 1.2, 250]}, look="jb_tower_lit",
-      do=[pose("tk", POINT, "w0"), fc("tk", "determined"), hold("re", "hammer", 0, "w2"), fc("re", "shock"), fc("re", "smug", "w4"),
+      do=[pose("tk", POINT, "w0"), fc("tk", "determined"), hold("re", "hammer", 0), fc("re", "shock"), fc("re", "smug", "w4"),
           run("re", 8.0, -4.8, "w4"), pose("re", CLIMB, "w6+0.4")],
       props=[card("card_carpenter", 2.4, 1.2, CK, name="cr", hide="w4")],
       shots=[sh(0, ["tk", "re"], "medium", "chest", 20, el=4, fov=60, **W), sh("w5", "re", "wide", "chest", 30, el=10, fov=64, **W)],

@@ -530,7 +530,7 @@ BEATS = [
       shots=[sh(0, "so", "medium", "chest", 6, el=0, fov=52, move="push", amount=0.1, **W)],
       sfx=[["nw_shutter", 0.0, 0.75]]),
     # 35b 신문 속 그 사진이었다
-    B(PLAZA, {"eu": [0.0, 1.0, 345]}, look=DUSK, text="신문 속 그 사진이었다.",
+    B(PLAZA, {"eu": [0.0, 1.0, 345]}, look=DUSK + "+no_front", text="신문 속 그 사진이었다.",
       do=[pose("eu", PHOTO, 0.0, keep=True), fc("eu", "determined")],
       props=[tower("crack")],
       shots=[sh(0, "eu", 0.42, "chest", -6, el=-2, fov=56, move="push", amount=0.03, **W)],
@@ -597,7 +597,7 @@ BEATS = [
       shots=[sh(0, "prop:pf", 0.5, "chest", -8, el=2, fov=52, move="push", amount=0.14, **W)],
       sfx=[["nw_warm", 0.0, 0.4]]),
     # 43b 그래서, 아래쪽은 찢었다
-    B(PLAZA, {}, look="nw_plaza_morning+no_flags+no_front", text="그래서, 아래쪽은 찢었다.", props=[page("nw_page_tear", delay="w1", z=0.2), mk("cv", 0.0, 0.3, 0.0, 10.4, 14.8)],
+    B(PLAZA, {}, look="nw_plaza_morning+no_flags+no_front", text="그래서, 아래쪽은 찢었다.", props=[page("nw_page_tear", delay="w1", z=2.5), mk("cv", 0.0, 0.3, 0.5, 10.4, 14.8)],
       shots=[sh(0, "prop:cv", 0.74, "chest", 0, el=3, fov=48, move="push", amount=0.03, **CLOSE)],
       sfx=[["nw_tear", "w1", 0.75]]),
     # 44 소이: 야! 살았다는 얘기를, 왜 찢어?

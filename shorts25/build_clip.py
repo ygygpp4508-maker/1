@@ -584,7 +584,7 @@ BEATS = [
     B(PRESSR, {"so": [-2.1, 6.2, 340], "ed": [2.1, 6.2, 20]}, look=LIGHT,
       do=[hold("so", "nw_hand_full", 0, "w4"), pose("so", OFFER, 0.0, keep=True), pose("so", SAD, "w5", keep=True), hold("ed", "nw_hand_full", "w4"), pose("ed", READ2, "w4", keep=True), fc("so", "smile"), fc("ed", "neutral"), fc("ed", "shock", "w6"), look("so", -30, 0, 0.0)],
       props=[mk("pf", 3.0, 6.2, 0.0, 3.8, 5.6), P("nw_press_off", 0.0, -5.0, 0, name="pr")],
-      shots=[sh(0, ["so", "ed"], 0.4, "chest", 0, el=4, fov=52, **W), sh("w5", "prop:pf", 0.5, "chest", 6, el=2, fov=52, move="push", amount=0.08, **W)],
+      shots=[sh(0, ["so", "ed"], 0.4, "chest", 0, el=4, fov=52, **W), sh("w4", "so", 0.62, "chest", -14, el=0, fov=50, **W), sh("w5", "prop:pf", 0.5, "chest", 6, el=2, fov=52, move="push", amount=0.08, **W)],
       sfx=[["nw_paper", "w4", 0.5], ["nw_sting", "w6", 0.35]]),
     # 42 사라진 소년, 지하에서 무사히 발견
     B(PLAZA, {}, look="nw_plaza_morning+no_flags+no_front", props=[page("nw_page_full", z=0.2), mk("cv", 0.0, 0.3, 0.0, 9.6, 8.4)],

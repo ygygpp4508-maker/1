@@ -73,12 +73,13 @@ def build(rng, lk):
         K.stall(x, y, yaw, k)
     G, B = K.SB("nw_pl_lamp"), K.Batch("nw_pl_bed")
     heads = []
+    nofr = lk.get("no_front")                                                  # 카메라 뒤 가로등·나무·기둥을 빼서 화면 앞에 그림자만 걸치는 일을 막음
     for sd in (-1, 1):
-        for y in (-17.5, 0.0, 17.0, 33.0):
+        for y in ((-17.5, 0.0) if nofr else (-17.5, 0.0, 17.0, 33.0)):
             heads += K.lamp(G, sd * (15.2 if y != 0.0 else 16.4), y, on, arms=((1, 0), (-1, 0)))
         for y, k in ((-20.6, 0), (15.6, 1), (28.0, 2)):
             x = sd * (28.6 if y > 0 else 25.4)
-            if y < 0:
+            if y < 0 or nofr:
                 continue
             B.box((x, y, 0.42), (3.6, 3.6, 0.95), K.M("nw_bed", "#f6ead2", 0.8))
             B.box((x, y, 0.88), (3.0, 3.0, 0.18), K.M("nw_soil", "#7a5a44", 0.95))
@@ -87,7 +88,7 @@ def build(rng, lk):
         for x, y, k in ((11.4, -24.4, 0), (22.0, -24.4, 1), (9.6, -35.4, 2)):
             K.pot(G, sd * x, y, 0.0, 1.05, k)
         # 깃발 기둥
-        for px, y in ((16.0, -10.0), (14.5, 24.0)):
+        for px, y in ((16.0, -10.0), (14.5, 24.0))[:1 if nofr else 2]:
             K.loft(G, [K.oval(sd * px, y, z, r, r, 20) for r, z in ((0.55, -0.05), (0.55, 0.4), (0.24, 0.8), (0.2, 13.4), (0.05, 13.5))], K.M("nw_t_fff1dc", "#fff1dc", 0.7, spec=0.2))
             K.ball(G, (sd * px, y, 13.8), 0.5, 0.5, 0.5, K.M("nw_brass", "#e8b640", 0.35, spec=0.5), 18, 10)
     G.build()

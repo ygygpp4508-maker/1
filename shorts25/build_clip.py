@@ -587,7 +587,7 @@ BEATS = [
       shots=[sh(0, ["so", "ed"], 0.4, "chest", 0, el=4, fov=52, **W), sh("w5", "prop:pf", 0.5, "chest", 6, el=2, fov=52, move="push", amount=0.08, **W)],
       sfx=[["nw_paper", "w4", 0.5], ["nw_sting", "w6", 0.35]]),
     # 42 사라진 소년, 지하에서 무사히 발견
-    B(PLAZA, {}, look="nw_plaza_morning+no_flags", props=[page("nw_page_full", z=0.2), mk("cv", 0.0, 0.3, 0.0, 9.6, 8.4)],
+    B(PLAZA, {}, look="nw_plaza_morning+no_flags+no_front", props=[page("nw_page_full", z=0.2), mk("cv", 0.0, 0.3, 0.0, 9.6, 8.4)],
       shots=[sh(0, "prop:cv", 0.42, "chest", 0, el=3, fov=48, move="push", amount=0.04, **CLOSE)],
       sfx=[["nw_truth", "w2", 0.5]]),
     # 43a 이걸 보내야, 어제의 내가 도시를 구한다
@@ -597,14 +597,14 @@ BEATS = [
       shots=[sh(0, "prop:pf", 0.5, "chest", -8, el=2, fov=52, move="push", amount=0.14, **W)],
       sfx=[["nw_warm", 0.0, 0.4]]),
     # 43b 그래서, 아래쪽은 찢었다
-    B(PLAZA, {}, look="nw_plaza_morning+no_flags", text="그래서, 아래쪽은 찢었다.", props=[page("nw_page_tear", delay="w1", z=0.2), mk("cv", 0.0, 0.3, 0.0, 10.4, 14.8)],
+    B(PLAZA, {}, look="nw_plaza_morning+no_flags+no_front", text="그래서, 아래쪽은 찢었다.", props=[page("nw_page_tear", delay="w1", z=0.2), mk("cv", 0.0, 0.3, 0.0, 10.4, 14.8)],
       shots=[sh(0, "prop:cv", 0.74, "chest", 0, el=3, fov=48, move="push", amount=0.03, **CLOSE)],
       sfx=[["nw_tear", "w1", 0.75]]),
     # 44 소이: 야! 살았다는 얘기를, 왜 찢어?
-    B(PRESSR, {"so": [-2.1, 6.2, 330], "ed": [2.1, 6.2, 10]}, look=LIGHT,
+    B(PRESSR, {"so": [-2.2, 6.2, 330], "ed": [1.6, 6.2, 10]}, look=LIGHT,
       do=[hold("ed", "nw_hand_top", 0), pose("ed", READ_PAPER, 0.0, keep=True), fc("ed", "smile"), fc("so", "scream"), pose("so", FAN, 0.0, keep=True), pose("so", POINT, "w3", keep=True)],
       props=[P("nw_press_off", 0.0, -5.0, 0, name="pr")],
-      shots=[sh(0, "so", "medium", "chest", 4, el=0, fov=54, **W), sh("w1", ["so", "ed"], 0.4, "chest", 0, el=4, fov=52, move="push", amount=0.05, **W)],
+      shots=[sh(0, ["so", "ed"], 0.34, "chest", -4, el=4, fov=52, move="push", amount=0.05, **W)],
       sfx=[["nw_pop", 0.0, 0.4]]),
     # 45 은찬: 다 알고 뛰면, 용기가 아니잖아
     B(PRESSR, {"ed": [0.0, 6.0, 10]}, look=LIGHT,

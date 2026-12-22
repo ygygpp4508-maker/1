@@ -365,9 +365,9 @@ BEATS = [
       props=[P("ac_age13", 0.0, 6.0, 7.4, name="a13", show="w5"), mk("view", 0.0, 7.4, 0.0, 8.8, 10.8)],
       shots=[cu(0, "d3", 6), vshot("w5", "view", 0.68, el=4, fov=54)], sfx=[["ac_birds", 0.0, 0.4], ["ac_pop", "w5", 0.4]]),
     # 5a 강아지 콩이랑 언덕에 갔다가,
-    B(HILL, {"d3": [1.6, 2.4, 0]}, look=HM, text="강아지 콩이랑 언덕에 갔다가,",
-      do=[run("d3", 1.6, 9.0, 0.0, pace=0.62, stride=0.56), fc("d3", "laugh")],
-      props=[fly("ac_dog_run", "dog", [(0.0, -1.8, 3.0, 0.0), (2.4, -1.8, 9.86, 0.0)])],
+    B(HILL, {"d3": [1.6, -6.0, 0]}, look=HM, text="강아지 콩이랑 언덕에 갔다가,",
+      do=[run("d3", 1.6, 11.0, 0.0, pace=0.62, stride=0.56), fc("d3", "laugh")],
+      props=[fly("ac_dog_run", "dog", [(0.0, -1.6, -5.6, 0.0), (2.1, -1.6, 9.5, 0.0)])],
       shots=[sh(0, "d3", 0.33, "chest", 8, el=8, fov=56, follow=True, **W)], sfx=[["ac_run", 0.0, 0.5], ["ac_bark", 0.3, 0.45], ["ac_birds", 0.0, 0.35]]),
     # 5b 내 얼굴만 한 민들레를 찾았다
     B(HILL, {"d3": [-2.7, 1.8, 305]}, look=HM, text="내 얼굴만 한 민들레를 찾았다.",
@@ -537,11 +537,11 @@ BEATS = [
     # 49 도하: 어? 방금, 그 소리는
     B(CLASS, one("ds"), look=C13, do=[fc("ds", "shock"), look("ds", 24, 0, 0.0), fc("ds", "awe", "w1")], shots=[cu(0, "ds", -6, size=0.46, amount=0.18)], sfx=[["ac_sting", 0.0, 0.45]]),
     # 50a 나는 천천히, 하루씩 가기로 했다
-    B(HILL, {"d3": [1.6, 3.4, 0]}, look=HM, text="나는 천천히, 하루씩 가기로 했다.", do=[walk("d3", 1.6, 11.0, 0.0), fc("d3", "smile")],
-      props=[fly("ac_dog_run", "dog", [(0.0, -1.8, 3.8, 0.0), (2.8, -1.8, 11.8, 0.0)])], shots=[sh(0, "d3", 0.33, "chest", 0, el=6, fov=56, follow=True, **W)], sfx=[["ac_birds", 0.0, 0.4], ["ac_bell", 0.4, 0.3]]),
+    B(HILL, {"d3": [1.6, 1.0, 0]}, look=HM, text="나는 천천히, 하루씩 가기로 했다.", do=[dict(walk("d3", 1.6, 11.6, 0.0), pace=0.42, stride=0.62), fc("d3", "smile")],
+      props=[fly("ac_dog_run", "dog", [(0.0, -1.6, 1.4, 0.0), (2.55, -1.6, 9.3, 0.0)])], shots=[sh(0, "d3", 0.33, "chest", 0, el=6, fov=56, follow=True, **W)], sfx=[["ac_birds", 0.0, 0.4], ["ac_bell", 0.4, 0.3]]),
     # 50b 봄이가, 기다리니까
-    B(HILL, {"d3": [0.0, 7.0, 0]}, look=HM, text="봄이가, 기다리니까.", tail=0.4, do=[fc("d3", "smile"), look("d3", 0, -14, 0.2), fc("d3", "laugh", "w1")],
-      props=[P("ac_seed", 2.2, 5.0, 5.6, name="sd")], shots=[cu(0, "d3", 0, el=-4, amount=0.1, move="pull")], sfx=[["ac_warm", "w1", 0.5]]),
+    B(HILL, {"d3": [0.0, 7.0, 0]}, look=HM, text="봄이가, 기다리니까.", tail=0.4, do=[fc("d3", "smile"), look("d3", 0, -14, 0.2), fc("d3", "laugh", "w1"), pose("d3", WAVE_SMALL, "w1", keep=True)],
+      props=[dog("happy", -2.5, 7.4), fly("ac_seed", "sd", [(0.0, 3.4, 5.6, 5.2), (1.2, 2.3, 5.8, 6.0), (2.5, 0.7, 6.0, 6.6), (4.2, -1.4, 6.2, 7.4)])], shots=[cu(0, "d3", 0, el=-4, amount=0.1, move="pull")], sfx=[["ac_warm", "w1", 0.5]]),
 ]
 
 for _b in BEATS:                                   # 어른 집: 붙박이장 가운데 칸엔 늘 전신 거울

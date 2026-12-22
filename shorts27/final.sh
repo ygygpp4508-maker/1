@@ -5,7 +5,7 @@
 set -e
 E=/home/user/eng/bounce; C=$E/clips/achoo
 RES=${RES:-"/mnt/project-files/27편_재채기하면_1년이_지나가요/render"}
-for i in ${SEGLIST:-$(seq 0 61)}; do
+for i in ${SEGLIST:-$(seq 0 54)}; do
   d=$C/segs/$i; rm -rf $d; mkdir -p $d/frames
   m="$RES/seg_$(printf %02d $i).mp4"
   if [ -f /tmp/main27/$i/frames/0001.png ] && [ ! -f "$m" ] && grep -q DONE$i /tmp/main27/$i.log; then

@@ -213,7 +213,7 @@ CARRY_MOP = {"rarm.swing": 150, "rarm.raise": 16, "larm.swing": 4}      # 걸레
 STAND_MOP = {"rarm.swing": 60, "rarm.raise": 6, "larm.swing": 4, "head.nod": -4}
 CAST_ARMS = {"arms.swing": (105, 105), "arms.raise": (14, 14), "head.nod": -10, "torso.pitch": -2, "lleg.swing": 14, "rleg.swing": -12}
 
-CAST_MAP = dict({"ch": "gp_chae", "cp": "gp_chae_pj", "ro": "gp_roun", "te": "gp_teach", "ki": "gp_kid", "ks": "gp_kid_snow", "gr": "gp_grand", "gk": "gp_gkid"},
+CAST_MAP = dict({"ch": "gp_chae", "c2": "gp_chae", "r2": "gp_roun", "cp": "gp_chae_pj", "ro": "gp_roun", "te": "gp_teach", "ki": "gp_kid", "ks": "gp_kid_snow", "gr": "gp_grand", "gk": "gp_gkid"},
                 **{"m%d" % k: "gp_mate%d" % k for k in range(28)})
 CLASS, STEPS, CORR, STAIR, BELFRY, ROOM, SNOW, GYM = "gp_class", "gp_steps", "gp_corr", "gp_stair", "gp_belfry", "gp_room", "gp_snow", "gp_gym"
 CDAY, RNIGHT, BNIGHT, SDAY, GDAY = "gp_class_day", "gp_room_night", "gp_belfry_night", "gp_snow_day", "gp_gym_day"
@@ -290,6 +290,7 @@ STARE = {"rarm.swing": 88, "rarm.raise": -20, "larm.swing": 60, "larm.raise": -2
 LOWOFFER = {"rarm.swing": 48, "rarm.raise": -6, "head.nod": 4}
 CLAP = {"arms.swing": (66, 66), "arms.raise": (-30, -30)}
 CLAP2 = {"arms.swing": (62, 62), "arms.raise": (-12, -12)}
+SHRUG_S = {"arms.swing": (52, 52), "arms.raise": (4, 4), "head.tilt": 10}
 SNEAK = {"arms.swing": (60, 60), "arms.raise": (-20, -20), "torso.pitch": 16, "head.nod": -6}
 RUBEYE = {"arms.swing": (135, 135), "arms.raise": (-34, -34), "head.nod": 10}
 CARRY_ON = {"torso.pitch": 14, "head.nod": -6}
@@ -342,9 +343,9 @@ BEATS = [
       shots=[sh(0, ["ch", "m6"], 0.3, "chest", 0, el=4, fov=52, move="push", amount=0.05, **W)],
       sfx=[["gp_class_amb", 0.0, 0.3]]),
     # 6b 아는 애가, 한 명도 없었다
-    B(CLASS, {"m8": [0.0, 6.4, 0], "m9": [4.6, 5.0, 0], "m10": [-4.6, 5.0, 0]}, look=CDAY, text="아는 애가, 한 명도 없었다.",
-      do=[pose(k, SHRUG, "w%d" % j, keep=True) for j, k in enumerate(("m9", "m8", "m10"))] + [fc(k, "worried") for k in ("m8", "m9", "m10")] + [look(k, 14, 0, "w2") for k in ("m8", "m9", "m10")] + [look(k, -14, 0, "w2+0.35") for k in ("m8", "m9", "m10")],
-      shots=[sh(0, ["m8", "m9", "m10"], "wide", "chest", 0, el=2, fov=52, move="push", amount=0.05, **W)],
+    B(CLASS, {"m8": [0.0, 6.4, 0], "m9": [4.7, 4.4, 0], "m10": [-4.7, 4.4, 0]}, look=CDAY, text="아는 애가, 한 명도 없었다.",
+      do=[pose(k, SHRUG_S, "w%d" % j, keep=True) for j, k in enumerate(("m9", "m8", "m10"))] + [fc(k, "worried") for k in ("m8", "m9", "m10")] + [look(k, 14, 0, "w2") for k in ("m8", "m9", "m10")] + [look(k, -14, 0, "w2+0.35") for k in ("m8", "m9", "m10")],
+      shots=[sh(0, ["m8", "m9", "m10"], 0.27, "chest", 0, el=2, fov=52, move="push", amount=0.05, **W)],
       sfx=[["gp_comic", "w0", 0.3], ["gp_comic", "w1", 0.3], ["gp_comic", "w2", 0.35]]),
     # 7a 그런데 호랑이 담임 선생님은,
     B(CLASS, {"te": [0.0, 7.0, 0]}, look=CDAY, text="그런데 호랑이 선생님은,",
@@ -436,10 +437,13 @@ BEATS = [
       props=[P("gp_steps3", 0.0, 2.0, 7.4, name="st3", show="w3", delay="w3"), mk("view", 0.0, 3.4, 0.0, 8.8, 10.4)],
       shots=[sh(0, "ro", "medium", "chest", -8, el=0, fov=54, move="push", amount=0.05, **W), vshot("w3", "view", 0.58, el=4, fov=54)],
       sfx=[["gp_heart", 0.0, 0.5], ["gp_step3", "w3", 0.65]]),
-    # 21 우리는 종탑 꼭대기까지, 죽어라 뛰었다
-    B(STAIR, {"ch": [2.2, -2.6, 0], "ro": [-2.2, -3.4, 0]}, look="gp_stair_night",
-      do=[run("ch", 2.2, 9.0, 0.0), run("ro", -2.2, 8.2, 0.0), fc("ch", "scream"), fc("ro", "scream")],
-      shots=[sh(0, ["ch", "ro"], 0.3, "chest", 0, el=10, fov=56, follow=True, **W)],
+    # 21 우리는 종탑 꼭대기까지, 죽어라 뛰었다 (앞으로 달려오다가, 컷이 바뀌면 등을 보이며 계단 쪽으로)
+    B(STAIR, {"ch": [2.2, -8.6, 0], "ro": [-2.2, -9.4, 0], "c2": [2.0, 7.4, 180], "r2": [-2.0, 8.6, 180]}, look="gp_stair_night",
+      do=[run("ch", 2.2, 9.6, 0.0, pace=0.7, stride=0.59), run("ro", -2.2, 8.8, 0.0, pace=0.7, stride=0.59), fc("ch", "scream"), fc("ro", "scream"),
+          dict(who="c2", do="hide", at=-1.0), dict(who="r2", do="hide", at=-1.0), dict(who="ch", do="hide", at="w3"), dict(who="ro", do="hide", at="w3"),
+          dict(who="c2", do="show", at="w3"), dict(who="r2", do="show", at="w3"),
+          run("c2", 2.0, -6.4, "w3-0.15", pace=0.66, stride=0.48), run("r2", -2.0, -5.2, "w3-0.15", pace=0.66, stride=0.48)],
+      shots=[sh(0, ["ch", "ro"], 0.3, "chest", 0, el=10, fov=56, follow=True, **W), sh("w3", ["c2", "r2"], 0.32, "chest", 0, el=15, fov=56, follow=True, **W)],
       sfx=[["gp_run_wood", 0.0, 0.65], ["gp_heart", 0.0, 0.4]]),
     # 22 거기엔, 먼지 쌓인 나무 상자가 하나 있었다
     B(BELFRY, {"ch": [3.3, 1.2, 40], "ro": [-3.3, 1.2, 320]}, look=BNIGHT,
@@ -506,9 +510,9 @@ BEATS = [
       shots=[sh(0, "ks", "medium", "chest", 14, el=4, fov=52, move="push", amount=0.08, **W)],
       sfx=[["gp_snow_wind", 0.0, 0.4], ["gp_heart", "w2", 0.4]]),
     # 30 열세 살 선생님은, 동생을 업고 눈길을 달렸다
-    B(SNOW, {"ks": [0.0, -16.0, 0]}, look=SDAY,
-      do=[run("ks", 0.0, 6.0, 0.0), fc("ks", "grit")],
-      props=[P("gp_snowfall", 0.0, -9.0, 0, name="snow")],
+    B(SNOW, {"ks": [0.0, -21.5, 0]}, look=SDAY,
+      do=[run("ks", 0.0, 12.0, 0.0, pace=0.62, stride=0.56), fc("ks", "grit")],
+      props=[P("gp_snowfall", 0.0, -20.0, 0, name="snow")],
       shots=[sh(0, "ks", "wide", "chest", 12, el=8, fov=54, follow=True, **W), sh("w4", "ks", "medium", "chest", -20, el=2, fov=54, follow=True, **W)],
       sfx=[["gp_snow_step", 0.0, 0.6], ["gp_snow_step", 1.9, 0.6], ["gp_snow_wind", 0.0, 0.4]]),
     # 31a 동생은 살았다
@@ -693,7 +697,7 @@ FALLBACK = {"cheer": ["laugh", "smile", "proud"], "pain": ["struggle", "fear"], 
             "smug": ["proud", "laugh", "smile"], "grit": ["determined", "struggle"], "scream": ["shock", "grit"], "awe": ["shock", "smile"],
             "ashamed": ["calm_sad", "worried"], "cold": ["neutral"], "determined": ["grit", "proud"], "sleep": ["neutral"],
             "fear": ["worried", "shock"], "laugh": ["smile"], "smile": ["proud", "neutral"]}
-WHO = {"ch": "chae", "cp": "chae", "ro": "roun", "te": "teach"}
+WHO = {"ch": "chae", "c2": "chae", "r2": "roun", "cp": "chae", "ro": "roun", "te": "teach"}
 
 
 def _have(n):

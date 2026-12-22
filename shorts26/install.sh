@@ -12,4 +12,5 @@ sed -i "s/K.cut((0.0, YF - 0.3, 0.0), (0.0, -1.0, 0.0))/K.cut((0.0, YF - 2.6, 0.
 cd $X
 for f in gp_*install*.py; do echo "- $f"; $PY $f $E 2>&1 | tail -1; done
 if [ "$1" != nocast ] && [ -f gp_cast.py ]; then $PY make_faces_gp.py $E 2>&1 | tail -1; $PY gp_cast.py $E 2>&1 | tail -2; fi
+$PY fix_tears.py $E
 cp "$W/26편 효과음/sfx/"*.wav $E/assets/sfx/

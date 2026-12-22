@@ -421,13 +421,13 @@ BEATS = [
       sfx=[["pk_cave", 0.0, 0.5], ["pk_creak", "w2", 0.5]]),
     # 13 뚝, 뚝. 다리가, 뒤에서부터 무너졌다
     B(BRIDGE, {"cp": [0.0, -2.0, 0], "c0": [1.5, -4.8, 0], "c1": [-1.5, -5.4, 0]}, look=BBK,
-      do=[run("cp", 0.0, 8.0, 0.0, pace=0.7, stride=0.6), run("c0", 1.5, 5.2, 0.0, pace=0.7, stride=0.6), run("c1", -1.5, 4.6, 0.0, pace=0.7, stride=0.6)] + fcs("scream", "cp", "c0", "c1"),
+      do=[run("cp", 0.0, 9.5, 0.0, pace=0.36, stride=0.62), run("c0", 1.5, 6.7, 0.0, pace=0.36, stride=0.62), run("c1", -1.5, 6.1, 0.0, pace=0.36, stride=0.62)] + fcs("scream", "cp", "c0", "c1"),
       props=[P("pk_bridge_fall", 0.0, 0.0, 0.0, name="fall"), mk("cv", 0.0, 0.0, 0.0, 9.0, 9.0)],
-      shots=[vshot(0, size=0.46, el=19, fov=56)],
+      shots=[vshot(0, size=0.46, el=14, fov=56)],
       sfx=[["pk_snap", 0.0, 0.6], ["pk_snap", "w1", 0.65], ["pk_fall", "w2", 0.55], ["pk_run_wood", 0.0, 0.4]]),
     # 14 선장: 뛰어! 느린 늙은이는 버려!
     B(BRIDGE, {"cp": [0.0, 8.0, 0]}, look=BBK,
-      do=[fc("cp", "scream"), pose("cp", SHOVE, 0.0, keep=True), fc("cp", "rage", "w1"), pose("cp", {"rarm.swing": 60, "rarm.raise": 60, "larm.swing": 20, "torso.twist": -14, "head.turn": -16}, "w1", keep=True)],
+      do=[fc("cp", "scream"), pose("cp", SHOVE, 0.0, keep=True), fc("cp", "rage", "w1"), pose("cp", {"rarm.swing": 60, "rarm.raise": 60, "larm.swing": 20, "torso.twist": -14, "head.turn": -16}, "w1", keep=True), pose("cp", FIST, "w3", keep=True)],
       shots=[sh(0, "cp", "medium", "chest", -6, el=-2, fov=54, move="push", amount=0.1, **W)],
       sfx=[["pk_fall", 0.0, 0.35], ["pk_whoosh", "w1", 0.35]]),
     # 15a 보물은 앞에, 할아버지는 뒤에 있었다
@@ -506,8 +506,8 @@ BEATS = [
       sfx=[["pk_slide", 0.0, 0.4], ["pk_splash", 0.05, 0.6], ["pk_splash", 0.3, 0.5], ["pk_comic", "w2", 0.3]]),
     # 24 나는, 구겨진 쪽지를 주워 폈다
     B(VF, {"ma": [0.0, 6.0, 0]}, look=VFL,
-      do=[fc("ma", "worried"), pose("ma", {"torso.pitch": 48, "head.nod": 20, "rarm.swing": 60, "larm.swing": 10}, 0.0, keep=True), hold("ma", "pk_note", "w3"), pose("ma", STARE, "w3+0.05", keep=True), fc("ma", "neutral", "w3")],
-      props=[P("pk_chest_opened", 0.0, -1.0, 0, name="cho"), P("pk_note_ball", -0.6, 8.0, 0, name="ball", hide="w2")],
+      do=[fc("ma", "worried"), pose("ma", {"torso.pitch": 34, "head.nod": -14, "rarm.swing": 60, "larm.swing": 10}, 0.0, keep=True), hold("ma", "pk_note", "w3"), pose("ma", STARE, "w3+0.05", keep=True), fc("ma", "neutral", "w3")],
+      props=[P("pk_chest_opened", 0.0, -1.0, 0, name="cho"), P("pk_note_ball", -0.6, 8.0, 0, name="ball", hide="w3")],
       shots=[sh(0, "ma", 0.38, "chest", 6, el=8, fov=52, move="push", amount=0.12, **W)],
       sfx=[["pk_step_stone", 0.0, 0.35], ["pk_paper", "w3-0.3", 0.5]]),
     # 25a 뒤를 봐.

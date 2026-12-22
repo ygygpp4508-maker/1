@@ -386,7 +386,7 @@ BEATS = [
     # 16a 나는 이불을 걷어찼다
     B(ROOM, {"ep": [0.0, 0.0, 0]}, look="nw_room_day", text="나는 이불을 걷어찼다.",
       do=[dict(who="ep", do="sit", on="bed", at=-2.0), pose("ep", TUCK, 0.0, keep=True), fc("ep", "grit"), fc("ep", "determined", "w1")],
-      props=[P("nw_blanket_sit", 0.0, 0.0, 1.4, name="b0", hide="w1"), P("nw_blanket_sit_off", 0.0, 0.0, 1.4, scale=1.14, name="b1", show="w1", hide="w1+0.65", delay="w1")],
+      props=[P("nw_blanket_sit", 0.0, 0.0, 1.4, name="b0", hide="w1"), P("nw_blanket_sit_off", 0.0, 0.0, 1.4, name="b1", show="w1", hide="w1+0.65", delay="w1")],
       shots=[sh(0, "ep", "wide", "chest", 6, el=4, fov=52, move="push", amount=0.1, **W)],
       sfx=[["nw_blanket", "w1-0.1", 0.7]]),
     # 16b 사라지는 것보다, 그게 더 무서웠다

@@ -730,13 +730,37 @@ def _duvet(k):
                 a, b = i * w + q, (i + 1) * w + q
                 F.append((a, b, m + b, m + a) if s < 0 else (b, a, m + a, m + b))
         return _mesh(k, T + Bt, F, col, 0.9)
-    sheet(X0, X1, 0.02, 1.0, nx, ns, 0.2, 0.0, QUILT, 0.075)
-    sheet(X0 - 0.05, X1 + 0.05, 0.0, 0.2, nx, 18, 0.12, 0.2, TRIM, 0.0)       # 접어 내린 하얀 단
+    obs = [sheet(X0, X1, 0.02, 1.0, nx, ns, 0.2, 0.0, QUILT, 0.075)]
+    obs.append(sheet(X0 - 0.05, X1 + 0.05, 0.0, 0.2, nx, 18, 0.12, 0.2, TRIM, 0.0))       # 접어 내린 하얀 단
+    return obs
 
 
 def nw_blanket_sit(k):
     """앉은 은찬이 턱까지 끌어올린 이불."""
     _duvet(k)
+
+
+def _flutter(k):
+    """날아가는 이불: 앉은 모양이 펴지면서 천처럼 물결침 (1->14 프레임 모양 키)."""
+    for ob in _duvet(k):
+        co = [tuple(v.co) for v in ob.data.vertices]
+        ob.shape_key_add(name="Basis")
+        for f in range(2, 15):
+            a = _smooth((f - 1) / 8.0)
+            sk = ob.shape_key_add(name="f%02d" % f)
+            for q, (x, y, z) in zip(sk.data, co):
+                g = (x + 2.6) / 5.2                                         # 앞서 가는 쪽(+x) 0.6, 뒤따르는 쪽 1.0
+                w = a * (1.0 - 0.4 * max(0.0, min(1.0, g)))
+                h = max(0.0, min(1.0, (2.1 - z) / 2.8))                      # 아래 자락일수록 크게
+                y2 = y + 0.45 * min(1.0, (f - 1) / 2.0) + w * (0.28 + 0.62 * h) * math.sin(1.5 * x + 1.1 * z + 0.95 * f)
+                z2 = z + w * (0.42 * math.sin(1.35 * x + 0.95 * f + 0.6) + 0.55 * h * math.sin(0.9 * x - 0.8 * f))
+                x2 = x - a * 0.7 * h * (0.6 + 0.4 * math.sin(0.8 * f)) + a * 0.12 * x
+                q.co = (x2, y2, z2)
+            for n, v in ((f - 1, 0.0), (f, 1.0), (f + 1, 0.0)):
+                if n <= 14:
+                    sk.value = v
+                    sk.keyframe_insert("value", frame=n)
+        T._interp(ob.data.shape_keys, "LINEAR")
 
 
 def _blanket_off(k, H, hz, fn=None):
@@ -763,7 +787,7 @@ def nw_blanket_off(k):
 
 def nw_blanket_sit_off(k):
     """1->14: 높은 이불(nw_blanket_sit)이 걷혀 날아감."""
-    _blanket_off(k, 2.2, 0.0, _duvet)
+    _blanket_off(k, 2.2, 0.0, _flutter)
 
 
 # ------------------------------------------------------------------ 목록

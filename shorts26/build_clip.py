@@ -815,7 +815,7 @@ def main():
         if i:
             t += gaps[i - 1]
         if PIN:                                             # 본 렌더 시작 뒤에는 줄 시작 시각을 고정 (장면 길이가 안 바뀌게)
-            t = PIN[i]
+            t = PIN[i][0]
         s = int(t * SR)
         vo[s:s + len(w)] += w[: len(vo) - s]
         d = len(w) / SR
@@ -823,7 +823,7 @@ def main():
             d -= 0.05                                       # 메아리 꼬리는 자막 길이에서 뺌
         ws = L["tts"].split()
         lens = np.array([len(x) + 1.0 for x in ws])
-        edges = np.concatenate([[0], np.cumsum(lens)]) / lens.sum() * d
+        edges = np.concatenate([[0], np.cumsum(lens)]) / lens.sum() * (PIN[i][1] if PIN else d)          # 장면 길이는 처음 녹음 기준 그대로
         for k, x in enumerate(ws):
             words.append(x)
             times.append([round(t + edges[k], 3), round(t + edges[k + 1], 3)])

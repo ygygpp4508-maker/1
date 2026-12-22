@@ -570,8 +570,20 @@ def ink_king_punch(k):
 
 
 def ink_king_punch_nofist(k):
-    """내려친 자세 그대로 오른 주먹만 매끈하게 지워진 먹물왕 (ink_king_punch 끝에서 바로 바꿔 끼움)."""
-    m = K.cached("punch_nofist", lambda: [_king_mesh(_punch_pose(1.0, arms=(0.66, 1.0), fist=(0.0, 1.0)), cell=0.25)], _DEPS())
+    """내려친 자세 그대로 오른 주먹이 지워진 먹물왕: 팔이 팔꿈치 앞에서 뾰족하게 녹아 끊기고, 주먹이 있던 쪽으로 먹물 방울만 남는다."""
+    def make():
+        kg = _punch_pose(1.0, arms=(0.0, 1.0), fist=(0.0, 1.0))
+        a, el = kg["U"](SH[1]), np.array((3.2, 5.6, 7.2))
+        d = (el - a) / np.linalg.norm(el - a)
+        tip = a + d * 3.6
+        q = a + d * 2.2
+        ps = [("cap", a, tip, 1.35, 0.22, 0.7), ("cap", q, q + np.array((0.1, 0, -1.7)), 0.42, 0.2, 0.5)]
+        ps += [("ell", tip + np.array(o, float), (r, r, r * 1.15), 0.05) for o, r in
+               (((0.1, 0.9, -0.7), 0.3), ((-0.35, 1.7, -1.7), 0.22), ((0.35, 2.2, -2.7), 0.16))]
+        n = kg["n_body"]
+        kg["prims"] = kg["prims"][:n] + ps + kg["prims"][n:]
+        return [_king_mesh(kg, cell=0.2)]
+    m = K.cached("punch_nofist3", make, _DEPS())
     K.mesh_ob(k, m, _mats(), "ink_king_punch_nofist")
 
 

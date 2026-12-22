@@ -430,7 +430,7 @@ BEATS = [
                   name="ring%d" % n, show="w1+%.2f" % (0.25 * n)) for n, (k, a) in
              enumerate([("carpenter", -90), ("smith", -55), ("shepherd", -20), ("knight", 20), ("baker", 55), ("cleaner", 90)])],
       fx=[spark("w1", 0.0, 1.0, 4.0, n=8, area=3.0)],
-      shots=[sh(0, "tk", "medium", "chest", 0, el=2, fov=70, move="pull", amount=0.15)],
+      shots=[sh(0, "tk", "wide", "chest", 0, el=4, fov=62, move="pull", amount=0.1)],
       sfx=[["jb_sparkle", "w1", 0.45]]),
     # 27 나는 모든 일을 하루씩 해 봤다. 그래서 모두의 진짜 솜씨를 안다
     B(TW, {"tk": [0.0, 1.0, 0]}, look="jb_tower_lit",

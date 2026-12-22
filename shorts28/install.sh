@@ -4,6 +4,7 @@ W="/mnt/project-files/28편_해적왕의_보물_상자/work"; X=/home/user/1/eng
 for d in "$W"/*/code; do
   [ -d "$d" ] || continue
   for p in "$d"/pk_*.{py,json} "$d"/make_sfx_pk.py; do [ -f "$p" ] && cp "$p" $X/; done
+  [ -d "$d/pk_tex" ] && mkdir -p $X/pk_tex && cp "$d"/pk_tex/* $X/pk_tex/
   mkdir -p $X/setlib; [ -d "$d/setlib" ] && cp "$d"/setlib/pk_* $X/setlib/
 done
 cd $X

@@ -218,6 +218,7 @@ CAST_MAP = {"ma": "pk_maru", "m2": "pk_maru", "mk": "pk_maru_king", "mc": "pk_ma
             "ky": "pk_king_young", "cp": "pk_cap", "c0": "pk_crew0", "c1": "pk_crew1", "c2": "pk_crew2", "wt": "pk_wet", "fr": "pk_friend"}
 DECK, GAL, ISLE, BRIDGE, VF, VG = "pk_deck", "pk_galley", "pk_isle", "pk_bridge", "pk_vaultf", "pk_vaultg"
 LEG, SUN, MORN, STORM = "pk_deck_legend", "pk_deck_sunset", "pk_deck_morning", "pk_deck_storm"
+BBK = "pk_bridge_blue+broken"
 GW, BB, VFL, VGL = "pk_galley_warm", "pk_bridge_blue", "pk_vault_front", "pk_vault_gold"
 W = dict(world_az=True, drift=0.12)      # 카메라가 계속 다가가는 속도 (%/프레임)
 
@@ -303,7 +304,9 @@ KNEELZ = 1.55                       # 무릎 꿇은 높이 (다리는 바닥 아
 CARRY = {"arms.swing": (-35, -35), "arms.raise": (4, 4), "torso.pitch": 12, "head.nod": -6}
 HAT_ON = {"arms.swing": (150, 150), "arms.raise": (-22, -22), "head.nod": 4}
 GIVE_HAT = {"arms.swing": (104, 104), "arms.raise": (-12, -12), "head.nod": -6}
-TORCH_UP = {"rarm.swing": 158, "rarm.raise": 22, "larm.swing": 6, "head.nod": -4}
+TORCH_UP = {"rarm.swing": 106, "rarm.raise": 26, "larm.swing": 6, "head.nod": -4}
+HAT_TIP = {"rarm.swing": 128, "rarm.raise": 22, "larm.swing": 6, "head.nod": 6, "head.tilt": 6}
+BUCKET = {"arms.swing": (68, 68), "arms.raise": (-16, -16), "torso.pitch": -4, "head.nod": 2}
 KICK = {"rleg.swing": 70, "lleg.swing": -8, "torso.pitch": -10, "arms.swing": (30, -30), "arms.raise": (24, 24)}
 HOLD2 = {"arms.swing": (74, 74), "arms.raise": (-20, -20), "head.nod": 16, "torso.pitch": 4}
 CREW = {"c0": [4.2, 3.4, 335], "c1": [-4.2, 3.4, 25], "c2": [-1.6, 1.0, 0]}
@@ -323,8 +326,8 @@ def sea(x=0.0, y=-26.0, z=-1.0, **kw):
 
 BEATS = [
     # 1 10년 전, 온 바다를 누비던 해적왕이 사라졌다
-    B(DECK, {"gk": [0.0, 5.0, 180]}, look=LEG,
-      do=[pose("gk", {"arms.swing": (-10, -10), "arms.raise": (10, 10), "head.nod": -4}, 0.0, keep=True), dict(who="gk", do="hide", at="w5")],
+    B(DECK, {"ky": [0.0, 5.0, 180]}, look=LEG,
+      do=[pose("ky", {"arms.swing": (-10, -10), "arms.raise": (10, 10), "head.nod": -4}, 0.0, keep=True), dict(who="ky", do="hide", at="w5")],
       props=[P("pk_spark", 0.0, 4.0, 1.0, name="sp", show="w5", delay="w5"), mk("cv", 0.0, 5.0, 0.0, 8.0, 9.0)],
       shots=[vshot(0, size=0.50, el=6, fov=56)],
       sfx=loopsfx("pk_sea", 4, 0.4) + [["pk_truth", "w4-0.3", 0.45]]),
@@ -334,9 +337,10 @@ BEATS = [
       shots=[vshot(0, size=0.40, el=8, fov=54)],
       sfx=[["pk_cave", 0.0, 0.35]]),
     # 2b 다음 해적왕이다. 그 말만 남기고
-    B(DECK, {}, look=LEG, text="다음 해적왕이다. 그 말만 남기고.",
-      props=[P("pk_hat_big", 0.0, 6.0, 2.0, name="hat"), P("pk_spark", 0.0, 3.4, 1.4, name="sp"), mk("cv", 0.0, 6.0, 0.8, 7.0, 6.0)],
-      shots=[vshot(0, size=0.42, el=4, fov=52)],
+    B(DECK, {"ky": [0.0, 7.0, 0]}, look=LEG, text="다음 해적왕이다. 그 말만 남기고.",
+      do=[fc("ky", "proud"), fc("ky", "wink", "w2"), pose("ky", HAT_TIP, "w2", keep=True)],
+      props=[P("pk_spark", 0.0, 2.0, 1.0, name="sp")],
+      shots=[sh(0, "ky", 0.42, "chest", 6, el=-4, fov=54, move="push", amount=0.1, **W)],
       sfx=[["pk_warm", 0.0, 0.4]]),
     # 3 그런데 보물섬에 다녀온 해적들은, 전부 쫄딱 젖은 빈손이었다
     B(DECK, {"wt": [0.0, 7.0, 0], "c0": [3.6, 4.4, 345], "c1": [-3.6, 4.4, 15]}, look=SUN,
@@ -356,8 +360,8 @@ BEATS = [
       sfx=[["pk_sea", 0.0, 0.3], ["pk_gull", 0.6, 0.3]]),
     # 5b 힘도 없고, 제일 느렸다
     B(DECK, {"ma": [0.0, 2.0, 0], "c0": [3.4, 7.6, 0], "c1": [-3.4, 7.2, 0]}, look=SUN, text="힘도 없고, 제일 느렸다.",
-      do=[hold("ma", "pk_bucket", 0, ), walk("ma", 0.0, 4.4, 0.0), fc("ma", "grit"), run("c0", 3.4, 15.0, 0.0, pace=0.7, stride=0.6), run("c1", -3.4, 15.0, 0.0, pace=0.7, stride=0.6)] + fcs("laugh", "c0", "c1"),
-      shots=[sh(0, "ma", "wide", "chest", 0, el=8, fov=54, move="push", amount=0.05, **W)],
+      do=[hold("ma", "pk_bucket", 0), pose("ma", BUCKET, 0.0, keep=True), dict(who="ma", do="carry", to=[0.0, 4.4], at=0.0), fc("ma", "grit"), run("c0", 3.4, 15.0, 0.0, pace=0.7, stride=0.6), run("c1", -3.4, 15.0, 0.0, pace=0.7, stride=0.6)] + fcs("laugh", "c0", "c1"),
+      shots=[sh(0, "ma", 0.38, "chest", 0, el=8, fov=54, move="push", amount=0.05, **W)],
       sfx=[["pk_run_wood", 0.0, 0.4], ["pk_bucket", "w2", 0.45]]),
     # 6 선장: 너 같은 느림보는, 절대 해적왕 못 돼!
     B(DECK, {"cp": [-2.2, 6.6, 330], "ma": [2.6, 7.6, 40]}, look=SUN,
@@ -372,11 +376,11 @@ BEATS = [
     # 7b 다리를 저는, 요리사 할아버지
     B(GAL, {"gr": [0.0, 6.4, 0]}, look=GW, text="다리를 저는, 요리사 할아버지.",
       do=[hold("gr", "pk_ladle", 0), pose("gr", STAND_MOP, 0.0, keep=True), fc("gr", "smile"), fc("gr", "laugh", "w2"), pose("gr", {"rarm.swing": 100, "rarm.raise": 20, "head.tilt": 6}, "w2", keep=True)],
-      shots=[sh(0, "gr", "wide", "chest", 4, el=4, fov=54, move="push", amount=0.14, **W)],
+      shots=[sh(0, "gr", 0.38, "chest", 4, el=4, fov=54, move="push", amount=0.14, **W)],
       sfx=[["pk_kitchen", 0.0, 0.4]]),
     # 8a 나는 매일 무거운 물통을 대신 들고,
-    B(DECK, {"ma": [2.0, 3.0, 0], "gr": [-2.2, 0.6, 0]}, look=SUN, text="나는 매일 무거운 물통을 대신 들고,",
-      do=[hold("ma", "pk_bucket", 0), walk("ma", 2.0, 7.4, 0.0), walk("gr", -2.2, 4.6, 0.0), fc("ma", "grit"), fc("ma", "smile", "w3"), fc("gr", "smile")],
+    B(DECK, {"ma": [1.5, 3.0, 0], "gr": [-2.7, 0.6, 0]}, look=SUN, text="나는 매일 무거운 물통을 대신 들고,",
+      do=[hold("ma", "pk_bucket", 0), pose("ma", BUCKET, 0.0, keep=True), dict(who="ma", do="carry", to=[1.5, 7.0], at=0.0), walk("gr", -2.7, 4.6, 0.0), fc("ma", "grit"), fc("ma", "smile", "w3"), fc("gr", "smile")],
       shots=[sh(0, ["ma", "gr"], 0.3, "chest", 0, el=6, fov=54, move="push", amount=0.05, **W)],
       sfx=[["pk_bucket", 0.2, 0.45], ["pk_step_stone", 0.0, 0.25]]),
     # 8b 내 빵을 나눠 드렸다
@@ -401,7 +405,7 @@ BEATS = [
       sfx=[["pk_kitchen", 0.0, 0.3], ["pk_warm", "w2", 0.35]]),
     # 12a 마침내 보물섬
     B(ISLE, {}, look="pk_isle_day", text="마침내 보물섬.",
-      props=[P("pk_ship", 3.5, 6.0, 0.0, name="ship"), mk("cv", 0.0, 0.0, 0.0, 14.0, 14.0)],
+      props=[P("pk_ship", 0.6, 6.0, 0.0, name="ship"), mk("cv", 0.0, 0.0, 0.0, 14.0, 14.0)],
       shots=[vshot(0, size=0.55, el=7, fov=56)],
       sfx=[["pk_sea", 0.0, 0.5], ["pk_gull", 0.2, 0.4], ["pk_cheer_bell", 0.0, 0.35]]),
     # 12b 동굴 속엔, 낡은 출렁다리가 있었다
@@ -410,49 +414,49 @@ BEATS = [
       shots=[sh(0, ["cp", "c0", "c1"], "wide", "chest", 0, el=14, fov=58, move="push", amount=0.1, **W)],
       sfx=[["pk_cave", 0.0, 0.5], ["pk_creak", "w2", 0.5]]),
     # 13 뚝, 뚝. 다리가, 뒤에서부터 무너졌다
-    B(BRIDGE, {"cp": [0.0, -8.0, 0], "c0": [2.3, -11.0, 0], "c1": [-2.3, -11.6, 0]}, look=BB,
-      do=[run("cp", 0.0, 13.0, 0.0, pace=0.7, stride=0.6), run("c0", 2.3, 10.0, 0.0, pace=0.7, stride=0.6), run("c1", -2.3, 9.4, 0.0, pace=0.7, stride=0.6)] + fcs("scream", "cp", "c0", "c1"),
-      props=[P("pk_bridge_fall", 0.0, 0.0, 0.0, name="fall")],
-      shots=[sh(0, ["cp", "c0", "c1"], "wide", "chest", 0, el=14, fov=58, follow=True, **W)],
+    B(BRIDGE, {"cp": [0.0, -2.0, 0], "c0": [1.5, -4.8, 0], "c1": [-1.5, -5.4, 0]}, look=BBK,
+      do=[run("cp", 0.0, 8.0, 0.0, pace=0.7, stride=0.6), run("c0", 1.5, 5.2, 0.0, pace=0.7, stride=0.6), run("c1", -1.5, 4.6, 0.0, pace=0.7, stride=0.6)] + fcs("scream", "cp", "c0", "c1"),
+      props=[P("pk_bridge_fall", 0.0, 0.0, 0.0, name="fall"), mk("cv", 0.0, 0.0, 0.0, 9.0, 9.0)],
+      shots=[vshot(0, size=0.46, el=19, fov=56)],
       sfx=[["pk_snap", 0.0, 0.6], ["pk_snap", "w1", 0.65], ["pk_fall", "w2", 0.55], ["pk_run_wood", 0.0, 0.4]]),
     # 14 선장: 뛰어! 느린 늙은이는 버려!
-    B(BRIDGE, {"cp": [0.0, 8.0, 0]}, look=BB,
+    B(BRIDGE, {"cp": [0.0, 8.0, 0]}, look=BBK,
       do=[fc("cp", "scream"), pose("cp", SHOVE, 0.0, keep=True), fc("cp", "rage", "w1"), pose("cp", {"rarm.swing": 60, "rarm.raise": 60, "larm.swing": 20, "torso.twist": -14, "head.turn": -16}, "w1", keep=True)],
       shots=[sh(0, "cp", "medium", "chest", -6, el=-2, fov=54, move="push", amount=0.1, **W)],
       sfx=[["pk_fall", 0.0, 0.35], ["pk_whoosh", "w1", 0.35]]),
     # 15a 보물은 앞에, 할아버지는 뒤에 있었다
-    B(BRIDGE, {"ma": [1.6, 8.0, 0], "gr": [-1.4, -6.0, 0]}, look=BB, text="보물은 앞에, 할아버지는 뒤에 있었다.",
+    B(BRIDGE, {"ma": [1.6, 8.0, 0], "gr": [-1.4, -2.5, 0]}, look=BBK, text="보물은 앞에, 할아버지는 뒤에 있었다.",
       do=[fc("ma", "worried"), fc("ma", "shock", "w2"), look("ma", 40, 0, "w2"), fc("gr", "pain"), pose("gr", {"torso.pitch": 26, "head.nod": -8, "larm.swing": 50, "rarm.swing": 20}, 0.0, keep=True)],
       shots=[sh(0, "ma", 0.40, "chest", 8, el=0, fov=52, move="push", amount=0.05, **W), sh("w2", ["ma", "gr"], "wide", "chest", 0, el=10, fov=56, move="push", amount=0.1, **W)],
       sfx=[["pk_heart", 0.0, 0.5], ["pk_fall", "w3", 0.3]]),
     # 15b 나는, 뒤로 뛰었다
-    B(BRIDGE, {"ma": [0.0, 10.0, 180]}, look=BB, text="나는, 뒤로 뛰었다.",
-      do=[run("ma", 0.0, -8.0, 0.0, pace=0.7, stride=0.6), fc("ma", "determined")],
-      shots=[sh(0, "ma", "wide", "chest", 0, el=12, fov=56, follow=True, **W)],
+    B(BRIDGE, {"ma": [0.0, 10.0, 180]}, look=BBK, text="나는, 뒤로 뛰었다.",
+      do=[run("ma", 0.0, -3.0, 0.0, pace=0.7, stride=0.6), fc("ma", "determined")],
+      shots=[sh(0, "ma", 0.38, "chest", 0, el=12, fov=56, follow=True, **W)],
       sfx=[["pk_run_wood", 0.0, 0.6], ["pk_whoosh", 0.0, 0.4]]),
     # 16 마루: 할아버지! 업혀요!
-    B(BRIDGE, {"ma": [2.0, 2.6, 40], "gr": [-2.0, 2.0, 330]}, look=BB,
+    B(BRIDGE, {"ma": [2.0, 2.6, 40], "gr": [-2.0, 2.0, 330]}, look=BBK,
       do=[fc("ma", "scream"), pose("ma", OFFER, 0.0, keep=True), fc("ma", "determined", "w1"), fc("gr", "shock")],
       shots=[sh(0, ["ma", "gr"], 0.3, "chest", 0, el=4, fov=52, move="push", amount=0.12, **W)],
       sfx=[["pk_heart", 0.0, 0.45]]),
     # 17 할아버지: 바보야, 나를 업으면, 보물은 못 가진다
-    B(BRIDGE, {"gr": [-2.0, 3.0, 340], "ma": [2.2, 3.0, 40]}, look=BB,
+    B(BRIDGE, {"gr": [-2.0, 3.0, 340], "ma": [2.2, 3.0, 40]}, look=BBK,
       do=[fc("gr", "worried"), fc("gr", "calm_sad", "w3"), look("gr", 0, 12, "w3"), pose("gr", STOP, 0.0, keep=True), fc("ma", "determined")],
       shots=[sh(0, "gr", "medium", "chest", -8, el=0, fov=52, move="push", amount=0.08, **W)],
       sfx=[["pk_snap", "w2", 0.35]]),
     # 18a 마루: 괜찮아요.
-    B(BRIDGE, {"ma": [0.0, 5.0, 10]}, look=BB, text="괜찮아요.",
+    B(BRIDGE, {"ma": [0.0, 5.0, 10]}, look=BBK, text="괜찮아요.",
       do=[fc("ma", "smile")],
       shots=[sh(0, "ma", 0.46, "chest", 6, el=0, fov=50, move="push", amount=0.08, **W)]),
     # 18b 할아버지가 먼저예요 (업고 달림)
-    B(BRIDGE, {"mc": [0.0, -7.0, 0]}, look=BB, text="할아버지가 먼저예요.",
-      do=[pose("mc", CARRY, -1.0, keep=True), run("mc", 0.0, 9.0, 0.0, pace=0.66, stride=0.56), fc("mc", "determined")],
+    B(BRIDGE, {"mc": [0.0, -3.0, 0]}, look=BBK, text="할아버지가 먼저예요.",
+      do=[pose("mc", CARRY, -1.0, keep=True), run("mc", 0.0, 12.0, 0.0, pace=0.66, stride=0.56), fc("mc", "determined")],
       props=[P("pk_bridge_fall", 0.0, 0.0, 0.0, name="fall")],
-      shots=[sh(0, "mc", "wide", "chest", 6, el=8, fov=54, follow=True, **W)],
+      shots=[sh(0, "mc", 0.38, "chest", 6, el=8, fov=54, follow=True, **W)],
       sfx=[["pk_run_wood", 0.0, 0.6], ["pk_fall", 0.0, 0.5], ["pk_warm", "w1", 0.4]]),
     # 19 우리는 맨 꼴찌로, 마지막 방에 도착했다
-    B(VG, {"ma": [2.0, -3.0, 0], "gr": [-2.0, -4.2, 0]}, look="pk_vault_dark",
-      do=[walk("ma", 2.0, 3.2, 0.0), walk("gr", -2.0, 2.0, 0.0), fc("ma", "awe"), fc("gr", "neutral")],
+    B(VG, {"ma": [2.3, -3.0, 0], "gr": [-2.3, -4.2, 0]}, look="pk_vault_dark",
+      do=[walk("ma", 2.3, 3.2, 0.0), walk("gr", -2.3, 2.0, 0.0), fc("ma", "awe"), fc("gr", "neutral")],
       shots=[sh(0, ["ma", "gr"], "wide", "chest", 0, el=4, fov=52, move="push", amount=0.05, **W)],
       sfx=[["pk_step_stone", 0.0, 0.5], ["pk_cave", 0.0, 0.35]]),
     # 20 못생긴 돌 병사들 너머에, 해적왕의 상자가 있었다
@@ -461,10 +465,10 @@ BEATS = [
       shots=[vshot(0, size=0.60, el=6, fov=58), vshot("w4", "cz", size=0.42, el=7, fov=50)],
       sfx=[["pk_cave", 0.0, 0.45], ["pk_truth", "w4-0.3", 0.45]]),
     # 21a 선장이 뚜껑을 열었다
-    B(VF, dict({"cp": [0.0, 1.6, 0]}, c0=[4.0, 1.4, 345], c1=[-4.0, 1.4, 15]), look=VFL, text="선장이 뚜껑을 열었다.",
-      do=[fc("cp", "excited"), pose("cp", WORK, 0.0, keep=True), pose("cp", {"arms.swing": (100, 100), "arms.raise": (10, 10)}, "w2", keep=True)] + fcs("excited", "c0", "c1"),
-      props=[P("pk_chest", 0.0, 5.0, 0, name="ch0", hide="w1"), P("pk_chest_open", 0.0, 5.0, 0, name="ch1", show="w1", delay="w1")],
-      shots=[sh(0, ["cp", "c0", "c1"], 0.3, "chest", 0, el=10, fov=54, move="push", amount=0.08, **W)],
+    B(VF, {"cp": [-2.7, 5.0, 305], "c0": [3.7, 1.0, 345]}, look=VFL, text="선장이 뚜껑을 열었다.",
+      do=[fc("cp", "excited"), pose("cp", WORK, 0.0, keep=True), pose("cp", {"arms.swing": (100, 100), "arms.raise": (10, 10)}, "w2", keep=True)] + fcs("excited", "c0"),
+      props=[P("pk_chest", 1.3, 5.0, 0, name="ch0", hide="w1"), P("pk_chest_open", 1.3, 5.0, 0, name="ch1", show="w1", delay="w1")],
+      shots=[sh(0, ["cp", "c0"], 0.3, "chest", 0, el=10, fov=54, move="push", amount=0.08, **W)],
       sfx=[["pk_chest", "w1-0.1", 0.6]]),
     # 21b 안엔, 쪽지 한 장뿐이었다
     B(VF, {}, look=VFL, text="안엔, 쪽지 한 장뿐이었다.",
@@ -474,7 +478,7 @@ BEATS = [
     # 22 선장: 뒤를 봐? 감히, 날 놀려!
     B(VF, dict({"cp": [0.0, 6.0, 0]}, c0=[3.8, 3.0, 340], c1=[-3.8, 3.0, 20]), look=VFL,
       do=[hold("cp", "pk_note", 0), pose("cp", STARE, 0.0, keep=True), fc("cp", "suspicious"), fc("cp", "rage", "w2"), pose("cp", FIST, "w2", keep=True)] + fcs("shock", "c0", "c1"),
-      shots=[sh(0, "cp", 0.42, "chest", -6, el=0, fov=52, move="push", amount=0.05, **W), sh("w2", "cp", "medium", "chest", 6, el=-3, fov=54, move="push", amount=0.12, **W)],
+      shots=[sh(0, "cp", 0.36, "chest", -6, el=0, fov=52, move="push", amount=0.05, **W), sh("w2", "cp", 0.38, "chest", -4, el=-4, fov=54, move="push", amount=0.05, **W)],
       sfx=[["pk_comic", "w1", 0.35], ["pk_crumple", "w2", 0.5]]),
     # 23a 선장이 상자를 걷어차자,
     B(VF, {"cp": [-3.4, 4.6, 300]}, look=VFL, text="선장이 상자를 걷어차자,",
@@ -485,7 +489,7 @@ BEATS = [
     # 23b 바닥이 열렸다
     B(VF, {"cp": [0.0, 4.4, 0], "c0": [2.7, 3.6, 0], "c1": [-2.7, 3.6, 0]}, look=VFL, text="바닥이 열렸다.",
       do=fcs("shock", "cp", "c0", "c1") + fcs("scream", "cp") + [pose(k, SPREAD, "w1", keep=True) for k in ("cp", "c0", "c1")] + [sink(k, 9.0, "w1+0.25", 0.5) for k in ("cp", "c0", "c1")] + [dict(who=k, do="hide", at="w1+0.8") for k in ("cp", "c0", "c1")],
-      props=[P("pk_trap", 0.0, 4.0, 0, name="tr", delay="w1"), mk("cv", 0.0, 4.0, 0.0, 8.8, 9.0)],
+      props=[P("pk_chest_opened", 0.0, -2.2, 0, name="cho"), P("pk_trap", 0.0, 4.0, 0, name="tr", delay="w1"), mk("cv", 0.0, 4.0, 0.0, 8.8, 9.0)],
       shots=[vshot(0, size=0.50, el=16, fov=56)],
       sfx=[["pk_trap", "w1-0.1", 0.65], ["pk_whoosh", "w1+0.3", 0.45]]),
     # 23c 모두, 바다로 쓸려 갔다
@@ -497,8 +501,8 @@ BEATS = [
     # 24 나는, 구겨진 쪽지를 주워 폈다
     B(VF, {"ma": [0.0, 6.0, 0]}, look=VFL,
       do=[fc("ma", "worried"), pose("ma", {"torso.pitch": 48, "head.nod": 20, "rarm.swing": 60, "larm.swing": 10}, 0.0, keep=True), hold("ma", "pk_note", "w3"), pose("ma", STARE, "w3+0.05", keep=True), fc("ma", "neutral", "w3")],
-      props=[P("pk_note_ball", -0.6, 8.0, 0, name="ball", hide="w2")],
-      shots=[sh(0, "ma", "wide", "chest", 6, el=8, fov=52, move="push", amount=0.12, **W)],
+      props=[P("pk_chest_opened", 0.0, -1.0, 0, name="cho"), P("pk_note_ball", -0.6, 8.0, 0, name="ball", hide="w2")],
+      shots=[sh(0, "ma", 0.38, "chest", 6, el=8, fov=52, move="push", amount=0.12, **W)],
       sfx=[["pk_step_stone", 0.0, 0.35], ["pk_paper", "w3-0.3", 0.5]]),
     # 25a 뒤를 봐.
     B(VF, {}, look=VFL, text="뒤를 봐.",
@@ -513,12 +517,12 @@ BEATS = [
     # 26a 거기엔, 할아버지가 서 있었다
     B(VG, {"gr": [0.0, 1.0, 0]}, look="pk_vault_dark", text="거기엔, 할아버지가 서 있었다.",
       do=[fc("gr", "neutral"), fc("gr", "smile", "w2")],
-      shots=[sh(0, "gr", "wide", "chest", 0, el=-2, fov=52, move="push", amount=0.12, **W)],
+      shots=[sh(0, "gr", 0.38, "chest", 0, el=-2, fov=52, move="push", amount=0.12, **W)],
       sfx=[["pk_truth", 0.0, 0.45]]),
     # 26b 다리도, 절지 않고
     B(VG, {"gr": [0.0, 0.0, 0]}, look="pk_vault_dark", text="다리도, 절지 않고.",
       do=[walk("gr", 0.0, 4.2, 0.0), fc("gr", "smile")],
-      shots=[sh(0, "gr", "wide", "chest", 0, el=2, fov=52, follow=True, **W)],
+      shots=[sh(0, "gr", 0.38, "chest", 0, el=2, fov=52, follow=True, **W)],
       sfx=[["pk_step_stone", 0.0, 0.6]]),
     # 27a 할아버지가 횃불을 들었다
     B(VG, {"gr": [0.0, 4.0, 0]}, look="pk_vault_dark", text="할아버지가 횃불을 들었다.",
@@ -541,7 +545,7 @@ BEATS = [
     B(VG, {"gk": [0.0, 3.0, 0]}, look=VGL, text="해적왕의 모자였다.",
       do=[fc("gk", "proud"), pose("gk", ARMS_X, 0.0, keep=True)],
       props=[P("pk_spark", 0.0, -5.0, 1.0, name="sp")],
-      shots=[sh(0, "gk", "wide", "chest", 0, el=-6, fov=56, move="push", amount=0.1, **W)],
+      shots=[sh(0, "gk", 0.38, "chest", 0, el=-6, fov=56, move="push", amount=0.1, **W)],
       sfx=[["pk_gold", 0.0, 0.5]]),
     # 29 마루: 할아버지가, 해적왕이었어요?
     B(VF, {"ma": [0.0, 6.0, 0]}, look=VFL,
@@ -552,13 +556,13 @@ BEATS = [
     B(DECK, {"ky": [0.0, 6.0, 0], "gk": [0.0, -40.0, 0]}, look=STORM, mute=True,
       do=[fc("ky", "determined"), pose("ky", POINT, 0.0, keep=True)],
       props=[P("pk_rain", 0.0, 0.0, 0, name="rain")],
-      shots=[sh(0, "ky", "wide", "chest", 8, el=-4, fov=56, move="push", amount=0.12, **W)],
+      shots=[sh(0, "ky", 0.38, "chest", 8, el=-4, fov=56, move="push", amount=0.12, **W)],
       sfx=[["pk_storm", 0.0, 0.45]]),
     # 31a 폭풍 치던 밤, 뒤처진 친구가 나를 불렀지
     B(DECK, {"fr": [0.0, 3.0, 0]}, look=STORM, text="폭풍 치던 밤, 뒤처진 친구가 나를 불렀지.",
       do=[fc("fr", "fear"), pose("fr", {"rarm.swing": 95, "rarm.raise": 10, "torso.pitch": 14, "larm.swing": 30}, 0.0, keep=True), fc("fr", "scream", "w3")],
       props=[P("pk_rain", 0.0, -3.0, 0, name="rain")],
-      shots=[sh(0, "fr", "wide", "chest", 0, el=8, fov=54, move="push", amount=0.14, **W)],
+      shots=[sh(0, "fr", 0.38, "chest", 0, el=8, fov=54, move="push", amount=0.14, **W)],
       sfx=[["pk_storm", 0.0, 0.45], ["pk_thunder", "w2", 0.45]]),
     # 31b 나는, 돌아보지 않았다
     B(DECK, {"ky": [1.4, 8.0, 0], "fr": [-2.6, -3.0, 0]}, look=STORM, text="나는, 돌아보지 않았다.",
@@ -569,7 +573,7 @@ BEATS = [
     # 32a 금은 산더미인데,
     B(VG, {"gk": [0.0, 3.0, 0]}, look=VGL, text="금은 산더미인데,",
       do=[fc("gk", "calm_sad"), look("gk", 26, 0, 0.0)],
-      shots=[sh(0, "gk", "wide", "chest", 4, el=2, fov=54, move="push", amount=0.08, **W)]),
+      shots=[sh(0, "gk", 0.38, "chest", 4, el=2, fov=54, move="push", amount=0.08, **W)]),
     # 32b 같이 웃을 친구가 없더구나
     B(VG, {"gk": [0.0, 4.0, 0]}, look=VGL, text="같이 웃을 친구가 없더구나.",
       do=[fc("gk", "calm_sad"), look("gk", 0, 14, "w1"), fc("gk", "teary", "w2")],
@@ -582,7 +586,7 @@ BEATS = [
     # 34 누가 돌아봐 주는지, 10년을 기다리면서
     B(DECK, {"gr": [0.0, 5.0, 0]}, look=LEG,
       do=[sitf("gr"), fc("gr", "calm_sad"), look("gr", 0, -14, "w2")],
-      shots=[sh(0, "gr", "wide", "chest", -8, el=6, fov=54, move="push", amount=0.12, **W)],
+      shots=[sh(0, "gr", 0.38, "chest", -8, el=6, fov=54, move="push", amount=0.12, **W)],
       sfx=[["pk_sea", 0.0, 0.35]]),
     # 35a 할아버지: 배를 99척이나 탔다
     B(VG, {"gk": [-2.0, 4.0, 335], "ma": [2.4, 4.6, 30]}, look=VGL, text="배를 아흔아홉 척이나 탔다.",
@@ -608,10 +612,10 @@ BEATS = [
       shots=[sh(0, ["gc", "ma"], 0.3, "high", 0, el=4, fov=50, move="push", amount=0.06, **W)],
       sfx=[["pk_step_stone", 0.0, 0.3]]),
     # 38b 내 머리에 모자를 씌워 줬다
-    B(VG, {"ma": [0.0, 4.0, 0], "mk": [0.0, 4.0, 0]}, look=VGL, text="내 머리에 모자를 씌워 줬다.",
-      do=[dict(who="mk", do="hide", at=-1.0), dict(who="ma", do="hide", at="w2"), dict(who="mk", do="show", at="w2"), fc("ma", "shock"), fc("mk", "awe"), fc("mk", "teary", "w3")],
-      props=[P("pk_hat_big", 0.0, 4.0, 8.4, name="hat", hide="w2", scale=0.42, path=[["w0", 0.0, 4.0, 0, 8.4], ["w2", 0.0, 4.0, 0, 4.7]])],
-      shots=[sh(0, "mk", 0.40, "chest", 0, el=0, fov=52, move="push", amount=0.05, **W)],
+    B(VG, {"gc": [-1.9, 4.0, 315, KNEELZ], "ma": [2.1, 4.0, 45], "mk": [2.1, 4.0, 10]}, look=VGL, text="내 머리에 모자를 씌워 줬다.",
+      do=[dict(who="mk", do="hide", at=-1.0), dict(who="ma", do="hide", at="w2"), dict(who="mk", do="show", at="w2"), hold("gc", "pk_hat", 0, "w2"), pose("gc", LOWOFFER, 0.0, keep=True),
+          pose("gc", GIVE_HAT, "w0+0.15", keep=True), fc("gc", "smile"), fc("ma", "shock"), look("ma", 0, 10, 0.0), fc("mk", "awe"), fc("mk", "teary", "w3")],
+      shots=[sh(0, ["gc", "ma"], 0.3, "high", 0, el=4, fov=50, move="push", amount=0.05, **W), sh("w2", "mk", 0.42, "chest", 6, el=0, fov=52, move="push", amount=0.05, **W)],
       sfx=[["pk_hat", "w2-0.15", 0.6], ["pk_gold", "w2", 0.4]]),
     # 39 할아버지: 마루야. 네가, 다음 해적왕이다
     B(VG, {"gc": [-2.0, 4.0, 335], "mk": [2.3, 4.6, 25]}, look=VGL,
@@ -630,8 +634,8 @@ BEATS = [
       shots=[vshot(0, size=0.38, el=3)],
       sfx=[["pk_warm", 0.2, 0.4]]),
     # 42 나는 할아버지를 안고, 한참을 울었다
-    B(VG, {"mk": [1.55, 4.0, 60], "gc": [-1.55, 4.0, 300]}, look=VGL,
-      do=[pose("mk", {"arms.swing": (62, 62), "arms.raise": (6, 6), "head.nod": 8}, 0.0, keep=True), pose("gc", {"arms.swing": (52, 52), "arms.raise": (16, 16), "head.nod": 12}, 0.0, keep=True), fc("mk", "cry"), fc("gc", "tearsmile")],
+    B(VG, {"mk": [1.3, 4.0, 60], "gc": [-1.3, 4.0, 300]}, look=VGL,
+      do=[pose("mk", {"arms.swing": (58, 58), "arms.raise": (26, 26), "head.nod": 8}, 0.0, keep=True), pose("gc", {"arms.swing": (84, 84), "arms.raise": (22, 22), "head.nod": 12}, 0.0, keep=True), fc("mk", "cry"), fc("gc", "tearsmile")],
       props=[P("pk_spark", 0.0, -5.0, 1.0, name="sp")],
       shots=[sh(0, ["mk", "gc"], 0.34, "chest", 0, el=2, fov=50, move="push", amount=0.1, **W)],
       sfx=[["pk_warm", 0.2, 0.4]]),
@@ -651,9 +655,9 @@ BEATS = [
       shots=[sh(0, "mk", "medium", "chest", 6, el=-4, fov=54, move="push", amount=0.08, **W)],
       sfx=[["pk_cheer_bell", 0.0, 0.4]]),
     # 46 하지만 내 배에선, 아무도 뒤처지지 않는다
-    B(DECK, {"mk": [1.7, 5.0, 0], "gr": [-1.7, 5.0, 0], "cp": [0.0, 1.0, 0], "c0": [4.2, 2.0, 0], "c1": [-4.2, 2.0, 0]}, look=MORN,
-      do=[fc("mk", "laugh"), fc("gr", "laugh"), fc("cp", "flustered"), hold("cp", "pk_bucket", 0), pose("mk", CHEER, "w3"), pose("c0", CHEER, "w4"), pose("c1", CHEER, "w4")] + fcs("cheer", "c0", "c1"),
-      shots=[sh(0, ["mk", "gr", "c0", "c1"], "wide", "chest", 0, el=8, fov=56, move="pull", amount=0.1, **W)],
+    B(DECK, {"mk": [2.3, 5.4, 0], "gr": [-2.3, 5.4, 0], "cp": [0.0, 1.2, 0], "c0": [4.0, 0.6, 0], "c1": [-4.0, 0.6, 0]}, look=MORN,
+      do=[fc("mk", "laugh"), fc("gr", "laugh"), fc("cp", "flustered"), hold("cp", "pk_bucket", 0), pose("cp", BUCKET, 0.0, keep=True), pose("mk", CHEER, "w3"), pose("c0", CHEER, "w4"), pose("c1", CHEER, "w4")] + fcs("cheer", "c0", "c1"),
+      shots=[sh(0, ["mk", "gr", "c0", "c1"], "wide", "chest", 0, el=13, fov=56, move="pull", amount=0.05, **W)],
       sfx=[["pk_sea", 0.0, 0.4], ["pk_cheer_bell", "w3", 0.45], ["pk_warm", "w4", 0.45]]),
 ]
 
@@ -768,6 +772,8 @@ def solo_hide(beats):
             on = s["on"]
             solo = isinstance(on, str) and on in b["place"]
             for w in who:
+                if solo and w != on and b["place"][w][:2] == b["place"][on][:2]:
+                    continue                                  # 같은 자리에서 바뀌는 짝 (swap) 은 do 에서 직접 숨기고 보임
                 want = (w == on) if solo else True
                 if want != vis[w]:
                     at = -1.0 if s["at"] == 0 else s["at"]

@@ -368,7 +368,7 @@ BEATS = [
       shots=[sh(0, "yu", "wide", "chest", -6, el=6, fov=58, **W), sh("w3", "yu", "medium", "chest", -8, el=2, fov=50, move="push", amount=0.12, **W)],
       sfx=[["dr_step_run", 0.0, 0.4]]),
     # 13 내 친구 유나였다. 광장엔, 길 잃은 사람이 가득했다
-    B(HUB, {"jo": [1.8, 8.0, 180], "yu": [-1.8, 8.0, 180], "l0": [-6.0, -2.0, 30], "l1": [5.6, -3.0, 330], "l2": [0.4, -4.0, 60], "l3": [-9.0, -6.0, 80], "l4": [9.4, 0.0, 280], "l5": [3.0, 1.0, 20]}, look=DAY,
+    B(HUB, {"jo": [2.3, 8.0, 180], "yu": [-2.3, 8.0, 180], "l0": [-6.0, -2.0, 30], "l1": [5.6, -3.0, 330], "l2": [0.4, -4.0, 60], "l3": [-9.0, -6.0, 80], "l4": [9.4, 0.0, 280], "l5": [3.0, 1.0, 20]}, look=DAY,
       do=[walk("l0", 2.0, -1.0, 0.0), walk("l3", -3.0, -7.0, 0.2), run("l4", -4.0, 2.0, "w3"), pose("l1", SHRUG, 0.2, keep=True), pose("l2", THINK, 0.1, keep=True), fc("jo", "smile"), fc("yu", "smile"),
           pose("l5", PEER, 0.1, keep=True)] + [fc(k, "worried") for k in ("l0", "l1", "l2", "l3", "l4", "l5")] + [dict(who="jo", do="look", turn=40, at=0.1), dict(who="yu", do="look", turn=-40, at=0.1)],
       props=row(),
@@ -380,7 +380,7 @@ BEATS = [
       shots=[sh(0, "l0", "medium", "chest", 0, el=2, fov=52, move="push", amount=0.1, **W), sh("w3", "l1", "medium", "chest", 0, el=2, fov=52, move="push", amount=0.1, **W)],
       sfx=[["dr_bubble", "w3", 0.4]]),
     # 15 그때 하늘에, 거대한 열쇠가 나타났다
-    B(HUB, {"jo": [1.6, 8.0, 180], "yu": [-1.6, 8.0, 180], "l0": [6.0, 2.0, 180], "l3": [-6.0, 2.0, 180]}, look=DUSK,
+    B(HUB, {"jo": [2.3, 8.0, 180], "yu": [-2.3, 8.0, 180], "l0": [6.6, 2.0, 180], "l3": [-6.6, 2.0, 180]}, look=DUSK,
       do=[dict(who=k, do="look", nod=-24, at="w1") for k in ("jo", "yu", "l0", "l3")] + [fc(k, "shock") for k in ("jo", "yu", "l0", "l3")] + [pose("l3", SCARED, "w3", keep=True)],
       props=row() + [key("appear", show="w2", delay="w2")],
       shots=[sh(0, ["jo", "yu"], "wide", "chest", 0, el=-9, fov=66, **W)],
@@ -415,7 +415,7 @@ BEATS = [
       shots=[sh(0, "ke", "medium", "chest", 6, el=2, fov=50, **W), sh("w3", "ke", "medium", "chest", 14, el=0, fov=52, move="push", amount=0.15, **W)],
       sfx=[["dr_sting", "w4", 0.4]]),
     # 21 남은 시간은, 10분
-    B(HUB, {"jo": [1.6, 8.0, 180], "yu": [-1.6, 8.0, 180]}, look=DUSK,
+    B(HUB, {"jo": [2.3, 8.0, 180], "yu": [-2.3, 8.0, 180]}, look=DUSK,
       do=[fc("jo", "shock"), fc("yu", "fear"), dict(who="jo", do="look", nod=-18, at=0.0), dict(who="yu", do="look", nod=-18, at=0.0)],
       props=row(state="locked") + [P("dr_timer_10", 0.0, -11.0, 13.5, name="timer", scale=1.5)],
       shots=[sh(0, ["jo", "yu"], "wide", "chest", 0, el=-8, fov=64, move="push", amount=0.12, **W)],
@@ -428,7 +428,7 @@ BEATS = [
       sfx=[["dr_open", "w1", 0.5], ["dr_open", "w2", 0.5], ["dr_open", "w3", 0.5]]),
     # 22b 구름 위, 사막
     B(CLOUD, {"jo": [2.4, 0.0, 180], "yu": [-2.2, 0.4, 180]}, look="dr_cloud_day", text="구름 위, 사막,",
-      do=[run("jo", 2.0, -3.6, 0.0), run("yu", -1.6, -3.2, 0.1), fc("jo", "determined"), fc("yu", "determined")],
+      do=[run("jo", 2.3, -3.6, 0.0), run("yu", -2.3, -3.2, 0.1), fc("jo", "determined"), fc("yu", "determined")],
       props=[door("green", "wide_desert", 0.0, -7.0), pwalk([(0.0, 0.0, 3.0, 180), (2.0, 0.0, -2.0, 180)])],
       shots=[sh(0, ["jo", "yu"], "wide", "chest", 0, el=8, fov=54, **W)],
       sfx=[["dr_step_run", 0.0, 0.45], ["dr_cloud", 0.0, 0.35]]),
@@ -438,7 +438,7 @@ BEATS = [
       shots=[sh(0, ["l4", "jo", "yu"], "wide", "chest", 0, el=5, fov=50, **W)],
       sfx=[["dr_oops", "w1", 0.5]]),
     # 23 유나: 으악, 죄송합니다!
-    B(BATH, {"yu": [0.0, 2.0, 0], "jo": [-2.6, 1.4, 10]}, look="dr_bath",
+    B(BATH, {"yu": [2.3, 2.0, 0], "jo": [-2.3, 1.8, 8]}, look="dr_bath",
       do=[fc("yu", "scream"), pose("yu", BOW, "w1", keep=True), pose("jo", BOW, "w1+0.1", keep=True), fc("jo", "worried")],
       shots=[sh(0, ["yu", "jo"], "medium", "chest", 0, el=2, fov=54, **W)],
       sfx=[["dr_oops", "w1", 0.5]]),
@@ -501,8 +501,8 @@ BEATS = [
       shots=[sh(0, ["jo", "yu", "prop:peng"], "wide", "chest", -14, el=10, fov=60, follow=True, **W)],
       sfx=[["dr_slide", 0.2, 0.6], ["dr_step_run", 0.3, 0.45], ["dr_whoosh", "w3", 0.45]]),
     # 34 남은 시간 1분. 등 뒤에서, 문들이 줄줄이 잠겼다
-    B(HUB, {"jo": [2.0, -8.0, 0], "yu": [-2.0, -8.6, 0]}, look=NIGHT,
-      do=[run("jo", 1.9, 2.4, 0.0), run("yu", -1.9, 1.8, 0.0), fc("jo", "grit"), fc("yu", "fear")],
+    B(HUB, {"jo": [2.3, -8.0, 0], "yu": [-2.3, -8.6, 0]}, look=NIGHT,
+      do=[run("jo", 2.3, 2.4, 0.0), run("yu", -2.3, 1.8, 0.0), fc("jo", "grit"), fc("yu", "fear")],
       props=locking("wood", 12.0, -12.0, "w3") + locking("yellow", 6.0, -12.0, "w4") + locking("green", 0.0, -12.0, "w5") + locking("blue", -6.0, -12.0, "w6") + locking("red", -12.0, -12.0, "w7") + [P("dr_timer_1", 0.0, -11.0, 12.5, name="timer", scale=1.5), mk("view", 0.0, 2.0, 0.0, 7, 6)],
       shots=[sh(0, "prop:view", 0.33, "chest", 0, el=4, fov=66, move="push", amount=0.02, **W)],
       sfx=[["dr_tick", 0.0, 0.45], ["dr_lock_run", "w3", 0.6], ["dr_step_run", 0.0, 0.4]]),
@@ -531,20 +531,20 @@ BEATS = [
       shots=[sh(0, ["jo", "da"], 0.42, "chest", 48, el=4, fov=52, **W), sh("w2", ["jo", "da"], "medium", "chest", 74, el=2, fov=54, move="push", amount=0.06, **W)],
       sfx=[["dr_step_run", 0.0, 0.3], ["dr_warm", 1.1, 0.45]]),
     # 39 아빠: 지오야. 아빠도 종일, 집에 가는 문을 찾고 있었어
-    B(ICE, {"da": [1.2, -1.0, 340], "jo": [-1.9, 0.4, 120]}, look="dr_ice_storm",
+    B(ICE, {"da": [1.8, -1.0, 340], "jo": [-2.5, 0.2, 110]}, look="dr_ice_storm",
       do=[fc("da", "teary"), fc("da", "smile", "w4"), pose("da", HAND_ON, "w1", keep=True), fc("jo", "teary")],
       props=[P("dr_snow", 0.0, -9.0, 0, name="snow")],
       shots=[sh(0, ["da", "jo"], 0.38, "chest", 0, el=2, fov=56, move="push", amount=0.03, **W)],
       sfx=[["dr_wind_ice", 0.0, 0.25]]),
     # 40 자정까지 3초. 우리는 손잡이를, 같이 잡았다
-    B(ICE, {"da": [2.0, 0.6, 195], "jo": [-1.4, 0.6, 165]}, look="dr_ice_storm",
+    B(ICE, {"da": [2.3, 0.6, 185], "jo": [-2.2, 0.6, 175]}, look="dr_ice_storm",
       do=[fc("da", "determined"), fc("jo", "determined"), pose("da", KNOB, "w4", keep=True), pose("jo", KNOB_L, "w4+0.1", keep=True), dict(who="da", do="look", turn=-30, at="w2"), dict(who="jo", do="look", turn=30, at="w2")],
       props=[P("dr_snow", 0.0, -9.0, 0, name="snow"), door("white", "", 0.0, -3.4), P("dr_timer_3", 0.0, -5.0, 10.0, name="timer", hide="w3")],
       shots=[sh(0, ["da", "jo"], "wide", "chest", 0, el=2, fov=66, move="push", amount=0.05, **W), sh("w3", ["da", "jo"], 0.5, "chest", 0, el=6, fov=54, move="push", amount=0.06, **W)],
       sfx=[["dr_tick", 0.0, 0.6], ["dr_gong", "w5", 0.4]]),
     # 41 문이 열렸다. 우리 집이었다
-    B(HOME, {"da": [1.7, -3.6, 0], "jo": [-1.5, -3.4, 0]}, look="dr_home_eve",
-      do=[walk("da", 1.7, 0.6, 0.1), walk("jo", -1.5, 0.8, 0.1), fc("da", "awe"), fc("jo", "awe"), fc("jo", "laugh", "w2"), fc("da", "smile", "w2")],
+    B(HOME, {"da": [2.2, -3.6, 0], "jo": [-2.2, -3.4, 0]}, look="dr_home_eve",
+      do=[walk("da", 2.2, 0.6, 0.1), walk("jo", -2.2, 0.8, 0.1), fc("da", "awe"), fc("jo", "awe"), fc("jo", "laugh", "w2"), fc("da", "smile", "w2")],
       props=[door("white", "wide_storm", 0.0, -7.0)],
       shots=[sh(0, ["da", "jo"], "wide", "chest", 6, el=4, fov=60, move="push", amount=0.12, **W)],
       sfx=[["dr_open_magic", 0.0, 0.6], ["dr_warm", "w2", 0.5]]),
@@ -561,7 +561,7 @@ BEATS = [
       shots=[sh(0, ["yu", "l3"], "wide", "chest", 10, el=6, fov=56, move="push", amount=0.12, **W)],
       sfx=[["dr_warm", "w3", 0.4]]),
     # 44 모든 게 완벽했다. 딱 하나만 빼고
-    B(HOME, {"dh": [1.7, 1.0, 340], "jo": [-1.6, 1.2, 20]}, look="dr_home_eve",
+    B(HOME, {"dh": [2.3, 1.0, 350], "jo": [-2.3, 1.2, 10]}, look="dr_home_eve",
       do=[fc("dh", "smile"), fc("jo", "laugh"), fc("jo", "worried", "w4"), dict(who="jo", do="look", turn=-40, at="w4")],
       props=[door("white", "", 0.0, -7.0)],
       shots=[sh(0, ["dh", "jo"], "medium", "chest", 0, el=2, fov=54, **W), sh("w3", "jo", "close", "chest", -10, el=0, fov=48, move="push", amount=0.15, **W)],

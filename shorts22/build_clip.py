@@ -181,6 +181,8 @@ def pv(prop, at):
 
 def panel(prop, x, y, z, name=None, show=None, hide=None, yaw=0, **kw):
     """떠 있는 게임 UI 판 (반투명 아님): 살짝 커지며 나타남."""
+    if prop.startswith(("skill_", "rank_")):
+        kw.setdefault("scale", 0.78)
     d = P(prop, x, y, z, name=name or prop, yaw=yaw, **kw)
     if show is not None:
         d["show"] = show
@@ -222,9 +224,9 @@ DAY, NIGHT, STARS, DAWN = "cl_street_day", "cl_street_night", "cl_street_stars",
 W = dict(world_az=True)
 BX, BY = 0.0, -16.0                  # 보스 발밑
 BIG = 2.0                            # 두 배로 커진 보스
-CORE = (0.0, -9.0, 20.0)             # 두 배 보스의 가슴 한 점
+CORE = (0.0, -9.0, 18.6)             # 두 배 보스의 가슴 한 점
 STONE = P("awaken_stone", 0.0, -10.0, 0.8, name="stone")
-HZ = 6.6                             # 머리 위 카드 높이
+HZ = 7.4                             # 머리 위 카드 높이
 
 
 def boss(kind="ink_king", scale=BIG, name=None, **kw):
@@ -236,16 +238,16 @@ def mopping(who, t0, n=3, step=0.55):
     return [pose(who, MOP_L if k % 2 == 0 else MOP_R, t0 + k * step, keep=True) for k in range(n)]
 
 
-def tear(**kw):
-    return P("sky_tear", 0.0, -34.0, 34.0, name=kw.pop("name", "tear"), **kw)
+def tear(kind="sky_tear_open", **kw):
+    return P(kind, 0.0, -34.0, 34.0, name=kw.pop("name", "tear"), **kw)
 
 
 HUNT = ["h0", "h1", "h2", "h3", "h4", "h5"]
-RING = {"h0": [-9.0, 1.0, 205], "h1": [9.0, 1.0, 155], "h2": [-12.0, 5.0, 210], "h3": [12.0, 5.0, 150], "h4": [-5.0, 5.0, 190], "h5": [5.0, 5.0, 170]}
+RING = {"h0": [-6.4, 1.0, 155], "h1": [6.4, 1.0, 205], "h2": [-8.4, 5.0, 150], "h3": [8.4, 5.0, 210], "h4": [-4.0, 5.0, 170], "h5": [4.0, 5.0, 190]}
 
 BEATS = [
     # 0 모두가 비웃은 내 스킬은, 청소였다 (각성석 앞, 머리 위에 '청소' 카드, 웃는 사람들)
-    B(LOBBY, {"wo": [0.0, -5.0, 0], "h0": [-3.8, -2.6, 40], "h1": [3.8, -2.6, 320], "h2": [-6.0, -4.6, 60], "h3": [6.0, -4.6, 300]}, look="cl_hall_day",
+    B(LOBBY, {"wo": [0.0, -5.0, 0], "h0": [-3.8, -2.6, 320], "h1": [3.8, -2.6, 40], "h2": [-6.0, -4.6, 300], "h3": [6.0, -4.6, 60]}, look="cl_hall_day",
       do=[fc("wo", "shock"), fc("wo", "worried", "w3")] + [fc(k, "laugh") for k in ("h0", "h1", "h2", "h3")] +
          [pose("h0", POINT, "w1"), pose("h1", LAUGH, 0.2), pose("h2", LAUGH, "w1"), pose("h3", POINT, "w2")],
       props=[STONE, panel("skill_clean", 0.0, -5.0, HZ, name="card", show=0.15)],
@@ -253,57 +255,57 @@ BEATS = [
       shots=[sh(0, "wo", "medium", "chest", 0, el=4, fov=52, move="push", amount=0.12, **W), sh("w3", ["wo", "h0", "h1"], "wide", "chest", 0, el=8, fov=60, **W)],
       sfx=[["cl_awaken", 0.0, 0.5], ["cl_card", 0.15, 0.4], ["cl_fail", "w3", 0.45]]),
     # 1 하늘에 검은 문이 열리고, 괴물이 쏟아지는 세상
-    B(ST, {"z0": [-3.0, 0.0, 10], "z1": [3.4, 1.0, 350], "h0": [0.0, 6.0, 180]}, look=DAY + "+no_gate",
+    B(ST, {"z0": [-3.0, 0.0, 350], "z1": [3.4, 1.0, 10], "h0": [0.0, 6.0, 180]}, look=DAY + "+no_gate",
       do=[fc("z0", "scream"), fc("z1", "fear"), run("z0", -7.0, 13.0, "w1"), run("z1", 7.0, 13.0, "w1+0.1"), fc("h0", "determined"), pose("h0", READY, 0.2, keep=True)],
       props=[P("black_gate", 0.0, -18.0, 3.0, name="gate")] +
             [fly("ink_mob", "m%d" % k, [(0.0, 0.0, -16.0, 4.0), ("w2", x * 0.5, -10.0, 1.5), ("w4", x, y, 0.0), ("w7", x * 1.1, y + 2.0, 0.0)])
              for k, (x, y) in enumerate(((-7.0, -5.0), (-2.4, -6.0), (2.6, -5.4), (7.0, -4.6)))],
-      shots=[sh(0, ["h0", "prop:gate"], "wide", "chest", 0, el=6, fov=68, move="push", amount=0.12, **W)],
+      shots=[sh(0, "h0", "wide", "chest", 0, el=6, fov=66, move="push", amount=0.1, **W)],
       sfx=[["cl_ink_bubble", 0.0, 0.4], ["cl_boss_rise", "w2", 0.3]]),
     # 2 열여덟 살이 되면, 누구나 스킬을 하나씩 받는다 (각성석에 손을 얹는 아이)
-    B(LOBBY, {"h1": [0.0, -6.4, 180], "h4": [-4.0, -4.0, 200], "wo": [4.0, -3.4, 160]}, look="cl_hall_day",
-      do=[pose("h1", TOUCH, "w1", keep=True), fc("h1", "awe"), fc("h4", "smile"), fc("wo", "smile")],
+    B(LOBBY, {"h1": [0.0, -5.0, 180]}, look="cl_hall_day",
+      do=[pose("h1", TOUCH, "w1", keep=True), fc("h1", "awe")],
       props=[STONE],
       fx=[spark("w4", 0.0, -9.4, 3.4, n=8, area=1.8)],
-      shots=[sh(0, ["h1", "prop:stone"], "wide", "chest", 25, el=10, fov=60, move="push", amount=0.15, **W)],
+      shots=[sh(0, ["h1", "prop:stone"], "medium", "chest", 50, el=8, fov=62, move="push", amount=0.1, **W)],
       sfx=[["cl_awaken", "w3", 0.5]]),
     # 3 불꽃, 번개, 얼음. 그리고 나는, 청소
     B(LOBBY, {"h0": [6.0, -4.0, 0], "h1": [2.0, -4.0, 0], "h2": [-2.0, -4.0, 0], "wo": [-6.0, -4.0, 0]}, look="cl_hall_day",
       do=[fc("h0", "proud"), fc("h1", "smug"), fc("h2", "smile"), pose("h0", FIST, "w0"), pose("h1", FIST, "w1"), pose("h2", FIST, "w2"),
           fc("wo", "neutral"), fc("wo", "shock", "w5"), dict(who="wo", do="look", nod=-18, at="w5")],
       props=[panel("skill_fire", 6.0, -4.0, HZ, name="c0", show=0.05), panel("skill_bolt", 2.0, -4.0, HZ, name="c1", show="w1"),
-             panel("skill_ice", -2.0, -4.0, HZ, name="c2", show="w2"), panel("skill_clean", -6.0, -4.0, HZ, name="c3", show="w5")],
-      shots=[sh(0, ["h0", "h1", "h2"], "medium", "chest", 0, el=6, fov=60, **W), sh("w3", "wo", "medium", "chest", 0, el=2, fov=52, move="push", amount=0.12, **W)],
+             panel("skill_ice", -2.0, -4.0, HZ, name="c2", show="w2", hide="w3"), panel("skill_clean", -6.0, -4.0, HZ, name="c3", show="w5")],
+      shots=[sh(0, ["h0", "h1", "h2"], "medium", "chest", 0, el=6, fov=60, **W), sh("w3", "wo", "medium", "chest", 0, el=-2, fov=60, move="push", amount=0.06, **W)],
       sfx=[["cl_fire", 0.05, 0.4], ["cl_bolt", "w1", 0.35], ["cl_ice", "w2", 0.4], ["cl_fail", "w5", 0.5]]),
     # 4 백도진: 청소? 푸하하, 걸레질이 스킬이라고?
-    B(LOBBY, {"dj": [0.0, -3.0, 0], "h0": [-3.6, -4.6, 20], "h1": [3.6, -4.6, 340]}, look="cl_hall_day",
+    B(LOBBY, {"dj": [0.0, -3.0, 0], "h0": [-3.6, -4.6, 340], "h1": [3.6, -4.6, 20]}, look="cl_hall_day",
       do=[fc("dj", "smug"), pose("dj", LAUGH, "w1"), fc("dj", "laugh", "w1"), pose("dj", ARMS_X, "w3", keep=True), fc("h0", "laugh"), fc("h1", "laugh")],
       shots=[sh(0, "dj", "medium", "chest", 15, el=-6, fov=48, move="push", amount=0.15)]),
     # 5 우리나라 1위 헌터, 백도진. S급이다
-    B(LOBBY, {"dj": [0.0, -4.0, 0], "h2": [-4.0, -1.6, 140], "h3": [4.0, -1.6, 220], "h4": [-6.0, -3.6, 110], "h5": [6.0, -3.6, 250]}, look="cl_hall_day",
+    B(LOBBY, {"dj": [0.0, -4.0, 0], "h2": [-4.0, -1.6, 220], "h3": [4.0, -1.6, 140], "h4": [-6.0, -3.6, 250], "h5": [6.0, -3.6, 110]}, look="cl_hall_day",
       do=[fc("dj", "proud"), pose("dj", ARMS_X, 0.0, keep=True)] + [fc(k, "awe") for k in ("h2", "h3", "h4", "h5")] + [pose("h4", CHEER, "w3"), pose("h5", CHEER, "w3+0.2")],
-      props=[panel("rank_s", 0.0, -4.0, HZ + 0.5, name="rank", show="w3")],
-      fx=[spark("w3", 0.0, -4.0, HZ + 0.5, n=6, area=2.0)],
-      shots=[sh(0, "dj", "medium", "chest", 0, el=-10, fov=54, move="push", amount=0.1, **W)],
+      props=[panel("rank_s", 0.0, -4.0, HZ + 0.1, name="rank", show="w3")],
+      fx=[spark("w3", 0.0, -4.0, HZ + 0.1, n=6, area=2.0)],
+      shots=[sh(0, "dj", "medium", "chest", 0, el=-8, fov=64, move="push", amount=0.05, **W)],
       sfx=[["cl_bolt", 0.1, 0.35], ["cl_card", "w3", 0.45]]),
     # 6 그날부터 나는 우진이 아니라, 빗자루라고 불렸다
-    B(LOBBY, {"wo": [0.0, 2.0, 0], "h0": [-3.6, -0.6, 40], "h1": [3.6, -0.6, 320]}, look="cl_hall_day",
+    B(LOBBY, {"wo": [0.0, 2.0, 0], "h0": [-3.6, -0.6, 320], "h1": [3.6, -0.6, 40]}, look="cl_hall_day",
       do=[hold("wo", "mop", 0), pose("wo", STAND_MOP, 0.0, keep=True), fc("wo", "calm_sad"), fc("h0", "laugh"), pose("h0", POINT, "w3"), fc("h1", "smug"), pose("h1", LAUGH, "w4")],
       shots=[sh(0, "wo", "medium", "chest", 0, el=2, fov=52, move="push", amount=0.15, **W)],
       sfx=[["cl_mop_drop", 0.2, 0.4]]),
     # 7 내 일은 헌터들이 싸우고 간 자리를, 닦는 것이었다 (동굴 바닥 얼룩을 닦음)
-    B(CAVE, {"wo": [0.0, 2.0, 0], "ha": [5.4, -1.0, 330]}, look="cl_cave",
+    B(CAVE, {"wo": [0.0, 2.0, 0], "ha": [5.4, -1.0, 30]}, look="cl_cave",
       do=[hold("wo", "mop", 0), hold("ha", "mop", 0), fc("wo", "neutral"), fc("ha", "smile")] + mopping("wo", 0.1, 6) + mopping("ha", 0.35, 5),
       props=[P("ink_puddle", 0.0, 5.6, 0, name="p0", hide="w4"), P("ink_wipe", 0.0, 5.6, 0, name="p1", show="w4", delay="w4-0.05"),
              P("ink_puddle_small", 6.6, 2.0, 0, name="p2"), P("ink_puddle_small", -6.0, -2.0, 0, name="p3"), P("bucket", -3.0, 1.0, 0, name="bucket")],
       shots=[sh(0, ["wo", "ha"], "wide", "high", 0, el=22, fov=60, move="push", amount=0.12, **W)],
       sfx=[["cl_wipe", 0.2, 0.45], ["cl_wipe", 1.3, 0.45], ["cl_wipe_big", "w4", 0.5]]),
     # 8 봉순 할머니: 얘야. 얼룩은 힘으로 지우는 게 아니란다
-    B(CAVE, {"ha": [1.6, 1.0, 300], "wo": [-2.2, 2.0, 90]}, look="cl_cave",
+    B(CAVE, {"ha": [1.8, 1.0, 40], "wo": [-2.2, 2.0, 270]}, look="cl_cave",
       do=[hold("ha", "mop", 0), pose("ha", STAND_MOP, 0.0, keep=True), fc("ha", "smile"), hold("wo", "mop", 0), pose("wo", STAND_MOP, 0.0, keep=True), fc("wo", "neutral")],
-      shots=[sh(0, "ha", "close", "chest", -10, el=2, fov=46, move="push", amount=0.12, **W)]),
+      shots=[sh(0, "ha", "close", "chest", 14, el=2, fov=46, move="push", amount=0.12, **W)]),
     # 9 어디서 시작됐는지, 그 한 점을 찾는 거지 (얼룩 한가운데를 콕)
-    B(CAVE, {"ha": [2.0, -0.4, 330], "wo": [-2.6, 0.4, 60]}, look="cl_cave",
+    B(CAVE, {"ha": [2.0, -0.4, 30], "wo": [-2.6, 0.4, 300]}, look="cl_cave",
       do=[hold("ha", "mop", 0), pose("ha", MOP_TWO, "w1", keep=True), fc("ha", "smug"), fc("wo", "awe"), dict(who="wo", do="look", nod=16, at=0.1)],
       props=[P("ink_puddle", 0.6, 4.6, 0, name="p0", hide="w3"), P("ink_wipe", 0.6, 4.6, 0, name="p1", show="w3", delay="w3-0.05"),
              P("clean_shine", 0.6, 4.6, 0.02, name="shine", show="w5")],
@@ -318,33 +320,33 @@ BEATS = [
       sfx=[["cl_mop_drop", 0.1, 0.45]]),
     # 11 그런데 이상했다. 내가 닦은 자리엔, 괴물이 다시 나오지 않았다
     B(CAVE, {"wo": [0.0, 3.0, 180]}, look="cl_cave",
-      do=[hold("wo", "mop", 0), pose("wo", STAND_MOP, 0.0, keep=True), fc("wo", "worried"), dict(who="wo", do="turn", yaw=330, at="w5")],
+      do=[hold("wo", "mop", 0), pose("wo", STAND_MOP, 0.0, keep=True), fc("wo", "worried"), dict(who="wo", do="turn", yaw=0, at="w5")],
       props=[P("clean_shine", 0.0, -1.4, 0.02, name="shine", scale=1.5), P("ink_puddle_small", -7.0, -4.0, 0, name="p0"), P("ink_puddle_small", 7.0, -4.0, 0, name="p1"),
              P("ink_mob", -7.0, -4.0, 0, name="m0", show="w2"), P("ink_mob", 7.0, -4.0, 0, name="m1", show="w2+0.2")],
       shots=[sh(0, ["wo", "prop:m0", "prop:m1"], "wide", "high", 0, el=22, fov=64, move="push", amount=0.1, **W)],
       sfx=[["cl_sting", "w1", 0.35], ["cl_ink_bubble", "w2", 0.35]]),
     # 12 서아: 우진아, 네가 닦은 곳만 깨끗해. 이거 우연 아니야
-    B(CAVE, {"se": [1.4, 2.0, 300], "wo": [-2.0, 2.6, 80]}, look="cl_cave",
+    B(CAVE, {"se": [2.2, 1.6, 40], "wo": [-2.2, 2.6, 310]}, look="cl_cave",
       do=[fc("se", "awe"), pose("se", CHAT, "w1"), fc("se", "determined", "w4"), hold("wo", "mop", 0), pose("wo", STAND_MOP, 0.0, keep=True), fc("wo", "neutral")],
       props=[P("clean_shine", -0.4, 5.0, 0.02, name="shine")],
-      shots=[sh(0, "se", "close", "chest", -10, el=2, fov=46, **W), sh("w4", ["se", "wo"], "medium", "chest", 0, el=6, fov=54, **W)]),
+      shots=[sh(0, "se", "close", "chest", 14, el=2, fov=46, **W), sh("w4", ["se", "wo"], "medium", "chest", 0, el=6, fov=54, **W)]),
     # 13 치유사 서아만, 내 스킬을 눈여겨봤다
-    B(CAVE, {"se": [1.8, 1.6, 300], "wo": [-1.8, 2.4, 60]}, look="cl_cave",
+    B(CAVE, {"se": [2.4, 1.4, 40], "wo": [-2.2, 2.4, 315]}, look="cl_cave",
       do=[fc("se", "smile"), dict(who="se", do="nod", at="w2"), hold("wo", "mop", 0), pose("wo", STAND_MOP, 0.0, keep=True), fc("wo", "awe"), fc("wo", "smile", "w2")],
-      props=[P("light_heal", 1.8, 1.6, 0.1, name="heal")],
-      fx=[spark(0.3, 1.8, 1.6, 4.0, n=5, area=1.6)],
+      props=[P("light_heal", 2.4, 1.4, 0.1, name="heal")],
+      fx=[spark(0.3, 2.4, 1.4, 4.0, n=5, area=1.6)],
       shots=[sh(0, ["se", "wo"], "medium", "chest", 0, el=4, fov=52, move="push", amount=0.12, **W)]),
     # 14 그리고 그날 밤, 하늘이 통째로 찢어졌다
-    B(ST, {"z0": [-3.0, 6.0, 180], "z1": [2.0, 7.0, 180], "z2": [5.0, 5.0, 190]}, look=NIGHT,
+    B(ST, {"z0": [-3.0, 6.0, 180], "z1": [2.0, 7.0, 180], "z2": [5.0, 5.0, 170]}, look=NIGHT,
       do=[fc(k, "shock") for k in ("z0", "z1", "z2")] + [dict(who=k, do="look", nod=-26, at="w2") for k in ("z0", "z1", "z2")] + [pose("z0", SCARED, "w4", keep=True)],
-      props=[tear(show="w3", delay="w3-0.05")],
+      props=[tear("sky_tear", show="w3", delay="w3-0.05")],
       shots=[sh(0, ["z0", "z1", "z2"], "wide", "chest", 0, el=-16, fov=74, move="pull", amount=0.1, **W)],
       sfx=[["cl_sky_tear", "w3", 0.7]]),
     # 15 나타난 건 검은 보스, 먹물왕. 빌딩보다 컸다
     B(ST, {"z0": [-3.0, 9.0, 180], "z1": [3.0, 9.6, 180]}, look=NIGHT,
       do=[fc("z0", "fear"), fc("z1", "fear"), pose("z0", SCARED, "w3", keep=True), pose("z1", SCARED, "w3+0.2", keep=True)],
-      props=[tear(delay=-2.0), boss("ink_king_rise", 1.25, delay=0.0)],
-      shots=[sh(0, ["z0", "z1", "prop:boss"], "wide", "chest", 0, el=-4, fov=70, move="push", amount=0.08, **W)],
+      props=[tear(), boss("ink_king_rise", 1.25, delay=0.0, hide=2.0), boss("ink_king", 1.25, name="boss2", show=2.0, delay=2.0)],
+      shots=[sh(0, ["z0", "z1"], "wide", "chest", 0, el=-12, fov=78, move="push", amount=0.1, **W)],
       sfx=[["cl_boss_rise", 0.0, 0.65], ["cl_boss_roar", "w4", 0.6]]),
     # 16 백도진: 비켜! 저건 내가 한 방에 끝낸다!
     B(ST, {"dj": [0.0, 4.0, 180], "h0": [-3.6, 6.0, 180], "h1": [3.6, 6.0, 180]}, look=NIGHT,
@@ -354,15 +356,15 @@ BEATS = [
     # 17 백도진의 번개가, 보스의 가슴에 꽂혔다
     B(ST, {"dj": [0.0, 6.0, 180]}, look=NIGHT,
       do=[fc("dj", "scream"), pose("dj", RAISE_PIN, 0.1), pose("dj", THROW, "w1", keep=True)],
-      props=[tear(delay=-2.0), boss("ink_king", 1.0), P("bolt_strike", BX, BY + 4.4, 9.0, name="bolt", show="w2", delay="w2-0.05"),
+      props=[tear(), boss("ink_king", 1.0), P("bolt_strike", BX, BY + 4.4, 9.0, name="bolt", show="w2", delay="w2-0.05"),
              P("hit_burst", BX, BY + 5.0, 10.0, name="hit", show="w2+0.15", delay="w2+0.1", scale=1.6)],
-      shots=[sh(0, ["dj", "prop:boss"], "wide", "chest", 15, el=4, fov=62, move="push", amount=0.1, **W)],
+      shots=[sh(0, "dj", "wide", "chest", 12, el=-8, fov=72, move="push", amount=0.1, **W)],
       sfx=[["cl_bolt", "w2", 0.75]]),
     # 18 그런데 보스가, 두 배로 커졌다
     B(ST, {"dj": [0.0, 9.0, 180]}, look=NIGHT,
       do=[fc("dj", "smug"), pose("dj", STOP, "w2", keep=True), fc("dj", "shock", "w2")],
-      props=[tear(delay=-2.0), boss("ink_king_grow", 1.0, delay="w2")],
-      shots=[sh(0, ["dj", "prop:boss"], "wide", "chest", 0, el=-4, fov=72, move="pull", amount=0.12, **W)],
+      props=[tear(), boss("ink_king_grow", 1.0, delay="w2")],
+      shots=[sh(0, "dj", "wide", "chest", 0, el=-14, fov=80, move="pull", amount=0.12, **W)],
       sfx=[["cl_boss_grow", "w2", 0.7]]),
     # 19 백도진: 뭐야?! 왜 때릴수록 커지는 거야!
     B(ST, {"dj": [0.0, 6.0, 180]}, look=NIGHT,
@@ -371,23 +373,23 @@ BEATS = [
     # 20 헌터 100명이 공격을 퍼부었다. 보스는 그때마다 더 커졌다
     B(ST, dict(RING), look=NIGHT,
       do=[fc(k, "scream") for k in HUNT] + [pose(k, (THROW, CAST_ARMS)[n % 2], 0.1 + 0.15 * n, keep=True) for n, k in enumerate(HUNT)],
-      props=[tear(delay=-2.0), boss("ink_king", 1.7, hide="w4"), boss("ink_king", 2.0, name="boss2", show="w4")] +
+      props=[tear(), boss("ink_king", 1.7, hide="w4"), boss("ink_king", 2.0, name="boss2", show="w4")] +
             [fly(("atk_fire", "atk_ice")[n % 2], "a%d" % n, [(0.2 + 0.25 * n, RING[k][0], RING[k][1] - 1, 4.0), (0.8 + 0.25 * n, BX + (n - 2.5) * 0.9, BY + 7.0, 9.0 + n)],
                  show=0.2 + 0.25 * n, hide=0.8 + 0.25 * n) for n, k in enumerate(HUNT)] +
             [P("hit_burst", BX + (n - 2.5) * 0.9, BY + 8.2, 9.0 + n, name="b%d" % n, show=0.8 + 0.25 * n, delay=0.75 + 0.25 * n, scale=1.3) for n in range(6)],
-      shots=[sh(0, ["h2", "h3", "prop:boss"], "wide", "high", 0, el=10, fov=74, move="push", amount=0.08, **W)],
+      shots=[sh(0, ["h2", "h3"], "wide", "chest", 0, el=-6, fov=78, move="push", amount=0.1, **W)],
       sfx=[["cl_fire", 0.2, 0.5], ["cl_ice", 0.45, 0.45], ["cl_fire", 0.7, 0.5], ["cl_ice", 0.95, 0.45], ["cl_boss_grow", "w4", 0.65]]),
     # 21 검은 물이 도시를 덮고, 1위 헌터마저 쓰러졌다
-    B(ST, {"dj": [0.0, 6.0, 0], "h0": [-6.0, 4.0, 20], "h1": [6.0, 4.4, 340]}, look=NIGHT,
+    B(ST, {"dj": [0.0, 6.0, 0], "h0": [-6.0, 4.0, 340], "h1": [6.0, 4.4, 20]}, look=NIGHT,
       do=[fc("dj", "grit"), pose("dj", FLINCH, "w2"), fc("h0", "fear"), fc("h1", "fear"), dict(who="dj", do="fall_back", at="w5"), fc("dj", "pain", "w5"), run("h0", -13.0, 13.0, "w3"), run("h1", 13.0, 13.0, "w3+0.1")],
       props=[P("ink_spread", 0.0, -5.0, 0, name="sp", delay=0.0), P("ink_puddle", -10.0, -2.0, 0, name="p1"), P("ink_puddle", 10.0, -3.0, 0, name="p2")],
       shots=[sh(0, "dj", "wide", "high", 0, el=26, fov=66, move="pull", amount=0.12, **W)],
       sfx=[["cl_ink_spread", 0.0, 0.6], ["cl_boss_roar", "w3", 0.4]]),
     # 22 서아: 안 돼, 치유도 안 통해!
-    B(ST, {"se": [0.0, 3.0, 30], "dj": [2.6, 5.4, 270]}, look=NIGHT,
-      do=[pose("se", HAND_ON, 0.1, keep=True), fc("se", "scream"), fc("se", "teary", "w2"), lie("dj", 2.6, 5.4, yaw=90, at=-1.0, f="pain")],
-      props=[P("light_heal", 2.6, 5.4, 0.1, name="heal", hide="w2")],
-      shots=[sh(0, "se", "medium", "chest", 0, el=6, fov=52, move="push", amount=0.12, **W)],
+    B(ST, {"se": [0.0, 1.6, 0], "dj": [1.6, 5.0, 90]}, look=NIGHT,
+      do=[pose("se", HAND_ON, 0.1, keep=True), fc("se", "scream"), fc("se", "teary", "w2"), lie("dj", 1.6, 5.0, yaw=90, at=-1.0, f="pain"), dict(who="se", do="look", nod=18, at=0.0)],
+      props=[P("light_heal", 0.4, 5.0, 0.1, name="heal", hide="w2")],
+      shots=[sh(0, ["se", "dj"], "medium", "chest", 25, el=14, fov=58, move="push", amount=0.12, **W)],
       sfx=[["cl_fail", "w2", 0.35]]),
     # 23 모두가 도망칠 때, 나는 바닥을 봤다
     B(ST, {"wo": [0.0, 2.0, 0], "z0": [-5.0, -6.0, 0], "z1": [5.0, -7.0, 0], "h2": [-8.0, -4.0, 0], "h3": [8.4, -5.0, 0]}, look=NIGHT,
@@ -396,10 +398,10 @@ BEATS = [
       props=[P("ink_footprint", 0.0, 7.6, 0, name="foot", scale=0.8)],
       shots=[sh(0, "wo", "wide", "chest", 0, el=10, fov=60, move="push", amount=0.18, **W)]),
     # 24 보스의 발자국이, 어디서 많이 보던 모양으로 번지고 있었다
-    B(ST, {"wo": [0.0, -1.4, 0]}, look=NIGHT,
+    B(ST, {"wo": [0.0, -2.6, 0]}, look=NIGHT,
       do=[hold("wo", "mop", 0), pose("wo", STAND_MOP, 0.0, keep=True), fc("wo", "worried"), dict(who="wo", do="look", nod=26, at=0.0), fc("wo", "shock", "w5")],
-      props=[P("ink_footprint", 0.0, 4.6, 0, name="foot", scale=0.8, hide="w3"), P("ink_spread", 0.0, 4.6, 0, name="sp", show="w3", delay="w3-1.0", scale=0.8)],
-      shots=[sh(0, "wo", "wide", "high", 0, el=40, fov=58, move="push", amount=0.12, **W)],
+      props=[mk("view", 0.0, 4.6, 0.0, 7, 9), P("ink_footprint", 0.0, 3.6, 0, name="foot", scale=0.8, hide="w3"), P("ink_spread", 0.0, 3.6, 0, name="sp", show="w3", delay="w3-1.0", scale=0.55)],
+      shots=[sh(0, "prop:view", 1.0, "chest", 0, el=36, fov=60, move="push", amount=0.05, **W)],
       sfx=[["cl_ink_spread", "w3", 0.5], ["cl_sting", "w5", 0.35]]),
     # 25 우진: 저거, 괴물이 아니야. 얼룩이야
     B(ST, {"wo": [0.0, 3.0, 180]}, look=NIGHT,
@@ -409,19 +411,19 @@ BEATS = [
     # 26 얼룩은 세게 문지를수록 번진다. 때릴수록 커졌던 이유였다
     B(ST, {"h0": [-4.0, 1.0, 180], "h1": [4.0, 1.4, 180]}, look=NIGHT,
       do=[fc("h0", "scream"), fc("h1", "scream"), pose("h0", THROW, "w1", keep=True), pose("h1", CAST_ARMS, "w2", keep=True)],
-      props=[boss("ink_king_grow", 1.2, delay="w3"), tear(delay=-2.0),
+      props=[boss("ink_king_grow", 0.9, delay="w3"), tear(),
              fly("atk_fire", "a0", [("w1", -4.0, 0.0, 4.0), ("w3", -0.8, BY + 5.0, 10.0)], show="w1", hide="w3"),
              P("hit_burst", -0.8, BY + 6.0, 10.0, name="hit", show="w3", delay="w3-0.05", scale=1.6)],
-      shots=[sh(0, ["h0", "h1", "prop:boss"], "wide", "chest", 12, el=4, fov=72, move="pull", amount=0.1, **W)],
+      shots=[sh(0, ["h0", "h1"], "wide", "chest", 0, el=-15, fov=86, **W)],
       sfx=[["cl_fire", "w1", 0.5], ["cl_boss_grow", "w3", 0.6]]),
     # 27 나는 대걸레 하나를 들고, 보스 앞으로 걸어갔다
     B(ST, {"wo": [0.0, 14.0, 180]}, look=NIGHT,
       do=[hold("wo", "mop", 0), walk("wo", 0.0, 6.0, 0.0), fc("wo", "determined")],
-      props=[tear(delay=-2.0), boss()],
-      shots=[sh(0, ["wo", "prop:boss"], "wide", "chest", 0, el=-2, fov=72, **W)],
+      props=[tear(), boss()],
+      shots=[sh(0, "wo", "wide", "chest", 0, el=-14, fov=80, follow=True, **W)],
       sfx=[["cl_boss_roar", "w3", 0.4]]),
     # 28 백도진: 미쳤어? 대걸레로 뭘 하겠다고!
-    B(ST, {"dj": [3.0, 8.0, 260], "se": [5.4, 9.0, 250]}, look=NIGHT,
+    B(ST, {"dj": [3.0, 8.0, 100], "se": [5.4, 9.0, 110]}, look=NIGHT,
       do=[pose("dj", KNEEL_UP, -1.0, keep=True), fc("dj", "shock"), fc("dj", "scream", "w1"), fc("se", "worried")],
       shots=[sh(0, "dj", "medium", "chest", -20, el=4, fov=50, move="push", amount=0.12)]),
     # 29 우진: 청소요. 그게 제 일이거든요
@@ -432,51 +434,51 @@ BEATS = [
     # 30 보스의 주먹이 떨어졌다. 나는 그 주먹을, 쓱 닦았다
     B(ST, {"wo": [0.0, 7.0, 180]}, look=NIGHT,
       do=[hold("wo", "mop", 0), pose("wo", MOP_UP, "w1", keep=True), fc("wo", "grit"), pose("wo", MOP_DN, "w5", keep=True), fc("wo", "determined", "w5")],
-      props=[tear(delay=-2.0), boss("ink_king_punch", delay=0.0), P("wipe_arc", 0.0, 4.6, 4.2, name="arc", show="w5", delay="w5-0.05", scale=1.6)],
-      shots=[sh(0, ["wo", "prop:boss"], "wide", "chest", 28, el=6, fov=70, **W), sh("w4", "wo", "medium", "chest", 40, el=4, fov=60, **W)],
+      props=[tear(), boss("ink_king_punch", delay=0.0, hide="w5+0.2"), boss("ink_king_punch_nofist", name="b2", show="w5+0.2"), P("wipe_arc", 0.0, 4.6, 4.2, name="arc", show="w5", delay="w5-0.05", scale=1.6)],
+      shots=[sh(0, "wo", "wide", "chest", 22, el=-10, fov=80, **W), sh("w4", "wo", "wide", "chest", 100, el=2, fov=62, **W)],
       sfx=[["cl_whoosh", "w0", 0.5], ["cl_boss_punch", "w2", 0.6], ["cl_wipe_big", "w5", 0.75]]),
     # 31 주먹이, 사라졌다
     B(ST, {"wo": [0.0, 7.0, 180]}, look=NIGHT,
       do=[hold("wo", "mop", 0), pose("wo", MOP_DN, 0.0, keep=True), fc("wo", "awe")],
-      props=[tear(delay=-2.0), boss("ink_king_nofist"), P("clean_shine", 0.0, 2.0, 5.0, name="shine", show=0.05, hide="w1")],
+      props=[tear(), boss("ink_king_punch_nofist")],
       fx=[spark(0.1, 0.0, 2.0, 5.0, n=10, area=3.0)],
-      shots=[sh(0, ["wo", "prop:boss"], "wide", "chest", 20, el=0, fov=70, move="push", amount=0.08, **W)],
+      shots=[sh(0, "wo", "wide", "chest", 20, el=-10, fov=80, move="push", amount=0.1, **W)],
       sfx=[["cl_vanish", 0.05, 0.7]]),
     # 32 백도진: 지, 지워졌어?!
-    B(ST, {"dj": [3.0, 8.0, 260], "se": [5.6, 7.0, 260]}, look=NIGHT,
+    B(ST, {"dj": [3.0, 8.0, 100], "se": [5.6, 7.0, 100]}, look=NIGHT,
       do=[fc("dj", "shock"), pose("dj", SCARED, 0.1, keep=True), fc("se", "awe")],
-      shots=[sh(0, "dj", "close", "chest", 0, el=2, fov=44, move="push", amount=0.2)],
+      shots=[sh(0, "dj", "close", "chest", -16, el=2, fov=44, move="push", amount=0.2)],
       sfx=[["cl_sting", 0.0, 0.35]]),
     # 33 팔을 닦으면 팔이, 다리를 닦으면 다리가 지워졌다
-    B(ST, {"wo": [-6.0, 4.0, 160]}, look=NIGHT,
-      do=[hold("wo", "mop", 0), pose("wo", MOP_UP, 0.0), pose("wo", MOP_DN, "w1", keep=True), run("wo", 5.0, 2.0, "w2"), pose("wo", MOP_DN, "w4", keep=True), fc("wo", "determined")],
-      props=[tear(delay=-2.0), boss("ink_king_nofist", hide="w1+0.2"), boss("ink_king_noarm", name="b2", show="w1+0.2", hide="w4+0.2"), boss("ink_king_noarm_noleg", name="b3", show="w4+0.2"),
-             P("wipe_arc", -9.0, -8.0, 14.0, name="a0", show="w1", delay="w1-0.05", scale=3.2), P("wipe_arc", 5.0, -7.0, 5.0, name="a1", show="w4", delay="w4-0.05", scale=3.0)],
-      fx=[spark("w1+0.2", -9.0, -8.0, 14.0, n=8, area=3.0), spark("w4+0.2", 5.0, -8.0, 5.0, n=8, area=3.0)],
-      shots=[sh(0, ["wo", "prop:boss"], "wide", "chest", 0, el=4, fov=74, **W)],
+    B(ST, {"wo": [6.0, 4.0, 160]}, look=NIGHT,
+      do=[hold("wo", "mop", 0), pose("wo", MOP_UP, 0.0), pose("wo", MOP_DN, "w1", keep=True), run("wo", -5.0, 2.0, "w2"), pose("wo", MOP_DN, "w4", keep=True), fc("wo", "determined")],
+      props=[mk("view", 0.0, 3.0, 0.0, 8, 6), tear(), boss("ink_king_nofist", hide="w1+0.2"), boss("ink_king_noarm", name="b2", show="w1+0.2", hide="w4+0.2"), boss("ink_king_noarm_noleg", name="b3", show="w4+0.2"),
+             P("wipe_arc", 9.0, -8.0, 14.0, name="a0", show="w1", delay="w1-0.05", scale=3.2), P("wipe_arc", -5.0, -7.0, 5.0, name="a1", show="w4", delay="w4-0.05", scale=3.0)],
+      fx=[spark("w1+0.2", 9.0, -8.0, 14.0, n=8, area=3.0), spark("w4+0.2", -5.0, -8.0, 5.0, n=8, area=3.0)],
+      shots=[sh(0, "prop:view", 1.0, "chest", 0, el=-14, fov=82, **W)],
       sfx=[["cl_wipe_big", "w1", 0.7], ["cl_vanish", "w1+0.25", 0.5], ["cl_wipe_big", "w4", 0.7], ["cl_vanish", "w4+0.25", 0.5]]),
     # 34 하지만 지운 자리에서, 검은 물이 다시 차올랐다
     B(ST, {"wo": [0.0, 8.0, 180]}, look=NIGHT,
       do=[hold("wo", "mop", 0), pose("wo", MOP_TWO, 0.0, keep=True), fc("wo", "shock"), dict(who="wo", do="look", nod=-20, at="w2")],
-      props=[tear(delay=-2.0), boss("ink_king_refill", delay="w2")],
-      shots=[sh(0, ["wo", "prop:boss"], "wide", "chest", -14, el=0, fov=74, move="pull", amount=0.08, **W)],
+      props=[tear(), boss("ink_king_refill", delay="w2", hide="w2+1.5"), boss("ink_king", name="b2", show="w2+1.5", delay="w2+1.5")],
+      shots=[sh(0, "wo", "wide", "chest", -14, el=-14, fov=80, move="pull", amount=0.08, **W)],
       sfx=[["cl_refill", "w2", 0.65], ["cl_boss_roar", "w4", 0.45]]),
     # 35 봉순 할머니: 우진아! 시작된 한 점을 찾아라!
-    B(ST, {"ha": [-3.0, 11.0, 200]}, look=NIGHT,
+    B(ST, {"ha": [-3.0, 11.0, 160]}, look=NIGHT,
       do=[hold("ha", "mop", 0), fc("ha", "scream"), pose("ha", HOLD_UP, 0.1, keep=True)],
       shots=[sh(0, "ha", "medium", "chest", 0, el=-4, fov=48, move="push", amount=0.15)],
       sfx=[["cl_mop_drop", 0.0, 0.4]]),
     # 36 그때 보였다. 보스의 가슴 한가운데, 동전만 한 점 하나
     B(ST, {"wo": [0.0, 8.0, 180]}, look=NIGHT,
       do=[hold("wo", "mop", 0), pose("wo", MOP_TWO, 0.0, keep=True), fc("wo", "awe"), dict(who="wo", do="look", nod=-22, at=0.0)],
-      props=[tear(delay=-2.0), boss("ink_king_core"), mk("chest", CORE[0], CORE[1], CORE[2] - 3.0, 6, 6)],
-      shots=[sh(0, "wo", "close", "chest", 192, el=-2, fov=46, **W), sh("w2", "prop:chest", 1.2, "chest", 0, el=0, fov=56, move="push", amount=0.3, **W)],
+      props=[tear(), boss("ink_king_core"), mk("chest", CORE[0], CORE[1], 11.0, 16, 18)],
+      shots=[sh(0, "wo", "close", "chest", 192, el=-2, fov=46, **W), sh("w2", "prop:chest", 1.0, "chest", 0, el=-4, fov=56, move="push", amount=0.35, **W)],
       fx=[spark("w5", CORE[0], CORE[1] + 0.6, CORE[2], n=5, area=1.4)],
       sfx=[["cl_core", "w2", 0.6]]),
     # 37 서아: 내가 길을 열게! 뛰어!
-    B(ST, {"se": [3.0, 9.0, 190]}, look=NIGHT,
+    B(ST, {"se": [3.0, 9.0, 170]}, look=NIGHT,
       do=[fc("se", "determined"), pose("se", CAST_ARMS, 0.1, keep=True), fc("se", "scream", "w3")],
-      props=[P("light_step", 0.6, 5.0, 1.5, name="s0", show="w1"), P("light_step", 0.0, 2.0, 4.5, name="s1", show="w2")],
+      props=[P("light_step", 0.6, 11.0, 1.4, name="s0", show="w1"), P("light_step", 5.6, 12.0, 4.0, name="s1", show="w2")],
       fx=[spark("w1", 3.0, 8.0, 4.0, n=6, area=1.6)],
       shots=[sh(0, "se", "medium", "chest", 0, el=2, fov=52, move="push", amount=0.12)],
       sfx=[["cl_step_light1", "w1", 0.5], ["cl_step_light2", "w2", 0.5]]),
@@ -484,16 +486,16 @@ BEATS = [
     B(ST, {"wo": [0.0, 9.0, 180]}, look=NIGHT,
       do=[hold("wo", "mop", 0), fc("wo", "determined"), run("wo", 0.0, -3.0, 0.1), dict(who="wo", do="fly", h=5.0, dur=0.7, at=0.2), dict(who="wo", do="fly", h=10.0, dur=0.7, at="w2"),
           dict(who="wo", do="fly", h=16.0, dur=0.9, at="w4"), pose("wo", MOP_UP, "w5", keep=True)],
-      props=[tear(delay=-2.0), boss("ink_king_core")] +
+      props=[mk("top", 0.0, -3.0, 13.5, 9, 9), tear(), boss("ink_king_core")] +
             [P("light_step", x, y, z, name="s%d" % k, show=t) for k, (x, y, z, t) in enumerate(((0.0, 6.0, 1.6, 0.0), (0.6, 4.0, 4.4, 0.3), (-0.6, 1.6, 7.6, "w2"), (0.6, -0.8, 11.0, "w3"), (0.0, -3.0, 15.4, "w4")))],
-      shots=[sh(0, ["wo", "prop:boss"], "wide", "chest", 40, el=2, fov=72, **W)],
+      shots=[sh(0, "wo", "wide", "chest", 40, el=-4, fov=76, **W), sh("w3", "prop:top", 1.0, "chest", 40, el=-4, fov=66, **W)],
       sfx=[["cl_step_light1", 0.1, 0.5], ["cl_step_light2", "w1", 0.5], ["cl_step_light3", "w2", 0.5], ["cl_step_light4", "w4", 0.5], ["cl_whoosh", "w5", 0.45]]),
     # 39 우진: 스킬, 청소
     B(ST, {"wo": [0.0, -3.0, 180]}, look=NIGHT,
       do=[hold("wo", "mop", 0), dict(who="wo", do="fly", h=16.0, dur=0.3, at=-1.5), pose("wo", MOP_UP, -1.0, keep=True), fc("wo", "determined")],
-      props=[P("light_step", 0.0, -3.0, 15.4, name="s4"), panel("skill_clean", 0.0, -3.0, 16.0 + HZ, name="card", show="w1", yaw=180)],
+      props=[boss("ink_king_core"), mk("me", 0.0, -3.0, 16.0, 4, 7), P("light_step", 0.0, -3.0, 15.4, name="s4"), panel("skill_clean", 0.0, -3.0, 16.0 + HZ, name="card", show="w1", yaw=55)],
       fx=[spark("w1", 0.0, -3.0, 21.0, n=8, area=2.4)],
-      shots=[sh(0, "wo", "medium", "chest", 200, el=-2, fov=50, move="push", amount=0.2, **W)],
+      shots=[sh(0, "prop:me", 1.0, "chest", 55, el=-4, fov=56, move="push", amount=0.15, **W)],
       sfx=[["cl_card", "w1", 0.55]]),
     # 40 딱 한 번 닦았다. 보스가, 물처럼 씻겨 내려갔다
     B(ST, {"wo": [0.0, 7.0, 180]}, look=NIGHT,
@@ -501,10 +503,10 @@ BEATS = [
       props=[boss("ink_king_core", hide="w3"), boss("ink_king_wash", name="b2", show="w3", delay="w3-0.05"), P("wipe_arc", CORE[0], CORE[1] + 1.0, CORE[2], name="arc", show="w1", delay="w1-0.05", scale=3.6),
              P("water_splash", 0.0, -8.0, 0.2, name="spl", show="w5", delay="w5-0.05", scale=2.4)],
       fx=[spark("w1", CORE[0], CORE[1] + 1.0, CORE[2], n=10, area=3.0), spark("w4", 0.0, -8.0, 12.0, n=10, area=6.0)],
-      shots=[sh(0, ["wo", "prop:boss"], "wide", "chest", 0, el=2, fov=74, move="pull", amount=0.06, **W)],
+      shots=[sh(0, "wo", "wide", "chest", 0, el=-14, fov=80, **W)],
       sfx=[["cl_wipe_big", "w1", 0.8], ["cl_boss_wash", "w3", 0.75], ["cl_splash", "w5", 0.5]]),
     # 41 검은 하늘까지 닦이고, 그 자리에 별이 쏟아졌다
-    B(ST, {"wo": [0.0, 6.0, 180], "se": [3.0, 7.0, 190], "ha": [-3.0, 7.0, 170]}, look=STARS,
+    B(ST, {"wo": [0.0, 6.0, 180], "se": [3.0, 7.0, 170], "ha": [-3.0, 7.0, 190]}, look=STARS,
       do=[hold("wo", "mop", 0), pose("wo", STAND_MOP, 0.0, keep=True)] + [dict(who=k, do="look", nod=-24, at=0.1) for k in ("wo", "se", "ha")] + [fc(k, "awe") for k in ("wo", "se", "ha")],
       props=[P("sky_tear_wipe", 0.0, -34.0, 34.0, name="tear", delay=0.0)] +
             [fly("big_star", "st%d" % k, [("w3+%.2f" % (0.18 * k), x, -28.0, 40.0), ("w3+%.2f" % (0.18 * k + 1.5), x - 7.0, -26.0, 10.0)], show="w3+%.2f" % (0.18 * k), hide="w3+%.2f" % (0.18 * k + 1.5))
@@ -512,7 +514,7 @@ BEATS = [
       shots=[sh(0, ["wo", "se", "ha"], "wide", "chest", 0, el=-16, fov=74, move="pull", amount=0.1, **W)],
       sfx=[["cl_wipe_big", 0.0, 0.6], ["cl_stars", "w3", 0.6]]),
     # 42 검은 문은 괴물의 집이 아니었다. 세상에 묻은, 얼룩이었던 거다
-    B(ST, {"wo": [0.0, 4.0, 200]}, look=STARS,
+    B(ST, {"wo": [0.0, 4.0, 160]}, look=STARS,
       do=[hold("wo", "mop", 0), fc("wo", "calm_sad"), pose("wo", MOP_UP, "w4"), pose("wo", MOP_DN, "w6", keep=True), fc("wo", "smile", "w6")],
       props=[P("black_gate", 0.0, -9.0, 0.6, name="gate", hide="w6+0.2", scale=0.7), P("wipe_arc", 0.0, -6.4, 6.0, name="arc", show="w6", delay="w6-0.05", scale=3.0),
              P("clean_shine", 0.0, -7.0, 0.02, name="shine", show="w6+0.2", scale=1.4)],
@@ -520,7 +522,7 @@ BEATS = [
       shots=[sh(0, ["wo", "prop:gate"], "wide", "chest", 20, el=4, fov=62, move="push", amount=0.12, **W)],
       sfx=[["cl_core", "w4", 0.35], ["cl_wipe_big", "w6", 0.7]]),
     # 43 다음 날, 내 등급이 다시 나왔다. 측정 불가
-    B(LOBBY, {"wo": [0.0, -5.0, 0], "h0": [-4.0, -2.4, 140], "h1": [4.0, -2.4, 220], "h2": [-6.4, -4.4, 110], "h3": [6.4, -4.4, 250]}, look="cl_hall_day",
+    B(LOBBY, {"wo": [0.0, -5.0, 0], "h0": [-4.0, -2.4, 220], "h1": [4.0, -2.4, 140], "h2": [-6.4, -4.4, 250], "h3": [6.4, -4.4, 110]}, look="cl_hall_day",
       do=[fc("wo", "neutral"), fc("wo", "awe", "w6"), hold("wo", "mop", 0), pose("wo", STAND_MOP, 0.0, keep=True)] + [fc(k, "neutral") for k in ("h0", "h1", "h2", "h3")] +
          [fc(k, "shock", "w6") for k in ("h0", "h1", "h2", "h3")] + [pose("h0", SCARED, "w6"), pose("h3", CHEER, "w7")],
       props=[STONE, panel("rank_x", 0.0, -5.0, HZ + 0.6, name="rank", show="w6")],
@@ -528,28 +530,28 @@ BEATS = [
       shots=[sh(0, "wo", "wide", "chest", 0, el=2, fov=60, move="push", amount=0.15, **W)],
       sfx=[["cl_awaken", 0.2, 0.5], ["cl_card", "w6", 0.55], ["cl_sting", "w6+0.1", 0.35]]),
     # 44 백도진: 저기... 우진이 형. 청소 좀, 가르쳐 줘
-    B(LOBBY, {"dj": [-1.8, 0.0, 70], "wo": [1.8, 0.0, 290]}, look="cl_hall_day",
+    B(LOBBY, {"dj": [-1.8, 0.0, 290], "wo": [1.8, 0.0, 70]}, look="cl_hall_day",
       do=[fc("dj", "worried"), pose("dj", BOW, "w1", keep=True), fc("dj", "teary", "w3"), hold("wo", "mop", 0), pose("wo", STAND_MOP, 0.0, keep=True), fc("wo", "neutral")],
       shots=[sh(0, ["dj", "wo"], "medium", "chest", 0, el=4, fov=54, move="push", amount=0.12, **W)]),
     # 45 우진: 좋아요. 일단, 화장실부터요
-    B(LOBBY, {"wo": [1.8, 0.0, 300], "dj": [-1.8, 0.0, 70]}, look="cl_hall_day",
+    B(LOBBY, {"wo": [1.8, 0.0, 60], "dj": [-1.8, 0.0, 290]}, look="cl_hall_day",
       do=[hold("wo", "mop", 0), pose("wo", STAND_MOP, 0.0, keep=True), fc("wo", "smile"), fc("wo", "smug", "w2"), fc("dj", "shock", "w2")],
-      shots=[sh(0, "wo", "close", "chest", 0, el=2, fov=46, move="push", amount=0.12, **W)],
+      shots=[sh(0, "wo", "close", "chest", 32, el=2, fov=46, move="push", amount=0.12, **W)],
       sfx=[["cl_squeak", "w2", 0.4]]),
     # 46 1위 헌터는 그날, 변기를 12개 닦았다
-    B(WC, {"dw": [-2.0, -3.6, 180], "wo": [5.0, -1.0, 230], "ha": [8.0, -2.4, 250]}, look="cl_toilet",
+    B(WC, {"dw": [-2.0, -3.6, 150], "wo": [5.0, -1.0, 130], "ha": [8.0, -2.4, 110]}, look="cl_toilet",
       do=[hold("dw", "toilet_brush", 0), fc("dw", "teary"), dict(who="dw", do="look", turn=70, at=0.1), pose("dw", MOP_L, 0.1, keep=True), pose("dw", MOP_R, 0.7, keep=True), pose("dw", MOP_L, 1.3, keep=True), pose("dw", MOP_R, 1.9, keep=True),
           fc("wo", "smile"), pose("wo", THUMB, "w3"), fc("ha", "laugh"), pose("ha", LAUGH, "w2")],
       props=[P("clean_shine", -2.0, -6.2, 0.02, name="shine", show="w4", scale=0.6)],
       fx=[spark("w4", -2.0, -7.0, 2.6, n=6, area=1.6)],
-      shots=[sh(0, ["dw", "wo", "ha"], "wide", "high", 0, el=14, fov=62, move="push", amount=0.12, **W)],
+      shots=[sh(0, ["dw", "wo"], "medium", "chest", 0, el=10, fov=58, **W), sh("w3", "dw", "medium", "chest", 75, el=6, fov=58, move="push", amount=0.1, **W)],
       sfx=[["cl_squeak", 0.2, 0.45], ["cl_squeak", 0.9, 0.45], ["cl_flush", "w3", 0.5]]),
     # 47 하찮은 스킬은 없다. 아직 닦을 곳을, 못 찾았을 뿐이다 (아침 네거리, 대걸레를 멘 우진)
-    B(ST, {"wo": [0.0, 5.0, 0], "se": [3.2, 3.6, 340], "ha": [-3.2, 3.6, 20], "dw": [6.0, 2.6, 330]}, look=DAWN,
+    B(ST, {"wo": [0.0, 5.0, 0], "se": [3.2, 3.6, 20], "ha": [-3.2, 3.6, 340], "dw": [6.0, 2.6, 30]}, look=DAWN,
       do=[hold("wo", "mop", 0), pose("wo", STAND_MOP, 0.0, keep=True), fc("wo", "smile"), fc("se", "smile"), fc("ha", "laugh"), fc("dw", "smile"), pose("se", WAVE_SMALL, "w4")],
       props=[P("clean_shine", 0.0, 7.4, 0.02, name="shine", show="w3", scale=0.7)],
       fx=[spark("w5", 0.0, 5.0, 6.0, n=8, area=3.0)],
-      shots=[sh(0, "wo", "close", "chest", 0, el=2, fov=44, **W), sh("w3", ["wo", "se", "ha"], "wide", "chest", 0, el=-4, fov=64, move="pull", amount=0.18, **W)],
+      shots=[sh(0, "wo", "close", "chest", 0, el=2, fov=44, **W), sh("w3", ["wo", "se", "ha"], "medium", "chest", 0, el=-4, fov=62, move="pull", amount=0.1, **W)],
       sfx=[["cl_core", "w5", 0.35]]),
 ]
 assert len(BEATS) == 48, len(BEATS)

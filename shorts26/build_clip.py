@@ -301,7 +301,7 @@ BEATS = [
     B(CLASS, {"ch": [0.0, 9.0, 0], "ro": [-2.7, 7.4, 0], "m0": [2.7, 7.4, 0], "m1": [4.6, 5.2, 0], "m2": [-4.6, 5.2, 0], "m3": [1.5, 4.9, 0], "m4": [-1.5, 4.9, 0]}, look=CDAY,
       do=[fc("ch", "smile")] + [fc(k, "smile") for k in ("ro", "m0", "m1", "m2", "m3", "m4")] + [pose("ch", WAVE_SMALL, "w1", keep=True), pose("ro", CHEER, "w2", keep=True), pose("m0", WAVE_SMALL, "w2", keep=True)],
       props=[P("gp_num30", 0.0, 6.0, 7.6, name="n30", show="w1+0.1"), mk("view", 0.0, 7.4, 0.0, 9.0, 11.0)],
-      shots=[vshot(0, "view", 0.72, el=2, fov=60)],
+      shots=[vshot(0, "view", 0.58, el=3, fov=60)],
       sfx=[["gp_class_amb", 0.0, 0.35], ["gp_pop", "w1+0.1", 0.45]]),
     # 2a 그런데 졸업 사진엔,
     B(CLASS, {"ch": [0.0, 8.0, 0]}, look=CDAY, text="그런데 졸업 사진엔,",
@@ -408,9 +408,10 @@ BEATS = [
       shots=[vshot(0, size=0.35)],
       sfx=[["gp_slide", 0.0, 0.4]]),
     # 16b 학교 종탑이었다
-    B(STEPS, {"ch": [9.0, 13.0, 205], "ro": [13.6, 13.4, 200]}, look="gp_steps_day", text="학교 종탑이었다.",
+    B(STEPS, {"ch": [1.4, 14.0, 200], "ro": [-2.6, 14.6, 200]}, look="gp_steps_day", text="학교 종탑이었다.",
       do=[fc("ch", "awe"), fc("ro", "awe"), pose("ch", {"larm.swing": 128, "larm.raise": 6, "head.nod": -14}, 0.0, keep=True), look("ro", 0, -16, 0.0)],
-      shots=[sh(0, ["ch", "ro"], 0.3, "chest", -14, el=-7, fov=66, move="pull", amount=0.05, **W)],
+      props=[mk("tv", 5.0, 2.0, 0.0, 12.0, 21.0)],
+      shots=[sh(0, "prop:tv", 0.8, "chest", -25, el=-7, fov=66, move="pull", amount=0.03, **W)],
       sfx=[["gp_bell", 0.1, 0.5]]),
     # 17 우리는 밤에, 몰래 학교로 숨어들었다
     B(STEPS, {"ch": [2.2, 14.0, 180], "ro": [-2.2, 15.6, 180]}, look="gp_steps_night",
@@ -621,6 +622,10 @@ BEATS = [
       shots=[sh(0, ["gr", "gk"], 0.3, "chest", 0, el=2, fov=52, move="pull", amount=0.08, **W)],
       sfx=[["gp_warm", 0.2, 0.5], ["gp_shutter", "w1+1.6", 0.5]]),
 ]
+
+for _b in BEATS:                                   # 업은 동생: 두 팔은 뒤로 받친 채 고정
+    if "ks" in _b["place"]:
+        _b["do"].insert(0, pose("ks", {"arms.swing": (-35, -35), "arms.raise": (4, 4), "torso.pitch": 10, "head.nod": -6}, -1.0, keep=True))
 
 # ------------------------------------------------------------------ 음악·목소리
 MUSIC_DIR = "/mnt/project-files/26편_졸업_사진_속_모르는_아이/music/"

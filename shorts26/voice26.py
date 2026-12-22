@@ -9,16 +9,11 @@ from story import LINES
 import tts as T
 import revoice2 as R
 
-T.VOICE.update({"narr": 5, "seo": 5, "kang": 7, "resc": 9})
+T.VOICE.update({"narr": 2, "chae": 2, "roun": 6, "teach": 8, "grand": 9})
 SPEEDF = {}
 SPEED = 1.1
 TAIL, FADE = 0.35, 0.18
 SAY = {          # 읽기 전용 문장 (씹히는 줄 고칠 때, 자막은 그대로)
-    20: "태풍이야. 오늘 밤이면, 이, 해변은, 전부 잠겨.",
-    40: "찾았다. 둘 다, 무사, 하다.",
-    37: "우리는 동시에, 바다를 봤다. 뗀목이, 혼자 떠나고 있었다.",
-    42: "땟목엔, 글씨가 두 줄 있었다.",
-    45: "야. 여기부터, 내 자리다. 넘어와도 돼.",
 }
 
 

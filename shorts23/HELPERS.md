@@ -73,7 +73,7 @@ dr_tick(똑딱 3초), dr_gong(자정 종 2.5초), dr_news(뉴스 시작 신호�
 
 
 ## 렌더 창 규칙 (장면 0~50, 창 하나에 2개)
-- 받기: `git clone --depth 1 --filter=blob:none --no-checkout -b claude/project-thread-jtjf2g <저장소 1>` 뒤 `git sparse-checkout set shorts23 engine_ext render_pack/22 render_pack/23` 그리고 `git checkout`. 이미 받은 창은 `git pull` 만.
+- 받기: `git clone --depth 1 --filter=blob:none --no-checkout -b claude/project-thread-jtjf2g <저장소 1>` 뒤 `git sparse-checkout set shorts23 engine_ext render_pack/22 render_pack/23` 그리고 `git checkout`. 이미 받은 창은 `git fetch --depth 1 origin claude/project-thread-jtjf2g && git checkout -B claude/project-thread-jtjf2g FETCH_HEAD` (git pull 은 얕은 저장소에서 실패할 수 있음), `git log -1` 로 커밋 번호 확인.
 - 미리보기: `bash shorts23/remote_job.sh "<장면 장면>" pv` / 본 렌더: `bash shorts23/remote_job.sh "<장면 장면>" main` (백그라운드로 돌리고 끝날 때까지 지켜보기).
 - 로그: 미리보기 /tmp/pv23r/<장면>.log, 본 렌더 /tmp/main23/<장면>.log. 멈추면 같은 명령을 다시 돌리면 이어서 함 (RESUME=1).
 - 바꾸지 말 것: 해상도 720x1280, samples 8, quality final, CHUNK=12, 24fps, crf 10. 메모리 부족이면 장면을 하나씩만 돌리기. 코드와 저장소는 고치지 않고 커밋하지 않음.

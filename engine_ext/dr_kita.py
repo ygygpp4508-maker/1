@@ -39,7 +39,7 @@ S.LOOKS["dr_home_eve"] = dict(
     sky=[(-0.2, "#3c4a86"), (0.0, "#34427c"), (0.2, "#24306a"), (1.0, "#141c48")],
     clouds=[(0.5, "#26326a"), (0.75, "#323e78")])
 S.LOOKS["dr_bath"] = dict(
-    exposure=0.2, sat=1.07, contrast=0.05, lift=(0.0, 0.002, 0.0),
+    exposure=0.06, sat=1.1, contrast=0.06, lift=(0.0, 0.002, 0.0),
     bloom=0.26, bloom_threshold=0.94, bloom_size=0.5, haze=None, dof=_DOF, sun=dict(_NOSUN),
     ambient=dict(color="#dcecee", strength=0.6),
     sky=[(0.0, "#e0f2fc"), (0.3, "#9cd0f4"), (0.8, "#62aeea")], clouds=[(0.5, "#e6f0f8"), (0.75, "#ffffff")])

@@ -246,7 +246,7 @@ def hood_down(y=0.9, z=0.72, w=0.72, r0=0.13, y0=1.0, e=1.6):
                                        -(0.56 if math.cos(a) > 0 else z) * math.cos(a)]), rad)
     V = [list(v) for v in mg["verts"]]
     for v, n in zip(V, mg["normals"]):                          # 어깨 윗면(y 1.0)과 거의 나란한 곳은 위아래로 벌려 반짝임 방지
-        if v[2] < 0.56 and 0.94 < v[1] < 1.06 and n[1] > 0.65:
+        if v[2] < 0.56 and 0.94 < v[1] < 1.06 and n[1] > 0.6:
             v[1] = 0.94 if v[1] < 1.02 else 1.06
     return _finish(V, mg["faces"])
 
@@ -398,7 +398,11 @@ def mesh_check(name, spec):
         else:
             h = GR.BODY[part]
             sd, gn = GR._sdf_box_np(V, h), np.array([GR._box_grad(v, h) for v in V])
-        k = int(((np.abs(sd) < 0.05) & ((N * gn).sum(1) > math.cos(math.radians(30)))).sum())
+        hid = np.zeros(len(V), bool)                             # 옷 상자 속에 완전히 묻혀 안 보이는 점은 뺌
+        for q, boxes, _c in spec["extras"]:
+            for b in boxes if q == part else ():
+                hid |= (np.abs(V - np.array(b[:3])) < np.array(b[3:]) / 2 - 0.02).all(1)
+        k = int((~hid & (np.abs(sd) < 0.05) & ((N * gn).sum(1) > math.cos(math.radians(30)))).sum())
         if k > 2:
             bad.append(("surface_parallel", part, i, col, k))
     return bad

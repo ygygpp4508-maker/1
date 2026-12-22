@@ -281,31 +281,31 @@ BEATS = [
     B(HOME, {"jo": [1.7, 0.2, 180]}, look="dr_home_day",
       do=[pose("jo", KNOB, "w1", keep=True), fc("jo", "sleep"), dict(who="jo", do="turn", yaw=20, at="w4-0.2"), pose("jo", SHRUG, "w4", keep=True), fc("jo", "shock", "w3")],
       props=opening("white", "ice", 0.0, -7.0, "w2", name="wd") + [P("dr_snow_burst", 0.0, -6.0, 0, name="burst", show="w3", delay="w3")],
-      shots=[sh(0, "jo", "wide", "chest", 24, el=6, fov=62, move="push", amount=0.12, **W), sh("w4", "jo", "medium", "chest", 14, el=2, fov=56, move="push", amount=0.12, **W)],
+      shots=[sh(0, "jo", 0.31, "chest", 20, el=6, fov=56, move="push", amount=0.08, **W), sh("w4", "jo", "medium", "chest", 14, el=2, fov=56, move="push", amount=0.12, **W)],
       sfx=[["dr_open_magic", "w2", 0.6], ["dr_wind_ice", "w3", 0.45]]),
     # 2 쾅 닫고, 다시 열었다. 이번엔 펭귄이 서 있었다
     B(HOME, {"jo": [2.4, 0.2, 180]}, look="dr_home_day",
       do=[pose("jo", KNOB, 0.0, keep=True), fc("jo", "scream"), pose("jo", SHRUG, "w4", keep=True), fc("jo", "shock", "w4")],
       props=[door("white", "shut_ice", 0.0, -7.0, 0.0, "w3", name="a"), door("white", "open_ice", 0.0, -7.0, "w3", None, name="b"), peng("", -0.6, -4.0, show="w4")],
-      shots=[sh(0, "jo", "wide", "chest", 20, el=6, fov=60, **W), sh("w4", ["prop:peng", "jo"], "wide", "chest", 16, el=6, fov=50, move="push", amount=0.15, **W)],
+      shots=[sh(0, "jo", 0.31, "chest", 16, el=6, fov=56, move="push", amount=0.05, **W), sh("w4", ["prop:peng", "jo"], "wide", "chest", 12, el=6, fov=50, move="push", amount=0.15, **W)],
       sfx=[["dr_shut", 0.05, 0.65], ["dr_open_magic", "w3", 0.5], ["dr_peng", "w5", 0.55]]),
     # 3a 옆집은 냉장고를 열자 사막
     B(HOME, {"l5": [4.6, 0.0, 200]}, look="dr_home_day", text="옆집은 냉장고를 열자 사막,",
       do=[pose("l5", KNOB, "w0", keep=True), fc("l5", "neutral"), fc("l5", "shock", "w3")],
       props=[P("dr_fridge", 6.6, -5.0, 0, name="f0", hide="w1"), P("dr_fridge_open_desert", 6.6, -5.0, 0, name="f1", show="w1", delay="w1"), P("dr_sand_burst", 6.6, -4.4, 0.6, name="s", show="w3", delay="w3", scale=0.7), door("white", "", 0.0, -7.0)],
-      shots=[sh(0, "l5", "wide", "chest", 0, el=8, fov=56, move="push", amount=0.08, **W)],
+      shots=[sh(0, "l5", 0.33, "chest", 0, el=6, fov=56, move="push", amount=0.08, **W)],
       sfx=[["dr_open", "w1", 0.5], ["dr_sand", "w2", 0.5]]),
     # 3b 윗집은 옷장을 열자 바다였다
     B(HOME, {"l0": [0.8, 0.2, 180]}, look="dr_home_day", text="윗집은 옷장을 열자 바다였다.",
       do=[pose("l0", KNOB, "w0", keep=True), pose("l0", GUARD, "w3", keep=True), fc("l0", "shock", "w2")],
       props=[P("dr_wardrobe", 0.0, -5.6, 0, name="c0", hide="w1"), P("dr_wardrobe_open_sea", 0.0, -5.6, 0, name="c1", show="w1", delay="w1"), P("dr_splash", 0.0, -4.2, 0.4, name="s", show="w3", delay="w3")],
-      shots=[sh(0, "l0", "wide", "chest", 22, el=8, fov=58, move="push", amount=0.12, **W)],
+      shots=[sh(0, "l0", 0.33, "chest", 28, el=6, fov=58, move="push", amount=0.12, **W)],
       sfx=[["dr_open", "w1", 0.5], ["dr_wave", "w2", 0.55]]),
     # 4 뉴스 앵커
     B(HOME, {"ne": [0.0, -0.9, 0]}, look="dr_home_day",
       do=[fc("ne", "worried"), pose("ne", CHAT, "w1"), fc("ne", "scream", "w4"), pose("ne", STOP, "w5", keep=True)],
       props=[P("dr_news_desk", 0.0, 0.0, 0, name="desk")],
-      shots=[sh(0, "ne", "medium", "chest", 0, el=2, fov=56, move="push", amount=0.02, **W)],
+      shots=[sh(0, "ne", 0.44, "chest", 0, el=2, fov=56, move="push", amount=0.02, world_az=True, drift=0.05)],
       sfx=[["dr_news", 0.0, 0.5]]),
     # 5 하지만 나는 이미, 화장실이 너무 급했다
     B(HOME, {"jo": [0.6, 1.4, 0]}, look="dr_home_day",
@@ -347,7 +347,7 @@ BEATS = [
     B(SEA, {"jo": [0.0, -1.0, 0]}, look="dr_sea_day", text="파도치는 바닷가,",
       do=[run("jo", 1.0, 7.0, 0.0), fc("jo", "awe")],
       props=[door("blue", "wide_desert", 0.0, -3.0), pwalk([(0.0, -3.4, -0.6, 0), (2.0, -3.0, 5.2, 0)])],
-      shots=[sh(0, "jo", "wide", "chest", 4, el=10, fov=66, **W)],
+      shots=[sh(0, "jo", "wide", "chest", -8, el=10, fov=66, **W)],
       sfx=[["dr_wave", 0.0, 0.6]]),
     # 11b 구름 위 풍차
     B(CLOUD, {"jo": [0.4, 0.0, 60]}, look="dr_cloud_day", text="구름 위 풍차,",
@@ -372,7 +372,7 @@ BEATS = [
       do=[walk("l0", 2.0, -1.0, 0.0), walk("l3", -3.0, -7.0, 0.2), run("l4", -4.0, 2.0, "w3"), pose("l1", SHRUG, 0.2, keep=True), pose("l2", THINK, 0.1, keep=True), fc("jo", "smile"), fc("yu", "smile"),
           pose("l5", PEER, 0.1, keep=True)] + [fc(k, "worried") for k in ("l0", "l1", "l2", "l3", "l4", "l5")] + [dict(who="jo", do="look", turn=40, at=0.1), dict(who="yu", do="look", turn=-40, at=0.1)],
       props=row(),
-      shots=[sh(0, ["jo", "yu"], "medium", "chest", 0, el=6, fov=60, **W), sh("w3", ["l0", "l1", "l2", "l5"], "wide", "chest", 0, el=14, fov=64, move="push", amount=0.12, **W)]),
+      shots=[sh(0, ["jo", "yu"], "medium", "chest", 0, el=6, fov=60, **W), sh("w3", ["jo", "yu", "l0", "l1", "l2", "l5"], "wide", "chest", 0, el=14, fov=60, move="push", amount=0.05, **W)]),
     # 14 잠옷 입은 사람, 머리 감다 온 사람까지
     B(HUB, {"l0": [3.0, 1.0, 10], "l2": [7.4, -4.0, 340], "l1": [-3.0, 1.0, 350], "l5": [-7.6, -4.0, 10]}, look=DAY,
       do=[fc("l0", "teary"), pose("l0", SHRUG, 0.1, keep=True), fc("l2", "worried"), fc("l1", "scream"), pose("l1", GUARD, "w3", keep=True), fc("l5", "shock")],
@@ -394,7 +394,7 @@ BEATS = [
     # 17 문지기: 자정이 되면, 모든 문이 잠겨. 영원히
     B(HUB, {"ke": [0.0, 0.0, 0]}, look=DUSK,
       do=[hold("ke", "dr_keyring", 0), fc("ke", "cold")],
-      props=row(state="locked") + [key()],
+      props=row(state="locked"),
       shots=[sh(0, "ke", 0.5, "chest", 0, el=-1, fov=58, move="push", amount=0.03, **W)],
       sfx=[["dr_gong", 0.0, 0.4]]),
     # 18 열쇠 꾸러미를 든 아이. 문지기였다
@@ -409,7 +409,7 @@ BEATS = [
       props=row(state="locked"),
       shots=[sh(0, "jo", "medium", "chest", -30, el=2, fov=52, move="push", amount=0.15, **W)]),
     # 20 문지기: 딱 하나 있어. 그런데 넌, 맨 처음에 지나쳤어
-    B(HUB, {"ke": [0.0, 1.0, 20], "jo": [3.4, 3.4, 235]}, look=DUSK,
+    B(HUB, {"ke": [0.0, 1.0, 20], "jo": [9.0, 3.4, 260]}, look=DUSK,
       do=[hold("ke", "dr_keyring", 0), fc("ke", "neutral"), fc("ke", "smug", "w4"), dict(who="ke", do="nod", at="w1"), fc("jo", "shock")],
       props=row(state="locked"),
       shots=[sh(0, "ke", "medium", "chest", 6, el=2, fov=50, **W), sh("w3", "ke", "medium", "chest", 14, el=0, fov=52, move="push", amount=0.15, **W)],
@@ -474,8 +474,8 @@ BEATS = [
     # 29 남극엔, 3년째 기지에서 일하는 아빠가 있다
     B(ICE, {"da": [0.0, 1.0, 15]}, look="dr_ice_storm",
       do=[hold("da", "dr_phone", 0), pose("da", READ_PAPER, 0.0, keep=True), fc("da", "calm_sad"), fc("da", "smile", "w4")],
-      props=[P("dr_snow", 0.0, 0.0, 0, name="snow")],
-      shots=[sh(0, "da", "wide", "chest", -18, el=4, fov=62, **W), sh("w3", "da", "medium", "chest", -10, el=2, fov=50, move="push", amount=0.12, **W)],
+      props=[P("dr_snow", 0.0, -9.0, 0, name="snow")],
+      shots=[sh(0, "da", 0.4, "chest", -18, el=4, fov=60, **W), sh("w3", "da", "medium", "chest", -10, el=2, fov=50, move="push", amount=0.12, **W)],
       sfx=[["dr_wind_ice", 0.0, 0.4]]),
     # 30 마지막 통화에서, 나는 화를 냈다. 하나도 안 보고 싶다고
     B(HOME, {"jo": [0.0, 1.0, 20]}, look="dr_home_eve",
@@ -521,25 +521,25 @@ BEATS = [
     # 37 그 끝에, 빨간 외투 하나가 서 있었다
     B(ICE, {"jo": [2.2, 5.0, 180], "da": [-1.8, -4.0, 160]}, look="dr_ice_storm",
       do=[fc("jo", "awe"), dict(who="da", do="turn", yaw=0, at="w3+0.2"), fc("da", "shock", "w3")],
-      props=[P("dr_snow", 0.0, 0.0, 0, name="snow")],
+      props=[P("dr_snow", 0.0, -9.0, 0, name="snow")],
       shots=[sh(0, ["jo", "da"], "wide", "chest", 0, el=4, fov=56, move="push", amount=0.05, **W), sh("w3", "da", "medium", "chest", 0, el=2, fov=56, move="push", amount=0.1, **W)],
       sfx=[["dr_storm", 0.0, 0.4], ["dr_warm", "w3", 0.35]]),
     # 38 지오: 아빠! 거짓말이었어. 보고 싶었어!
     B(ICE, {"jo": [0.6, 6.0, 180], "da": [0.0, -1.6, 0]}, look="dr_ice_storm",
       do=[fc("jo", "teary"), fc("jo", "cry", "w1"), run("jo", 0.1, 1.25, 0.0, stop=True), pose("jo", HUG, 1.1, keep=True), pose("da", HUG, 0.9, keep=True), fc("da", "teary")],
-      props=[P("dr_snow", 0.0, 0.0, 0, name="snow")],
+      props=[P("dr_snow", 0.0, -9.0, 0, name="snow")],
       shots=[sh(0, ["jo", "da"], 0.42, "chest", 48, el=4, fov=52, **W), sh("w2", ["jo", "da"], "medium", "chest", 74, el=2, fov=54, move="push", amount=0.06, **W)],
       sfx=[["dr_step_run", 0.0, 0.3], ["dr_warm", 1.1, 0.45]]),
     # 39 아빠: 지오야. 아빠도 종일, 집에 가는 문을 찾고 있었어
     B(ICE, {"da": [1.2, -1.0, 340], "jo": [-1.9, 0.4, 120]}, look="dr_ice_storm",
       do=[fc("da", "teary"), fc("da", "smile", "w4"), pose("da", HAND_ON, "w1", keep=True), fc("jo", "teary")],
-      props=[P("dr_snow", 0.0, 0.0, 0, name="snow")],
+      props=[P("dr_snow", 0.0, -9.0, 0, name="snow")],
       shots=[sh(0, ["da", "jo"], 0.38, "chest", 0, el=2, fov=56, move="push", amount=0.03, **W)],
       sfx=[["dr_wind_ice", 0.0, 0.25]]),
     # 40 자정까지 3초. 우리는 손잡이를, 같이 잡았다
     B(ICE, {"da": [2.0, 0.6, 195], "jo": [-1.4, 0.6, 165]}, look="dr_ice_storm",
       do=[fc("da", "determined"), fc("jo", "determined"), pose("da", KNOB, "w4", keep=True), pose("jo", KNOB_L, "w4+0.1", keep=True), dict(who="da", do="look", turn=-30, at="w2"), dict(who="jo", do="look", turn=30, at="w2")],
-      props=[P("dr_snow", 0.0, 0.0, 0, name="snow"), door("white", "", 0.0, -3.4), P("dr_timer_3", 0.0, -5.0, 10.0, name="timer", hide="w3")],
+      props=[P("dr_snow", 0.0, -9.0, 0, name="snow"), door("white", "", 0.0, -3.4), P("dr_timer_3", 0.0, -5.0, 10.0, name="timer", hide="w3")],
       shots=[sh(0, ["da", "jo"], "wide", "chest", 0, el=2, fov=66, move="push", amount=0.05, **W), sh("w3", ["da", "jo"], 0.5, "chest", 0, el=6, fov=54, move="push", amount=0.06, **W)],
       sfx=[["dr_tick", 0.0, 0.6], ["dr_gong", "w5", 0.4]]),
     # 41 문이 열렸다. 우리 집이었다

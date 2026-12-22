@@ -498,7 +498,7 @@ def build_beat(plan, i):
             continue
         a = actors[d["who"]]
         busy.add(d["who"])
-        if verb in ("sit", "lie") and isinstance(d.get("at"), (int, float)) and d["at"] < 0:
+        if verb in ("sit", "lie", "pose", "hold", "face", "look") and isinstance(d.get("at"), (int, float)) and d["at"] < 0:   # 23편: 자세·소품·표정도 장면 시작 전부터
             t = b["_t0"] - T0 + d["at"]                  # 20편 engine_ext: already seated / lying when the beat opens
         if verb == "tall":                               # hb8_verbs: grow / shrink the whole body
             if not getattr(a, "tall_keys", None):

@@ -32,7 +32,7 @@ LINES = [
     L("narr", "calm", "내 친구 유나였다. 광장엔, 길 잃은 사람이 가득했다."),
     L("narr", "calm", "잠옷 입은 사람, 머리 감다 온 사람까지."),
     # 15~22 자정
-    L("narr", "pause ominous", "그때 하늘에, 산만 한 열쇠가 나타났다."),
+    L("narr", "pause ominous", "그때 하늘에, 거대한 열쇠가 나타났다."),
     L("narr", "tense", "철컥. 문이 하나씩, 잠기기 시작했다."),
     L("keeper", "mysterious", "자정이 되면, 모든 문이 잠겨. 영원히."),
     L("narr", "mysterious", "열쇠 꾸러미를 든 아이. 문지기였다."),

@@ -5,7 +5,7 @@
 set -e
 E=/home/user/eng/bounce; C=$E/clips/grad_photo
 RES=${RES:-"/mnt/project-files/26편_졸업_사진_속_모르는_아이/render"}
-for i in ${SEGLIST:-$(seq 0 56)}; do
+for i in ${SEGLIST:-$(seq 0 61)}; do
   d=$C/segs/$i; rm -rf $d; mkdir -p $d/frames
   m="$RES/seg_$(printf %02d $i).mp4"
   if [ -f /tmp/main26/$i/frames/0001.png ] && [ ! -f "$m" ] && grep -q DONE$i /tmp/main26/$i.log; then
@@ -18,4 +18,4 @@ for i in ${SEGLIST:-$(seq 0 56)}; do
 done
 [ -n "$SEGONLY" ] && exit 0
 cd $E && /tmp/bvenv/bin/python tools/story_render.py clips/grad_photo --only-post --grade ${GRADE:-none} 2>&1 | tail -3
-cd /home/user/1/shorts26 && /tmp/bvenv/bin/python overlay.py $C /tmp/fonts/fonts /tmp/final24.mp4 ${JOBS:-4}
+cd /home/user/1/shorts26 && /tmp/bvenv/bin/python overlay.py $C /tmp/fonts/fonts /tmp/final26.mp4 ${JOBS:-4}

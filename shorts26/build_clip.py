@@ -357,7 +357,7 @@ BEATS = [
       shots=[sh(0, ["te", "ch"], 0.3, "chest", 0, el=4, fov=52, **W), sh("w1+0.3", "te", 0.5, "chest", -10, el=0, fov=50, move="push", amount=0.12, **W)],
       sfx=[["gp_heart", "w1", 0.5], ["gp_sting", "w1", 0.4]]),
     # 8 담임: 이 사진, 당장 갖다 버려!
-    B(CLASS, {"te": [-2.2, 7.0, 330], "ch": [2.8, 7.4, 40], "ro": [0.4, 3.0, 0]}, look=CDAY,
+    B(CLASS, {"te": [-2.2, 7.0, 330], "ch": [2.8, 7.4, 40], "ro": [0.4, 5.0, 0]}, look=CDAY,
       do=[fc("te", "scream"), pose("te", POINT, 0.0, keep=True), fc("ch", "shock"), fc("ro", "fear")],
       shots=[sh(0, "te", "medium", "chest", -8, el=-4, fov=54, move="push", amount=0.06, **W), sh("w2", ["te", "ch"], 0.3, "chest", 0, el=4, fov=52, **W)],
       sfx=[["gp_whoosh", 0.0, 0.4]]),

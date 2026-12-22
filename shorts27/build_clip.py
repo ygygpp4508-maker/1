@@ -700,6 +700,37 @@ def early(beats):
                 d["at"] = -1.0
 
 
+TALK = os.environ.get("TALK", "1") == "1"            # 말하는 입 (끄려면 TALK=0)
+TALKER = {"doha": ("d3", "ds", "d4", "d5", "d6"), "dad": ("dm",), "hanui": ("ha",), "friend": ("fr",), "bom": ("bo",)}
+LETTER = {32, 33, 34}                                 # 공책을 읽는 목소리: 입을 움직이지 않음
+
+
+def talking(beats, times, subs):
+    """그 인물이 직접 말하는 대사에서만 말하는 입과 깜빡임을 넣음 (내레이션과 편지는 제외)."""
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "engine_ext"))
+    from make_faces_rb import talk
+    k = 0
+    for i, b in enumerate(beats):
+        n, first = len(b["text"].split()), k
+        k += n
+        who = next((w for w in TALKER.get(LINES[b["line"]]["spk"], ()) if w in b["place"]), None)
+        if who is None or b["line"] in LETTER:
+            continue
+        t0 = times[first][0] if i else 0.0
+
+        def sec(v):
+            if isinstance(v, (int, float)):
+                return v
+            m = re.match(r"w(\d+)([+-][\d.]+)?$", v)
+            return times[first + int(m.group(1))][0] - t0 + float(m.group(2) or 0)
+        ev = sorted(((sec(d["at"]), d["face"]) for d in b["do"] if d.get("do") == "face" and d["who"] == who), key=lambda e: e[0])
+        start, end = times[first][0] - t0, times[k - 1][1] - t0 - 0.4        # 줄 끝 여유 0.35초엔 입을 다묾
+        for j, (a, f) in enumerate(ev):
+            lo, hi = max(a, start), min(end, ev[j + 1][0] if j + 1 < len(ev) else end)
+            if hi - lo > 0.2:
+                b["do"] += talk(who, f, round(lo, 3), round(hi - 0.02, 3), seed=i)
+
+
 def main():
     eng, vdir = sys.argv[1], sys.argv[2]
     name = sys.argv[3] if len(sys.argv) > 3 else "achoo"
@@ -757,6 +788,8 @@ def main():
     early(beats)
     seat_legs(beats)
     map_faces(beats)
+    if TALK:
+        talking(beats, times, subs)
     used = {k for b in beats for k in b["place"]}
     json.dump(dict(cast={k: v for k, v in CAST_MAP.items() if k in used}, belly=False, beats=beats), open(os.path.join(clip, "plan.json"), "w"), ensure_ascii=False, indent=1)
     story = os.path.join(clip, "story.py")

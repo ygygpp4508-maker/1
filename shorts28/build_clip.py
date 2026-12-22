@@ -242,7 +242,7 @@ LEAN = {"torso.pitch": 16, "head.nod": 16, "arms.swing": (30, 30), "arms.raise":
 
 
 def sitf(who, f=None, at=-1.0):
-    d = dict(who=who, do="sit", on="floor", at=at)
+    d = dict(who=who, do="sit", on="floor", at=at, sway=0.25, slow=3.0)   # 슬픈 장면: 크게 흔들지 않고 숨 쉬듯
     if f:
         d["face"] = f
     return d

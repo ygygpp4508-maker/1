@@ -527,8 +527,16 @@ def build_beat(plan, i):
             continue
         if verb in ("walk", "run", "scurry", "carry"):
             gait = "walk" if verb == "walk" else verb
+            carry0 = W.P["gaits"]["carry"]
+            if d.get("pace") and gait == "carry":     # 28편: 들고 걷기는 이름을 그대로 둬야 팔이 고정됨 (이 걸음에만 빠르기 적용)
+                W.P["gaits"]["carry"] = dict(carry0, step=carry0["step"] / d["pace"], amp=carry0["amp"] * d.get("stride", 1.0))
+            elif d.get("pace"):                       # 26편: 같은 걸음새로 빠르기만 바꿈 (긴 장면에서 달리다 멈춰 서지 않게)
+                nm, g0 = "%s_%.2f_%.2f" % (gait, d["pace"], d.get("stride", 1.0)), W.P["gaits"][gait]
+                W.P["gaits"][nm] = dict(g0, step=g0["step"] / d["pace"], amp=g0["amp"] * d.get("stride", 1.0))
+                gait = nm
             a.rarm_lock = d.get("rarm")               # 손에 든 긴 물건이 바닥에 닿지 않게 오른팔 각도 고정 (22편)
             W.walk(a, t, d["to"][0], d["to"][1], scene=S, gait=gait, stop_at_end=d.get("stop", verb != "run"))
+            W.P["gaits"]["carry"] = carry0
             walkers.append((t, a))
             if d.get("plow"):                        # sunk and moving: floor chunks and dust kick up along the path
                 px, py = a.value("root.x", t), a.value("root.y", t)
@@ -664,7 +672,7 @@ def build_beat(plan, i):
             done = SI.sit(a, t, seat=st_, scene=S, face=d.get("face"))
             if on.startswith("swing"):
                 done = U.hold_ropes(a, done)
-            SI.sit_idle(a, done, at(d["until"]) if "until" in d else dur)
+            SI.sit_idle(a, done, at(d["until"]) if "until" in d else dur, d.get("sway", 1.0), d.get("slow", 1.0))
             reactions.append((t, a))
         elif verb == "stand":
             SI.stand_up(a, t, face=d.get("face"))

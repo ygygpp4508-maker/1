@@ -547,7 +547,7 @@ BEATS = [
       shots=[sh(0, "eu", "wide", "chest", 0, el=18, fov=54, **W)],
       sfx=[["nw_crack", 0.0, 0.7], ["nw_fall", 0.4, 0.6]]),
     # 36c 도시는 살았고, 나는 사라졌다
-    B(PLAZA, {"so": [-4.6, 6.0, 170]}, look="nw_plaza_dusk+no_cross+no_front", text="도시는 살았고, 나는 사라졌다.",
+    B(PLAZA, {"so": [-4.6, 6.0, 170]}, look="nw_plaza_dusk+no_cross", text="도시는 살았고, 나는 사라졌다.",
       do=[pose("so", GUARD, 0.6, keep=True)],
       props=[P("nw_tower_fall", 0.0, -20.0, 0, name="tw", delay=0.0), mk("tv", 0.0, -20.0, 0.0, 14.0, 30.0)],
       shots=[sh(0, "prop:tv", 0.6, "chest", 0, el=-3, fov=58, move="pull", amount=0.03, **W)],

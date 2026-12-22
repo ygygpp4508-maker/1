@@ -15,7 +15,7 @@ AV = os.path.join(ENG, "assets", "avatars_classic")
 
 # ------------------------------------------------------------------ 자리 (줄 번호 -> 바닥 z, y)
 ROW = {1: (0.0, 2.0), 2: (1.3, -0.6), 3: (2.6, -3.2), 4: (3.9, -5.8)}
-STAG = 0.3                                                   # 옆 사람 팔과 겹치지 않게 앞뒤로 번갈아
+STAG = (-0.42, 0.6)                                         # 옆 사람 팔끼리 파고들지 않게 앞뒤로 번갈아 (차이 1.02 > 팔 두께)
 R1 = [s * x for x in (2.35, 5.15, 7.95, 10.75) for s in (1, -1)]           # 1줄 8명, 가운데 비움
 R2 = [11.2 - 2.8 * i for i in range(9)]                                    # 2줄 8명 + 끝자리
 R3 = [10.15 - 2.9 * i for i in range(8)]                                   # 3·4줄 7명 + 끝자리
@@ -25,7 +25,7 @@ FRONT = (0.0, 5.4, 0.0)
 def spot(r, i):
     z, y = ROW[r]
     xs = {1: sorted(R1, reverse=True), 2: R2, 3: R3, 4: R3}[r]
-    return (xs[i], y + (STAG if i % 2 else -STAG), z)
+    return (xs[i], y + STAG[i % 2], z)
 
 
 SEATS = [spot(1, i) for i in range(8)] + [spot(2, i) for i in range(8)] + [spot(3, i) for i in range(7)] + [spot(4, i) for i in range(7)]

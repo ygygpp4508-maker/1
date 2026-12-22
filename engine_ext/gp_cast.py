@@ -256,13 +256,13 @@ def sister():
     fr = []
     for k in range(9):                                          # 모자 아래로 나온 앞머리 (굵은 가닥)
         a = math.radians(-64 + 16 * k)
-        fr.append(loft([(0.44 * math.sin(a), 0.2, -0.44 * math.cos(a)), (0.495 * math.sin(a), 0.12, -0.495 * math.cos(a)), (0.495 * math.sin(a), 0.07 - 0.14 * (abs(k - 4) / 4) ** 2, -0.495 * math.cos(a))],
+        fr.append(loft([(0.42 * math.sin(a), 0.24, -0.42 * math.cos(a)), (0.485 * math.sin(a), 0.12, -0.485 * math.cos(a)), (0.485 * math.sin(a), 0.07 - 0.14 * (abs(k - 4) / 4) ** 2, -0.485 * math.cos(a))],
                        (0.07, 0.065, 0.03), 10))
     back = DR.ball((0, -0.02, 0.15), (0.46, 0.43, 0.42), 28, 18)
     hat = DR.ball((0, 0.13, 0.03), (0.5, 0.42, 0.5), 32, 20)
     V = np.array(hat["verts"])
     V[:, 1] = np.maximum(V[:, 1], 0.12)
-    ring = tube([(0.52 * math.sin(a), 0.15, 0.03 - 0.52 * math.cos(a)) for a in np.linspace(0, 2 * math.pi, 40, endpoint=False)], 0.075, True, 14)
+    ring = tube([(0.52 * math.sin(a), 0.19, 0.03 - 0.52 * math.cos(a)) for a in np.linspace(0, 2 * math.pi, 40, endpoint=False)], 0.075, True, 14)
     T = lambda f: (lambda: _place(f))
     body = loft(smooth([(0.22, -0.3, 1.14), (0.34, 0.12, 1.14), (0.56, 0.62, 1.1), (0.86, 1.08, 0.98), (1.04, 1.4, 0.76)], 16), list(np.linspace(0.54, 0.31, 16)), 28)
     arm = lambda pts: loft(smooth(pts, 18), list(np.linspace(0.17, 0.14, 18)), 16)

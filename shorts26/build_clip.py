@@ -108,11 +108,11 @@ READY = {"larm.swing": 55, "rarm.swing": 25, "arms.raise": (-12, -8), "lleg.swin
          "torso.pitch": 10, "head.nod": -4}
 THROW = {"rarm.swing": 115, "rarm.raise": 8, "larm.swing": -30, "torso.twist": -22, "torso.pitch": 8,
          "lleg.swing": 26, "rleg.swing": -22}
-FAN = {"arms.swing": (105, 105), "arms.raise": (38, 38), "torso.pitch": 6, "lleg.swing": 20, "rleg.swing": -16}
+FAN = {"arms.swing": (105, 105), "arms.raise": (38, 38), "torso.pitch": 6}
 SLASH = {"rarm.swing": 145, "rarm.raise": 42, "larm.swing": -20, "torso.twist": 26, "lleg.swing": 30, "rleg.swing": -26}
 SLASH2 = {"rarm.swing": 70, "rarm.raise": -38, "larm.swing": 40, "torso.twist": -26, "lleg.swing": -24, "rleg.swing": 28}
 CROSS = {"arms.swing": (62, 62), "arms.raise": (-48, -48), "head.nod": -6}
-GUARD = {"arms.swing": (88, 88), "arms.raise": (48, 48), "torso.pitch": 4, "lleg.swing": 14, "rleg.swing": -12}
+GUARD = {"arms.swing": (88, 88), "arms.raise": (48, 48), "torso.pitch": 4}
 RAISE_PIN = {"rarm.swing": 172, "rarm.raise": 8, "head.nod": -16}
 HOLD_UP = {"rarm.swing": 130, "rarm.raise": -6, "head.nod": -8}
 OFFER = {"rarm.swing": 75, "rarm.raise": -10, "head.nod": 6}
@@ -288,6 +288,8 @@ def row(r, xs, who):
 HOLDP = READ_PAPER
 STARE = {"rarm.swing": 88, "rarm.raise": -20, "larm.swing": 60, "larm.raise": -24, "head.nod": 14, "torso.pitch": 4}
 LOWOFFER = {"rarm.swing": 48, "rarm.raise": -6, "head.nod": 4}
+CLAP = {"arms.swing": (66, 66), "arms.raise": (-30, -30)}
+CLAP2 = {"arms.swing": (62, 62), "arms.raise": (-12, -12)}
 SNEAK = {"arms.swing": (60, 60), "arms.raise": (-20, -20), "torso.pitch": 16, "head.nod": -6}
 RUBEYE = {"arms.swing": (135, 135), "arms.raise": (-34, -34), "head.nod": 10}
 CARRY_ON = {"torso.pitch": 14, "head.nod": -6}
@@ -302,7 +304,7 @@ BEATS = [
     B(CLASS, {"ch": [0.0, 9.0, 0], "ro": [-2.7, 7.4, 0], "m0": [2.7, 7.4, 0], "m1": [4.6, 5.2, 0], "m2": [-4.6, 5.2, 0], "m3": [1.5, 4.9, 0], "m4": [-1.5, 4.9, 0]}, look=CDAY,
       do=[fc("ch", "smile")] + [fc(k, "smile") for k in ("ro", "m0", "m1", "m2", "m3", "m4")] + [pose("ch", WAVE_SMALL, "w1", keep=True), pose("ro", CHEER, "w2", keep=True), pose("m0", WAVE_SMALL, "w2", keep=True)],
       props=[P("gp_num30", 0.0, 6.0, 7.6, name="n30", show="w1+0.1"), mk("view", 0.0, 7.4, 0.0, 9.0, 11.0)],
-      shots=[vshot(0, "view", 0.58, el=3, fov=60)],
+      shots=[vshot(0, "view", 0.64, el=2, fov=56)],
       sfx=[["gp_class_amb", 0.0, 0.35], ["gp_pop", "w1+0.1", 0.45]]),
     # 2a 그런데 졸업 사진엔,
     B(CLASS, {"ch": [0.0, 8.0, 0]}, look=CDAY, text="그런데 졸업 사진엔,",
@@ -355,8 +357,8 @@ BEATS = [
       shots=[sh(0, ["te", "ch"], 0.3, "chest", 0, el=4, fov=52, **W), sh("w1+0.3", "te", 0.5, "chest", -10, el=0, fov=50, move="push", amount=0.12, **W)],
       sfx=[["gp_heart", "w1", 0.5], ["gp_sting", "w1", 0.4]]),
     # 8 담임: 이 사진, 당장 갖다 버려!
-    B(CLASS, {"te": [-2.2, 7.0, 330], "ch": [2.8, 7.4, 40], "ro": [0.4, 4.7, 0]}, look=CDAY,
-      do=[fc("te", "scream"), pose("te", POINT, 0.0, keep=True), fc("ch", "shock"), fc("ro", "fear"), pose("ro", SCARED, 0.2, keep=True)],
+    B(CLASS, {"te": [-2.2, 7.0, 330], "ch": [2.8, 7.4, 40], "ro": [0.4, 3.0, 0]}, look=CDAY,
+      do=[fc("te", "scream"), pose("te", POINT, 0.0, keep=True), fc("ch", "shock"), fc("ro", "fear")],
       shots=[sh(0, "te", "medium", "chest", -8, el=-4, fov=54, move="push", amount=0.06, **W), sh("w2", ["te", "ch"], 0.3, "chest", 0, el=4, fov=52, **W)],
       sfx=[["gp_whoosh", 0.0, 0.4]]),
     # 9 수상했다. 그래서 나는, 사진을 몰래 챙겼다
@@ -371,16 +373,16 @@ BEATS = [
       sfx=[["gp_cricket", 0.0, 0.35]]),
     # 10b 그 애가, 한 줄 앞에 서 있었다
     B(ROOM, {}, look=RNIGHT, text="그 애가, 한 줄 앞에 있었다.",
-      props=[board("gp_pic_a", y=6.0, hide="w2"), board("gp_pic_b", y=6.0, show="w2"), mk("cv", 0.0, 6.3, 1.2, 9.6, 6.6)],
+      props=[board("gp_pic_a", y=6.0, hide="w2"), board("gp_pic_b", y=6.0, show="w2", hide="w4"), board("gp_zoom_b", y=6.0, show="w4"), mk("cv", 0.0, 6.3, 1.2, 9.6, 6.6)],
       shots=[vshot(0)],
       sfx=[["gp_slide", "w2-0.1", 0.6], ["gp_eerie", "w2", 0.5]]),
     # 11a 눈을 비비고, 다시 봤다
     B(ROOM, {"cp": [0.0, 7.0, 0]}, look=RNIGHT, text="눈을 비비고, 다시 봤다.",
-      do=[sitf("cp"), pose("cp", RUBEYE, 0.0, keep=True), fc("cp", "worried"), pose("cp", {"arms.swing": (60, 60), "arms.raise": (-20, -20), "head.nod": 14}, "w2", keep=True), fc("cp", "awe", "w2")],
+      do=[pose("cp", RUBEYE, 0.0, keep=True), fc("cp", "worried"), pose("cp", {"arms.swing": (60, 60), "arms.raise": (-20, -20), "head.nod": 14}, "w2", keep=True), fc("cp", "awe", "w2")],
       shots=[sh(0, "cp", "medium", "chest", 6, el=2, fov=52, move="push", amount=0.12, **W)]),
     # 11b 또, 한 줄 앞
     B(ROOM, {}, look=RNIGHT, text="또, 한 줄 앞.",
-      props=[board("gp_pic_b", y=6.0, hide="w1"), board("gp_pic_c", y=6.0, show="w1"), mk("cv", 0.0, 6.3, 1.2, 9.6, 6.6)],
+      props=[board("gp_zoom_b", y=6.0, hide="w1"), board("gp_zoom_c", y=6.0, show="w1"), mk("cv", 0.0, 6.3, 1.2, 9.6, 6.6)],
       shots=[vshot(0)],
       sfx=[["gp_slide", "w1-0.1", 0.65], ["gp_heart", "w1", 0.5]]),
     # 12 채이: 우, 움직였어!
@@ -425,7 +427,7 @@ BEATS = [
       sfx=[["gp_wind", 0.0, 0.3], ["gp_comic", "w6", 0.4]]),
     # 19 삐걱. 계단을 오르는데, 로운이가 멈춰 섰다
     B(STAIR, {"ch": [2.0, 1.0, 0], "ro": [-2.0, -1.0, 0]}, look="gp_stair_night",
-      do=[walk("ch", 2.0, 5.0, 0.0), walk("ro", -2.0, 2.2, 0.0), fc("ch", "worried"), fc("ro", "worried"), fc("ro", "fear", "w3"), look("ro", 30, 0, "w3"), fc("ch", "shock", "w4"), look("ch", 14, 0, "w4")],
+      do=[walk("ch", 1.9, 3.9, 0.0), walk("ro", -2.0, 2.2, 0.0), fc("ch", "worried"), fc("ro", "worried"), fc("ro", "fear", "w3"), look("ro", 30, 0, "w3"), fc("ch", "shock", "w4"), look("ch", 14, 0, "w4")],
       shots=[sh(0, ["ch", "ro"], 0.3, "chest", 0, el=8, fov=54, move="push", amount=0.05, **W)],
       sfx=[["gp_creak", 0.0, 0.65], ["gp_step_wood", "w1", 0.5]]),
     # 20 로운: 채이야. 우리 둘인데, 왜 발소리가 셋이야?
@@ -458,12 +460,12 @@ BEATS = [
       sfx=[["gp_star", 0.1, 0.55]]),
     # 24b 사진 속 그 애가, 달고 있던 거였다
     B(BELFRY, {}, look=BNIGHT, text="사진 속 그 애 거였다.",
-      props=[board("gp_zoom_d", y=2.0), mk("cv", 0.0, 2.3, 1.2, 9.6, 6.6)],
+      props=[board("gp_zoom_d", y=5.5), mk("cv", 0.0, 5.8, 1.2, 9.6, 6.6)],
       shots=[vshot(0, size=0.37)],
       sfx=[["gp_truth", "w3", 0.45]]),
     # 25a 채이: 졸업장 이름이, 한가람?
     B(BELFRY, {}, look=BNIGHT, text="졸업장 이름이, 한가람?",
-      props=[P("gp_diploma_big", 0.0, 2.0, 1.4, name="dip"), mk("cv", 0.0, 2.3, 1.2, 9.6, 6.6)],
+      props=[P("gp_diploma_big", 0.0, 5.5, 1.4, name="dip"), mk("cv", 0.0, 5.8, 1.2, 9.6, 6.6)],
       shots=[vshot(0)],
       sfx=[["gp_paper", 0.0, 0.4]]),
     # 25b 이거, 우리 담임 선생님이잖아!
@@ -488,7 +490,7 @@ BEATS = [
       shots=[sh(0, "te", "medium", "chest", -8, el=2, fov=52, move="push", amount=0.08, **W)],
       sfx=[["gp_wind", 0.0, 0.3]]),
     # 28 선생님은 한참 만에, 입을 열었다
-    B(BELFRY, {"te": [0.0, -2.6, 0], "ch": [3.5, 4.0, 30], "ro": [-3.5, 4.0, 330]}, look=BNIGHT,
+    B(BELFRY, {"te": [0.0, -2.6, 0], "ch": [3.5, 2.4, 30], "ro": [-3.5, 2.4, 330]}, look=BNIGHT,
       do=[sitf("te"), sitf("ch"), sitf("ro"), fc("te", "calm_sad"), look("te", 0, 14, 0.0), look("te", 0, -2, "w3"), fc("ch", "worried"), fc("ro", "worried")],
       shots=[sh(0, ["te", "ch", "ro"], "wide", "chest", 0, el=8, fov=54, move="push", amount=0.08, **W)],
       sfx=[["gp_wind", 0.0, 0.3]]),
@@ -532,7 +534,7 @@ BEATS = [
       sfx=[["gp_wind", 0.0, 0.25]]),
     # 33 사진 속 그 애는, 귀신이 아니었다
     B(BELFRY, {}, look=BNIGHT,
-      props=[board("gp_zoom_d", y=2.0), mk("cv", 0.0, 2.3, 1.2, 9.6, 6.6)],
+      props=[board("gp_zoom_d", y=5.5), mk("cv", 0.0, 5.8, 1.2, 9.6, 6.6)],
       shots=[vshot(0, size=0.37)],
       sfx=[["gp_truth", "w3", 0.5]]),
     # 34 30년 동안 졸업을 기다린, 선생님의 마음이었다
@@ -547,7 +549,7 @@ BEATS = [
       sfx=[["gp_whoosh", 0.0, 0.35]]),
     # 36 다음 날, 우리는 졸업식을 하나 더 열었다
     B(GYM, {"te": [0.0, 3.0, 0], "m0": [2.8, -1.6, 350], "m1": [-2.8, -1.6, 10], "ro": [-4.6, 3.4, 30], "ch": [4.6, 3.4, 330]}, look=GDAY,
-      do=[fc("te", "shock"), pose("te", GUARD, "w2", keep=True)] + [fc(k, "laugh") for k in ("m0", "m1", "ro", "ch")] + [pose(k, WAVE_SMALL, "w%d" % (1 + j % 3), keep=True) for j, k in enumerate(("m0", "m1", "ro", "ch"))],
+      do=[fc("te", "shock"), pose("te", GUARD, "w2", keep=True)] + [fc(k, "laugh") for k in ("m0", "m1", "ro", "ch")] + [pose(k, WAVE_SMALL, "w%d" % (1 + j), keep=True) for j, k in enumerate(("m0", "m1"))] + [q for k in ("ro", "ch") for q in shake(k, CLAP, CLAP2, 0.2, 12, 0.24)],
       props=[P("gp_confetti", 0.0, -2.0, 0, name="cf")],
       shots=[sh(0, ["te", "ch", "ro"], 0.3, "chest", 0, el=8, fov=58, move="pull", amount=0.08, **W)],
       sfx=[["gp_popper", "w1", 0.55], ["gp_popper", "w3", 0.5], ["gp_clap", "w2", 0.5]]),

@@ -480,7 +480,7 @@ BEATS = [
     # 30 벽엔 낡은 목줄만, 걸려 있었다
     B(ADULT, {}, look=AK, props=[P("ac_leash", 4.5, -7.5, 5.0, name="ls"), mk("lv", 4.5, -7.2, 2.8, 4.6, 4.6)], shots=[vshot(0, "lv", 0.36, el=2)], sfx=[["ac_leash", "w2", 0.5]]),
     # 31 콩이의 마지막 날도, 나는 기억나지 않았다
-    B(ADULT, one("dm"), look=AK, do=[fc("dm", "calm_sad"), pose("dm", dict(SAD, **{"head.nod": 7, "torso.pitch": 6}), 0.2, keep=True), fc("dm", "teary", "w3")], shots=[cu(0, "dm", -8, amount=0.12)], sfx=[["ac_bell", 0.2, 0.25]]),
+    B(ADULT, one("dm"), look=AK, do=[fc("dm", "calm_sad"), pose("dm", dict(SAD, **{"head.nod": 7, "torso.pitch": 6}), 0.2, keep=True), fc("dm", "teary", "w3")], shots=[cu(0, "dm", 8, amount=0.12)], sfx=[["ac_bell", 0.2, 0.25]]),
     # 32 봄이: 아빠가, 열세 살 아빠가 오면, 이 공책 주랬어
     B(ADULT, {"bo": [2.2, 7.4, 45], "dm": [-2.0, 6.8, 325]}, look=AK,
       do=[hold("bo", "ac_note", 0), pose("bo", dict(LOWOFFER, **{"head.nod": -14}), 0.0, keep=True), fc("bo", "smile"), fc("dm", "teary"), look("dm", -26, 10, 0.0), fc("dm", "shock", "w1")],
@@ -514,7 +514,7 @@ BEATS = [
     B(HILL, {"dm": [-2.1, 6.4, 335], "bo": [2.3, 7.0, 25]}, look=HS, do=[sitf("dm"), fc("bo", "laugh"), fc("dm", "teary"), fc("dm", "cry", "w4"), look("dm", 0, 14, "w4")], shots=[two(0, ["dm", "bo"], size=0.34, amount=0.12)], sfx=[["ac_hug", 0.2, 0.4], ["ac_wind_sunset", 0.0, 0.3]]),
     # 42 도하: 이제, 하루도 건너뛰지 않게 해 주세요. 후!
     B(HILL, {"dm": [-2.7, 1.8, 325], "bo": [3.6, 1.6, 35]}, look=HS,
-      do=[dict(who="bo", do="hide", at=-1.0), dict(who="bo", do="show", at="w6-0.10"), fc("dm", "teary"), pose("dm", WISH, 0.0, keep=True), pose("dm", BLOW, "w6+0.00", keep=True), fc("dm", "determined", "w6+0.00"), pose("bo", WAVE_SMALL, "w6-0.10", keep=True)],
+      do=[dict(who="bo", do="hide", at=-1.0), fc("bo", "ac_bom_tearsmile"), dict(who="bo", do="show", at="w6-0.10"), fc("dm", "teary"), pose("dm", WISH, 0.0, keep=True), pose("dm", BLOW, "w6+0.00", keep=True), fc("dm", "determined", "w6+0.00"), pose("bo", WAVE_SMALL, "w6-0.10", keep=True)],
       props=[P("ac_dandelion", 0.6, 0.0, 0, name="dd", hide="w6+0.20"), P("ac_dandelion_blow", 0.6, 0.0, 0, name="db", show="w6+0.20", delay="w6+0.20"), mk("view", 0.5, 1.2, 0.0, 10.8, 8.2), mk("cv2", -1.35, 1.6, 0.0, 6.6, 7.8)],
       tail=0.7, shots=[vshot(0, "cv2", 0.63, el=3, fov=52), vshot("w6-0.10", "view", 0.44, el=4, fov=56)], sfx=[["ac_blow", "w6+0.10", 0.6], ["ac_rewind", "w6+0.40", 0.55]]),
     # 43 에취! 눈을 떠 보니, 콩이가 내 얼굴을 핥고 있었다

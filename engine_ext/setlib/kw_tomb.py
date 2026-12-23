@@ -64,6 +64,50 @@ def chest(x, y, yaw, wood, band, inner):
     K.smooth(B.build(), 30)
 
 
+def outside():
+    """열린 문밖: 무덤이 언덕 위라 땅이 아래로 내려가고, 건너편 밝은 언덕의 모랫길과 구름 뜬 하늘이 보임 (땅은 문 아래 1/3)."""
+    ease = lambda a, b, v: (lambda q: q * q * (3 - 2 * q))(min(1.0, max(0.0, (v - a) / (b - a))))      # noqa: E731
+    top = lambda x: -1.7 + 1.1 * math.sin(x * 0.11 + 0.9)                                             # noqa: E731
+
+    def h(x, y):
+        d = -y
+        if d < 36:
+            return -0.12 - 8.4 * ease(13.0, 32.0, d)
+        if d < 78:
+            return -8.52 + (top(x) + 8.52) * ease(36.0, 78.0, d)
+        return top(x) - 9.0 * ease(80.0, 112.0, d)
+    ys = [-11.6 - 1.6 * i for i in range(64)][::-1]
+    K.grid_mesh("kw_t_out", [-72.0 + 3.0 * i for i in range(49)], ys, h, M("kw_t_grass", "#a6d468", 0.95, spec=0.05))
+    # 모랫길: 땅보다 0.12 위에 얹은 도톰한 띠
+    mid = lambda y: 0.2 + 3.4 * math.sin((-y - 12.0) * 0.085) * ease(12.0, 34.0, -y)                   # noqa: E731
+    B = K.SB("kw_t_path")
+    vs, fs = B.parts.setdefault(M("kw_t_sand", "#f4d89c", 0.95, spec=0.05), ([], []))
+    yy, us = [-11.7 - 0.8 * i for i in range(84)], (-1.0, -0.9, -0.45, 0.0, 0.45, 0.9, 1.0)
+    for y in yy:
+        w = 1.5 + 0.35 * math.sin(y * 0.21)
+        for u in us:
+            x = mid(y) + u * w
+            vs.append((x, y, h(x, y) + (0.12 if abs(u) < 1 else -0.2)))
+    n = len(us)
+    for j in range(len(yy) - 1):
+        for i in range(n - 1):
+            p = j * n + i
+            fs.append((p, p + n, p + n + 1, p + 1))
+    B.build()
+    # 뒤쪽 낮은 언덕
+    G = K.SB("kw_t_hill")
+    for (x, y, r, z, c) in ((-34.0, -150.0, 46.0, -2.6, "#8fcb86"), (30.0, -165.0, 52.0, -1.6, "#9ad49a"), (0.0, -190.0, 90.0, -3.4, "#a8d8b4")):
+        W.ball(G, (x, y, z - 14.0), r, 14.0, 14.0, M("kw_t_hill" + c[1:], c, 0.95, spec=0.05), 56, 28)
+    G.build(shadows=False)
+    # 뭉게구름
+    G = K.SB("kw_t_cloud")
+    m = W.sky_glow("kw_t_cloudm", "#ffffff", 1.0)
+    for (x, z, s) in ((9.0, 14.0, 1.0), (-15.0, 25.0, 0.8), (-40.0, 10.0, 1.2), (42.0, 27.0, 1.2), (74.0, 12.0, 1.3), (-78.0, 26.0, 1.4)):
+        for dx, dz, r in ((0.0, 0.0, 4.6), (-5.4, -1.3, 3.3), (5.6, -1.2, 3.5), (2.6, 2.6, 3.4), (-9.0, -2.4, 2.0), (9.4, -2.4, 2.1)):
+            W.ball(G, (x + dx * s, -330.0 + dx * 0.3, z + dz * s), r * s, r * s * 0.6, r * s * 0.86, m, 32, 20)
+    G.build(shadows=False)
+
+
 def build(rng, lk):
     dark = lk.get("kw", "dark") == "dark"
     cs = ("#8a84a6", "#827c9e", "#958eae")
@@ -138,15 +182,17 @@ def build(rng, lk):
         W.cyl(G, (sx0, dy + 0.3, 3.7), (0, 1, 0), 1.25, 0.3, gold, sides=48)
         W.torus(G, (sx0, dy + 0.46, 3.7), 1.7, 0.12, gold, "y", 52, 10)
         K.smooth(G.build(), 35)
-    # 바깥: 풀 언덕과 하늘
-    grass = M("kw_t_grass", "#4c5a9a" if dark else "#8cc46a", 0.95, spec=0.05)
-    B = K.Batch("kw_t_out")
-    B.box((0.0, -30.0, -0.55), (60.0, 34.0, 0.9), grass)
-    B.build()
-    G = K.SB("kw_t_hill")
-    for (x, y, r, h, c) in ((9.0, -52.0, 20.0, 9.0, 0), (-12.0, -58.0, 22.0, 11.0, 1), (2.0, -70.0, 30.0, 13.0, 2)):
-        W.ball(G, (x, y, -2.0), r, 9.0, h, M("kw_t_hill%d" % c, (("#434f92", "#3c478a", "#35407e") if dark else ("#79b85e", "#86c26a", "#9accac"))[c], 0.95, spec=0.05), 48, 24)
-    G.build(shadows=False)
+    # 바깥
+    if dark:
+        B = K.Batch("kw_t_out")
+        B.box((0.0, -30.0, -0.55), (60.0, 34.0, 0.9), M("kw_t_grass", "#4c5a9a", 0.95, spec=0.05))
+        B.build()
+        G = K.SB("kw_t_hill")
+        for (x, y, r, h, c) in ((9.0, -52.0, 20.0, 9.0, "#434f92"), (-12.0, -58.0, 22.0, 11.0, "#3c478a"), (2.0, -70.0, 30.0, 13.0, "#35407e")):
+            W.ball(G, (x, y, -2.0), r, 9.0, h, M("kw_t_hill" + c[1:], c, 0.95, spec=0.05), 48, 24)
+        G.build(shadows=False)
+    else:
+        outside()
     if not dark:                                                                            # 바닥에 떨어지는 햇살
         K.area((0.0, YB - 1.0, 4.4), "#fff0c4", 900.0, size=4.6, rot=(math.radians(64), 0.0, 0.0))
         K.light((0.0, YB + 2.0, 3.6), "#fff0cc", 240.0, 1.4)

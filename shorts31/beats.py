@@ -20,7 +20,7 @@ def door(open_at=None, **kw):
 KB = -1.75                                     # 계산대 뒤에 서는 y
 CV = mk("cv", 0.0, 0.0, 0.0, 11.0, 11.5)
 BIG = mk("cv", 0.0, 5.2, 0.7, 6.8, 6.6)        # 클로즈업 소품 틀
-HOLDB = {"rarm.swing": 78, "rarm.raise": -22, "larm.swing": 60, "larm.raise": -20, "head.nod": 12}      # 두 손으로 가슴 앞에 들기
+HOLDB = {"rarm.swing": 78, "rarm.raise": -22, "larm.swing": 60, "larm.raise": -20, "head.nod": 8}      # 두 손으로 가슴 앞에 들기
 GIVEB = {"rarm.swing": 72, "rarm.raise": -4, "larm.swing": 14, "head.nod": 10}       # 아이에게 내밀기
 LAMPH = {"rarm.swing": 70, "rarm.raise": 14, "larm.swing": 8}                          # 등불 들기
 EATB = {"rarm.swing": 86, "rarm.raise": -14, "rarm.twist": 30, "larm.swing": 30, "head.nod": 4}
@@ -29,7 +29,7 @@ STIR_A = {"arms.swing": (66, 66), "arms.raise": (-20, 4), "torso.pitch": 12, "he
 STIR_B = {"arms.swing": (66, 66), "arms.raise": (4, -20), "torso.pitch": 12, "head.nod": 12}
 WEAK = {"arms.swing": (34, 34), "arms.raise": (-6, -6), "torso.pitch": 8, "head.nod": 10}
 ANGRYW = {"torso.pitch": 12, "head.nod": 4}
-BELLYH = {"arms.swing": (66, 66), "arms.raise": (-22, -22), "head.nod": 14}
+BELLYH = {"arms.swing": (66, 66), "arms.raise": (-22, -22), "head.nod": 9}
 
 BEATS = [
     # 1a 천 년 만에, 눈을 떴다.
@@ -151,8 +151,8 @@ BEATS = [
       shots=[sh(0, "na", 0.47, "chest", 4, el=0, fov=54, move="push", amount=0.08, **W)],
       sfx=[["kw_sting", 0.0, 0.4], ["kw_comic", "w3", 0.3]]),
     # 15a 사실 가게는, 이미 망해 가고 있었다.
-    B(RM, {"kw": [-2.4, 4.0, 340], "na": [0.0, KB, 0]}, look=RNT, text="사실 가게는, 이미 망해 가고 있었다.",
-      do=[*[pose("na", {"arms.swing": (44, 44), "arms.raise": (-10, -10), "head.nod": 18}, 0, keep=True)], fc("na", "calm_sad"), fc("kw", "worried"), look("kw", -30, 0, 0.0)],
+    B(RM, {"kw": [-1.7, 3.0, 340], "na": [0.8, KB, 0]}, look=RNT, text="사실 가게는, 이미 망해 가고 있었다.",
+      do=[*[pose("na", {"arms.swing": (44, 44), "arms.raise": (-10, -10), "head.nod": 10}, 0, keep=True)], fc("na", "calm_sad"), fc("kw", "worried"), look("kw", -30, 0, 0.0)],
       props=[mk("cv", 0.0, 1.5, 0.0, 9.0, 9.4)],
       shots=[vshot(0, size=0.60, el=5, fov=60)],
       sfx=[["kw_hum", 0.0, 0.3], ["kw_clock", 0.0, 0.3]]),
@@ -199,7 +199,7 @@ BEATS = [
       sfx=[["kw_steam", 0.0, 0.4]]),
     # 19b 그냥 돌아갔다.
     B(ST, {"ko": [0.0, 1.0, 0]}, look=SNT, text="그냥 돌아갔다.",
-      do=[pose("ko", {"head.nod": 18, "torso.pitch": 6}, 0, keep=True), stroll("ko", 0.0, 7.0, 0.5, 0.55), fc("ko", "calm_sad")],
+      do=[pose("ko", {"head.nod": 10, "torso.pitch": 6}, 0, keep=True), stroll("ko", 0.0, 7.0, 0.5, 0.55), fc("ko", "calm_sad")],
       props=[door()],
       shots=[sh(0, "ko", 0.42, "chest", 5, el=8, fov=54, follow=True, **W)],
       sfx=[["kw_steps", 0.0, 0.35], ["kw_wind", 0.0, 0.3]]),
@@ -315,12 +315,12 @@ BEATS = [
     # 30 그리고 눈을 감기 전, 부엌지기 소녀에게, 마지막 명을 내렸다.
     B(PA, {"kp": [-1.7, 6.0, 335], "md": [2.0, 5.6, 35]}, look=PWARM,
       do=[sitf("kp"), pose("kp", WEAK, -0.4, keep=True), fc("kp", "calm_sad"), look("kp", 14, -8, 0.0), hold("md", "kw_lamp", 0), pose("md", LAMPH, 0, keep=True), fc("md", "worried"), fc("md", "teary", "w5"), look("md", 0, 10, 0.0)],
-      shots=[sh(0, ["kp", "md"], 0.36, "chest", 0, el=7, fov=52, move="push", amount=0.1, **W)],
+      shots=[sh(0, ["kp", "md"], 0.36, "chest", 0, el=14, fov=52, move="push", amount=0.1, **W)],
       sfx=[["kw_fire", 0.0, 0.35], ["kw_heart", 0.0, 0.3]]),
     # 31a 왕: 이 불을, 끄지 마라.
     B(PA, {"kp": [0.0, 7.0, 0]}, look=PWARM, text="이 불을, 끄지 마라.",
       do=[sitf("kp"), pose("kp", WEAK, -0.4, keep=True), fc("kp", "calm_sad"), fc("kp", "smile", "w2")],
-      shots=[sh(0, "kp", 0.49, "chest", 5, el=6, fov=50, move="push", amount=0.06, **W)],
+      shots=[sh(0, "kp", 0.49, "chest", 5, el=15, fov=50, move="push", amount=0.06, **W)],
       sfx=[["kw_fire", 0.0, 0.3]]),
     # 31b 배고픈 이가, 언제든 찾아올 수 있게.
     B(PA, {"md": [0.0, 7.0, 0]}, look=PWARM, text="배고픈 이가, 언제든 찾아올 수 있게.", mute=True,

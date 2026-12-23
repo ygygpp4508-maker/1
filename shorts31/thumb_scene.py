@@ -10,8 +10,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 SCENE = '''    B(RM, {"kw": [0.0, 3.4, 0]}, look=RDAY,
       do=[hold("kw", "kw_scanner", 0), pose("kw", {"rarm.swing": 88, "rarm.raise": 26, "larm.swing": 20, "larm.raise": 62}, 0.0, keep=True), fc("kw", "shock")],
-      props=[mk("view", 0.0, 1.5, 0.0, 9.6, 15.0)],
-      shots=[vshot(0, "view", size=0.66, el=0, fov=52)]),
+      props=[mk("view", 0.0, 3.4, -1.0, 4.7, 6.2)],
+      shots=[vshot(0, "view", size=0.66, el=1, fov=52)]),
 '''
 b = open(os.path.join(HERE, "beats.py"), encoding="utf8").read()
 i = b.index("    # 1a ", b.index("BEATS = ["))

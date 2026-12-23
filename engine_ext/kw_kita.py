@@ -31,7 +31,7 @@ S.LOOKS["kw_tomb_open"] = dict(
     bloom=0.46, bloom_threshold=0.86, bloom_size=0.62, haze=None, dof=_DOF,
     sun=dict(energy=0.0, elev=60.0, az=-30.0, color="#ffffff", angle=1.0, shadow=False),
     ambient=dict(color="#c2b4d6", strength=0.74), kw="open", lights=1.0,
-    sky=[(0.0, "#fdf2da"), (0.08, "#cfeaf6"), (0.3, "#84c6f2"), (0.8, "#4596e2")],
+    sky=[(-0.2, "#a8d6ee"), (-0.05, "#a2d4f0"), (0.03, "#84c6f0"), (0.12, "#62b2ec"), (0.8, "#4596e2")],
     clouds=[(0.5, "#e6eef4"), (0.75, "#ffffff")])
 S.LOOKS["kw_past_cold"] = dict(
     exposure=0.12, sat=1.0, contrast=0.04, lift=(0.0, 0.003, 0.01),

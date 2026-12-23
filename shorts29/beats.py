@@ -35,6 +35,7 @@ HALF = {"rarm.swing": 84, "rarm.raise": -10, "larm.swing": 10, "head.nod": 0}   
 RAISE = {"rarm.swing": 130, "rarm.raise": 14, "rarm.twist": -34, "head.nod": -8}         # 손을 머리 바깥쪽 위로
 EAT = {"rarm.swing": 103, "rarm.raise": -6, "rarm.twist": 48, "larm.swing": 30, "head.nod": 4}         # 한 입
 NEAT = {"legs.twist": -12, "arms.swing": (44, 44), "arms.raise": (6, 6)}                 # 바닥에 나란히 앉을 때 서로 안 닿게
+FRUITH = {"rarm.swing": 88, "rarm.raise": 16, "rarm.twist": -10, "larm.swing": 34, "head.nod": 2}      # 반쪽 열매를 가슴 옆에 들기 (신발이나 얼굴에 안 겹치게)
 GIVE = {"rarm.swing": 66, "rarm.raise": -10, "larm.swing": 30, "head.nod": -6}           # 소담이가 두 손에 든 것을 내밂 (얼굴을 가리지 않게)
 RIDE_Z = (17.75, 18.30, 18.71, 18.72, 18.34, 17.79, 17.39, 17.37)                       # 달리는 괴물 머리 위 자리의 높이 (3프레임 간격, 24프레임 반복. 괴물 README)
 
@@ -331,13 +332,13 @@ BEATS = [
       shots=[vshot(0, size=0.42, el=4)],
       sfx=[["yg_split", "w2", 0.6], ["yg_gold", "w2", 0.4]]),
     # 35b 우리는, 같이 먹었다
-    B(HM, {"sd": [1.75, 9.4, 14], "mn": [-2.0, 9.4, 348]}, look=WARM, text="우리는, 같이 먹었다.",
-      do=[sitf("sd"), sitf("mn"), pose("sd", NEAT, -0.4, keep=True), pose("mn", NEAT, -0.4, keep=True), hold("sd", "yg_fruit_half", 0), hold("mn", "yg_fruit_half", 0), pose("sd", SPOON, -0.4, keep=True), pose("mn", SPOON, -0.4, keep=True), *ramp("sd", SPOON, EAT, "w1"), *ramp("mn", SPOON, EAT, "w1")] + fcs("smile", "sd", "mn") + [fc("sd", "relief", "w2"), fc("mn", "relief", "w2")],
+    B(HM, {"sd": [2.15, 9.4, 14], "mn": [-2.35, 9.4, 348]}, look=WARM, text="우리는, 같이 먹었다.",
+      do=[sitf("sd"), sitf("mn"), pose("sd", NEAT, -0.4, keep=True), pose("mn", NEAT, -0.4, keep=True), hold("sd", "yg_fruit_half", 0), hold("mn", "yg_fruit_half", 0), pose("sd", FRUITH, -0.4, keep=True), pose("mn", FRUITH, -0.4, keep=True), *ramp("sd", FRUITH, EAT, "w1", -0.25), *ramp("mn", FRUITH, EAT, "w1", -0.15), *ramp("sd", EAT, FRUITH, "w1", 0.75), *ramp("mn", EAT, FRUITH, "w1", 0.85)] + fcs("smile", "sd", "mn") + [fc("sd", "relief", "w2"), fc("mn", "relief", "w2")],
       shots=[sh(0, ["sd", "mn"], 0.34, "chest", 0, el=5, fov=52, move="push", amount=0.08, **W)],
       sfx=[["yg_bite", "w2", 0.6]]),
     # 36 소담: 어? 달다. 오빠, 달아!
-    B(HM, {"sd": [1.75, 9.4, 14], "mn": [-2.0, 9.4, 330]}, look=WARM,
-      do=[sitf("sd"), sitf("mn"), pose("sd", NEAT, -0.4, keep=True), pose("mn", NEAT, -0.4, keep=True), hold("sd", "yg_fruit_half", 0), pose("sd", SPOON, -0.4, keep=True), fc("sd", "shock"), fc("sd", "excited", "w1"), fc("sd", "tearsmile", "w2"), fc("mn", "shock"), fc("mn", "tearsmile", "w3")],
+    B(HM, {"sd": [2.15, 9.4, 14], "mn": [-2.35, 9.4, 338]}, look=WARM,
+      do=[sitf("sd"), sitf("mn"), pose("sd", NEAT, -0.4, keep=True), pose("mn", NEAT, -0.4, keep=True), hold("sd", "yg_fruit_half", 0), pose("sd", FRUITH, -0.4, keep=True), fc("sd", "shock"), fc("sd", "excited", "w1"), fc("sd", "tearsmile", "w2"), fc("mn", "shock"), fc("mn", "tearsmile", "w3")],
       props=[P("yg_spark", 0.0, 4.0, 1.0, name="sp", show="w1")],
       shots=[sh(0, "sd", 0.42, "chest", 6, el=5, fov=50, move="push", amount=0.06, **W), sh("w2", ["sd", "mn"], 0.34, "chest", 0, el=5, fov=52, move="push", amount=0.06, **W)],
       sfx=[["yg_gold", "w1", 0.55]]),

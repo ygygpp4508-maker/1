@@ -307,6 +307,31 @@ CARRY_ON = {"torso.pitch": 14, "head.nod": -6}
 
 KNEELZ = 1.55                       # 무릎 꿇은 높이 (다리는 바닥 아래로, 화면은 허리 위만)
 CARRY = {"arms.swing": (-35, -35), "arms.raise": (4, 4), "torso.pitch": 12, "head.nod": -6}
+HAT_T = 2.5      # 모자가 머리에 앉는 순간 (장면 안 초)
+HAT_LOW = {"arms.swing": (62, 62), "arms.raise": (0, 0), "head.nod": 14}
+HAT_UP = {"arms.swing": (166, 166), "arms.raise": (0, 0), "head.nod": 0}
+HAT_SEAT = {"arms.swing": (160, 160), "arms.raise": (0, 0), "head.nod": 0}
+HAT_KEYS = [(1.42, 6.0, 2.75), (1.78, 6.15, 3.95), (2.02, 5.85, 5.05), (2.18, 5.0, 5.5), (2.32, 4.15, 5.45), (HAT_T, 4.0, 4.755)]
+
+
+def hat_path():
+    """모자가 지나가는 길: 가슴 앞 -> 얼굴 앞 -> 머리 위 -> 머리. 한 프레임마다 키를 둠 (Catmull-Rom)."""
+    K = HAT_KEYS
+    out = [[0.0, 0.0, K[0][1], 0.0, K[0][2]]]
+    for f in range(int(round(K[0][0] * 24)), int(round(K[-1][0] * 24)) + 1):
+        t = min(max(f / 24, K[0][0]), K[-1][0])
+        i = max(j for j in range(len(K) - 1) if K[j][0] <= t + 1e-9)
+        p = [K[max(i - 1, 0)], K[i], K[i + 1], K[min(i + 2, len(K) - 1)]]
+        u = (t - p[1][0]) / (p[2][0] - p[1][0])
+        yz = []
+        for c in (1, 2):
+            m1 = (p[2][c] - p[0][c]) / (p[2][0] - p[0][0]) * (p[2][0] - p[1][0]) if i else 0.0
+            m2 = (p[3][c] - p[1][c]) / (p[3][0] - p[1][0]) * (p[2][0] - p[1][0]) if i + 2 < len(K) else 0.0
+            yz.append((2 * u ** 3 - 3 * u ** 2 + 1) * p[1][c] + (u ** 3 - 2 * u ** 2 + u) * m1 + (3 * u ** 2 - 2 * u ** 3) * p[2][c] + (u ** 3 - u ** 2) * m2)
+        out.append([round(f / 24, 4), 0.0, round(yz[0], 4), 0.0, round(yz[1], 4)])
+    return out
+
+
 HAT_ON = {"arms.swing": (150, 150), "arms.raise": (-22, -22), "head.nod": 4}
 def ramp(who, a, b, at, d=0.0, n=6, step=0.07):
     """자세 a 에서 b 로 천천히: 짧은 자세로 잘게 나눠 팔이 한 번에 튀지 않게. at = "w3" 처럼 낱말 시각."""
@@ -315,7 +340,7 @@ def ramp(who, a, b, at, d=0.0, n=6, step=0.07):
         u = i / n
         u = u * u * (3 - 2 * u)
         p = {k: tuple(x + (y - x) * u for x, y in zip(a.get(k, (0, 0)), v)) if isinstance(v, tuple) else a.get(k, 0) + (v - a.get(k, 0)) * u for k, v in b.items()}
-        out.append(pose(who, p, "%s%+.2f" % (at, d + step * (i - 1)), keep=True))
+        out.append(pose(who, p, "%s%+.2f" % (at, d + step * (i - 1)) if isinstance(at, str) else round(at + d + step * (i - 1), 3), keep=True))
     return out
 
 
@@ -564,9 +589,12 @@ BEATS = [
       shots=[vshot(0, size=0.55, el=5, fov=58)],
       sfx=[["pk_gold", 0.0, 0.65]]),
     # 28a 그리고 할아버지는, 낡은 모자를 꺼내 썼다
+    # 두 손에 든 모자를 얼굴 앞으로 올려 머리 위로 넘긴 뒤 내려 쓴다. 옷은 요리사 옷 그대로. 모자 소품과 머리에 쓴 모자는 같은 메시라 이어짐
     B(VG, {"gc": [0.0, 4.0, 0], "gk": [0.0, 4.0, 0]}, look=VGL, text="그리고 할아버지는, 낡은 모자를 꺼내 썼다.",
-      do=[dict(who="gk", do="hide", at=-1.0), dict(hold("gc", "pk_hat", 0, "w5"), arm="down"), pose("gc", dict(LOWOFFER, **{"larm.swing": 0, "larm.raise": 0}), 0.0, keep=True), *ramp("gc", dict(LOWOFFER), {"rarm.swing": 150, "rarm.raise": -22, "larm.swing": 150, "larm.raise": -22, "head.nod": 4}, "w4", -0.12, n=7, step=0.06), pose("gk", HAT_ON, 0.0, keep=True), dict(who="gc", do="hide", at="w5"), dict(who="gk", do="show", at="w5"),
-          *ramp("gk", HAT_ON, {"arms.swing": (4, 4), "arms.raise": (6, 6), "head.nod": -4}, "w5", 0.25)] + fcs("calm_sad", "gc") + fcs("smug", "gk"),
+      do=[dict(who="gk", do="hide", at=-1.0), pose("gc", HAT_LOW, 0.0, keep=True), *ramp("gc", HAT_LOW, HAT_UP, 1.42, n=17, step=1 / 24),
+          pose("gk", HAT_SEAT, 0.0, keep=True), dict(who="gc", do="hide", at=HAT_T), dict(who="gk", do="show", at=HAT_T),
+          *ramp("gk", HAT_SEAT, {"arms.swing": (4, 4), "arms.raise": (6, 6), "head.nod": -4}, HAT_T + 0.14, n=9, step=1 / 24)] + fcs("calm_sad", "gc") + fcs("smug", "gk"),
+      props=[P("pk_hat", 0.0, 6.0, 2.75, name="hat40", scale=2.93 / 2.6, path=hat_path(), hide=HAT_T)],
       shots=[sh(0, "gk", 0.36, "chest", 0, el=0, fov=52, move="push", amount=0.08, **W)],
       sfx=[["pk_hat", "w5-0.15", 0.6]]),
     # 28b 해적왕의 모자였다

@@ -100,7 +100,7 @@ def tummy(r=(0.925, 0.77, 0.47), c=(0, -0.17, -0.34)):
     return DR.ball(c, r, 44, 30)
 
 
-def cape_mesh(L=3.1, flare=0.62):
+def cape_mesh(L=2.7, flare=0.95):
     """어깨에서 내려오는 도톰한 망토 (몸통에 붙음). 팔이 지나가는 높이까지는 몸 폭 안쪽이라 팔과 닿지 않음."""
     nu, nv, th = 48, 34, 0.09
     V, F = [], []
@@ -148,7 +148,7 @@ def pack_roll():
 
 
 # ------------------------------------------------------------------ 인물 정의
-def bello(L=3.1, flare=0.62, legs=((-0.42, "#4A3A5E"), (-0.9, "#5B3424"), (-2, "#2E1C15"))):
+def bello(L=2.7, flare=0.95, legs=((-0.42, "#4A3A5E"), (-0.9, "#5B3424"), (-2, "#2E1C15"))):
     ex = DR.cuffs(ARMS, -0.52, 0.26, PURPLE, 1.18) + [("Torso", [(0, -0.9, 0, 2.12, 0.18, 1.12)], PURPLE_D)]
     me = [("Torso", tummy, WHITE, "grass"), ("Torso", lambda: cape_mesh(L, flare), PURPLE, "grass"), ("Torso", cape_neck, PURPLE_D, "grass"), ("Torso", clasp, GOLD, "grass"),
           ("Head", curl_stache, "#6B3A22", "grass"), ("Head", goatee, "#6B3A22", "grass")] + \

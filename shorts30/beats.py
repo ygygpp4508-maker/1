@@ -101,7 +101,7 @@ BEATS = [
       sfx=[["ud_market", 0.0, 0.35], ["ud_comic", "w2", 0.4]]),
     # 4 거의 새것. 불 잘 나옴. 단, 환불은 안 됨
     B(MK, {}, look=MDUSK,
-      props=[P("ud_ad", 0.0, 5.0, 0.0, name="ad"), mk("cv", 0.0, 5.2, -0.6, 8.0, 10.6)],
+      props=[P("ud_ad", 0.0, 6.5, 2.3, name="ad", scale=0.6), mk("cv", 0.0, 6.6, -0.4, 4.8, 6.4)],
       shots=[vshot(0, size=0.66, el=2)],
       sfx=[["ud_paper", 0.0, 0.5], ["ud_market", 0.0, 0.3], ["ud_truth", "w5", 0.35]]),
     # 5 판매자는, 긴 외투에, 모자를 푹 눌러쓰고 있었다
@@ -219,7 +219,7 @@ BEATS = [
       sfx=[["ud_paper", 0.0, 0.5], ["ud_barn", 0.0, 0.25]]),
     # 20b 환불은 안 됨
     B(BN, {}, look=BNIGHT, text="환불은 안 됨.",
-      props=[P("ud_ad_refund", 0.0, 5.0, 0.0, name="ad"), mk("cv", 0.0, 5.2, -0.6, 8.0, 10.6)],
+      props=[P("ud_ad_refund", 0.0, 6.5, 2.3, name="ad", scale=0.6), mk("cv", 0.0, 6.6, -0.4, 4.8, 6.4)],
       shots=[vshot(0, size=0.66, el=2)],
       sfx=[["ud_heart", 0.0, 0.45]]),
     # 21a 그건 규칙이 아니라, 부탁이었다
@@ -367,7 +367,7 @@ BEATS = [
       sfx=[["ud_barn", 0.0, 0.3], ["ud_write", "w5", 0.6]]),
     # 38 나래: 안 팝니다. 평생
     B(YD, {}, look=NIGHT,
-      props=[P("ud_ad_new", 0.0, 5.0, 0.0, name="ad"), mk("cv", 0.0, 5.2, -0.6, 8.0, 10.6)],
+      props=[P("ud_ad_new", 0.0, 5.0, 3.9, name="ad"), mk("cv", 0.0, 5.2, -0.6, 8.0, 10.6)],
       shots=[vshot(0, size=0.66, el=2)],
       sfx=[["ud_paper", 0.0, 0.5], ["ud_warm", "w2", 0.5]]),
     # 39 붕붕이는 그 종이를, 꼭 안고 잠들었다

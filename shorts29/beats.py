@@ -101,7 +101,7 @@ BEATS = [
       sfx=[["yg_broth", 0.0, 0.45], ["yg_run_grass", 0.0, 0.4]]),
     # 6b 집채만 한 버섯을 따고,
     B(BR, {"mj": [-3.7, 6.0, 330]}, look=BSUN, text="집채만 한 버섯을 따고,",
-      do=[fc("mj", "grit"), hold("mj", "yg_ladle", 0), *ramp("mj", {}, {"rarm.swing": 150, "rarm.raise": 20}, "w0", 0.0), pose("mj", {"rarm.swing": 60, "rarm.raise": -20, "torso.twist": 20, "torso.pitch": 10}, "w2", keep=True), fc("mj", "cheer", "w2+0.4")],
+      do=[fc("mj", "grit"), hold("mj", "yg_ladle", 0), *ramp("mj", {}, {"rarm.swing": 150, "rarm.raise": 20}, "w0", 0.0), pose("mj", {"rarm.swing": 60, "rarm.raise": 6, "torso.twist": 20, "torso.pitch": 10}, "w2", keep=True), fc("mj", "cheer", "w2+0.4")],
       props=[P("yg_mush_cut", 2.7, 1.0, 0.0, name="mc", delay="w2"), mk("cv", -0.3, 3.0, 0.0, 12.0, 11.5)],
       shots=[vshot(0, size=0.52, el=6, fov=56)],
       sfx=[["yg_chop", "w2", 0.6], ["yg_broth", 0.0, 0.3]]),
@@ -189,7 +189,7 @@ BEATS = [
     # 17b 괴물은 콧김 한 번에, 모두 날려 버렸다
     B(FD, {"be": [0.0, -5.0, 180], "p0": [3.4, -3.6, 180], "p1": [-3.4, -3.6, 180]}, look=DUSK, text="괴물은 콧김 한 번에, 모두 날려 버렸다.",
       do=[pose(k, STOP, -0.4, keep=True) for k in ("be", "p0", "p1")] + [pose(k, TOSS, "w4", keep=True) for k in ("be", "p0", "p1")]
-      + [sink("be", -20.0, "w4", 0.6), sink("p0", -19.0, "w4+0.1", 0.6), sink("p1", -19.5, "w4+0.05", 0.6)] + [dict(who=k, do="hide", at="w4+0.85") for k in ("be", "p0", "p1")],
+      + [sink("be", -66.0, "w4", 1.0), sink("p0", -62.0, "w4+0.08", 1.0), sink("p1", -64.0, "w4+0.04", 1.0)] + [dict(who=k, do="hide", at="w4+1.05") for k in ("be", "p0", "p1")],
       props=[mon("yg_mon_snort", delay="w1"), P("yg_wind", 0.0, -4.0, 0.0, name="wd", show="w3", delay="w3"), MV],
       shots=[vshot(0, "mv", size=0.54, el=5, fov=56)],
       sfx=[["yg_snort", "w2", 0.6], ["yg_blow", "w4", 0.6]]),

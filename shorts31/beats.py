@@ -423,9 +423,9 @@ BEATS = [
       shots=[sh(0, "ge", 0.44, "chest", 3, el=-3, fov=56, move="push", amount=0.05, **W)],
       sfx=[["kw_armor", 0.0, 0.6], ["kw_sting", 0.0, 0.3]]),
     # 42b 소인도, 면접 보러 왔습니다!
-    B(RM, {"ge": [2.2, 5.0, 15], "kw": [-2.3, 5.4, 340]}, look=RDAY, text="소인도, 면접 보러 왔습니다.",
-      do=[fc("ge", "determined"), pose("ge", {"rarm.swing": 62, "rarm.raise": -36, "larm.swing": 0}, 0, keep=True), fc("ge", "laugh", "w3"), fc("kw", "shock"), fc("kw", "flustered", "w2"), pose("kw", SHRUG_S, "w2", keep=True)],
-      shots=[sh(0, ["ge", "kw"], 0.34, "chest", 0, el=3, fov=54, move="push", amount=0.06, **W)],
+    B(RM, {"ge": [2.15, 4.4, 15], "kw": [-2.15, 4.8, 340]}, look=RDAY, text="소인도, 면접 보러 왔습니다.",
+      do=[fc("ge", "determined"), pose("ge", {"rarm.swing": 62, "rarm.raise": -36, "larm.swing": 0}, 0, keep=True), fc("ge", "laugh", "w3"), fc("kw", "shock"), fc("kw", "flustered", "w2"), *ramp("kw", {}, SHRUG_S, "w2", -0.1)],
+      shots=[sh(0, ["ge", "kw"], 0.29, "chest", 0, el=3, fov=54, move="push", amount=0.01, **W)],
       sfx=[["kw_armor", 0.0, 0.4], ["kw_comic", "w3+0.6", 0.4], ["kw_warm", "w2", 0.3]]),
 ]
 

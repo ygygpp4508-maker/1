@@ -43,11 +43,12 @@ def hall(name, cx, y, w, z0, h, c, tier=True):
     zt, wt = z + w * 0.24, w + 5.4
     if tier:
         B = K.Batch(name + "_u")
-        B.box((cx, y - d / 2 - 0.4, zt + 0.9), (w * 0.66, d * 0.4, 3.4), wl)
+        B.box((cx, y - d / 2 - 0.4, zt - 1.0), (w * 0.66, d * 0.4, 7.2), wl)                     # 아래 지붕 속까지 내려 묻음
         for i in range(n):
-            W.cyl(B, (cx - w * 0.31 + w * 0.62 * i / (n - 1), y - d / 2 + d * 0.2 - 0.3, zt - 0.8), (0, 0, 1), 0.36, 3.4, wd, sides=20)
+            W.cyl(B, (cx - w * 0.31 + w * 0.62 * i / (n - 1), y - d / 2 + d * 0.2 - 0.3, zt - 4.6), (0, 0, 1), 0.36, 7.2, wd, sides=20)
         B.build()
         W.roof(name + "_g", cx, y - d * 0.1 + 1.0, y - d * 0.62, w * 0.66 + 5.0, zt + 2.6, zt + 2.6 + w * 0.2, tl, tb, lift=1.6, step=1.7, r=0.36, eave=ev, under=(wd, wd), rafters=False)
+        W.ridge_beam(name + "_n", cx - w / 2 - 2.7, cx + w / 2 + 2.7, y - d / 2, zt + 0.2, 0.5, rg)     # 아래 지붕 마루
         zt, wt, d = zt + 2.6 + w * 0.2, w * 0.66 + 4.6, d * 1.24
     W.ridge_beam(name + "_m", cx - wt / 2, cx + wt / 2, y - d / 2, zt + 0.25, 0.62, rg, M("kw_p_gold", "#d8a850", 0.45, spec=0.5))
 
@@ -80,7 +81,7 @@ def hearth(c, warm):
     K.rbox("kw_p_hback", (x, y + 0.24, 0.78), (1.88, 0.12, 0.88), M("kw_p_soot", "#2c2430", 0.95, spec=0.02), bevel=0.02)
     # 가마솥: 둥근 배 + 넓은 전 + 두 손잡이
     B = K.Batch("kw_p_pot")
-    W.lathe(B, x, y, W.curve([(0.9, 1.3), (1.3, 1.5), (1.5, 1.78), (1.46, 2.02)], 4) + [(1.76, 2.05), (1.76, 2.17), (1.4, 2.19), (1.3, 1.98), (1.0, 1.7), (0.05, 1.62)], iron, 48)
+    W.lathe(B, x, y, W.curve([(0.9, 1.3), (1.3, 1.5), (1.5, 1.78), (1.46, 2.02)], 4) + [(1.76, 2.05), (1.76, 2.17), (1.4, 2.19), (1.3, 2.0), (1.05, 1.84), (0.6, 1.76), (0.05, 1.74)], iron, 48)
     for s in (-1, 1):
         W.torus(B, (x + s * 1.78, y, 2.12), 0.24, 0.09, iron, "z", 24, 10)
     K.smooth(B.build())

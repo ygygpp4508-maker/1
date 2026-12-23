@@ -154,8 +154,17 @@ def _tail(k):
     P = _spline([(0, -0.7, 0.86), (-0.35, -1.35, 0.62), (-1.05, -1.75, 0.52), (-1.75, -1.6, 0.72), (-2.0, -1.45, 1.12)], 8)
     _ball(k, (0, -0.7, 0.86), (0.61, 0.61, 0.61), SKIN, 0.65, seg=40)
     n = len(P)
-    _tube(k, P, [0.62 - 0.42 * (i / (n - 1)) ** 0.8 for i in range(n)], SKIN, 28, 0.65)
-    _pivot(k, "heart", (-2.04, -1.43, 1.5), lambda kk: _puff(kk, _heart(0.46), 0.42, CREST, 0.6), rot=(0, -10, -12))
+    R = [0.62 - 0.42 * (i / (n - 1)) ** 0.8 for i in range(n)]
+    # 꼬리 끝을 둥글게 마감 (잘린 원통처럼 보이지 않게): 끝 방향으로 이어지다 하트 밑에서 둥글게 닫힘
+    d = np.array(P[-1], float) - np.array(P[-2], float)
+    d /= np.linalg.norm(d)
+    d2 = (d + np.array((-0.02, 0.0, 1.0))) / 2
+    for i in range(1, 13):
+        a = math.pi / 2 * i / 12
+        P.append(tuple(np.array(P[n - 1], float) + d2 * 0.24 * math.sin(a)))
+        R.append(max(0.004, 0.2 * math.cos(a) ** 0.8))
+    _tube(k, P, R, SKIN, 28, 0.65)
+    _pivot(k, "heart", (-2.05, -1.42, 1.56), lambda kk: _puff(kk, _heart(0.46), 0.42, CREST, 0.6), rot=(0, -10, -12))
 
 
 def _leg(k, s):

@@ -594,7 +594,7 @@ BEATS = [
       do=[dict(who="gk", do="hide", at=-1.0), pose("gc", HAT_LOW, 0.0, keep=True), *ramp("gc", HAT_LOW, HAT_UP, 1.42, n=17, step=1 / 24),
           pose("gk", HAT_SEAT, 0.0, keep=True), dict(who="gc", do="hide", at=HAT_T), dict(who="gk", do="show", at=HAT_T),
           *ramp("gk", HAT_SEAT, {"arms.swing": (4, 4), "arms.raise": (6, 6), "head.nod": -4}, HAT_T + 0.14, n=9, step=1 / 24)] + fcs("calm_sad", "gc") + fcs("smug", "gk"),
-      props=[P("pk_hat", 0.0, 6.0, 2.75, name="hat40", scale=2.93 / 2.6, path=hat_path(), hide=HAT_T)],
+      props=[P("pk_hat_big", 0.0, 6.0, 2.75, name="hat40", scale=2.93 / 6.0, path=hat_path(), hide=HAT_T)],
       shots=[sh(0, "gk", 0.36, "chest", 0, el=0, fov=52, move="push", amount=0.08, **W)],
       sfx=[["pk_hat", "w5-0.15", 0.6]]),
     # 28b 해적왕의 모자였다

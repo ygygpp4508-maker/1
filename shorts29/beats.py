@@ -274,7 +274,7 @@ BEATS = [
     # 27 그 순간, 괴물의 등에, 꽃이 활짝 피었다
     B(FD, {"mj": [0.0, -3.5, 180]}, look=NIGHT,
       do=[fc("mj", "awe")],
-      props=[mon("yg_mon_bloom", delay="w3"), P("yg_petal", 0.0, 0.0, 2.0, name="pt", show="w5"), MV],
+      props=[mon("yg_mon_bloom", delay="w3"), MV],
       shots=[vshot(0, "mv", size=0.58, el=9, fov=56)],
       sfx=[["yg_bloom", "w3", 0.65]]),
     # 28a 열매는, 지키는 게 아니었다

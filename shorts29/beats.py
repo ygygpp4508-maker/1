@@ -32,6 +32,7 @@ SDP = {"sd": [SX, SY, 0]}
 MNP = {"mn": [-SX, SY, 0]}
 BOTH = dict(SDP, **MNP)
 HALF = {"rarm.swing": 84, "rarm.raise": -10, "larm.swing": 10, "head.nod": 0}         # 반쪽을 내밀기
+RAISE = {"rarm.swing": 130, "rarm.raise": 14, "rarm.twist": -34, "head.nod": -8}         # 손을 머리 바깥쪽 위로
 EAT = {"rarm.swing": 103, "rarm.raise": -6, "rarm.twist": 48, "larm.swing": 30, "head.nod": 4}         # 한 입
 NEAT = {"legs.twist": -12, "arms.swing": (44, 44), "arms.raise": (6, 6)}                 # 바닥에 나란히 앉을 때 서로 안 닿게
 GIVE = {"rarm.swing": 66, "rarm.raise": -10, "larm.swing": 30, "head.nod": -6}           # 소담이가 두 손에 든 것을 내밂 (얼굴을 가리지 않게)
@@ -60,12 +61,12 @@ BEATS = [
       sfx=loopsfx("yg_broth", 4, 0.45) + [["yg_truth", 0.2, 0.35]]),
     # 2a 나는 무진
     B(BR, {"mj": [0.0, 7.0, 0]}, look=DAY, text="나는 무진.",
-      do=[fc("mj", "smile"), pose("mj", WAVE_SMALL, "w1", keep=True)],
+      do=[fc("mj", "smile"), *ramp("mj", {}, dict(RAISE, **{"rarm.twist": -42, "head.nod": 0, "head.tilt": 6}), "w0", 0.1)],
       shots=[sh(0, "mj", 0.42, "chest", 6, el=0, fov=52, move="push", amount=0.08, **W)],
       sfx=[["yg_broth", 0.0, 0.25]]),
     # 2b 신기한 맛을 찾아다니는, 맛 사냥꾼이다
     B(BR, {"mj": [0.0, 6.0, 0]}, look=DAY, text="신기한 맛을 찾아다니는, 맛 사냥꾼이다.",
-      do=[hold("mj", "yg_ladle", 0), fc("mj", "proud"), pose("mj", {"rarm.swing": 130, "rarm.raise": 14, "rarm.twist": -34, "larm.swing": -10, "larm.raise": 34, "head.nod": -8}, "w3", keep=True)],
+      do=[hold("mj", "yg_ladle", 0), fc("mj", "proud"), *ramp("mj", {}, dict(RAISE, **{"larm.swing": -10, "larm.raise": 34}), "w3", -0.25)],
       props=[P("yg_spark", 0.0, 1.0, 0.5, name="sp")],
       shots=[sh(0, "mj", 0.36, "chest", -6, el=-3, fov=54, move="push", amount=0.1, **W)],
       sfx=[["yg_whoosh", "w3-0.1", 0.35], ["yg_warm", "w3", 0.35]]),
@@ -73,12 +74,12 @@ BEATS = [
     B(HM, SDP, look=DIM,
       do=[*seat("sd"), fc("sd", "calm_sad"), look("sd", 0, 14, "w6")],
       props=[P("yg_bowl", 0.75, TBL - 0.2, 2.0, name="bw"), mk("cv", 0.0, TBL, 0.0, 8.0, 6.6)],
-      shots=[vshot(0, size=0.54, el=3, fov=54)],
+      shots=[vshot(0, size=0.54, el=0, fov=54)],
       sfx=[["yg_fire", 0.0, 0.3]]),
     # 4 소담: 오빠. 뭘 먹어도, 종이 맛이야
     B(HM, SDP, look=DIM,
-      do=[*seat("sd"), hold("sd", "yg_spoon", 0), pose("sd", SPOON, 0.0, keep=True), fc("sd", "calm_sad"), fc("sd", "teary", "w3")],
-      shots=[sh(0, "sd", 0.36, "chest", 2, el=5, fov=50, move="push", amount=0.08, **W)],
+      do=[*seat("sd"), hold("sd", "yg_spoon", 0), pose("sd", SPOON, -0.4, keep=True), fc("sd", "calm_sad"), fc("sd", "teary", "w3")],
+      shots=[sh(0, "sd", 0.36, "chest", 2, el=-1, fov=50, move="push", amount=0.08, **W)],
       sfx=[["yg_plate", 0.0, 0.3]]),
     # 5a 나는 귀한 재료를 찾아,
     B(FD, {"mj": [0.0, 1.0, 0]}, look=MORN, text="나는 귀한 재료를 찾아,",
@@ -109,14 +110,14 @@ BEATS = [
       sfx=[["yg_lava", 0.0, 0.45], ["yg_run_grass", 0.0, 0.35]]),
     # 7b 불타는 고추도 땄다
     B(PP, {"mj": [0.0, 6.0, 0]}, look=HOT, text="불타는 고추도 땄다.",
-      do=[hold("mj", "yg_chili", 0), pose("mj", {"rarm.swing": 100, "rarm.raise": 26}, 0.0, keep=True), pose("mj", {"rarm.swing": 130, "rarm.raise": 14, "rarm.twist": -34, "head.nod": -8}, "w1", keep=True), fc("mj", "pain"), fc("mj", "laugh", "w1")],
+      do=[hold("mj", "yg_chili", 0), pose("mj", {"rarm.swing": 100, "rarm.raise": 26}, -0.4, keep=True), *ramp("mj", {"rarm.swing": 100, "rarm.raise": 26}, RAISE, "w1", -0.2), fc("mj", "pain"), fc("mj", "laugh", "w1")],
       shots=[sh(0, "mj", 0.38, "chest", 6, el=-2, fov=54, move="push", amount=0.08, **W)],
       sfx=[["yg_lava", 0.0, 0.35], ["yg_pick", "w1-0.1", 0.55]]),
     # 8 소담: 미안해, 오빠. 아무 맛도 안 나
     B(HM, BOTH, look=DIM,
-      do=[*seat("sd"), *seat("mn"), hold("sd", "yg_spoon", 0), pose("sd", SPOON, 0.0, keep=True), fc("sd", "calm_sad"), fc("sd", "teary", "w3"), fc("mn", "smile"), fc("mn", "worried", "w2")],
+      do=[*seat("sd"), *seat("mn"), hold("sd", "yg_spoon", 0), pose("sd", SPOON, -0.4, keep=True), fc("sd", "calm_sad"), fc("sd", "teary", "w3"), fc("mn", "smile"), fc("mn", "worried", "w2")],
       props=[P("yg_dish2", 1.5, TBL - 0.1, 2.0, name="d2"), P("yg_dish1", -1.5, TBL, 2.0, name="d1"), mk("cv", 0.0, TBL, 0.0, 8.0, 6.6)],
-      shots=[sh(0, "sd", 0.36, "chest", 2, el=5, fov=50, move="push", amount=0.05, **W), vshot("w2", size=0.54, el=3, fov=54)],
+      shots=[sh(0, "sd", 0.36, "chest", 2, el=-1, fov=50, move="push", amount=0.05, **W), vshot("w2", size=0.54, el=0, fov=54)],
       sfx=[["yg_plate", 0.0, 0.3], ["yg_fire", 0.0, 0.25]]),
     # 9a 남은 건 하나. 잃어버린 맛이 돌아온다는,
     B(HM, {}, look=DIM, text="남은 건 하나. 잃어버린 맛이 돌아온다는,",
@@ -136,7 +137,7 @@ BEATS = [
       sfx=[["yg_growl", "w2", 0.4], ["yg_wind", 0.0, 0.4]]),
     # 11 소담: 오빠, 이거 가져가. 내가 만든 주먹밥이야
     B(HM, {"sd": [2.0, 9.0, 40], "mj": [-2.2, 8.6, 325]}, look=DIM,
-      do=[hold("sd", "yg_rice", 0), pose("sd", GIVE, 0.0, keep=True), fc("sd", "smile"), fc("mj", "awe"), fc("mj", "smile", "w3"), look("mj", 0, 12, 0.0)],
+      do=[hold("sd", "yg_rice", 0), pose("sd", GIVE, -0.4, keep=True), fc("sd", "smile"), fc("mj", "awe"), fc("mj", "smile", "w3"), look("mj", 0, 12, 0.0)],
       shots=[sh(0, "sd", 0.36, "chest", 8, el=4, fov=52, move="push", amount=0.05, **W), sh("w3", ["sd", "mj"], 0.3, "chest", 0, el=5, fov=52, move="push", amount=0.05, **W)],
       sfx=[["yg_warm", "w3", 0.35], ["yg_fire", 0.0, 0.2]]),
     # 12 까맣게 탄 주먹밥이, 딱 하나였다
@@ -146,12 +147,12 @@ BEATS = [
       sfx=[["yg_comic", "w3", 0.35]]),
     # 13a 사흘을 굶으며 걸었다
     B(FD, {"mj": [0.0, 0.0, 0]}, look=DUSK, text="사흘을 굶으며 걸었다.",
-      do=[pose("mj", WALKTIRED, 0.0, keep=True), stroll("mj", 0.0, 6.0, 0.5, 0.6), fc("mj", "dizzy")],
+      do=[pose("mj", WALKTIRED, -0.4, keep=True), stroll("mj", 0.0, 6.0, 0.5, 0.6), fc("mj", "dizzy")],
       shots=[sh(0, "mj", 0.38, "chest", 4, el=6, fov=54, follow=True, **W)],
       sfx=[["yg_step_grass", 0.0, 0.4], ["yg_wind", 0.0, 0.35]]),
     # 13b 주먹밥은, 아까워서 못 먹었다
     B(FD, {"mj": [0.0, 7.0, 0]}, look=DUSK, text="주먹밥은, 아까워서 못 먹었다.",
-      do=[hold("mj", "yg_rice", 0), pose("mj", {"rarm.swing": 76, "rarm.raise": -26, "head.nod": 16}, 0.0, keep=True), fc("mj", "excited"), fc("mj", "sulky", "w1"), look("mj", 28, -4, "w2")],
+      do=[hold("mj", "yg_rice", 0), pose("mj", {"rarm.swing": 76, "rarm.raise": -26, "head.nod": 16}, -0.4, keep=True), fc("mj", "excited"), fc("mj", "sulky", "w1"), look("mj", 28, -4, "w2")],
       shots=[sh(0, "mj", 0.42, "chest", 6, el=2, fov=52, move="push", amount=0.08, **W)],
       sfx=[["yg_wind", 0.0, 0.3]]),
     # 14a 그런데 산이, 눈을 떴다
@@ -162,7 +163,7 @@ BEATS = [
       sfx=[["yg_quake", 0.0, 0.45], ["yg_eye", "w2", 0.6], ["yg_wake", "w2", 0.55]]),
     # 14b 산이 통째로, 괴물이었다
     B(FD, {"mj": [0.0, 8.0, 0]}, look=DUSK, text="산이 통째로, 괴물이었다.",
-      do=[fc("mj", "scream"), pose("mj", SCARED, 0.0, keep=True)],
+      do=[fc("mj", "scream"), pose("mj", SCARED, -0.4, keep=True)],
       props=[mon()],
       shots=[sh(0, "mj", 0.30, "chest", 0, el=-4, fov=62, move="pull", amount=0.08, **W)],
       sfx=[["yg_sting", 0.0, 0.5]]),
@@ -174,18 +175,18 @@ BEATS = [
       sfx=[["yg_growl", 0.0, 0.65], ["yg_quake", "w1", 0.55]]),
     # 16 벨로: 비켜라, 꼬마! 열매는 우리 황금 냄비단 거다!
     B(FD, {"be": [0.0, 7.0, 0], "p0": [3.8, 4.0, 345], "p1": [-3.8, 4.0, 15]}, look=DUSK,
-      do=fcs("rage", "be") + fcs("angry", "p0", "p1") + [pose("be", POINT, 0.0, keep=True), fc("be", "smug", "w2"), pose("be", ARMS_X, "w2", keep=True)],
+      do=fcs("rage", "be") + fcs("angry", "p0", "p1") + [pose("be", POINT, -0.4, keep=True), fc("be", "smug", "w2"), pose("be", ARMS_X, "w2", keep=True)],
       shots=[sh(0, "be", 0.40, "chest", -6, el=-4, fov=54, move="push", amount=0.05, **W), sh("w2", ["be", "p0", "p1"], 0.3, "chest", 0, el=2, fov=54, move="push", amount=0.06, **W)],
       sfx=[["yg_whoosh", 0.0, 0.4], ["yg_comic", "w2", 0.3]]),
     # 17a 단장이 대포를 쐈다
     B(FD, {"be": [-3.0, 6.0, 335]}, look=DUSK, text="단장이 대포를 쐈다.",
-      do=[fc("be", "excited"), pose("be", POINT, 0.0, keep=True), pose("be", {"rarm.swing": 60, "rarm.raise": 30, "torso.pitch": -8}, "w2", keep=True)],
+      do=[fc("be", "excited"), pose("be", POINT, -0.4, keep=True), pose("be", {"rarm.swing": 60, "rarm.raise": 30, "torso.pitch": -8}, "w2", keep=True)],
       props=[P("yg_cannon", 1.8, 4.6, 0.0, name="cn"), P("yg_boom", 1.8, 7.0, 2.2, name="bm", scale=0.6, show="w2", delay="w2", hide="w2+0.7")],
       shots=[sh(0, ["be", "prop:cn"], 0.32, "chest", 0, el=6, fov=54, move="push", amount=0.05, **W)],
       sfx=[["yg_cannon", "w2", 0.65]]),
     # 17b 괴물은 콧김 한 번에, 모두 날려 버렸다
     B(FD, {"be": [0.0, -5.0, 180], "p0": [3.4, -3.6, 180], "p1": [-3.4, -3.6, 180]}, look=DUSK, text="괴물은 콧김 한 번에, 모두 날려 버렸다.",
-      do=[pose(k, STOP, 0.0, keep=True) for k in ("be", "p0", "p1")] + [pose(k, TOSS, "w4", keep=True) for k in ("be", "p0", "p1")]
+      do=[pose(k, STOP, -0.4, keep=True) for k in ("be", "p0", "p1")] + [pose(k, TOSS, "w4", keep=True) for k in ("be", "p0", "p1")]
       + [sink("be", -20.0, "w4", 0.6), sink("p0", -19.0, "w4+0.1", 0.6), sink("p1", -19.5, "w4+0.05", 0.6)] + [dict(who=k, do="hide", at="w4+0.85") for k in ("be", "p0", "p1")],
       props=[mon("yg_mon_snort", delay="w1"), P("yg_wind", 0.0, -4.0, 0.0, name="wd", show="w3", delay="w3"), MV],
       shots=[vshot(0, "mv", size=0.54, el=5, fov=56)],
@@ -203,13 +204,13 @@ BEATS = [
       sfx=[["yg_quake", 0.0, 0.5], ["yg_heart", 0.0, 0.45]]),
     # 19b 나는, 눈을 꼭 감았다
     B(FD, {"mj": [0.0, 7.0, 0]}, look=DUSK, text="나는, 눈을 꼭 감았다.",
-      do=[fc("mj", "fear"), pose("mj", SCARED, 0.0, keep=True), fc("mj", "grit", "w1")],
+      do=[fc("mj", "fear"), pose("mj", SCARED, -0.4, keep=True), fc("mj", "grit", "w1")],
       props=[mon(y=-17.0)],
       shots=[sh(0, "mj", 0.42, "chest", 0, el=0, fov=54, move="push", amount=0.08, **W)],
       sfx=[["yg_heart", 0.0, 0.55]]),
     # 20a 크르르르. 어?
     B(FD, {"mj": [0.0, 7.0, 0]}, look=DUSK, text="크르르르. 어?",
-      do=[fc("mj", "grit"), pose("mj", SCARED, 0.0, keep=True), fc("mj", "wink", "w1-0.1"), fc("mj", "suspicious", "w1+0.3"), pose("mj", {"head.tilt": 12, "arms.swing": (30, 30)}, "w1+0.3", keep=True)],
+      do=[fc("mj", "grit"), pose("mj", SCARED, -0.4, keep=True), fc("mj", "wink", "w1-0.1"), pose("mj", {"head.tilt": 10}, "w1-0.1", keep=True)],
       props=[mon(y=-17.0)],
       shots=[sh(0, "mj", 0.42, "chest", 0, el=0, fov=54, move="push", amount=0.04, **W)],
       sfx=[["yg_tummy", 0.0, 0.65], ["yg_comic", "w1", 0.3]]),
@@ -243,7 +244,7 @@ BEATS = [
       sfx=[["yg_wind", 0.0, 0.35], ["yg_truth", "w4", 0.3]]),
     # 24a 나는 하나뿐인 주먹밥을,
     B(FD, {"mj": [0.0, 7.0, 0]}, look=NIGHT, text="나는 하나뿐인 주먹밥을,",
-      do=[hold("mj", "yg_rice", 0), pose("mj", {"rarm.swing": 76, "rarm.raise": -26, "larm.swing": 60, "larm.raise": -20, "head.nod": 14}, 0.0, keep=True), fc("mj", "calm_sad"), fc("mj", "smile", "w1")],
+      do=[hold("mj", "yg_rice", 0), pose("mj", {"rarm.swing": 76, "rarm.raise": -26, "larm.swing": 60, "larm.raise": -20, "head.nod": 14}, -0.4, keep=True), fc("mj", "calm_sad"), fc("mj", "smile", "w1")],
       shots=[sh(0, "mj", 0.42, "chest", 4, el=2, fov=52, move="push", amount=0.08, **W)],
       sfx=[["yg_wind", 0.0, 0.25]]),
     # 24b 반으로 쪼갰다
@@ -253,13 +254,13 @@ BEATS = [
       sfx=[["yg_split", "w1", 0.6]]),
     # 25 무진: 좀 탔지만, 내 동생이 만든 거야. 같이 먹자
     B(FD, {"mj": [2.9, 1.0, 340]}, look=NIGHT,
-      do=[hold("mj", "yg_rice_half", 0), pose("mj", HALF, 0.0, keep=True), fc("mj", "shy"), fc("mj", "smile", "w2"), fc("mj", "laugh", "w5"), pose("mj", {"rarm.swing": 120, "rarm.raise": 16, "head.nod": -8}, "w5", keep=True)],
+      do=[hold("mj", "yg_rice_half", 0), pose("mj", HALF, -0.4, keep=True), fc("mj", "shy"), fc("mj", "smile", "w2"), fc("mj", "laugh", "w5"), pose("mj", {"rarm.swing": 120, "rarm.raise": 16, "head.nod": -8}, "w5", keep=True)],
       props=[mon("yg_mon_near"), mk("cv", 0.6, -2.0, 0.0, 12.5, 13.0)],
       shots=[vshot(0, size=0.50, el=2, fov=56), sh("w5", "mj", 0.40, "chest", 10, el=0, fov=56, move="push", amount=0.05, **W)],
       sfx=[["yg_warm", "w5", 0.4]]),
     # 26a 괴물은 백 년 만에, 밥을 먹었다
     B(FD, {"mj": [-3.6, -2.0, 8]}, look=NIGHT, text="괴물은 백 년 만에, 밥을 먹었다.",
-      do=[hold("mj", "yg_rice_half", 0), pose("mj", EAT, 0.0, keep=True), fc("mj", "relief")],
+      do=[hold("mj", "yg_rice_half", 0), pose("mj", EAT, -0.4, keep=True), fc("mj", "relief")],
       props=[mon("yg_mon_chew"), mk("cv", 0.0, -6.0, 0.0, 15.0, 17.0)],
       shots=[vshot(0, size=0.58, el=4, fov=56)],
       sfx=[["yg_bite", "w4", 0.55], ["yg_chew", "w4+0.3", 0.5]]),
@@ -276,38 +277,38 @@ BEATS = [
       sfx=[["yg_bloom", "w3", 0.65]]),
     # 28a 열매는, 지키는 게 아니었다
     B(FD, {"mj": [0.0, 7.0, 0]}, look=NIGHT, text="열매는, 지키는 게 아니었다.",
-      do=[hold("mj", "yg_fruit", 0), pose("mj", {"rarm.swing": 80, "rarm.raise": -24, "larm.swing": 66, "larm.raise": -22, "head.nod": 10}, 0.0, keep=True), fc("mj", "awe")],
+      do=[hold("mj", "yg_fruit", 0), pose("mj", {"rarm.swing": 80, "rarm.raise": -24, "larm.swing": 66, "larm.raise": -22, "head.nod": 10}, -0.4, keep=True), fc("mj", "awe")],
       props=[P("yg_petal", 0.0, 1.0, 1.0, name="pt")],
       shots=[sh(0, "mj", 0.42, "chest", 4, el=2, fov=52, move="push", amount=0.08, **W)],
       sfx=[["yg_gold", 0.0, 0.5]]),
     # 28b 괴물이 행복해야, 열리는 거였다
     B(FD, {"mj": [-3.4, -2.0, 25]}, look=NIGHT, text="괴물이 행복해야, 열리는 거였다.",
-      do=[hold("mj", "yg_fruit", 0), pose("mj", {"rarm.swing": 80, "rarm.raise": -24}, 0.0, keep=True), fc("mj", "laugh")],
-      props=[mon("yg_mon_happy"), P("yg_petal", 0.0, 0.0, 2.0, name="pt"), MV],
+      do=[hold("mj", "yg_fruit", 0), pose("mj", {"rarm.swing": 80, "rarm.raise": -24}, -0.4, keep=True), fc("mj", "laugh")],
+      props=[mon("yg_mon_happy0"), P("yg_petal", 0.0, 0.0, 2.0, name="pt"), MV],
       shots=[vshot(0, "mv", size=0.54, el=5, fov=56)],
       sfx=[["yg_warm", 0.0, 0.5]]),
     # 29 괴물은 나를 태우고, 집까지 달려 줬다
     B(FD, {"mr": [0.0, MY + 1.5, 0, -RIDE_Z[0] + 0.12]}, look=RUN,
       do=[*ride("mr", 5.0), fc("mr", "laugh"), pose("mr", {"legs.twist": -14, "larm.swing": 150, "larm.raise": 26, "rarm.swing": 40, "rarm.raise": 10}, "w1", keep=True)],
-      props=[mon("yg_mon_run"), P("yg_petal", 0.0, 0.0, 2.0, name="pt"), MV],
+      props=[mon("yg_mon_run0"), P("yg_petal", 0.0, 0.0, 2.0, name="pt"), MV],
       shots=[vshot(0, "mv", size=0.56, el=3, fov=56)],
       sfx=[["yg_mon_run", 0.0, 0.6], ["yg_wind", 0.0, 0.4]]),
     # 30 무진: 소담아! 이제 맛이 날 거야!
     B(HM, {"mn": [0.0, 9.6, 0]}, look=WARM,
-      do=[hold("mn", "yg_fruit", 0), pose("mn", {"rarm.swing": 130, "rarm.raise": 20, "head.nod": -6}, 0.0, keep=True), fc("mn", "cheer"), fc("mn", "excited", "w1")],
+      do=[hold("mn", "yg_fruit", 0), pose("mn", {"rarm.swing": 130, "rarm.raise": 20, "head.nod": -6}, -0.4, keep=True), fc("mn", "cheer"), fc("mn", "excited", "w1")],
       props=[P("yg_spark", 0.0, 5.0, 1.0, name="sp")],
       shots=[sh(0, "mn", 0.38, "chest", 6, el=0, fov=54, move="push", amount=0.1, **W)],
       sfx=[["yg_door", 0.0, 0.5], ["yg_gold", "w1", 0.4]]),
     # 31 소담이가, 열매를 한 입 베어 물었다
     B(HM, BOTH, look=WARM,
-      do=[*seat("sd"), *seat("mn"), hold("sd", "yg_fruit", 0), pose("sd", SPOON, 0.0, keep=True), *ramp("sd", SPOON, EAT, "w2"), fc("sd", "excited"), fc("sd", "relief", "w3"), fc("mn", "excited")],
+      do=[*seat("sd"), *seat("mn"), hold("sd", "yg_fruit", 0), pose("sd", SPOON, -0.4, keep=True), *ramp("sd", SPOON, EAT, "w2"), fc("sd", "excited"), fc("sd", "relief", "w3"), fc("mn", "excited")],
       props=[mk("cv", 0.0, TBL, 0.0, 8.0, 6.6)],
-      shots=[vshot(0, size=0.54, el=3, fov=54), sh("w2", "sd", 0.36, "chest", 2, el=5, fov=50, move="push", amount=0.06, **W)],
+      shots=[vshot(0, size=0.54, el=0, fov=54), sh("w2", "sd", 0.36, "chest", 2, el=-1, fov=50, move="push", amount=0.06, **W)],
       sfx=[["yg_bite", "w3+0.1", 0.6]]),
     # 32 소담: 미안해, 오빠. 아무 맛도, 안 나
     B(HM, SDP, look=DIM,
-      do=[*seat("sd"), hold("sd", "yg_fruit", 0), pose("sd", {"rarm.swing": 62, "rarm.raise": -20, "head.nod": 14}, 0.0, keep=True), fc("sd", "calm_sad"), fc("sd", "teary", "w2")],
-      shots=[sh(0, "sd", 0.37, "chest", 2, el=5, fov=50, move="push", amount=0.08, **W)],
+      do=[*seat("sd"), hold("sd", "yg_fruit", 0), pose("sd", {"rarm.swing": 62, "rarm.raise": -20, "head.nod": 14}, -0.4, keep=True), fc("sd", "calm_sad"), fc("sd", "teary", "w2")],
+      shots=[sh(0, "sd", 0.37, "chest", 2, el=-1, fov=50, move="push", amount=0.08, **W)],
       sfx=[["yg_sting", 0.0, 0.25]]),
     # 33a 다리에 힘이 풀렸다
     B(HM, {"mn": [0.0, 10.0, 0]}, look=DIM, text="다리에 힘이 풀렸다.",
@@ -321,7 +322,7 @@ BEATS = [
       sfx=[["yg_tummy_s", "w1", 0.7]]),
     # 34 소담: 오빠, 굶었어? 자, 반씩 먹자
     B(HM, {"sd": [1.9, 9.6, 40], "mn": [-2.1, 9.6, 320]}, look=WARM,
-      do=[sitf("mn"), hold("sd", "yg_fruit", 0), pose("sd", {"rarm.swing": 50, "rarm.raise": -12}, 0.0, keep=True), fc("sd", "worried"), fc("sd", "smile", "w2"), *ramp("sd", {"rarm.swing": 50, "rarm.raise": -12}, GIVE, "w2"), fc("mn", "shy"), fc("mn", "awe", "w3"), look("mn", 14, -4, 0.0)],
+      do=[sitf("mn"), hold("sd", "yg_fruit", 0), pose("sd", {"rarm.swing": 50, "rarm.raise": -12}, -0.4, keep=True), fc("sd", "worried"), fc("sd", "smile", "w2"), *ramp("sd", {"rarm.swing": 50, "rarm.raise": -12}, GIVE, "w2"), fc("mn", "shy"), fc("mn", "awe", "w3"), look("mn", 14, -4, 0.0)],
       shots=[sh(0, "sd", 0.40, "chest", 8, el=6, fov=52, move="push", amount=0.05, **W), sh("w2", ["sd", "mn"], 0.32, "chest", 0, el=6, fov=52, move="push", amount=0.05, **W)],
       sfx=[["yg_warm", "w2", 0.4]]),
     # 35a 소담이가 열매를 쪼갰다
@@ -331,12 +332,12 @@ BEATS = [
       sfx=[["yg_split", "w2", 0.6], ["yg_gold", "w2", 0.4]]),
     # 35b 우리는, 같이 먹었다
     B(HM, {"sd": [1.75, 9.4, 14], "mn": [-2.0, 9.4, 348]}, look=WARM, text="우리는, 같이 먹었다.",
-      do=[sitf("sd"), sitf("mn"), pose("sd", NEAT, -0.4, keep=True), pose("mn", NEAT, -0.4, keep=True), hold("sd", "yg_fruit_half", 0), hold("mn", "yg_fruit_half", 0), pose("sd", SPOON, 0.0, keep=True), pose("mn", SPOON, 0.0, keep=True), *ramp("sd", SPOON, EAT, "w1"), *ramp("mn", SPOON, EAT, "w1")] + fcs("smile", "sd", "mn") + [fc("sd", "relief", "w2"), fc("mn", "relief", "w2")],
+      do=[sitf("sd"), sitf("mn"), pose("sd", NEAT, -0.4, keep=True), pose("mn", NEAT, -0.4, keep=True), hold("sd", "yg_fruit_half", 0), hold("mn", "yg_fruit_half", 0), pose("sd", SPOON, -0.4, keep=True), pose("mn", SPOON, -0.4, keep=True), *ramp("sd", SPOON, EAT, "w1"), *ramp("mn", SPOON, EAT, "w1")] + fcs("smile", "sd", "mn") + [fc("sd", "relief", "w2"), fc("mn", "relief", "w2")],
       shots=[sh(0, ["sd", "mn"], 0.34, "chest", 0, el=5, fov=52, move="push", amount=0.08, **W)],
       sfx=[["yg_bite", "w2", 0.6]]),
     # 36 소담: 어? 달다. 오빠, 달아!
     B(HM, {"sd": [1.75, 9.4, 14], "mn": [-2.0, 9.4, 330]}, look=WARM,
-      do=[sitf("sd"), sitf("mn"), pose("sd", NEAT, -0.4, keep=True), pose("mn", NEAT, -0.4, keep=True), hold("sd", "yg_fruit_half", 0), pose("sd", SPOON, 0.0, keep=True), fc("sd", "shock"), fc("sd", "excited", "w1"), fc("sd", "tearsmile", "w2"), fc("mn", "shock"), fc("mn", "tearsmile", "w3")],
+      do=[sitf("sd"), sitf("mn"), pose("sd", NEAT, -0.4, keep=True), pose("mn", NEAT, -0.4, keep=True), hold("sd", "yg_fruit_half", 0), pose("sd", SPOON, -0.4, keep=True), fc("sd", "shock"), fc("sd", "excited", "w1"), fc("sd", "tearsmile", "w2"), fc("mn", "shock"), fc("mn", "tearsmile", "w3")],
       props=[P("yg_spark", 0.0, 4.0, 1.0, name="sp", show="w1")],
       shots=[sh(0, "sd", 0.42, "chest", 6, el=5, fov=50, move="push", amount=0.06, **W), sh("w2", ["sd", "mn"], 0.34, "chest", 0, el=5, fov=52, move="push", amount=0.06, **W)],
       sfx=[["yg_gold", "w1", 0.55]]),
@@ -346,9 +347,9 @@ BEATS = [
       shots=[sh(0, "mn", 0.42, "chest", -4, el=10, fov=50, move="push", amount=0.08, **W)]),
     # 37b 소담이는 빈 의자 옆에서, 혼자 밥을 먹었다
     B(HM, SDP, look=DIM, text="소담이는 빈 의자 옆에서, 혼자 밥을 먹었다.",
-      do=[*seat("sd"), hold("sd", "yg_spoon", 0), pose("sd", SPOON, 0.0, keep=True), fc("sd", "calm_sad"), look("sd", 0, 14, "w2")],
+      do=[*seat("sd"), hold("sd", "yg_spoon", 0), pose("sd", SPOON, -0.4, keep=True), fc("sd", "calm_sad"), look("sd", 0, 14, "w2")],
       props=[P("yg_bowl", 0.75, TBL - 0.2, 2.0, name="bw"), mk("cv", 0.0, TBL, 0.0, 8.0, 6.6)],
-      shots=[vshot(0, size=0.54, el=3, fov=54)],
+      shots=[vshot(0, size=0.54, el=0, fov=54)],
       sfx=[["yg_plate", "w2", 0.35]]),
     # 38 동생이 잃어버린 건, 맛이 아니라, 나였다
     B(HM, {"mn": [0.0, 9.6, 0]}, look=WARM,
@@ -357,12 +358,12 @@ BEATS = [
       sfx=[["yg_heart", 0.0, 0.3], ["yg_tear", "w5", 0.4]]),
     # 39 무진: 미안해. 이제, 매일 같이 먹자
     B(HM, {"mn": [-1.25, 9.4, 300, 0.8], "sd": [1.25, 9.4, 60]}, look=WARM,
-      do=[pose("mn", {"arms.swing": (78, 78), "arms.raise": (20, 20), "head.nod": 8}, 0.0, keep=True), pose("sd", {"arms.swing": (62, 62), "arms.raise": (22, 22), "head.nod": -6}, 0.0, keep=True), fc("mn", "tearsmile"), fc("sd", "tearsmile")],
+      do=[pose("mn", {"arms.swing": (78, 78), "arms.raise": (20, 20), "head.nod": 8}, -0.4, keep=True), pose("sd", {"arms.swing": (62, 62), "arms.raise": (22, 22), "head.nod": -6}, -0.4, keep=True), fc("mn", "tearsmile"), fc("sd", "tearsmile")],
       shots=[sh(0, ["mn", "sd"], 0.36, "chest", 0, el=4, fov=50, move="push", amount=0.1, **W)],
       sfx=[["yg_warm", "w1", 0.45]]),
     # 40a 나는 사냥을 그만두고,
     B(FD, {"mj": [0.0, 7.0, 0]}, look=MORN, text="나는 사냥을 그만두고,",
-      do=[fc("mj", "proud"), pose("mj", ARMS_X, 0.0, keep=True)],
+      do=[fc("mj", "proud"), pose("mj", ARMS_X, -0.4, keep=True)],
       shots=[sh(0, "mj", 0.38, "chest", 6, el=-2, fov=54, move="push", amount=0.08, **W)],
       sfx=[["yg_wind", 0.0, 0.3]]),
     # 40b 세상에서 제일 긴 식탁을 만들었다
@@ -372,19 +373,19 @@ BEATS = [
       sfx=[["yg_party", 0.0, 0.5]]),
     # 41 이제 밥때가 되면, 황금 냄비단도, 산도, 걸어온다
     B(FD, {"be": [0.0, -1.0, 0], "p0": [3.4, -3.0, 0], "p1": [-3.4, -3.0, 0]}, look=MORN,
-      do=[stroll("be", 0.0, 7.0, 0.55, 0.65, "carry"), stroll("p0", 3.4, 5.0, 0.55, 0.65), stroll("p1", -3.4, 5.0, 0.55, 0.65), hold("be", "yg_mush", 0), pose("be", BUCKET, 0.0, keep=True)] + fcs("laugh", "be") + fcs("smile", "p0", "p1"),
+      do=[stroll("be", 0.0, 7.0, 0.55, 0.65, "carry", at=-0.7), stroll("p0", 3.4, 5.0, 0.55, 0.65, at=-0.7), stroll("p1", -3.4, 5.0, 0.55, 0.65, at=-0.7), hold("be", "yg_mush", 0), pose("be", BUCKET, -0.4, keep=True)] + fcs("laugh", "be") + fcs("smile", "p0", "p1"),
       props=[mon("yg_mon_happy", y=-26.0, x=-3.4), MV],
       shots=[sh(0, ["be", "p0", "p1"], 0.27, "chest", 0, el=2, fov=58, follow=True, **W)],
       sfx=[["yg_step_grass", 0.0, 0.4], ["yg_quake", "w5", 0.35]]),
     # 42 세상에서 제일 맛있는 맛. 그건, 같이 먹는 맛이었다
     B(FD, {"mj": [-2.3, 12.5, 350], "sd": [2.3, 12.5, 10], "be": [5.6, 4.0, 330], "p0": [-5.6, 4.0, 30], "v0": [5.6, 0.0, 330], "v2": [-5.6, 0.0, 30]}, look=MORN,
-      do=fcs("proud", "mj") + fcs("laugh", "sd", "be", "v0") + fcs("cheer", "p0", "v2") + [hold("mj", "yg_ladle", 0), pose("mj", {"rarm.swing": 40, "rarm.raise": 20}, 0.0, keep=True)],
+      do=fcs("proud", "mj") + fcs("laugh", "sd", "be", "v0") + fcs("cheer", "p0", "v2") + [hold("mj", "yg_ladle", 0), pose("mj", {"rarm.swing": 40, "rarm.raise": 20}, -0.4, keep=True)],
       props=[P("yg_table_long", 0.0, -4.0, 0.0, name="tb"), mon("yg_mon_happy", y=-32.0), mk("cv", 0.0, 6.0, 0.0, 12.5, 12.0)],
       shots=[sh(0, ["mj", "sd"], 0.32, "chest", 0, el=6, fov=54, move="push", amount=0.05, **W), vshot("w3", size=0.58, el=12, fov=58)],
       sfx=[["yg_party", 0.0, 0.5], ["yg_warm", "w4", 0.4]]),
     # 43 소담: 오빠! 산이, 또 배고프대!
     B(FD, {"sd": [2.8, 0.5, 350]}, look=MORN,
-      do=[fc("sd", "excited"), pose("sd", {"rarm.swing": 14, "rarm.raise": 112, "head.nod": -4}, 0.0, keep=True), fc("sd", "laugh", "w2")],
+      do=[fc("sd", "excited"), pose("sd", {"rarm.swing": 14, "rarm.raise": 112, "head.nod": -4}, -0.4, keep=True), fc("sd", "laugh", "w2")],
       props=[mon("yg_mon_happy", x=-1.0), mk("cv", 0.6, 0.0, 0.0, 11.5, 13.0)],
       shots=[vshot(0, size=0.60, el=2, fov=56)],
       sfx=[["yg_tummy", "w3+0.6", 0.7], ["yg_comic", "w1", 0.3]]),

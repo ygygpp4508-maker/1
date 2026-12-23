@@ -599,6 +599,9 @@ def _build_mon(k, kind):
             _keys(J[j], attr, seq, "LINEAR", cyc=cyc, deg=rot)
 
 
+NOFRUIT = [False]
+
+
 def _garden(k, grow):
     from mathutils import Vector
     fl = _flowers()
@@ -611,6 +614,8 @@ def _garden(k, grow):
             _keys(p, "scale", [(1, (0, 0, 0))] + [(f, (_pop((f - t0) / 9),) * 3) for f in range(int(t0), int(t0) + 11)] + [(48, (1, 1, 1))], "LINEAR")
     z = _top(*FRUIT)
     q = _pivot(k, "ygsprout", (*FRUIT, z), _sprout)
+    if NOFRUIT[0]:
+        return                                                  # 열매를 딴 뒤: 새싹만 남음
     r = _pivot(k, "ygfruit", (FRUIT[0], FRUIT[1] + 0.15, z + 2.35), _fruit, scale=FS)
     if grow:
         _keys(q, "scale", [(f, (_pop((f - 24) / 12),) * 3) for f in range(1, 49)], "LINEAR")
@@ -656,5 +661,19 @@ def _maker(name):
     return b
 
 
+def _picked(name):
+    """무진이 열매를 딴 뒤의 모습 (이름 끝에 0)."""
+    def b(k):
+        NOFRUIT[0] = True
+        try:
+            _build_mon(k, KINDS[name])
+        finally:
+            NOFRUIT[0] = False
+    b.__name__ = name + "0"
+    return b
+
+
 BUILDERS = {n: _maker(n) for n in NAMES}
-SIZES = {n: dict(size=(26.0, 24.0, 22.0)) for n in NAMES}
+PICKED = ("yg_mon_happy", "yg_mon_run")
+BUILDERS.update({n + "0": _picked(n) for n in PICKED})
+SIZES = {n: dict(size=(26.0, 24.0, 22.0)) for n in BUILDERS}

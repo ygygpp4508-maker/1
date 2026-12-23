@@ -162,9 +162,9 @@ HAND_ON = {"rarm.swing": 60, "rarm.raise": -10, "head.nod": 8}
 
 
 
-def stroll(who, x, y, pace=0.6, stride=0.7, do="walk"):
+def stroll(who, x, y, pace=0.6, stride=0.7, do="walk", at=0.0):
     """장면 내내 천천히 걷기 (중간에 멈춰 서지 않게 거리를 넉넉히 둠)."""
-    return dict(who=who, do=do, to=[x, y], at=0.0, pace=pace, stride=stride, stop=False)
+    return dict(who=who, do=do, to=[x, y], at=at, pace=pace, stride=stride, stop=False)
 
 
 def run(who, x, y, at="w0", **kw):

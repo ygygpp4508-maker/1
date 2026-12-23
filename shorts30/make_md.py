@@ -4,7 +4,7 @@ import os, re
 HERE = os.path.dirname(os.path.abspath(__file__))
 D = "/mnt/project-files/30편_드래곤을_중고로_샀어요/대본.md"
 NAME = {"narr": "나래(내레이션)", "narae": "나래", "sebin": "세빈"}
-T = """narr|calm|우리 마을에선, 열네 살이 되면, 드래곤을 탄다.
+T = """narr|calm|우리 마을에서는, 열네 살이 되면, 드래곤을 탄다.
 narr|softly|그런데 새 드래곤은, 집 한 채 값이다.
 narr|calm|그래서 나는, 중고로 샀다.
 narr|mysterious|거의 새것. 불 잘 나옴. 단, 환불은 안 됨.

@@ -15,7 +15,7 @@ def L(spk, tag, tts, cap=None):
 
 
 LINES = [
-    L("narr", "calm", "우리 마을에선, 열네 살이 되면, 드래곤을 탄다."),   # 1
+    L("narr", "calm", "우리 마을에서는, 열네 살이 되면, 드래곤을 탄다."),   # 1
     L("narr", "softly", "그런데 새 드래곤은, 집 한 채 값이다."),   # 2
     L("narr", "calm", "그래서 나는, 중고로 샀다."),   # 3
     L("narr", "mysterious", "거의 새것. 불 잘 나옴. 단, 환불은 안 됨."),   # 4

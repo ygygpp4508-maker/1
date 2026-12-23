@@ -8,14 +8,14 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-SCENE = '''    B(FD, {"mj": [0.0, 1.0, 0]}, look=DUSK,
-      do=[fc("mj", "scream"), pose("mj", SCARED, 0.0, keep=True)],
-      props=[mon("ud_mon_snort", y=-16.0), mk("view", 0.0, 0.0, 0.0, 9.6, 15.0)],
-      shots=[vshot(0, "view", size=0.66, el=0, fov=52)]),
+SCENE = '''    B(YD, {"nr": [3.0, 1.6, 335]}, look=DAY, text="우리 마을에서는, 열네 살이 되면,",
+      do=[fc("nr", "scream"), pose("nr", {"arms.swing": (30, 30), "arms.raise": (62, 62)}, -0.4, keep=True)],
+      props=[P("ud_bung_butt_t", -1.4, 4.0, 0.0, name="bb", scale=1.25), mk("view", 0.2, 3.0, 0.0, 9.6, 13.0)],
+      shots=[vshot(0, "view", size=0.66, el=2, fov=52)]),
 '''
 b = open(os.path.join(HERE, "beats.py"), encoding="utf8").read()
-i = b.index("    # 1 ", b.index("BEATS = ["))
-b = b[:i] + SCENE + b[b.index("    # 2a ", i):]
+i = b.index("    # 1a ", b.index("BEATS = ["))
+b = b[:i] + SCENE + b[b.index("    # 1b ", i):]
 tmp = "/tmp/thumb_beats.py"
 open(tmp, "w", encoding="utf8").write(b)
 s = open(os.path.join(HERE, "build_clip.py"), encoding="utf8").read()

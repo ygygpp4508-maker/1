@@ -10,6 +10,7 @@ writes <engine>/bounce/clips/<clip>/{plan.json, timings.json, captions.json, sub
 - 인물: 직접 만든 ud_ 캐릭터 (머릿결 헤어 + 현실감 표정), 넘어짐/눕기 바닥 효과 없음
 - 음악: 10편부터 장면마다 곡을 바꿈 (CC0 곡 6개, 줄 번호에서 1.5초 겹치며 넘어감)
 """
+import glob
 import json
 import os
 import re
@@ -219,12 +220,12 @@ CARRY_MOP = {"rarm.swing": 150, "rarm.raise": 16, "larm.swing": 4}      # 걸레
 STAND_MOP = {"rarm.swing": 60, "rarm.raise": 6, "larm.swing": 4, "head.nod": -4}
 CAST_ARMS = {"arms.swing": (105, 105), "arms.raise": (14, 14), "head.nod": -10, "torso.pitch": -2, "lleg.swing": 14, "rleg.swing": -12}
 
-CAST_MAP = {"mj": "ud_mujin", "mn": "ud_mujin_nolid", "mr": "ud_mujin_ride", "sd": "ud_sodam", "be": "ud_bello", "p0": "ud_pot0", "p1": "ud_pot1",
-            "v0": "ud_vil0", "v1": "ud_vil1", "v2": "ud_vil2"}
-BR, PP, FD, HM = "ud_broth", "ud_pepper", "ud_field", "ud_home"
-DAY, BSUN, HOT = "ud_broth_day", "ud_broth_sun", "ud_pepper_hot"
-DUSK, NIGHT, MORN, RUN = "ud_field_dusk", "ud_field_night", "ud_field_morning", "ud_field_run"
-DIM, WARM = "ud_home_dim", "ud_home_warm"
+CAST_MAP = {"nr": "ud_narae", "sb": "ud_sebin", "o0": "ud_own0", "o1": "ud_own1", "o2": "ud_own2", "o3": "ud_own3", "o4": "ud_own4", "o5": "ud_own5",
+            "o6": "ud_vil0", "o7": "ud_vil1", "o8": "yg_vil1"}
+YD, MK, RC, SK, BN = "ud_yard", "ud_market", "ud_race", "ud_sky", "ud_barn"
+DAY, SUN, NIGHT, MDUSK = "ud_yard_day", "ud_yard_sun", "ud_yard_night", "ud_market_dusk"
+RDAY, SKY, SKYUP = "ud_race_day", "ud_sky_day", "ud_sky_up"
+BNIGHT, BWARM = "ud_barn_night", "ud_barn_warm"
 W = dict(world_az=True, drift=0.12)      # 카메라가 계속 다가가는 속도 (%/프레임)
 
 HUG = {"arms.swing": (88, 88), "arms.raise": (-16, -16), "head.nod": 6}
@@ -353,8 +354,7 @@ exec(compile(open(os.path.join(HERE, "beats.py"), encoding="utf8").read(), "beat
 
 # ------------------------------------------------------------------ 음악·목소리
 MUSIC_DIR = "/mnt/project-files/30편_드래곤을_중고로_샀어요/music/"
-MUSIC = [(0, "1_맛의땅_piano_strings.wav", 0.0, 0.0), (4, "2_맛사냥_adventure_violin.wav", 0.0, -1.0), (13, "3_산이눈을떴다_dramatic_orchestra.wav", 0.0, 0.0),
-         (19, "4_꼬르륵_pizzicato.wav", 0.0, -1.0), (29, "5_빈의자_piano_trio.wav", 10.0, 0.0), (39, "6_긴식탁_folk_violin.wav", 0.0, 0.0)]
+MUSIC = [(k, os.path.basename(sorted(glob.glob(MUSIC_DIR + "%d_*.wav" % (n + 1)) or ["none"])[0]), 0.0, 0.0) for n, k in enumerate((0, 6, 14, 22, 29, 35))]      # (시작 줄 0부터, 파일, 앞에서 건너뛸 초, dB)
 
 
 def fx_voice(x, spk):
@@ -378,6 +378,8 @@ def music_bed(subs, total, out):
     bed = np.zeros(int(total * SR) + SR * 2, np.float32)
     fade = int(1.5 * SR)
     for k, (_, f, off, db) in enumerate(MUSIC):
+        if f == "none":                                  # 아직 고르지 않은 곡
+            continue
         seg = starts[k + 1] - starts[k] + 1.5
         raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(off), "-t", str(seg), "-i", MUSIC_DIR + f, "-f", "f32le",
                               "-ac", "1", "-ar", str(SR), "-"], capture_output=True, check=True).stdout
@@ -407,8 +409,8 @@ def music_bed(subs, total, out):
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "engine_ext"))
 from make_faces_rb import talk  # noqa: E402
 
-WHO = {"mj": "mujin", "mn": "mujin", "mr": "mujin", "sd": "sodam", "be": "bello"}
-SPK = {"mujin": ("mj", "mn", "mr"), "sodam": ("sd",), "bello": ("be",)}
+WHO = {"nr": "narae", "sb": "sebin"}
+SPK = {"narae": ("nr",), "sebin": ("sb",)}
 TALK = True          # 말하는 입 움직임 끄기: False
 
 
@@ -574,7 +576,7 @@ def main():
         for b in beats:
             b["props"] = [p for p in b["props"] if p.get("color") == "none" or p.get("prop") in have]
             b["do"] = [d for d in b["do"] if d.get("do") != "hold" or d["item"] in have]
-        for k_, a_ in dict(mj="pk_maru", mn="pk_maru", sd="pk_maru", be="pk_cap", p0="pk_crew0", p1="pk_crew1", v0="pk_crew0", v1="pk_crew1", v2="pk_crew2").items():
+        for k_, a_ in dict(nr="yg_mujin", sb="yg_sodam", o0="yg_vil0", o1="yg_vil1", o2="yg_vil2", o3="yg_vil0", o4="yg_vil1", o5="yg_vil2", o6="yg_vil0", o7="yg_vil1").items():
             if not os.path.isdir(os.path.join(eng, "assets", "avatars_classic", CAST_MAP[k_])):
                 CAST_MAP[k_] = a_
     used = {k for b in beats for k in b["place"]}

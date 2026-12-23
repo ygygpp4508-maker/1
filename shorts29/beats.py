@@ -329,7 +329,7 @@ BEATS = [
       sfx=[["yg_warm", "w2", 0.4]]),
     # 35a 소담이가 열매를 쪼갰다
     B(HM, {}, look=WARM, text="소담이가 열매를 쪼갰다.",
-      props=[P("yg_fruit_split", 0.0, 6.5, 0.1, name="fs", delay="w2"), mk("cv", 0.0, 6.7, -0.6, 8.0, 7.6)],
+      props=[P("yg_fruit_split", 0.0, 10.2, 0.1, name="fs", delay="w2"), mk("cv", 0.0, 10.4, -0.6, 8.0, 7.6)],
       shots=[vshot(0, size=0.42, el=4)],
       sfx=[["yg_split", "w2", 0.6], ["yg_gold", "w2", 0.4]]),
     # 35b 우리는, 같이 먹었다

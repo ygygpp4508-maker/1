@@ -530,6 +530,8 @@ def build_beat(plan, i):
             carry0 = W.P["gaits"]["carry"]
             if d.get("pace") and gait == "carry":     # 28편: 들고 걷기는 이름을 그대로 둬야 팔이 고정됨 (이 걸음에만 빠르기 적용)
                 W.P["gaits"]["carry"] = dict(carry0, step=carry0["step"] / d["pace"], amp=carry0["amp"] * d.get("stride", 1.0))
+                if d.get("arms"):                     # 업고 걷기: 두 팔을 뒤로 돌려 받친 채 고정 (swing, raise)
+                    W.P["gaits"]["carry"].update(carry_swing=d["arms"][0], carry_raise=d["arms"][1], load_bob=2.0)
             elif d.get("pace"):                       # 26편: 같은 걸음새로 빠르기만 바꿈 (긴 장면에서 달리다 멈춰 서지 않게)
                 nm, g0 = "%s_%.2f_%.2f" % (gait, d["pace"], d.get("stride", 1.0)), W.P["gaits"][gait]
                 W.P["gaits"][nm] = dict(g0, step=g0["step"] / d["pace"], amp=g0["amp"] * d.get("stride", 1.0))

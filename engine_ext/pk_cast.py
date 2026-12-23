@@ -241,12 +241,12 @@ def drops():
 
 # ------------------------------------------------------------------ 업힌 할아버지 (모두 몸통에 붙음. 몸 뒤 = +z)
 K = 0.9                                                        # 할아버지 머리 배율
-HC = np.array([1.33, 1.99, 0.62])                             # 할아버지 머리 가운데: 마루 어깨 위 (화면 왼쪽)
+HC = np.array([0.0, 2.64, 0.6])                              # 할아버지 머리 가운데: 마루 머리 바로 뒤 위
 G_SKIN, SILVER = "#E9BE98", "#D5D9E2"
 BEIGE, BEIGE_D, APRON, BOOT = "#DCC7A0", "#C2A97C", "#FAFAF6", "#6B4630"
 
 
-def _turn(pts, yaw=-10, roll=10):
+def _turn(pts, yaw=0, roll=5):
     a, b = math.radians(yaw), math.radians(roll)
     Ry = np.array([[math.cos(a), 0, math.sin(a)], [0, 1, 0], [-math.sin(a), 0, math.cos(a)]])
     Rz = np.array([[math.cos(b), -math.sin(b), 0], [math.sin(b), math.cos(b), 0], [0, 0, 1]])
@@ -288,20 +288,53 @@ def _arc(cx, cy, w, h, n=13):
     return [(cx + w * t, cy + h * (1 - t * t)) for t in np.linspace(-1, 1, n)]
 
 
+def _block(p0, p1, w, h, r=0.09, up=(0, 1, 0), n=5):
+    """p0 에서 p1 로 뻗은 둥근 모서리 네모 기둥 (폭 w, 두께 h). 다른 인물의 팔다리와 같은 네모난 모양."""
+    p0, p1 = np.array(p0, float), np.array(p1, float)
+    d = p1 - p0
+    L = np.linalg.norm(d)
+    d = d / L
+    x = np.cross(np.array(up, float), d)
+    x /= np.linalg.norm(x)
+    M = np.stack([x, np.cross(d, x), d], 1)                    # 열: 폭, 두께, 길이 방향
+    H = np.array([w, h, L]) / 2 - r
+    q = np.linspace(0, math.pi / 2, n)
+    az = [(k * math.pi / 2 + t, sx, sy) for k, (sx, sy) in enumerate(((1, 1), (-1, 1), (-1, -1), (1, -1))) for t in q]
+    el = [(t - math.pi / 2, -1) for t in q] + [(t, 1) for t in q]
+    V, N, F, m = [], [], [], len(az)
+    for e, sz in el:
+        for t, sx, sy in az:
+            v = np.array([math.cos(e) * math.cos(t), math.cos(e) * math.sin(t), math.sin(e)])
+            V.append((p0 + p1) / 2 + M @ (np.array([sx, sy, sz]) * H + v * r))
+            N.append(M @ v)
+    for i in range(len(el) - 1):
+        for j in range(m):
+            p, k = i * m + j, i * m + (j + 1) % m
+            F += [[p, k, k + m], [p, k + m, p + m]]
+    t = (len(el) - 1) * m
+    F += [[0, j + 1, j] for j in range(1, m - 1)] + [[t, t + j, t + j + 1] for j in range(1, m - 1)]
+    return DR._finish(V, F, N)
+
+
+def _limb(p0, p1, w, h, cut):
+    """한 기둥을 cut 자리에서 나눠 (윗부분, 끝부분) 두 덩어리로. 끝부분은 살짝 커서 면이 겹치지 않음."""
+    p0, p1 = np.array(p0, float), np.array(p1, float)
+    c = p0 + (p1 - p0) * cut
+    return _block(p0, p1 - (p1 - p0) * 0.08, w, h), _block(c, p1, w + 0.05, h + 0.05)
+
+
 def gramp_back():
+    """업힌 할아버지: 등 뒤에 똑바로 업혀 얼굴은 마루 머리 위로, 두 팔은 어깨 너머 앞으로, 두 다리는 허리 양옆 앞으로."""
     face = [_on_face(_arc(s * 0.2, 0.02, 0.105, 0.075), 0.026) for s in (-1, 1)] + [_on_face(_arc(s * 0.2, 0.225, 0.08, 0.025), 0.022) for s in (-1, 1)] + \
            [_on_face(_arc(0, -0.22, 0.09, -0.045), 0.024)]
-    body = loft(smooth([(0.0, -0.62, 1.16), (0.16, -0.1, 1.2), (0.46, 0.5, 1.2), (0.82, 1.02, 1.04), (1.1, 1.4, 0.72)], 18), list(np.linspace(0.62, 0.4, 18)), 30)
-    arm = lambda pts: loft(smooth(pts, 20), list(np.linspace(0.23, 0.19, 20)), 18)
-    a1 = [(1.22, 1.28, 0.5), (1.12, 1.36, 0.1), (0.95, 1.24, -0.46), (0.64, 0.94, -0.92), (0.3, 0.66, -1.02)]
-    a2 = [(0.28, 0.98, 1.12), (-0.4, 1.2, 0.95), (-0.92, 1.32, 0.3), (-0.9, 1.26, -0.34), (-0.7, 0.98, -0.86), (-0.34, 0.6, -1.04)]
-    legs = [loft(smooth([(s * 0.4, -0.66, 1.14), (s * 0.86, -0.72, 0.9), (s * 0.98, -0.95, 0.74), (s * 0.98, -1.32, 0.84)], 16), list(np.linspace(0.3, 0.23, 16)), 20) for s in (-1, 1)]
-    boots = [DR.ball((s * 0.98, -1.52, 0.74), (0.24, 0.19, 0.33), 22, 14) for s in (-1, 1)]
-    hands = DR.join(DR.ball((0.2, 0.6, -1.04), 0.2), DR.ball((-0.24, 0.48, -1.05), 0.2))
-    strap = loft(smooth([(0.3, -0.36, 1.78), (0.5, 0.2, 1.8), (0.78, 0.74, 1.66)], 10), [0.05] * 10, 10)
-    return [("Torso", lambda: body, BEIGE, "grass"), ("Torso", lambda: DR.join(arm(a1), arm(a2)), BEIGE, "grass"), ("Torso", lambda: hands, G_SKIN, "grass"),
-            ("Torso", lambda: DR.join(*legs), "#7A6248", "grass"), ("Torso", lambda: DR.join(*boots), BOOT, "grass"),
-            ("Torso", lambda: strap, APRON, "grass"),
+    body = _block((0, 0.12, 1.24), (0, 2.1, 0.98), 1.9, 0.92, up=(0, 0, -1))
+    arms = [_limb((s * 1.32, 1.72, 1.1), (s * 1.36, 1.3, -0.86), 0.62, 0.56, 0.8) for s in (-1, 1)]
+    cuffs = [_block((s * 1.352, 1.42, -0.32), (s * 1.357, 1.386, -0.46), 0.71, 0.65, 0.05) for s in (-1, 1)]
+    legs = [_limb((s * 1.02, 0.3, 1.0), (s * 1.42, -1.05, -0.84), 0.74, 0.72, 0.76) for s in (-1, 1)]
+    return [("Torso", lambda: body, BEIGE, "grass"),
+            ("Torso", lambda: DR.join(*[a[0] for a in arms]), BEIGE, "grass"), ("Torso", lambda: DR.join(*[a[1] for a in arms]), G_SKIN, "grass"),
+            ("Torso", lambda: DR.join(*cuffs), BEIGE_D, "grass"),
+            ("Torso", lambda: DR.join(*[a[0] for a in legs]), "#7A6248", "grass"), ("Torso", lambda: DR.join(*[a[1] for a in legs]), BOOT, "grass"),
             ("Torso", lambda: _place(_headblock()), G_SKIN, "grass"), ("Torso", lambda: _place(DR.join(*face)), "#1A171A", "grass"),
             ("Torso", lambda: _place(pk_hair.hair("silver_braid", 302), True), SILVER, "hair")]
 

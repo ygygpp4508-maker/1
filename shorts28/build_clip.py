@@ -503,7 +503,7 @@ BEATS = [
       shots=[sh(0, "ma", 0.46, "chest", 6, el=0, fov=50, move="push", amount=0.08, **W)]),
     # 18b 할아버지가 먼저예요 (업고 달림)
     B(BRIDGE, {"mc": [0.0, -3.0, 0]}, look=BBK, text="할아버지가 먼저예요.",
-      do=[pose("mc", CARRY, -1.0, keep=True), run("mc", 0.0, 12.0, 0.0, pace=0.66, stride=0.56), fc("mc", "determined")],
+      do=[pose("mc", CARRY, -1.0, keep=True), dict(who="mc", do="carry", to=[0.0, 12.0], at=0.0, pace=0.62, stride=0.9, arms=(-34, 6), stop=False), fc("mc", "determined")],
       props=[P("pk_bridge_fall", 0.0, 0.0, 0.0, name="fall")],
       shots=[sh(0, "mc", 0.38, "chest", 6, el=8, fov=54, follow=True, **W)],
       sfx=[["pk_run_wood", 0.0, 0.6], ["pk_fall", 0.0, 0.5], ["pk_warm", "w1", 0.4]]),

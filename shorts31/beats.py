@@ -90,7 +90,7 @@ BEATS = [
       sfx=[["kw_wind", 0.0, 0.3], ["kw_truth", "w4-0.3", 0.45]]),
     # 7a 나래: 어서 오세요!
     B(RM, {"na": [0.0, KB, 0]}, look=RDAY, text="어서 오세요.",
-      do=[fc("na", "smile"), *ramp("na", {}, WAVE_M, "w0", 0.0)],
+      do=[fc("na", "smile"), *ramp("na", {}, {"larm.swing": 34, "larm.raise": 84, "head.tilt": -5}, "w0", 0.0)],
       shots=[sh(0, "na", 0.44, "chest", 5, el=2, fov=52, move="push", amount=0.06, **W)],
       sfx=[["kw_chime", 0.0, 0.5], ["kw_hum", 0.0, 0.2]]),
     # 7b 일주일만 일할, 알바 면접 오셨죠?
@@ -137,7 +137,7 @@ BEATS = [
       sfx=[["kw_warm", "w1", 0.35]]),
     # 13a 왕: 배고픈 백성에게, 어찌 돈을 받느냐!
     B(RM, {"kw": [0.0, KB, 0]}, look=RDAY, text="배고픈 백성에게, 어찌 돈을 받느냐.",
-      do=[fc("kw", "worried"), fc("kw", "angry", "w2"), *ramp("kw", {}, STOP, "w2", -0.1)],
+      do=[fc("kw", "worried"), fc("kw", "angry", "w2"), *ramp("kw", {}, {"larm.swing": 58, "larm.raise": 46, "torso.pitch": 4}, "w2", -0.1)],
       shots=[sh(0, "kw", 0.44, "chest", -5, el=2, fov=52, move="push", amount=0.08, **W)],
       sfx=[["kw_hum", 0.0, 0.2]]),
     # 13b 그냥 가져가라!
@@ -392,7 +392,7 @@ BEATS = [
       shots=[vshot(0, size=0.60, el=6, fov=56)],
       sfx=[["kw_door", "w1", 0.45], ["kw_wind", 0.0, 0.2]]),
     # 39a 내 나라는, 사라진 게 아니었다.
-    B(ST, {"kw": [0.0, 5.0, 0]}, look=SDAWN, text="내 나라는, 사라진 게 아니었다.",
+    B(ST, {"kw": [0.0, 2.0, 0]}, look=SDAWN, text="내 나라는, 사라진 게 아니었다.",
       do=[fc("kw", "relief"), fc("kw", "tearsmile", "w2"), pose("kw", {"arms.swing": (-6, -6), "arms.raise": (8, 8), "head.nod": -6}, 0, keep=True)],
       props=[door()],
       shots=[sh(0, "kw", 0.47, "chest", 6, el=-2, fov=54, move="push", amount=0.08, **W)],

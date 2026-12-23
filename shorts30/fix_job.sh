@@ -7,7 +7,7 @@ if [ -z "$LOCAL" ]; then rm -f /home/user/eng/.pack30; bash "$REPO/shorts30/remo
 export OUT="/mnt/project-files/30편_드래곤을_중고로_샀어요/work/fix"; mkdir -p "$OUT" /tmp/fix30
 part() {      # seg mode a b
   O=/tmp/fix30/$1_$3; mkdir -p $O; cd /home/user/eng/bounce
-  for t in 1 2 3; do
+  for t in 1 2 3 4 5 6 7 8; do
     FIXBOX=$2 SEG=$1 /tmp/bvenv/bin/python run.py clips/used_dragon/story.py --out $O --res 720x1280 --samples 8 --quality final --sheet-only --frames $3-$4 > $O.log 2>&1 || true
     k=$(echo $2 | tr ',' '\n' | wc -l); [ $(ls $O/frames/*.json 2>/dev/null | wc -l) -ge $(( ($4 - $3 + 1) * k )) ] && break
   done

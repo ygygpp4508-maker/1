@@ -248,7 +248,7 @@ BEATS = [
       shots=[vshot(0, size=0.50, el=3)],
       sfx=[["kw_clock", 0.0, 0.5]]),
     # 24b 마지막 밤, 열두 시.
-    B(RM, {"kw": [-2.2, 4.0, 350], "na": [2.2, 4.0, 10]}, look=RNT, text="마지막 밤, 열두 시.",
+    B(RM, {"kw": [-2.05, 2.4, 350], "na": [2.05, 2.4, 10]}, look=RNT, text="마지막 밤, 열두 시.",
       do=fcs("calm_sad", "kw", "na") + [pose("kw", SAD, 0, keep=True), pose("na", SAD, 0, keep=True)],
       props=[mk("cv", 0.0, 2.0, 0.0, 9.0, 9.4)],
       shots=[vshot(0, size=0.58, el=3, fov=56)],

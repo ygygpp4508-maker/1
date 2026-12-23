@@ -19,6 +19,10 @@ printf '#!/bin/sh\nexec /tmp/bvenv/bin/python /tmp/bvenv/blender_shim.py "$@"\n'
 # 엔진 = 22편 큰 묶음 + 22~26편 작은 묶음들 + 28편 묶음 (바뀐 파일만)
 BASE=$(ls "$REPO"/render_pack/22/eng.tgz.part*); PATCH="$(ls "$REPO"/render_pack/22/patch*.tgz) $(ls "$REPO"/render_pack/23/patch*.tgz) $(ls "$REPO"/render_pack/24/patch*.tgz) $(ls "$REPO"/render_pack/26/patch*.tgz) $(ls "$REPO"/render_pack/28/patch*.tgz)"
 PACK=$(cat $PATCH | md5sum | cut -c1-12)
+# KEEP=1: 다른 장면이 돌고 있는 창에서 앉은 장면 옷(patch_d)만 덧풀고, 돌고 있는 프레임은 지우지 않음
+if [ -n "$KEEP" ] && [ -f /home/user/eng/.pack28 ]; then
+  tar xzf "$REPO/render_pack/28/patch_d.tgz" -C /home/user; for i in $SEGS; do rm -rf /tmp/main28/$i; done; echo "$PACK" > /home/user/eng/.pack28
+fi
 if [ "$(cat /home/user/eng/.pack28 2>/dev/null)" != "$PACK" ]; then
   rm -rf /tmp/main28 /tmp/pv28r
   if [ ! -f /home/user/eng/.pack28 ]; then rm -rf /home/user/eng; mkdir -p /home/user; cat $BASE | tar xz -C /home/user; fi

@@ -219,7 +219,7 @@ CARRY_MOP = {"rarm.swing": 150, "rarm.raise": 16, "larm.swing": 4}      # 걸레
 STAND_MOP = {"rarm.swing": 60, "rarm.raise": 6, "larm.swing": 4, "head.nod": -4}
 CAST_ARMS = {"arms.swing": (105, 105), "arms.raise": (14, 14), "head.nod": -10, "torso.pitch": -2, "lleg.swing": 14, "rleg.swing": -12}
 
-CAST_MAP = {"ma": "pk_maru", "m2": "pk_maru", "mk": "pk_maru_king", "mc": "pk_maru_carry", "gr": "pk_gramp", "gc": "pk_gramp", "gk": "pk_gramp_hat",
+CAST_MAP = {"ma": "pk_maru", "m2": "pk_maru", "mk": "pk_maru_king", "mc": "pk_maru_carry", "gr": "pk_gramp", "gc": "pk_gramp", "gk": "pk_gramp_hat", "ms": "pk_maru_sit", "gs": "pk_gramp_sit",
             "ky": "pk_king_young", "cp": "pk_cap", "c0": "pk_crew0", "c1": "pk_crew1", "c2": "pk_crew2", "wt": "pk_wet", "fr": "pk_friend"}
 DECK, GAL, ISLE, BRIDGE, VF, VG = "pk_deck", "pk_galley", "pk_isle", "pk_bridge", "pk_vaultf", "pk_vaultg"
 LEG, SUN, MORN, STORM = "pk_deck_legend", "pk_deck_sunset", "pk_deck_morning", "pk_deck_storm"
@@ -825,6 +825,13 @@ def seat_legs(beats):
                 d["pose"] = p
 
 
+def sit_cast(b):
+    """앉은 장면의 마루·할아버지는 바지 윗단을 올린 옷으로 바꿈."""
+    if not any(a.get("do") == "sit" for a in b["do"]):
+        return b
+    return json.loads(json.dumps(b, ensure_ascii=False).replace('"ma"', '"ms"').replace('"gr"', '"gs"'))
+
+
 def beat_texts():
     """장면마다 읽는 글: text 가 있는 장면들은 한 줄을 나눠 가짐 (합치면 그 줄과 같아야 함)."""
     out, k = [], 0
@@ -907,6 +914,7 @@ def main():
     seat_legs(beats)
     map_faces(beats)
     add_talk(beats, times)
+    beats = [sit_cast(b) for b in beats]
     used = {k for b in beats for k in b["place"]}
     json.dump(dict(cast={k: v for k, v in CAST_MAP.items() if k in used}, belly=False, beats=beats), open(os.path.join(clip, "plan.json"), "w"), ensure_ascii=False, indent=1)
     story = os.path.join(clip, "story.py")

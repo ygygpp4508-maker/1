@@ -344,17 +344,24 @@ def crew(skin, hair, seed, height, vest, shirt, pants, band, band_d, light=0.6, 
 
 def gramp(**kw):
     """요리사 옷: 가슴 앞치마까지만. 바지에는 흰 천을 두지 않음 (앞치마 아랫자락, 붕대 없음)."""
-    bib = [("Torso", DR.CL.GM.apron(-0.56, 0.5, 1.6), APRON), ("Torso", [(0, -0.24, -0.71, 0.84, 0.32, 0.06)], "#E4E2D8")]
+    bib = list(kw.pop("add", ())) + [("Torso", DR.CL.GM.apron(-0.56, 0.5, 1.6), APRON), ("Torso", [(0, -0.24, -0.71, 0.84, 0.32, 0.06)], "#E4E2D8")]
     return dict(P(G_SKIN, G_HAIR, 302, height=1.0, extras=bib, light=0.2, kind="plain", main=BEIGE, trim=BEIGE_D, cuff=BEIGE_D, pants="#7A6248", shoe=BOOT, boot_y=-0.62), **kw)
+
+
+def waist(col):
+    """앉은 장면용 바지 윗단: 다리 사이로 밝은 옷자락이 보이지 않게 몸통 맨 아래를 바지 색으로 감쌈."""
+    return ("Torso", [(0, -0.86, 0, 2.03, 0.3, 1.03)], col)
 
 
 PK_CAST = {
     # 마루 15살 (주인공): 바람에 날리는 산호빛 주황 머리를 뒤로 짧게 묶음, 굵은 청록 줄무늬 옷, 걷은 소매
     "pk_maru": maru(),
+    "pk_maru_sit": maru(extras=[waist(BROWN)]),
     "pk_maru_king": maru(pkhat=("tri",)),
     "pk_maru_carry": maru(extra=gramp_back()),
     # 요리사 할아버지 / 해적왕
     "pk_gramp": gramp(),
+    "pk_gramp_sit": gramp(add=[waist("#7A6248")]),
     "pk_gramp_hat": gramp(pkhat=("tri",)),
     "pk_gramp_coat": coated(G_SKIN, G_HAIR, 302, 1.0, NAVY, NAVY_D, GOLD, BEIGE, BROWN, "#7A6248", 0.2, open_neck=True),
     "pk_gramp_king": coated(G_SKIN, G_HAIR, 302, 1.0, NAVY, NAVY_D, GOLD, BEIGE, BROWN, "#7A6248", 0.2, pkhat=("tri",), open_neck=True),

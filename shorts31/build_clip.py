@@ -222,7 +222,7 @@ CAST_ARMS = {"arms.swing": (105, 105), "arms.raise": (14, 14), "head.nod": -10, 
 CAST_MAP = {"kg": "kw_king", "kw": "kw_king_work", "kp": "kw_king_past", "kd": "kw_king_gold", "na": "kw_nare", "ko": "kw_kong", "md": "kw_maid",
             "m2": "kw_maid2", "m3": "kw_maid3", "ge": "kw_gen", "q0": "kw_poor0", "q1": "kw_poor1", "q2": "kw_poor2",
             "p0": "kw_ppl0", "p1": "kw_ppl1", "p2": "kw_ppl2", "p3": "kw_ppl3", "p4": "kw_ppl4"}
-TB, PA, SR, ST = "kw_tomb", "kw_past", "kw_store", "kw_street"
+TB, PA, RM, ST = "kw_tomb", "kw_past", "kw_store", "kw_street"
 TDK, TOP, PCOLD, PWARM = "kw_tomb_dark", "kw_tomb_open", "kw_past_cold", "kw_past_warm"
 RDAY, RNT, ROFF, RGLOW = "kw_store_day", "kw_store_night", "kw_store_off", "kw_store_glow"
 SDAY, SNT, SOFF, SDAWN = "kw_street_day", "kw_street_night", "kw_street_off", "kw_street_dawn"
@@ -354,8 +354,8 @@ exec(compile(open(os.path.join(HERE, "beats.py"), encoding="utf8").read(), "beat
 
 # ------------------------------------------------------------------ 음악·목소리
 MUSIC_DIR = "/mnt/project-files/31편_무덤에서_깨어난_왕의_첫_출근/music/"
-MUSIC = [(0, "1_무덤_mystery_plucked.wav", 0.0, 0.0), (5, "2_첫출근_string_quartet.wav", 0.0, -1.0), (14, "3_밤의가게_lullaby.wav", 0.0, -0.5),
-         (23, "4_꺼진불_melancholy_violin.wav", 0.0, 0.0), (33, "5_천년의불_piano_climax.wav", 0.0, 0.0), (35, "6_환한아침_joyful_strings.wav", 0.0, 0.0)]
+MUSIC = [(0, "1_무덤_mystery_plucked.wav", 0.0, 0.0), (5, "2_첫출근_cheery.wav", 0.0, -1.0), (14, "3_밤의가게_calm.wav", 0.0, -0.5),
+         (23, "4_꺼진불_melancholy_violin.wav", 15.0, 0.0), (33, "5_천년의불_piano_climax.wav", 45.0, 0.0), (35, "6_환한아침_joyful_piano.wav", 0.0, 0.0)]
 
 
 def fx_voice(x, spk):

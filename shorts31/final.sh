@@ -5,7 +5,7 @@
 set -e
 E=/home/user/eng/bounce; C=$E/clips/king_shift
 RES=${RES:-"/mnt/project-files/31편_무덤에서_깨어난_왕의_첫_출근/render"}
-for i in ${SEGLIST:-$(seq 0 60)}; do
+for i in ${SEGLIST:-$(seq 0 73)}; do
   d=$C/segs/$i; rm -rf $d; mkdir -p $d/frames
   m="$RES/seg_$(printf %02d $i).mp4"
   if [ -f /tmp/main31/$i/frames/0001.png ] && [ ! -f "$m" ] && grep -q DONE$i /tmp/main31/$i.log; then

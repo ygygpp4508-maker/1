@@ -498,7 +498,7 @@ def build_beat(plan, i):
             continue
         a = actors[d["who"]]
         busy.add(d["who"])
-        if verb in ("sit", "lie", "pose", "hold", "face", "look") and isinstance(d.get("at"), (int, float)) and d["at"] < 0:   # 23편: 자세·소품·표정도 장면 시작 전부터
+        if verb in ("sit", "lie", "pose", "hold", "face", "look", "walk", "carry") and isinstance(d.get("at"), (int, float)) and d["at"] < 0:   # 23편: 자세·소품·표정도 장면 시작 전부터
             t = b["_t0"] - T0 + d["at"]                  # 20편 engine_ext: already seated / lying when the beat opens
         if verb == "tall":                               # hb8_verbs: grow / shrink the whole body
             if not getattr(a, "tall_keys", None):
@@ -870,7 +870,7 @@ def build_beat(plan, i):
                 if pr.get("hide") is not None:
                     lp["vis"].append([at(pr["hide"]), False])
             if pr.get("delay") is not None:          # 19편: keyframed prop starts at this time
-                lp["delay"] = at(pr["delay"])
+                lp["delay"] = pr["delay"] if isinstance(pr["delay"], (int, float)) and pr["delay"] < 0 else at(pr["delay"])   # 음수: 이미 움직인 상태로 시작
             S.props.append(lp)
             continue
         # simple boxes: {"pos": [x, y, z_bottom], "size": [...], "color"}

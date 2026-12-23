@@ -6,6 +6,7 @@
 set -e
 REPO=$(cd "$(dirname "$0")/.." && pwd)
 SEGS="$1"; MODE=${2:-both}
+B=${BASEDIR:-/home/user}; export B                       # 빌린 창에서는 BASEDIR=/home/user/ep31 처럼 다른 폴더에 엔진을 풂
 P15="/mnt/project-files/31편_무덤에서_깨어난_왕의_첫_출근"
 OUTD="$P15/render"; PVD="$P15/work/pv"
 (apt-get update >/dev/null 2>&1; apt-get install -y libegl1 libegl-mesa0 libgl1-mesa-dri libgbm1 libvulkan1 mesa-vulkan-drivers ffmpeg >/dev/null 2>&1) || true
@@ -18,17 +19,17 @@ cp "$REPO/engine_ext/env/blender_shim.py" /tmp/bvenv/
 printf '#!/bin/sh\nexec /tmp/bvenv/bin/python /tmp/bvenv/blender_shim.py "$@"\n' > /usr/local/bin/blender; chmod +x /usr/local/bin/blender
 # 엔진 = 22편 큰 묶음 + 22~29편 작은 묶음들 + 31편 묶음 (바뀐 파일만)
 BASE=$(ls "$REPO"/render_pack/22/eng.tgz.part*); PATCH="$(ls "$REPO"/render_pack/22/patch*.tgz) $(ls "$REPO"/render_pack/23/patch*.tgz) $(ls "$REPO"/render_pack/24/patch*.tgz) $(ls "$REPO"/render_pack/26/patch*.tgz) $(ls "$REPO"/render_pack/28/patch*.tgz) $(ls "$REPO"/render_pack/29/patch*.tgz) $(ls "$REPO"/render_pack/31/patch*.tgz 2>/dev/null || true)"
-PACK=$(cat $PATCH | md5sum | cut -c1-12)
-if [ "$(cat /home/user/eng/.pack31 2>/dev/null)" != "$PACK" ]; then
+mkdir -p $B; PACK=$(cat $PATCH | md5sum | cut -c1-12)
+if [ "$(cat $B/eng/.pack31 2>/dev/null)" != "$PACK" ]; then
   rm -rf /tmp/main31 /tmp/pv31r
-  if [ ! -f /home/user/eng/.pack31 ]; then rm -rf /home/user/eng; mkdir -p /home/user; cat $BASE | tar xz -C /home/user; fi
-  for p in $PATCH; do tar xzf "$p" -C /home/user; done
-  echo "$PACK" > /home/user/eng/.pack31
+  if [ ! -f $B/eng/.pack31 ]; then rm -rf $B/eng; mkdir -p $B; cat $BASE | tar xz -C $B; fi
+  for p in $PATCH; do tar xzf "$p" -C $B; done
+  echo "$PACK" > $B/eng/.pack31
 fi
 mkdir -p /tmp/main31 /tmp/pv31r "$OUTD" "$PVD"
 N=$(nproc); J=$(( N / 2 )); [ $J -lt 1 ] && J=1
 pv_one() {
-  i=$1; cd /home/user/eng/bounce; O=/tmp/pv31r/$i; mkdir -p $O
+  i=$1; cd $B/eng/bounce; O=/tmp/pv31r/$i; mkdir -p $O
   SEG=$i /tmp/bvenv/bin/python run.py clips/king_shift/story.py --out $O --curves > $O.log 2>&1
   n=$(/tmp/bvenv/bin/python -c "import json;print(len(json.load(open('$O/bake.json'))['frames']))")
   a=$(( n/5 > 0 ? n/5 : 1 )); st=$(( n*2/5 > 0 ? n*2/5 : 1 ))
@@ -37,7 +38,7 @@ pv_one() {
   echo "pv $i n=$n frames $(ls $O/frames | wc -l)"
 }
 main_one() {
-  i=$1; cd /home/user/eng/bounce
+  i=$1; cd $B/eng/bounce
   RESUME=1 CHUNK=12 SEG=$i /tmp/bvenv/bin/python run.py clips/king_shift/story.py --out /tmp/main31/$i \
      --res 720x1280 --samples ${SAMPLES:-8} --quality final --sheet-only > /tmp/main31/$i.log 2>&1
   ffmpeg -v error -y -framerate 24 -i /tmp/main31/$i/frames/%04d.png -c:v libx264 -crf 10 -preset slow -pix_fmt yuv444p \

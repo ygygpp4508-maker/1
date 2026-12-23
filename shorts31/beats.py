@@ -314,13 +314,13 @@ BEATS = [
       sfx=[["kw_warm", 0.0, 0.45], ["kw_fire", 0.0, 0.3]]),
     # 30 그리고 눈을 감기 전, 부엌지기 소녀에게, 마지막 명을 내렸다.
     B(PA, {"kp": [-1.7, 6.0, 335], "md": [2.0, 5.6, 35]}, look=PWARM,
-      do=[sitf("kp"), pose("kp", WEAK, -0.4, keep=True), fc("kp", "calm_sad"), look("kp", 14, -8, 0.0), hold("md", "kw_lamp", 0), pose("md", LAMPH, 0, keep=True), fc("md", "worried"), fc("md", "teary", "w5"), look("md", 0, 10, 0.0)],
-      shots=[sh(0, ["kp", "md"], 0.36, "chest", 0, el=14, fov=52, move="push", amount=0.1, **W)],
+      do=[pose("kp", WEAK, -0.4, keep=True), fc("kp", "calm_sad"), look("kp", 14, -8, 0.0), hold("md", "kw_lamp", 0), pose("md", LAMPH, 0, keep=True), fc("md", "worried"), fc("md", "teary", "w5"), look("md", 0, 10, 0.0)],
+      shots=[sh(0, ["kp", "md"], 0.38, "chest", 0, el=5, fov=52, move="push", amount=0.1, **W)],
       sfx=[["kw_fire", 0.0, 0.35], ["kw_heart", 0.0, 0.3]]),
     # 31a 왕: 이 불을, 끄지 마라.
     B(PA, {"kp": [0.0, 7.0, 0]}, look=PWARM, text="이 불을, 끄지 마라.",
-      do=[sitf("kp"), pose("kp", WEAK, -0.4, keep=True), fc("kp", "calm_sad"), fc("kp", "smile", "w2")],
-      shots=[sh(0, "kp", 0.49, "chest", 5, el=15, fov=50, move="push", amount=0.06, **W)],
+      do=[pose("kp", WEAK, -0.4, keep=True), fc("kp", "calm_sad"), fc("kp", "smile", "w2")],
+      shots=[sh(0, "kp", 0.49, "chest", 5, el=4, fov=50, move="push", amount=0.06, **W)],
       sfx=[["kw_fire", 0.0, 0.3]]),
     # 31b 배고픈 이가, 언제든 찾아올 수 있게.
     B(PA, {"md": [0.0, 7.0, 0]}, look=PWARM, text="배고픈 이가, 언제든 찾아올 수 있게.", mute=True,

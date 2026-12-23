@@ -58,6 +58,7 @@ BLAST = [(0.0, 0.0, -1.6, 0.8), (0.5, 0.0, -0.6, 2.0), (4.2, 0.0, 1.6, 4.0)]
 UPG = [(0.0, 0.0, 1.0, 1.0), (0.7, 0.2, -5.0, 6.0), (2.6, 1.0, -28.0, 26.0)]      # 26a 세 마리가 날아오르는 길
 UPB = [(0.0, 6.8, 0.0, 1.0), (0.8, 7.0, -6.0, 5.0), (2.6, 7.6, -30.0, 21.0)]
 UPR = [(0.0, -6.8, 0.0, 1.0), (0.75, -7.0, -6.0, 5.5), (2.6, -7.6, -30.0, 24.0)]
+PASS = [(0.0, 1.0, -34.0, 9.0), (1.3, 2.0, -22.0, 10.0), (3.0, 3.9, -4.0, 11.0)]      # 33 세빈 뒤에서 따라오는 길
 GOAL = [(0.0, 0.0, -20.0, 0.6), (1.1, 0.0, -4.0, 0.4), (2.6, 0.0, 9.0, 0.6)]
 
 RAISE = {"rarm.swing": 130, "rarm.raise": 14, "rarm.twist": -34, "head.nod": -8}
@@ -191,8 +192,8 @@ BEATS = [
       shots=[vshot(0, size=0.42, el=5)],
       sfx=[["ud_ring", 0.0, 0.65]]),
     # 16b 그런데 벨 소리가, 상자 안에서 났다
-    B(BN, {"nr": [3.6, 4.6, 62]}, look=BNIGHT, text="그런데 벨 소리가, 상자 안에서 났다.",
-      do=[hold("nr", "ud_handset", 0), pose("nr", CALL, -0.4, keep=True), fc("nr", "shock"), look("nr", 10, 0, 0.0)],
+    B(BN, {"nr": [3.4, 4.8, 26]}, look=BNIGHT, text="그런데 벨 소리가, 상자 안에서 났다.",
+      do=[hold("nr", "ud_handset", 0), pose("nr", CALL, -0.4, keep=True), fc("nr", "shock"), look("nr", 16, 4, 0.0)],
       props=[P("ud_box", 0.0, 0.0, 0.0, name="bx", path=[[k * 0.09, 0.07 * (1 if k % 2 else -1) * (1 if k % 16 < 9 else 0), 0.0, 0.8 * (1 if k % 2 else -1) * (1 if k % 16 < 9 else 0), 0.0] for k in range(48)]), mk("cv", 0.9, 2.0, 0.0, 11.8, 8.2)],
       shots=[vshot(0, size=0.45, el=3, fov=62)],
       sfx=[["ud_ring_box", 0.0, 0.7], ["ud_truth", "w3", 0.35]]),
@@ -322,9 +323,9 @@ BEATS = [
       shots=[vshot(0, size=0.55, el=6, fov=58)],
       sfx=[["ud_rocket", 0.0, 0.5], ["ud_pass", 0.2, 0.6], ["ud_pass", "w2", 0.6]]),
     # 33 세빈: 말도 안 돼! 저게 불량품이라고?
-    B(SK, {"sb": on("gold", 0.0, 0.0, 5.0)}, look=SKY,
-      do=[sitf("sb"), pose("sb", RIDEP, -0.4, keep=True), fc("sb", "shock"), fc("sb", "scream", "w3")],
-      props=[P("ud_gold_fly", 0.0, 0.0, 5.0, name="gd"), P("ud_bung_fly", 7.0, -30.0, 8.0, name="bb", path=[[0.0, 1.0, -34.0, 0, 9.0], ["w3", 2.0, -22.0, 0, 10.0], ["w4+0.9", 3.9, -5.0, 0, 11.0]]), mk("cv", 1.0, 0.0, 6.6, 10.6, 10.6)],
+    B(SK, {"sb": on("gold", 0.0, 0.0, 5.0), "nr": on("fly", 1.0, -34.0, 9.0)}, look=SKY,
+      do=[sitf("nr"), pose("nr", RIDEP, -0.4, keep=True), fc("nr", "excited"), glide("nr", PASS), sitf("sb"), pose("sb", RIDEP, -0.4, keep=True), fc("sb", "shock"), fc("sb", "scream", "w3")],
+      props=[P("ud_gold_fly", 0.0, 0.0, 5.0, name="gd"), P("ud_bung_fly", 1.0, -34.0, 9.0, name="bb", path=ppath(PASS)), mk("cv", 1.0, 0.0, 7.4, 10.6, 10.6)],
       shots=[sh(0, "prop:cv", 0.54, "chest", -12, el=6, fov=56, move="push", amount=0.04, world_az=True, drift=0.06)],
       sfx=[["ud_wind", 0.0, 0.4], ["ud_pass", "w3", 0.55]]),
     # 34a 광고는, 전부 사실이었다

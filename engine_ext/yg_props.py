@@ -615,6 +615,9 @@ def yg_mush_cut(k):
         wob = 1.6 * math.sin(math.pi * max(0.0, (f - 12) / 2.0)) if f > 12 else 0.0
         R_.append((f, (0, -(24 * e - wob), 0)))
         L.append((f, (-rc - 0.25 * e, 0, CUT_Z + (0.12 * math.sin(math.pi * min(1.0, t))))))
+    for f in range(15, 61):                                                                   # 딱 멈추지 않게: 살짝 출렁이며 아주 천천히 더 기욺
+        u = f - 14
+        R_.append((f, (0, -(24 + 3.0 * (1 - math.exp(-u / 22.0)) - 1.1 * math.exp(-u / 7.0) * math.sin(u * 0.75)), 0)))
     _keys(p, "rotation_euler", R_, "LINEAR", deg=True)
     _keys(p, "location", L, "LINEAR")
 

@@ -38,8 +38,8 @@ BEATS = [
       shots=[vshot(0, size=0.58, el=8, fov=54)],
       sfx=[["kw_tomb_air", 0.0, 0.5], ["kw_drip", 0.4, 0.4], ["kw_stone", "w3", 0.6]]),
     # 1b 무덤 속이었다.
-    B(TB, {"kg": [0.0, 0.8, 0, 4.7]}, look=TDK, text="무덤 속이었다.",
-      do=[sink("kg", 0.0, 0.05, 0.8), fc("kg", "awe"), look("kg", 24, 0, "w1"), pose("kg", {"arms.swing": (8, 8), "arms.raise": (6, 6)}, -0.4, keep=True)],
+    B(TB, {"kg": [0.0, 0.8, 0, 1.0]}, look=TDK, text="무덤 속이었다.",
+      do=[sink("kg", 0.0, 0.05, 0.5), fc("kg", "awe"), look("kg", 24, 0, "w1"), pose("kg", {"arms.swing": (62, 62), "arms.raise": (4, 4)}, -0.6, keep=True), *ramp("kg", {"arms.swing": (62, 62), "arms.raise": (4, 4)}, {"arms.swing": (8, 8), "arms.raise": (6, 6)}, 0.35, 0.0)],
       props=[P("kw_coffin_open", 0.0, 0.0, 0.0, name="cf", delay=-3.0), mk("cv", 0.0, 1.0, 0.0, 7.0, 7.6)],
       shots=[vshot(0, size=0.56, el=6, fov=54)],
       sfx=[["kw_whoosh", 0.0, 0.35], ["kw_tomb_air", 0.0, 0.4]]),

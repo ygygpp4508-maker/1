@@ -219,7 +219,7 @@ CARRY_MOP = {"rarm.swing": 150, "rarm.raise": 16, "larm.swing": 4}      # 걸레
 STAND_MOP = {"rarm.swing": 60, "rarm.raise": 6, "larm.swing": 4, "head.nod": -4}
 CAST_ARMS = {"arms.swing": (105, 105), "arms.raise": (14, 14), "head.nod": -10, "torso.pitch": -2, "lleg.swing": 14, "rleg.swing": -12}
 
-CAST_MAP = {"ma": "pk_maru", "m2": "pk_maru", "mk": "pk_maru_king", "mc": "pk_maru_carry", "gr": "pk_gramp", "gc": "pk_gramp_coat", "gk": "pk_gramp_king",
+CAST_MAP = {"ma": "pk_maru", "m2": "pk_maru", "mk": "pk_maru_king", "mc": "pk_maru_carry", "gr": "pk_gramp", "gc": "pk_gramp", "gk": "pk_gramp_hat",
             "ky": "pk_king_young", "cp": "pk_cap", "c0": "pk_crew0", "c1": "pk_crew1", "c2": "pk_crew2", "wt": "pk_wet", "fr": "pk_friend"}
 DECK, GAL, ISLE, BRIDGE, VF, VG = "pk_deck", "pk_galley", "pk_isle", "pk_bridge", "pk_vaultf", "pk_vaultg"
 LEG, SUN, MORN, STORM = "pk_deck_legend", "pk_deck_sunset", "pk_deck_morning", "pk_deck_storm"

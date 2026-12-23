@@ -297,11 +297,10 @@ def gramp_back():
     a2 = [(0.28, 0.98, 1.12), (-0.4, 1.2, 0.95), (-0.92, 1.32, 0.3), (-0.9, 1.26, -0.34), (-0.7, 0.98, -0.86), (-0.34, 0.6, -1.04)]
     legs = [loft(smooth([(s * 0.4, -0.66, 1.14), (s * 0.86, -0.72, 0.9), (s * 0.98, -0.95, 0.74), (s * 0.98, -1.32, 0.84)], 16), list(np.linspace(0.3, 0.23, 16)), 20) for s in (-1, 1)]
     boots = [DR.ball((s * 0.98, -1.52, 0.74), (0.24, 0.19, 0.33), 22, 14) for s in (-1, 1)]
-    wrap = DR.ring_tube(lambda a: np.array([0.98 + 0.3 * math.sin(a), -1.17 + 0.03 * math.cos(a), 0.8 - 0.3 * math.cos(a)]), lambda a, b: (0.11, 0.1), 40, 12)
     hands = DR.join(DR.ball((0.2, 0.6, -1.04), 0.2), DR.ball((-0.24, 0.48, -1.05), 0.2))
     strap = loft(smooth([(0.3, -0.36, 1.78), (0.5, 0.2, 1.8), (0.78, 0.74, 1.66)], 10), [0.05] * 10, 10)
     return [("Torso", lambda: body, BEIGE, "grass"), ("Torso", lambda: DR.join(arm(a1), arm(a2)), BEIGE, "grass"), ("Torso", lambda: hands, G_SKIN, "grass"),
-            ("Torso", lambda: DR.join(*legs), "#7A6248", "grass"), ("Torso", lambda: DR.join(*boots), BOOT, "grass"), ("Torso", lambda: wrap, APRON, "grass"),
+            ("Torso", lambda: DR.join(*legs), "#7A6248", "grass"), ("Torso", lambda: DR.join(*boots), BOOT, "grass"),
             ("Torso", lambda: strap, APRON, "grass"),
             ("Torso", lambda: _place(_headblock()), G_SKIN, "grass"), ("Torso", lambda: _place(DR.join(*face)), "#1A171A", "grass"),
             ("Torso", lambda: _place(pk_hair.hair("silver_braid", 302), True), SILVER, "hair")]
@@ -321,7 +320,7 @@ def hair_tie():
 
 
 def maru(extra=(), hair=M_HAIR, **kw):
-    ex = DR.cuffs(ARMS, 0.02, 0.24, CREAM_D, 1.18) + towel(CLOTH, CLOTH_D) + list(kw.pop("extras", ()))
+    ex = DR.cuffs(ARMS, 0.02, 0.24, CREAM_D, 1.18) + list(kw.pop("extras", ()))
     s = Q(M_SKIN, hair, 301, 0.88, ex, [("Torso", lambda: DR.ring_tube(DR._neck_path(0.64, 0.53, 0.96, 1.05), lambda a, b: (0.12, 0.11)), TEAL, "plain"), ("Head", hair_tie, TEAL, "grass")] + list(extra),
           ((-0.62, BROWN), (-0.72, shade_hex(BROWN)), (-0.9, "#4A3226"), (-2, "#2E2019")), 0.3, kind="stripe", main=CREAM, stripe=TEAL, belt=BROWN, sleeve=0.02)
     return dict(s, **kw)
@@ -343,14 +342,20 @@ def crew(skin, hair, seed, height, vest, shirt, pants, band, band_d, light=0.6, 
     return dict(s, pkhat=("band", band, band_d))
 
 
+def gramp(**kw):
+    """요리사 옷: 가슴 앞치마까지만. 바지에는 흰 천을 두지 않음 (앞치마 아랫자락, 붕대 없음)."""
+    bib = [("Torso", DR.CL.GM.apron(-0.56, 0.5, 1.6), APRON), ("Torso", [(0, -0.24, -0.71, 0.84, 0.32, 0.06)], "#E4E2D8")]
+    return dict(P(G_SKIN, G_HAIR, 302, height=1.0, extras=bib, light=0.2, kind="plain", main=BEIGE, trim=BEIGE_D, cuff=BEIGE_D, pants="#7A6248", shoe=BOOT, boot_y=-0.62), **kw)
+
+
 PK_CAST = {
-    # 마루 15살 (주인공): 바람에 날리는 산호빛 주황 머리를 뒤로 짧게 묶음, 굵은 청록 줄무늬 옷, 걷은 소매, 허리에 흰 행주
+    # 마루 15살 (주인공): 바람에 날리는 산호빛 주황 머리를 뒤로 짧게 묶음, 굵은 청록 줄무늬 옷, 걷은 소매
     "pk_maru": maru(),
     "pk_maru_king": maru(pkhat=("tri",)),
     "pk_maru_carry": maru(extra=gramp_back()),
     # 요리사 할아버지 / 해적왕
-    "pk_gramp": P(G_SKIN, G_HAIR, 302, height=1.0, extras=DR.CL.apron(APRON, "#E4E2D8") + knee(CLOTH, CLOTH_D), light=0.2, kind="plain", main=BEIGE, trim=BEIGE_D, cuff=BEIGE_D,
-                  pants="#7A6248", shoe=BOOT, boot_y=-0.62),
+    "pk_gramp": gramp(),
+    "pk_gramp_hat": gramp(pkhat=("tri",)),
     "pk_gramp_coat": coated(G_SKIN, G_HAIR, 302, 1.0, NAVY, NAVY_D, GOLD, BEIGE, BROWN, "#7A6248", 0.2, open_neck=True),
     "pk_gramp_king": coated(G_SKIN, G_HAIR, 302, 1.0, NAVY, NAVY_D, GOLD, BEIGE, BROWN, "#7A6248", 0.2, pkhat=("tri",), open_neck=True),
     "pk_king_young": coated("#EFC39C", Y_HAIR, 302, 1.04, NAVY, NAVY_D, GOLD, "#F4EBD6", BROWN, "#4B4A55", 0.6, pkhat=("tri",), open_neck=True),

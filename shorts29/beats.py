@@ -49,7 +49,7 @@ def ride(who, secs):
 
 
 SPOON = {"rarm.swing": 70, "rarm.raise": -16, "head.nod": 12}
-BELLY = {"arms.swing": (48, 48), "arms.raise": (-30, -30), "head.nod": 6}   # 두 손으로 배를 감쌈
+BELLY = {"arms.swing": (72, 72), "arms.raise": (-20, -20), "head.nod": 6}   # 두 손으로 배를 감쌈
 WALKTIRED = {"torso.pitch": 14, "head.nod": 14}
 TOSS = {"arms.swing": (150, 150), "arms.raise": (24, 24), "lleg.swing": 34, "rleg.swing": -24, "torso.pitch": -18}
 MV = mk("mv", 0.0, -12.0, 0.0, 22.0, 24.0)
@@ -68,7 +68,7 @@ BEATS = [
       sfx=[["yg_broth", 0.0, 0.25]]),
     # 2b 신기한 맛을 찾아다니는, 맛 사냥꾼이다
     B(BR, {"mj": [0.0, 6.0, 0]}, look=DAY, text="신기한 맛을 찾아다니는, 맛 사냥꾼이다.",
-      do=[hold("mj", "yg_ladle", 0), fc("mj", "proud"), *ramp("mj", {}, dict(RAISE, **{"larm.swing": -10, "larm.raise": 34}), "w3", -0.25)],
+      do=[hold("mj", "yg_ladle", 0), fc("mj", "proud"), *ramp("mj", {"rarm.swing": 88, "rarm.raise": -4}, dict(RAISE, **{"larm.swing": -10, "larm.raise": 34}), "w3", -0.25)],
       props=[P("yg_spark", 0.0, 1.0, 0.5, name="sp")],
       shots=[sh(0, "mj", 0.36, "chest", -6, el=-3, fov=54, move="push", amount=0.1, **W)],
       sfx=[["yg_whoosh", "w3-0.1", 0.35], ["yg_warm", "w3", 0.35]]),
@@ -112,7 +112,7 @@ BEATS = [
       sfx=[["yg_lava", 0.0, 0.45], ["yg_run_grass", 0.0, 0.35]]),
     # 7b 불타는 고추도 땄다
     B(PP, {"mj": [0.0, 6.0, 0]}, look=HOT, text="불타는 고추도 땄다.",
-      do=[hold("mj", "yg_chili", 0), pose("mj", {"rarm.swing": 100, "rarm.raise": 26}, -0.4, keep=True), *ramp("mj", {"rarm.swing": 100, "rarm.raise": 26}, RAISE, "w1", -0.2), fc("mj", "pain"), fc("mj", "laugh", "w1")],
+      do=[hold("mj", "yg_chili", 0), pose("mj", {"rarm.swing": 100, "rarm.raise": 26}, -0.4, keep=True), *ramp("mj", {"rarm.swing": 100, "rarm.raise": 26}, {"rarm.swing": 112, "rarm.raise": 30, "larm.swing": 20, "larm.raise": 24, "head.nod": -8}, "w1", -0.2), fc("mj", "pain"), fc("mj", "laugh", "w1")],
       shots=[sh(0, "mj", 0.38, "chest", 6, el=-2, fov=54, move="push", amount=0.08, **W)],
       sfx=[["yg_lava", 0.0, 0.35], ["yg_pick", "w1-0.1", 0.55]]),
     # 8 소담: 미안해, 오빠. 아무 맛도 안 나

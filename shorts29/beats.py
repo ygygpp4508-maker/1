@@ -90,7 +90,7 @@ BEATS = [
       sfx=[["yg_step_grass", 0.0, 0.45], ["yg_wind", 0.0, 0.3]]),
     # 5b 더 멀리, 더 오래 떠났다
     B(FD, {"mj": [0.0, 9.0, 180]}, look=DUSK, text="더 멀리, 더 오래 떠났다.",
-      do=[stroll("mj", 0.0, -4.0, 0.75, 0.8), fc("mj", "neutral")],
+      do=[stroll("mj", 0.0, -6.0, 0.75, 0.8), fc("mj", "neutral")],
       props=[mk("cv", 0.0, 2.0, 0.0, 10.0, 11.0)],
       shots=[vshot(0, size=0.52, el=8, fov=56)],
       sfx=[["yg_step_grass", 0.0, 0.4], ["yg_wind", 0.0, 0.35]]),
@@ -286,7 +286,7 @@ BEATS = [
     # 28b 괴물이 행복해야, 열리는 거였다
     B(FD, {"mj": [-3.4, -2.0, 25]}, look=NIGHT, text="괴물이 행복해야, 열리는 거였다.",
       do=[hold("mj", "yg_fruit", 0), pose("mj", {"rarm.swing": 80, "rarm.raise": -24}, -0.4, keep=True), fc("mj", "laugh")],
-      props=[mon("yg_mon_happy0"), P("yg_petal", 0.0, 0.0, 2.0, name="pt"), MV],
+      props=[mon("yg_mon_happy0"), P("yg_petal", 0.0, -6.0, 2.0, name="pt"), MV],
       shots=[vshot(0, "mv", size=0.54, el=5, fov=56)],
       sfx=[["yg_warm", 0.0, 0.5]]),
     # 29 괴물은 나를 태우고, 집까지 달려 줬다
@@ -298,14 +298,14 @@ BEATS = [
     # 30 무진: 소담아! 이제 맛이 날 거야!
     B(HM, {"mn": [0.0, 9.6, 0]}, look=WARM,
       do=[hold("mn", "yg_fruit", 0), pose("mn", {"rarm.swing": 130, "rarm.raise": 20, "head.nod": -6}, -0.4, keep=True), fc("mn", "cheer"), fc("mn", "excited", "w1")],
-      props=[P("yg_spark", 0.0, 5.0, 1.0, name="sp")],
+      props=[P("yg_spark", 0.0, 7.8, 0.0, name="sp", scale=0.72)],
       shots=[sh(0, "mn", 0.38, "chest", 6, el=0, fov=54, move="push", amount=0.1, **W)],
       sfx=[["yg_door", 0.0, 0.5], ["yg_gold", "w1", 0.4]]),
     # 31 소담이가, 열매를 한 입 베어 물었다
     B(HM, BOTH, look=WARM,
-      do=[*seat("sd"), *seat("mn"), hold("sd", "yg_fruit", 0), pose("sd", SPOON, -0.4, keep=True), *ramp("sd", SPOON, EAT, "w2"), fc("sd", "excited"), fc("sd", "relief", "w3"), fc("mn", "excited")],
-      props=[mk("cv", 0.0, TBL, 0.0, 8.0, 6.6)],
-      shots=[vshot(0, size=0.54, el=0, fov=54), sh("w2", "sd", 0.36, "chest", 2, el=-1, fov=50, move="push", amount=0.06, **W)],
+      do=[*seat("sd"), *seat("mn"), hold("sd", "yg_fruit", 0), pose("sd", dict(SPOON, **{"larm.raise": -14, "larm.swing": 50}), -0.35, keep=True), pose("mn", {"arms.swing": (54, 54), "arms.raise": (-14, -14)}, -0.35, keep=True), *ramp("sd", SPOON, EAT, "w2", 0.1), *ramp("sd", EAT, FRUITH, "w3", 0.6), fc("sd", "excited"), fc("sd", "relief", "w3"), fc("mn", "excited")],
+      props=[mk("cv", 0.55, TBL, 0.0, 8.0, 6.6)],
+      shots=[vshot(0, size=0.47, el=0, fov=54), sh("w2", "sd", 0.36, "chest", 2, el=-1, fov=50, move="push", amount=0.06, **W)],
       sfx=[["yg_bite", "w3+0.1", 0.6]]),
     # 32 소담: 미안해, 오빠. 아무 맛도, 안 나
     B(HM, SDP, look=DIM,
@@ -340,7 +340,7 @@ BEATS = [
     # 36 소담: 어? 달다. 오빠, 달아!
     B(HM, {"sd": [2.15, 9.4, 14], "mn": [-2.35, 9.4, 338]}, look=WARM,
       do=[sitf("sd"), sitf("mn"), pose("sd", NEAT, -0.4, keep=True), pose("mn", NEAT, -0.4, keep=True), hold("sd", "yg_fruit_half", 0), pose("sd", FRUITH, -0.4, keep=True), fc("sd", "shock"), fc("sd", "excited", "w1"), fc("sd", "tearsmile", "w2"), fc("mn", "shock"), fc("mn", "tearsmile", "w3")],
-      props=[P("yg_spark", 0.0, 4.0, 1.0, name="sp", show="w1")],
+      props=[P("yg_spark", 0.0, 7.6, 0.0, name="sp", show="w1", scale=0.72)],
       shots=[sh(0, "sd", 0.42, "chest", 6, el=5, fov=50, move="push", amount=0.06, **W), sh("w2", ["sd", "mn"], 0.34, "chest", 0, el=5, fov=52, move="push", amount=0.06, **W)],
       sfx=[["yg_gold", "w1", 0.55]]),
     # 37a 그제야 알았다. 내가 떠날 때마다,

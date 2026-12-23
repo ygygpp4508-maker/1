@@ -68,12 +68,13 @@ def pouch():
     return [("Left Leg", [(-0.1, 0.62, -0.66, 0.56, 0.5, 0.24)], BROWN), ("Left Leg", [(-0.1, 0.76, -0.7, 0.64, 0.2, 0.26)], BROWN_D)]
 
 
-def mujin(with_lid=True):
+def mujin(with_lid=True, with_pouch=True):
+    """앉는 장면용은 주머니를 뺌 (다리를 앞으로 들면 주머니가 조끼를 뚫음)."""
     ms = [("Head", lambda: yg_hair.hair("ink_lock", 311), TANGERINE, "hair"), ("Torso", lambda: DR.ring_tube(DR._neck_path(0.64, 0.53, 0.96, 1.05), lambda a, b: (0.12, 0.11)), "#D9512C", "plain")]
     ms += [("Torso", BTN(0, y, 0.12, -0.55), BROWN_D, "plain") for y in (-0.32, -0.64)]
     if with_lid:
         ms += [("Torso", (lambda m=m: m), c, "grass") for m, c in lid()] + [("Torso", lid_strap, BROWN_D, "plain")]
-    return Q("#F2C79E", ("ink_curl", INK), 311, 0.90, DR.cuffs(ARMS, 0.06, 0.2, "#E6DFCE", 1.16) + pouch(), ms, ((-0.4, MOSS), (-0.56, BROWN_D), (-0.92, BROWN), (-2, "#3A2519")), 0.7,
+    return Q("#F2C79E", ("ink_curl", INK), 311, 0.90, DR.cuffs(ARMS, 0.06, 0.2, "#E6DFCE", 1.16) + (pouch() if with_pouch else []), ms, ((-0.4, MOSS), (-0.56, BROWN_D), (-0.92, BROWN), (-2, "#3A2519")), 0.7,
              kind="vest", main=MUSTARD, inner=WHITE, belt=BROWN_D, arm=WHITE, sleeve=0.06)
 
 
@@ -85,7 +86,7 @@ def sodam():
              kind="bib", main=WHITE, pants=SKY, arm=WHITE, sleeve=0.1)
 
 
-YG_CAST = {"yg_mujin": mujin(), "yg_mujin_nolid": mujin(False), "yg_sodam": sodam()}
+YG_CAST = {"yg_mujin": mujin(), "yg_mujin_nolid": mujin(False, False), "yg_mujin_ride": mujin(True, False), "yg_sodam": sodam()}
 
 
 def build(eng, name, cast=None):

@@ -219,7 +219,7 @@ CARRY_MOP = {"rarm.swing": 150, "rarm.raise": 16, "larm.swing": 4}      # 걸레
 STAND_MOP = {"rarm.swing": 60, "rarm.raise": 6, "larm.swing": 4, "head.nod": -4}
 CAST_ARMS = {"arms.swing": (105, 105), "arms.raise": (14, 14), "head.nod": -10, "torso.pitch": -2, "lleg.swing": 14, "rleg.swing": -12}
 
-CAST_MAP = {"mj": "yg_mujin", "mn": "yg_mujin_nolid", "sd": "yg_sodam", "be": "yg_bello", "p0": "yg_pot0", "p1": "yg_pot1",
+CAST_MAP = {"mj": "yg_mujin", "mn": "yg_mujin_nolid", "mr": "yg_mujin_ride", "sd": "yg_sodam", "be": "yg_bello", "p0": "yg_pot0", "p1": "yg_pot1",
             "v0": "yg_vil0", "v1": "yg_vil1", "v2": "yg_vil2"}
 BR, PP, FD, HM = "yg_broth", "yg_pepper", "yg_field", "yg_home"
 DAY, BSUN, HOT = "yg_broth_day", "yg_broth_sun", "yg_pepper_hot"
@@ -407,8 +407,8 @@ def music_bed(subs, total, out):
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "engine_ext"))
 from make_faces_rb import talk  # noqa: E402
 
-WHO = {"mj": "mujin", "mn": "mujin", "sd": "sodam", "be": "bello"}
-SPK = {"mujin": ("mj", "mn"), "sodam": ("sd",), "bello": ("be",)}
+WHO = {"mj": "mujin", "mn": "mujin", "mr": "mujin", "sd": "sodam", "be": "bello"}
+SPK = {"mujin": ("mj", "mn", "mr"), "sodam": ("sd",), "bello": ("be",)}
 TALK = True          # 말하는 입 움직임 끄기: False
 
 

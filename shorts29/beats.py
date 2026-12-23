@@ -287,8 +287,8 @@ BEATS = [
       shots=[vshot(0, "mv", size=0.54, el=5, fov=56)],
       sfx=[["yg_warm", 0.0, 0.5]]),
     # 29 괴물은 나를 태우고, 집까지 달려 줬다
-    B(FD, {"mj": [0.0, MY + 1.5, 0, -RIDE_Z[0] + 0.12]}, look=RUN,
-      do=[*ride("mj", 5.0), fc("mj", "laugh"), pose("mj", {"legs.twist": -14, "larm.swing": 150, "larm.raise": 26, "rarm.swing": 40, "rarm.raise": 10}, "w1", keep=True)],
+    B(FD, {"mr": [0.0, MY + 1.5, 0, -RIDE_Z[0] + 0.12]}, look=RUN,
+      do=[*ride("mr", 5.0), fc("mr", "laugh"), pose("mr", {"legs.twist": -14, "larm.swing": 150, "larm.raise": 26, "rarm.swing": 40, "rarm.raise": 10}, "w1", keep=True)],
       props=[mon("yg_mon_run"), P("yg_petal", 0.0, 0.0, 2.0, name="pt"), MV],
       shots=[vshot(0, "mv", size=0.56, el=3, fov=56)],
       sfx=[["yg_mon_run", 0.0, 0.6], ["yg_wind", 0.0, 0.4]]),

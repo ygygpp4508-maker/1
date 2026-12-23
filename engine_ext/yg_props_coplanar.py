@@ -71,7 +71,9 @@ for name in NAMES:
     name, _, fr = name.partition("@")
     bpy.ops.wm.read_factory_settings(use_empty=True)
     proplib._MATS.clear()
-    root = proplib.build(name)
+    kit = proplib.Kit("prop_" + name)
+    space_props.BUILDERS[name](kit)
+    root = kit.root
     bpy.context.scene.frame_set(int(fr or 1))
     F = faces_of(root)
     buckets = defaultdict(list)

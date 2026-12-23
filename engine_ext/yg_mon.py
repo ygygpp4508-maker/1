@@ -147,8 +147,8 @@ def _torso(k):
         p = BC + BR * u
         if u[1] > 0 and (p[0] / 6.0) ** 2 + ((p[2] - 5.9) / 5.2) ** 2 < 1:       # 배 자리
             return False
-        return p[2] > 0.3
-    _fur(k, BC, BR, 2.9, 1.75, keep, seed=3, lift=0.5)
+        return p[2] > 1.2
+    _fur(k, BC, BR, 2.9, 1.75, keep, seed=3, lift=0.5, floor=None)
     for i, (x, y, s) in enumerate(TREES):
         _tree(k, x, y, s, i)
     for i, (x, y, r) in enumerate(((-8.3, -1.6, 1.0), (-0.9, -1.6, 0.8), (8.8, -2.0, 1.1), (5.2, -1.2, 0.75), (-5.0, -0.9, 0.7), (0.9, -8.0, 1.2))):
@@ -300,18 +300,18 @@ LEG = (9.0, -2.6, 5.6)                                                   # 뒷�
 
 def _arm(k, s):
     """앞다리: 원점 = 어깨."""
-    c, r = (s * -0.35, 1.7, -4.0), (2.15, 2.1, 5.0)
-    _ball(k, c, r, BASE, 0.95, seg=40, floor=-7.9)
-    _fur(k, c, r, 1.9, 1.35, lambda u: r[2] * u[2] + c[2] > -6.6, seed=20 + s, lift=0.36, floor=-8.0)
+    c, r = (s * -0.35, 1.7, -3.55), (2.2, 2.15, 4.2)
+    _ball(k, c, r, BASE, 0.95, seg=40)
+    _fur(k, c, r, 1.9, 1.35, lambda u: r[2] * u[2] + c[2] > -5.7, seed=20 + s, lift=0.36, floor=None)
     k_ = _pivot(k, "paw", (s * -0.6, 0, 0), lambda kk: _paw(kk, 3.6, -6.75))
     del k_
 
 
 def _leg(k, s):
     """뒷다리: 원점 = 엉덩이 마디."""
-    c, r = (0, 0.6, -2.2), (2.6, 3.2, 3.6)
-    _ball(k, c, r, BASE, 0.95, seg=40, floor=-5.3)
-    _fur(k, c, r, 1.9, 1.35, lambda u: r[2] * u[2] + c[2] > -4.0, seed=30 + s, lift=0.36, floor=-5.4)
+    c, r = (0, 0.6, -2.0), (2.6, 3.2, 3.2)
+    _ball(k, c, r, BASE, 0.95, seg=40)
+    _fur(k, c, r, 1.9, 1.35, lambda u: r[2] * u[2] + c[2] > -3.3, seed=30 + s, lift=0.36, floor=None)
     _paw(k, 3.6, -4.15, 2.3)
 
 
@@ -396,11 +396,11 @@ def _e(t):
 # lid = (위 눈꺼풀 높이 각, 아래 눈꺼풀 높이 각, 기울기(+ = 안쪽이 내려감)), iris = (좌우, 위아래 도, 크기), brow = (올림, 기울기(+ = 안쪽이 내려감))
 SIT = dict(body=(0, 0, 0), brot=(0, 0, 0), bscl=(1, 1, 1), head=(0, 0, 0), hrot=(0, 0, 0), hscl=(1, 1, 1), belly=(0, 0, 0), blscl=(1, 1, 1), arm=(0, 0, 0), arot=(0, 0, 0), leg=(0, 0, 0), lrot=(0, 0, 0),
            lid=(26, -62, 13), iris=(0, -3, 1), brow=(0, 17), cheek=(0.75,), nos=(1,), tear=(0,))
-SAD = dict(SIT, head=(0, 0.2, -0.7), hrot=(-7, 0, 0), lid=(36, -50, -24), iris=(0, -9, 1.16), brow=(0.7, -30))
+SAD = dict(SIT, head=(0, 0.2, -0.7), hrot=(-7, 0, 0), lid=(27, -46, -27), iris=(0, -10, 1.16), brow=(0.7, -30))
 NEAR = dict(SIT, body=(0, -1.3, 0), bscl=(1.0, 0.98, 0.86), head=(0, 0.35, -6.1), hrot=(3, 0, 0), belly=(0, -3.6, -1.4), blscl=(0.9, 0.8, 0.7), arm=(2.3, 0.6, -1.4), arot=(9, 0, 0), leg=(0.4, -1.5, 0),
             lid=(62, -70, -5), iris=(0, 3, 1.18), brow=(0.85, -10))
 SLEEP = dict(NEAR, head=(0, -1.5, -7.2), hrot=(-24, 0, 0), bscl=(1.03, 1.0, 0.84), arm=(1.7, -3.2, -2.2), lid=(-14, -20, 0), iris=(0, 0, 1), brow=(-0.35, -4), nos=(0.85,))
-HAPPY = dict(SIT, head=(0, 0.5, -3.0), lid=(-3, -9, 0), brow=(0.75, -7), cheek=(0.98,))
+HAPPY = dict(SIT, head=(0, 0.5, -3.0), lid=(-34, -40, 0), brow=(0.75, -7), cheek=(0.98,))
 CRY = dict(SIT, head=(0, 0.1, -0.2), lid=(58, -52, -12), iris=(0, 2, 1.2), brow=(0.8, -20), tear=(1,))
 RUN = dict(HAPPY, body=(0, 0, 1.6), bscl=(0.92, 1.05, 0.86), head=(0, 0.5, 0.2), belly=(0, -0.7, 0.2), blscl=(0.95, 1.0, 0.8), hrot=(0, 0, 0), arm=(-1.2, 0.6, 0.6), arot=(12, 0, 0), leg=(-1.4, -3.0, 1.4))
 
@@ -434,10 +434,12 @@ def _pose(kind, f):
         e = _e((f - 9) / 25)
         p = _mix(SLEEP, SIT, e)
         o = _e((f - 2) / 5)
-        wide = (60, -72, 6)
+        wide = (84, -84, 6)
         p["lid"] = tuple(a + (b - a) * o for a, b in zip(SLEEP["lid"], wide))
         q = _e((f - 24) / 11)
         p["lid"] = tuple(a + (b - a) * q for a, b in zip(p["lid"], SIT["lid"]))
+        p["iris"] = (0, 20 * o * (1 - e) - 3 * e, 1 - 0.1 * o * (1 - q))
+        p["brow"] = tuple(a + (b - a) * o for a, b in zip(SLEEP["brow"], (0.7 * (1 - q), 17)))
         h = math.sin(math.pi * min(1, max(0, (f - 9) / 27)))
         p["hrot"] = (p["hrot"][0] + 7 * h * h, 0, 0)
         p["bscl"] = tuple(a * (1 + b * h * h) for a, b in zip(p["bscl"], (-0.02, -0.01, 0.05)))
@@ -480,7 +482,9 @@ def _pose(kind, f):
         p["hrot"] = (0, 2.6 * s, 0)
         if kind == "bloom":                                               # 눈물 글썽 -> 웃는 눈
             e = _e((f - 1) / 12)
+            g = p["lid"]
             p = _mix(CRY, p, e)
+            p["lid"] = tuple(a + (b - a) * _e((f - 1) / 7) for a, b in zip(CRY["lid"], g))
             p["tear"] = (max(0.0, 0.96 - 0.084 * 1.2 * 1 - _e((f - 1) / 7)) if f < 8 else 0.0,)
             g = math.sin(math.pi * min(1, max(0, (f - 6) / 40))) ** 2
             p["bscl"] = tuple(a * (1 + 0.02 * g) for a in p["bscl"])
@@ -559,6 +563,9 @@ def _build_mon(k, kind):
         J["leg", s] = _pivot(k, "yg_leg", (s * LEG[0], LEG[1], LEG[2]), lambda kk, s=s: _leg(kk, s))
     if kind == "snort":
         _steam(k)
+        for o in k.root.children_recursive:                            # 김은 그림자 없음
+            if o.parent and o.parent.name.startswith("ygst_"):
+                o.visible_shadow = False
 
     N = LEN.get(kind, 48)
     cyc = kind not in ("wake", "snort", "bloom", "sleep")
@@ -581,14 +588,14 @@ def _build_mon(k, kind):
             put(("iris", s), "rotation_euler", f, (p["iris"][1], 0, p["iris"][0] + s * 11))
             z = p["iris"][2]
             put(("iris", s), "scale", f, (z, 1, z))
-            put(("brow", s), "location", f, (s * EYE[0], EYE[1] + 0.75 - 0.45 * max(0.0, p["brow"][0]), EYE[2] + 2.15 + p["brow"][0]))
+            put(("brow", s), "location", f, (s * EYE[0], EYE[1] + 0.6 - 0.8 * max(0.0, p["brow"][0]), EYE[2] + 2.05 + 0.6 * p["brow"][0]))
             put(("brow", s), "rotation_euler", f, (0, -s * p["brow"][1], -s * 13))
             put(("cheek", s), "scale", f, (p["cheek"][0],) * 3)
             put(("nos", s), "scale", f, (p["nos"][0],) * 3)
             if ("tear", s) in J:
                 put(("tear", s), "scale", f, (p["tear"][0],) * 3)
             if kind == "bloom":
-                put(("shut", s), "scale", f, ((1.0,) * 3 if a < 8 else (0.0,) * 3))
+                put(("shut", s), "scale", f, ((1.0,) * 3 if a < -30 else (0.0,) * 3))
             for nm, B in (("arm", ARM), ("leg", LEG)):
                 d, r = p[nm], p["arot" if nm == "arm" else "lrot"]
                 l, q = (0, 0, 0), (0, 0, 0)

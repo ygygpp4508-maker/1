@@ -75,7 +75,7 @@ def heaven(mode, rng, moon=(-190.0, 400.0, 46.0)):
     if mode == "dusk":
         ball(G, (62.0, -900.0, 176.0), 58.0, 4.0, 58.0, sky_glow("yg_sun_d", "#ffdc8c", 1.45), 64, 32)
     elif mode == "run":
-        ball(G, (44.0, -900.0, 168.0), 52.0, 4.0, 52.0, sky_glow("yg_sun_r", "#fff4cc", 1.45), 64, 32)
+        ball(G, (44.0, -900.0, 168.0), 52.0, 4.0, 52.0, sky_glow("yg_sun_r", "#ffe88e", 1.2), 64, 32)
     elif mode == "night":
         mx, mz, mr = moon
         ball(G, (mx, -900.0, mz), mr, 6.0, mr, sky_glow("yg_moon", "#fff6d4", 1.05), 64, 32)
@@ -203,7 +203,7 @@ def bowl(B, x, y, z, s, col, inner="#fff4de"):
     loft(B, [oval(x, y, z + h * s, r * s, r * s, 32) for r, h in ((0.64, 0.7), (0.58, 0.5), (0.36, 0.24), (0.04, 0.2))], mi, False, True)
 
 
-def chair(x, y, yaw, seat=0.8, cushion=None):
+def chair(x, y, yaw, seat=0.7, cushion=None):
     """등받이 의자. yaw 0 = +y 를 봄, 90 = -x 를 봄. 앉는 면 seat (방석이 있으면 방석 윗면이 cushion 높이)."""
     a = math.radians(yaw)
 

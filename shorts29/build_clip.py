@@ -348,7 +348,8 @@ def sink(who, to, at, dur=0.5):
     return dict(who=who, do="sink", to=to, at=at, dur=dur)
 
 
-exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "beats.py"), encoding="utf8").read(), "beats.py", "exec"))      # BEATS
+HERE = os.path.dirname(os.path.abspath(__file__))
+exec(compile(open(os.path.join(HERE, "beats.py"), encoding="utf8").read(), "beats.py", "exec"))      # BEATS
 
 # ------------------------------------------------------------------ 음악·목소리
 MUSIC_DIR = "/mnt/project-files/29편_으르렁산의_전설의_열매/music/"

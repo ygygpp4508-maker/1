@@ -3,8 +3,10 @@
 
     python yg_installb.py <engine_root>
 
-core/propinfo.py 에 앉는 자리 등록 (서로 마주 봄):
-  yg_home: sodam (3.6, 5) 화면 왼쪽, 방석 윗면 1.1 / mujin (-3.6, 5) 화면 오른쪽, 앉는 면 0.8
+core/propinfo.py 에 앉는 자리 등록 (식탁 뒤에 나란히 카메라를 봄):
+  yg_home: sodam (1.6, 2.45) 화면 왼쪽, 방석 윗면 1.05 / mujin (-1.6, 2.45) 화면 오른쪽, 앉는 면 0.7
+  소담 키 0.64, 무진 키 0.90 (plan 의 talls) 일 때 허벅지가 식탁 밑(1.8)에 들어감. 두 자리를 바꾸면 무진 다리가 식탁을 뚫음.
+소품을 올리는 면: "on": "table" (식탁 윗면 2.0)
 """
 import os
 import shutil
@@ -33,5 +35,6 @@ except Exception as _e:
     print("yg_kitb:", _e)
 """)
 block(os.path.join(B, "core", "propinfo.py"), "# yg seats B begin", "# yg seats B end",
-      'SEATS["yg_home"] = {"sodam": (3.6, 5.0, 90.0, 1.1), "mujin": (-3.6, 5.0, 270.0, 0.8)}')
+      'SEATS["yg_home"] = {"sodam": (1.6, 2.45, 0.0, 1.05), "mujin": (-1.6, 2.45, 0.0, 0.7)}\n'
+      'SURFACES["yg_home"] = {"table": (-2.5, 3.5, 2.5, 6.5, 2.0)}')
 print("yg sets B installed ->", sys.argv[1])

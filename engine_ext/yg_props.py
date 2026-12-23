@@ -192,7 +192,7 @@ def _cut(ob, side, x=0.0, cap=True):
     bm = bmesh.new()
     bm.from_mesh(ob.data)
     g = bm.verts[:] + bm.edges[:] + bm.faces[:]
-    bmesh.ops.bisect_plane(bm, geom=g, plane_co=(x, 0, 0), plane_no=(1, 0, 0), clear_inner=side > 0, clear_outer=side < 0)
+    bmesh.ops.bisect_plane(bm, geom=g, plane_co=(x, 0, 0), plane_no=(1, 0, 0), dist=1e-4, clear_inner=side > 0, clear_outer=side < 0)
     es = [e for e in bm.edges if len(e.link_faces) == 1]
     if es and cap:
         r = bmesh.ops.holes_fill(bm, edges=es, sides=0)
@@ -227,6 +227,7 @@ def _steam(k, spots, z0, h, r, P0=48):
             q = u_((j % n) / n)
             L.append((1 + j * P0 / n, (x + 0.5 * r * math.sin(TAU * q + i), y, z0 + h * q)))
             s = _ease(min(1.0, q / 0.25, (1 - q) / 0.35)) * (0.7 + 0.5 * q)
+            s = 0.0 if s < 0.2 else s
             S.append((1 + j * P0 / n, (s, s, s)))
         _keys(p, "location", L, "LINEAR", cyc=True)
         _keys(p, "scale", S, "LINEAR", cyc=True)
@@ -272,7 +273,7 @@ def _nori(k, S, cz, w=0.36, up=0.02):
                 hi = m
         return lo * dy, lo * dz
     V = []
-    for g in (0.93, 1.055):
+    for g in (0.93, 1.055 if S > 3 else 1.035 + 0.17 / S):
         for i in range(nx + 1):
             x = w * (-0.5 + i / nx)
             for j in range(nt + 1):
@@ -322,11 +323,16 @@ def yg_rice(k):
     _nori(k, S, RICE_CZ * S)
 
 
+def _rice_dome(q, y, z):
+    """쪼갠 속의 볼록한 정도 (q: 가운데 0, 가장자리 1)."""
+    return 0.045 * (1 - q ** 5) + 0.007 * (1 - q ** 4) * (math.sin(19 * y + 2 * math.sin(11 * z)) + math.sin(17 * z + 1.7 * math.sin(13 * y)))
+
+
 def _rice_side(k, S, side, grains):
     """주먹밥 절반 (자른 면 x = 0, side 쪽이 남음)."""
     cz = RICE_CZ * S
     _cut(_rice_body(k, S, cz), side, cap=False)
-    _cut(_nori(k, S, cz), side, side * 0.004 * S)
+    _cut(_nori(k, S, cz), side)
     if grains:
         _grains(k, S, cz, side, 0.05)
     n, m = 72, 14                                                                               # 폭신하게 뜯긴 속 (울퉁불퉁한 한 덩어리)
@@ -338,13 +344,23 @@ def _rice_side(k, S, side, grains):
             dy, dz = math.cos(a), math.sin(a)
             r = q * (1 + 0.012 * _noise(0, 8 * dy, 8 * dz)) / _rice_f(0, dy, dz)
             y, z = r * dy, r * dz
-            b = 0.05 * (1 - q ** 5) + 0.022 * (1 - q ** 4) * (math.sin(26 * y + 2 * math.sin(17 * z)) + math.sin(24 * z + 1.7 * math.sin(19 * y)))
+            b = _rice_dome(q, y, z)
             V.append((-side * b * S, y * S, cz + z * S))
     for j in range(m):
         F += [(j * n + i, j * n + (i + 1) % n, (j + 1) * n + (i + 1) % n, (j + 1) * n + i) for i in range(n)]
     ob = _mesh(k, V, F, "#fffaf0", 0.9)
     st = [(0.0, "#fffaf0"), (0.6, "#f8e3b8"), (1.0, TOAST)]
     _paint(ob, lambda x, y, z: _ramp(st, (_rice_f(0, y / S, (z - cz) / S) - 0.86) / 0.2 + (z - cz) / S * 0.8), rough=0.9)
+    if grains:                                                                                 # 속의 도톰한 밥알
+        g = random.Random(5)
+        done = []
+        for _ in range(1500):
+            y, z = g.uniform(-0.24, 0.24), g.uniform(-0.34, 0.6)
+            q = _rice_f(0, y, z)
+            if q > 0.86 or any((y - a) ** 2 + (z - b) ** 2 < 0.078 ** 2 for a, b in done):
+                continue
+            done.append((y, z))
+            _pivot(k, "grain", (-side * (_rice_dome(q, y, z) - 0.002) * S, y * S, cz + z * S), lambda kk: kk.sphere(1.0, (0, 0, 0), "#fffaf0", scale=(0.014 * S, 0.026 * S, 0.043 * S), rough=0.8), rot=(g.uniform(0, 180), 0, 0))
 
 
 def yg_rice_half(k):
@@ -379,10 +395,10 @@ def _split_keys(p, side, spread, yaw):
 
 def yg_rice_split(k):
     """주먹밥이 반으로 갈라짐 (1->16, 뒤로 멈춤. 벌어진 폭 약 7). 속은 하얗고 김이 모락."""
-    S = 5.0
+    S = 5.6
     for s in (1, -1):
         p = _pivot(k, "rice_%s" % ("l" if s > 0 else "r"), (0, 0, 0), lambda kk, s=s: _rice_side(kk, S, s, True))
-        _split_keys(p, s, 1.45, 50)
+        _split_keys(p, s, 1.85, 50)
 
 
 # ================================================================== 첫맛 열매 (복숭아 + 별)
@@ -506,14 +522,16 @@ def yg_fruit_big(k):
 
 def yg_fruit_split(k):
     """첫맛 열매가 반으로 갈라짐 (1->16, 뒤로 멈춤. 벌어진 폭 약 7). 속은 노란 금빛."""
-    S = 5.4
+    S = 5.6
     for s in (1, -1):
         def h(kk, s=s):
             _fruit_side(kk, S, s, 0.26)
             z = FRUIT_CZ * S + S * _fruit_r(0, 0, 1)
             _pivot(kk, "leaf", (s * 0.05 * S, 0, z - 0.005 * S), lambda q: _leaf3(q, 0.32 * S, 0.1 * S, LEAF if s > 0 else LEAF_DK, 0.035 * S), rot=(0, 0, 0 if s > 0 else 180))
+            if s > 0:                                                                          # 꼭지는 한쪽에 남음
+                _stube(kk, [(0.036 * S, 0, z - 0.08 * S), (0.036 * S, 0, z + 0.01 * S), (0.045 * S, 0, z + 0.07 * S), (0.07 * S, 0, z + 0.13 * S)], [0.034 * S, 0.027 * S, 0.024 * S, 0.03 * S], "#7d5a2e", sides=16, rough=0.8)
         p = _pivot(k, "fruit_%s" % ("l" if s > 0 else "r"), (0, 0, 0), h)
-        _split_keys(p, s, 1.5, 52)
+        _split_keys(p, s, 1.85, 52)
 
 
 # ================================================================== 구름버섯
@@ -536,13 +554,13 @@ def _mush_cap(k, R, z, seed=2):
     n, m = 160, 8                                                                               # 갓 아래: 굵은 주름 20 줄
     V, F = [], []
     for j in range(m + 1):
-        q = 0.16 + 0.72 * j / m
+        q = 0.16 + 0.66 * j / m
         for i in range(n):
             a = TAU * i / n
             V.append((R * q * math.cos(a), R * q * math.sin(a), z - R * (0.27 - 0.11 * (j / m)) - 0.022 * R * math.sin(20 * a) * math.sin(math.pi * min(1, j / m * 1.1 + 0.05))))
     for j in range(m):
         F += [(j * n + i, j * n + (i + 1) % n, (j + 1) * n + (i + 1) % n, (j + 1) * n + i) for i in range(n)]
-    V += [(R * 0.8 * math.cos(TAU * i / n), R * 0.8 * math.sin(TAU * i / n), z + 0.12 * R) for i in range(n)]
+    V += [(R * 0.72 * math.cos(TAU * i / n), R * 0.72 * math.sin(TAU * i / n), z + 0.12 * R) for i in range(n)]
     o = (m + 1) * n
     F += [(m * n + i, m * n + (i + 1) % n, o + (i + 1) % n, o + i) for i in range(n)]
     _mesh(k, V, F, "#ffdcae", 0.85)
@@ -673,7 +691,7 @@ def yg_spoon(k):
 
 
 def _bowl(k, R, H, col, rim, y=0.0, sides=56):
-    _lathe(k, [(0, 0), (0.46 * R, 0), (0.5 * R, 0.05 * H), (0.48 * R, 0.12 * H), (0.76 * R, 0.36 * H), (0.94 * R, 0.68 * H), (R, 0.98 * H), (0.965 * R, 1.03 * H), (0.9 * R, 0.98 * H), (0.82 * R, 0.68 * H), (0.6 * R, 0.4 * H), (0, 0.32 * H)], col, sides=sides, rough=0.5)
+    _crisp(_lathe(k, [(0, 0), (0.46 * R, 0), (0.5 * R, 0.05 * H), (0.48 * R, 0.12 * H), (0.76 * R, 0.36 * H), (0.94 * R, 0.68 * H), (R, 0.98 * H), (0.965 * R, 1.03 * H), (0.9 * R, 0.98 * H), (0.82 * R, 0.68 * H), (0.6 * R, 0.4 * H), (0, 0.32 * H)], col, sides=sides, rough=0.5), 60)
     _ring(k, [(0.9 * R, 0.6 * H), (0.965 * R, 0.6 * H), (1.03 * R, 0.68 * H), (1.045 * R, 0.8 * H), (0.98 * R, 0.86 * H), (0.93 * R, 0.86 * H)], rim, sides=sides, rough=0.5, deg=70)
 
 
@@ -811,7 +829,7 @@ def yg_wind(k):
     pos = [(-5.4, 1.5), (5.2, 1.3), (-3.0, 3.4), (2.6, 2.4), (6.0, 4.4), (-6.2, 5.2), (1.2, 6.2), (4.0, 7.2), (-3.6, 7.4), (-1.6, 1.2)]            # y = 0 에서 지나는 자리
     for i, (x, z) in enumerate(pos):
         d = (Vector((x, 0, z)) - src).normalized()
-        Ln, R = r.uniform(7.5, 10.0), r.uniform(0.2, 0.3)
+        Ln, R = r.uniform(7.5, 10.0), r.uniform(0.34, 0.48)
         sg = 1 if i % 2 else -1
 
         def streak(kk):
@@ -831,14 +849,15 @@ def yg_wind(k):
     for i in range(7):                                                                         # 굴러오는 바람 덩이
         x, z = -5.5 + 11 * ((i * 0.618 + 0.2) % 1.0), 1.2 + 5.6 * ((i * 0.41 + 0.15) % 1.0)
         d = (Vector((x, 0, z)) - src).normalized()
-        R = r.uniform(0.5, 0.75)
-        p = _pivot(k, "gustball_%d" % i, (0, 0, 0), lambda kk: _blob(kk, [(0, 0, 0, R), (0.6 * R, 0, 0.35 * R, 0.7 * R), (-0.55 * R, 0.1 * R, 0.4 * R, 0.68 * R), (0.1 * R, 0, -0.55 * R, 0.66 * R), (0, -0.7 * R, 0.1 * R, 0.6 * R)], WHITE, voxel=0.07, smooth=4, rough=1.0, emit=0.2))
+        R = r.uniform(0.75, 1.05)
+        p = _pivot(k, "gustball_%d" % i, (0, 0, 0), lambda kk: _blob(kk, [(0, 0, 0, R), (0.6 * R, 0, 0.35 * R, 0.7 * R), (-0.55 * R, 0.1 * R, 0.4 * R, 0.68 * R), (0.1 * R, 0, -0.55 * R, 0.66 * R), (0, -0.7 * R, 0.1 * R, 0.6 * R)], WHITE, voxel=0.1, smooth=4, rough=1.0, emit=0.2))
         f0 = 1 + (i * 3) % 9
         L, S, Q = [], [], []
         for f in range(1, 26):
             t = min(1.0, max(0.0, (f - f0) / 14.0))
             L.append((f, tuple(src + d * (8 + 21 * t))))
             w = 0.0 if t <= 0 or t >= 1 else _ease(min(1.0, t / 0.35, (1 - t) / 0.4)) * (0.7 + 0.5 * t)
+            w = 0.0 if w < 0.15 else w
             S.append((f, (w, w, w)))
             Q.append((f, (0, 160 * t * (1 if x > 0 else -1), 0)))
         _keys(p, "location", L, "LINEAR")
@@ -961,7 +980,7 @@ def _m_fish(k, col="#5f9fc4", belly="#eaf3f5"):
     _bevel(_prism(k, _curve([(0.5, 0.55), (0.25, 0.98), (-0.35, 0.92), (-0.75, 0.45)], 8), 0.15, col, "xz", 0, rough=0.4), 0.05)
     for s in (1, -1):
         k.sphere(1.0, (1.0, s * 0.27, 0.14), WHITE, scale=(0.18, 0.09, 0.18), rough=0.2)
-        k.sphere(1.0, (1.03, s * 0.335, 0.14), "#2a2230", scale=(0.1, 0.05, 0.1), rough=0.15)
+        k.sphere(1.0, (1.03, s * 0.36, 0.14), "#2a2230", scale=(0.1, 0.05, 0.1), rough=0.15)
         _pivot(k, "fin", (0.35, s * 0.33, -0.12), lambda kk: kk.sphere(1.0, (-0.28, 0, 0), col, scale=(0.32, 0.055, 0.17), rough=0.4), rot=(0, -20, s * -16))
 
 
@@ -1031,7 +1050,7 @@ def _t_rice(k):
             S = 0.72
             ob = _polar(kk, lambda *d: S / _rice_f(*d), RICE, (0, 0, RICE_CZ * S), 64, 28, rough=0.85)
             _nori(kk, S, RICE_CZ * S)
-        _pivot(k, "o", (x, y, 0.09), o, rot=(0, 0, yw))
+        _pivot(k, "o", (x, y, 0.15), o, rot=(0, 0, yw))
 
 
 def _t_fruit(k):
@@ -1088,7 +1107,9 @@ def yg_table_long(k):
     r = random.Random(3)
     for i in range(9):                                                                         # 양옆 작은 그릇
         for s in (1, -1):
-            y = -10.4 + 2.6 * i + (1.3 if i < 8 else -0.9) * (1 if s > 0 else 0.96)
+            if i == 8:
+                continue
+            y = -10.4 + 2.6 * i + 1.3 * (1 if s > 0 else 0.96)
             j = (i + (s > 0)) % 3
             if j == 0:
                 _pivot(k, "small", (s * 1.42, y, 2.005), lambda kk: (_bowl(kk, 0.42, 0.42, "#d9743c", CREAM, sides=36), _soup_top(kk, 0.42, 0.33, "#f6c65a", i)))
@@ -1106,7 +1127,7 @@ def yg_chair(k):
     k.box((1.9, 1.8, 0.2), (0, 0, CHAIR_Z - 0.1), WOOD_LT, rough=0.65, bevel=0.07)
     for sx in (1, -1):
         k.cyl(0.13, CHAIR_Z - 0.14, (sx * 0.72, 0.66, (CHAIR_Z - 0.14) / 2), WOOD, sides=24, rough=0.7)
-        k.box((0.25, 0.25, 2.98), (sx * 0.8, -0.74, 1.49), WOOD, rough=0.7, bevel=0.07)
+        k.box((0.25, 0.25, 2.98), (sx * 0.76, -0.74, 1.49), WOOD, rough=0.7, bevel=0.07)
     for z, h in ((1.45, 0.3), (2.05, 0.3), (2.68, 0.44)):
         k.box((1.5, 0.14, h), (0, -0.74, z), WOOD_LT, rough=0.65, bevel=0.05)
     k.sphere(1.0, (0, -0.655, 2.7), "#f5a08a", scale=(0.13, 0.05, 0.13), rough=0.6)                                          # 작은 복숭앗빛 단추
@@ -1157,9 +1178,9 @@ def _star_line(R, n=100, a=0.15, b=0.035):
 
 def yg_map(k):
     """전설의 열매가 그려진 낡은 그림 판 (폭 8, 높이 6, 원점 = 아래 가운데, 세워서 +y 를 봄, 글자 없음)."""
-    k.box((8.0, 0.3, 6.0), (0, -0.1, 3.0), WOOD_DK, rough=0.8, bevel=0.1)                                                    # 나무 뒤판 앞면 0.05
+    k.box((7.7, 0.3, 5.8), (0, -0.1, 3.0), WOOD_DK, rough=0.8, bevel=0.1)                                                    # 나무 뒤판 앞면 0.05
     for s in (1, -1):
-        k.box((8.1, 0.36, 0.42), (0, 0.04, 3.0 + s * 2.8), WOOD, rough=0.75, bevel=0.1)
+        k.box((7.4, 0.3, 0.42), (0, 0.02, 3.0 + s * 2.8), WOOD, rough=0.75, bevel=0.1)
         k.box((0.42, 0.42, 6.1), (s * 3.8, 0.04, 3.0), WOOD, rough=0.75, bevel=0.1)
     _sheet(k, 7.0, 5.0, 0.03, 0.12, "#c99c55", 3.0, 2, y=0.04)                                                            # 앞면 0.10
     _sheet(k, 7.0, 5.0, 0.03, 0.12, "#f0d79c", 3.0, 5, y=0.09, inset=0.13)                                                   # 앞면 0.15
@@ -1176,7 +1197,7 @@ def yg_map(k):
         _prism(k, O, 0.1, "#e3a63c", "xz", 0.15, rough=0.9)                                                              # 앞면 0.20
     n = 60                                                                                     # 아래: 등에 숲이 있는 산 (괴물 산의 뒷모습 같은 둥근 산)
     for col, hh, x0, w, y in (("#8fae6a", 1.55, 1.7, 1.75, 0.15), ("#7a9c5b", 1.35, -1.9, 1.5, 0.15), ("#5f8a4c", 1.05, 0.0, 2.6, 0.20)):
-        O = [(x0 + w * math.cos(math.pi * i / n), 0.72 + hh * math.sin(math.pi * i / n) ** 0.8) for i in range(n + 1)]
+        O = [(x0 + w * math.cos(math.pi * i / n), (0.72 if y < 0.18 else 0.66) + hh * math.sin(math.pi * i / n) ** 0.8) for i in range(n + 1)]
         _prism(k, O, 0.1, col, "xz", y, rough=0.9)                                                                        # 앞면 0.20, 0.25
     for x, z, r in ((-1.2, 1.62, 0.24), (0.0, 1.78, 0.28), (1.15, 1.62, 0.24)):
         k.cyl(r, 0.12, (x, 0.24, z), "#3f6b3a", rot=(90, 0, 0), sides=36, rough=0.9, bevel=0.03)                                  # 앞면 0.30
@@ -1220,11 +1241,11 @@ _R90 = (-90.0, 0.0, 0.0)
 SIZES = {
     "yg_rice": dict(size=(1.3, 0.65, 1.15), hand=True, grip=(0.0, 0.42, -1.3), hold_rot=_R90), "yg_rice_half": dict(size=(0.9, 0.9, 1.15), hand=True, grip=(0.0, 0.42, -1.3), hold_rot=_R90),
     "yg_fruit": dict(size=(1.2, 0.75, 1.25), hand=True, grip=(0.0, 0.42, -1.3), hold_rot=_R90), "yg_fruit_half": dict(size=(0.9, 0.9, 1.15), hand=True, grip=(0.0, 0.42, -1.3), hold_rot=_R90),
-    "yg_mush": dict(size=(3.6, 3.6, 4.6), hand=True, grip=(0.0, -0.75, -1.5), hold_rot=(-55.0, 0.0, 0.0)),
+    "yg_mush": dict(size=(3.6, 3.6, 4.6), hand=True, grip=(0.0, -0.4, -1.4), hold_rot=(-66.0, 0.0, 0.0)),
     "yg_chili": dict(size=(0.8, 0.7, 2.6), hand=True, grip=(0.0, 0.3, -1.3), hold_rot=_R90),
     "yg_ladle": dict(size=(1.0, 1.0, 2.5), hand=True, grip=(0.0, -2.0, -1.27), hold_rot=_R90), "yg_spoon": dict(size=(0.6, 0.35, 2.0), hand=True, grip=(0.0, -0.15, -1.3), hold_rot=_R90),
     "yg_bowl": dict(size=(1.45, 1.45, 0.75), hand=True, grip=(0.0, 0.46, -1.35), hold_rot=_R90),
-    "yg_rice_big": dict(size=(6.0, 2.9, 5.3)), "yg_rice_split": dict(size=(7.0, 4.0, 4.6)), "yg_fruit_big": dict(size=(6.0, 3.9, 6.4)), "yg_fruit_split": dict(size=(7.0, 4.0, 5.0)),
+    "yg_rice_big": dict(size=(6.0, 2.9, 5.3)), "yg_rice_split": dict(size=(7.0, 4.0, 5.1)), "yg_fruit_big": dict(size=(6.0, 3.9, 6.4)), "yg_fruit_split": dict(size=(7.0, 4.0, 5.2)),
     "yg_mush_big": dict(size=(9.5, 9.5, 9.0)), "yg_mush_cut": dict(size=(11.0, 9.5, 9.0)), "yg_cannon": dict(size=(4.0, 5.8, 4.7)), "yg_shot": dict(size=(1.3, 1.3, 1.4)),
     "yg_boom": dict(size=(6.0, 5.0, 6.0)), "yg_wind": dict(size=(18.0, 23.0, 9.0)), "yg_rocks": dict(size=(15.0, 6.0, 3.0)), "yg_meatpile": dict(size=(9.0, 5.0, 4.0)),
     "yg_table_long": dict(size=(7.6, 24.0, 3.4)), "yg_dish0": dict(size=(2.1, 2.1, 0.26)), "yg_dish1": dict(size=(1.95, 1.95, 0.76)), "yg_dish2": dict(size=(2.1, 2.1, 1.0)),

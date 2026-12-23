@@ -354,7 +354,7 @@ BEATS = [
       shots=[sh(0, "kw", 0.47, "chest", -6, el=0, fov=52, move="push", amount=0.08, **W)],
       sfx=[["kw_heart", 0.0, 0.45]]),
     # 34b 불을 다시 켰다.
-    B(RM, {}, look=RGLOW, text="불을 다시 켰다.",
+    B(RM, {}, look="kw_store_relight", text="불을 다시 켰다.",
       props=[P("kw_lamp_light", 0.0, 5.0, 1.0, name="lb", delay="w1"), BIG],
       shots=[vshot(0, size=0.50, el=1)],
       sfx=[["kw_click_on", "w1", 0.6], ["kw_powerup", "w1", 0.45], ["kw_ignite", "w1", 0.45]]),
@@ -376,7 +376,7 @@ BEATS = [
       sfx=[["kw_crowd", 0.0, 0.5], ["kw_steps", 0.0, 0.35]]),
     # 37 콩이: 여기예요! 밤에도 불 켜진 가게!
     B(ST, {"ko": [0.0, 5.0, 0], "p2": [3.2, 1.6, 15], "p4": [-3.2, 1.6, 345]}, look=SNT,
-      do=[fc("ko", "excited"), pose("ko", {"rarm.swing": 14, "rarm.raise": 112, "head.nod": -4}, 0, keep=True), fc("ko", "laugh", "w1"), *ramp("ko", {"rarm.swing": 14, "rarm.raise": 112}, SIDE_UP, "w1", 0.0)] + fcs("cheer", "p2", "p4"),
+      do=[fc("ko", "excited"), pose("ko", {"rarm.swing": 14, "rarm.raise": 112, "head.nod": -4}, 0, keep=True), fc("ko", "laugh", "w1"), *ramp("ko", {"rarm.swing": 14, "rarm.raise": 112, "head.nod": -4}, SIDE_UP, "w1", -0.15, 8)] + fcs("cheer", "p2", "p4"),
       props=[door(), P("kw_spark", 0.0, 0.0, 1.0, name="sp")],
       shots=[sh(0, "ko", 0.37, "chest", 0, el=4, fov=56, move="push", amount=0.05, **W)],
       sfx=[["kw_warm", "w1", 0.45], ["kw_crowd", 0.0, 0.3]]),

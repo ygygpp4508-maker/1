@@ -309,8 +309,23 @@ CARRY_ON = {"torso.pitch": 14, "head.nod": -6}
 KNEELZ = 1.55                       # 무릎 꿇은 높이 (다리는 바닥 아래로, 화면은 허리 위만)
 CARRY = {"arms.swing": (-35, -35), "arms.raise": (4, 4), "torso.pitch": 12, "head.nod": -6}
 HAT_ON = {"arms.swing": (150, 150), "arms.raise": (-22, -22), "head.nod": 4}
+def _lr(p):
+    """arms.* 묶음을 larm.*, rarm.* 로 풀어, 한 팔 자세에서 두 팔 자세로 갈 때도 팔이 툭 떨어지지 않게."""
+    out = {}
+    for k, v in p.items():
+        g, c = k.split(".")
+        if g in ("arms", "legs"):
+            lv, rv = v if isinstance(v, (tuple, list)) else (v, v)
+            out.update({"l%s.%s" % (g[:3], c): lv, "r%s.%s" % (g[:3], c): rv})
+        else:
+            out[k] = v
+    return out
+
+
 def ramp(who, a, b, at, d=0.0, n=6, step=0.07):
     """자세 a 에서 b 로 천천히: 짧은 자세로 잘게 나눠 팔이 한 번에 튀지 않게. at = "w3" 처럼 낱말 시각."""
+    a, b = _lr(a), _lr(b)
+    b = {**{k: 0 for k in a}, **b}                      # a 에만 있던 관절도 천천히 제자리로
     out = []
     for i in range(1, n + 1):
         u = i / n

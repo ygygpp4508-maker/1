@@ -4,7 +4,7 @@
 완전 오리지널 가게 "등불" : 짙은 자두색 + 크림 + 등불 호박색, 상징은 작은 등불 그림. 글자·로고·줄무늬 간판 없음. 실제 편의점 상표의 색 조합을 쓰지 않음.
 render/ 에 복사해서 setlib/kw_store·kw_street 가 import 한다. import 되면 LOOKS 에 룩을 등록한다 (26~29편 부품 재사용).
 
-룩: kw_store_day / kw_store_night / kw_store_off(불 꺼짐, 푸른 달빛) / kw_store_glow(다시 켜진 호박빛)
+룩: kw_store_day / kw_store_night / kw_store_off(불 꺼짐, 푸른 달빛) / kw_store_relight(어두운 가게, 벽 등불 없음, 앞쪽 등불 자리만 은은한 온기) / kw_store_glow(다시 켜진 호박빛)
     kw_street_day / kw_street_night / kw_street_off / kw_street_dawn
 등불: 세트A 의 kw_lamp_part.py 를 그대로 쓴다 (kw_past 처마 등불과 같은 모양). 간판 그림도 그 옆모습.
 반짝임 방지: 붙는 부품은 0.06 이상 띄우거나 파묻음, 바닥 무늬는 재질 안에서만, 반투명 재질·가는 줄·촘촘한 격자 없음.
@@ -46,6 +46,9 @@ S.LOOKS["kw_store_night"] = _in(kw="night", exposure=0.1, lift=(0.004, 0.002, 0.
 S.LOOKS["kw_store_off"] = _in(kw="off", exposure=0.3, sat=1.04, contrast=0.07, lift=(0.0, 0.003, 0.014), bloom=0.36, bloom_threshold=0.9,
                               sun=dict(energy=0.0, elev=40.0, az=150.0, color="#c4d4ff", angle=3.0),
                               ambient=dict(color="#5a74b8", strength=0.5), night=True, no_stars=True, **_OFF)
+S.LOOKS["kw_store_relight"] = _in(kw="relight", exposure=0.26, sat=1.06, contrast=0.07, lift=(0.004, 0.002, 0.008), bloom=0.4, bloom_threshold=0.88,
+                                  sun=dict(energy=0.0, elev=40.0, az=150.0, color="#c4d4ff", angle=3.0),
+                                  ambient=dict(color="#5a74b8", strength=0.42), night=True, no_stars=True, **_OFF)
 S.LOOKS["kw_store_glow"] = _in(kw="glow", exposure=0.12, lift=(0.010, 0.004, 0.0), bloom=0.42, bloom_threshold=0.88, bloom_size=0.6,
                                sun=dict(energy=0.0, elev=40.0, az=150.0, color="#ffffff", angle=3.0),
                                ambient=dict(color="#dcae8c", strength=0.6), night=True, no_stars=True, **_NIGHT)

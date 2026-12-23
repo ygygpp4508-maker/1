@@ -6,7 +6,7 @@
 - 계산대 가운데 (0, 0), 폭 6 깊이 1.6, 윗면 2.1. 화면 왼쪽(x 2.05) 찐빵 찜기(틀만), 화면 오른쪽(x -2.1) 계산기.
 - 작은 의자 (0, -2.2), 앉는 면 0.8 (SEATS throne). 서는 자리 (±2.0, -1.9).
 - 옆벽 상품 선반: |x| 5.25~6.7, y -3..13. 뒤 벽: 등불 (0, -3.6, 가운데 z 7.4), 스위치 (-1.9, -5, 4.6), 창 x ±4.3.
-룩: kw_store_day / kw_store_night / kw_store_off / kw_store_glow
+룩: kw_store_day / kw_store_night / kw_store_off / kw_store_glow / kw_store_relight(불을 다시 켜는 장면: 벽 등불은 앞의 등불 소품으로 내려와 있어 고리만 남음)
 """
 import math
 import random
@@ -154,7 +154,8 @@ def back_wall(lk, on):
         K.capsule(G, (0.0, YB + 0.2, 8.66), (0.0, YB + 1.62, 8.66), 0.08, iron, 18)
         K.capsule(G, (0.0, YB + 0.24, 7.98), (0.0, YB + 0.86, 8.62), 0.08, iron, 16)
         G.build()
-        W.lamp(0.0, YB + 1.42, 8.88, 1.3, on)
+        if lk.get("kw") != "relight":
+            W.lamp(0.0, YB + 1.42, 8.88, 1.3, on)
         # 스위치 (kw_switch_big 의 작은 모양 자리): 크림 판 + 자두색 누름판, 켜지면 위, 꺼지면 아래가 눌림
         K.rbox("kw_sw_p", (-1.9, YB + 0.06, 4.6), (0.74, 0.24, 1.0), cream, bevel=0.07)
         K.rbox("kw_sw_k", (-1.9, YB + 0.2, 4.6), (0.38, 0.2, 0.56), plum, bevel=0.05, rot=(math.radians(-12 if on else 12), 0, 0))
@@ -260,7 +261,7 @@ def outside(kw, rng):
 def build(rng, lk):
     global LIT
     kw = lk.get("kw", "day")
-    LIT = on = kw != "off"
+    LIT = on = kw not in ("off", "relight")
     rng = random.Random(3101)
     F = K.Batch("kw_fl")
     F.box((0.0, (YB + YF) / 2, -0.5), (2 * X + 1.0, YF - YB + 0.9, 1.0), floor_mat())
@@ -286,6 +287,15 @@ def build(rng, lk):
         K.front_fill(fill, fe)
         S.sun(0.35, 14.0, 180.0, fill, 20.0, False).data.specular_factor = 0.0
         S.point((0.0, YB + 3.2, 5.8), "#ffb45c", 190.0 if kw == "glow" else 50.0, 0.7)
+    elif kw == "relight":
+        W.spot((4.6, 14.0, 9.0), (-0.4, -0.6, 2.2), 50.0, 1500.0, "#d4e0ff")
+        for s in (-1, 1):
+            W.spot((s * 4.3, YB + 0.5, 6.6), (s * 1.6, 5.0, 0.0), 62.0, 500.0, "#a8c0ff")
+        K.front_fill("#b8c8f8", 0.4)
+        S.sun(0.3, 14.0, 180.0, "#b0c4ff", 20.0, False).data.specular_factor = 0.0
+        for p, e, r in (((0.0, 3.6, 2.7), 230.0, 0.8), ((0.0, 10.5, 4.2), 330.0, 1.2)):                      # 등불 자리의 온기 / 등불 앞면
+            o = S.point(p, "#ffb060", e, r)
+            o.data.use_shadow, o.data.specular_factor = False, 0.2
     else:
         W.spot((4.6, 14.0, 9.0), (-0.4, -0.6, 2.2), 50.0, 4200.0, "#d4e0ff")
         for s in (-1, 1):

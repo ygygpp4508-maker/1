@@ -56,9 +56,10 @@ MV = mk("mv", 0.0, -12.0, 0.0, 22.0, 24.0)
 
 BEATS = [
     # 1 이 세상엔, 바위가 빵이고, 폭포가 국물인 땅이 있다
-    B(BR, {}, look=DAY,
-      props=[P("yg_mush_big", 4.6, 0.5, 0.0, name="mb", scale=0.7), mk("cv", 0.0, 0.0, 0.0, 14.0, 15.0)],
-      shots=[vshot(0, size=0.62, el=8, fov=58)],
+    B(BR, {"mj": [-1.4, 5.0, 180]}, look=DAY,
+      do=[dict(who="mj", do="hide", at=0.0), dict(who="mj", do="show", at="w5-0.02"), stroll("mj", -1.4, -2.5, 0.75, 0.8), fc("mj", "awe")],
+      props=[mk("ca", -8.0, -7.0, 2.0, 9.0, 11.0), mk("cb", 0.0, -5.0, 0.0, 9.0, 8.0), mk("cv", -0.4, 0.0, 0.0, 11.0, 12.0)],
+      shots=[vshot(0, "ca", size=0.62, el=4, fov=52), vshot("w3", "cb", size=0.60, el=10, fov=52), vshot("w5", "cv", size=0.62, el=3, fov=56)],
       sfx=loopsfx("yg_broth", 4, 0.45) + [["yg_truth", 0.2, 0.35]]),
     # 2a 나는 무진
     B(BR, {"mj": [0.0, 7.0, 0]}, look=DAY, text="나는 무진.",
@@ -261,7 +262,7 @@ BEATS = [
       sfx=[["yg_warm", "w5", 0.4]]),
     # 26a 괴물은 백 년 만에, 밥을 먹었다
     B(FD, {"mj": [-3.6, -2.0, 8]}, look=NIGHT, text="괴물은 백 년 만에, 밥을 먹었다.",
-      do=[hold("mj", "yg_rice_half", 0), pose("mj", EAT, -0.4, keep=True), fc("mj", "relief")],
+      do=[hold("mj", "yg_rice_half", 0), pose("mj", FRUITH, -0.4, keep=True), *ramp("mj", FRUITH, EAT, "w3", -0.3), *ramp("mj", EAT, FRUITH, "w4", 0.35), fc("mj", "smile"), fc("mj", "relief", "w3")],
       props=[mon("yg_mon_chew"), mk("cv", 0.0, -6.0, 0.0, 15.0, 17.0)],
       shots=[vshot(0, size=0.58, el=4, fov=56)],
       sfx=[["yg_bite", "w4", 0.55], ["yg_chew", "w4+0.3", 0.5]]),
@@ -358,7 +359,7 @@ BEATS = [
       shots=[sh(0, "mn", 0.46, "chest", 4, el=10, fov=50, move="push", amount=0.1, **W)],
       sfx=[["yg_heart", 0.0, 0.3], ["yg_tear", "w5", 0.4]]),
     # 39 무진: 미안해. 이제, 매일 같이 먹자
-    B(HM, {"mn": [-1.25, 9.4, 300, 0.8], "sd": [1.25, 9.4, 60]}, look=WARM,
+    B(HM, {"mn": [-1.25, 9.4, 300], "sd": [1.25, 9.4, 60]}, look=WARM,
       do=[pose("mn", {"arms.swing": (78, 78), "arms.raise": (20, 20), "head.nod": 8}, -0.4, keep=True), pose("sd", {"arms.swing": (62, 62), "arms.raise": (22, 22), "head.nod": -6}, -0.4, keep=True), fc("mn", "tearsmile"), fc("sd", "tearsmile")],
       shots=[sh(0, ["mn", "sd"], 0.36, "chest", 0, el=4, fov=50, move="push", amount=0.1, **W)],
       sfx=[["yg_warm", "w1", 0.45]]),

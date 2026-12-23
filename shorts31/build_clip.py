@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""엔진 클립 만들기 (29편): "으르렁산의 전설의 열매".
+"""엔진 클립 만들기 (31편): "무덤에서 깨어난 왕의 첫 출근".
 
 usage: python build_clip.py <engine_root> <voice_dir> [clip_name]
 writes <engine>/bounce/clips/<clip>/{plan.json, timings.json, captions.json, subs.json, audio/vo.wav, audio/music.wav}
@@ -7,7 +7,7 @@ writes <engine>/bounce/clips/<clip>/{plan.json, timings.json, captions.json, sub
 - 내레이션: tts.py 줄별 wav 를 감정 태그(쉼/음량)로 이어 붙여 TOTAL 초(2분 45초)로 맞춤
 - 게임 시스템 음성(sys): 살짝 겹친 맑은 울림
 - 자막: 엔진 자막은 끄고 subs.json 으로 overlay.py 에서 아래 자막 하나 (3편 스타일 테두리)
-- 인물: 직접 만든 yg_ 캐릭터 (머릿결 헤어 + 현실감 표정), 넘어짐/눕기 바닥 효과 없음
+- 인물: 직접 만든 kw_ 캐릭터 (머릿결 헤어 + 현실감 표정), 넘어짐/눕기 바닥 효과 없음
 - 음악: 10편부터 장면마다 곡을 바꿈 (CC0 곡 6개, 줄 번호에서 1.5초 겹치며 넘어감)
 """
 import json
@@ -219,12 +219,13 @@ CARRY_MOP = {"rarm.swing": 150, "rarm.raise": 16, "larm.swing": 4}      # 걸레
 STAND_MOP = {"rarm.swing": 60, "rarm.raise": 6, "larm.swing": 4, "head.nod": -4}
 CAST_ARMS = {"arms.swing": (105, 105), "arms.raise": (14, 14), "head.nod": -10, "torso.pitch": -2, "lleg.swing": 14, "rleg.swing": -12}
 
-CAST_MAP = {"mj": "yg_mujin", "mn": "yg_mujin_nolid", "mr": "yg_mujin_ride", "sd": "yg_sodam", "be": "yg_bello", "p0": "yg_pot0", "p1": "yg_pot1",
-            "v0": "yg_vil0", "v1": "yg_vil1", "v2": "yg_vil2"}
-BR, PP, FD, HM = "yg_broth", "yg_pepper", "yg_field", "yg_home"
-DAY, BSUN, HOT = "yg_broth_day", "yg_broth_sun", "yg_pepper_hot"
-DUSK, NIGHT, MORN, RUN = "yg_field_dusk", "yg_field_night", "yg_field_morning", "yg_field_run"
-DIM, WARM = "yg_home_dim", "yg_home_warm"
+CAST_MAP = {"kg": "kw_king", "kw": "kw_king_work", "kp": "kw_king_past", "kd": "kw_king_gold", "na": "kw_nare", "ko": "kw_kong", "md": "kw_maid",
+            "m2": "kw_maid2", "m3": "kw_maid3", "ge": "kw_gen", "q0": "kw_poor0", "q1": "kw_poor1", "q2": "kw_poor2",
+            "p0": "kw_ppl0", "p1": "kw_ppl1", "p2": "kw_ppl2", "p3": "kw_ppl3", "p4": "kw_ppl4"}
+TB, PA, SR, ST = "kw_tomb", "kw_past", "kw_store", "kw_street"
+TDK, TOP, PCOLD, PWARM = "kw_tomb_dark", "kw_tomb_open", "kw_past_cold", "kw_past_warm"
+RDAY, RNT, ROFF, RGLOW = "kw_store_day", "kw_store_night", "kw_store_off", "kw_store_glow"
+SDAY, SNT, SOFF, SDAWN = "kw_street_day", "kw_street_night", "kw_street_off", "kw_street_dawn"
 W = dict(world_az=True, drift=0.12)      # 카메라가 계속 다가가는 속도 (%/프레임)
 
 HUG = {"arms.swing": (88, 88), "arms.raise": (-16, -16), "head.nod": 6}
@@ -352,9 +353,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 exec(compile(open(os.path.join(HERE, "beats.py"), encoding="utf8").read(), "beats.py", "exec"))      # BEATS
 
 # ------------------------------------------------------------------ 음악·목소리
-MUSIC_DIR = "/mnt/project-files/29편_으르렁산의_전설의_열매/music/"
-MUSIC = [(0, "1_맛의땅_piano_strings.wav", 0.0, 0.0), (4, "2_맛사냥_adventure_violin.wav", 0.0, -1.0), (13, "3_산이눈을떴다_dramatic_orchestra.wav", 0.0, 0.0),
-         (19, "4_꼬르륵_pizzicato.wav", 0.0, -1.0), (29, "5_빈의자_piano_trio.wav", 10.0, 0.0), (39, "6_긴식탁_folk_violin.wav", 0.0, 0.0)]
+MUSIC_DIR = "/mnt/project-files/31편_무덤에서_깨어난_왕의_첫_출근/music/"
+MUSIC = [(0, "1_무덤_mystery_plucked.wav", 0.0, 0.0), (5, "2_첫출근_string_quartet.wav", 0.0, -1.0), (14, "3_밤의가게_lullaby.wav", 0.0, -0.5),
+         (23, "4_꺼진불_melancholy_violin.wav", 0.0, 0.0), (33, "5_천년의불_piano_climax.wav", 0.0, 0.0), (35, "6_환한아침_joyful_strings.wav", 0.0, 0.0)]
 
 
 def fx_voice(x, spk):
@@ -403,20 +404,20 @@ def music_bed(subs, total, out):
 
 
 
-# ------------------------------------------------------------------ 표정: 새 표정 세트 rb_ (make_faces_rb.py) -> yg_<인물>_<표정>
+# ------------------------------------------------------------------ 표정: 새 표정 세트 rb_ (make_faces_rb.py) -> kw_<인물>_<표정>
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "engine_ext"))
 from make_faces_rb import talk  # noqa: E402
 
-WHO = {"mj": "mujin", "mn": "mujin", "mr": "mujin", "sd": "sodam", "be": "bello"}
-SPK = {"mujin": ("mj", "mn", "mr"), "sodam": ("sd",), "bello": ("be",)}
+WHO = {"kg": "king", "kw": "king", "kp": "king", "kd": "king", "na": "nare", "ko": "kong"}
+SPK = {"king": ("kg", "kw", "kp", "kd"), "nare": ("na",), "kong": ("ko",), "gen": ("ge",)}
 TALK = True          # 말하는 입 움직임 끄기: False
 
 
 def map_faces(beats):
     for b in beats:
         for d in b["do"]:
-            if "face" in d and not d["face"].startswith("yg_"):
-                d["face"] = "yg_%s_%s" % (WHO.get(d["who"], "extra"), d["face"])
+            if "face" in d and not d["face"].startswith("kw_"):
+                d["face"] = "kw_%s_%s" % (WHO.get(d["who"], "extra"), d["face"])
 
 
 def secs(v, wt):
@@ -514,7 +515,7 @@ def early(beats):
 
 def main():
     eng, vdir = sys.argv[1], sys.argv[2]
-    name = sys.argv[3] if len(sys.argv) > 3 else "growl_mountain"
+    name = sys.argv[3] if len(sys.argv) > 3 else "king_shift"
     clip = os.path.join(eng, "bounce", "clips", name)
     os.makedirs(os.path.join(clip, "audio"), exist_ok=True)
     wavs = []
@@ -574,7 +575,7 @@ def main():
         for b in beats:
             b["props"] = [p for p in b["props"] if p.get("color") == "none" or p.get("prop") in have]
             b["do"] = [d for d in b["do"] if d.get("do") != "hold" or d["item"] in have]
-        for k_, a_ in dict(mj="pk_maru", mn="pk_maru", sd="pk_maru", be="pk_cap", p0="pk_crew0", p1="pk_crew1", v0="pk_crew0", v1="pk_crew1", v2="pk_crew2").items():
+        for k_, a_ in dict(kg="yg_mujin_nolid", kw="yg_mujin_nolid", kp="yg_mujin_nolid", kd="yg_mujin_nolid", na="yg_pot1", ko="yg_sodam", md="yg_sodam", m2="yg_pot1", m3="yg_pot1", ge="yg_bello_sit", q0="yg_vil0", q1="yg_vil2", q2="yg_sodam", p0="yg_vil0", p1="yg_vil2", p2="yg_pot1", p3="yg_vil2", p4="yg_vil0").items():
             if not os.path.isdir(os.path.join(eng, "assets", "avatars_classic", CAST_MAP[k_])):
                 CAST_MAP[k_] = a_
     used = {k for b in beats for k in b["place"]}

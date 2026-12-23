@@ -10,5 +10,5 @@ done
 cd $X
 for f in yg_*install*.py; do [ -f "$f" ] && echo "- $f" && $PY $f $E 2>&1 | tail -1; done
 $PY make_faces_rb.py $E yg:mujin,sodam,bello,extra 2>&1 | tail -1
-if [ "$1" != nocast ] && [ -f yg_cast.py ]; then $PY yg_cast.py $E 2>&1 | tail -2; fi
+if [ "$1" != nocast ]; then for f in yg_cast.py yg_cast_b.py; do [ -f $f ] && $PY $f $E 2>&1 | tail -2; done; fi
 cp "$W/29편 효과음/sfx/"*.wav $E/assets/sfx/

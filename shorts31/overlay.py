@@ -52,6 +52,14 @@ MANUAL = ["뚝, 뚝.|다리가, 뒤에서부터|무너졌다.", "보물은 앞�
 MANUAL = {m.replace("|", " "): m.split("|") for m in MANUAL}
 
 
+MANUAL.update({                                         # 31편: 뜻이 끊기지 않게 직접 나눈 자막
+    "그리고 매일 밤 열두 시, 문밖에 꼬마 하나가 서 있었다.": ["그리고 매일 밤", "열두 시,", "문밖에 꼬마 하나가", "서 있었다."],
+    "대답이 없었다. 보물은 하나도 없고, 금관은, 나무 왕관으로 바뀌어 있었다.": ["대답이 없었다.", "보물은 하나도 없고,", "금관은,", "나무 왕관으로", "바뀌어 있었다."],
+    "천 년 동안, 고생했다. 정말, 고맙다.": ["천 년 동안,", "고생했다.", "정말, 고맙다."],
+    "폐하! 소인도, 면접 보러 왔습니다!": ["폐하!", "소인도,", "면접 보러 왔습니다!"],
+})
+
+
 def chunks(text, maxc=13):
     """Split a caption into short one-line chunks at word boundaries. Picks the split with the best score:
     lines near maxc, prefer breaking after , . ? !, never end a line on a word that leans on the next one

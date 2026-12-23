@@ -350,8 +350,8 @@ BEATS = [
     # 37b 소담이는 빈 의자 옆에서, 혼자 밥을 먹었다
     B(HM, SDP, look=DIM, text="소담이는 빈 의자 옆에서, 혼자 밥을 먹었다.",
       do=[*seat("sd"), hold("sd", "yg_spoon", 0), pose("sd", SPOON, -0.4, keep=True), fc("sd", "calm_sad"), look("sd", 0, 14, "w2")],
-      props=[P("yg_bowl", 0.75, TBL - 0.2, 2.0, name="bw"), mk("cv", 0.0, TBL, 0.0, 8.0, 6.6)],
-      shots=[vshot(0, size=0.54, el=0, fov=54)],
+      props=[P("yg_bowl", 0.75, TBL - 0.2, 2.0, name="bw"), mk("cv", 0.75, TBL, 0.0, 8.0, 6.6)],
+      shots=[vshot(0, size=0.49, el=0, fov=54)],
       sfx=[["yg_plate", "w2", 0.35]]),
     # 38 동생이 잃어버린 건, 맛이 아니라, 나였다
     B(HM, {"mn": [0.0, 9.6, 0]}, look=WARM,

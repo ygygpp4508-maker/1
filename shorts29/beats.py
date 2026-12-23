@@ -116,7 +116,7 @@ BEATS = [
     # 8 소담: 미안해, 오빠. 아무 맛도 안 나
     B(HM, BOTH, look=DIM,
       do=[*seat("sd"), *seat("mn"), hold("sd", "yg_spoon", 0), pose("sd", SPOON, -0.4, keep=True), fc("sd", "calm_sad"), fc("sd", "teary", "w3"), fc("mn", "smile"), fc("mn", "worried", "w2")],
-      props=[P("yg_dish2", 1.5, TBL - 0.1, 2.0, name="d2"), P("yg_dish1", -1.5, TBL, 2.0, name="d1"), mk("cv", 0.0, TBL, 0.0, 8.0, 6.6)],
+      props=[P("yg_dish2", 1.9, TBL - 0.1, 2.0, name="d2"), P("yg_dish1", -0.05, TBL + 0.3, 2.0, name="d1"), mk("cv", 0.0, TBL, 0.0, 8.0, 6.6)],
       shots=[sh(0, "sd", 0.36, "chest", 2, el=-1, fov=50, move="push", amount=0.05, **W), vshot("w2", size=0.54, el=0, fov=54)],
       sfx=[["yg_plate", 0.0, 0.3], ["yg_fire", 0.0, 0.25]]),
     # 9a 남은 건 하나. 잃어버린 맛이 돌아온다는,

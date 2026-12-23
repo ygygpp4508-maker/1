@@ -522,7 +522,7 @@ def _build_mon(k, kind):
     def torso(kk):
         _torso(kk)
         if kind in ("bloom", "happy", "run"):
-            _garden(kk, kind == "bloom")
+            _garden(kk, kind == "bloom", kind == "run")
     J["body"] = _pivot(k, "yg_body", (0, 0, 0), torso)
     J["belly"] = _pivot(k, "yg_belly", (0, 0.6, 6.0), _belly)
 
@@ -602,10 +602,17 @@ def _build_mon(k, kind):
 NOFRUIT = [False]
 
 
-def _garden(k, grow):
+# 고개를 숙이거나 달릴 때 뿔·머리에 닿는 꽃은 뺌 (번호 = _flowers 순서, 나머지 꽃의 자리·색·피는 때는 그대로)
+SKIP = {14, 22, 28}
+SKIP_RUN = SKIP | {16, 19, 20, 21, 25, 26, 27, 29, 31, 32, 34, 36}
+
+
+def _garden(k, grow, run=False):
     from mathutils import Vector
     fl = _flowers()
     for i, (p, n, R, col, h) in enumerate(fl):
+        if i in (SKIP_RUN if run else SKIP):
+            continue
         d = Vector((n[0] * 0.9, n[1] + 0.25, n[2])).normalized()
         e = d.to_track_quat("Z", "Y").to_euler()
         p = _pivot(k, "ygfl_%02d" % i, tuple(p), lambda kk: _flower(kk, R, col, h), rot=tuple(math.degrees(v) for v in e))

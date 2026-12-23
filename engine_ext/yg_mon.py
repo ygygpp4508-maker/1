@@ -352,24 +352,11 @@ FRUIT, FS = (0.0, -4.6), 1.3
 
 
 def _fruit(k):
-    """빛나는 첫맛 열매: 복숭아와 별을 섞은 모양 (원점 = 아래 가운데, 높이 3)."""
-    n, m, V, F = 80, 40, [], []
-    for j in range(m + 1):
-        t = math.pi * j / m
-        for i in range(n):
-            a = TAU * i / n
-            s = 1 + 0.17 * math.cos(5 * a) * math.sin(t) ** 1.5
-            z = math.cos(t) * (1.0 + 0.16 * math.cos(t)) - 0.3 * math.exp(-(t / 0.3) ** 2)
-            V.append((1.35 * s * math.sin(t) * math.sin(a), 1.35 * s * math.sin(t) * math.cos(a), 1.45 + 1.3 * z))
-    for j in range(m):
-        for i in range(n):
-            F.append((j * n + i, j * n + (i + 1) % n, (j + 1) * n + (i + 1) % n, (j + 1) * n + i))
-    _smooth(k, V, F, "#ffab7d", 0.35, 0.55)
-    _tube(k, [(0, 0, 2.4), (0.05, 0, 2.9), (0.2, 0, 3.25)], [0.13, 0.11, 0.13], STEM, 12, 0.7)
-    for s in (-1, 1):
-        P = MU._spline([(0, 0, 2.75), (s * 0.7, 0.1, 3.15), (s * 1.5, 0.2, 2.95), (s * 1.95, 0.25, 2.5)], 6)
-        q = len(P)
-        _tube(k, P, [max(0.03, 0.42 * math.sin(math.pi * (0.06 + 0.94 * i / (q - 1)))) for i in range(q)], "#6dbb4e", 16, 0.6, flat=0.3)
+    """첫맛 열매: 손 소품·클로즈업(yg_props.yg_fruit)과 똑같은 별 모양 (원점 = 아래 가운데)."""
+    import yg_props as Y
+    S = 3.3
+    Y._fruit_body(k, S, Y.FRUIT_CZ * S, 0.3)
+    Y._fruit_top(k, S, Y.FRUIT_CZ * S)
 
 
 def _sprout(k):

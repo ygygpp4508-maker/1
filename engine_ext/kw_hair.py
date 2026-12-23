@@ -148,7 +148,7 @@ def _amber_front(H, rng):
 
 
 def _bob(H, rng):
-    H.cap(OFF * 0.8, front_line=0.3, back_low=-0.38, side_low=-0.2)
+    H.cap(OFF * 0.8, front_line=0.3, back_low=-0.34, side_low=-0.2)
     for layer in range(3):
         n = 38
         for k in range(n):

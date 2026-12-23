@@ -35,7 +35,7 @@ BEATS = [
     # 1a 천 년 만에, 눈을 떴다.
     B(TB, {}, look=TDK, text="천 년 만에, 눈을 떴다.",
       props=[P("kw_coffin_open", 0.0, 0.0, 0.0, name="cf", delay="w3"), mk("cv", 0.0, 1.0, 0.0, 9.5, 9.5)],
-      shots=[vshot(0, size=0.58, el=14, fov=54)],
+      shots=[vshot(0, size=0.58, el=8, fov=54)],
       sfx=[["kw_tomb_air", 0.0, 0.5], ["kw_drip", 0.4, 0.4], ["kw_stone", "w3", 0.6]]),
     # 1b 무덤 속이었다.
     B(TB, {"kg": [0.0, 0.8, 0, 4.7]}, look=TDK, text="무덤 속이었다.",

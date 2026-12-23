@@ -94,7 +94,7 @@ BEATS = [
       shots=[sh(0, "na", 0.44, "chest", 5, el=2, fov=52, move="push", amount=0.06, **W)],
       sfx=[["kw_chime", 0.0, 0.5], ["kw_hum", 0.0, 0.2]]),
     # 7b 일주일만 일할, 알바 면접 오셨죠?
-    B(RM, {"na": [1.9, 4.6, 10], "kg": [-1.9, 5.4, 320]}, look=RDAY, text="일주일만 일할, 알바 면접 오셨죠?",
+    B(RM, {"na": [2.1, 4.6, 10], "kg": [-2.1, 5.4, 320]}, look=RDAY, text="일주일만 일할, 알바 면접 오셨죠?",
       do=[fc("na", "excited"), pose("na", SHRUG_S, 0, keep=True), fc("kg", "shock"), fc("kg", "suspicious", "w3")],
       shots=[sh(0, ["na", "kg"], 0.36, "chest", 0, el=4, fov=52, move="push", amount=0.06, **W)],
       sfx=[["kw_hum", 0.0, 0.2], ["kw_comic", "w3", 0.3]]),
@@ -114,7 +114,7 @@ BEATS = [
       shots=[sh(0, "kg", 0.47, "chest", 4, el=2, fov=52, move="push", amount=0.06, **W)],
       sfx=[["kw_comic", "w2", 0.35]]),
     # 10b 알바 자리는, 하나 있었다.
-    B(RM, {"kw": [-1.9, 5.2, 340], "na": [1.9, 5.0, 15]}, look=RDAY, text="알바 자리는, 하나 있었다.",
+    B(RM, {"kw": [-2.1, 5.2, 340], "na": [2.1, 5.0, 15]}, look=RDAY, text="알바 자리는, 하나 있었다.",
       do=[fc("na", "laugh"), pose("na", CLAP, 0, keep=True), fc("kw", "flustered"), look("kw", 0, 16, "w1")],
       shots=[sh(0, ["na", "kw"], 0.36, "chest", 0, el=4, fov=52, move="push", amount=0.06, **W)],
       sfx=[["kw_whoosh", 0.0, 0.35], ["kw_warm", "w2", 0.35]]),
@@ -172,7 +172,7 @@ BEATS = [
       shots=[vshot(0, size=0.50, el=1)],
       sfx=[["kw_fire", 0.0, 0.25], ["kw_warm", "w2", 0.35]]),
     # 16c 이유는, 아무도 몰라요.
-    B(RM, {"na": [1.8, 5.6, 20], "kw": [-1.8, 5.6, 335]}, look=RNT, text="이유는, 아무도 몰라요.",
+    B(RM, {"na": [2.15, 5.6, 20], "kw": [-2.15, 5.6, 335]}, look=RNT, text="이유는, 아무도 몰라요.",
       do=[fc("na", "worried"), pose("na", SHRUG_S, 0, keep=True), fc("kw", "suspicious"), look("kw", 10, 0, 0.0)],
       shots=[sh(0, ["na", "kw"], 0.36, "chest", 0, el=4, fov=52, move="push", amount=0.05, **W)],
       sfx=[["kw_hum", 0.0, 0.2]]),
@@ -333,7 +333,7 @@ BEATS = [
       shots=[sh(0, "md", 0.42, "chest", 4, el=2, fov=52, move="push", amount=0.06, **W)],
       sfx=[["kw_ignite", 0.0, 0.4]]),
     # 32b 그 딸이, 또 그 딸의 딸이,
-    B(PA, {"m2": [1.9, 6.0, 10], "m3": [-1.9, 6.0, 350]}, look=PWARM, text="그 딸이, 또 그 딸의 딸이,",
+    B(PA, {"m2": [2.15, 6.0, 10], "m3": [-2.15, 6.0, 350]}, look=PWARM, text="그 딸이, 또 그 딸의 딸이,",
       do=[d for k in ("m2", "m3") for d in (hold(k, "kw_lamp", 0), pose(k, LAMPH, 0, keep=True))] + fcs("smile", "m2", "m3"),
       shots=[sh(0, "m2", 0.44, "chest", 4, el=2, fov=52, move="push", amount=0.04, **W), sh("w2", ["m2", "m3"], 0.36, "chest", 0, el=3, fov=52, move="push", amount=0.05, **W)],
       sfx=[["kw_ignite", 0.0, 0.35], ["kw_ignite", "w2", 0.4]]),
@@ -359,12 +359,12 @@ BEATS = [
       shots=[vshot(0, size=0.50, el=1)],
       sfx=[["kw_click_on", "w1", 0.6], ["kw_powerup", "w1", 0.45], ["kw_ignite", "w1", 0.45]]),
     # 35 왕: 천 년 동안, 고생했다. 정말, 고맙다.
-    B(RM, {"kw": [-1.8, 5.4, 335], "na": [1.8, 5.4, 25]}, look=RGLOW,
+    B(RM, {"kw": [-2.15, 5.4, 335], "na": [2.15, 5.4, 25]}, look=RGLOW,
       do=[fc("kw", "teary"), fc("kw", "tearsmile", "w4"), *ramp("kw", {}, {"torso.pitch": 12, "head.nod": 12, "arms.swing": (20, 20)}, "w4", 0.0), fc("na", "teary"), fc("na", "cry", "w4")],
       shots=[sh(0, "kw", 0.51, "chest", 5, el=0, fov=50, move="push", amount=0.06, **W), sh("w4", ["kw", "na"], 0.38, "chest", 0, el=4, fov=52, move="push", amount=0.06, **W)],
       sfx=[["kw_warm", 0.0, 0.45], ["kw_tear", "w4", 0.35]]),
     # 36a 그때, 문이 열렸다.
-    B(RM, {"kw": [-1.8, 4.6, 350], "na": [1.8, 4.6, 10]}, look=RGLOW, text="그때, 문이 열렸다.",
+    B(RM, {"kw": [-2.1, 4.6, 350], "na": [2.1, 4.6, 10]}, look=RGLOW, text="그때, 문이 열렸다.",
       do=fcs("tearsmile", "kw", "na") + [fc("kw", "shock", "w1"), fc("na", "shock", "w1")],
       shots=[sh(0, ["kw", "na"], 0.36, "chest", 0, el=4, fov=52, move="push", amount=0.06, **W)],
       sfx=[["kw_door", "w1", 0.55], ["kw_chime", "w1+0.3", 0.5]]),

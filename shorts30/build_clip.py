@@ -221,7 +221,7 @@ STAND_MOP = {"rarm.swing": 60, "rarm.raise": 6, "larm.swing": 4, "head.nod": -4}
 CAST_ARMS = {"arms.swing": (105, 105), "arms.raise": (14, 14), "head.nod": -10, "torso.pitch": -2, "lleg.swing": 14, "rleg.swing": -12}
 
 CAST_MAP = {"nr": "ud_narae", "sb": "ud_sebin", "o0": "ud_own0", "o1": "ud_own1", "o2": "ud_own2", "o3": "ud_own3", "o4": "ud_own4", "o5": "ud_own5",
-            "o6": "ud_vil0", "o7": "ud_vil1", "o8": "yg_vil1"}
+            "o6": "ud_vil0", "o7": "ud_vil1", "o8": "yg_vil2"}
 YD, MK, RC, SK, BN = "ud_yard", "ud_market", "ud_race", "ud_sky", "ud_barn"
 DAY, SUN, NIGHT, MDUSK = "ud_yard_day", "ud_yard_sun", "ud_yard_night", "ud_market_dusk"
 RDAY, SKY, SKYUP = "ud_race_day", "ud_sky_day", "ud_sky_up"

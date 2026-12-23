@@ -488,19 +488,9 @@ def ud_tags(k):
 
 
 def _gold_dragon(k):
-    """앉은 금빛 드래곤 조각상 (높이 약 4.4, +y 를 봄, 원점 = 받침 위)."""
-    g = dict(rough=0.28)
-    _blob(k, [(0, 0, 0.75, 0.8, 0.85, 0.75), (0, 0.12, 1.45, 0.6, 0.62, 0.65), (0.5, 0.45, 0.32, 0.36, 0.5, 0.3), (-0.5, 0.45, 0.32, 0.36, 0.5, 0.3)], GOLD, voxel=0.07, smooth=5, rough=0.28)
-    _stube(k, [(0, 0.1, 1.7), (0, 0.28, 2.3), (0, 0.12, 2.85), (0, 0.2, 3.3)], [0.5, 0.36, 0.3, 0.32], GOLD, sides=28, **g)
-    _blob(k, [(0, 0.2, 3.42, 0.46, 0.5, 0.42), (0, 0.72, 3.3, 0.3, 0.42, 0.24)], GOLD, voxel=0.05, smooth=4, rough=0.28)
-    for q in (1, -1):
-        _stube(k, [(q * 0.24, 0.05, 3.7), (q * 0.42, -0.2, 4.05), (q * 0.4, -0.5, 4.38)], [0.13, 0.09, 0.03], GOLD_DK, sides=16, rough=0.35)
-        k.sphere(1.0, (q * 0.3, 0.6, 3.52), "#4a2d12", scale=(0.07, 0.06, 0.09), rough=0.2)
-        W = _curve([(0, 0), (0.5, 1.0), (1.35, 1.75), (1.5, 1.0), (1.18, 0.72), (1.2, 0.2), (0.8, 0.15), (0.62, -0.3), (0.3, -0.25)], 4)
-        _pivot(k, "wing", (q * 0.35, -0.4, 1.75), lambda kk: _bevel(_prism(kk, [(q * a, b) for a, b in W], 0.16, GOLD_HI, "xz", 0.0, rough=0.3), 0.05), rot=(0, 0, q * 14))
-    for i in range(4):
-        k.sphere(1.0, (0, 0.62 + 0.03 * (i == 1), 0.62 + 0.36 * i), GOLD_HI, scale=(0.4 - 0.05 * i, 0.25 - 0.04 * i, 0.15), rough=0.3)
-    _stube(k, [(0.3, -0.6, 0.3), (1.1, -0.45, 0.22), (1.4, 0.2, 0.22), (1.15, 0.8, 0.24), (0.75, 1.05, 0.3)], [0.34, 0.27, 0.21, 0.14, 0.05], GOLD, sides=20, **g)
+    """진열용 작은 금빛 드래곤: 세빈의 드래곤(ud_gold_stand)과 같은 우리 모양을 줄인 것 (높이 약 3.6, 원점 = 받침 위)."""
+    import ud_riv
+    _pivot(k, "mini", (0, 0.1, 0), ud_riv.BUILDERS["ud_gold_stand"], scale=0.42)
 
 
 def ud_price(k):
@@ -509,7 +499,7 @@ def ud_price(k):
     k.box((6.5, 2.9, 1.3), (0, 0, 1.15), "#9a63a5", rough=0.7, bevel=0.08)
     k.box((7.0, 3.4, 0.4), (0, 0, 2.0), "#7a4a86", rough=0.6, bevel=0.1)
     k.cyl(1.55, 0.34, (1.6, 0, 2.36), "#d8415a", sides=64, rough=0.8, bevel=0.1)                                   # 붉은 방석
-    _pivot(k, "statue", (1.6, -0.1, 2.52), _gold_dragon, rot=(0, 0, -14))
+    _pivot(k, "statue", (1.6, -0.1, 2.52), _gold_dragon, rot=(0, 0, -22))
     k.cyl(0.13, 2.0, (-1.75, 0.3, 3.1), WOOD_DK, sides=24, rough=0.7)
     k.cyl(0.6, 0.18, (-1.75, 0.3, 2.28), WOOD_DK, sides=40, rough=0.7, bevel=0.05)
     _bevel(_plate(k, 3.3, 3.0, 0.24, WOOD, -1.75, 0.5, 5.0, 0.35, rough=0.7), 0.05)                                 # 앞면 0.62
@@ -868,7 +858,7 @@ def ud_piggy(k):
 
 def ud_handset(k):
     """빨간 수화기 (손 소품, 길이 2.5, 세움: 손잡이가 z 방향, 원점 = 손잡이 가운데, 듣고 말하는 쪽이 +y)."""
-    _pivot(k, "hs", (0, 0, 0), lambda kk: _pivot(kk, "h", (0, 0, 0), _handset, rot=(0, 90, 0)), rot=(0, 0, -90))
+    _pivot(k, "hs", (0, 0, 0), lambda kk: _pivot(kk, "h", (0, 0, 0), _handset, rot=(0, 90, 0), scale=0.76), rot=(0, 0, -90))
 
 
 def ud_pen(k):
@@ -959,6 +949,6 @@ SIZES = {
     "ud_start": dict(size=(20.4, 1.9, 11.4)), "ud_goal": dict(size=(14.4, 1.9, 10.4)), "ud_coins": dict(size=(4.0, 3.4, 1.9)), "ud_podium": dict(size=(5.4, 4.4, 1.5)),
     "ud_confetti": dict(size=(14.0, 4.0, 11.0)), "ud_spark": dict(size=(10.0, 2.0, 9.0)), "ud_dust": dict(size=(9.0, 3.5, 3.0)), "ud_boomring": dict(size=(11.0, 11.0, 2.0)),
     "ud_ad_hand": dict(size=(1.5, 0.2, 1.95), hand=True, grip=(0.0, 0.1, -1.35), hold_rot=_R90), "ud_piggy": dict(size=(1.3, 1.9, 1.7), hand=True, grip=(0.0, 0.42, -1.35), hold_rot=_R90),
-    "ud_handset": dict(size=(0.8, 0.9, 2.6), hand=True, grip=(0.0, 0.1, -1.3), hold_rot=_R90), "ud_pen": dict(size=(0.55, 0.55, 2.95), hand=True, grip=(0.0, -0.8, -1.3), hold_rot=_R90),
+    "ud_handset": dict(size=(0.65, 0.7, 2.2), hand=True, grip=(-0.471, -0.087, -0.605), hold_rot=(6.4, 100.0, 94.7)), "ud_pen": dict(size=(0.55, 0.55, 2.95), hand=True, grip=(0.0, -0.8, -1.3), hold_rot=_R90),
     "ud_goldbag": dict(size=(1.5, 1.5, 1.85), hand=True, grip=(0.0, 0.42, -1.3), hold_rot=_R90), "ud_newbox": dict(size=(2.5, 2.1, 2.2), hand=True, grip=(-1.5, -0.5, -1.75), hold_rot=_R90),
 }

@@ -386,7 +386,9 @@ def _fire(k, org, d, L, R, P, kind="loop", n=16, seed=3):
         for j in range(M):
             F += [(j * N + i, j * N + (i + 1) % N, (j + 1) * N + (i + 1) % N, (j + 1) * N + i) for i in range(N)]
         _smooth(kk, V, F, col, 0.6, em)
-    for layer, (cnt, lf, rf, col, em) in enumerate(((n, 1.0, 1.0, FIRE[0], 0.9), (n, 0.8, 0.78, FIRE[1], 1.2), (int(n * 0.75), 0.56, 0.56, FIRE[2], 1.6), (int(n * 0.5), 0.34, 0.36, FIRE[3], 2.0))):
+    # loop: 불꽃 혀는 같은 색 겉불(shell) 속에서만 나고 사라져서, 안쪽 불을 뚫고 점처럼 튀는 곳이 없음
+    LAY = ((n, 1.0, 1.0, FIRE[0], 0.9), (n, 0.8, 0.78, FIRE[1], 1.2), (int(n * 0.75), 0.56, 0.56, FIRE[2], 1.6), (int(n * 0.5), 0.34, 0.36, FIRE[3], 2.0))
+    for layer, (cnt, lf, rf, col, em) in enumerate(LAY[:1] if kind == "loop" else LAY):
         for i in range(cnt):
             ph, an, sp = i / cnt, TAU * (i * 0.382 + 0.13 * layer), rnd.uniform(0.25, 0.75)
             p = _pivot(k, "fire", (0, 0, 0), lambda kk: tongue(kk, col, em), rot=rot)
@@ -407,15 +409,15 @@ def _fire(k, org, d, L, R, P, kind="loop", n=16, seed=3):
                 else:
                     r = R * rf * g * min(1.0, 0.42 + 1.4 * t) * min(1.0, (1 - t) / 0.55) ** 0.7 * min(1.0, t / 0.05)
                 w = R * rf * (0.8, 0.8, 0.3, 0.2)[layer] * sp * math.sin(math.pi * min(1, t * 1.1)) if t > 0 else 0
-                pos = org + d * L * lf * t ** 0.9 + (a * math.cos(an + 2.0 * t) + b * math.sin(an + 2.0 * t)) * w
+                pos = org + d * L * lf * (0.5 + 0.42 * t if kind == "loop" else t ** 0.9) + (a * math.cos(an + 2.0 * t) + b * math.sin(an + 2.0 * t)) * w
                 lo.append((f, tuple(pos)))
                 sc.append((f, (r * 0.5, r * 0.5, r * (0.95 + 0.5 * t))))
             _keys(p, "location", lo, "LINEAR", cyc=kind == "loop")
             _keys(p, "scale", sc, "LINEAR", cyc=kind == "loop")
     if kind == "loop":                                                                    # 끊기지 않는 굵은 심지
-        for q, (lf, rf, col, em) in enumerate(((0.8, 0.62, FIRE[1], 1.2), (0.62, 0.5, FIRE[2], 1.6), (0.44, 0.36, FIRE[3], 2.0))):
-            p = _pivot(k, "core", tuple(org), lambda kk: tongue_core(kk, col, em), rot=rot)
-            _keys(p, "scale", [(f, (R * rf * (1 + 0.08 * math.sin(TAU * (3 * (f - 1) / P + q * 0.3))),) * 2 + (L * lf * (1 + 0.09 * math.sin(TAU * (4 * (f - 1) / P + q * 0.21))),)) for f in range(1, P + 2)], "LINEAR", cyc=True)
+        for q, (at, lf, rf, col, em) in enumerate(((0.0, 0.7, 0.62, FIRE[1], 1.2), (0.24, 0.74, 0.8, FIRE[0], 0.9))):       # 안불, 겉불
+            p = _pivot(k, "core", tuple(org + d * L * at), lambda kk: tongue_core(kk, col, em), rot=rot)
+            _keys(p, "scale", [(f, (R * rf * (1 + 0.05 * math.sin(TAU * (3 * (f - 1) / P + q * 0.3))),) * 2 + (L * lf * (1 + 0.07 * math.sin(TAU * (4 * (f - 1) / P + q * 0.21))),)) for f in range(1, P + 2)], "LINEAR", cyc=True)
 
 
 def tongue_core(k, col, em):
@@ -533,7 +535,7 @@ def _pose(kind, f):
         p["head"] = (0, 0, 0.08 * up)
         w = 0.28 * S(4, 0, v)
         p["arm"], p["arm2"] = (1.72, 0.3, 1.9 + w), (1.72, 0.3, 1.9 + w)
-        p["wing"] = (48 * S(6, 0, v),)
+        p["wing"] = (48 * S(4, 0, v),)
         p["tail"] = (-8 * up, 0, 0)
         return p
     if kind == "hat":
@@ -562,11 +564,11 @@ def _pose(kind, f):
         return p
     if kind == "push":                                                         # 1→24 힘 꽉
         t = _e((f - 1) / 9)
-        j = (0.035 * math.sin(f * 2.6)) * _e((f - 8) / 6)
+        j = (0.028 * math.sin(f * 1.7)) * _e((f - 8) / 6)
         q = _sweep(STAND, dict(STAND, body=(0, 0, -0.14), tsc=(1.1, 1.1, 0.93), head=(0, 0.06, -0.24), hrot=(-6, 0, 0), arm=(1.3, 0.98, 1.42), arm2=(1.3, 0.98, 1.42), lid=CLOSED["tight"], brow=(-0.06, 24), cheek=(1.42,), blush=(2.1,), tail=(-26, 0, 0), wing=(24,), m=("wobble",)), t)
         q["head"] = (q["head"][0] + j, q["head"][1], q["head"][2] + 0.5 * j)
         q["body"] = (q["body"][0] - 0.6 * j, 0, q["body"][2])
-        q["wing"] = (24 * t + 260 * j,)
+        q["wing"] = (24 * t + 130 * j,)
         q["m"] = ("cat",) if f < 5 else ("wobble",)
         return q
     if kind == "puff":                                                         # 1~11 들숨, 12~15 푸슉, 끝은 머쓱
@@ -602,7 +604,7 @@ def _pose(kind, f):
         w = 0.55 * z
         p["arm"], p["arm2"] = (1.42 + 0.2 * z, 0.62, 1.28 + w), (1.42 + 0.2 * z, 0.62, 1.28 + w)
         p["lrot"] = p["lrot2"] = (-14 * o, 0, 0)
-        p["wing"] = (40 * z * math.sin(f * 1.9),)
+        p["wing"] = (-74 + 7 * z * math.sin(f * 1.3),)                       # 접어 내려 얼굴과 겹치지 않게
         p["m"] = ("cat",) if f < 9 else ("o",)
         return p
     if kind in ("fly", "up"):

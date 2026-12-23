@@ -56,8 +56,8 @@ MV = mk("mv", 0.0, -12.0, 0.0, 22.0, 24.0)
 
 BEATS = [
     # 1 이 세상엔, 바위가 빵이고, 폭포가 국물인 땅이 있다
-    B(BR, {"mj": [-1.4, 5.0, 180]}, look=DAY,
-      do=[dict(who="mj", do="hide", at=0.0), dict(who="mj", do="show", at="w5-0.02"), stroll("mj", -1.4, -2.5, 0.75, 0.8), fc("mj", "awe")],
+    B(BR, {"mj": [-1.4, 5.2, 180]}, look=DAY,
+      do=[dict(who="mj", do="hide", at=0.0), dict(who="mj", do="show", at="w5"), stroll("mj", -1.4, -3.4, 0.5, 0.7, at="w5-0.1"), fc("mj", "awe")],
       props=[mk("ca", -8.0, -7.0, 2.0, 9.0, 11.0), mk("cb", 0.0, -5.0, 0.0, 9.0, 8.0), mk("cv", -0.4, 0.0, 0.0, 11.0, 12.0)],
       shots=[vshot(0, "ca", size=0.62, el=4, fov=52), vshot("w3", "cb", size=0.60, el=10, fov=52), vshot("w5", "cv", size=0.62, el=3, fov=56)],
       sfx=loopsfx("yg_broth", 4, 0.45) + [["yg_truth", 0.2, 0.35]]),
@@ -144,7 +144,7 @@ BEATS = [
       sfx=[["yg_warm", "w3", 0.35], ["yg_fire", 0.0, 0.2]]),
     # 12 까맣게 탄 주먹밥이, 딱 하나였다
     B(HM, {}, look=WARM,
-      props=[P("yg_rice_big", 0.0, 6.5, 1.4, name="rb"), mk("cv", 0.0, 6.7, 0.8, 7.6, 7.2)],
+      props=[P("yg_rice_big", 0.0, 6.5, 0.05, name="rb"), mk("cv", 0.0, 6.7, -0.45, 7.6, 7.2)],
       shots=[vshot(0, size=0.42, el=4)],
       sfx=[["yg_comic", "w3", 0.35]]),
     # 13a 사흘을 굶으며 걸었다
@@ -329,7 +329,7 @@ BEATS = [
       sfx=[["yg_warm", "w2", 0.4]]),
     # 35a 소담이가 열매를 쪼갰다
     B(HM, {}, look=WARM, text="소담이가 열매를 쪼갰다.",
-      props=[P("yg_fruit_split", 0.0, 6.5, 1.4, name="fs", delay="w2"), mk("cv", 0.0, 6.7, 0.6, 8.0, 7.6)],
+      props=[P("yg_fruit_split", 0.0, 6.5, 0.1, name="fs", delay="w2"), mk("cv", 0.0, 6.7, -0.6, 8.0, 7.6)],
       shots=[vshot(0, size=0.42, el=4)],
       sfx=[["yg_split", "w2", 0.6], ["yg_gold", "w2", 0.4]]),
     # 35b 우리는, 같이 먹었다

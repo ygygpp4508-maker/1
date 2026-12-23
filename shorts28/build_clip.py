@@ -355,7 +355,7 @@ def lift(who, t, n=6, step=0.08):
 
 
 GIVE_HAT = {"arms.swing": (104, 104), "arms.raise": (-12, -12), "head.nod": -6}
-TORCH_UP = {"rarm.swing": 106, "rarm.raise": 26, "larm.swing": 6, "head.nod": -4}
+TORCH_UP = {"rarm.swing": 106, "rarm.raise": -16, "larm.swing": 6, "head.nod": -4}
 HAT_TIP = {"rarm.swing": 86, "rarm.raise": 30, "larm.swing": 6, "head.nod": -4, "head.tilt": 5}
 SIDE_UP = {"arms.swing": (10, 10), "arms.raise": (112, 112), "head.nod": -4}      # 얼굴을 가리지 않는 만세
 CHEER_HAT = {"arms.swing": (14, 14), "arms.raise": (112, 112), "head.nod": -6}      # 챙 넓은 모자를 쓴 사람의 만세 (팔이 챙을 뚫지 않게 옆으로)
@@ -636,7 +636,7 @@ BEATS = [
       shots=[sh(0, "gk", 0.44, "chest", -6, el=2, fov=50, move="push", amount=0.08, **W)]),
     # 33 그래서 해적왕은, 다리를 저는 요리사인 척, 맨 뒤에서 걸었다
     B(DECK, {"gr": [0.0, -1.0, 0], "c0": [2.6, 3.2, 0], "c1": [-2.6, 3.8, 0], "cp": [0.0, 5.0, 0]}, look=SUN,
-      do=[stroll("gr", 0.0, 9.0, 0.45, 0.5), stroll("c0", 2.6, 13.2, 0.45, 0.5), stroll("c1", -2.6, 13.8, 0.45, 0.5), stroll("cp", 0.0, 15.0, 0.45, 0.5), fc("gr", "neutral"), fc("cp", "smug"), fc("gr", "calm_sad", "w5")] + fcs("neutral", "c0", "c1"),
+      do=[stroll("gr", 0.0, 10.0, 0.45, 0.5), stroll("c0", 2.6, 13.2, 0.45, 0.5), stroll("c1", -2.6, 13.8, 0.45, 0.5), stroll("cp", 0.0, 15.0, 0.45, 0.5), fc("gr", "neutral"), fc("cp", "smug"), fc("gr", "calm_sad", "w5")] + fcs("neutral", "c0", "c1"),
       shots=[sh(0, ["gr", "c0", "c1"], "wide", "chest", 0, el=15, fov=56, follow=True, **W), sh("w4", "gr", "medium", "chest", 6, el=2, fov=52, follow=True, **W)],
       sfx=[["pk_sea", 0.0, 0.35], ["pk_run_wood", 0.0, 0.2]]),
     # 34 누가 돌아봐 주는지, 10년을 기다리면서

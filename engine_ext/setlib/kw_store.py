@@ -99,16 +99,34 @@ def steamer(on, steam):
 
 
 def throne():
-    """계산대 뒤 작은 의자: 둥근 등받이, 자두색 방석 (앉는 면 0.8)."""
-    w, w2 = M("kw_wood", "#a8703f", 0.55), M("kw_wood_l", "#c98f58", 0.5)
+    """계산대 뒤 작은 의자 (소품 kw_chair_big 과 같은 모양): 봉우리 셋 등받이, 등불 표시, 자두색 방석 (앉는 면 0.8)."""
+    import bpy
+    w, lt, dk = M("kw_ch_wood", "#8a5230", 0.7), M("kw_ch_lt", "#b87a48", 0.65), M("kw_ch_dk", "#5e3520", 0.7)
     x, y = 0.0, -2.2
-    for a in (-1, 1):
-        for b in (-1, 1):
-            K.rbox("kw_th_l", (x + a * 0.56, y + b * 0.48, 0.31), (0.22, 0.22, 0.62), w, bevel=0.05)
-        K.rbox("kw_th_p", (x + a * 0.56, y - 0.62, 1.4), (0.3, 0.3, 1.8), w, bevel=0.06)
-    K.rbox("kw_th_s", (x, y, 0.62), (1.5, 1.4, 0.16), w2, bevel=0.06)
-    K.rbox("kw_th_c", (x, y + 0.08, 0.73), (1.28, 1.14, 0.16), M("kw_cushion", "#8c4a74", 0.95, spec=0.05), bevel=0.07, seg=4)
-    K.rbox("kw_th_b", (x, y - 0.62, 1.96), (1.58, 0.16, 0.8), w2, bevel=0.07)
+    K.rbox("kw_th_s", (x, y, 0.55), (1.64, 1.46, 0.15), lt, bevel=0.06, seg=4)
+    G = K.SB("kw_th")
+    for s in (-1, 1):
+        K.capsule(G, (x + s * 0.68, y + 0.57, 0.06), (x + s * 0.63, y + 0.53, 0.52), 0.1, w, 22)
+        K.capsule(G, (x + s * 0.68, y - 0.65, 0.06), (x + s * 0.64, y - 0.58, 0.56), 0.1, w, 22)
+        K.capsule(G, (x + s * 0.64, y - 0.6, 0.56), (x + s * 0.7, y - 0.82, 1.98), 0.1, w, 22)
+        K.ball(G, (x + s * 0.7, y - 0.83, 2.06), 0.13, 0.13, 0.13, lt, 22, 12)
+        K.capsule(G, (x + s * 0.66, y + 0.55, 0.28), (x + s * 0.66, y - 0.61, 0.28), 0.06, dk, 16)
+    r = []
+    for q, z in ((0.8, 0.6), (0.97, 0.65), (1.0, 0.7), (0.97, 0.745), (0.86, 0.78), (0.6, 0.797), (0.02, 0.8)):
+        r.append([(a, b, z) for a, b, _ in K.oval(x, y + 0.02, z, 0.74 * q, 0.65 * q, 44, 5.0)])
+    K.loft(G, r, M("kw_cushion", W.PLUM, 0.9, spec=0.08))
+    G.build()
+    d, e = W.Shape(), lambda u, c, v: math.exp(-((u - c) / v) ** 2)                                          # noqa: E731
+    top = []
+    for i in range(49):
+        u = 1.5 - 3.0 * i / 48
+        top.append((u * 0.43, (0.5 + 0.62 * e(u, 0.0, 0.42) + 0.34 * (e(u, -1.0, 0.36) + e(u, 1.0, 0.36))) * 0.46))
+    d.prism([(-0.645, -0.2), (0.645, -0.2)] + top, -0.06, 0.06, lt, bevel=0.02)
+    d.prism([(-0.65, -0.68), (0.65, -0.68), (0.65, -0.46), (-0.65, -0.46)], -0.05, 0.05, lt, bevel=0.03)
+    ob = S._link(bpy.data.objects.new("kw_th_b", d.done("kw_th_b")))
+    ob.location, ob.rotation_euler = (x, y - 0.78, 1.78), (math.radians(8.8), 0.0, 0.0)
+    m = W.picto("kw_th_m", 0.0, 0.0, 0.1, 0.26, on=False, disc=False, mat=M("kw_ch_amber", "#f2a93b", 0.5))
+    m.parent = ob
 
 
 def back_wall(lk, on):
@@ -206,6 +224,23 @@ def ceiling(on, kw):
         G.build()
 
 
+def forward():
+    """앞 벽 밖(y 18~46)으로 이어진 바닥·옆벽·천장: 카메라가 앞 벽 밖에서 넓게 볼 때만 보임 (안에서 문밖을 볼 때는 숨음)."""
+    ye = 46.0
+    wall, plum, cream = M("kw_wall", "#f0dfc4", 0.9, spec=0.08), M("kw_plum", W.PLUM, 0.55), M("kw_cream", W.CREAM, 0.6)
+    with K.cut((0.0, YF - 1.0, 0.0), (0.0, 1.0, 0.0)):
+        B = K.Batch("kw_fwd")
+        a, b, c = YF + 0.45, YF + 0.5, YF + 0.6
+        B.box((0.0, (a + ye) / 2, -0.5), (2 * X + 1.0, ye - a, 1.0), floor_mat())
+        B.box((0.0, (c + ye) / 2, CEIL + 0.25), (2 * X + 1.0, ye - c, 0.5), M("kw_ceil", "#efe2cc", 0.92, spec=0.05))
+        for s in (-1, 1):
+            B.box((s * (X + 0.25), (b + ye) / 2, CEIL / 2), (0.5, ye - b, CEIL + 0.3), wall)
+            B.box((s * (X - 0.02), (YF - 0.25 + ye) / 2, 9.1), (0.32, ye - YF + 0.25, 0.8), plum)
+            B.box((s * (X - 0.02), (YF - 0.1 + ye) / 2, 1.3), (0.28, ye - YF + 0.1, 2.7), plum)
+            B.box((s * (X - 0.06), (YF - 0.03 + ye) / 2, 2.72), (0.44, ye - YF + 0.03, 0.24), cream)
+        B.build()
+
+
 def outside(kw, rng):
     """창과 문밖: 언덕 마당 길, 둥근 나무, 멀리 낮은 집과 산."""
     day = kw == "day"
@@ -233,6 +268,7 @@ def build(rng, lk):
     back_wall(lk, on)
     side_walls(rng)
     front_wall(lk, on)
+    forward()
     ceiling(on, kw)
     counter(on)
     steamer(on, on)

@@ -50,7 +50,7 @@ def chest(x, y, yaw, wood, band, inner):
     B = K.Batch("kw_chestb")
     for k in (-1, 1):
         B.box(T(k * 0.92, d / 2 + 0.02, h / 2), (0.32, 0.14, h + 0.08), band, yaw)
-        B.box(T(k * (w / 2 + 0.01), 0, h - 0.18), (0.12, d + 0.16, 0.3), band, yaw)
+        B.box(T(k * (w / 2 + 0.01), 0, h - 0.09), (0.12, d + 0.16, 0.3), band, yaw)
     K.bev(B.build(), 0.03)
     B = K.Batch("kw_chestl")                                                               # 둥근 뚜껑: 뒤로 넘어가 서 있음
     n = 14
@@ -58,8 +58,8 @@ def chest(x, y, yaw, wood, band, inner):
         for (u0, u1) in (((-w / 2, w / 2),) if not e else ((-1.08, -0.76), (0.76, 1.08))):
             rg = []
             for u in (u0, u1):
-                pts = [(r * math.cos(math.pi * k / n), 0.62 * r * math.sin(math.pi * k / n)) for k in range(n + 1)]
-                rg.append([T(u, -d / 2 - 0.12 - q * 0.96 + p * 0.22, h + 0.98 + p * 0.96 + q * 0.22) for p, q in pts])
+                pts = [(r * math.cos(math.pi * k / n), max(0.1 * e, 0.62 * r * math.sin(math.pi * k / n))) for k in range(n + 1)]   # 띠의 평평한 면은 뚜껑 속에 묻음
+                rg.append([T(u, -d / 2 - 0.27 - q * 0.96 - p * 0.22, h + 0.9 + p * 0.96 - q * 0.22) for p, q in pts])
             W.loft(B, rg, m)
     K.smooth(B.build(), 30)
 

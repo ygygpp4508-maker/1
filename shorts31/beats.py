@@ -23,7 +23,7 @@ BIG = mk("cv", 0.0, 5.2, 0.7, 6.8, 6.6)        # 클로즈업 소품 틀
 HOLDB = {"rarm.swing": 78, "rarm.raise": -22, "larm.swing": 60, "larm.raise": -20, "head.nod": 12}      # 두 손으로 가슴 앞에 들기
 GIVEB = {"rarm.swing": 72, "rarm.raise": -4, "larm.swing": 14, "head.nod": 10}       # 아이에게 내밀기
 LAMPH = {"rarm.swing": 70, "rarm.raise": 14, "larm.swing": 8}                          # 등불 들기
-EATB = {"rarm.swing": 94, "rarm.raise": -6, "rarm.twist": 48, "larm.swing": 30, "head.nod": 4}
+EATB = {"rarm.swing": 86, "rarm.raise": -14, "rarm.twist": 30, "larm.swing": 30, "head.nod": 4}
 SCAN1 = {"rarm.swing": 96, "rarm.raise": 4, "larm.swing": -10, "larm.raise": 30, "head.nod": -4}
 STIR_A = {"arms.swing": (66, 66), "arms.raise": (-20, 4), "torso.pitch": 12, "head.nod": 12}
 STIR_B = {"arms.swing": (66, 66), "arms.raise": (4, -20), "torso.pitch": 12, "head.nod": 12}
@@ -69,7 +69,7 @@ BEATS = [
     # 4c 금관은, 나무 왕관으로 바뀌어 있었다.
     B(TB, {}, look=TDK, text="금관은, 나무 왕관으로 바뀌어 있었다.",
       props=[P("kw_crown_big", 0.0, 5.0, 1.2, name="cr"), BIG],
-      shots=[vshot(0, size=0.42, el=5)],
+      shots=[vshot(0, size=0.50, el=5)],
       sfx=[["kw_comic", "w1", 0.4], ["kw_torch", 0.0, 0.25]]),
     # 5a 도둑이 든 게 분명했다.
     B(TB, {"kg": [0.0, 6.5, 0]}, look=TDK, text="도둑이 든 게 분명했다.",
@@ -159,7 +159,7 @@ BEATS = [
     # 15b 일주일 뒤면, 문을 닫는다고 했다.
     B(RM, {}, look=RNT, text="일주일 뒤면, 문을 닫는다고 했다.",
       props=[P("kw_calendar", 0.0, 6.0, 1.0, name="cl", delay=30.0), mk("cv", 0.0, 6.2, 0.7, 6.8, 6.6)],
-      shots=[vshot(0, size=0.42, el=3)],
+      shots=[vshot(0, size=0.50, el=3)],
       sfx=[["kw_clock", 0.0, 0.4]]),
     # 16a 나래: 할머니가 그러셨어요.
     B(RM, {"na": [0.0, 6.0, 0]}, look=RNT, text="할머니가 그러셨어요.",
@@ -169,7 +169,7 @@ BEATS = [
     # 16b 이 가게 불은, 절대 끄면 안 된다고.
     B(RM, {}, look=RNT, text="이 가게 불은, 절대 끄면 안 된다고.",
       props=[P("kw_lamp_big", 0.0, 5.0, 1.0, name="lb"), BIG],
-      shots=[vshot(0, size=0.42, el=1)],
+      shots=[vshot(0, size=0.50, el=1)],
       sfx=[["kw_fire", 0.0, 0.25], ["kw_warm", "w2", 0.35]]),
     # 16c 이유는, 아무도 몰라요.
     B(RM, {"na": [1.8, 5.6, 20], "kw": [-1.8, 5.6, 335]}, look=RNT, text="이유는, 아무도 몰라요.",
@@ -195,7 +195,7 @@ BEATS = [
     # 19a 찐빵만 한참 보다가,
     B(RM, {}, look=RNT, text="찐빵만 한참 보다가,",
       props=[P("kw_bun_big", 0.0, 5.0, 1.0, name="bn"), BIG],
-      shots=[vshot(0, size=0.42, el=5)],
+      shots=[vshot(0, size=0.50, el=5)],
       sfx=[["kw_steam", 0.0, 0.4]]),
     # 19b 그냥 돌아갔다.
     B(ST, {"ko": [0.0, 1.0, 0]}, look=SNT, text="그냥 돌아갔다.",
@@ -230,7 +230,7 @@ BEATS = [
     # 22b 천 년 만에 번, 첫 돈이었다.
     B(RM, {}, look=RNT, text="천 년 만에 번, 첫 돈이었다.",
       props=[P("kw_pay_big", 0.0, 5.0, 1.0, name="pay"), BIG],
-      shots=[vshot(0, size=0.42, el=6)],
+      shots=[vshot(0, size=0.50, el=6)],
       sfx=[["kw_coin", "w0", 0.5]]),
     # 23a 왕: 자, 찐빵이다. 짐이 산다.
     B(RM, {"kw": [-1.7, 5.2, 320], "ko": [1.8, 5.6, 40]}, look=RNT, text="자, 찐빵이다. 짐이 산다.",
@@ -245,13 +245,13 @@ BEATS = [
     # 24a 하지만 일주일은, 금방 갔다.
     B(RM, {}, look=RNT, text="하지만 일주일은, 금방 갔다.",
       props=[P("kw_calendar", 0.0, 6.0, 1.0, name="cl", delay=0.1), mk("cv", 0.0, 6.2, 0.7, 6.8, 6.6)],
-      shots=[vshot(0, size=0.42, el=3)],
+      shots=[vshot(0, size=0.50, el=3)],
       sfx=[["kw_clock", 0.0, 0.5]]),
     # 24b 마지막 밤, 열두 시.
     B(RM, {"kw": [-2.2, 4.0, 350], "na": [2.2, 4.0, 10]}, look=RNT, text="마지막 밤, 열두 시.",
       do=fcs("calm_sad", "kw", "na") + [pose("kw", SAD, 0, keep=True), pose("na", SAD, 0, keep=True)],
-      props=[mk("cv", 0.0, 2.0, 0.0, 10.0, 10.5)],
-      shots=[vshot(0, size=0.58, el=7, fov=56)],
+      props=[mk("cv", 0.0, 2.0, 0.0, 9.0, 9.4)],
+      shots=[vshot(0, size=0.58, el=3, fov=56)],
       sfx=[["kw_midnight", 0.0, 0.55]]),
     # 25a 나래: 할머니, 미안해요.
     B(RM, {"na": [0.0, 6.0, 0]}, look=RNT, text="할머니, 미안해요.",
@@ -261,12 +261,12 @@ BEATS = [
     # 25b 이제, 불을 끌게요.
     B(RM, {}, look=RNT, text="이제, 불을 끌게요.",
       props=[P("kw_switch_big", 0.0, 5.0, 1.4, name="sw"), BIG],
-      shots=[vshot(0, size=0.42, el=1)],
+      shots=[vshot(0, size=0.50, el=1)],
       sfx=[["kw_heart", 0.0, 0.4]]),
     # 26a 딸깍.
     B(RM, {}, look=ROFF, text="딸깍.",
       props=[P("kw_switch_off", 0.0, 5.0, 1.4, name="sw", delay="w0"), BIG],
-      shots=[vshot(0, size=0.44, el=1)],
+      shots=[vshot(0, size=0.52, el=1)],
       sfx=[["kw_click_off", "w0", 0.65], ["kw_powerdown", "w0+0.1", 0.5]]),
     # 26b 가게가 어두워졌다.
     B(ST, {}, look=SOFF, text="가게가 어두워졌다.",
@@ -296,9 +296,9 @@ BEATS = [
       shots=[sh(0, ["kd", "prop:ch"], 0.36, "chest", 0, el=8, fov=54, move="push", amount=0.05, **W)],
       sfx=[["kw_coin", "w1", 0.5], ["kw_snowwind", 0.0, 0.25]]),
     # 28b 모두 팔아, 밥을 지었다.
-    B(PA, {"kp": [-1.6, 2.6, 0]}, look=PWARM, text="모두 팔아, 밥을 지었다.",
+    B(PA, {"kp": [-1.5, 3.4, 20]}, look=PWARM, text="모두 팔아, 밥을 지었다.",
       do=[hold("kp", "kw_ladle_wood", 0), *shake("kp", STIR_A, STIR_B, -0.3, 9, 0.35), fc("kp", "smile")],
-      props=[P("kw_pot", -1.6, 5.6, 0.0, name="pt"), mk("cv", -1.0, 4.0, 0.0, 8.0, 8.4)],
+      props=[P("kw_pot", 1.2, 5.4, 0.0, name="pt"), mk("cv", 0.0, 4.4, 0.0, 7.6, 8.0)],
       shots=[vshot(0, size=0.56, el=9, fov=54)],
       sfx=[["kw_boil", 0.0, 0.5], ["kw_fire", 0.0, 0.35]]),
     # 29a 무덤이 빈 건, 도둑 때문이 아니었다.
@@ -356,7 +356,7 @@ BEATS = [
     # 34b 불을 다시 켰다.
     B(RM, {}, look=RGLOW, text="불을 다시 켰다.",
       props=[P("kw_lamp_light", 0.0, 5.0, 1.0, name="lb", delay="w1"), BIG],
-      shots=[vshot(0, size=0.42, el=1)],
+      shots=[vshot(0, size=0.50, el=1)],
       sfx=[["kw_click_on", "w1", 0.6], ["kw_powerup", "w1", 0.45], ["kw_ignite", "w1", 0.45]]),
     # 35 왕: 천 년 동안, 고생했다. 정말, 고맙다.
     B(RM, {"kw": [-1.8, 5.4, 335], "na": [1.8, 5.4, 25]}, look=RGLOW,
@@ -383,8 +383,8 @@ BEATS = [
     # 38a 손님은, 아침까지 끊이지 않았다.
     B(RM, {"kw": [-0.7, KB, 0], "p1": [2.6, 4.6, 160], "p3": [-2.6, 4.6, 200], "p0": [4.0, 8.0, 160]}, look=RGLOW, text="손님은, 아침까지 끊이지 않았다.",
       do=[hold("kw", "kw_scanner", 0), *shake("kw", SCAN1, {"rarm.swing": 64, "rarm.raise": -4, "larm.swing": 30, "head.nod": 10}, -0.3, 8, 0.4), fc("kw", "laugh"), dict(who="p0", do="hide", at=-1.0)],
-      props=[mk("cv", 0.0, 1.5, 0.0, 10.0, 10.0)],
-      shots=[vshot(0, size=0.58, el=9, fov=56)],
+      props=[mk("cv", 0.0, 1.5, 0.0, 9.0, 9.4)],
+      shots=[vshot(0, size=0.60, el=4, fov=60)],
       sfx=[["kw_crowd", 0.0, 0.45], ["kw_beep", 0.3, 0.4], ["kw_beep", 1.1, 0.4], ["kw_register", 1.6, 0.35]]),
     # 38b 가게는, 문을 닫지 않았다.
     B(ST, {}, look=SDAWN, text="가게는, 문을 닫지 않았다.",
@@ -400,7 +400,7 @@ BEATS = [
     # 39b 밤새, 불을 켜고 있었다.
     B(PA, {}, look=PWARM, text="밤새, 불을 켜고 있었다.",
       props=[P("kw_lamp_big", 0.0, 5.0, 1.0, name="lb"), P("kw_spark", 0.0, 2.5, 1.0, name="sp"), BIG],
-      shots=[vshot(0, size=0.42, el=1)],
+      shots=[vshot(0, size=0.50, el=1)],
       sfx=[["kw_ignite", 0.0, 0.4], ["kw_fire", 0.0, 0.25]]),
     # 40a 그리고 나는, 새 왕좌를 찾았다.
     B(RM, {"kw": [0.0, 6.0, 0]}, look=RDAY, text="그리고 나는, 새 왕좌를 찾았다.",
@@ -410,7 +410,7 @@ BEATS = [
     # 40b 계산대 뒤, 작은 의자.
     B(RM, {}, look=RDAY, text="계산대 뒤, 작은 의자.",
       props=[P("kw_chair_big", 0.0, 5.0, 0.8, name="ch"), mk("cv", 0.0, 5.2, 0.5, 6.8, 6.6)],
-      shots=[vshot(0, size=0.42, el=6)],
+      shots=[vshot(0, size=0.50, el=6)],
       sfx=[["kw_comic", "w2", 0.35]]),
     # 41 왕: 어서 오너라. 아니, 어서 오세요!
     B(RM, {"kw": [0.0, KB, 0]}, look=RDAY,

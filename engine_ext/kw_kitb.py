@@ -78,17 +78,19 @@ def _arc(cx, cz, r, a0, a1, n):
     return [(cx + r * math.cos(math.radians(a0 + (a1 - a0) * k / n)), cz + r * math.sin(math.radians(a0 + (a1 - a0) * k / n))) for k in range(n + 1)]
 
 
-def picto(name, x, y, z, s, yaw=0.0, on=True, disc=True, e=1.5):
+def picto(name, x, y, z, s, yaw=0.0, on=True, disc=True, e=1.5, mat=None):
     """가게 상징: 둥근 크림 판 위의 작은 등불 그림 (판 반지름 s). yaw 0 이면 앞이 +y. (x, y) 는 벽 면 자리."""
     import bpy
     d = Shape()
     plum, cream = M("kw_plum", PLUM, 0.55), M("kw_cream", CREAM, 0.6)
     am = glow(AMBER, e) if on else M("kw_amber_off", "#8a7488", 0.6)
+    if mat:                                                                                                  # 한 가지 색 표시 (의자 등받이)
+        plum, am = mat, M("kw_plum_d", PLUM_D, 0.6)
     q = lambda pts: [(a * s, b * s) for a, b in pts]                                                        # noqa: E731
     if disc:
         d.ring(q(_arc(0, 0, 1.0, 0, 352.5, 47)), q(_arc(0, 0, 0.84, 0, 352.5, 47)), -0.1, 0.24, plum, bevel=0.05)
         d.prism(q(_arc(0, 0, 0.88, 0, 352.5, 47)), -0.1, 0.12, cream, bevel=0.0)
-    f0, f1 = 0.06, 0.24
+    f0, f1 = (0.06, 0.24) if disc else (0.0, 0.13)
     d.prism(q([(-0.42, -0.66), (0.42, -0.66), (0.42, -0.5), (-0.42, -0.5)]), f0, f1, plum, bevel=0.03)      # 바닥판
     for a in (-1, 1):
         d.prism(q([(a * 0.29 - 0.05, -0.54), (a * 0.29 + 0.05, -0.54), (a * 0.29 + 0.05, 0.2), (a * 0.29 - 0.05, 0.2)]), f0, f1 - 0.05, plum, bevel=0.0)

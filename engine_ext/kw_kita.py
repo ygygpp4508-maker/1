@@ -139,7 +139,7 @@ def roof(name, cx, ye, yr, w, ze, zr, col, tube_col, lift=0.9, step=1.0, r=0.2, 
         G = Batch(name + "_e")                                                            # 처마 앞 굵은 나무
         P = [(cx - a + 0.1 + (w - 0.2) * i / nx) for i in range(nx + 1)]
         for zz, th, dp, m in ((-0.42, 0.34, 0.5, under[0]),):
-            loft(G, [[(x, yy(x, 0) - s * 0.25 + p * dp / 2, h(x, 0) + zz + q * th / 2) for p, q in ((-1, -1), (1, -1), (1, 1), (-1, 1))] for x in P], m)
+            loft(G, [[(x, yy(x, 0) - s * 0.31 + p * dp / 2, h(x, 0) + zz + q * th / 2) for p, q in ((-1, -1), (1, -1), (1, 1), (-1, 1))] for x in P], m)
         G.build()
         if rafters:
             G = SB(name + "_r")

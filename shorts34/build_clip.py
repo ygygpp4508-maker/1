@@ -219,13 +219,13 @@ CARRY_MOP = {"rarm.swing": 150, "rarm.raise": 16, "larm.swing": 4}      # 걸레
 STAND_MOP = {"rarm.swing": 60, "rarm.raise": 6, "larm.swing": 4, "head.nod": -4}
 CAST_ARMS = {"arms.swing": (105, 105), "arms.raise": (14, 14), "head.nod": -10, "torso.pitch": -2, "lleg.swing": 14, "rleg.swing": -12}
 
-CAST_MAP = {"on": "wl_on", "ow": "wl_on_win", "ok": "wl_on_kid", "ok2": "wl_on", "mg": "wl_mung", "mv": "wl_mung_vac", "mq": "wl_mung_cool",
-            "mc": "wl_mung_cone", "mb": "wl_mung_bare", "ms": "wl_mung_small", "me": "wl_mung_sea", "mn": "wl_mung_new", "gi": "wl_girl", "dr": "wl_drv",
-            "gm": "wl_gma", "da": "wl_dad", "bd": "wl_busd", "bs0": "wl_pas0", "bs1": "wl_pas2"}
-IC, YD, BS, RD, BC, TK = "wl_ice", "wl_yard", "wl_bus", "wl_road", "wl_beach", "wl_truck"
-ICE, IOPEN, YSUM, YSNOW, YEV = "wl_ice_in", "wl_ice_open", "wl_yard_sum", "wl_yard_snow", "wl_yard_snowev"
-BDAY, RNOON, RREST, TIN = "wl_bus_day", "wl_road_noon", "wl_road_rest", "wl_truck_in"
-BSUN, BDUSK, BDAYL = "wl_beach_sun", "wl_beach_dusk", "wl_beach_day"
+CAST_MAP = {"jb": "wl_jb", "jp": "wl_jb_pot", "jq": "wl_jb_quilt", "jo": "wl_jo", "jw": "wl_jw", "bk": "wl_bk", "sm": "wl_sm", "gr": "wl_gr", "kd": "wl_kd",
+            "nw": "wl_nw", "gk": "wl_gr_kid", "by": "wl_bk_y", "sy": "wl_sm_y", "v0": "wl_v0", "v1": "wl_v1", "v2": "wl_v2"}
+SQ, DO, RM, SH = "wl_square", "wl_door", "wl_room", "wl_shop"
+SDAY, SNIGHT, SSNOW = "wl_sq_day", "wl_sq_night", "wl_sq_snow"
+NIGHT, NAJAR, NOPEN = "wl_door_night", "wl_door_night+ajar", "wl_door_night+open"
+DDAY, DSNOW, DSNOWA = "wl_door_day", "wl_door_snow", "wl_door_snow+ajar"
+WARM, WAJAR, PAST, SHOP = "wl_room_warm", "wl_room_warm+ajar", "wl_room_past", "wl_shop_day"
 W = dict(world_az=True, drift=0.12)      # 카메라가 계속 다가가는 속도 (%/프레임)
 
 HUG = {"arms.swing": (88, 88), "arms.raise": (-16, -16), "head.nod": 6}
@@ -260,6 +260,11 @@ def turn(who, yaw, at):
 def shake(who, a, b, t0, n, step=0.22):
     # 멈칫거리지 않고 부드럽게 오가도록 한 번 오가는 시간 전체를 이동에 쓴다
     return [dict(pose(who, a if k % 2 == 0 else b, t0 + k * step, keep=True), dur=step * 0.98) for k in range(n)]
+
+
+def wob(who, a, b, t0, n, step=0.26):
+    """shake 와 같되 두 손을 내젓는 동작용 (부드럽게 오감)."""
+    return shake(who, a, b, t0, n, step)
 
 
 def loopsfx(name, dur, g, step=3.5):
@@ -370,7 +375,7 @@ exec(compile(open(os.path.join(HERE, "beats.py"), encoding="utf8").read(), "beat
 
 # ------------------------------------------------------------------ 음악·목소리
 MUSIC_DIR = "/mnt/project-files/34편_세상에서_제일_약한_자물쇠/music/"
-MUSIC = [(0, "1_", 0.0, 0.0), (8, "2_", 0.0, -1.0), (16, "3_", 0.0, 0.0), (26, "4_", 0.0, 0.0), (32, "5_", 0.0, 0.0), (45, "6_", 0.0, 0.0)]
+MUSIC = [(0, "1_", 0.0, 0.0), (12, "2_", 0.0, -1.0), (19, "3_", 0.0, 0.0), (23, "4_", 0.0, 0.0), (35, "5_", 0.0, 0.0), (49, "6_", 0.0, 0.0)]
 MUSIC = [(a, next((f for f in sorted(os.listdir(MUSIC_DIR)) if f.startswith(p) and f.endswith(".wav")), None), o, g) for a, p, o, g in MUSIC]
 
 
@@ -428,8 +433,8 @@ def music_bed(subs, total, out):
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "engine_ext"))
 from make_faces_rb import talk  # noqa: E402
 
-WHO = {**{k: "on" for k in ("on", "ow", "ok", "ok2")}, **{k: "mung" for k in ("mg", "mv", "mq", "mc", "mb", "ms", "me", "mn")}}
-SPK = {"on": ("on", "ow", "ok"), "mg": ("mg", "mv", "mq", "mc", "mb", "ms", "me", "mn"), "drv": ("dr",), "gma": ("gm",)}
+WHO = {k: "jb" for k in ("jb", "jp", "jq", "jo", "jw")}
+SPK = {"jb": ("jb", "jp", "jq", "jw"), "jo": ("jo",), "bk": ("bk",), "sm": ("sm",), "kd": ("kd",), "gr": ("gr",), "nw": ("nw",)}
 TALK = True          # 말하는 입 움직임 끄기: False
 
 
@@ -595,13 +600,9 @@ def main():
         for b in beats:
             b["props"] = [p for p in b["props"] if p.get("color") == "none" or p.get("prop") in have]
             b["do"] = [d for d in b["do"] if d.get("do") != "hold" or d["item"] in have]
-        for k_, a_ in {**{k: "kw_king_work" for k in ("mg", "mv", "mq", "mc", "dr", "da", "bd", "mn")}, **{k: "kw_kong" for k in ("ms", "me", "gi")}, **{k: "kw_nare" for k in ("on", "ow", "ok", "ok2", "gm", "bs0", "bs1")}}.items():
+        for k_, a_ in {**{k: "sv_on" for k in CAST_MAP}, "bk": "sv_drv", "by": "sv_drv", "sm": "sv_dad", "sy": "sv_dad", "jo": "sv_dad", "gr": "sv_gma", "kd": "sv_girl", "nw": "sv_girl", "gk": "sv_girl"}.items():
             if not os.path.isdir(os.path.join(eng, "assets", "avatars_classic", CAST_MAP[k_])):
                 CAST_MAP[k_] = a_
-    for b in beats:                                    # 녹아서 작아진 뭉치: 온이보다 한눈에 작게
-        tl = {k: v for k, v in (("ms", 0.78), ("me", 0.66)) if k in b["place"]}
-        if tl:
-            b["talls"] = tl
     used = {k for b in beats for k in b["place"]}
     json.dump(dict(cast={k: v for k, v in CAST_MAP.items() if k in used}, belly=False, beats=beats), open(os.path.join(clip, "plan.json"), "w"), ensure_ascii=False, indent=1)
     story = os.path.join(clip, "story.py")

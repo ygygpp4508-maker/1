@@ -9,6 +9,6 @@ for d in "$W"/*/code; do
 done
 cd $X
 for f in wl_*install*.py; do [ -f "$f" ] && echo "- $f" && $PY $f $E 2>&1 | tail -1; done
-$PY make_faces_rb.py $E wl:on,mung,extra 2>&1 | tail -1
-if [ "$1" != nocast ]; then for f in wl_cast.py wl_cast_b.py wl_mung.py; do [ -f $f ] && $PY $f $E 2>&1 | tail -2; done; fi
+$PY make_faces_rb.py $E wl:jb,extra 2>&1 | tail -1
+if [ "$1" != nocast ]; then for f in wl_cast.py wl_cast_b.py ; do [ -f $f ] && $PY $f $E 2>&1 | tail -2; done; fi
 cp "$W/34편 효과음/sfx/"*.wav $E/assets/sfx/

@@ -538,3 +538,6 @@ for _b in BEATS:
     for _p in _b["props"]:
         if _p.get("prop") == "wl_writing":
             _p["scale"], _p["pos"] = 0.92, [_p["pos"][0], _p["pos"][1], 3.6]
+# 눈 오는 밤 광장은 이어지는 모든 장면에 같은 눈송이가 내림
+for _b in BEATS[81:83]:
+    _b["props"].append(P("wl_snowfall", 0.0, -2.5, 0.0, name="sn"))

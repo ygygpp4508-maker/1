@@ -84,10 +84,16 @@ def _plum(H, rng):
                     full = 0.07 * _ss(b, rad(75), rad(140))      # 뒤통수 볼륨
                     up = 0.055 * _ss(tier, 0, 3)
                     r1 = 0.68 + o + (0.15 + 0.28 * tier) * full + 0.02 * (tier > 0) + 0.012 * math.sin(3 * ph)
-                    P = [(PART * (1 - _ss(a, 1.6, 2.8)) + sx * 0.05 * math.sin(a), 0.63, max(-0.4, min(0.3, -math.cos(a) * 0.42))), _at(sx * a, 0.66 + 0.6 * o + up, 0.4), _at(sx * a, 0.5 + 0.03 * tier + 0.5 * up, 0.64 + o + 0.5 * full),
+                    P = [(PART * (1 - _ss(a, 1.6, 2.8)) + sx * 0.03 * math.sin(a), 0.685 + 0.6 * o + up, max(-0.4, min(0.16, -math.cos(a) * 0.42))), _at(sx * a, 0.675 + 0.6 * o + up, 0.4), _at(sx * a, 0.5 + 0.03 * tier + 0.5 * up, 0.64 + o + 0.5 * full),
                          _at(sx * (a + b) / 2, y1 + (0.5 - y1) * 0.45, 0.7 + o + full), _at(sx * b, y1, r1)]
                     H.add(curve(P, 30, OFF + 0.008 + 0.008 * tier), rng.uniform(0.095, 0.12), 0.055, _outward, taper=0.82)
     TW._part_cover(H, rng, 30, part_x=PART)
+    for k in range(26):                                          # 가마: 정수리가 꺼져 보이지 않게 위를 덮으며 뒤로 눕는 결
+        u = (k + 0.5) / 26
+        x0 = PART + 0.1 - 0.62 * u
+        y = 0.775 + 0.02 * math.sin(5 * k) - 0.05 * abs(2 * u - 1) ** 2
+        P = [(x0 * 0.9 + 0.04, y - 0.045, -0.2 + 0.05 * math.sin(3 * k)), (x0 * 0.95, y, -0.02), (x0, y - 0.005, 0.2), (x0 * 1.04, y - 0.07, 0.42), (x0 * 1.06, 0.5, 0.64), (x0 * 1.06, 0.3 + 0.04 * math.sin(4 * k), 0.71)]
+        H.add(curve(P, 30, OFF + 0.03), rng.uniform(0.11, 0.135), 0.055, _outward, taper=0.8)
     for layer in range(4):                                       # 가르마에서 솟아 화면 오른쪽으로 크게 넘어가는 앞머리·윗머리
         n = 8
         for k in range(n):
@@ -101,8 +107,14 @@ def _plum(H, rng):
                 lift = (0.065 + 0.026 * layer) * (1 - 0.35 * _ss(c, 0.55, 1.0))   # 뿌리에서 부풀어 오름
                 z0 = -0.34 + 0.55 * c + 0.05 * u
                 r = 0.69 + 0.022 * layer
-                P = [(PART + 0.01, 0.6, z0), (PART - 0.13, 0.66 + lift, z0 - 0.07), _at(a0, 0.655 + 0.9 * lift, 0.47 + 0.02 * layer), _at((a0 + a1) / 2 + rad(4), 0.53 + 0.5 * lift, r - 0.01), _at(a1, y1, r + 0.012 * math.sin(ph))]
+                P = [(PART + 0.01, 0.62 + 0.5 * lift, z0), (PART - 0.13, 0.66 + lift, z0 - 0.07), _at(a0, 0.655 + 0.9 * lift, 0.47 + 0.02 * layer), _at((a0 + a1) / 2 + rad(4), 0.53 + 0.5 * lift, r - 0.01), _at(a1, y1, r + 0.012 * math.sin(ph))]
                 H.add(curve(P, 32, OFF + 0.01 + 0.01 * layer), rng.uniform(0.09, 0.115), 0.055, _outward, taper=0.82)
+    for layer in range(2):                                       # 가마에서 살짝 돌며 퍼지는 결 (모인 뿌리 끝을 덮음)
+        for k in range(24):
+            b = 2 * math.pi * (k + 0.5 * layer) / 24
+            at = lambda d, r, y: (0.13 + math.sin(b + d) * r, y + 0.012 * layer, -0.02 - math.cos(b + d) * r)
+            P = [at(-0.5, 0.012, 0.822), at(-0.2, 0.1, 0.826), at(0.1, 0.21, 0.812), at(0.3, 0.33, 0.775), at(0.42, 0.45 + 0.03 * math.sin(3 * k), 0.7)]
+            H.add(curve(P, 24, OFF), rng.uniform(0.085, 0.1), 0.05, lambda q: np.array([0.3 * (q[0] - 0.13), 1.0, 0.3 * (q[2] + 0.02)]), taper=0.55)
     for layer in range(3):                                       # 가르마 반대쪽(화면 왼쪽): 짧게 옆으로 눕는 결
         for k in range(12):
             c = (k + 0.33 * layer + 0.2) / 12
@@ -133,6 +145,9 @@ def _night(H, rng):
                      _at(s(0.9) + wv(-0.2, 0.03), -0.18, 0.715 + o + 0.08 * bk), _at(s(1) + wv(-0.4, 0.03), -0.29 + 0.07 * _ss(a, 1.2, 1.9) - 0.11 * bk + 0.02 * layer + rng.uniform(-0.025, 0.025), 0.7 + o + 0.15 * bk)]
                 H.add(curve(P, 32, OFF + 0.006 + 0.01 * layer), rng.uniform(0.12, 0.15), 0.055, _outward, taper=0.45 + 0.4 * _ss(a, 1.8, 2.4))
     TW._part_cover(H, rng, 26, part_x=0.0)
+    for k in range(5):                                           # 가르마 골을 메우는 결
+        x = 0.022 * (k - 2)
+        H.add(curve([(x, 0.6, -0.34), (x, 0.668, -0.2), (x, 0.675, 0.05), (x, 0.665, 0.27), (1.5 * x, 0.56, 0.5)], 26, OFF + 0.012), 0.1, 0.05, _outward, taper=0.6)
     for layer in range(3):                                       # 눈썹 위에서 둥글게 떨어지는 앞머리 (끝이 살짝 모인 다발)
         n = 11
         for k in range(n):
@@ -220,6 +235,8 @@ def _pencil(H, rng):
                 P = [(0.14, 0.62, -0.1 - 0.2 * (1 - u)), _at(sx * a1 * 0.7 + 0.08, 0.675 + 0.012 * layer, 0.42), _at(sx * a1 * 0.92, 0.585, 0.59), _at(sx * a1, y1 + 0.09, 0.662 + 0.014 * layer), _at(sx * (a1 + rad(7)), y1, 0.648 + 0.012 * layer)]
                 H.add(curve(P, 28, OFF + 0.016 + 0.01 * layer), rng.uniform(0.1, 0.12), 0.05, _outward, taper=0.8)
     HP._wound_bun(H, rng, bun_center(), BUN_DIR, R=0.29)
+    c = bun_center() + BUN_DIR * 0.2                             # 소용돌이 가운데 작은 구멍을 막음
+    H.add([c + np.array([0.02 * i - 0.09, 0.0, 0.0]) for i in range(10)], 0.16, 0.07, lambda q: BUN_DIR, taper=0.3)
 
 
 _FN = dict(plum_sweep=_plum, night_wave=_night, pencil_bun=_pencil)

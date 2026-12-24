@@ -108,7 +108,7 @@ def girl(sock=False):
 # ------------------------------------------------------------------ 선생님
 def pencil():
     """머리 뭉치를 비스듬히 가로지르는 굵은 연필."""
-    c = mg_hair.bun_center() + np.array([0, 0.02, 0.0])
+    c = mg_hair.bun_center() + np.array([0, -0.03, -0.02])
     d = np.array([1.0, 0.2, 0.0])
     d /= np.linalg.norm(d)
     at = lambda t: c + d * t

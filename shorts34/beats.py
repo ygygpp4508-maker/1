@@ -541,3 +541,7 @@ for _b in BEATS:
 # 눈 오는 밤 광장은 이어지는 모든 장면에 같은 눈송이가 내림
 for _b in BEATS[81:83]:
     _b["props"].append(P("wl_snowfall", 0.0, -2.5, 0.0, name="sn"))
+# 말소리가 효과음에 묻히던 줄(화살·불길, 추운 겨울)은 효과음을 줄임
+for _i in (18, 19, 63, 64):
+    for _s in BEATS[_i]["sfx"]:
+        _s[2] = round(_s[2] * 0.5, 3)

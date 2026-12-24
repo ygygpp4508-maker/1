@@ -272,7 +272,8 @@ def heart_lock(B, x, y, z, s):
         r = []
         for j in range(40):
             a = TAU * j / 40
-            q = 1.0 - 0.16 * math.exp(-((a - math.pi / 2) / 0.42) ** 2) + 0.10 * math.exp(-((a - 1.5 * math.pi) / 0.5) ** 2)
+            b = math.pi - abs(math.pi - (a - math.pi / 2) % TAU)                               # 0 = 위, pi = 아래 (wl_door 자물쇠와 같은 윤곽)
+            q = 1.0 - 0.21 * math.exp(-(b / 0.42) ** 2) + 0.08 * (math.exp(-((b - 0.75) / 0.5) ** 2) + math.exp(-((b - math.pi) / 0.5) ** 2)) - 0.05 * math.exp(-((b - 2.3) / 0.4) ** 2)
             r.append((x + s * k * q * math.cos(a), yy, z + s * k * q * math.sin(a)))
         return r
     d = 0.62 * s
@@ -281,6 +282,7 @@ def heart_lock(B, x, y, z, s):
     disc(B, (x, y + 1.0 * d, z), (0, 1, 0), 0.58 * s, 0.20 * d, P("brassl", BRASS_LIT, 0.28, 0.5), 32, 0.5)
     k = P("keyhole", "#3a2a24", 0.9, 0.04)
     disc(B, (x, y + 1.12 * d, z + 0.10 * s), (0, 1, 0), 0.17 * s, 0.16 * d, k, 22)
+    loft(B, [[(x + s * w * math.cos(p), y + 1.12 * d + 0.12 * d * max(0.0, math.sin(p)), z + q * s) for p in (TAU * j / 14 for j in range(14))] for q, w in ((-0.26, 0.03), (-0.23, 0.08), (-0.1, 0.07), (0.05, 0.06))], k)
 
 
 def shutter_window(sh, x, z, a, b, y, g, frame, shut):

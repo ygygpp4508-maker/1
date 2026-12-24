@@ -235,7 +235,7 @@ BEATS = [
       sfx=[["wl_hearth", 0.0, 0.4]]),
     # 24a 따뜻한 난로와,
     B(RM, {}, look=WARM, text="따뜻한 난로와,",
-      props=[FULL(0.0, -4.0, -0.4, 7.6, 6.8)],
+      props=[FULL(3.5, -5.0, -0.4, 5.8, 6.4)],
       shots=[vshot(0, size=0.56, el=0, fov=56)],
       sfx=[["wl_hearth", 0.0, 0.55]]),
     # 24b 갓 구운 빵,
@@ -300,9 +300,9 @@ BEATS = [
       shots=[solo(0, "jq", 0.47, 4, 0, amount=0.14)],
       sfx=[["wl_sting", 0.0, 0.5], ["wl_heart", 0.2, 0.4]]),
     # 31a 그런데, 아무도 들어오지 않았다.
-    B(RM, {"jq": [0.6, 3.6, 62]}, look=WAJAR, text="그런데, 아무도 들어오지 않았다.",
+    B(RM, {"jq": [-0.2, 3.4, 62]}, look=WAJAR, text="그런데, 아무도 들어오지 않았다.",
       do=[fc("jq", "worried"), look("jq", 0, 0, 0.0), pose("jq", {"arms.swing": (50, 50), "arms.raise": (-20, -20)}, 0, keep=True)],
-      props=[FULL(-3.2, 3.6, 0.0, 7.0, 7.0)],
+      props=[FULL(-2.2, 3.6, 0.0, 7.6, 7.4)],
       shots=[sh(0, "prop:cv", 0.56, "chest", -36, el=1, fov=56, move="push", amount=0.01, world_az=True, drift=0.05)],
       sfx=[["wl_hearth", 0.0, 0.35], ["wl_nothing", "w1", 0.35]]),
     # 31b 문틈으로, 밖을 보니.
@@ -323,7 +323,7 @@ BEATS = [
     # 32c 몰래 두고, 가고 있었다.
     B(DO, {"bk": [2.6, 2.6, 0], "sm": [-2.6, 2.0, 0]}, look=NAJAR, text="몰래 두고, 가고 있었다.",
       do=[stroll("bk", 3.1, 5.0, 0.5, 0.55, at=-0.5), stroll("sm", -3.1, 4.7, 0.5, 0.55, at=-0.5), pose("bk", TIPTOE, -0.7, keep=True), pose("sm", TIPTOE, -0.7, keep=True), fc("bk", "whisper"), fc("sm", "relief")],
-      props=[P("wl_basket", 0.7, 0.4, 0.0, name="ba"), P("wl_logs", -0.9, 0.2, 0.0, name="lo"), FULL(0.0, 2.0, 0.0, 9.0, 9.4)],
+      props=[P("wl_basket", 0.7, 0.4, 0.0, name="ba"), P("wl_logs", -0.9, 0.2, 0.0, name="lo"), FULL(0.0, 2.0, 0.0, 10.6, 11.0)],
       shots=[vshot(0, size=0.60, el=6, fov=56)],
       sfx=[["wl_sneak", 0.0, 0.45], ["wl_warm", "w1", 0.4]]),
     # C1 할머니는, 작은 털양말을 놓다가,

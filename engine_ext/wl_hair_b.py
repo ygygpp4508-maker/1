@@ -16,6 +16,7 @@ import kw_hair as KH
 import kw_hair_b as KB
 import pk_hair as PH
 import sv_hair as SH
+import tw_hair as TW
 import wz_hair as W
 from cl_hair import _ss, curve
 from dr_hair import back_fall  # noqa: F401  (dr_cast 가 찾는 이름)
@@ -66,7 +67,7 @@ def _ridge(H, rng, tie):
             s, c, j = math.sin(a), math.cos(a), rng.uniform(-0.012, 0.012)
             m = a + (math.atan2(tie[0], tie[2]) - a) * 0.6
             P = [(s * 0.1 + 0.02, 0.64, 0.06 + 0.1 * c), (s * 0.45, 0.62, c * 0.44), (s * 0.66, 0.3 + j, c * 0.66), (math.sin(m) * 0.67, 0.02, math.cos(m) * 0.67), tuple(tie * 0.99)]
-            H.add(curve(P, 40, OFF + 0.045 + 0.012 * layer), rng.uniform(0.15, 0.175), 0.055, _outward, taper=0.35)
+            H.add(curve(P, 24, OFF + 0.045 + 0.012 * layer), rng.uniform(0.15, 0.175), 0.055, _outward, taper=0.35)
 
 
 def _old_gather(H, rng):
@@ -86,7 +87,7 @@ def _old_gather(H, rng):
                 z, f, j = -0.5 + 0.6 * t, 1 - _ss(t, 0.0, 0.6), rng.uniform(-0.012, 0.012)
                 P = [(sx * 0.012, 0.635, z), (sx * 0.24, 0.655 - 0.12 * f + j, z - 0.1 * f), (sx * (0.5 + 0.06 * (1 - f)), 0.47 - 0.11 * f + j, z * 0.86),
                      (sx * 0.67, 0.2 - 0.08 * f + j, z * 0.45 + 0.02), (sx * 0.66, -0.02 - 0.1 * f, 0.12 + 0.2 * t), (sx * 0.58, -0.16, 0.36 + 0.1 * t)]
-                H.add(curve(P, 40, OFF + 0.02 + 0.012 * layer), rng.uniform(0.13, 0.16), 0.055, _outward, taper=0.35)
+                H.add(curve(P, 24, OFF + 0.02 + 0.012 * layer), rng.uniform(0.13, 0.16), 0.055, _outward, taper=0.35)
     _ridge(H, rng, on_surface(np.array([0.42, -0.26, 0.7]), OFF + 0.03))
 
 
@@ -109,9 +110,32 @@ def _full_beard(H, rng):
                 H.add(curve(P, 20, lambda q, row=row: 0.02 + 0.01 * row), rng.uniform(0.12, 0.145), 0.065, _outward, taper=0.82)
 
 
+class lite:
+    """가닥 마디 수를 줄여 가볍게 (모양은 그대로, 렌더가 빨라짐)."""
+    MODS = (KH, PH, GH, SH, TW)
+
+    def __init__(self, k=0.58):
+        self.k = k
+
+    def __enter__(self):
+        self.old = [m.curve for m in self.MODS if hasattr(m, "curve")]
+        for m in self.MODS:
+            if hasattr(m, "curve"):
+                m.curve = lambda P, n, *a, _c=curve, **kw: _c(P, max(12, int(n * self.k)), *a, **kw)
+
+    def __exit__(self, *a):
+        for m, c in zip([m for m in self.MODS if hasattr(m, "curve")], self.old):
+            m.curve = c
+
+
 def hair(style, seed=1):
     if style not in STYLES:
         return SH.hair(style, seed)
+    with lite():
+        return _hair(style, seed)
+
+
+def _hair(style, seed):
     H = Hair(seed)
     if style == "wl_gather":
         _old_gather(H, H.rng)

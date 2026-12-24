@@ -25,7 +25,7 @@ ARMS, LEGS, _ss = PK.ARMS, PK.LEGS, PK._ss
 DR.dr_hair = MU.mu_hair = GP.gp_hair = PK.pk_hair = wl_hair_b
 
 MUSTARD, MUSTARD_D = "#DDA32F", "#B87F1E"
-FLOUR, SOOT = "#FFFDF6", "#776A61"
+FLOUR, SOOT, SOOT_L = "#FFFDF6", "#5A4E48", "#A2978C"
 LEATHER, LEATHER_D, LEATHER_L = "#8A5A38", "#6A4329", "#A8744A"
 NAVY, NAVY_D = "#35497C", "#26365F"
 
@@ -103,6 +103,13 @@ def blot(part, c, r, col, seed=0, long=1.0, h0=0.064):
             F = [g[::-1] for g in F]
         return DR._finish(V, F)
     return (part, make, col, "grass")
+
+
+def soot(part, c, r, seed=0):
+    """그을음: 옅은 잿빛 번짐 위에 작고 짙은 자국."""
+    k = 0.45 * r
+    d = (c[0] + (math.degrees(k * 0.4) if part == "Head" else k * 0.4), c[1] - k * 0.3) + tuple(c[2:])
+    return [blot(part, c, r, SOOT_L, seed, 1.4, 0.05), blot(part, d, 0.52 * r, SOOT, seed + 2, 1.3, 0.095)]
 
 
 def curl_stache(big=True):
@@ -227,8 +234,8 @@ def baker_young():
     ex = DR.cuffs(ARMS, -0.06, 0.24, "#8FA0A8", 1.18) + [(l, [(-sx * 0.05, 0.46, -0.66, 0.92, 1.0, 0.12)], APR) for l, sx in zip(LEGS, (-1, 1))]
     ex += [("Torso", [(0, -0.62, 0.02, 2.14, 0.17, 1.14)], APR_D)]
     ms = [("Torso", lambda: sheet(round_corner(0.8, -1.0, 0.2), -1.0, 0.56, fz), APR, "grass"), ("Torso", SV.neck_ring, "#8FA0A8", "plain"), ("Head", lambda: curl_stache(False), BK_HAIR, "grass")] + straps(APR_D, z=-0.72)
-    ms += [blot("Torso", (0.34, -0.42, fz), 0.27, SOOT, 1, 1.5, 0.045), blot("Torso", (-0.36, 0.1, fz), 0.22, SOOT, 4, 1.5, 0.045), blot("Head", (46, -0.08), 0.12, SOOT, 2, 1.5, 0.045), blot("Head", (-52, 0.1), 0.085, SOOT, 5, 1.5, 0.045)]
-    ms += [blot(ARMS[0], (-0.08, 0.36, lambda x, y: -0.5), 0.2, SOOT, 2, 1.5, 0.045), blot(LEGS[1], (0.0, 0.3, lambda x, y: -0.72), 0.2, SOOT, 6, 1.5, 0.045)]
+    ms += [*soot("Torso", (0.34, -0.42, fz), 0.27, 1), *soot("Torso", (-0.36, 0.1, fz), 0.22, 4), *soot("Head", (46, -0.08), 0.12, 2), *soot("Head", (-52, 0.1), 0.085, 5)]
+    ms += [*soot(ARMS[0], (-0.08, 0.36, lambda x, y: -0.5), 0.2, 2), *soot(LEGS[1], (0.0, 0.3, lambda x, y: -0.72), 0.2, 6)]
     return Q(BK_SKIN, ("curly_tousle", BK_HAIR), 3412, 1.0, ex, ms, ((-0.68, "#6C6258"), (-0.92, "#5B3D2A"), (-2, "#35241A")), 0.45,
              kind="hoodie", main="#B9C6CB", trim="#B9C6CB", inner="#B9C6CB", arm="#B9C6CB", sleeve=-0.06)
 

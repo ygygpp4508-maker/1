@@ -79,7 +79,7 @@ def stonehouse(rng, winter, lit):
         K.stone(B, (-2.2, F - 3.4, H + 2.6 + 0.8 * k), 0.68, 0.64, 0.44, ms[k % 3], 0.45)
     if winter:
         K.stone(B, (-2.2, F - 3.4, H + 5.6), 0.64, 0.6, 0.26, K.snow_mat(), 0.55)
-    K.heart_lock(B, -0.15, DY + 0.18, 3.55, 0.62)
+    K.heart_lock(B, -1.2, DY + 0.24, 3.5, 0.62)                                                    # wl_door 와 같은 자리 (화면 오른쪽)
     K.disc(B, (0.0, DY - 0.45, H + 1.95), (0, 1, 0), 0.62, 0.32, K.glow("#ffcf7c", 1.15) if lit else P("glass", "#8ccaea", 0.25, 0.45))
     K.hoop(B, (0.0, DY - 0.12, H + 1.95), (0, 1, 0), 0.78, 0.22, vs)
     B.build()
@@ -93,15 +93,20 @@ def stonehouse(rng, winter, lit):
         sh.prism([(a, 0.1), (b, 0.1)] + top, DY - 0.35, DY, P("oak%d" % (i % 2), (K.OAK, "#7d502d")[i % 2], 0.8), 0.05)
     ir = P("iron", K.IRON, 0.5, 0.35)
     for z in (1.45, 5.0):                                                                          # 무쇠 띠 두 줄
-        w = DW - 0.1
-        sh.prism([(-w, z - 0.24), (w, z - 0.24), (w, z + 0.24), (-w, z + 0.24)], DY - 0.2, DY + 0.14, ir, 0.05)
-        for x in (-1.6, -0.55, 0.55, 1.6):
+        sh.prism([(2.0, z - 0.23), (2.0, z + 0.23), (-1.3, z + 0.23), (-1.56, z + 0.36), (-1.84, z), (-1.56, z - 0.36), (-1.3, z - 0.23)], DY - 0.2, DY + 0.14, ir, 0.05)      # 끝이 화살촉 모양
+        for x in (1.65, 0.45, -0.75):
             sh.sphere((x, DY + 0.16, z), 0.14, ir)
-    sh.prism([(-0.55, 4.15), (0.25, 4.15), (0.25, 4.62), (-0.55, 4.62)], DY - 0.2, DY + 0.17, ir, 0.05)      # 자물쇠를 거는 쇠고리 판
+    sh.prism([(-1.2 + 0.40 * math.cos(K.TAU * k / 28), 4.34 + 0.40 * math.sin(K.TAU * k / 28)) for k in range(28)], DY - 0.2, DY + 0.23, ir, 0.05)      # 둥근 걸쇠판
     st = P("step", "#b9b2ae", 0.95, 0.05)
     sh.prism([(-2.9, 0.0), (2.9, 0.0), (2.9, 0.35), (-2.9, 0.35)], DY + 0.32, DY + 1.45, st, 0.10)
     K.gable_roof(sh, W + 1.1, H - 1.1 * RH / W + 0.35, RH * (1 + 1.1 / W), F - D - 0.6, DY + 0.75, ("#6d5f8e", "#625483"), 6, snow=winter)
     K.link(sh, "wl_stoneroof")
+    B = K.SB("wl_doorlamp")                                                                       # 문 양옆 등불
+    for s in (-1, 1):
+        K.log(B, (s * 3.5, DY - 0.5, 6.35), (s * 3.5, DY + 0.95, 6.35), 0.11, ir)
+        K.disc(B, (s * 3.5, DY - 0.42, 6.35), (0, 1, 0), 0.3, 0.32, ir)
+        K.hang_lantern(s * 3.5, DY + 0.75, 5.25, 6.35, 90.0 if lit else 0.0, r=0.40, lit=lit)
+    B.build()
     # 담쟁이와 화분
     B = K.SB("wl_ivy")
     lf = [P("ivy%d" % i, c, 0.95, 0.04) for i, c in enumerate(("#4f9a56", "#5dac60", "#438a4e"))]
@@ -109,8 +114,11 @@ def stonehouse(rng, winter, lit):
         t = i / 21.0
         x, z = 3.45 + 0.42 * math.sin(4.3 * t + 0.4) + rng.uniform(-0.15, 0.25), 0.4 + 7.0 * t
         K.ball(B, (x, DY - 0.18 + rng.uniform(0, 0.12), z), 0.42, 0.26, 0.38, lf[i % 3], 16, 9)
-        if i % 2 == 0:
+        if i < 16 and i % 2 == 0:
             K.ball(B, (x - 0.55, DY - 0.2, z + 0.15), 0.32, 0.22, 0.30, lf[(i + 1) % 3], 14, 8)
+    for i in range(11):                                                                            # 아치 위로 넘어가는 덩굴
+        a = 0.62 + 0.75 * i / 10.0
+        K.ball(B, (3.62 * math.cos(a), DY - 0.16 + rng.uniform(0, 0.1), DH - DW + 3.55 * math.sin(a) + rng.uniform(-0.1, 0.12)), 0.38, 0.26, 0.34, lf[i % 3], 16, 9)
     pot = P("pot", "#c87850", 0.85)
     for x, c in ((3.35, "ff8a7a"), (-3.45, "ffd860")):
         y = DY + 0.85

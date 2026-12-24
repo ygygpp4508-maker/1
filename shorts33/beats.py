@@ -393,8 +393,8 @@ BEATS = [
       shots=[solo(0, "on", 0.52, 5, 0)],
       sfx=[["sv_waves", 0.0, 0.3]]),
     # 뭉치: 응. 눈사람은, 약속을 안 녹여.
-    B(BC, {"on": [2.1, 5.0, 25], "me": [-2.1, 5.2, 335]}, look=BDUSK,
-      do=[fc("on", "tearsmile"), look("on", 8, 10, 0.0), fc("me", "smile"), fc("me", "wink", "w3"), look("me", -10, -10, 0.0), pose("me", HEARTH, 0, keep=True)],
+    B(BC, {"on": [2.1, 5.0, 25], "me": [-2.1, 5.2, 346]}, look=BDUSK,
+      do=[fc("on", "tearsmile"), look("on", 8, 10, 0.0), fc("me", "smile"), fc("me", "wink", "w3"), look("me", -2, -6, 0.0), pose("me", HEARTH, 0, keep=True)],
       shots=[solo(0, "me", 0.52, -4, 1), duo("w2", ["on", "me"], 0.33, 0, 3)],
       sfx=[["sv_waves", 0.0, 0.3], ["sv_warm", "w1", 0.4]]),
     # 37a 뭉치: 최고의 휴가였어.

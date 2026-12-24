@@ -125,7 +125,7 @@ BEATS = [
       sfx=[["sv_wheels", 0.0, 0.45], ["sv_birds", 0.0, 0.3]]),
     # 할머니: 녹지 말고, 잘 다녀오너라!
     B(YD, {"gm": [0.0, 5.0, 0]}, look=YSUM,
-      do=[fc("gm", "laugh"), pose("gm", {"rarm.swing": 14, "rarm.raise": 100}, 0, keep=True), *shake("gm", {"rarm.swing": 14, "rarm.raise": 100}, {"rarm.swing": 14, "rarm.raise": 78}, 0.0, 6, 0.3)],
+      do=[fc("gm", "laugh"), pose("gm", {"rarm.swing": 14, "rarm.raise": 100}, 0, keep=True), *shake("gm", {"rarm.swing": 14, "rarm.raise": 100}, {"rarm.swing": 14, "rarm.raise": 78}, 0.0, 7, 0.34)],
       shots=[solo(0, "gm", 0.44, 5, 1)],
       sfx=[["sv_birds", 0.0, 0.4]]),
     # 11 버스에서 뭉치는, 에어컨 앞에, 꼭 붙어 있었다.
@@ -142,7 +142,7 @@ BEATS = [
       sfx=[["sv_bus", 0.0, 0.3], ["sv_warm", "w2", 0.4]]),
     # 뭉치는 창밖에 보이는 모든 것에, 인사를 했다.
     B(BS, {"mv": [-1.5, 3.2, 300], "on": [2.1, 4.4, 20]}, look=BDAY,
-      do=[fc("mv", "cheer"), *shake("mv", {"larm.swing": 14, "larm.raise": 104}, {"larm.swing": 14, "larm.raise": 80}, -0.4, 12, 0.3), fc("on", "flustered"), fc("on", "laugh", "w3"), look("on", 24, 0, 0.0)],
+      do=[fc("mv", "cheer"), *shake("mv", {"larm.swing": 14, "larm.raise": 104}, {"larm.swing": 14, "larm.raise": 80}, -0.4, 11, 0.34), fc("on", "flustered"), fc("on", "laugh", "w3"), look("on", 24, 0, 0.0)],
       props=[mk("cv", 0.0, 3.2, 0.0, 8.6, 8.6)],
       shots=[vshot(0, size=0.60, el=4, fov=56)],
       sfx=[["sv_bus", 0.0, 0.35], ["sv_comic", "w2", 0.35]]),
@@ -404,7 +404,7 @@ BEATS = [
       sfx=[["sv_warm", 0.0, 0.45]]),
     # 37b 겨울에 보자!
     B(BC, {"me": [0.0, -2.0, 0]}, look=BDUSK, text="겨울에 보자.",
-      do=[fc("me", "laugh"), pose("me", WAVEH, -0.4, keep=True), *shake("me", WAVEH, WAVEH2, -0.2, 9, 0.26)],
+      do=[fc("me", "laugh"), pose("me", WAVEH, -0.4, keep=True), *shake("me", WAVEH, WAVEH2, -0.3, 8, 0.33)],
       props=[mk("cv", 0.0, -2.0, 0.0, 5.6, 5.8)],
       shots=[vshot(0, size=0.54, el=4, fov=54)],
       sfx=[["sv_wavebig", 0.2, 0.5]]),

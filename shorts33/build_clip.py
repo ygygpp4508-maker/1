@@ -258,7 +258,8 @@ def turn(who, yaw, at):
 
 
 def shake(who, a, b, t0, n, step=0.22):
-    return [pose(who, a if k % 2 == 0 else b, t0 + k * step, keep=True) for k in range(n)]
+    # 멈칫거리지 않고 부드럽게 오가도록 한 번 오가는 시간 전체를 이동에 쓴다
+    return [dict(pose(who, a if k % 2 == 0 else b, t0 + k * step, keep=True), dur=step * 0.98) for k in range(n)]
 
 
 def loopsfx(name, dur, g, step=3.5):

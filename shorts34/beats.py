@@ -334,7 +334,7 @@ BEATS = [
       sfx=[["wl_night", 0.0, 0.3], ["wl_put", "w3", 0.45]]),
     # C2 나와, 눈이 딱 마주쳤다.
     B(DO, {"jb": [2.4, 4.4, 25], "gr": [-2.4, 4.6, 335]}, look=NAJAR, text="나와, 눈이 딱 마주쳤다.",
-      do=[fc("jb", "shock"), look("jb", 14, 8, 0.0), fc("gr", "shock"), look("gr", -12, -6, 0.0), pose("jb", {"arms.swing": (40, 40), "arms.raise": (24, 24)}, 0, keep=True), pose("gr", {"arms.swing": (40, 40), "arms.raise": (18, 18)}, 0, keep=True)],
+      do=[fc("jb", "shock"), look("jb", 14, 8, 0.0), fc("gr", "shock"), look("gr", -12, -6, 0.0), pose("jb", {"arms.swing": (44, 44), "arms.raise": (4, 4)}, 0, keep=True), pose("gr", {"arms.swing": (30, 30), "arms.raise": (2, 2)}, 0, keep=True)],
       shots=[duo(0, ["jb", "gr"], 0.35, 0, 3, amount=0.12)],
       sfx=[["wl_comic", 0.0, 0.5]]),
     # 33a 제비: 할머니. 저, 도둑이에요.

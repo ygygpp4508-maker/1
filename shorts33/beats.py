@@ -223,13 +223,13 @@ BEATS = [
     # 20b 아이 이마에, 얹어 주었다.
     B(RD, {"gi": [0.0, 6.0, 0], "mc": [0.9, 3.0, 5]}, look=RNOON, text="아이 이마에, 얹어 주었다.",
       do=[lie("gi", 90), fc("gi", "sleep"), hold("mc", "sv_snowpat_m", 0, "w2"), pose("mc", {"rarm.swing": 34, "rarm.raise": 6, "torso.pitch": 6}, 0, keep=True), *ramp("mc", {"rarm.swing": 34, "rarm.raise": 6, "torso.pitch": 6}, {"rarm.swing": 56, "rarm.raise": 2, "torso.pitch": 10, "head.nod": 6}, "w1", 0.0), fc("mc", "calm_sad"), fc("mc", "smile", "w2"), fc("gi", "relief", "w2+0.3")],
-      props=[P("sv_snowpat", 1.85, 6.0, 0.62, name="sq", show="w2", scale=0.75), mk("cv", 0.0, 4.4, 0.0, 7.4, 6.8)],
+      props=[P("sv_snowpat", 2.02, 6.0, 0.86, name="sq", show="w2", scale=0.55), mk("cv", 0.0, 4.4, 0.0, 7.4, 6.8)],
       shots=[vshot(0, size=0.56, el=18, fov=54)],
       sfx=[["sv_heal", "w2", 0.55]]),
     # 21a 아이는 눈을 떴다.
     B(RD, {"gi": [0.0, 5.2, 0]}, look=RNOON, text="아이는 눈을 떴다.",
       do=[lie("gi", 90), fc("gi", "relief"), fc("gi", "awe", "w1")],
-      props=[P("sv_snowpat", 1.85, 5.2, 0.62, name="sq", scale=0.75), mk("cv", 1.6, 5.1, -0.5, 3.0, 2.7)],
+      props=[P("sv_snowpat", 2.02, 5.2, 0.86, name="sq", scale=0.55), mk("cv", 0.75, 5.1, -0.5, 3.4, 2.9)],
       shots=[vshot(0, size=0.50, el=46, fov=50)],
       sfx=[["sv_warm", "w1", 0.45]]),
     # 21b 하지만 뭉치에게 남은 시간은,

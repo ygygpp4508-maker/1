@@ -91,8 +91,8 @@ def build(rng, lk):
     B.box((0.0, -0.98, 0.72), (5.1, 0.16, 1.1), woodd)
     KK.bev(B.build(), 0.04)
     for x, c in ((1.27, "#f3d9a2"), (-1.27, "#b9d4c0")):                                                      # 아래 칸 바구니
-        K.rbox("mg_l_bk", (x, 0.08, 0.62), (1.9, 1.6, 0.76), M("mg_l_bk" + c[1:], c, 0.8), bevel=0.14, seg=4)
-        K.rbox("mg_l_bkh", (x, 0.88, 0.72), (0.7, 0.14, 0.2), woodd, bevel=0.06)
+        K.rbox("mg_l_bk", (x, 0.25, 0.62), (1.9, 1.6, 0.76), M("mg_l_bk" + c[1:], c, 0.8), bevel=0.14, seg=4)
+        K.rbox("mg_l_bkh", (x, 1.05, 0.72), (0.7, 0.14, 0.2), woodd, bevel=0.06)
     # ---------------- 분실물 상자
     z0, z1, bx, by, t = 1.45, 2.6, 3.4, 1.9, 0.16
     box1, box2 = E.wood("mg_l_box", "#d8a062", 0.6), E.wood("mg_l_box2", "#cc9254", 0.6)
@@ -111,7 +111,7 @@ def build(rng, lk):
     K.rbox("mg_l_s2", (0.0, 0.38, 2.56), (1.96, 0.8, 0.2), scarf, bevel=0.095, seg=5)
     G = K.SB("mg_l_items")
     E.umbrella(G, (0.75, -0.5, 1.75), (1.72, -0.72, 5.0), M("mg_l_umb", "#4f7fb0", 0.6), 0.3)
-    E.beanie(G, 0.45, -0.38, 2.36, 0.62, M("mg_l_hat", "#e8663c", 0.9, spec=0.05), M("mg_l_hat2", "#f6ead0", 0.9, spec=0.05), M("mg_l_hat2", "#f6ead0", 0.9, spec=0.05))
+    E.beanie(G, 0.26, -0.38, 2.36, 0.62, M("mg_l_hat", "#e8663c", 0.9, spec=0.05), M("mg_l_hat2", "#f6ead0", 0.9, spec=0.05), M("mg_l_hat2", "#f6ead0", 0.9, spec=0.05))
     E.glove(G, -0.95, -0.42, 2.2, 0.98, M("mg_l_glove", "#f6c445", 0.92, spec=0.05), M("mg_l_glove2", "#4e7a5a", 0.9, spec=0.05), 0.0)
     # ---------------- 옆: 화분, 우산꽂이
     K.pot_plant(G, -4.7, -0.2, 0.95, rng, "#f3ecdc")
@@ -132,3 +132,4 @@ def build(rng, lk):
         K.area((xc, y, CEIL - 1.0), "#fff0dc", e, size=6.0).data.use_shadow = y < 10
     K.front_fill("#fff4ea", 0.8)
     S.sun(0.35, 14.0, 180.0, "#fff2de", 20.0, False).data.specular_factor = 0.0
+    E.finish()

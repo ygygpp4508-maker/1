@@ -155,8 +155,8 @@ BEATS = [
       shots=[vshot(0, size=0.58, el=2, fov=52)],
       sfx=[["mg_comic", "w3", 0.4]]),
     # 10a 쪽지 시험도 문제없었다.
-    B(CL, dict(cls(["c1", "c2", "c3", "c0"]), **me("hg")), look=CD, text="쪽지 시험도 문제없었다.",
-      do=sits(["c1", "c2", "c3", "c0"], WRITE_D) + [seat("hg", "s01"), kp("hg", WRITE_D), fc("hg", "smug")] + fcs("worried", "c1", "c3") + fcs("dizzy", "c2", "c0"),
+    B(CL, dict(cls(["c1", "c3", "c6", "c8"]), **me("hg")), look=CD, text="쪽지 시험도 문제없었다.",
+      do=sits(["c1", "c3", "c6", "c8"], WRITE_D) + [seat("hg", "s01"), kp("hg", WRITE_D), fc("hg", "smug")] + fcs("worried", "c1", "c3") + fcs("dizzy", "c6", "c8"),
       props=[DESK_P, cv(0.0, 3.6, 0.0, 8.6, 7.8)],
       shots=[vshot(0, size=0.58, el=7, fov=52)],
       sfx=[["mg_chalk", 0.0, 0.3], ["mg_class", 0.0, 0.3]]),
@@ -199,16 +199,16 @@ BEATS = [
       shots=[sh(0, "prop:cv", 0.46, "chest", 6, el=34, fov=48, move="push", amount=0.02, world_az=True, drift=0.06)],
       sfx=[["mg_chair", 0.0, 0.4], ["mg_future", 0.0, 0.35]]),
     # 14b 애들은 모두, 겁먹은 얼굴이었다.
-    B(CL, cls(["kd", "c1", "c4"]), look=CD, lens=1, text="애들은 모두, 겁먹은 얼굴이었다.",
-      do=sits(["kd", "c1", "c4"], kd=BACK, c1=BACK) + [fc("kd", "fear"), fc("c1", "scream"), fc("c4", "worried")],
-      props=[cv(4.6, 3.0, 0.8, 7.0, 6.4)],
-      shots=[vshot(0, size=0.58, el=8, fov=50)],
+    B(CL, cls(["kd", "c1", "c2", "c4"]), look=CD, lens=1, text="애들은 모두, 겁먹은 얼굴이었다.",
+      do=sits(["kd", "c1", "c2", "c4"], kd=BACK, c2=BACK) + [fc("kd", "fear"), fc("c1", "scream"), fc("c4", "worried"), fc("c2", "shock")],
+      props=[cv(2.7, 1.6, 0.6, 9.0, 7.2)],
+      shots=[vshot(0, size=0.58, el=11, fov=52)],
       sfx=[["mg_heart", 0.0, 0.5], ["mg_future", 0.0, 0.35]]),
     # 15 나, 1분 뒤에, 사라지는 거야?
     B(CL, me("hg"), look=CD,
       do=[seat("hg", "s01"), kp("hg", DESK_R), fc("hg", "worried"), fc("hg", "fear", "w3")],
       props=[DESK_P],
-      shots=[cam("hg", 0.54, 4, 2, 50)],
+      shots=[cam("hg", 0.44, 4, 2, 50)],
       sfx=[["mg_heart", 0.0, 0.5]]),
     # 16a 남은 시간, 50초.
     B(CL, {}, look=CD, text="남은 시간, 오십초.",
@@ -275,7 +275,7 @@ BEATS = [
     B(CL, me("he"), look=CD,
       do=[seat("he", "s01"), kp("he", GRIP), fc("he", "shock"), fc("he", "determined", "w3")],
       props=[DESK_P],
-      shots=[cam("he", 0.52, 0, 1, 50, 0.16)],
+      shots=[cam("he", 0.42, 0, 1, 50, 0.12)],
       sfx=[["mg_truth", 0.0, 0.55]]),
     # 24 뛰어나간 거였다.
     B(CL, dict(cls(["c2", "kd", "c0", "c1", "c3"]), he=[-1.2, 8.2, 80]), look=CD + "+door_open",
@@ -354,7 +354,7 @@ BEATS = [
     # 30c 윤슬이는, 내 옆에 있었다.
     B(GY, {"he": [2.1, 5.2, 14], "gs": [-2.1, 5.0, 346]}, look=GDAY, text="윤슬이는, 내 옆에 있었다.",
       do=[fc("he", "relief"), fc("gs", "shock"), kp("he", {"arms.swing": (22, 22), "arms.raise": (6, 6), "torso.pitch": 8, "head.nod": -4}), kp("gs", {"arms.swing": (50, 50), "arms.raise": (-14, -14)}), look("gs", -10, 0, "w1")],
-      props=[P("mg_star_down", 0.0, -2.0, 0.0, name="st"), cv(0.0, 5.0, 0.0, 8.6, 7.6)],
+      props=[P("mg_star_down_clean", 0.0, -2.0, 0.0, name="st"), cv(0.0, 5.0, 0.0, 9.8, 8.2)],
       shots=[vshot(0, size=0.58, el=5, fov=52)],
       sfx=[["mg_warm", 0.0, 0.5]]),
     # 31 너, 어떻게, 알고 왔어?
@@ -440,20 +440,20 @@ BEATS = [
       sfx=[["mg_warm", 0.0, 0.4]]),
     # 41b 우리 같이 달자!
     B(GY, {"gl": [0.0, 5.0, 0], "kd": [2.8, 4.8, 18], "c1": [-2.8, 4.8, 342], "c0": [4.6, 2.2, 20], "c3": [-4.6, 2.2, 340], "c2": [1.6, 1.6, 0], "c7": [-1.6, 1.6, 0]}, look=GDAY, text="우리 같이 달자.",
-      do=[fc("gl", "tearsmile"), fc("kd", "cheer"), kp("kd", SIDE_UP), kp("c1", CLAP), kp("c0", SIDE_UP), kp("c3", CLAP), hop("c0", "w1")] + fcs("laugh", "c1", "c2", "c7") + fcs("cheer", "c0", "c3"),
-      props=[P("mg_garland", 0.0, -3.0, 9.0, name="gd"), cv(0.0, 4.4, 0.0, 9.8, 8.6)],
+      do=[fc("gl", "tearsmile"), fc("kd", "cheer"), kp("kd", CLAP), kp("c1", CLAP), kp("c0", SIDE_UP), kp("c3", CLAP)] + fcs("laugh", "c1", "c2", "c7") + fcs("cheer", "c0", "c3"),
+      props=[P("mg_garland", 0.0, -3.0, 9.0, name="gd"), cv(0.0, 4.4, 0.0, 10.8, 9.0)],
       shots=[vshot(0, size=0.58, el=4, fov=54)],
       sfx=[["mg_clap", 0.0, 0.55]]),
     # 42a 그 뒤로 우리는, 안경을 쓰지 않는다.
     B(GY, {"gl": [-1.5, 5.0, 0], "he": [1.5, 5.0, 0], "kd": [4.2, 3.2, 15], "c1": [-4.2, 3.2, 345], "c2": [2.6, 0.6, 0], "c3": [-2.6, 0.6, 0], "c0": [5.4, -0.6, 15], "c4": [-5.4, -0.6, 345], "c5": [0.0, -0.4, 0]}, look=GF, text="그 뒤로 우리는, 안경을 쓰지 않는다.",
-      do=[fc("gl", "laugh"), fc("he", "laugh"), kp("kd", SIDE_UP), kp("c1", CLAP), kp("c0", SIDE_UP), kp("c4", CLAP), hop("kd", "w1"), hop("c0", "w3")] + fcs("cheer", "kd", "c0", "c2") + fcs("laugh", "c1", "c3", "c4", "c5"),
-      props=[P("mg_star_lit", 0.0, -1.0, 12.0, name="st"), P("mg_confetti", 0.0, 0.0, 0.0, name="cf"), cv(0.0, 2.6, 0.0, 12.0, 14.6)],
+      do=[fc("gl", "laugh"), fc("he", "laugh"), kp("kd", SIDE_UP), kp("c1", CLAP), kp("c0", SIDE_UP), kp("c4", CLAP)] + fcs("cheer", "kd", "c0", "c2") + fcs("laugh", "c1", "c3", "c4", "c5"),
+      props=[P("mg_star_lit", 0.0, -1.0, 12.0, name="st"), P("mg_confetti", 0.0, -4.0, 0.0, name="cf"), cv(0.0, 2.6, 0.0, 12.0, 14.6)],
       shots=[vshot(0, size=0.62, el=2, fov=58)],
       sfx=[["mg_lights", 0.0, 0.5], ["mg_clap", 0.2, 0.45]]),
     # 42b 1분 뒤에도, 옆에 있을 걸 아니까.
     B(GY, {"gl": [-2.1, 5.6, 344], "he": [2.1, 5.6, 16]}, look=GF, text="일분 뒤에도, 옆에 있을 걸 아니까.",
       do=[fc("gl", "smile"), fc("he", "smile"), look("he", 22, 0, "w1"), look("gl", -22, 0, "w2"), fc("gl", "laugh", "w4"), kp("he", CALM_S), kp("gl", CALM_S)],
-      props=[cv(0.0, 5.6, 0.0, 7.8, 7.4)],
+      props=[cv(0.0, 5.6, 0.0, 9.4, 8.2)],
       shots=[vshot(0, size=0.58, el=1, fov=50)],
       sfx=[["mg_warm", 0.0, 0.55]]),
     # 43a 아, 딱 한 번만 빼고.

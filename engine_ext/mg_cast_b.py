@@ -70,7 +70,7 @@ def cardigan(col, dark, y=-0.56):
 
 def crotch(col):
     """다리를 크게 벌릴 때 두 다리와 허리 사이로 배경이 비치지 않게 속을 채움."""
-    return [("Torso", [(0, -1.07, 0, 0.56, 0.26, 0.86)], col)]
+    return [("Torso", [(0, -1.05, 0, 0.56, 0.22, 0.6)], col)]
 
 
 def uniform(skin, hair, seed, height, girl=False, sleeve=-0.62, extras=(), meshes=(), light=0.5, sock="#FAF8F2", shoe="#EFEAE0", sole="#B9B0A2", kind="vest", main=MOSS, arm=CREAM, **kw):

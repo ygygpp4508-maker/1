@@ -113,7 +113,7 @@ def _plum(H, rng):
 
 
 # ------------------------------------------------------------------ 윤슬
-HALF_TIE = np.array([0.0, 0.34, 0.78])
+HALF_TIE = np.array([0.0, 0.34, 0.745])
 
 
 def _night(H, rng):
@@ -155,7 +155,7 @@ def _night(H, rng):
     for layer in range(2):                                       # 묶은 자리에서 다시 흘러내리는 다발
         for k in range(15):
             u = -1 + 2 * (k + 0.5) / 15
-            P = [tuple(HALF_TIE + np.array([0.05 * u, 0.02, 0.0])), (0.17 * u, 0.2, 0.83 + 0.03 * layer), (0.26 * u, -0.04, 0.88 + 0.03 * layer - 0.03 * u * u), (0.3 * u + 0.02 * math.sin(3 * k), -0.4 + 0.08 * abs(u) + 0.03 * math.sin(2 * k), 0.94 + 0.03 * layer - 0.05 * u * u)]
+            P = [tuple(HALF_TIE + np.array([0.05 * u, 0.02, 0.0])), (0.17 * u, 0.2, 0.76 + 0.03 * layer), (0.26 * u, -0.04, 0.795 + 0.03 * layer - 0.03 * u * u), (0.3 * u + 0.02 * math.sin(3 * k), -0.4 + 0.08 * abs(u) + 0.03 * math.sin(2 * k), 0.87 + 0.03 * layer - 0.05 * u * u)]
             H.add(curve(P, 24, OFF + 0.06), rng.uniform(0.1, 0.12), 0.055, _outward, taper=0.6)
 
 

@@ -149,3 +149,16 @@ def glove(G, x, y, z, s, col, cuff, lean=0.0):
     for u, h in ((-0.3, 1.52), (-0.1, 1.66), (0.11, 1.62), (0.31, 1.44)):
         capsule(G, q(u * 0.92, 1.0), q(u * 1.12, h), 0.115 * s, col, 20)
     capsule(G, q(-0.26, 0.72), q(-0.64, 1.1), 0.125 * s, col, 20)
+
+
+def finish():
+    """둥근 모서리의 각진 면을 매끈하게 (가까이 찍어도 띠가 보이지 않게). 세트 build 맨 끝에서 부른다."""
+    import bpy
+    for ob in bpy.data.objects:
+        if ob.type != "MESH" or not ob.name.startswith("mg_"):
+            continue
+        for md in ob.modifiers:
+            if md.type == "BEVEL":
+                md.harden_normals = True
+                for p in ob.data.polygons:
+                    p.use_smooth = True

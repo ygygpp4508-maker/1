@@ -205,3 +205,4 @@ def build(rng, lk):
     K.area((0.0, -11.6, CEIL - 1.0), "#fff2dc", 420.0, size=5.0).data.use_shadow = False
     K.front_fill("#fff6ec", 1.0)
     S.sun(0.5, 14.0, 180.0, "#fff2de", 20.0, False).data.specular_factor = 0.0
+    E.finish()

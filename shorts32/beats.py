@@ -69,7 +69,10 @@ GIVE = {"rarm.swing": 80, "rarm.raise": -4, "larm.swing": 10, "head.nod": 6}
 EYE = {"rarm.swing": 107, "rarm.raise": 4, "larm.swing": 20, "torso.twist": 42, "head.turn": -40}          # 안경알을 눈앞에
 FOLD = {"arms.swing": (62, 62), "arms.raise": (-34, -34), "torso.pitch": -4, "head.nod": 4}
 CATCH = {"arms.swing": (78, 78), "arms.raise": (2, 2), "torso.pitch": 10, "lleg.swing": 18, "rleg.swing": -16}
-TRIP = {"arms.swing": (110, 110), "arms.raise": (22, 22), "torso.pitch": 34, "head.nod": -18, "lleg.swing": 10, "rleg.swing": -34}
+TRIP0 = {"arms.swing": (70, 70), "arms.raise": (26, 26), "torso.pitch": 12, "head.nod": -8, "lleg.swing": 26, "rleg.swing": -8}         # 발이 걸린 순간 (발끝은 늘 바닥 가까이)
+TRIP = {"arms.swing": (100, 100), "arms.raise": (12, 12), "torso.pitch": 36, "head.nod": -18, "lleg.swing": 44, "rleg.swing": 10}
+RISE = {"arms.swing": (66, 66), "arms.raise": (2, 2), "torso.pitch": 3, "head.nod": 0, "lleg.swing": 3, "rleg.swing": 3}                   # 받쳐 준 팔을 잡고 바로 섬
+HELP = {"arms.swing": (66, 66), "arms.raise": (2, 2), "torso.pitch": 3, "lleg.swing": 3, "rleg.swing": 3}
 CALM_S = {"arms.swing": (10, 10), "arms.raise": (5, 5)}
 SEC_Z = 2.2
 
@@ -144,7 +147,7 @@ BEATS = [
       sfx=[["mg_cafe", 0.0, 0.35], ["mg_catch", "w2", 0.6]]),
     # 8b 복도에선, 넘어질 친구를 미리 받았다.
     B(HA, {"hg": [2.3, 4.4, 66], "c3": [-1.9, 4.2, 285]}, look=HAD, text="복도에선, 넘어질 친구를 미리 받았다.",
-      do=[kp("hg", CATCH), fc("hg", "wink"), kp("c3", TRIP), fc("c3", "scream"), fc("c3", "relief", "w4"), look("hg", -14, 0, 0.0)],
+      do=[kp("hg", CATCH), fc("hg", "wink"), kp("c3", TRIP0), *ramp("c3", TRIP0, TRIP, "w0", 0.0, 6, 0.06), *ramp("c3", TRIP, RISE, "w3", 0.0, 12, 0.07), *ramp("hg", CATCH, HELP, "w3", 0.0, 12, 0.07), fc("c3", "scream"), fc("c3", "relief", "w4"), look("hg", -14, 0, 0.0)],
       props=[P("mg_books_fall", -3.4, 5.4, 0.0, name="bk"), cv(0.2, 4.2, 0.0, 9.0, 8.4)],
       shots=[vshot(0, size=0.58, el=4, fov=54)],
       sfx=[["mg_books", 0.0, 0.5], ["mg_catch", "w3", 0.55]]),
@@ -167,7 +170,7 @@ BEATS = [
       sfx=[["mg_future", 0.0, 0.35], ["mg_chalk", 0.2, 0.5]]),
     # 11 유찬이가, 웬일로 백 점?
     B(BD, {"te": [0.0, 5.4, 0]}, look=BDD,
-      do=[fc("te", "suspicious"), fc("te", "awe", "w1"), hold("te", "mg_paper100", 0), kp("te", {"rarm.swing": 66, "rarm.raise": 34, "larm.swing": 8})],
+      do=[fc("te", "suspicious"), fc("te", "awe", "w1"), hold("te", "mg_paper100", 0), kp("te", {"rarm.swing": 44, "rarm.raise": 50, "larm.swing": 8})],
       shots=[cam("te", 0.46, -3, 0)],
       sfx=[["mg_paper", 0.0, 0.45], ["mg_comic", "w2", 0.4]]),
     # 12a 그런데 5교시.
@@ -326,7 +329,7 @@ BEATS = [
       sfx=[["mg_sec", 0.0, 0.7]]),
     # 28b 뚝.
     B(GY, {}, look=GDIM, text="뚝.",
-      props=[P("mg_rope_snap", 0.0, 0.0, 11.0, name="rp"), cv(0.0, 0.0, 6.6, 7.6, 8.8)],
+      props=[P("mg_rope_snap", 0.0, 0.0, 11.0, name="rp"), cv(0.0, 0.0, 6.6, 5.6, 6.8)],
       shots=[vshot(0, size=0.95, el=-4, fov=50)],
       sfx=[["mg_snap", 0.0, 0.75]]),
     # 28c 밧줄이 끊어졌다.

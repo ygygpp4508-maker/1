@@ -1047,6 +1047,11 @@ def sv_snowpat(k):
     _snowball(k, (0, 0, 0.5), 0.54, 0.95, 0.035)
 
 
+def sv_snowpat_m(k):
+    """뭉치의 나뭇가지 손에 얹는 눈덩이 (sv_snowpat 과 같은 모양, 잡는 자리만 손끝)."""
+    sv_snowpat(k)
+
+
 def sv_water(k):
     """하늘빛 물통 (손 소품, 폭 0.8, 높이 1.9, 원점 = 바닥)."""
     _lathe(k, [(0, 0)] + _curve([(0.32, 0.0), (0.4, 0.08), (0.4, 0.7), (0.4, 1.2), (0.3, 1.42), (0.2, 1.5)], 5) + [(0, 1.5)], "#6fc3ea", sides=48, rough=0.2)
@@ -1101,7 +1106,7 @@ def sv_handle(k):
 # ------------------------------------------------------------------ 목록
 NAMES = ("sv_shell_big sv_shell_out sv_clock10 sv_clock_drop sv_thermo sv_map sv_end sv_cycle "
          "sv_icebox sv_icebox_open sv_bus_out sv_bus_smoke sv_truck_out sv_truck_back sv_rabbit sv_puddle sv_drips sv_wave_in sv_melted sv_boat sv_gulls sv_snowfall sv_snowball sv_spark sv_aircon "
-         "sv_shell sv_cone sv_snowpat sv_water sv_carrot sv_parasol sv_handle").split()
+         "sv_shell sv_cone sv_snowpat sv_snowpat_m sv_water sv_carrot sv_parasol sv_handle").split()
 _NOSHADOW = set()
 _NS_PART = ("smoke", "spark_", "flake", "drop_")                 # 김·별·눈송이·물방울은 그림자를 안 만듦
 
@@ -1133,6 +1138,7 @@ SIZES = {
     "sv_drips": dict(size=(2.4, 1.4, 3.2)), "sv_wave_in": dict(size=(18.0, 29.0, 0.5)), "sv_melted": dict(size=(4.4, 3.4, 1.7)), "sv_boat": dict(size=(4.5, 1.9, 5.5)), "sv_gulls": dict(size=(16.0, 4.0, 5.8)),
     "sv_snowfall": dict(size=(14.0, 4.0, 11.0)), "sv_snowball": dict(size=(4.2, 3.4, 3.0)), "sv_spark": dict(size=(10.0, 2.0, 9.0)), "sv_aircon": dict(size=(5.5, 5.0, 4.0)),
     "sv_shell": dict(size=(1.5, 0.4, 1.1), hand=True, grip=(0.0, 0.42, -1.3), hold_rot=_R90), "sv_cone": dict(size=(0.95, 0.95, 2.3), hand=True, grip=(0.0, -0.62, -1.3), hold_rot=_R90),
+    "sv_snowpat_m": dict(size=(1.1, 1.1, 1.05), hand=True, grip=(0.0, 0.05, -1.75), hold_rot=_R90),
     "sv_snowpat": dict(size=(1.1, 1.1, 1.05), hand=True, grip=(0.0, 0.30, -1.12), hold_rot=_R90), "sv_water": dict(size=(0.86, 0.86, 2.1), hand=True, grip=(0.0, -0.75, -1.3), hold_rot=_R90),
     "sv_carrot": dict(size=(0.7, 0.7, 2.1), hand=True, grip=(0.0, 0.15, -1.3), hold_rot=_R90), "sv_parasol": dict(size=(4.4, 4.4, 4.7), hand=True, grip=(0.0, -0.65, -1.3), hold_rot=_R90),
     "sv_handle": dict(size=(1.9, 2.9, 3.1), hand=True, grip=(0.0, 0.0, -1.55), hold_rot=_R90),

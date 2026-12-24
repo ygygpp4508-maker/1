@@ -164,9 +164,9 @@ BEATS = [
       sfx=[["sv_birds", 0.0, 0.3], ["sv_stick", "w3", 0.6]]),
     # 14b 꽤, 잘 어울렸다.
     B(RD, {"mc": [0.0, 6.0, 0]}, look=RREST, text="꽤, 잘 어울렸다.",
-      do=[fc("mc", "wink"), fc("mc", "proud", "w1"), *ramp("mc", {}, ARMS_X, "w0", 0.0)],
+      do=[fc("mc", "wink"), fc("mc", "proud", "w1"), *ramp("mc", {}, {**ARMS_X, "head.nod": 6}, "w0", 0.0)],
       props=[P("sv_spark", 0.0, 3.0, 1.0, name="sp")],
-      shots=[solo(0, "mc", 0.48, 5, -2, fov=54)],
+      shots=[solo(0, "mc", 0.48, 5, 5, fov=54)],
       sfx=[["sv_pop", "w0", 0.4]]),
     # 15 그런데 다섯 시간째, 버스가 고장 나고 말았다.
     B(RD, {"bd": [1.2, 4.0, 10], "on": [-3.1, 5.0, 350]}, look=RNOON,
@@ -216,13 +216,13 @@ BEATS = [
       sfx=[["sv_warm", "w1", 0.4]]),
     # 20a 뭉치는 제 몸의 눈을 떼어,
     B(RD, {"mc": [0.0, 5.6, 0]}, look=RNOON, text="뭉치는 제 몸의 눈을 떼어,",
-      do=[fc("mc", "determined"), hold("mc", "sv_snowpat", "w3"), pose("mc", HEARTH, 0, keep=True), *ramp("mc", HEARTH, {"rarm.swing": 58, "rarm.raise": -4, "larm.swing": 20, "larm.raise": 10, "head.nod": 4}, "w3", 0.0)],
+      do=[fc("mc", "determined"), hold("mc", "sv_snowpat_m", "w3"), pose("mc", HEARTH, 0, keep=True), *ramp("mc", HEARTH, {"rarm.swing": 58, "rarm.raise": -4, "larm.swing": 20, "larm.raise": 10, "head.nod": 4}, "w3", 0.0)],
       props=[P("sv_drips", 0.0, 5.8, 0.2, name="dp")],
       shots=[solo(0, "mc", 0.47, -5, 2)],
       sfx=[["sv_snowpat", "w3", 0.6]]),
     # 20b 아이 이마에, 얹어 주었다.
     B(RD, {"gi": [0.0, 6.0, 0], "mc": [0.9, 3.0, 5]}, look=RNOON, text="아이 이마에, 얹어 주었다.",
-      do=[lie("gi", 90), fc("gi", "sleep"), hold("mc", "sv_snowpat", 0, "w2"), pose("mc", {"rarm.swing": 34, "rarm.raise": 6, "torso.pitch": 6}, 0, keep=True), *ramp("mc", {"rarm.swing": 34, "rarm.raise": 6, "torso.pitch": 6}, {"rarm.swing": 56, "rarm.raise": 2, "torso.pitch": 10, "head.nod": 6}, "w1", 0.0), fc("mc", "calm_sad"), fc("mc", "smile", "w2"), fc("gi", "relief", "w2+0.3")],
+      do=[lie("gi", 90), fc("gi", "sleep"), hold("mc", "sv_snowpat_m", 0, "w2"), pose("mc", {"rarm.swing": 34, "rarm.raise": 6, "torso.pitch": 6}, 0, keep=True), *ramp("mc", {"rarm.swing": 34, "rarm.raise": 6, "torso.pitch": 6}, {"rarm.swing": 56, "rarm.raise": 2, "torso.pitch": 10, "head.nod": 6}, "w1", 0.0), fc("mc", "calm_sad"), fc("mc", "smile", "w2"), fc("gi", "relief", "w2+0.3")],
       props=[P("sv_snowpat", 1.85, 6.0, 0.62, name="sq", show="w2", scale=0.75), mk("cv", 0.0, 4.4, 0.0, 7.4, 6.8)],
       shots=[vshot(0, size=0.56, el=18, fov=54)],
       sfx=[["sv_heal", "w2", 0.55]]),

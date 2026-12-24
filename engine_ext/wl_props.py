@@ -241,6 +241,7 @@ def _planks(k, x0, x1, z0, z1, n, seed=1, th=0.5):
         k.box((w - 0.09, th, z1 - z0), (x, -th / 2, (z0 + z1) / 2), (OAK, "#92613a", "#835430", "#8f5e38")[i % 4], rough=0.85, bevel=0.07)
         for j in range(2):                                                                # 굵은 나뭇결
             zc, L, xx = z0 + (z1 - z0) * (0.22 + 0.5 * j + r.uniform(-0.1, 0.1)), r.uniform(1.0, 1.6), x + r.uniform(-0.22, 0.22) * w
+            zc = max(zc, z0 + L + 0.4)                                                    # 결이 널 아래로 삐져나오지 않게
             _ribbon(k, [(xx + 0.07 * math.sin(0.9 * t), zc + L * (t / 5.0 - 1)) for t in range(11)], 0.13, "#7a4e2c", -0.04, 0.085, seed=i * 7 + j, wob=0.05)
 
 
@@ -344,6 +345,7 @@ def wl_hinge(k):
     for i, (z, h) in enumerate(((1.25, 2.4), (3.75, 2.4), (6.3, 2.5), (8.95, 2.6))):                                        # 돌기둥
         k.box((1.75, 0.75, h), (2.45, -0.2, z), (STONE, STONE_LT, "#9b938b", STONE)[i], rough=0.95, bevel=0.16)
     k.box((1.6, 0.4, 10.2), (2.45, -0.3, 5.15), STONE_DK, rough=0.95, bevel=0.0)
+    k.box((0.9, 0.3, 10.3), (1.5, -0.42, 5.17), OAK_DK, rough=0.95, bevel=0.0)                                            # 문과 기둥 사이 틈을 막는 판
     z, xb = 5.0, 1.42
     O = _curve([(xb, z + 0.62), (-0.6, z + 0.52), (-1.7, z + 0.36), (-2.0, z + 0.72), (-2.5, z + 0.62), (-3.0, z), (-2.5, z - 0.62), (-2.0, z - 0.72), (-1.7, z - 0.36), (-0.6, z - 0.52), (xb, z - 0.62)], 6)
     _bevel(_prism(k, O, 0.3, IRON, "xz", 0.09, rough=0.25), 0.07)                                                       # 긴 잎 모양 띠 앞면 0.24
@@ -693,24 +695,25 @@ def _basket(k, s=1.0):
     k.torus(0.84 * s, 0.09 * s, (0, 0, 0.7 * s), W2, seg=56, ring=14, rough=0.9)
     for x, y, r, q in ((0.36, 0.1, 0.42, 1), (-0.36, 0.08, 0.42, 5), (0.0, -0.3, 0.4, 8)):
         _pivot(k, "bread", (x * s, y * s, 0.56 * s), lambda kk: _bread(kk, r * s, q), rot=(0, 0, 30 * q))
-    n, m = 72, 44                                                                       # 덮은 천 (한 장, 뒤쪽 3/5)
+    n, m = 72, 44                                                                       # 덮은 천 (네모난 한 장, 둘레 모두 테 너머로 늘어짐)
     V, F = [], []
     for d in (0.0, 0.05 * s):
         for j in range(m + 1):
             u = j / m
-            for i in range(n + 1):
-                a = math.pi * (0.69 + 1.62 * i / n)
-                r = (1.06 * u + 0.03 * _ease((u - 0.86) / 0.14)) * (1 + 0.035 * math.sin(7 * a) * u)
-                z = 1.2 - 0.24 * u * u - (0.48 * _ease((u - 0.88) / 0.12) ** 1.4) + 0.035 * math.sin(7 * a + 1) * u
-                V.append((r * s * math.cos(a), r * s * math.sin(a) + 0.05 * s, z * s - d))
-    w = n + 1
-    o = (m + 1) * w
+            for i in range(n):
+                a = TAU * i / n
+                e = _ease((u - 0.84) / 0.16)
+                r = (1.04 * u + 0.05 * e) * (1 + 0.03 * math.sin(8 * a + 0.6) * u ** 3)
+                z = 1.16 - 0.22 * u * u - (0.36 + 0.10 * math.cos(4 * (a - math.pi / 4))) * e ** 1.4 + 0.03 * math.sin(8 * a + 1.6) * u * u
+                x, y = r * math.cos(a), r * math.sin(a)
+                z += sum(0.13 * math.exp(-((x - bx) ** 2 + (y - by) ** 2) / 0.05) for bx, by in ((0.36, 0.14), (-0.36, 0.12), (0.0, -0.32)))      # 빵 위로 봉긋
+                V.append((x * s, (y + 0.02) * s, z * s - d))
+    o = (m + 1) * n
     for b in (0, o):
-        F += [(b + j * w + i, b + j * w + i + 1, b + (j + 1) * w + i + 1, b + (j + 1) * w + i) for j in range(m) for i in range(n)]
-    F += [(m * w + i, m * w + i + 1, o + m * w + i + 1, o + m * w + i) for i in range(n)]
-    F += [(j * w + e, (j + 1) * w + e, o + (j + 1) * w + e, o + j * w + e) for j in range(m) for e in (0, n)]
-    ob = _mesh(k, V, F, "#fbf3e2", 0.9)
-    _paint(ob, lambda x, y, z: _ramp([(0.0, "#fbf3e2"), (0.68, "#fbf3e2"), (0.70, "#d9584a"), (0.82, "#d9584a"), (0.84, "#fbf3e2")], math.hypot(x, y - 0.05 * s) / s), rough=0.9)
+        F += [(b + j * n + i, b + j * n + (i + 1) % n, b + (j + 1) * n + (i + 1) % n, b + (j + 1) * n + i) for j in range(m) for i in range(n)]
+    F += [(m * n + i, m * n + (i + 1) % n, o + m * n + (i + 1) % n, o + m * n + i) for i in range(n)]
+    ob = _mesh(k, V, F, "#efe1c6", 0.9)
+    _paint(ob, lambda x, y, z: _ramp([(0.0, "#efe1c6"), (0.68, "#efe1c6"), (0.70, "#d9584a"), (0.82, "#d9584a"), (0.84, "#efe1c6")], math.hypot(x, y - 0.02 * s) / s), rough=0.9)
     P_ = [(0.86 * s * math.cos(a), -0.02 * s, (0.7 + 1.0 * math.sin(a)) * s) for a in [math.pi * i / 16 for i in range(17)]]
     _stube(k, P_, 0.075 * s, W2, sides=16, rough=0.9)
 

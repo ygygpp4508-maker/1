@@ -303,7 +303,7 @@ BEATS = [
     B(RM, {"jq": [0.6, 3.6, 62]}, look=WAJAR, text="그런데, 아무도 들어오지 않았다.",
       do=[fc("jq", "worried"), look("jq", 0, 0, 0.0), pose("jq", {"arms.swing": (50, 50), "arms.raise": (-20, -20)}, 0, keep=True)],
       props=[FULL(-3.2, 3.6, 0.0, 7.0, 7.0)],
-      shots=[sh(0, "prop:cv", 0.56, "chest", 36, el=1, fov=56, move="push", amount=0.01, world_az=True, drift=0.05)],
+      shots=[sh(0, "prop:cv", 0.56, "chest", -36, el=1, fov=56, move="push", amount=0.01, world_az=True, drift=0.05)],
       sfx=[["wl_hearth", 0.0, 0.35], ["wl_nothing", "w1", 0.35]]),
     # 31b 문틈으로, 밖을 보니.
     B(RM, {"jq": [0.0, 6.0, 0]}, look=WARM, text="문틈으로, 밖을 보니.",
@@ -321,8 +321,8 @@ BEATS = [
       shots=[solo(0, "sm", 0.41, -4, 2, fov=54)],
       sfx=[["wl_logs", "w1", 0.55], ["wl_night", 0.0, 0.3]]),
     # 32c 몰래 두고, 가고 있었다.
-    B(DO, {"bk": [2.0, 2.4, 0], "sm": [-2.0, 1.8, 0]}, look=NAJAR, text="몰래 두고, 가고 있었다.",
-      do=[stroll("bk", 2.4, 5.0, 0.5, 0.55, at=-0.5), stroll("sm", -2.4, 4.7, 0.5, 0.55, at=-0.5), pose("bk", TIPTOE, -0.7, keep=True), pose("sm", TIPTOE, -0.7, keep=True), fc("bk", "whisper"), fc("sm", "relief")],
+    B(DO, {"bk": [2.6, 2.6, 0], "sm": [-2.6, 2.0, 0]}, look=NAJAR, text="몰래 두고, 가고 있었다.",
+      do=[stroll("bk", 3.1, 5.0, 0.5, 0.55, at=-0.5), stroll("sm", -3.1, 4.7, 0.5, 0.55, at=-0.5), pose("bk", TIPTOE, -0.7, keep=True), pose("sm", TIPTOE, -0.7, keep=True), fc("bk", "whisper"), fc("sm", "relief")],
       props=[P("wl_basket", 0.7, 0.4, 0.0, name="ba"), P("wl_logs", -0.9, 0.2, 0.0, name="lo"), FULL(0.0, 2.0, 0.0, 9.0, 9.4)],
       shots=[vshot(0, size=0.60, el=6, fov=56)],
       sfx=[["wl_sneak", 0.0, 0.45], ["wl_warm", "w1", 0.4]]),
@@ -443,7 +443,7 @@ BEATS = [
       shots=[vshot(0, size=0.60, el=2, fov=56)],
       sfx=[["wl_bell", 0.0, 0.5], ["wl_tinker", "w1", 0.45]]),
     # 42a 그리고 이 자물쇠만은,
-    B(DO, {"jw": [0.3, -0.1, 184]}, look=DDAY, text="그리고 이 자물쇠만은,",
+    B(DO, {"jw": [1.1, -0.1, 192]}, look=DDAY, text="그리고 이 자물쇠만은,",
       do=[hold("jw", "wl_hammer", 0), *wob("jw", {"rarm.swing": 86, "rarm.raise": 4}, {"rarm.swing": 70, "rarm.raise": 4}, 0.0, 6, 0.24)],
       props=[FULL(0.0, -0.5, 0.0, 7.6, 8.4)],
       shots=[vshot(0, size=0.60, el=4, fov=54)],
@@ -525,3 +525,8 @@ for _b in BEATS:
         if _d and isinstance(_s[1], str):
             _m = re.match(r"(w\d+)([+-][\d.]+)?$", _s[1])
             _s[1] = "%s%+.2f" % (_m.group(1), float(_m.group(2) or 0) - _d)
+
+# 글씨를 본 뒤의 방 장면에는 벽에 같은 글씨판이 계속 걸려 있음
+for _b in BEATS[42:50]:
+    if _b["set"] == RM and _b.get("look") in (WARM, WAJAR):
+        _b["props"].append(P("wl_writing", 0.0, -6.7, 3.4, name="wall"))

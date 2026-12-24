@@ -7,7 +7,7 @@ def solo(at, who, size=0.47, az=4, el=0, fov=52, amount=0.08, **kw):
 
 
 def duo(at, who, size=0.36, az=0, el=4, fov=52, amount=0.06, **kw):
-    return sh(at, who, size, "chest", az, el=el, fov=fov, move="push", amount=amount, **{**W, **kw})
+    return sh(at, who, size * 1.08, "chest", az, el=el, fov=fov, move="push", amount=amount, **{**W, **kw})
 
 
 def lie(who, yaw=90, z=0.0, at=-1.0):
@@ -52,8 +52,8 @@ BEATS = [
       props=[P("wl_lock_big", 0.0, 5.0, 0.0, name="lk"), LOCK],
       shots=[vshot(0, size=0.60, el=2)],
       sfx=[["wl_night", 0.0, 0.35], ["wl_glint", "w2", 0.5]]),
-    # 2a 콧바람만 불어도, 열린다.
-    B(DO, {}, look=NIGHT, text="콧바람만 불어도, 열린다.",
+    # 2a 입김만 불어도, 열린다.
+    B(DO, {}, look=NIGHT, text="입김만 불어도, 열린다.",
       props=[P("wl_lock_breeze", 0.0, 5.0, 0.0, name="lk"), LOCK],
       shots=[vshot(0, size=0.64, el=2)],
       sfx=[["wl_whoosh", 0.1, 0.4], ["wl_click", "w2", 0.55]]),
@@ -186,7 +186,7 @@ BEATS = [
       props=[P("wl_lock_pop", 0.0, 5.0, 0.0, name="lk", delay=0.1), LOCK],
       shots=[vshot(0, size=0.64, el=2)],
       sfx=[["wl_click", 0.2, 0.65], ["wl_creak", "w1", 0.45]]),
-    # 18 제비: 진짜, 콧바람에 열리네?
+    # 18 제비: 진짜, 재채기에 열리네?
     B(DO, {"jb": [0.0, 5.8, 0]}, look=NAJAR,
       do=[fc("jb", "shock"), fc("jb", "awe", "w1"), pose("jb", SHRUG_S, 0, keep=True)],
       shots=[solo(0, "jb", 0.50, -4, 0)],
@@ -311,17 +311,17 @@ BEATS = [
       shots=[solo(0, "jq", 0.56, -4, 0, amount=0.12)],
       sfx=[["wl_creak", 0.0, 0.35]]),
     # 32a 빵집 아저씨는, 빵을.
-    B(DO, {"bk": [0.6, 4.2, 20]}, look=NIGHT, text="빵집 아저씨는, 빵을.",
+    B(DO, {"bk": [0.6, 4.2, 20]}, look=NAJAR, text="빵집 아저씨는, 빵을.",
       do=[fc("bk", "smile"), hold("bk", "wl_basket_h", 0), pose("bk", CARRY, 0, keep=True), look("bk", 24, 0, "w1")],
       shots=[solo(0, "bk", 0.42, 4, 2, fov=54)],
       sfx=[["wl_put", "w2", 0.5], ["wl_night", 0.0, 0.3]]),
     # 32b 대장장이는, 장작을.
-    B(DO, {"sm": [-0.4, 4.0, 345]}, look=NIGHT, text="대장장이는, 장작을.",
+    B(DO, {"sm": [-0.4, 4.0, 345]}, look=NAJAR, text="대장장이는, 장작을.",
       do=[fc("sm", "smile"), hold("sm", "wl_logs_h", 0), pose("sm", BUCKET, 0, keep=True)],
       shots=[solo(0, "sm", 0.41, -4, 2, fov=54)],
       sfx=[["wl_logs", "w1", 0.55], ["wl_night", 0.0, 0.3]]),
     # 32c 몰래 두고, 가고 있었다.
-    B(DO, {"bk": [2.0, 2.4, 0], "sm": [-2.0, 1.8, 0]}, look=NIGHT, text="몰래 두고, 가고 있었다.",
+    B(DO, {"bk": [2.0, 2.4, 0], "sm": [-2.0, 1.8, 0]}, look=NAJAR, text="몰래 두고, 가고 있었다.",
       do=[stroll("bk", 2.4, 5.0, 0.5, 0.55, at=-0.5), stroll("sm", -2.4, 4.7, 0.5, 0.55, at=-0.5), pose("bk", TIPTOE, -0.7, keep=True), pose("sm", TIPTOE, -0.7, keep=True), fc("bk", "whisper"), fc("sm", "relief")],
       props=[P("wl_basket", 0.7, 0.4, 0.0, name="ba"), P("wl_logs", -0.9, 0.2, 0.0, name="lo"), FULL(0.0, 2.0, 0.0, 9.0, 9.4)],
       shots=[vshot(0, size=0.60, el=6, fov=56)],
@@ -399,7 +399,7 @@ BEATS = [
     # 38a 그래서 모두, 거짓말을 한다.
     B(SQ, {"bk": [2.6, 4.0, 340], "sm": [-2.6, 3.6, 20], "gr": [0.0, 5.0, 0]}, look=SDAY, text="그래서 모두, 거짓말을 한다.",
       do=[fc("bk", "flustered"), fc("sm", "flustered"), fc("gr", "smile"), pose("bk", NOPE, 0, keep=True), pose("sm", NOPE, 0, keep=True), fc("bk", "laugh", "w3"), fc("sm", "laugh", "w3"), fc("gr", "wink", "w3")],
-      shots=[duo(0, ["bk", "sm", "gr"], 0.32, 0, 4, fov=54)],
+      shots=[duo(0, ["bk", "sm", "gr"], 0.39, 0, 4, fov=54)],
       sfx=[["wl_village", 0.0, 0.3], ["wl_warm", "w2", 0.4]]),
     # 38b 다음에 열 사람이, 부끄럽지 않도록.
     B(DO, {}, look=NAJAR, text="다음에 열 사람이, 부끄럽지 않도록.",

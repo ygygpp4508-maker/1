@@ -8,9 +8,8 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-SCENE = '''    B(DO, {"jb": [1.5, 3.2, 344], "gr": [-2.9, 0.2, 14], "kd": [2.9, -0.4, 350]}, look=NAJAR,
-      do=[fc("jb", "shock"), pose("jb", {"larm.swing": 76, "larm.raise": 20, "rarm.swing": 16, "rarm.raise": 40}, 0.0, keep=True),
-          fc("gr", "wink"), pose("gr", {"rarm.swing": 92, "rarm.raise": -24}, 0.0, keep=True), fc("kd", "flustered"), pose("kd", {"arms.swing": (56, 56), "arms.raise": (-12, -12)}, 0.0, keep=True)],
+SCENE = '''    B(DO, {"jb": [1.45, 4.0, 344]}, look=NAJAR,
+      do=[fc("jb", "shock"), pose("jb", {"larm.swing": 76, "larm.raise": 20, "rarm.swing": 16, "rarm.raise": 40}, 0.0, keep=True)],
       props=[P("wl_lock_h", -1.5, 4.6, 1.2, name="lk", scale=2.3), mk("view", 0.0, 3.2, -4.4, 7.0, 9.4)],
       shots=[vshot(0, "view", size=0.66, el=3, fov=52)]),
 '''

@@ -31,17 +31,19 @@ def ground_mat(winter):
         y = n.math("SUBTRACT", n.y, 4.0)
         w = n.math("MULTIPLY", n.math("SUBTRACT", K.noise01(n, 0.35), 0.5), 0.5)
         r = n.math("ADD", n.math("SQRT", n.math("ADD", n.math("MULTIPLY", n.x, n.x), n.math("MULTIPLY", y, y))), w)
+        r = n.math("MAXIMUM", r, 0.01)
         v = n.math("DIVIDE", r, 2.6)
         ring = n.math("FLOOR", v)
         cnt = n.math("ADD", n.math("MULTIPLY", ring, 5.0), 3.0)
+        out = n.math("GREATER_THAN", ring, 0.5)                                                    # 한가운데는 둥근 돌 하나
         u = n.math("ADD", n.math("MULTIPLY", n.math("ADD", n.math("DIVIDE", n.math("ARCTAN2", y, n.x), 6.2831853), 0.5), cnt), n.math("MULTIPLY", w, 0.12))
-        k = n.math("ADD", n.math("MULTIPLY", n.math("FLOOR", u), 2.0), n.math("MULTIPLY", ring, 3.0))
+        k = n.math("ADD", n.math("MULTIPLY", n.math("MULTIPLY", n.math("FLOOR", u), out), 2.0), n.math("MULTIPLY", ring, 3.0))
         c = ("#c3d0ea", "#cfdaf0", "#adc0e0", "#d8e4f6") if winter else ("#cdbfa8", "#dccfb8", "#c0b098", "#a8977f")
         col = n.mix(n.math("DIVIDE", n.math("FLOORED_MODULO", k, 5.0), 4.0), c[0], c[1])
         col = n.mix(n.math("MULTIPLY", K.noise01(n, 0.14), 0.45), col, c[2])
-        for q, s in ((u, 3.0), (v, 2.6)):
+        for q, s, on in ((u, 3.0, out), (v, 2.6, n.math("GREATER_THAN", r, 1.0))):
             f = n.math("ABSOLUTE", n.math("SUBTRACT", n.math("FLOORED_MODULO", q, 1.0), 0.5))
-            col = n.mix(n.math("MULTIPLY", K.ramp01(n, f, 0.5 - 0.17 / s, 0.5 - 0.07 / s), 0.28 if winter else 0.6), col, "#9db2d8" if winter else c[3])
+            col = n.mix(n.math("MULTIPLY", K.ramp01(n, f, 0.5 - 0.17 / s, 0.5 - 0.07 / s), n.math("MULTIPLY", on, 0.28 if winter else 0.6)), col, "#9db2d8" if winter else c[3])
         if winter:
             col = n.mix(K.ramp01(n, n.math("ADD", r, n.math("MULTIPLY", w, 6.0)), 9.0, 14.0), col, n.mix(0.5, n.blotch("#dbe7f8", "#c6d8f0", 0.10), n.blotch("#e0eafa", "#cedef4", 0.035)))
         else:
@@ -63,10 +65,10 @@ def stonehouse(rng, winter, lit):
     vs = P("arch", "#c9c0b6", 0.95, 0.05)                                                          # 문 둘레 아치돌
     for s in (-1, 1):
         for i in range(4):
-            K.stone(B, (s * (DW + 0.42), DY - 0.35, 0.62 + 1.22 * i), 0.46, 0.55, 0.60, vs, 0.4)
+            K.stone(B, (s * (DW + 0.50), DY - 0.35, 0.62 + 1.22 * i), 0.46, 0.55, 0.60, vs, 0.4)
     for i in range(9):
         a = math.pi * (i + 0.5) / 9
-        c, r = (math.cos(a), math.sin(a)), DW + 0.45
+        c, r = (math.cos(a), math.sin(a)), DW + 0.55
         d = (c[0], 0.0, c[1])
         t = (-c[1], 0.0, c[0])
         rings = []
@@ -129,13 +131,14 @@ def bakery(rng, winter, lit):
     c, B = P("crust", "#d08a48", 0.8), K.SB("wl_breadsign")
     wd = P("timber", "#80583f", 0.85)
     bx, bz, d = -2.9, 5.3, 3.4                                                                       # 빵 모양 간판 (글자 없음)
-    K.log(B, (bx, d - 0.2, bz + 1.35), (bx, d + 2.6, bz + 1.35), 0.13, wd)
-    for yy in (d + 1.0, d + 2.1):
-        K.cyl(B, (bx, yy, bz + 0.5), (0, 0, 1), 0.07, 0.8, P("iron", K.IRON, 0.5, 0.35), sides=12)
-    K.ball(B, (bx, d + 1.55, bz), 0.42, 1.25, 0.72, c, 32, 18)
-    for k in (-0.62, 0.0, 0.62):
+    K.log(B, (bx, d - 0.2, bz + 1.35), (bx, d + 1.5, bz + 1.35), 0.13, wd)
+    K.log(B, (bx - 0.95, d + 1.3, bz + 1.3), (bx + 0.95, d + 1.3, bz + 1.3), 0.12, wd)
+    for s in (-1, 1):
+        K.cyl(B, (bx + s * 0.62, d + 1.3, bz + 0.3), (0, 0, 1), 0.07, 0.95, P("iron", K.IRON, 0.5, 0.35), sides=12)
+    K.ball(B, (bx, d + 1.3, bz), 1.2, 0.42, 0.66, c, 32, 18)
+    for k in (-0.6, 0.0, 0.6):                                                                       # 빵 위의 칼집 (비스듬히)
         for s in (-1, 1):
-            K.ball(B, (bx + s * 0.34, d + 1.55 + k, bz + 0.16), 0.13, 0.15, 0.42, P("crumb", "#f6d8a0", 0.9), 16, 10)
+            K.loft(B, [K.rnd(bx + k + 0.26 * u, d + 1.3 + s * (0.42 * math.sqrt(1 - ((k + 0.26 * u) / 1.2) ** 2 - (0.36 * u / 0.66) ** 2) - 0.03), bz + 0.36 * u, 0.13 * math.sqrt(1.02 - u * u), 14) for u in (-1.0, -0.9, -0.6, -0.2, 0.2, 0.6, 0.9, 1.0)], P("crumb", "#f6d8a0", 0.9))
     for k in range(4):                                                                               # 창가의 둥근 빵
         K.ball(B, (-0.45 * 3.8 - 0.75 + 0.5 * k, d + 0.42, 1.98), 0.25, 0.22, 0.17, c, 18, 10)
     K.place(B.build(), x, y, yaw)
@@ -170,7 +173,7 @@ def smithy(rng, winter, lit):
     K.loft(B, [K.oval(-1.5, 1.4, z, a, b, 24) for z, a, b in ((1.05, 0.55, 0.4), (1.3, 0.36, 0.28), (1.55, 0.42, 0.3), (1.65, 0.85, 0.4), (2.0, 0.9, 0.42), (2.04, 0.8, 0.36))], an)
     K.cyl(B, (-2.2, 1.4, 1.86), (-1, 0, 0.12), 0.24, 0.9, an, sides=18, r1=0.06)
     K.place(B.build(), x, y, yaw)
-    sh.prism([(-W + 0.1, 0.0), (W - 0.1, 0.0), (W - 0.1, H), (-W + 0.1, H)], -D, -D + 0.62, P("sdark", "#5c4c54", 0.95, 0.03), 0.0)
+    sh.prism([(-W + 0.1, 0.0), (W - 0.1, 0.0), (W - 0.1, H + 0.35), (-W + 0.1, H + 0.35)], -D, -D + 0.62, P("sdark", "#5c4c54", 0.95, 0.03), 0.0)
     sh.prism([(-W, H + 0.1), (W, H + 0.1), (0, H + RH)], D - 0.25, D + 0.15, P("gabin2", "#a4805c", 0.85), 0.0)
     sh.prism([(-W, H + 0.1), (W, H + 0.1), (0, H + RH)], -D - 0.1, -D + 0.3, P("gabin2", "#a4805c", 0.85), 0.0)
     sh.prism([(0.6, 0.0), (2.8, 0.0), (2.8, 1.75), (0.6, 1.75)], -2.5, 0.2, P("forge", "#8a6a62", 0.95, 0.04), 0.12)

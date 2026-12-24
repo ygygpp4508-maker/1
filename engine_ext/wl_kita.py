@@ -308,7 +308,7 @@ def house(tag, x, y, yaw, w, d, h, roof, wall, shut, rng, z=0.0, rh=None, winter
     B, sh, ms = SB("wl_h" + tag), Shape(), rocks()
     fr, tb = P("sash", "#f2e2c4", 0.8), P("timber", "#80583f", 0.85)
     g = glow("#ffcf7c", 1.15) if lit else P("glass", "#8ccaea", 0.25, 0.45)
-    for a, b in (((-w, d), (w, d)), ((-w, -d), (-w, d)), ((w, -d), (w, d)), ((-w, -d), (w, -d))):
+    for a, b in (((-w - 0.32, d), (w + 0.32, d)), ((-w, -d + 0.2), (-w, d - 0.2)), ((w, -d + 0.2), (w, d - 0.2)), ((-w - 0.32, -d), (w + 0.32, -d))):
         stone_wall(B, a, b, 1.15, 0.3, ms, rng, 1.8, 1.1)
     wm = P("wall" + wall.strip("#"), wall, 0.95, 0.04)
     if body:

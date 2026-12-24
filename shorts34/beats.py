@@ -128,9 +128,9 @@ BEATS = [
       sfx=[["wl_sus", 0.0, 0.5]]),
     # 11b 분명히, 무시무시한 함정이 있는 거다.
     B(DO, {}, look=NIGHT, text="분명히, 무시무시한 함정이 있는 거다.",
-      props=[P("wl_trap_fire", 0.0, 0.4, 0.0, name="fi", show="w1"), FULL(0.0, 0.5, 0.0, 8.6, 9.4)],
+      props=[P("wl_trap_fire", 0.0, 0.4, 0.0, name="fi"), FULL(0.0, 0.5, 0.0, 8.6, 9.4)],
       shots=[vshot(0, size=0.60, el=4, fov=56)],
-      sfx=[["wl_fire", "w1", 0.55], ["wl_sting", "w2", 0.35]]),
+      sfx=[["wl_fire", 0.0, 0.55], ["wl_sting", "w2", 0.35]]),
     # 12a 그날 밤, 나는 냄비를 뒤집어쓰고,
     B(SQ, {"jp": [0.0, 5.8, 0]}, look=SNIGHT, text="그날 밤, 나는 냄비를 뒤집어쓰고,",
       do=[fc("jp", "determined"), *ramp("jp", {}, {"rarm.swing": 14, "rarm.raise": 96, "head.nod": 4}, "w3", 0.0)],

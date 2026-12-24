@@ -94,10 +94,30 @@ def _bangs(H, rng, lifts, n=13):
             _put(H, curve(P, N, OFF + 0.01 + 0.6 * l), rng.uniform(0.12, 0.145), 0.93, 0.88)
 
 
+def _part_top(H, top):
+    """가르마 속 언덕: 가닥 뿌리가 모인 자리의 틈을 아래에서 메워, 고개를 숙일 때 검은 구멍으로 보이지 않게 함."""
+    c, r, nu, nv = np.array([-0.215, 0.56, -0.1]), np.array([0.2, top - 0.56, 0.46]), 40, 14
+    o = len(H.V)
+    for j in range(nv + 1):
+        for i in range(nu):
+            t, a = 0.5 * math.pi * j / nv, 2 * math.pi * i / nu
+            d = np.array([math.sin(t) * math.cos(a), math.cos(t), math.sin(t) * math.sin(a)])
+            q = d / r
+            q[1] += 2.0 / r[1] * 0.35                            # 위쪽 위주의 부드러운 법선
+            H.V.append([float(v) for v in c + d * r])
+            H.N.append([float(v) for v in q / np.linalg.norm(q)])
+            H.U.append([0.2 + 0.35 * d[2], 0.3 + 0.12 * abs(d[0])])
+    for j in range(nv):
+        for i in range(nu):
+            a, b, e, f = o + j * nu + i, o + j * nu + (i + 1) % nu, o + (j + 1) * nu + (i + 1) % nu, o + (j + 1) * nu + i
+            H.F += [[a, b, e], [a, e, f]]
+
+
 def _sweep(H, rng, style):
     H.cap(OFF * 0.8, front_line=0.42, back_low=-0.24, side_low=0.06)
     _flow(H, rng, ROWS[style])
     _bangs(H, rng, (0.012, 0.03) if style == "wl_sweep_hat" else (0.02, 0.05, 0.085))
+    _part_top(H, 0.68 if style == "wl_sweep_hat" else 0.728)
 
 
 # ------------------------------------------------------------------ 십 년 뒤: 목덜미에 낮게 묶은 머리
@@ -121,12 +141,14 @@ def _tied(H, rng):
                  (sx * 0.07 * (0.3 + t), TIE[1] + 0.03, TIE[2] - 0.08)]
             _put(H, curve(P, 40, OFF + 0.006 + o), rng.uniform(0.14, 0.165), 0.55)
     PH._side_sweep(H, rng, np.array([0.0, TIE[1], TIE[2]]), a0=56, low=-0.36)
+    PH._edge(H, rng, 0.45, -0.34)                                # 짧은 쪽 얼굴 옆선을 매끈하게
     for i in range(len(H.U)):                                    # 묶은 머리 결에는 은색이 들지 않게
         H.U[i][1] = min(H.U[i][1], 0.55)
     o = len(H.U)
     GH._bundle(H, rng, curve(TAIL, 36, 0.0), rad=0.14, wave=0.014, tip=0.72, r0=0.055)
     _flow(H, rng, [(n, 0.02 + 0.6 * off, s, w, t) for n, off, s, w, t in ROWS["wl_sweep"][:4]], R(-52), R(90))
     _bangs(H, rng, (0.015, 0.04, 0.065))
+    _part_top(H, 0.705)
 
 
 def hair(style, seed=1):

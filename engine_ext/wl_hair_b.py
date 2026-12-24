@@ -3,7 +3,7 @@
 머리 좌표: 중심 0, 반지름 0.6, 앞 -z, 위 +y. 앞머리 끝은 새 표정의 눈썹(y 0.27) 위.
 
 - wl_gather (할머니): 가운데 가르마로 이마를 드러내고 -x 쪽 뒤로 모은 머리.  wl_gather_f (꼬마): 같은 머리 + 고른 앞머리
-  side_braid(): 그 자리에서 어깨 앞으로 넘긴 굵은 한 갈래 땋은 머리 (몸통 좌표, 몸통에 붙음)
+  side_braid(): 그 자리에서 어깨 앞으로 넘긴 굵은 한 갈래 땋은 머리 (머리 좌표, 머리에 붙어 고개를 돌려도 끊기지 않음)
 - wl_smith (대장장이): 짧게 넘긴 머리 + 가슴까지 오는 풍성한 턱수염.  wl_smith0: 수염 뺀 것(검사용, 젊은 날에도 씀)
 - wl_shag (새로 온 아이): 오래 못 자른 덥수룩한 층 머리
 """
@@ -38,15 +38,14 @@ def mirror(m):
     return out
 
 
-def braid_axis(low=0.1, out=0.0):
-    """땋은 머리가 지나는 자리. low: 끝 높이, out: 두꺼운 옷 위로 띄우는 정도."""
-    A = [(0.5, 1.22, 0.62), (0.82, 1.27 + out, 0.3), (0.91, 1.28 + out, -0.1), (0.84, 1.18 + out, -0.6 - out), (0.72, 0.82, -0.89 - out), (0.64, 0.4, -0.92 - out)]
-    return A + [(0.61, 0.4 + (low - 0.4) * k, -0.93 - out) for k in ((1.0,) if low > 0 else (0.5, 1.0))]
+def braid_axis(low=-1.45, out=0.0):
+    """땋은 머리가 지나는 자리 (머리 좌표). 귀 뒤 머리 속에서 나와 어깨 위를 넘어 가슴 앞으로. low: 끝 높이, out: 두꺼운 옷 위로 띄우는 정도."""
+    return [(0.36, -0.06, 0.5), (0.58, -0.05, 0.42), (0.69, -0.07, 0.12), (0.72, -0.16, -0.26), (0.71, -0.36 + out, -0.68), (0.64, -0.7, -0.93 - out), (0.59, -1.02, -0.97 - out), (0.56, low, -0.96 - out)]
 
 
-def side_braid(seed, low=0.1, out=0.0, fat=1.0):
+def side_braid(seed, low=-1.45, out=0.0, fat=1.0):
     H = Hair(seed)
-    ax = PH.braid(H, H.rng, [(x, y + 50.0, z) for x, y, z in braid_axis(low, out)], R=0.1 * fat, r=0.122 * fat, turns=3.2 + 1.6 * max(0.0, 0.1 - low), n=78)
+    ax = PH.braid(H, H.rng, [(x, y + 50.0, z) for x, y, z in braid_axis(low, out)], R=0.1 * fat, r=0.122 * fat, turns=3.3 + 1.6 * max(0.0, -1.45 - low), n=78)
     e = ax[-1]
     for j in range(16):                                         # 묶은 끝의 짧은 술
         q = 2 * math.pi * j / 16

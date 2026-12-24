@@ -52,8 +52,9 @@ def _section(a, b, n, g, zin=-0.4, m=132):
     return np.concatenate([[(x, z) for x, z in e[::-1]], P, [(-x, z) for x, z in e]])
 
 
-def drape(y0, y1, size, n, gap=None, fold=0.0, kf=9, nv=40, cells=None, puff=0.0, m=132, phase=0.0, wave=0.0):
+def drape(y0, y1, size, n, gap=None, fold=0.0, kf=9, nv=40, cells=None, puff=0.0, m=132, phase=0.0, wave=0.0, dip=0.0):
     """위 y1 에서 아래 y0 까지 내려오는 천. size(v) -> (a, b), gap(v) -> 앞 열림 반폭.
+    dip: 턱이 닿는 목 앞쪽 윗선을 이만큼 낮춤.
     cells(i 칸 비율, v) -> (색 번호, 칸 안 좌표 p, q). 색 번호마다 메시 하나씩 돌려줌."""
     vs = np.concatenate([[0.0, 0.012, 0.03], np.linspace(0.06, 0.985, nv), [1.0]])
     inset = lambda v: 0.035 * (1 - _ss(v, 0.0, 0.05)) + 0.03 * _ss(v, 0.985, 1.0)
@@ -71,7 +72,8 @@ def drape(y0, y1, size, n, gap=None, fold=0.0, kf=9, nv=40, cells=None, puff=0.0
             h = np.array([x, z]) / math.hypot(x, z)
             if gap and abs(x) < gap(v) + 0.03 and z < 0:
                 w = 0.0 if not edge else w * 0.3
-            row.append((x + h[0] * w, y1 + (y0 - y1) * v + wave * _ss(v, 0.7, 1.0) * math.sin(2 * math.pi * (kf - 2) * u + 1.0), z + h[1] * w))
+            low = dip * (1 - _ss(abs(x), 0.5, 0.82)) * _ss(-z, 0.25, 0.45) * (1 - _ss(v, 0.0, 0.6))
+            row.append((x + h[0] * w, y1 + (y0 - y1) * v - low + wave * _ss(v, 0.7, 1.0) * math.sin(2 * math.pi * (kf - 2) * u + 1.0), z + h[1] * w))
             cr.append(c)
         G.append(row)
         C.append(cr)
@@ -98,11 +100,16 @@ def drape(y0, y1, size, n, gap=None, fold=0.0, kf=9, nv=40, cells=None, puff=0.0
             add(c, [q[0], q[2], q[3]])
     for j, up in ((0, True), (nv_ - 1, False)):                    # 위아래 마개
         c = cells(0.5, 0.0 if up else 1.0)[0] if cells else 0
-        mid = np.array([0.0, G[j][:, 1].mean(), 0.0])
+        E = G[j]
+        flat = np.full(len(E), y1 - 0.03) if up else E[:, 1]       # 윗면은 어깨 위로 평평하게 두고 바깥 테두리만 낮춤
+        I = np.stack([np.clip(E[:, 0], -0.86, 0.86), flat, np.clip(E[:, 2], -0.47, 0.47)], 1)   # 몸 속으로 곧게 들어가는 안쪽 선 (앞 열린 곳을 가로지르지 않음)
+        mid = np.array([0.0, flat.mean(), 0.0])
         for i in range(nu):
             k = (i + 1) % nu
-            t = [(("c", j), mid), (("e", j, i), G[j, i]), (("e", j, k), G[j, k])]
-            add(c, t if up else t[::-1])
+            e0, e1, n0, n1 = (("e", j, i), E[i]), (("e", j, k), E[k]), (("i", j, i), I[i]), (("i", j, k), I[k])
+            for t in ([n0, e0, e1], [n0, e1, n1], [(("c", j), mid), n0, n1]):
+                if np.linalg.norm(np.cross(t[1][1] - t[0][1], t[2][1] - t[0][1])) > 1e-7:
+                    add(c, t if up else t[::-1])
     out = {}
     for c, (V, F, _ix) in parts.items():
         out[c] = (np.array(V), F)
@@ -132,11 +139,11 @@ def cloth(part, cols, **k):
 def cape():
     """허리 위까지 오는 짧은 망토. 앞은 목에서 여미고 아래로 벌어짐. 아랫단은 짙은 자주."""
     band = lambda u, v: (1 if v > 0.855 else 0, 0.0, 0.0)
-    out = cloth("Torso", (WINE, WINE_D), y0=-0.02, y1=1.075, size=lambda v: (1.06 + 0.03 * v, 0.665 + 0.085 * v), n=10, gap=lambda v: 0.13 + 0.34 * v ** 0.8, fold=0.034, kf=11, cells=band)
+    out = cloth("Torso", (WINE, WINE_D), y0=-0.02, y1=1.075, size=lambda v: (1.06 + 0.03 * v, 0.665 + 0.085 * v), n=10, gap=lambda v: 0.13 + 0.34 * v ** 0.8, fold=0.034, kf=11, cells=band, dip=0.12)
     for a, ph in zip(ARMS, (0.0, 0.9)):
         out += cloth(a, (WINE, WINE_D), y0=0.06, y1=1.085, size=lambda v: (0.6 + 0.05 * v, 0.6 + 0.05 * v), n=4.5, fold=0.024, kf=8, cells=band, phase=ph)
-    ring = lambda: DR.ring_tube(DR._neck_path(0.66, 0.55, 1.0, 1.08), lambda a, b: (0.1, 0.1))
-    return out + [("Torso", ring, WINE_L, "grass"), ("Torso", lambda: DR.ball((0, 0.92, -0.72), (0.145, 0.145, 0.085), 30, 18), BRASS_L, "grass")]
+    ring = lambda: DR.ring_tube(DR._neck_path(0.66, 0.6, 0.94, 1.08), lambda a, b: (0.1, 0.1))
+    return out + [("Torso", ring, WINE_L, "grass"), ("Torso", lambda: DR.ball((0, 0.8, -0.75), (0.145, 0.145, 0.085), 30, 18), BRASS_L, "grass")]
 
 
 def quilt():
@@ -147,10 +154,10 @@ def quilt():
             i, j = int(a), int(b)
             return (i * 2 + j * 3 + s0 + (i * j) % 2) % 5, 2 * (a - i) - 1, 2 * (b - j) - 1
         return f
-    out = cloth("Torso", QUILT, y0=-0.98, y1=1.14, size=lambda v: (1.07 + 0.03 * v, 0.7 + 0.2 * v), n=9, gap=lambda v: 0.34 + 0.2 * v, cells=grid(11, 4, 0), puff=0.075, nv=56, m=182)
+    out = cloth("Torso", QUILT, y0=-0.98, y1=1.055, size=lambda v: (1.07 + 0.03 * v, 0.7 + 0.2 * v), n=9, gap=lambda v: 0.34 + 0.2 * v, cells=grid(11, 4, 0), puff=0.075, nv=56, m=182)
     for a, s0 in zip(ARMS, (1, 3)):
         out += cloth(a, QUILT, y0=-0.42, y1=1.15, size=lambda v: (0.62 + 0.07 * v, 0.62 + 0.07 * v), n=4.5, cells=grid(8, 3, s0), puff=0.07, nv=48, m=152)
-    roll = lambda: DR.ring_tube(lambda a: np.array([0.86 * math.sin(a), 1.12 - 0.12 * max(0.0, math.cos(a)), -0.72 * math.cos(a)]), lambda a, b: (0.13, 0.13))
+    roll = lambda: DR.ring_tube(lambda a: np.array([0.86 * math.sin(a), 1.11 - 0.11 * max(0.0, math.cos(a)), -0.72 * math.cos(a)]), lambda a, b: (0.13, 0.13))
     return out + [("Torso", roll, "#F1E3C6", "grass")]
 
 
@@ -182,7 +189,7 @@ def belt():
 
 def boots():
     """목이 접힌 갈색 장화."""
-    return DR.cuffs(LEGS, -0.3, 0.22, BOOT_D, 1.15) + [(l, [(0, -0.92, -0.03, 1.16, 0.2, 1.24)], BOOT_D) for l in LEGS]
+    return DR.cuffs(LEGS, -0.3, 0.22, BOOT_D, 1.16) + DR.cuffs(LEGS, -0.62, 0.46, BOOT, 1.08) + [(l, [(0, -0.92, -0.03, 1.16, 0.2, 1.24)], BOOT_D) for l in LEGS]
 
 
 LEG = ((-0.3, INK), (-2, BOOT))
@@ -223,13 +230,18 @@ PK.HAT_FN["wlpot"] = (POT_RIM, pot)
 
 
 # ------------------------------------------------------------------ 앞치마, 목도리
-def apron(w, y1, low):
+def apron(w, y1, low, hide=False):
     """가죽 앞치마: 도톰한 가슴판 + 다리를 따라 움직이는 자락 + 큰 주머니 + 어깨끈."""
     bib = lambda: prism([(-w / 2, -1.13), (w / 2, -1.13), (w / 2, -0.12), (w / 2 - 0.2, 0.12), (w / 2 - 0.24, y1), (-w / 2 + 0.24, y1), (-w / 2 + 0.2, 0.12), (-w / 2, -0.12)], -0.7, -0.58)
     pocket = lambda: prism([(-0.42, -0.2), (0.42, -0.2), (0.42, -0.5), (0.32, -0.62), (-0.32, -0.62), (-0.42, -0.5)], -0.78, -0.66)
     lip = lambda: loft([(x, -0.2, -0.775) for x in np.linspace(-0.4, 0.4, 7)], [0.045] * 7, 14)
     xs = w / 2 - 0.34
-    strap = lambda: DR.join(*[loft(smooth([(s * xs, y1 - 0.08, -0.66), (s * (xs + 0.02), 0.96, -0.63), (s * (xs + 0.02), 1.085, -0.4), (s * (xs + 0.02), 1.09, 0.3), (s * xs, 0.95, 0.6), (s * 0.2, 0.0, 0.6), (s * 0.05, -0.7, 0.62)], 60), [0.062] * 60, 14) for s in (-1, 1)])
+    if hide:                                                     # 목도리를 두른 때: 끈의 양 끝이 목도리 속에서 끝남
+        front, back = [(xs, y1 - 0.14, -0.63), (xs, 0.75, -0.625), (xs - 0.02, 0.94, -0.5)], [(xs - 0.04, 1.02, 0.42), (xs - 0.03, 0.88, 0.6)]
+        runs = [front, back + [(0.2, 0.0, 0.6), (0.05, -0.7, 0.62)]]
+    else:
+        runs = [[(xs, y1 - 0.14, -0.63), (xs + 0.02, 0.96, -0.63), (xs + 0.02, 1.085, -0.4), (xs + 0.02, 1.09, 0.3), (xs, 0.95, 0.6), (0.2, 0.0, 0.6), (0.05, -0.7, 0.62)]]
+    strap = lambda: DR.join(*[loft(smooth([(s * x, y, z) for x, y, z in q], 60), [0.062] * 60, 14) for s in (-1, 1) for q in runs])
     ex = [("Torso", [(0, -0.94, 0.03, 2.1, 0.27, 1.18)], LEATHER_D)]
     for l, sx in zip(LEGS, (-1, 1)):
         hw = w / 4 + 0.02
@@ -268,7 +280,7 @@ def jw():
 
 
 def jo():
-    ax, am = apron(1.64, 0.5, -0.12)
+    ax, am = apron(1.64, 0.5, -0.12, True)
     ex = ax + boots() + DR.cuffs(ARMS, 0.02, 0.24, CREAM_D, 1.18)
     ms = am + scarf() + [("Head", hair_tie, WINE_L, "grass")]
     return Q("#F1C7A2", ("wl_tied", NIGHT), 3402, 1.04, ex, ms, LEG, 0.45, sleeve=0.04, **SHIRT)

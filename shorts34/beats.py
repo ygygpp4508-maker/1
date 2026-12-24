@@ -116,9 +116,9 @@ BEATS = [
       shots=[solo(0, "kd", 0.45, -4, 3, fov=54)],
       sfx=[["wl_pop", 0.0, 0.4], ["wl_comic", "w4", 0.4]]),
     # 10 할머니가, 꼬마의 입을, 얼른 막았다.
-    B(SQ, {"kd": [1.35, 5.2, 14], "gr": [-1.55, 4.7, 24]}, look=SDAY,
-      do=[fc("kd", "shock"), fc("gr", "flustered"), pose("gr", {"rarm.swing": 20, "rarm.raise": 20, "larm.swing": 12, "larm.raise": 10}, 0, keep=True), *ramp("gr", {"rarm.swing": 20, "rarm.raise": 20, "larm.swing": 12, "larm.raise": 10}, {"rarm.swing": 88, "rarm.raise": 34, "larm.swing": 18, "larm.raise": 14, "torso.pitch": 4}, "w2", -0.1), fc("kd", "flustered", "w2"), look("gr", -26, 0, "w3")],
-      props=[P("wl_sweat", -1.55, 4.7, 4.0, name="sw", show="w2", scale=0.8)],
+    B(SQ, {"kd": [1.35, 4.3, 10], "gr": [-1.05, 5.4, 352]}, look=SDAY,
+      do=[fc("kd", "shock"), fc("gr", "flustered"), pose("gr", {"rarm.swing": 20, "rarm.raise": 20, "larm.swing": 12, "larm.raise": 10}, 0, keep=True), *ramp("gr", {"rarm.swing": 20, "rarm.raise": 20, "larm.swing": 12, "larm.raise": 10}, {"rarm.swing": 16, "rarm.raise": 94, "larm.swing": 18, "larm.raise": 14}, "w2", -0.1), fc("kd", "flustered", "w2"), look("gr", -26, 0, "w3")],
+      props=[P("wl_sweat", -1.05, 5.4, 4.0, name="sw", show="w2", scale=0.8)],
       shots=[duo(0, ["kd", "gr"], 0.36, 0, 6)],
       sfx=[["wl_mouth", "w2", 0.6], ["wl_sweat", "w3", 0.4]]),
     # 11a 수상하다.
@@ -450,7 +450,7 @@ BEATS = [
       sfx=[["wl_tinker", 0.0, 0.5], ["wl_village", 0.0, 0.3]]),
     # 42b 더 약하게, 고쳐 놨다.
     B(DO, {}, look=DDAY, text="더 약하게, 고쳐 놨다.",
-      props=[P("wl_fix", 0.0, 5.0, 0.9, name="fx"), BIG],
+      props=[P("wl_fix", 0.0, 5.0, 0.0, name="fx"), mk("cv", 0.0, 5.2, -0.3, 6.8, 6.6)],
       shots=[vshot(0, size=0.52, el=2)],
       sfx=[["wl_tinker", 0.0, 0.45], ["wl_glint", "w2", 0.45]]),
     # G 이제는, 재채기도, 필요 없다.

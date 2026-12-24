@@ -155,8 +155,8 @@ def bow_at(c, k=1.0):
 def braid_parts(hair_col, seed, low, out, fat, tie_col, bow=False):
     e = wl_hair_b.braid_axis(low, out)[-1]
     c = (-e[0], e[1], e[2])
-    ms = [("Torso", lambda: wl_hair_b.side_braid(seed, low, out, fat), hair_col, "hair"), ("Torso", lambda: DR.ball(c, (0.165 * fat, 0.085, 0.16 * fat), 32, 16), tie_col, "grass")]
-    return ms + ([("Torso", lambda: bow_at((c[0], c[1], c[2] - 0.16 * fat), 0.95), tie_col, "grass")] if bow else [])
+    ms = [("Head", lambda: wl_hair_b.side_braid(seed, low, out, fat), hair_col, "hair"), ("Head", lambda: DR.ball(c, (0.165 * fat, 0.085, 0.16 * fat), 32, 16), tie_col, "grass")]
+    return ms + ([("Head", lambda: bow_at((c[0], c[1], c[2] - 0.16 * fat), 0.95), tie_col, "grass")] if bow else [])
 
 
 def shawl(col, dark):
@@ -247,14 +247,14 @@ SILVER, CHEST = "#DADDE6", "#8A5232"
 def granny():
     ex, ms = shawl(MUSTARD, MUSTARD_D)
     ex = ex + DR.skirt_tail(NAVY, NAVY_D, -0.66) + DR.cuffs(ARMS, -0.58, 0.2, "#D9CBB2", 1.14) + [("Torso", [(0, -0.88, 0, 2.12, 0.2, 1.12)], NAVY_D)]
-    return Q("#F0CDAE", ("wl_gather", SILVER), 3413, 0.82, ex, ms + braid_parts(SILVER, 3413, -0.2, 0.04, 1.12, NAVY), ((-0.7, NAVY), (-2, "#5A3E2E")), 0.2,
+    return Q("#F0CDAE", ("wl_gather", SILVER), 3413, 0.82, ex, ms + braid_parts(SILVER, 3413, -1.55, 0.05, 1.12, NAVY), ((-0.7, NAVY), (-2, "#5A3E2E")), 0.2,
              kind="hoodie", main="#F2E8D4", trim="#F2E8D4", inner="#F2E8D4", arm="#F2E8D4", sleeve=-0.68)
 
 
 def kid():
     G, GD, W_ = "#6FA257", "#527F40", "#FBF3E0"
     ex = SV.dress(G, GD, 0.02) + DR.cuffs(ARMS, 0.3, 0.2, GD, 1.16) + [("Torso", [(0, -0.72, 0, 2.12, 0.2, 1.12)], GD)]
-    ms = [("Torso", SV.neck_ring, W_, "plain")] + braid_parts(CHEST, 3414, 0.06, 0.0, 1.0, MUSTARD, True)
+    ms = [("Torso", SV.neck_ring, W_, "plain")] + braid_parts(CHEST, 3414, -1.45, 0.0, 1.0, MUSTARD, True)
     return Q("#F8D6B8", ("wl_gather_f", CHEST), 3414, 0.62, ex, ms, ((0.0, G), (-0.62, "skin"), (-0.8, W_), (-2, "#7A4A30")), 0.4,
              kind="hoodie", main=G, trim=G, inner=W_, arm=W_, sleeve=-0.6)
 
@@ -266,7 +266,7 @@ def granny_kid():
     tail = lambda: prism([(0.2, 0.92), (0.5, 0.92), (0.57, 0.3), (0.57, 0.08), (0.2, 0.08), (0.2, 0.3)], -0.84, -0.7)
     ms = [("Torso", ring, MUSTARD, "plain"), ("Torso", tail, MUSTARD, "grass"), ("Torso", lambda: prism([(0.16, 0.18), (0.61, 0.18), (0.61, 0.33), (0.16, 0.33)], -0.89, -0.68), MUSTARD_D, "grass")]
     ms += [("Torso", (lambda y=y: SV.dot(0, y, -0.53, 0.095)), "#E8DCC0", "grass") for y in (-0.2, -0.6)]
-    return Q("#F6D3B6", ("wl_gather_f", "#74462C"), 3415, 0.62, ex, ms + braid_parts("#74462C", 3415, 0.06, 0.07, 1.0, ND), ((-0.3, "#8C7C6A"), (-0.72, "#8C7C6A"), (-2, "#5E4030")), 0.4,
+    return Q("#F6D3B6", ("wl_gather_f", "#74462C"), 3415, 0.62, ex, ms + braid_parts("#74462C", 3415, -1.45, 0.06, 1.0, ND), ((-0.3, "#8C7C6A"), (-0.72, "#8C7C6A"), (-2, "#5E4030")), 0.4,
              kind="hoodie", main=N, trim=N, inner=N, arm=N, sleeve=-0.6)
 
 

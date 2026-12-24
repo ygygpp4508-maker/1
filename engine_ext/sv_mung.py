@@ -234,11 +234,13 @@ def _uv_band(m, band, axis_y):
     return dict(m, uvs=np.stack([0.02 + 0.96 * np.abs(2 * u - 1), band[0] + v * (band[1] - band[0])], 1).round(5).tolist())
 
 
-def arm_mesh(s):
-    """도톰한 나뭇가지 팔. s: 바깥쪽 방향(-1 왼팔). 손 자리(0, -0.9)에서 가지 셋으로 갈라짐."""
-    pts = smooth([(-s * 0.92, 0.42, 0), (-s * 0.45, 0.46, 0), (0.0, 0.3, 0), (s * 0.17, -0.12, 0.0), (s * 0.19, -0.5, 0.0), (s * 0.10, -0.82, 0)], 40)
+def arm_mesh(s, sleeve=False):
+    """도톰한 나뭇가지 팔. s: 바깥쪽 방향(-1 왼팔). 손 자리(0, -0.9)에서 가지 셋으로 갈라짐.
+    sleeve: 소매를 입으면 어깨 쪽 가지를 소매 안에서 끝냄 (팔을 들 때 소매 위로 뚫고 나오지 않게)."""
+    root = [(s * 0.10, 0.12, 0)] if sleeve else [(-s * 0.5, 0.5, 0), (-s * 0.22, 0.45, 0), (0.0, 0.28, 0)]   # 어깨 축에서 시작: 팔을 들어도 뿌리가 몸 밖으로 안 나옴
+    pts = smooth([*root, (s * 0.17, -0.12, 0.0), (s * 0.19, -0.5, 0.0), (s * 0.10, -0.82, 0)], 40)
     n = len(pts)
-    rad = [(0.155 - 0.03 * i / n + 0.014 * math.sin(i * 0.55)) * (0.5 + 0.5 * float(ss(i / n, 0, 0.16))) for i in range(n)]
+    rad = [(0.155 - 0.03 * i / n + 0.014 * math.sin(i * (0.33 if sleeve else 0.55))) * (0.5 + 0.5 * float(ss(i / n, 0, 0.16)) if sleeve else 1.0) for i in range(n)]
     ms = [loft(pts, rad, 24)]
     for a, b, r in (((s * 0.26, -1.08, 0.06), (s * 0.33, -1.2, 0.08), 0.085), ((s * 0.09, -1.1, -0.27), (s * 0.09, -1.2, -0.35), 0.088), ((s * 0.09, -1.08, 0.24), (s * 0.09, -1.18, 0.31), 0.08)):
         ms.append(loft(smooth([(s * 0.06, -0.72, 0), (a[0] * 0.4, -0.88, a[2] * 0.4), a, b], 16), [r + 0.02 - 0.03 * i / 16 for i in range(len(smooth([(s * 0.06, -0.72, 0), (a[0] * 0.4, -0.88, a[2] * 0.4), a, b], 16)))], 18))
@@ -246,6 +248,15 @@ def arm_mesh(s):
     m = DR.join(*ms)
     V = np.array(m["verts"])                                     # 길이를 따라 천천히 바뀌는 밤색 (줄무늬 없음)
     return dict(m, uvs=[[float(0.1 + 0.25 * (0.7 - y)), 0.94] for y in V[:, 1]])
+
+
+def shoulder_twigs():
+    """셔츠를 안 입은 모습의 어깨 가지: 몸속에서 어깨 축까지 이어진 고정 가지 (팔은 이 끝에서 돌아감)."""
+    out = []
+    for s in (-1, 1):
+        pts = smooth([(s * 0.30, 0.02, 0), (s * 0.62, 0.30, 0), (s * 0.86, 0.46, 0), (s * 1.0, 0.5, 0)], 24)
+        out.append(("Torso", DR.join(loft(pts, [0.135] * len(pts), 24), DR.ball((s * 1.0, 0.5, 0), 0.142, 24, 16)), "#74452a", None))
+    return out
 
 
 def leg_mesh(sx, melt=0.0):
@@ -480,12 +491,13 @@ def cast():
     small = lambda dent=False: Body(r=(1.12, 1.52, 1.02), melt=1.0, dent=dent, seed=1.9)
     vac = lambda b, loose=0.0: shirt(b, loose=loose)
     return {
-        "sv_mung": lambda: dict(h=0.92, body=big(), acc=lambda b: carrot() + buttons(b) + scarf(b, BRICK, BRICK_D)),
+        "sv_mung": lambda: dict(h=0.92, body=big(), acc=lambda b: carrot() + buttons(b) + shoulder_twigs() + scarf(b, BRICK, BRICK_D)),
         "sv_mung_vac": lambda: dict(h=0.92, body=big(), acc=lambda b: carrot() + buttons(b) + vac(b) + straw_hat() + glasses_on("brim")),
+        "sv_mung_bare": lambda: dict(h=0.92, body=big(), acc=lambda b: buttons(b) + vac(b) + straw_hat() + glasses_on("brim")),      # 코를 토끼가 먹음
         "sv_mung_cone": lambda: dict(h=0.92, body=big(), acc=lambda b: cone_nose() + buttons(b) + vac(b) + straw_hat() + glasses_on("brim")),
-        "sv_mung_small": lambda: dict(h=0.60, body=small(), melt=1.0, acc=lambda b: cone_nose() + buttons(b) + vac(b, 0.1) + straw_hat() + glasses_on("brim")),
-        "sv_mung_sea": lambda: dict(h=0.60, body=small(True), melt=1.0, shell="dent", acc=lambda b: cone_nose() + buttons(b) + vac(b, 0.1)),
-        "sv_mung_new": lambda: dict(h=0.92, body=big(), acc=lambda b: carrot() + buttons(b) + scarf(b, YELLOW, YELLOW_D) + glasses_on("head")),
+        "sv_mung_small": lambda: dict(h=0.51, body=small(), melt=1.0, acc=lambda b: cone_nose() + buttons(b) + vac(b, 0.1) + straw_hat() + glasses_on("brim")),
+        "sv_mung_sea": lambda: dict(h=0.432, body=small(True), melt=1.0, shell="dent", acc=lambda b: cone_nose() + buttons(b) + vac(b, 0.1)),
+        "sv_mung_new": lambda: dict(h=0.92, body=big(), acc=lambda b: carrot() + buttons(b) + shoulder_twigs() + scarf(b, YELLOW, YELLOW_D) + glasses_on("head")),
         "sv_mung_cool": lambda: dict(h=0.92, body=big(), cut=-0.085, acc=lambda b: carrot() + buttons(b) + vac(b) + straw_hat() + glasses_on("eyes")),
     }
 
@@ -500,14 +512,15 @@ def build(eng, name):
     b = s["body"]
     out = os.path.join(eng, "assets", "avatars_classic", name)
     os.makedirs(out, exist_ok=True)
-    mesh = {"Torso": b.mesh(), "Head": head_mesh(s.get("cut")), "Left Arm": arm_mesh(-1), "Right Arm": arm_mesh(1), "Left Leg": leg_mesh(-1), "Right Leg": leg_mesh(1)}
+    acc = []
+    for i, (part, m, col, tex) in enumerate(s["acc"](b)):
+        acc.append(dict(id="%s_m%d" % (name, i), name="Gear%d" % i, part=part, texture=tex, tint=[float(v) for v in hexc(col) / 255.0], **m))
+    sl = any(a["texture"] == "shirt.png" for a in acc)
+    mesh = {"Torso": b.mesh(), "Head": head_mesh(s.get("cut")), "Left Arm": arm_mesh(-1, sl), "Right Arm": arm_mesh(1, sl), "Left Leg": leg_mesh(-1), "Right Leg": leg_mesh(1)}
     parts = {}
     for p, (c, pv) in PIVOT.items():
         parts[p] = dict(center=list(c), pivot=list(pv), parent=None if p == "Torso" else "Torso", texture="face.png" if p == "Head" else "body.png", **mesh[p])
     parts["Head"]["color"] = [float(v) for v in hexc(SNOW) / 255.0]
-    acc = []
-    for i, (part, m, col, tex) in enumerate(s["acc"](b)):
-        acc.append(dict(id="%s_m%d" % (name, i), name="Gear%d" % i, part=part, texture=tex, tint=[float(v) for v in hexc(col) / 255.0], **m))
     used = {a["texture"] for a in acc}
     body_texture(os.path.join(out, "body.png"), b, s.get("shell", "glow"))
     if "shirt.png" in used:
@@ -525,7 +538,7 @@ def arm_check(name, angles=range(-60, 171, 5)):
     b, worst = s["body"], (0.0, None)
     shirted = any(t == "shirt.png" for _p, _m, _c, t in s["acc"](b))
     for part, sg in (("Left Arm", -1), ("Right Arm", 1)):
-        V = np.array(arm_mesh(sg)["verts"])
+        V = np.array(arm_mesh(sg, shirted)["verts"])
         V = V[V[:, 1] < -0.1] + np.array([sg * 0.5, -0.5, 0.0])                 # 어깨 관절에서 본 자리
         for a in angles:
             P = rot(V, "x", a) + np.array([sg * 1.0, 0.5, 0.0])

@@ -2,18 +2,17 @@
 """33편 헤어 (눈사람의 여름휴가). kw_hair_b 까지의 스타일은 그대로 두고 새 스타일만 더함.
 머리 좌표: 중심 0, 반지름 0.6, 앞 -z, 위 +y. 앞머리 끝은 새 표정의 눈썹(y 0.27) 위.
 
-- sv_wind (온이, 주인공): 바람이 +x 쪽으로 헝클어 놓은 짧은 층 머리. 끝이 들린 가닥 세 개씩 한 다발. wind_tip(band): 물든 끝 (0 중간색, 1 밝은 민트)
+- sv_wind (온이, 주인공): 바람이 +x 쪽으로 헝클어 놓은 짧은 층 머리. 끝이 들린 가닥 세 개씩 한 다발.
+  끝의 민트색은 나누어진 메시가 아니라 가닥 방향(uv 의 v = 뿌리 0 -> 끝 1) 그라데이션 그림으로 입힘 (sv_cast.dye)
 - sv_wind_hat: 모자를 쓸 때. 정수리 층을 빼고 머리에 붙인 같은 머리
 - sv_crop (아빠): 같은 결의 짧은 머리
 - sv_braids (꼬마): 양 갈래로 땋아 어깨 앞으로 내린 머리 + 고른 앞머리
 """
-import functools
 import math
 
 import numpy as np
 
 import gp_hair as GH
-import kw_hair as KH
 import kw_hair_b as KB
 import pk_hair as PH
 import tw_hair as TW
@@ -63,12 +62,9 @@ ROWS = dict(
 N = 48
 
 
-@functools.lru_cache(None)
-def _wind(style, seed):
-    """[본래 색, -, 중간색, -, 끝색] 다섯 메시 (kw_hair._bands 의 띠 나누기를 그대로 씀)."""
-    H = Hair(seed)
-    rng, cuts = H.rng, []
+def _wind(H, rng, style):
     crop = style == "sv_crop"
+    H.cap(OFF * 0.8, front_line=0.42, back_low=-0.34, side_low=0.0)
     for row, (n, (yf, ys, yb), off, flick, width) in enumerate(ROWS[style]):
         for k in range(n):
             a0 = 2 * math.pi * (k + 0.37 * row + rng.uniform(-0.22, 0.22)) / n - math.pi
@@ -77,7 +73,7 @@ def _wind(style, seed):
             q = abs((a1 + math.pi) % (2 * math.pi) - math.pi)
             ye = _ends(q, yf, ys, yb) + (rng.uniform(0.0, 0.06) if q < 0.9 else rng.uniform(-0.06, 0.06))
             out = flick * (0.7 + 0.8 * max(0.0, math.sin(a1))) * rng.uniform(0.6, 1.25) * _ss(q, 0.55, 1.2)   # 이마 앞은 들리지 않고 그대로 내려옴
-            lift, tip = off * rng.uniform(0.75, 1.15), rng.uniform(0.76, 0.84) - 0.05 * (q < 0.9)
+            lift = off * rng.uniform(0.75, 1.15)
             for j in (-1, 0, 1):                                       # 뿌리는 벌어지고 끝은 한 점으로 모이는 다발
                 b0, b1 = a0 + j * 2.0 / n, a1 + j * 0.16 / n
                 bm = b0 + (b1 - b0) * 0.45
@@ -87,20 +83,6 @@ def _wind(style, seed):
                      at(b0 + (b1 - b0) * 0.8, 0.672 + lift, ye + (top - ye) * 0.42), at(b1, 0.672 + lift + out, ye + 0.35 * out)]
                 pts = curve(P, N, OFF + 0.006 + 0.5 * lift)
                 H.add(pts, width * rng.uniform(0.92, 1.1), 0.06, _outward, taper=0.93)
-                c = 2 * N if crop else int(N * tip) + abs(j)
-                cuts.append((N, [c, c, c + 5, c + 5]))
-    return KH._bands(H, cuts)
-
-
-def wind_tip(band, seed, style="sv_wind"):
-    return _wind(style, seed)[(2, 4)[band]]
-
-
-def _wind_base(H, seed, style):
-    H.cap(OFF * 0.8, front_line=0.42, back_low=-0.34, side_low=0.0)
-    m, b = H.mesh(), _wind(style, seed)[0]
-    o = len(m["verts"])
-    return dict(verts=m["verts"] + b["verts"], normals=m["normals"] + b["normals"], uvs=m["uvs"] + b["uvs"], faces=m["faces"] + [[i + o for i in f] for f in b["faces"]])
 
 
 # ------------------------------------------------------------------ 꼬마: 양 갈래 땋은 머리
@@ -144,4 +126,5 @@ def hair(style, seed=1):
     if style == "sv_braids":
         _braids(H, H.rng)
         return lift_fringe(H.mesh())
-    return _wind_base(H, seed, style)
+    _wind(H, H.rng, style)
+    return H.mesh()

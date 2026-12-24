@@ -220,7 +220,7 @@ STAND_MOP = {"rarm.swing": 60, "rarm.raise": 6, "larm.swing": 4, "head.nod": -4}
 CAST_ARMS = {"arms.swing": (105, 105), "arms.raise": (14, 14), "head.nod": -10, "torso.pitch": -2, "lleg.swing": 14, "rleg.swing": -12}
 
 CAST_MAP = {"on": "sv_on", "ow": "sv_on_win", "ok": "sv_on_kid", "ok2": "sv_on", "mg": "sv_mung", "mv": "sv_mung_vac", "mq": "sv_mung_cool",
-            "mc": "sv_mung_cone", "ms": "sv_mung_small", "me": "sv_mung_sea", "mn": "sv_mung_new", "gi": "sv_girl", "dr": "sv_drv",
+            "mc": "sv_mung_cone", "mb": "sv_mung_bare", "ms": "sv_mung_small", "me": "sv_mung_sea", "mn": "sv_mung_new", "gi": "sv_girl", "dr": "sv_drv",
             "gm": "sv_gma", "da": "sv_dad", "bd": "sv_busd", "bs0": "sv_pas0", "bs1": "sv_pas2"}
 IC, YD, BS, RD, BC, TK = "sv_ice", "sv_yard", "sv_bus", "sv_road", "sv_beach", "sv_truck"
 ICE, IOPEN, YSUM, YSNOW, YEV = "sv_ice_in", "sv_ice_open", "sv_yard_sum", "sv_yard_snow", "sv_yard_snowev"
@@ -427,8 +427,8 @@ def music_bed(subs, total, out):
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "engine_ext"))
 from make_faces_rb import talk  # noqa: E402
 
-WHO = {**{k: "on" for k in ("on", "ow", "ok", "ok2")}, **{k: "mung" for k in ("mg", "mv", "mq", "mc", "ms", "me", "mn")}}
-SPK = {"on": ("on", "ow", "ok"), "mg": ("mg", "mv", "mq", "mc", "ms", "me", "mn"), "drv": ("dr",), "gma": ("gm",)}
+WHO = {**{k: "on" for k in ("on", "ow", "ok", "ok2")}, **{k: "mung" for k in ("mg", "mv", "mq", "mc", "mb", "ms", "me", "mn")}}
+SPK = {"on": ("on", "ow", "ok"), "mg": ("mg", "mv", "mq", "mc", "mb", "ms", "me", "mn"), "drv": ("dr",), "gma": ("gm",)}
 TALK = True          # 말하는 입 움직임 끄기: False
 
 
@@ -597,6 +597,10 @@ def main():
         for k_, a_ in {**{k: "kw_king_work" for k in ("mg", "mv", "mq", "mc", "dr", "da", "bd", "mn")}, **{k: "kw_kong" for k in ("ms", "me", "gi")}, **{k: "kw_nare" for k in ("on", "ow", "ok", "ok2", "gm", "bs0", "bs1")}}.items():
             if not os.path.isdir(os.path.join(eng, "assets", "avatars_classic", CAST_MAP[k_])):
                 CAST_MAP[k_] = a_
+    for b in beats:                                    # 녹아서 작아진 뭉치: 온이보다 한눈에 작게
+        tl = {k: v for k, v in (("ms", 0.78), ("me", 0.66)) if k in b["place"]}
+        if tl:
+            b["talls"] = tl
     used = {k for b in beats for k in b["place"]}
     json.dump(dict(cast={k: v for k, v in CAST_MAP.items() if k in used}, belly=False, beats=beats), open(os.path.join(clip, "plan.json"), "w"), ensure_ascii=False, indent=1)
     story = os.path.join(clip, "story.py")

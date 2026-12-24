@@ -5,11 +5,13 @@
     python make_faces_rb.py <engine_root> sv:on,extra
     python sv_cast.py <engine_root> [name ...]   /   python sv_cast.py --check [name ...]
 """
+import json
 import math
 import os
 import sys
 
 import numpy as np
+from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -21,7 +23,7 @@ Q, BTN, prism, tube, loft, smooth = PK.Q, PK.BTN, PK.prism, PK.tube, PK.loft, PK
 ARMS, LEGS, _ss = PK.ARMS, PK.LEGS, PK._ss
 DR.dr_hair = MU.mu_hair = GP.gp_hair = PK.pk_hair = sv_hair
 
-TEAL, TEAL_M, MINT = "#1E5F63", "#4FA596", "#8FE0C8"
+TEAL, MINT = "#1E5F63", "#74CDB6"
 NAVY, NAVY_D, NAVY_L = "#2B4068", "#1E2F50", "#48628F"
 CREAM, CREAM_D, GOLD, WHITE = "#FBF1DA", "#E8D8B4", "#E0AE4A", "#FAFAF7"
 YELLOW, YELLOW_D, ROPE = "#F8CF4A", "#E3B02C", "#D9C08A"
@@ -102,9 +104,9 @@ def hung_hat(col=NAVY, band=NAVY_D):
         y, z = V[:, 1].copy(), V[:, 2] - 0.45
         V[:, 1], V[:, 2] = y * math.cos(a) - z * math.sin(a), y * math.sin(a) + z * math.cos(a)
         out.append(("Torso", (lambda V=V + np.array([0.0, 0.1, 0.72]), f=m["faces"]: DR._finish(V, f)), c, "grass"))
-    P = [(0.5, 0.5, 0.74), (0.6, 0.86, 0.68), (0.68, 1.08, 0.36), (0.69, 1.1, 0.0), (0.64, 1.07, -0.36), (0.5, 0.92, -0.64), (0.28, 0.68, -0.7), (0.0, 0.48, -0.71)]
+    P = [(0.5, 0.5, 0.76), (0.58, 0.86, 0.76), (0.66, 1.09, 0.65), (0.7, 1.13, 0.34), (0.71, 1.135, 0.0), (0.69, 1.13, -0.36), (0.62, 1.085, -0.66), (0.5, 0.9, -0.77), (0.28, 0.66, -0.77), (0.0, 0.46, -0.77)]
     cord = lambda: DR.join(*[loft(smooth([(s * x, y, z) for x, y, z in P], 48), [0.05] * 48, 14) for s in (-1, 1)])
-    return out + [("Torso", cord, ROPE, "grass"), ("Torso", lambda: DR.ball((0, 0.48, -0.71), (0.1, 0.12, 0.09), 24, 14), "#8A5732", "grass")]
+    return out + [("Torso", cord, ROPE, "grass"), ("Torso", lambda: DR.ball((0, 0.46, -0.77), (0.1, 0.12, 0.09), 24, 14), "#8A5732", "grass")]
 
 
 def flat_cap(off, col, dark, visor=None):
@@ -121,14 +123,6 @@ PK.HAT_FN.update(sail=(SAIL_RIM, sailor), flat=(FLAT_RIM, flat_cap))
 
 
 # ------------------------------------------------------------------ 옷 부품
-def tips(style, seed, rim=None):
-    """온이 머리의 물든 끝."""
-    def f(b):
-        g = sv_hair.wind_tip(b, seed, style)
-        return CV.cut_hair(g, CV.rim_line(*rim), -0.02) if rim else g
-    return [("Head", (lambda b=b: f(b)), c, "hair") for b, c in enumerate((TEAL_M, MINT))]
-
-
 def sandals(col="#8A5732", strap="#A56B3E"):
     out = []
     for l in LEGS:
@@ -179,21 +173,21 @@ SKIN_ON, S_ON = "#F6D0AC", 3301
 
 def on_summer():
     ex = DR.cuffs(ARMS, 0.08, 0.18, YELLOW_D, 1.15) + DR.cuffs(LEGS, 0.16, 0.18, NAVY_D, 1.14) + sandals() + [("Torso", [(0, -0.9, 0, 2.12, 0.18, 1.12)], NAVY_D)]
-    ms = tips("sv_wind", S_ON) + MU.flaps("#FFE48A", z=-0.61) + hung_hat() + [("Torso", (lambda y=y: dot(0, y, -0.53, 0.085)), WHITE, "grass") for y in (0.12, -0.28, -0.66)]
+    ms = MU.flaps("#FFE48A", z=-0.61) + hung_hat() + [("Torso", (lambda y=y: dot(0, y, -0.53, 0.085)), WHITE, "grass") for y in (0.12, -0.28, -0.66)]
     return Q(SKIN_ON, ("sv_wind", TEAL), S_ON, 0.80, ex, ms, ((0.16, NAVY), (-0.88, "skin"), (-2, "#6B4226")), 0.3,
              kind="hoodie", main=YELLOW, trim=YELLOW, inner="#FFE48A", arm=YELLOW, sleeve=0.08)
 
 
 def on_winter():
     ex = puffer("#2F4775", "#263B63", "#E39A3C", CREAM)
-    ms = tips("sv_wind_hat", S_ON, SAIL_RIM) + muffler(CREAM, CREAM_D)
+    ms = muffler(CREAM, CREAM_D)
     return dict(Q(SKIN_ON, ("sv_wind_hat", TEAL), S_ON, 0.80, ex, ms, ((-0.5, "#6B5A4C"), (-0.88, "#8A5732"), (-2, "#4A3020")), 0.3,
                   kind="hoodie", main="#2F4775", trim="#2F4775", inner="#2F4775", arm="#2F4775", sleeve=-0.6), pkhat=("sail",))
 
 
 def on_kid():
     ex = puffer("#9BA3B0", "#858D9C", "#D9614E", "#C9CED8")
-    ms = tips("sv_wind", S_ON) + [("Torso", lambda: DR.ring_tube(DR._neck_path(0.7, 0.6, 0.94, 1.05), lambda a, b: (0.15, 0.16)), "#C9CED8", "plain")]
+    ms = [("Torso", lambda: DR.ring_tube(DR._neck_path(0.7, 0.6, 0.94, 1.05), lambda a, b: (0.15, 0.16)), "#C9CED8", "plain")]
     return Q(SKIN_ON, ("sv_wind", TEAL), S_ON, 0.76, ex, ms, ((-0.5, "#4B587A"), (-0.88, "#8A5732"), (-2, "#4A3020")), 0.3,
              kind="hoodie", main="#9BA3B0", trim="#9BA3B0", inner="#9BA3B0", arm="#9BA3B0", sleeve=-0.6)
 
@@ -275,23 +269,36 @@ SV_CAST = {"sv_on": on_summer(), "sv_on_win": on_winter(), "sv_on_kid": on_kid()
            "sv_busd": bus_driver(), "sv_pas0": lady(), "sv_pas1": grandpa(), "sv_pas2": student()}
 
 
-def mesh_check(name, s):
-    """머리의 색 띠끼리는 같은 가닥을 길이로 나눈 것(이어진 면)이라 뺌."""
-    return [b for b in DR.mesh_check(name, s) if not (b[0] == "mesh_parallel" and {b[4], b[5]} <= {TEAL, TEAL_M, MINT})]
-
-
 def check(name):
     s = SV_CAST[name]
     if s["ng_hair"][0] == "sv_braids":
         dig = DR.hair_dig_check(s, yaw=(-15, 0, 15), nod=(-6, 0, 6), tol=0.2)
     else:
         dig = PK.hair_dig(s)
-    return list(DR.check_gaps(s)) + mesh_check(name, s) + list(DR.side_check(s)) + list(dig)
+    return list(DR.check_gaps(s)) + list(DR.mesh_check(name, s)) + list(DR.side_check(s)) + list(dig)
+
+
+def dye(eng, name):
+    """온이 머리: 짙은 청록에서 끝의 민트로 이어지는 그라데이션을 머릿결 그림에 곱해 넣음 (경계선 없음)."""
+    out = os.path.join(eng, "assets", "avatars_classic", name)
+    f = os.path.join(out, "hair.png")
+    im = np.asarray(Image.open(f).convert("RGB"), dtype=np.float32)
+    n = im.shape[0]
+    t = np.linspace(0.0, 1.0, n)                                  # 그림 맨 위 = 뿌리, 맨 아래 = 가닥 끝
+    k = np.array([_ss(v, 0.6, 1.02) for v in t])[:, None, None]
+    col = PK.hexc(TEAL) * (1 - k) + PK.hexc(MINT) * k
+    Image.fromarray(np.clip(im * col / 255.0, 0, 255).astype(np.uint8)).save(f)
+    f = os.path.join(out, "avatar.json")
+    av = json.load(open(f))
+    next(a for a in av["accessories"] if a["id"] == name + "_ghair")["tint"] = [1.0, 1.0, 1.0]
+    json.dump(av, open(f, "w"))
 
 
 def build(eng, name):
     PK.PK_CAST = dict(PK.PK_CAST, **SV_CAST)
     PK.build(eng, name)
+    if SV_CAST[name]["ng_hair"][0] in ("sv_wind", "sv_wind_hat"):
+        dye(eng, name)
 
 
 if __name__ == "__main__":

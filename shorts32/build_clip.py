@@ -240,7 +240,7 @@ DESK = {"arms.swing": (64, 64), "arms.raise": (-10, -10), "legs.swing": (98, 98)
 LEAN = {"torso.pitch": 16, "head.nod": 16, "arms.swing": (30, 30), "arms.raise": (-8, -8)}
 
 
-def sitf(who, f=None, at=-1.0):
+def sitf(who, f=None, at=-2.5):
     d = dict(who=who, do="sit", on="floor", at=at, sway=0.25, slow=3.0)   # 슬픈 장면: 크게 흔들지 않고 숨 쉬듯
     if f:
         d["face"] = f
@@ -497,6 +497,7 @@ def seat_legs(beats):
                 if not any(k.startswith(("lleg", "rleg")) for k in p):
                     tp = p.get("torso.pitch", 0.0)
                     p["lleg.swing"] = p["rleg.swing"] = SEAT_LEG + tp
+                    p["legs.twist"] = 0.0                     # 다리를 벌리지 않고 책상 밑으로 곧게
                 d["pose"] = p
 
 

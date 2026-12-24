@@ -36,6 +36,10 @@ def build(rng, lk):
     H.hall(m, "door", YB - 0.0, 46.0, 28.0)
     hi = [(-7.6, 3.6, 12.0, 18.8, True), (7.6, 3.6, 12.0, 18.8, True)]
     H.wall("mg_dw", "x", YB, 1, -H.X - 1.0, H.X + 1.0, 60.0, [(0.0, DW + 0.5, -0.4, DH + 0.25, False)] + hi, m["wall"], 1.0, shadows=True)
+    B = K.Batch("mg_shade")                                                                         # 높은 창으로는 햇빛이 새지 않게 (화면에는 안 보이는 가림판)
+    B.box((0.0, YB - 1.8, 36.0), (2 * H.X + 4.0, 0.3, 51.0), m["wall"])
+    for o in B.build():
+        o.visible_camera = o.visible_diffuse = o.visible_glossy = False
     B = K.Batch("mg_dwf")
     for c, w, za, zb, _ in hi:
         H.frame(B, "x", YB, 1, c, w, za, zb, m["white"], m["trim"])
@@ -73,5 +77,5 @@ def build(rng, lk):
         B.box((0.0, 27.99, 1.95), (2 * H.X - 0.4, 0.3, 4.3), m["green"])
         B.build(shadows=False)
     H.lighting("door")
-    H.S.sun(2.3, 27.0, 172.0, "#ffe6ac", 1.4, True).name = "mg_doorsun"                             # 문과 높은 창으로 들어오는 햇살
+    H.S.sun(2.0, 27.0, 174.0, "#ffe6ac", 1.4, True).name = "mg_doorsun"                             # 문으로 들어와 바닥에 눕는 햇살
     K.area((0.0, YB - 1.4, 5.0), "#fff2d4", 180.0, size=7.0, rot=(math.radians(80), 0.0, 0.0))

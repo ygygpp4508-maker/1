@@ -95,7 +95,7 @@ def paper_sky(m, mood):
     B.build(shadows=False)
     G = K.SB("mg_cl")
     cw = M("mg_cloud", "#f4efe2", 0.9, spec=0.05)
-    for x, z, s, yy in ((4.4, 8.6, 1.0, y), (-1.6, 10.2, 0.75, y - 0.6), (-5.6, 6.0, 0.8, y + 0.7)):
+    for x, z, s, yy in ((4.4, 8.6, 1.0, y), (-1.6, 10.2, 0.75, y - 0.6), (-4.2, 5.7, 0.8, y + 0.4)):
         for dx, dz, r in ((0.0, 0.0, 1.0), (-1.15, -0.25, 0.7), (1.15, -0.22, 0.74), (0.5, 0.45, 0.72)):
             W.ball(G, (x + dx * s, yy + 0.02 * dx, z + dz * s), r * s, 0.26, r * s * 0.86, cw, 32, 18)
     G.build(shadows=False)
@@ -152,4 +152,4 @@ def build(rng, lk):
             for x in (-7.5, 7.5):
                 K.light((x, y, 15.5), "#ffdcaa", 260.0, 1.0)
     else:
-        K.area((0.0, YS - 1.0, 12.8), "#fff0d8" if mood == "day" else "#e8a088", 520.0 if mood == "day" else 170.0, size=8.0, rot=(math.radians(-24), 0.0, 0.0))
+        K.area((0.0, YS - 1.0, 12.8), "#fff0d8" if mood == "day" else "#b4c4e4", 520.0 if mood == "day" else 170.0, size=8.0, rot=(math.radians(-24), 0.0, 0.0))

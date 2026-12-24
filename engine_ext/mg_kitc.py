@@ -22,7 +22,6 @@ PEN = ("#e8663c", "#f6c445", "#4e9a78", "#5c9fd0", "#f3a0a8")
 
 _DOF = ((22.0, 0.0), (12.0, 2.0), (6.0, 4.5))
 _DAY = [(-0.2, "#cfe8f4"), (0.0, "#c4e4f6"), (0.12, "#9ad2f4"), (0.35, "#6cbaf0"), (1.0, "#4a9fe4")]
-_DUSK = [(-0.2, "#f49a64"), (0.0, "#f28c58"), (0.12, "#e4704e"), (0.35, "#b0506a"), (1.0, "#5c3c78")]
 _EVE = [(-0.2, "#f8b890"), (0.0, "#f4a888"), (0.12, "#d08aa0"), (0.35, "#7a6cb0"), (1.0, "#3c4a90")]
 
 
@@ -34,15 +33,15 @@ def _look(name, mood, **k):
 
 
 _look("mg_gym_day", "day", exposure=0.02, ambient=dict(color="#e2dcd8", strength=0.66), sky=_DAY, clouds=[(0.5, "#e8f2f8"), (0.75, "#ffffff")])
-_look("mg_gym_dim", "dim", exposure=0.1, sat=1.12, contrast=0.08, lift=(0.012, 0.0, 0.01), bloom=0.4, bloom_threshold=0.88,
-      ambient=dict(color="#9c86a8", strength=0.5), sky=_DUSK, clouds=[(0.5, "#f6a068"), (0.75, "#ffc890")])
+_look("mg_gym_dim", "dim", exposure=0.0, sat=1.0, contrast=0.07, lift=(0.0, 0.004, 0.014), bloom=0.28,                     # 낮 그대로, 구름이 해를 가린 순간
+      ambient=dict(color="#a4b4d4", strength=0.6), sky=_DAY, clouds=[(0.5, "#e8f2f8"), (0.75, "#ffffff")])
 _look("mg_gym_fest", "fest", exposure=0.08, sat=1.1, lift=(0.012, 0.005, 0.0), bloom=0.5, bloom_threshold=0.86, bloom_size=0.62,
       ambient=dict(color="#e6d2cc", strength=0.6), lights=1.0, sky=_EVE, clouds=[(0.5, "#f0a898"), (0.75, "#ffd0a8")])
 _look("mg_gymdoor_day", "door", exposure=0.02, ambient=dict(color="#e2dcd8", strength=0.64), sky=_DAY, clouds=[(0.5, "#e8f2f8"), (0.75, "#ffffff")])
 
 MOOD = {
     "day": dict(fill=("#fff4e4", 0.62), top=("#fff0dc", 420.0), key=("#fff0d8", 1.1), sun=("#ffe2a4", 3.4, 42.0)),
-    "dim": dict(fill=("#f0c8c0", 0.5), top=("#d8a0a0", 200.0), key=("#ffb488", 1.15), sun=("#ff8a4a", 4.2, 33.0)),
+    "dim": dict(fill=("#ccd8f0", 0.46), top=("#b8c8e8", 170.0), key=("#e4eaf6", 0.95), sun=None),
     "fest": dict(fill=("#fff0dc", 0.6), top=("#ffe4bc", 460.0), key=("#ffdcae", 1.1), sun=None),
     "door": dict(fill=("#fff2e0", 0.66), top=("#fff0dc", 420.0), key=("#fff0d8", 1.0), sun=None),
 }
@@ -198,7 +197,7 @@ def hall(m, mood, y0, y1, cut_y):
     holes = [(y, 4.6, 8.6, 17.2, True) for y in WINS if y0 + 3 < y < y1 - 3]
     for s in (-1, 1):
         with K.cut((s * X, 0.0, 0.0), (-s, 0.0, 0.0)):
-            wall("mg_side", "y", s * X, -s, y0 - 1.0, y1 + 1.0, 44.0 if s > 0 else CEIL + 0.3, holes, m["wall"], 1.0, shadows=s > 0)
+            wall("mg_side", "y", s * X, -s, y0 - 1.0, y1 + 1.0, 56.0 if s > 0 else CEIL + 0.3, holes, m["wall"], 1.0, shadows=s > 0)
             B = K.Batch("mg_wfr")
             for y, w, za, zb, _ in holes:
                 frame(B, "y", s * X, -s, y, w, za, zb, m["white"], m["trim"])

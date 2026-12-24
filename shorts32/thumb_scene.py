@@ -8,7 +8,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-SCENE = '''    B(CL, {"hg": [0.0, 7.2, 0], "kd": [3.7, 3.4, 350], "c0": [-3.7, 3.4, 10], "c1": [2.2, -0.4, 0], "c3": [-2.2, -0.4, 0]}, look=CD,
+SCENE = '''    B(CL, {"hg": [0.0, 7.2, 0], "kd": [3.7, 3.4, 10], "c0": [-3.7, 3.4, 350], "c1": [2.2, -0.4, 0], "c3": [-2.2, -0.4, 0]}, look=CD,
       do=[kp("hg", {"arms.swing": (128, 128), "arms.raise": (-20, -20)}), fc("hg", "shock"), fc("kd", "fear"), kp("kd", FEAR), fc("c0", "scream"), kp("c0", FEAR), fc("c1", "shock"), fc("c3", "worried")],
       props=[mk("view", 0.0, 7.2, -1.6, 5.8, 9.8)],
       shots=[vshot(0, "view", size=0.80, el=0, fov=56)]),

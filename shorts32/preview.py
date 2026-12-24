@@ -22,7 +22,7 @@ import plan_story  # noqa: E402
 FPS, SEGS, frames_of, _ = plan_story.load(clip)
 meta = json.load(open(os.path.join(clip, "subs.json"), encoding="utf8"))
 O.NOTE, O.PLUS = {}, {}
-O.ctx.update(clip=clip, fonts=fonts, title=meta["title"], subs=meta["subs"], ev=O.timeline(meta["subs"]))
+O.ctx.update(lens=json.load(open(os.path.join(clip, "lens.json"))), clip=clip, fonts=fonts, title=meta["title"], subs=meta["subs"], ev=O.timeline(meta["subs"]))
 fdir = os.path.join(out, "frames")
 os.makedirs(fdir, exist_ok=True)
 items = []
@@ -37,9 +37,9 @@ for j, (n, p, i) in enumerate(items):
     # overlay.frame reads <clip>/frames/%04d.png: point it at this preview frame
     t = (n - 1) / FPS
     im = Image.open(p).convert("RGB").resize((O.W, O.H), Image.LANCZOS).convert("RGBA")
-    info = O.cctv_span(t)
-    if info:
-        im = O.cctv(im, t, info)
+    dt = O.lens_in(t)
+    if dt is not None:
+        im = O.lens_view(im, dt)
     O.top_caption(im, t)
     for t0, t1, txt, _ in O.ctx["ev"]:
         if t0 <= t < t1:

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""엔진 클립 만들기 (32편): "레벨이 거꾸로 내려가는 용사".
+"""엔진 클립 만들기 (32편): "1분 뒤가 보이는 안경".
 
 usage: python build_clip.py <engine_root> <voice_dir> [clip_name]
 writes <engine>/bounce/clips/<clip>/{plan.json, timings.json, captions.json, subs.json, audio/vo.wav, audio/music.wav}
@@ -219,12 +219,11 @@ CARRY_MOP = {"rarm.swing": 150, "rarm.raise": 16, "larm.swing": 4}      # 걸레
 STAND_MOP = {"rarm.swing": 60, "rarm.raise": 6, "larm.swing": 4, "head.nod": -4}
 CAST_ARMS = {"arms.swing": (105, 105), "arms.raise": (14, 14), "head.nod": -10, "torso.pitch": -2, "lleg.swing": 14, "rleg.swing": -12}
 
-CAST_MAP = {"he": "mg_hero", "ho": "mg_hero_old", "hh": "mg_hero_home", "bk": "mg_bami", "bb": "mg_bami_big", "gr": "mg_gran", "el": "mg_elder",
-            "mo": "mg_maou", "mt": "mg_maou_sit", "ms": "mg_maou_small", **{"v%d" % i: "mg_vil%d" % i for i in range(10)},
-            **{"w%d" % i: "mg_vil%d" % k for i, k in enumerate((3, 5, 0, 8, 2, 6))}}          # w: 맨 뒷줄에 한 번 더 서는 사람들
-VL, GR, SW, RD, IC, CS, HL, HR, HI = "mg_village", "mg_gorge", "mg_swamp", "mg_road", "mg_ice", "mg_castle", "mg_hall", "mg_halldoor", "mg_hill"
-VD, VS, GD, SWD, RDS, RDW, ICD, CSD = "mg_village_day", "mg_village_sun", "mg_gorge_day", "mg_swamp_day", "mg_road_sun", "mg_road_warm", "mg_ice_day", "mg_castle_dusk"
-HD, HG, HDW, HRO, HID, HIS = "mg_hall_dark", "mg_hall_gold", "mg_hall_dawn", "mg_halldoor_open", "mg_hill_day", "mg_hill_sun"
+CAST_MAP = {"he": "mg_hero", "hg": "mg_hero_g", "gl": "mg_girl", "gs": "mg_girl_sock", "te": "mg_teach", "kd": "mg_kid", "ck": "mg_cook",
+            **{"c%d" % i: "mg_c%d" % i for i in range(9)}}
+CL, BD, HA, ST, GY, GD, YA, CF, LO = "mg_class", "mg_board", "mg_hall", "mg_stairs", "mg_gym", "mg_gymdoor", "mg_yard", "mg_cafe", "mg_lost"
+CD, CS, BDD, BDO, HAD, STD, GDAY = "mg_class_day", "mg_class_sun", "mg_board_day", "mg_board_day+door_open", "mg_hall_day", "mg_stairs_day", "mg_gym_day"
+GDIM, GF, GDD, YD, CFD, LD = "mg_gym_dim", "mg_gym_fest", "mg_gymdoor_day", "mg_yard_day", "mg_cafe_day", "mg_lost_day"
 W = dict(world_az=True, drift=0.12)      # 카메라가 계속 다가가는 속도 (%/프레임)
 
 HUG = {"arms.swing": (88, 88), "arms.raise": (-16, -16), "head.nod": 6}
@@ -368,7 +367,7 @@ exec(compile(open(os.path.join(HERE, "beats.py"), encoding="utf8").read(), "beat
 
 # ------------------------------------------------------------------ 음악·목소리
 MUSIC_DIR = "/mnt/project-files/32편_1분_뒤가_보이는_안경/music/"
-MUSIC_AT = [(0, 1, 0.0, 0.0), (4, 2, 0.0, 0.0), (13, 3, 0.0, -0.5), (17, 4, 0.0, 0.0), (24, 5, 0.0, 0.5), (37, 6, 0.0, 0.0)]          # (시작 줄, 곡 번호, 곡 안 시작 초, dB)
+MUSIC_AT = [(0, 1, 0.0, 0.0), (6, 2, 0.0, 0.0), (11, 3, 0.0, 0.0), (22, 4, 0.0, 0.5), (30, 5, 0.0, 0.0), (39, 6, 0.0, 0.0)]          # (시작 줄, 곡 번호, 곡 안 시작 초, dB)
 MUSIC = [(ln, next((f for f in sorted(os.listdir(MUSIC_DIR)) if f.startswith("%d_" % k)), "%d_.wav" % k), off, db) for ln, k, off, db in MUSIC_AT]
 
 
@@ -422,8 +421,8 @@ def music_bed(subs, total, out):
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "engine_ext"))
 from make_faces_rb import talk  # noqa: E402
 
-WHO = {"he": "hero", "ho": "hero", "hh": "hero", "bk": "bami", "bb": "bami", "gr": "gran", "el": "elder", "mo": "maou", "mt": "maou", "ms": "maou"}
-SPK = {"hero": ("he", "ho", "hh"), "bami": ("bk", "bb"), "gran": ("gr",), "elder": ("el",), "maou": ("mo", "mt", "ms")}
+WHO = {"he": "hero", "hg": "hero", "gl": "girl", "gs": "girl", "te": "teach", "kd": "kid"}
+SPK = {"hero": ("he", "hg"), "girl": ("gl", "gs"), "teach": ("te",), "kid": ("kd",)}
 TALK = True          # 말하는 입 움직임 끄기: False
 
 
@@ -591,11 +590,11 @@ def main():
             reg = set(importlib.import_module("props").PROPS)
         except Exception:
             reg = set()
-        have = reg | set(re.findall(r"mg_[a-z0-9_]+", src)) | {p["prop"] for b in beats for p in b["props"] if p.get("prop", "").startswith("mg_tag_")}
+        have = reg | set(re.findall(r"mg_[a-z0-9_]+", src)) | {p["prop"] for b in beats for p in b["props"] if p.get("prop", "").startswith("mg_sec_")}
         for b in beats:
             b["props"] = [p for p in b["props"] if p.get("color") == "none" or p.get("prop") in have]
             b["do"] = [d for d in b["do"] if d.get("do") != "hold" or d["item"] in have]
-        for k_, a_ in {k: "yg_vil0" if k[0] in "vw" else "yg_mujin_nolid" for k in CAST_MAP}.items():
+        for k_, a_ in {k: "yg_vil0" if k[0] == "c" else "yg_mujin_nolid" for k in CAST_MAP}.items():
             if not os.path.isdir(os.path.join(eng, "assets", "avatars_classic", CAST_MAP[k_])):
                 CAST_MAP[k_] = a_
     used = {k for b in beats for k in b["place"]}
@@ -604,6 +603,12 @@ def main():
     open(story, "w").write("import os, sys\nsys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "
                            "\"..\", \"..\", \"tools\"))\nimport plan_story\nFPS, SEGMENTS, frames_of, build = "
                            "plan_story.load(os.path.dirname(os.path.abspath(__file__)))\n")
+    # 안경 속 "1분 뒤" 장면의 구간(초): overlay.py 가 여기에만 안경테를 얹음. n번째 프레임(1부터)의 시각은 (n-1)/24
+    sys.path.insert(0, os.path.join(eng, "bounce", "tools"))
+    import plan_story
+    _fps, segs, frames_of, _ = plan_story.load(clip)
+    json.dump([[round((frames_of(s[1], s[2])[0] - 0.5) / _fps, 4), round((frames_of(s[1], s[2])[1] - 0.5) / _fps, 4)]
+               for s, b in zip(segs, beats) if b.get("lens")], open(os.path.join(clip, "lens.json"), "w"))
     if not os.environ.get("DRY"):
         music_bed(subs, TOTAL, os.path.join(clip, "audio", "music.wav"))
     print(json.dumps(dict(clip=clip, speech=round(speech, 1), gaps=round(sum(gaps), 1), end=round(t, 1), beats=len(beats),

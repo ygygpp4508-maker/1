@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Final pass (20편, 10편 방식 + CCTV 화면): full-frame 9:16 1080x1920, 아래 큰 자막 하나 (자막 스타일과 테두리는 3편과 똑같이).
+"""Final pass (32편: 안경 속 1분 뒤 장면엔 둥근 안경테): full-frame 9:16 1080x1920, 아래 큰 자막 하나 (자막 스타일과 테두리는 3편과 똑같이).
 
 usage: python overlay.py <clip_dir> <fonts_dir> <out.mp4> [jobs]
 reads  <clip>/frames/NNNN.png (graded engine frames, no engine captions), <clip>/subs.json,
@@ -13,7 +13,7 @@ from multiprocessing import Pool
 
 from functools import lru_cache
 
-from PIL import Image, ImageChops, ImageDraw, ImageFont
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 
 W, H, FPS = 1080, 1920, 24
 BAND = 0                           # no title band (user: subtitles only, full 9:16 picture)
@@ -44,20 +44,14 @@ def _px(line):
         return len(line) * 80
 
 
-# 자동 나누기가 어색한 줄은 직접 나눔 (합치면 원래 줄과 같아야 함)
-MANUAL = ["뚝, 뚝.|다리가, 뒤에서부터|무너졌다.", "보물은 앞에,|할아버지는 뒤에 있었다.|나는, 뒤로 뛰었다.", "못생긴 돌 병사들|너머에,|해적왕의 상자가|있었다.",
-          "선장이 뚜껑을 열었다.|안엔,|쪽지 한 장뿐이었다.", "뒤를 봐?|감히, 날 놀려!", "선장이 상자를|걷어차자,|바닥이 열렸다.|모두, 바다로|쓸려 갔다.",
-          "뒤를 봐.|나는, 천천히|뒤를 돌아봤다.", "폭풍 치던 밤,|뒤처진 친구가|나를 불렀지.|나는, 돌아보지 않았다.", "그래서 해적왕은,|다리를 저는|요리사인 척,|맨 뒤에서 걸었다.",
-          "마루야.|네가, 다음 해적왕이다.", "할아버지는, 한참 동안|말이 없었다."]
-MANUAL = {m.replace("|", " "): m.split("|") for m in MANUAL}
-
-
-MANUAL.update({                                         # 32편: 뜻이 끊기지 않게 직접 나눈 자막
-    "그리고 매일 밤 열두 시, 문밖에 꼬마 하나가 서 있었다.": ["그리고 매일 밤", "열두 시,", "문밖에 꼬마 하나가", "서 있었다."],
-    "대답이 없었다. 보물은 하나도 없고, 금관은, 나무 왕관으로 바뀌어 있었다.": ["대답이 없었다.", "보물은 하나도 없고,", "금관은,", "나무 왕관으로", "바뀌어 있었다."],
-    "천 년 동안, 고생했다. 정말, 고맙다.": ["천 년 동안,", "고생했다.", "정말, 고맙다."],
-    "폐하! 소인도, 면접 보러 왔습니다!": ["폐하!", "소인도,", "면접 보러 왔습니다!"],
-})
+# 자동 나누기가 어색한 줄은 직접 나눔: "원래 줄": ["조각", ...] (합치면 원래 줄과 같아야 함)
+MANUAL = {
+    "급식실에선, 마지막 닭다리를 잡았고, 복도에선, 넘어질 친구를 미리 받았다.": ["급식실에선,", "마지막 닭다리를 잡았고,", "복도에선,", "넘어질 친구를", "미리 받았다."],
+    "그래도 안경 속 내 자리는, 여전히 비어 있었다.": ["그래도 안경 속", "내 자리는,", "여전히 비어 있었다."],
+    "10초. 뚝. 밧줄이 끊어졌다.": ["10초.", "뚝.", "밧줄이 끊어졌다."],
+    "쿵. 별은, 운동화 한 짝만 덮었다. 윤슬이는, 내 옆에 있었다.": ["쿵.", "별은,", "운동화 한 짝만 덮었다.", "윤슬이는,", "내 옆에 있었다."],
+    "나는 깨진 안경을 내밀었다. 윤슬이 눈이, 커졌다.": ["나는 깨진 안경을", "내밀었다.", "윤슬이 눈이, 커졌다."],
+}
 
 
 def chunks(text, maxc=13):
@@ -188,47 +182,49 @@ def top_caption(im, t):
             return
 
 
-CLOCK = {0: 2 * 3600 + 58 * 60 + 2, 8: 2 * 3600 + 40 * 60 + 5, 9: 2 * 3600 + 50 * 60 + 41, 10: 2 * 3600 + 53 * 60 + 10,
-         27: 2 * 3600 + 50 * 60 + 48, 28: 2 * 3600 + 52 * 60 + 2, 43: 3 * 3600 + 24 * 60 + 30}
+RIM = 30                            # 안경테 두께 (1080 기준 px)
+INSET = 26                          # 화면 끝에서 테까지
 
 
-def cctv_span(t):
-    """이 시각이 CCTV 줄(장면)이면 (줄 번호, 장면 시작) -> 화면을 CCTV 처럼 (흑백 + 시간 + REC)."""
-    subs = ctx["subs"]
-    for k, s in enumerate(subs):
-        if not s.get("cctv"):
-            continue
-        a = s["t0"] - (s["t0"] - subs[k - 1]["t1"]) / 2 if k else 0.0
-        b = subs[k + 1]["t0"] - (subs[k + 1]["t0"] - s["t1"]) / 2 if k + 1 < len(subs) else 1e9
+@lru_cache(maxsize=1)
+def _lens():
+    """"안경 속 1분 뒤" 장면용 고정 그림: (안쪽 알 모양 마스크, 알 가장자리 음영, 테 그림). 움직이지 않으므로 깜빡임이 없음."""
+    S = 2
+    def rr(inset, rad):
+        m = Image.new("L", (W * S, H * S), 0)
+        ImageDraw.Draw(m).rounded_rectangle((inset * S, inset * S, (W - inset) * S - 1, (H - inset) * S - 1), rad * S, fill=255)
+        return m.resize((W, H), Image.LANCZOS)
+    out, mid, inn = rr(INSET, 330), rr(INSET + 9, 321), rr(INSET + RIM, 300)
+    soft = inn.resize((W // 8, H // 8), Image.BILINEAR).filter(ImageFilter.GaussianBlur(9)).resize((W, H), Image.BICUBIC)
+    shade = Image.new("RGBA", (W, H), (20, 60, 70, 0))
+    shade.putalpha(ImageChops.multiply(inn, soft.point(lambda v: int((255 - v) * 0.75))))
+    rim = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    rim.paste((92, 46, 16, 255), (0, 0), out)
+    rim.paste((196, 112, 40, 255), (0, 0), mid)
+    hole = rr(INSET + RIM - 7, 307)
+    rim.paste((112, 58, 20, 255), (0, 0), hole)
+    rim.putalpha(ImageChops.multiply(out, ImageChops.invert(inn)))
+    return out, shade, rim
+
+
+def lens_in(t):
+    """안경 장면이면 시작 뒤 지난 초, 아니면 None."""
+    for a, b in ctx.get("lens", []):
         if a <= t < b:
-            return s["i"], a
+            return t - a
     return None
 
 
-@lru_cache(maxsize=2)
-def _vignette():
-    import numpy as np
-    y, x = np.mgrid[0:H, 0:W]
-    r = np.sqrt(((x - W / 2) / (W / 2)) ** 2 + ((y - H / 2) / (H / 2)) ** 2)
-    return np.clip(1.0 - 0.35 * np.clip(r - 0.55, 0, 1) ** 1.5, 0, 1)[..., None]
-
-
-def cctv(im, t, info):
-    """CCTV 모니터 화면: 살짝 푸른 흑백, 부드러운 가장자리 어둡게(고정, 깜빡임 없음), 왼쪽 위 CAM 01, 오른쪽 위 시간, REC."""
-    import numpy as np
-    i, a = info
-    a_ = np.asarray(im.convert("RGB")).astype(np.float32)
-    g = a_ @ np.array([0.3, 0.59, 0.11], np.float32)
-    g = (g - 128) * 1.08 + 128
-    out = np.stack([g * 0.94, g * 1.0, g * 1.03], -1) * _vignette()
-    im = Image.fromarray(np.clip(out, 0, 255).astype(np.uint8)).convert("RGBA")
-    sec = CLOCK.get(i, 3 * 3600) + int(t - a)
-    hh, mm, ss = sec // 3600, sec % 3600 // 60, sec % 60
-    stroke_text(im, (190, 120), "CAM 01", 56, (235, 240, 235), 6)
-    stroke_text(im, (W - 230, 120), "%02d:%02d:%02d" % (hh, mm, ss), 56, (235, 240, 235), 6)
-    d = ImageDraw.Draw(im)
-    d.ellipse((60, 190, 100, 230), fill=(230, 40, 40, 255))
-    stroke_text(im, (165, 210), "REC", 48, (235, 240, 235), 5)
+def lens_view(im, dt):
+    """안경알 너머로 보는 1분 뒤: 둥근 안경테, 가장자리만 살짝 물빛, 테 밖은 어둡고 흐리게. 첫 0.25초만 밝게 번쩍."""
+    out, shade, rim = _lens()
+    far = im.resize((W // 8, H // 8), Image.BILINEAR).filter(ImageFilter.GaussianBlur(5)).resize((W, H), Image.BICUBIC).point(lambda v: int(v * 0.35))
+    far.putalpha(255)
+    im = Image.composite(im, far, out)
+    im.alpha_composite(shade)
+    if dt < 0.25:
+        im = Image.blend(im, Image.new("RGBA", (W, H), (235, 250, 255, 255)), 0.55 * (1 - dt / 0.25))
+    im.alpha_composite(rim)
     return im
 
 
@@ -236,9 +232,9 @@ def frame(n):
     t = (n - 1) / FPS
     src = os.path.join(ctx["clip"], "frames", "%04d.png" % n)
     im = Image.open(src).convert("RGB").resize((W, H), Image.LANCZOS).convert("RGBA")
-    info = cctv_span(t)
-    if info:
-        im = cctv(im, t, info)
+    dt = lens_in(t)
+    if dt is not None:
+        im = lens_view(im, dt)
     line = None
     for s in ctx["subs"]:
         if s["t0"] - 0.25 <= t <= s["t1"] + 0.6:
@@ -274,7 +270,8 @@ def frame(n):
 
 
 def init(clip, fonts, title, subs):
-    ctx.update(clip=clip, fonts=fonts, title=title, subs=subs, ev=timeline(subs))
+    lp = os.path.join(clip, "lens.json")
+    ctx.update(lens=json.load(open(lp)) if os.path.exists(lp) else [], clip=clip, fonts=fonts, title=title, subs=subs, ev=timeline(subs))
 
 
 def main():

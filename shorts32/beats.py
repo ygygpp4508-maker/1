@@ -327,7 +327,7 @@ BEATS = [
     # 28b 뚝.
     B(GY, {}, look=GDIM, text="뚝.",
       props=[P("mg_rope_snap", 0.0, 0.0, 11.0, name="rp"), cv(0.0, 0.0, 6.6, 7.6, 8.8)],
-      shots=[vshot(0, size=0.56, el=-4, fov=50)],
+      shots=[vshot(0, size=0.95, el=-4, fov=50)],
       sfx=[["mg_snap", 0.0, 0.75]]),
     # 28c 밧줄이 끊어졌다.
     B(GY, {"gl": [0.0, 0.4, 0]}, look=GDIM, text="밧줄이 끊어졌다.",

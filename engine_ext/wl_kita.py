@@ -28,7 +28,7 @@ S.LOOKS["wl_sq_day"] = dict(
     exposure=0.02, sat=1.09, contrast=0.05, lift=(0.0, 0.0, 0.0),
     bloom=0.24, bloom_threshold=0.95, bloom_size=0.5,
     haze=dict(color="#d8ecf2", start=60.0, scale=290.0, max=0.70), dof=_DOF,
-    sun=dict(energy=2.9, elev=46.0, az=36.0, color="#ffeec8", angle=10.0, jitter=True),
+    sun=dict(energy=2.9, elev=46.0, az=36.0, color="#ffeec8", angle=4.0, jitter=True),
     ambient=dict(color="#b8ceec", strength=0.72), square="day",
     sky=[(0.0, "#f4f8ee"), (0.07, "#c4e8f6"), (0.28, "#74c2f2"), (0.8, "#3a8ee0")],
     clouds=[(0.62, "#e6f0f8"), (0.85, "#ffffff")])

@@ -583,6 +583,8 @@ def main():
         subs.append(dict(i=i, t0=round(t, 3), t1=round(t + d, 3), text=L.get("cap", L["tts"]), spk=L["spk"],
                          cctv=False))
         t += len(w) / SR
+        if i and subs[i - 1]["t1"] > subs[i]["t0"]:           # 자막이 다음 줄과 겹치지 않게
+            subs[i - 1]["t1"] = subs[i]["t0"]
     sf.write(os.path.join(clip, "audio", "vo.wav"), vo, SR, subtype="PCM_16")
     json.dump(dict(words=words, times=times, duration=TOTAL), open(os.path.join(clip, "timings.json"), "w"),
               ensure_ascii=False)

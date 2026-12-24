@@ -40,8 +40,8 @@ COCKY = {**ARMS_X}
 HAIRFLIP = {"rarm.swing": 120, "rarm.raise": 34, "larm.swing": -10, "larm.raise": 30, "head.nod": -8, "head.tilt": 6}
 NOPE = {"arms.swing": (52, 52), "arms.raise": (22, 22), "torso.pitch": -2}
 NOPE2 = {"arms.swing": (52, 52), "arms.raise": (-6, -6), "torso.pitch": -2}
-ATCHOO0 = {"torso.pitch": -8, "head.nod": -16, "arms.swing": (24, 24), "arms.raise": (20, 20)}
-ATCHOO1 = {"torso.pitch": 16, "head.nod": 16, "arms.swing": (-16, -16), "arms.raise": (30, 30)}
+BELLY0 = {"rarm.swing": 46, "rarm.raise": -46, "larm.swing": 46, "larm.raise": -46, "head.nod": 14, "torso.pitch": 6}
+BELLY1 = {"rarm.swing": 50, "rarm.raise": -48, "larm.swing": 50, "larm.raise": -48, "head.nod": 18, "torso.pitch": 11}
 EAT = {"rarm.swing": 92, "rarm.raise": -42, "larm.swing": 62, "larm.raise": -34, "head.nod": 6}
 SNEAKP = {"arms.swing": (56, 56), "arms.raise": (-10, -10), "torso.pitch": 10, "head.nod": 2}
 FULL = lambda x=0.0, y=-3.0, z=0.0, w=9.0, h=10.0: mk("cv", x, y, z, w, h)
@@ -176,17 +176,17 @@ BEATS = [
       do=[fc("jp", "shock"), look("jp", 0, -8, 0.0)],
       shots=[solo(0, "jp", 0.56, 0, 0, amount=0.14)],
       sfx=[["wl_sting", 0.0, 0.4]]),
-    # 16 제비: 에, 에, 에취!
-    B(DO, {"jp": [0.0, 5.8, 0]}, look=NIGHT, mute=True,
-      do=[fc("jp", "pain"), pose("jp", ATCHOO0, 0, keep=True), *ramp("jp", ATCHOO0, ATCHOO1, "w2", 0.0, n=3, step=0.05), fc("jp", "scream", "w2")],
+    # 16 내 배가, 꼬르륵!
+    B(DO, {"jp": [0.0, 5.8, 0]}, look=NIGHT,
+      do=[fc("jp", "shock"), pose("jp", BELLY0, 0, keep=True), *wob("jp", BELLY0, BELLY1, 0.6, 5, 0.14), fc("jp", "worried", "w2")],
       shots=[solo(0, "jp", 0.49, 4, 0, amount=0.1)],
-      sfx=[["wl_sneeze", "w2", 0.65], ["wl_pot", "w2+0.2", 0.45]]),
+      sfx=[["wl_growl", "w2", 0.8], ["wl_pot", "w2+0.5", 0.25]]),
     # 17 툭. 자물쇠가, 열렸다.
     B(DO, {}, look=NIGHT,
       props=[P("wl_lock_pop", 0.0, 5.0, 0.0, name="lk", delay=0.1), LOCK],
       shots=[vshot(0, size=0.64, el=2)],
       sfx=[["wl_click", 0.2, 0.65], ["wl_creak", "w1", 0.45]]),
-    # 18 제비: 진짜, 재채기에 열리네?
+    # 18 제비: 진짜, 꼬르륵 소리에 열리네?
     B(DO, {"jb": [0.0, 5.8, 0]}, look=NAJAR,
       do=[fc("jb", "shock"), fc("jb", "awe", "w1"), pose("jb", SHRUG_S, 0, keep=True)],
       shots=[solo(0, "jb", 0.50, -4, 0)],
@@ -453,7 +453,7 @@ BEATS = [
       props=[P("wl_fix", 0.0, 5.0, 0.0, name="fx"), mk("cv", 0.0, 5.2, -0.3, 6.8, 6.6)],
       shots=[vshot(0, size=0.52, el=2)],
       sfx=[["wl_tinker", 0.0, 0.45], ["wl_glint", "w2", 0.45]]),
-    # G 이제는, 재채기도, 필요 없다.
+    # G 이제는, 꼬르륵 소리도, 필요 없다.
     B(DO, {"jw": [0.0, 5.8, 0]}, look=DDAY,
       do=[fc("jw", "smug"), fc("jw", "proud", "w2"), *ramp("jw", {}, COCKY, "w1", 0.0)],
       shots=[solo(0, "jw", 0.48, 4, -2, amount=0.1)],

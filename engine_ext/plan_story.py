@@ -61,6 +61,17 @@ AUTO = [("medium", "chest", 20), ("wide", "chest", -35), ("close", "chest", 10),
         ("medium", "ground", -50), ("wide", "high", 120), ("close", "chest", -25)]
 
 
+def _mg_height(a, avatar):
+    """32편: mg_ 인물의 키 (avatar.json height) 를 장면 내내 몸 크기로."""
+    if not avatar.startswith("mg_"):
+        return
+    p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "assets", "avatars_classic", avatar, "avatar.json")
+    with open(p, encoding="utf8") as f:
+        h = float(re.search(r'"height":\s*([\d.]+)', f.read(400)).group(1))
+    if abs(h - 1.0) > 1e-3:
+        a.tall_keys = [(-99.0, h, 0.0)]
+
+
 def _words(text):
     return [w for w in text.split() if w.strip()]
 
@@ -423,6 +434,31 @@ def girth_to(a, t, g, dur=0.35):
     a.girth_keys.append((t, max(0.0, min(1.0, g)), dur))
 
 
+def leaps(a, t, pts, hop=0.34, h=0.8, lean=10.0):
+    """32편: 계단을 여러 칸씩 뛰어 내려옴. pts = [[y, z], ...] 발이 닿는 자리들(첫 점은 서 있는 자리, 앞은 +y).
+    몸은 점과 점 사이를 포물선으로 날고, 닿는 순간 앞발이 정확히 그 높이를 딛음. 공중에서는 두 다리를 앞뒤로 벌림."""
+    y0, z0, n = pts[0][0], pts[0][1], len(pts) - 1
+
+    def mix(x, y, u):
+        return x + (y - x) * (0.5 - 0.5 * math.cos(math.pi * max(0.0, min(1.0, u))))
+
+    @a.layer
+    def fn(actor, tt):
+        q = max(0.0, min(n - 1e-6, (tt - t) / hop))
+        i, u = int(q), q - int(q)
+        (ya, za), (yb, zb) = pts[i], pts[i + 1]
+        arc = h * (0.55 if za == zb else 1.0)
+        on = mix(0.0, 1.0, (tt - t + 0.12) / 0.12)                # 뛰기 직전 자세로 들어감
+        if u < 0.5:                                               # 뒤에 있던 다리가 앞으로 나오고, 딛던 다리는 뒤로 밀어냄
+            new, old = mix(-52.0 if i else 0.0, 44.0, u / 0.5), mix(6.0 if i else 0.0, -40.0, u / 0.5)
+        else:
+            new, old = mix(44.0, 6.0, (u - 0.5) / 0.5), mix(-40.0, -52.0, (u - 0.5) / 0.5)
+        l, r = (new, old) if i % 2 else (old, new)
+        return {"root.y": ya + (yb - ya) * u - y0, "root.z": za + (zb - za) * u + 4 * arc * u * (1 - u) - z0,
+                "lleg.swing": l + lean * on, "rleg.swing": r + lean * on, "larm.swing": r * 0.9 + 12 * on, "rarm.swing": l * 0.9 + 12 * on,
+                "larm.raise": 8 * on, "rarm.raise": 8 * on, "torso.pitch": lean * on, "head.nod": -6 * on}
+
+
 def sink_to(a, t, depth, dur=0.35):
     if not hasattr(a, "sink_keys"):
         a.sink_keys, a.sink_start = [], getattr(a, "sink_start", 0.0)
@@ -463,6 +499,7 @@ def build_beat(plan, i):
     for k, name in enumerate(sorted(who)):
         x, y, yaw = (b.get("place", {}).get(name) or [-3.5 * (len(who) - 1) / 2 + 3.5 * k, 0.0, 0.0])[:3]
         actors[name] = S.actor(name, avatar=cast.get(name, name), x=x, y=y, yaw=yaw)
+        _mg_height(actors[name], cast.get(name, name))      # 32편
         pl = b.get("place", {}).get(name) or []
         if len(pl) > 3 and pl[3]:                      # 4th value: already sunk this deep (studs)
             actors[name].sink_start = pl[3]
@@ -532,7 +569,7 @@ def build_beat(plan, i):
                 W.P["gaits"]["carry"] = dict(carry0, step=carry0["step"] / d["pace"], amp=carry0["amp"] * d.get("stride", 1.0))
             elif d.get("pace"):                       # 26편: 같은 걸음새로 빠르기만 바꿈 (긴 장면에서 달리다 멈춰 서지 않게)
                 nm, g0 = "%s_%.2f_%.2f" % (gait, d["pace"], d.get("stride", 1.0)), W.P["gaits"][gait]
-                W.P["gaits"][nm] = dict(g0, step=g0["step"] / d["pace"], amp=g0["amp"] * d.get("stride", 1.0))
+                W.P["gaits"][nm] = dict(g0, step=g0["step"] / d["pace"], amp=g0["amp"] * d.get("stride", 1.0), back=d.get("back"))
                 gait = nm
             a.rarm_lock = d.get("rarm")               # 손에 든 긴 물건이 바닥에 닿지 않게 오른팔 각도 고정 (22편)
             W.walk(a, t, d["to"][0], d["to"][1], scene=S, gait=gait, stop_at_end=d.get("stop", verb != "run"))
@@ -612,6 +649,9 @@ def build_beat(plan, i):
             S.effect(t, "sparkle", pos=(a.value("root.x", t), a.value("root.y", t), 2.5), n=5, area=1.5)
             S.effect(t, "sfx", name="sparkle", gain=0.6)
             reactions.append((t, a))
+        elif verb == "leaps":                        # 32편: {"pts": [[y, z], ...], "hop", "h"} 계단 여러 칸씩 뛰어 내려오기
+            leaps(a, t, d["pts"], d.get("hop", 0.34), d.get("h", 0.8))
+            walkers.append((t, a))
         elif verb == "sink":                         # {"to": depth studs (0 = standing on the floor), "dur"}
             sink_to(a, t, d.get("to", _depth_at(a, t) + d.get("by", 0.3)), d.get("dur", 0.35))
             if d.get("slam"):                        # "slam": true = a hard drop: thud, dust ring, floor impact

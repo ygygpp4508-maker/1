@@ -321,7 +321,7 @@ BEATS = [
       sfx=[["mg_heart", 0.0, 0.5], ["mg_tickfast", 0.0, 0.4]]),
     # 27b 그래도, 멈추지 않았다.
     B(YA, {"he": [0.0, -22.0, 0]}, look=YD, text="그래도, 멈추지 않았다.",
-      do=[run("he", 0.0, 34.0, -0.4, pace=0.6, stride=1.2), fc("he", "determined")],
+      do=[run("he", 0.0, 34.0, -0.4, pace=0.6, stride=1.2, back=60), fc("he", "determined")],
       shots=[sh(0, "he", 0.34, "chest", 0, el=2, fov=56, follow=True, **W)],
       sfx=[["mg_runyard", 0.0, 0.65], ["mg_tickfast", 0.0, 0.4]]),
     # 28a 10초.
@@ -342,7 +342,7 @@ BEATS = [
       sfx=[["mg_creak", 0.0, 0.65], ["mg_heart", 0.0, 0.5]]),
     # 29 윤슬아! 피해!
     B(GD, {"he": [0.0, -22.0, 0]}, look=GDD,
-      do=[run("he", 0.0, 34.0, -0.4, pace=0.6, stride=1.2), fc("he", "scream")],
+      do=[run("he", 0.0, 34.0, -0.4, pace=0.6, stride=1.2, back=60), fc("he", "scream")],
       props=[P("mg_doors_open", 0.0, -14.0, 0.0, name="dr", delay=-3.0)],
       shots=[sh(0, "he", 0.42, "chest", 0, el=2, fov=54, follow=True, **W)],
       sfx=[["mg_doors", 0.0, 0.6], ["mg_run", 0.1, 0.55], ["mg_starfall", "w1+0.75", 0.5]]),

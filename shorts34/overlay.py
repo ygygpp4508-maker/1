@@ -22,6 +22,7 @@ SUB_SW = 10                        # 3편과 같은 둥근 검정 테두리 두�
 GREEN = (120, 255, 90)
 NOTE = {}                          # (이번 영상엔 수첩 카드 없음)
 PLUS = {}
+LOWER = ("이 마을 사람들은,", "모두,", "그 문을 열었다.")     # 앞사람 얼굴이 자막 자리에 오는 단체 장면: 그 줄만 자막을 아래로
 
 ctx = {}
 
@@ -280,7 +281,8 @@ def frame(n):
         if t0 <= t < t1:
             pop = ease((t - t0) / 0.12)
             size = 92 if pop >= 1 else int(92 * (0.9 + 0.1 * pop)) // 2 * 2
-            stroke_text(im, (W // 2, SUB_Y), txt, size, (255, 255, 255), SUB_SW)
+            low = txt in LOWER and any(q["t0"] <= t0 < q["t1"] and "그 문을 열었다." in q["text"] for q in ctx["subs"])
+            stroke_text(im, (W // 2, int(H * 0.80) if low else SUB_Y), txt, size, (255, 255, 255), SUB_SW)
             break
     return im.convert("RGB").tobytes()
 

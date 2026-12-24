@@ -962,6 +962,6 @@ SIZES = {
     "wl_snowfall": dict(size=(14.0, 4.0, 11.0)), "wl_spark": dict(size=(10.0, 2.0, 9.0)), "wl_lantern_st": dict(size=(2.1, 1.1, 5.4)), "wl_burnt": dict(size=(7.2, 4.7, 5.2)), "wl_steps": dict(size=(1.5, 10.2, 0.07)),
     "wl_bread": dict(size=(1.3, 1.3, 0.76), hand=True, grip=(0.0, -0.22, -1.15), hold_rot=_R90), "wl_bread_bit": dict(size=(1.3, 1.3, 0.76), hand=True, grip=(0.0, -0.22, -1.15), hold_rot=_R90),
     "wl_basket_h": dict(size=(1.8, 1.8, 2.0), hand=True, grip=(0.0, 0.0, -0.88), hold_rot=_R90), "wl_logs_h": dict(size=(2.1, 1.5, 1.4), hand=True, grip=(-1.5, -0.35, -1.6), hold_rot=_R90),
-    "wl_key": dict(size=(0.92, 0.35, 2.6), hand=True, grip=(0.0, -0.55, -0.76), hold_rot=_R90), "wl_hammer": dict(size=(0.35, 1.1, 1.95), hand=True, grip=(0.0, -0.6, -0.76), hold_rot=_R90),
+    "wl_key": dict(size=(0.92, 0.35, 2.6), hand=True, grip=(0.0, -0.35, -1.14), hold_rot=_R90), "wl_hammer": dict(size=(0.35, 1.1, 1.95), hand=True, grip=(0.0, -0.6, -0.76), hold_rot=_R90),
     "wl_lantern": dict(size=(1.05, 1.05, 1.9), hand=True, grip=(0.0, -0.42, -0.8), hold_rot=_R90), "wl_lock_h": dict(size=(1.35, 0.72, 1.85), hand=True, grip=(0.0, 0.0, -1.18), hold_rot=_R90),
 }

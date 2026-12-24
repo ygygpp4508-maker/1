@@ -69,7 +69,7 @@ BEATS = [
       sfx=[["wl_cape", 0.0, 0.5], ["wl_shine", "w2", 0.4]]),
     # 3b 못 여는 문이 없는, 도둑이다.
     B(SQ, {"jb": [0.0, 5.8, 0]}, look=SDAY, text="못 여는 문이 없는, 도둑이다.",
-      do=[hold("jb", "wl_key", 0), pose("jb", {"rarm.swing": 40, "rarm.raise": 24}, 0, keep=True), fc("jb", "smug"), fc("jb", "wink", "w4"), *ramp("jb", {"rarm.swing": 40, "rarm.raise": 24}, {"rarm.swing": 60, "rarm.raise": 36, "head.tilt": 6}, "w2", 0.0)],
+      do=[hold("jb", "wl_key", 0), pose("jb", {"rarm.swing": 70, "rarm.raise": -10}, 0, keep=True), fc("jb", "smug"), fc("jb", "wink", "w4"), *ramp("jb", {"rarm.swing": 70, "rarm.raise": -10}, {"rarm.swing": 88, "rarm.raise": -12, "head.tilt": 6}, "w2", 0.0)],
       shots=[solo(0, "jb", 0.45, -5, -1, fov=54)],
       sfx=[["wl_shine", "w4", 0.45], ["wl_village", 0.0, 0.25]]),
     # A 세상 어떤 자물쇠도, 내 앞에선, 삼 초를 못 버틴다.

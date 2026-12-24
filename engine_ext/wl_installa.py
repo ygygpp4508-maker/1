@@ -31,3 +31,10 @@ except Exception as _e:
     print("wl_kita:", _e)
 """)
 print("wl sets A installed ->", sys.argv[1])
+
+# 해 그림자 가장자리를 부드럽게 하는 선택값 (룩의 sun 에 jitter=True)
+p = os.path.join(R, "sets.py")
+t = open(p, encoding="utf8").read()
+o = 's["angle"], s.get("shadow", True))'
+if o in t and "use_shadow_jitter" not in t:
+    open(p, "w", encoding="utf8").write(t.replace(o, o + '.data.use_shadow_jitter = bool(s.get("jitter"))', 1))

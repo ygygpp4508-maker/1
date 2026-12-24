@@ -533,3 +533,8 @@ for _b in BEATS[42:50]:
 # 옛날 이야기 두 장면(빵집 아저씨, 대장장이)도 같은 방이라 글씨판이 걸려 있음
 for _b in BEATS[61:63]:
     _b["props"].append(P("wl_writing", 0.0, -6.7, 3.4, name="wall"))
+# 글씨판 양옆 기둥 사이 틈이 1픽셀로 비쳐 깜빡이지 않게 조금 줄여 틈을 넓힘
+for _b in BEATS:
+    for _p in _b["props"]:
+        if _p.get("prop") == "wl_writing":
+            _p["scale"], _p["pos"] = 0.92, [_p["pos"][0], _p["pos"][1], 3.6]

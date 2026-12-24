@@ -530,3 +530,6 @@ for _b in BEATS:
 for _b in BEATS[42:50]:
     if _b["set"] == RM and _b.get("look") in (WARM, WAJAR):
         _b["props"].append(P("wl_writing", 0.0, -6.7, 3.4, name="wall"))
+# 옛날 이야기 두 장면(빵집 아저씨, 대장장이)도 같은 방이라 글씨판이 걸려 있음
+for _b in BEATS[61:63]:
+    _b["props"].append(P("wl_writing", 0.0, -6.7, 3.4, name="wall"))

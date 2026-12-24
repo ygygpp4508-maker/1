@@ -7,4 +7,4 @@ one() {
   ffmpeg -v error -y -framerate 24 -i /tmp/main34/$i/frames/%04d.png -c:v libx264 -crf 10 -preset slow -pix_fmt yuv444p /tmp/main34/$s && cp /tmp/main34/$s "/mnt/project-files/34편_세상에서_제일_약한_자물쇠/render/" && echo "main $i $(ls /tmp/main34/$i/frames | wc -l) $(date +%H:%M)"
 }
 export -f one
-echo $1 | tr ' ' '\n' | xargs -P 2 -I{} bash -c 'one {}'
+echo $1 | tr ' ' '\n' | xargs -P ${P:-2} -I{} bash -c 'one {}'

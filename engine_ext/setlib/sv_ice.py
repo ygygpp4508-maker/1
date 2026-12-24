@@ -120,17 +120,17 @@ def window():
 def outside():
     """문과 창밖: 여름 풀밭, 나무, 초록 산, 하늘."""
     n = K.Nodes("sv_outgrass", 0.95, 0.05)
-    g = K.grid_mesh("sv_ground", K.steps((-160, 160, 8)), K.steps((-200, -11, 7)), lambda x, y: -0.15 + 5.0 * K.ss((-y - 40.0) / 80.0), n.done(n.blotch("#7cc254", "#94d264", 0.08)))
+    g = K.grid_mesh("sv_ground", K.steps((-160, 160, 8)), K.steps((-200, -11, 7)), lambda x, y: -0.15 + 5.0 * K.ss((-y - 40.0) / 80.0), n.done(n.blotch("#98d866", "#b0e67a", 0.08)))
     g.visible_shadow = False
     B = K.SB("sv_outtrees")
-    leaf = [P("leaf%d" % i, c, 0.95, 0.04) for i, c in enumerate(("#7ad070", "#90de80", "#6cc468"))]
+    leaf = [P("leaf%d" % i, c, 0.95, 0.04) for i, c in enumerate(("#92e082", "#a6ea92", "#84d678"))]
     for i, (x, y, s) in enumerate(((4.6, -34.0, 0.7), (-5.0, -40.0, 0.8), (9.5, -40.0, 1.1), (-11.0, -34.0, 1.0), (-16.0, -40.0, 1.2), (7.4, -58.0, 0.85), (-9.5, -62.0, 0.9))):
         z = -0.15 + 5.0 * K.ss((-y - 40.0) / 80.0)
         K.cyl(B, (x, y, z - 0.3), (0, 0, 1), 0.42 * s, 3.4 * s, P("bark", "#8c6448", 0.9), sides=14)
         for dx, dz, q in ((0, 4.8, 2.0), (-1.3, 3.8, 1.35), (1.3, 3.9, 1.4)):
             K.ball(B, (x + dx * s, y, z + dz * s), q * s, q * s, q * s * 0.9, leaf[(i + int(dx > 0)) % 3], 26, 14)
     B.build()
-    for i, (y, h, a, s, c) in enumerate(((-120, 8, 3, 1.3, "#7ccc6c"), (-190, 19, 9, 2.9, "#84cc98"), (-280, 33, 12, 4.4, "#9cd0cc"))):
+    for i, (y, h, a, s, c) in enumerate(((-120, 8, 3, 1.3, "#98de80"), (-190, 19, 9, 2.9, "#9cdcac"), (-280, 33, 12, 4.4, "#b0dedc"))):
         K.ridge("sv_ridge%d" % i, y, h, a, s, P("oridge%d" % i, c, 0.95, 0.03), depth=90.0)
 
 
@@ -187,7 +187,7 @@ def build(rng, lk):
     K.lamp((0.0, -5.0, 9.0), "#8cc4ff", 520.0, 2.0)
     K.lamp((0.0, 10.0, 10.0), "#a4ccff", 420.0, 2.0)
     if opened:
-        K.lamp((0.0, -7.4, 4.6), "#ffeec4", 520.0, 1.6)
+        K.lamp((0.0, -7.4, 4.6), "#ffe2ac", 230.0, 1.6)
     K.front_fill("#fff0e2", 0.62 if not opened else 0.7)
     b = S.sun(0.5, 30.0, 180.0, "#a4c8ff", 20.0, False)
     b.name, b.data.specular_factor = "sv_back", 0.0

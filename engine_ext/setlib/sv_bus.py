@@ -120,7 +120,7 @@ def seats():
 
 def aircon():
     """머리 위 큰 네모 송풍구: 앞(+y)으로 굵은 바람 날개 세 장."""
-    box, inn, fin = M("sv_b_ac", "#d3dcde", 0.6, spec=0.15), M("sv_b_acin", "#466a84", 0.85, spec=0.05), M("sv_b_acf", "#8fc4dc", 0.55, spec=0.2)
+    box, inn, fin = M("sv_b_ac", "#c3d0d6", 0.6, spec=0.15), M("sv_b_acin", "#466a84", 0.85, spec=0.05), M("sv_b_acf", "#8fc4dc", 0.55, spec=0.2)
     K.rbox("sv_ac", (0.0, -0.6, 8.2), (5.0, 2.5, 1.44), box, bevel=0.16, seg=4)
     K.rbox("sv_acr", (0.0, 0.62, 8.08), (4.66, 0.3, 1.12), M("sv_b_acr", "#bccace", 0.6, spec=0.15), bevel=0.08)
     K.rbox("sv_aci", (0.0, 0.72, 8.08), (4.3, 0.26, 0.86), inn, bevel=0.05)
@@ -159,6 +159,10 @@ def outside():
     B = K.Batch("sv_o_road")
     B.box((0.0, 0.0, -1.3), (14.6, 800.0, 0.32), M("sv_o_asph", "#8b8886", 0.9, spec=0.06))
     B.build(shadows=False)
+    G = K.SB("sv_o_end")                                                   # 줄 끝을 덮는 언덕: 되풀이될 때 나무가 갑자기 나타나지 않게
+    for s in (-1, 1):
+        K.ball(G, (0.0, s * 6.5 * P, -1.6), 112.0, 1.35 * P, 20.0, M("sv_o_end", "#83bb72", 0.95, spec=0.04), 72, 36)
+    G.build(shadows=False)
     W.hills("sv_o_mt", [(-190, -40, 90, 40), (-200, 90, 110, 46), (190, -60, 100, 42), (205, 80, 100, 38), (-80, -230, 90, 30), (74, -240, 100, 36), (0, -300, 130, 27),
                         (-90, 260, 110, 36), (100, 250, 110, 40), (0, 310, 150, 32)], True, ("#86bb92", "#94c4a8", "#a4ccbe"))
 
@@ -176,7 +180,7 @@ def build(rng, lk):
                 a = max(y0, 2.4)
                 B.box((s * 2.5, (a + min(y1, YF - 1.0 if y1 < YE else YE)) / 2, CEIL - 0.04), (0.7, min(y1, YF - 1.0 if y1 < YE else YE) - a, 0.3), K.ceil_mat("sv_b_light", "#fff1d8", 0.32))
             B.build()
-    for y, e, z in ((3.0, 420.0, 5.6), (12.5, 340.0, 5.6), (30.0, 420.0, 5.6)):
-        K.area((0.0, y, 8.2), "#fff4e2", e, size=z).data.use_shadow = y < 10
+    for y, e, z in ((6.0, 420.0, 5.6), (12.5, 340.0, 5.6), (30.0, 420.0, 5.6)):
+        K.area((0.0, y, 8.7), "#fff4e2", e, size=z).data.use_shadow = y < 10
     K.front_fill("#f6f4f6", 0.95)
     S.sun(0.5, 14.0, 180.0, "#f8f2ea", 20.0, False).data.specular_factor = 0.0

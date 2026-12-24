@@ -86,7 +86,7 @@ def sailor(off, col=NAVY, band=NAVY_D):
     top, tails = _sailor_top(off)
     zf = -(0.6 + off + 0.07)
     t, r = math.radians(7), 0.6 + off + 0.18                       # 부푼 테를 도는 크림색 끈, 윗면의 기운 자리
-    cord = tube([(r * math.sin(a), 0.58 + 0.17 * math.cos(t) + r * math.cos(a) * math.sin(t), 0.02 + 0.17 * math.sin(t) - r * math.cos(a) * math.cos(t)) for a in np.linspace(0, 2 * math.pi, 90, endpoint=False)], 0.055, True, 14)
+    cord = DR.ring_tube(lambda a: np.array([r * math.sin(a), 0.58 + 0.17 * math.cos(t) + r * math.cos(a) * math.sin(t), 0.02 + 0.17 * math.sin(t) - r * math.cos(a) * math.cos(t)]), lambda a, b: (0.055, 0.055), 96, 14)
     patch = DR.ball((0.24, 0.915, 0.14), (0.17, 0.05, 0.15), 28, 14)
     return [(PK._crown(CV.rim_line(*SAIL_RIM), off, 0.0), col), (_band(SAIL_RIM, off + 0.05, 0.2), band), (top, col), (tails, band),
             (DR.ball((0, 0.565, zf), (0.085, 0.085, 0.06), 24, 14), GOLD), (cord, CREAM_D), (patch, NAVY_L)]
@@ -96,16 +96,14 @@ def hung_hat(col=NAVY, band=NAVY_D):
     """목 뒤에 걸어 등 위쪽에 눕힌 같은 모자. 머리 좌표의 모자를 눕혀 몸통 좌표로 옮김 (모자 윗면이 뒤를 봄)."""
     a, k = math.radians(-8), 0.9
     out = []
-    for i, (m, c) in enumerate(sailor(0.1, col, band)):
-        if i == 0:                                              # 속모자는 등에 가려 보이지 않음
-            continue
+    for m, c in sailor(0.1, col, band):
         V = np.array(m["verts"]) * k
         V = np.stack([V[:, 0], -V[:, 2], V[:, 1]], 1)              # 위 -> 뒤, 앞 -> 위
         y, z = V[:, 1].copy(), V[:, 2] - 0.45
         V[:, 1], V[:, 2] = y * math.cos(a) - z * math.sin(a), y * math.sin(a) + z * math.cos(a)
         out.append(("Torso", (lambda V=V + np.array([0.0, 0.1, 0.72]), f=m["faces"]: DR._finish(V, f)), c, "grass"))
-    cord = lambda: tube(smooth([(0.55, 0.62, 0.66), (0.66, 0.96, 0.58), (0.69, 1.09, 0.2), (0.64, 1.08, -0.2), (0.52, 0.94, -0.6), (0.3, 0.66, -0.7), (0.0, 0.5, -0.7),
-                                (-0.3, 0.66, -0.7), (-0.52, 0.94, -0.6), (-0.64, 1.08, -0.2), (-0.69, 1.09, 0.2), (-0.66, 0.96, 0.58), (-0.55, 0.62, 0.66)], 90), 0.05, False, 14)
+    P = [(0.5, 0.5, 0.74), (0.6, 0.86, 0.68), (0.68, 1.08, 0.36), (0.69, 1.1, 0.0), (0.64, 1.07, -0.36), (0.5, 0.92, -0.64), (0.28, 0.68, -0.7), (0.0, 0.48, -0.71)]
+    cord = lambda: DR.join(*[loft(smooth([(s * x, y, z) for x, y, z in P], 48), [0.05] * 48, 14) for s in (-1, 1)])
     return out + [("Torso", cord, ROPE, "grass"), ("Torso", lambda: DR.ball((0, 0.48, -0.71), (0.1, 0.12, 0.09), 24, 14), "#8A5732", "grass")]
 
 
@@ -170,7 +168,7 @@ def baggy(col, dark):
 
 def satchel(col, dark):
     """옆으로 멘 작고 둥근 가방 + 끈."""
-    strap = lambda: tube(smooth([(-0.72, 1.06, 0.1), (-0.7, 1.05, -0.3), (-0.56, 0.86, -0.61), (0.0, 0.2, -0.63), (0.5, -0.4, -0.64)], 30), 0.055, False, 14)
+    strap = lambda: loft(smooth([(0.8, -0.62, 0.46), (0.5, -0.36, 0.63), (0.0, 0.24, 0.63), (-0.52, 0.86, 0.62), (-0.7, 1.09, 0.3), (-0.72, 1.11, 0.0), (-0.7, 1.09, -0.3), (-0.55, 0.88, -0.64), (0.0, 0.2, -0.64), (0.5, -0.4, -0.65)], 80), [0.055] * 80, 14)
     return [("Torso", strap, dark, "grass"), ("Torso", lambda: DR.ball((0.5, -0.56, -0.68), (0.36, 0.31, 0.17), 32, 20), col, "grass"),
             ("Torso", lambda: DR.ball((0.5, -0.5, -0.86), (0.075, 0.075, 0.05), 20, 12), "#F6D36B", "grass")]
 
@@ -202,12 +200,12 @@ def on_kid():
 
 # ------------------------------------------------------------------ 나머지 인물
 def girl():
-    W2, BERRY, BERRY_D = "#E6E9F0", "#C8325E", "#97224A"
-    ex = dress(WHITE, W2) + DR.cuffs(ARMS, 0.34, 0.2, W2, 1.16) + [("Torso", [(0, -0.72, 0, 2.12, 0.2, 1.12)], W2)] + sandals("#B8475F", "#D9738A")
+    W1, W2, BERRY, BERRY_D = "#F1EFEA", "#D9DEE8", "#C8325E", "#97224A"
+    ex = dress(W1, W2) + DR.cuffs(ARMS, 0.34, 0.2, W2, 1.16) + [("Torso", [(0, -0.72, 0, 2.12, 0.2, 1.12)], W2)] + sandals("#B8475F", "#D9738A")
     ms = [("Torso", neck_ring, W2, "plain")] + satchel(BERRY, BERRY_D)
     ms += [("Head", (lambda s=s: DR.ball(np.array(sv_hair.braid_axis(s)[2][-1]) + [0, -0.03, 0], (0.12, 0.065, 0.12), 28, 14)), "#8ED3C0", "grass") for s in (-1, 1)]
-    return Q("#FADCC6", ("sv_braids", "#E2607A"), 3302, 0.62, ex, ms, ((0.1, WHITE), (-0.88, "skin"), (-2, "#8E3247")), 0.4,
-             kind="hoodie", main=WHITE, trim=WHITE, inner=WHITE, arm=WHITE, sleeve=0.34)
+    return Q("#FADCC6", ("sv_braids", "#E2607A"), 3302, 0.62, ex, ms, ((0.1, W1), (-0.88, "skin"), (-2, "#8E3247")), 0.4,
+             kind="hoodie", main=W1, trim=W1, inner=W1, arm=W1, sleeve=0.34)
 
 
 def long_stache():

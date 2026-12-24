@@ -233,11 +233,11 @@ def _uv_band(m, band, axis_y):
 
 def arm_mesh(s):
     """도톰한 나뭇가지 팔. s: 바깥쪽 방향(-1 왼팔). 손 자리(0, -0.9)에서 가지 셋으로 갈라짐."""
-    pts = smooth([(-s * 0.92, 0.42, 0), (-s * 0.45, 0.46, 0), (0.0, 0.3, 0), (s * 0.15, -0.12, 0.0), (s * 0.13, -0.5, 0.0), (s * 0.03, -0.82, 0)], 40)
+    pts = smooth([(-s * 0.92, 0.42, 0), (-s * 0.45, 0.46, 0), (0.0, 0.3, 0), (s * 0.17, -0.12, 0.0), (s * 0.19, -0.5, 0.0), (s * 0.10, -0.82, 0)], 40)
     n = len(pts)
     rad = [(0.155 - 0.03 * i / n + 0.014 * math.sin(i * 0.55)) * (0.5 + 0.5 * float(ss(i / n, 0, 0.16))) for i in range(n)]
     ms = [loft(pts, rad, 24)]
-    for a, b, r in (((s * 0.26, -1.08, 0.06), (s * 0.33, -1.2, 0.08), 0.085), ((s * 0.02, -1.1, -0.27), (s * 0.02, -1.2, -0.35), 0.088), ((s * 0.0, -1.08, 0.24), (s * 0.0, -1.18, 0.31), 0.08)):
+    for a, b, r in (((s * 0.26, -1.08, 0.06), (s * 0.33, -1.2, 0.08), 0.085), ((s * 0.09, -1.1, -0.27), (s * 0.09, -1.2, -0.35), 0.088), ((s * 0.09, -1.08, 0.24), (s * 0.09, -1.18, 0.31), 0.08)):
         ms.append(loft(smooth([(s * 0.06, -0.72, 0), (a[0] * 0.4, -0.88, a[2] * 0.4), a, b], 16), [r + 0.02 - 0.03 * i / 16 for i in range(len(smooth([(s * 0.06, -0.72, 0), (a[0] * 0.4, -0.88, a[2] * 0.4), a, b], 16)))], 18))
         ms.append(DR.ball(b, r - 0.012, 18, 12))
     m = DR.join(*ms)
@@ -514,6 +514,33 @@ def build(eng, name):
     print("built", name, "acc", len(acc), flush=True)
 
 
+def arm_check(name, angles=range(-60, 171, 5)):
+    """팔을 뒤로 60도 ~ 앞·위로 170도 흔들 때, 어깨 아래 나뭇가지가 몸이나 셔츠 속으로 들어간 가장 큰 깊이."""
+    s = SV_MUNG[name]()
+    b, worst = s["body"], (0.0, None)
+    shirted = any(t == "shirt.png" for _p, _m, _c, t in s["acc"](b))
+    for part, sg in (("Left Arm", -1), ("Right Arm", 1)):
+        V = np.array(arm_mesh(sg)["verts"])
+        V = V[V[:, 1] < -0.1] + np.array([sg * 0.5, -0.5, 0.0])                 # 어깨 관절에서 본 자리
+        for a in angles:
+            P = rot(V, "x", a) + np.array([sg * 1.0, 0.5, 0.0])
+            u = np.clip(np.abs((P[:, 1] - b.cy) / b.r[1]), 0, 1)
+            w = (1 - u ** b.e) ** (1 / b.e)
+            r = np.hypot(P[:, 0], P[:, 2])
+            az = np.arctan2(P[:, 0], -P[:, 2])
+            lim = w * np.hypot(np.sin(az) * b.r[0], np.cos(az) * b.r[2])
+            lim = lim + (0.12 if shirted else 0.0) * ((P[:, 1] < TOP) & (P[:, 1] > -1.12) & (np.abs(az) > OPEN))
+            d = np.where(u < 1, lim - r, -1.0).max()
+            if d > worst[0]:
+                worst = (float(d), (part, a))
+    return worst
+
+
 if __name__ == "__main__":
+    if sys.argv[1] == "--check":
+        res = {n: arm_check(n) for n in sys.argv[2:] or list(SV_MUNG)}
+        for n, (d, at) in res.items():
+            print(n, "ok" if d < 0.02 else "arm digs %.3f at %s" % (d, at))
+        sys.exit(1 if any(d >= 0.02 for d, _ in res.values()) else 0)
     for n in sys.argv[2:] or list(SV_MUNG):
         build(sys.argv[1], n)

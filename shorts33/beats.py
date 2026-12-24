@@ -10,6 +10,10 @@ def duo(at, who, size=0.36, az=0, el=4, fov=52, amount=0.06, **kw):
     return sh(at, who, size, "chest", az, el=el, fov=fov, move="push", amount=amount, **{**W, **kw})
 
 
+def lie(who, yaw=90, z=0.0, at=-1.0):
+    return dict(who=who, do="lie", at=at, yaw=yaw, z=z)
+
+
 def seat(who, on, at=-1.0):
     return dict(who=who, do="sit", on=on, at=at, sway=0.2, slow=3.0)
 
@@ -48,7 +52,7 @@ BEATS = [
     # 2b 지난겨울에, 내가 만들었다.
     B(YD, {"ok": [0.0, 1.6, 0]}, look=YEV, text="지난겨울에, 내가 만들었다.",
       do=[hold("ok", "sv_snowpat", 0), *shake("ok", {"arms.swing": (78, 78), "arms.raise": (-14, -14), "head.nod": 8}, {"arms.swing": (62, 62), "arms.raise": (-14, -14), "head.nod": 14, "torso.pitch": 6}, -0.3, 7, 0.4), fc("ok", "smile")],
-      props=[P("sv_snowball", 0.0, 4.6, 0.0, name="sb"), P("sv_snowfall", 0.0, 3.0, 0.0, name="sn"), mk("cv", 0.0, 3.6, 0.0, 6.6, 6.6)],
+      props=[P("sv_snowball", 0.0, 4.6, 0.0, name="sb"), P("sv_snowfall", 0.0, -2.5, 0.0, name="sn"), mk("cv", 0.0, 3.6, 0.0, 6.6, 6.6)],
       shots=[vshot(0, size=0.56, el=6, fov=54)],
       sfx=[["sv_snowfall", 0.0, 0.4], ["sv_snowpat", 0.4, 0.5], ["sv_snowpat", 1.2, 0.45]]),
     # 3 그런데 한여름 아침, 뭉치가 말했다.
@@ -127,7 +131,7 @@ BEATS = [
     # 11 버스에서 뭉치는, 에어컨 앞에, 꼭 붙어 있었다.
     B(BS, {"mv": [0.0, 1.6, 0], "bs0": [2.6, -3.4, 0], "bs1": [-2.6, -3.4, 0]}, look=BDAY,
       do=[fc("mv", "smile"), fc("mv", "relief", "w2"), *ramp("mv", {}, SIDE_UP, "w2", -0.1), look("mv", 0, -10, "w2"), fc("bs0", "suspicious"), fc("bs1", "shock"), look("bs0", -20, 0, 0.0), look("bs1", 20, 0, 0.0)],
-      props=[P("sv_aircon", 0.0, 0.6, 5.0, name="ac"), mk("cv", 0.0, 1.0, 0.0, 7.6, 8.2)],
+      props=[P("sv_aircon", 0.0, -0.4, 7.3, name="ac", scale=0.6), mk("cv", 0.0, 1.0, 0.0, 7.6, 8.2)],
       shots=[vshot(0, size=0.58, el=1, fov=58)],
       sfx=[["sv_bus", 0.0, 0.35], ["sv_aircon", 0.0, 0.5]]),
     # 12 뭉치: 온이야, 여름은, 정말 반짝반짝하다!
@@ -139,7 +143,7 @@ BEATS = [
     # 뭉치는 창밖에 보이는 모든 것에, 인사를 했다.
     B(BS, {"mv": [-1.5, 3.2, 300], "on": [2.1, 4.4, 20]}, look=BDAY,
       do=[fc("mv", "cheer"), *shake("mv", {"larm.swing": 14, "larm.raise": 104}, {"larm.swing": 14, "larm.raise": 80}, -0.4, 12, 0.3), fc("on", "flustered"), fc("on", "laugh", "w3"), look("on", -24, 0, 0.0)],
-      props=[mk("cv", 0.0, 3.0, 0.0, 8.2, 8.6)],
+      props=[mk("cv", 0.0, 3.0, 0.0, 9.6, 9.8)],
       shots=[vshot(0, size=0.60, el=4, fov=56)],
       sfx=[["sv_bus", 0.0, 0.35], ["sv_comic", "w2", 0.35]]),
     # 13a 쉬는 곳에서는, 토끼가,
@@ -154,9 +158,9 @@ BEATS = [
       shots=[solo(0, "mc", 0.42, 3, 1, fov=54)],
       sfx=[["sv_crunch", 0.2, 0.5], ["sv_comic", "w3", 0.4]]),
     # 14a 할 수 없이, 아이스크림콘을 꽂아 줬다.
-    B(RD, {"on": [2.0, 5.0, 40], "mc": [-1.9, 4.8, 335]}, look=RREST, text="할 수 없이, 아이스크림콘을 꽂아 줬다.",
+    B(RD, {"on": [2.1, 5.0, 40], "mc": [-2.1, 4.8, 312]}, look=RREST, text="할 수 없이, 아이스크림콘을 꽂아 줬다.",
       do=[fc("on", "determined"), pose("on", {"rarm.swing": 30, "rarm.raise": 20}, 0, keep=True), *ramp("on", {"rarm.swing": 30, "rarm.raise": 20}, {"rarm.swing": 88, "rarm.raise": 4}, "w1", 0.0), *ramp("on", {"rarm.swing": 88, "rarm.raise": 4}, {"rarm.swing": 30, "rarm.raise": 20}, "w3", 0.2), look("on", -10, 0, 0.0), fc("mc", "worried"), fc("mc", "awe", "w3"), look("mc", 14, 0, 0.0)],
-      shots=[duo(0, ["on", "mc"], 0.36, 0, 4)],
+      shots=[duo(0, ["on", "mc"], 0.33, 0, 4)],
       sfx=[["sv_birds", 0.0, 0.3], ["sv_stick", "w3", 0.6]]),
     # 14b 꽤, 잘 어울렸다.
     B(RD, {"mc": [0.0, 6.0, 0]}, look=RREST, text="꽤, 잘 어울렸다.",
@@ -165,20 +169,20 @@ BEATS = [
       shots=[solo(0, "mc", 0.48, 5, -2, fov=54)],
       sfx=[["sv_pop", "w0", 0.4]]),
     # 15 그런데 다섯 시간째, 버스가 고장 나고 말았다.
-    B(RD, {"bd": [2.7, 3.6, 10], "on": [-2.4, 5.0, 350]}, look=RNOON,
+    B(RD, {"bd": [2.4, 3.6, 10], "on": [-2.1, 4.6, 350]}, look=RNOON,
       do=[fc("bd", "flustered"), pose("bd", SHRUG_S, 0, keep=True), fc("on", "shock"), look("on", 24, 0, 0.0)],
       props=[P("sv_bus_out", 0.0, -6.0, 0.0, name="bs"), P("sv_bus_smoke", 5.0, -3.0, 2.6, name="sm")],
       shots=[duo(0, ["bd", "on"], 0.32, 0, 6, fov=56)],
       sfx=[["sv_breakdown", 0.0, 0.65], ["sv_cicada", 0.0, 0.35]]),
     # 16a 그늘 하나 없는 길.
-    B(RD, {"on": [2.0, 4.0, 5], "mc": [-2.1, 4.0, 355]}, look=RNOON, text="그늘 하나 없는 길.",
-      do=[fc("on", "worried"), fc("mc", "dizzy"), pose("on", WEARY, 0, keep=True), pose("mc", WEARY, 0, keep=True)],
-      props=[mk("cv", 0.0, 3.0, 0.0, 10.0, 11.0)],
-      shots=[vshot(0, size=0.60, el=8, fov=58)],
+    B(RD, {"on": [2.1, 4.0, 5], "mc": [-2.1, 4.0, 355]}, look=RNOON, text="그늘 하나 없는 길.",
+      do=[fc("on", "worried"), fc("mc", "dizzy"), pose("on", {**WEARY, "head.nod": -2}, 0, keep=True), pose("mc", {**WEARY, "head.nod": -4}, 0, keep=True)],
+      props=[mk("cv", 0.0, 3.0, 0.0, 9.0, 9.6)],
+      shots=[vshot(0, size=0.60, el=5, fov=56)],
       sfx=[["sv_cicada", 0.0, 0.6]]),
     # 16b 뭉치가, 뚝뚝 녹기 시작했다.
     B(RD, {"mc": [0.0, 5.4, 0]}, look=RNOON, text="뭉치가, 뚝뚝 녹기 시작했다.",
-      do=[fc("mc", "dizzy"), pose("mc", WEARY, -0.4, keep=True), fc("mc", "pain", "w2")],
+      do=[fc("mc", "dizzy"), pose("mc", {**WEARY, "head.nod": 2}, -0.4, keep=True), fc("mc", "pain", "w2")],
       props=[P("sv_drips", 0.0, 5.6, 0.2, name="dp"), P("sv_puddle", 0.0, 5.4, 0.0, name="pd")],
       shots=[solo(0, "mc", 0.42, 4, 5, fov=54)],
       sfx=[["sv_drips", 0.0, 0.6], ["sv_melt", "w1", 0.4]]),
@@ -189,8 +193,9 @@ BEATS = [
       sfx=[["sv_cicada", 0.0, 0.3], ["sv_heart", 0.0, 0.3]]),
     # 17 그때, 더위에 쓰러진, 꼬마 아이가 보였다.
     B(RD, {"gi": [0.0, 5.2, 0]}, look=RNOON,
-      do=[sitf("gi"), fc("gi", "dizzy"), fc("gi", "sleep", "w2"), pose("gi", {"torso.pitch": 10, "head.nod": 16, "head.tilt": 14, "arms.swing": (30, 30)}, -0.4, keep=True)],
-      shots=[solo(0, "gi", 0.42, -4, 12, fov=54)],
+      do=[lie("gi", 90), fc("gi", "dizzy"), fc("gi", "sleep", "w2")],
+      props=[mk("cv", 0.0, 4.6, -1.4, 5.8, 5.0)],
+      shots=[vshot(0, size=0.54, el=24, fov=54)],
       sfx=[["sv_faint", 0.1, 0.55], ["sv_cicada", 0.0, 0.35], ["sv_sting", "w1", 0.35]]),
     # 18 온이: 뭉치야, 안 돼! 그러다 너까지 녹아!
     B(RD, {"on": [0.0, 5.6, 0]}, look=RNOON,
@@ -216,19 +221,19 @@ BEATS = [
       shots=[solo(0, "mc", 0.47, -5, 2)],
       sfx=[["sv_snowpat", "w3", 0.6]]),
     # 20b 아이 이마에, 얹어 주었다.
-    B(RD, {"gi": [1.5, 5.8, 10], "mc": [-1.7, 4.6, 325]}, look=RNOON, text="아이 이마에, 얹어 주었다.",
-      do=[sitf("gi"), fc("gi", "sleep"), pose("gi", {"torso.pitch": -4, "head.nod": -6}, -0.4, keep=True), hold("mc", "sv_snowpat", 0), pose("mc", {"rarm.swing": 34, "rarm.raise": 6, "torso.pitch": 6}, 0, keep=True), *ramp("mc", {"rarm.swing": 34, "rarm.raise": 6, "torso.pitch": 6}, {"rarm.swing": 62, "rarm.raise": 2, "torso.pitch": 12, "head.nod": 12}, "w1", 0.0), fc("mc", "calm_sad"), fc("mc", "smile", "w2"), fc("gi", "relief", "w2+0.3")],
-      props=[mk("cv", 0.0, 5.0, 0.0, 7.0, 6.6)],
-      shots=[vshot(0, size=0.54, el=9, fov=54)],
+    B(RD, {"gi": [1.2, 6.2, 0], "mc": [-0.6, 3.0, 350]}, look=RNOON, text="아이 이마에, 얹어 주었다.",
+      do=[lie("gi", 90), fc("gi", "sleep"), hold("mc", "sv_snowpat", 0), pose("mc", {"rarm.swing": 34, "rarm.raise": 6, "torso.pitch": 6}, 0, keep=True), *ramp("mc", {"rarm.swing": 34, "rarm.raise": 6, "torso.pitch": 6}, {"rarm.swing": 62, "rarm.raise": 2, "torso.pitch": 12, "head.nod": 12}, "w1", 0.0), fc("mc", "calm_sad"), fc("mc", "smile", "w2"), fc("gi", "relief", "w2+0.3")],
+      props=[mk("cv", 0.0, 4.4, 0.0, 7.4, 6.8)],
+      shots=[vshot(0, size=0.56, el=18, fov=54)],
       sfx=[["sv_heal", "w2", 0.55]]),
     # 21a 아이는 눈을 떴다.
-    B(RD, {"gi": [0.0, 5.6, 0]}, look=RNOON, text="아이는 눈을 떴다.",
+    B(RD, {"gi": [0.0, 5.6, 30]}, look=RNOON, text="아이는 눈을 떴다.",
       do=[sitf("gi"), fc("gi", "relief"), fc("gi", "awe", "w1"), pose("gi", {"head.nod": -8}, -0.4, keep=True)],
       shots=[solo(0, "gi", 0.44, 4, 7)],
       sfx=[["sv_warm", "w1", 0.45]]),
     # 21b 하지만 뭉치에게 남은 시간은,
     B(RD, {"ms": [0.0, 5.4, 0]}, look=RNOON, text="하지만 뭉치에게 남은 시간은,",
-      do=[fc("ms", "dizzy"), pose("ms", WEARY, -0.4, keep=True), fc("ms", "smile", "w2")],
+      do=[fc("ms", "dizzy"), pose("ms", {**WEARY, "head.nod": 2}, -0.4, keep=True), fc("ms", "smile", "w2")],
       props=[P("sv_puddle", 0.0, 5.4, 0.0, name="pd", delay=-2.0), P("sv_drips", 0.0, 5.6, 0.0, name="dp", scale=0.65)],
       shots=[solo(0, "ms", 0.38, -4, 8, fov=54)],
       sfx=[["sv_drips", 0.0, 0.5], ["sv_heart", 0.0, 0.35]]),
@@ -238,9 +243,9 @@ BEATS = [
       shots=[vshot(0, size=0.50, el=2)],
       sfx=[["sv_tickdrop", 0.05, 0.6]]),
     # 온이: 뭉치야, 이제, 집에 가자. 응?
-    B(RD, {"on": [1.8, 4.6, 335], "ms": [-1.6, 5.2, 30]}, look=RNOON,
+    B(RD, {"on": [2.1, 4.6, 25], "ms": [-2.1, 5.2, 330]}, look=RNOON,
       do=[fc("on", "teary"), look("on", -8, 14, 0.0), pose("on", {"arms.swing": (40, 40), "arms.raise": (-8, -8)}, 0, keep=True), fc("ms", "calm_sad"), look("ms", 8, -10, 0.0)],
-      shots=[duo(0, ["on", "ms"], 0.37, 0, 5)],
+      shots=[duo(0, ["on", "ms"], 0.33, 0, 5)],
       sfx=[["sv_heart", 0.0, 0.35], ["sv_drip", "w1", 0.4]]),
     # 뭉치: 싫어. 나 아직, 휴가 중이야.
     B(RD, {"ms": [0.0, 5.6, 0]}, look=RNOON,
@@ -249,19 +254,19 @@ BEATS = [
       shots=[solo(0, "ms", 0.46, 4, 3)],
       sfx=[["sv_drip", 0.2, 0.4], ["sv_warm", "w1", 0.35]]),
     # 22a 기사: 우리 딸을 살렸구나!
-    B(RD, {"dr": [1.9, 4.8, 5], "gi": [-1.9, 5.6, 340]}, look=RNOON, text="우리 딸을 살렸구나.",
+    B(RD, {"dr": [2.3, 4.4, 5], "gi": [-2.3, 5.4, 340]}, look=RNOON, text="우리 딸을 살렸구나.",
       do=[fc("dr", "tearsmile"), pose("dr", {"larm.swing": 20, "larm.raise": 20}, 0, keep=True), fc("gi", "cheer"), look("dr", -16, 6, 0.0)],
-      shots=[duo(0, ["dr", "gi"], 0.36, 0, 4)],
+      shots=[duo(0, ["dr", "gi"], 0.32, 0, 4)],
       sfx=[["sv_truckhorn", 0.0, 0.45], ["sv_warm", "w1", 0.3]]),
     # 22b 어서 타라, 아이스크림 트럭이다!
-    B(RD, {"dr": [-2.4, 5.6, 350]}, look=RNOON, text="어서 타라, 아이스크림 트럭이다.",
+    B(RD, {"dr": [-1.5, 5.0, 350]}, look=RNOON, text="어서 타라, 아이스크림 트럭이다.",
       do=[fc("dr", "excited"), pose("dr", {"larm.swing": 20, "larm.raise": 84}, 0, keep=True)],
-      props=[P("sv_truck_out", 1.4, -2.6, 0.0, name="tr"), mk("cv", 0.0, 2.0, 0.0, 10.0, 10.6)],
+      props=[P("sv_truck_out", 1.6, -6.0, 0.0, name="tr"), mk("cv", 0.0, 2.0, 0.0, 9.6, 10.0)],
       shots=[vshot(0, size=0.58, el=5, fov=58)],
       sfx=[["sv_truckbell", 0.0, 0.5]]),
     # 23a 꽁꽁 언 트럭 안에서,
-    B(TK, {"on": [1.9, 3.6, 10], "ms": [-1.7, 3.8, 350]}, look=TIN, text="꽁꽁 언 트럭 안에서,",
-      do=[sitf("on"), fc("on", "relief"), fc("ms", "relief"), pose("on", {"arms.swing": (50, 50), "arms.raise": (-26, -26)}, -0.4, keep=True)],
+    B(TK, {"on": [2.1, 3.4, 15], "ms": [-2.1, 4.2, 345]}, look=TIN, text="꽁꽁 언 트럭 안에서,",
+      do=[fc("on", "relief"), fc("ms", "relief"), look("on", -14, 4, 0.0), pose("on", PRAY, 0, keep=True)],
       props=[mk("cv", 0.0, 3.0, 0.0, 7.6, 7.6)],
       shots=[vshot(0, size=0.58, el=6, fov=56)],
       sfx=[["sv_truckrun", 0.0, 0.45]]),
@@ -282,15 +287,15 @@ BEATS = [
       shots=[solo(0, "ms", 0.46, 4, 1, amount=0.12)],
       sfx=[["sv_gull", 0.2, 0.45], ["sv_waves", 0.0, 0.4]]),
     # 25b 온이야, 바다야!
-    B(BC, {"on": [1.7, 4.0, 180], "ms": [-1.6, 4.0, 180]}, look=BSUN, text="온이야, 바다야.",
+    B(BC, {"on": [2.1, 4.0, 180], "ms": [-1.9, 4.0, 180]}, look=BSUN, text="온이야, 바다야.",
       do=[*ramp("ms", {}, SIDE_UP, "w1", -0.15), look("on", 0, 0, 0.0)],
       props=[P("sv_gulls", 0.0, -14.0, 9.5, name="gl"), mk("cv", 0.0, 0.0, 0.0, 11.0, 12.0)],
       shots=[vshot(0, size=0.60, el=5, fov=58)],
       sfx=[["sv_waves", 0.0, 0.55], ["sv_gull", "w1", 0.4], ["sv_warm", "w1", 0.45]]),
     # 26a 그런데 뭉치는, 바다는 안 보고,
-    B(BC, {"on": [1.9, 5.0, 340], "ms": [-1.7, 5.2, 40]}, look=BSUN, text="그런데 뭉치는, 바다는 안 보고,",
+    B(BC, {"on": [2.1, 5.0, 20], "ms": [-2.1, 5.2, 320]}, look=BSUN, text="그런데 뭉치는, 바다는 안 보고,",
       do=[fc("on", "awe"), look("on", -14, 0, 0.0), fc("ms", "smile"), look("ms", 20, -12, 0.0)],
-      shots=[duo(0, ["on", "ms"], 0.36, 0, 3)],
+      shots=[duo(0, ["on", "ms"], 0.33, 0, 3)],
       sfx=[["sv_waves", 0.0, 0.4]]),
     # 26b 내 얼굴만 보고 있었다.
     B(BC, {"ms": [0.0, 5.6, 18]}, look=BSUN, text="내 얼굴만 보고 있었다.",
@@ -308,9 +313,9 @@ BEATS = [
       shots=[solo(0, "ms", 0.52, -4, 1, amount=0.1)],
       sfx=[["sv_waves", 0.0, 0.3], ["sv_heart", "w3", 0.4]]),
     # 29a 그 순간, 뭉치의 가슴에서,
-    B(BC, {"ms": [-1.6, 5.0, 25], "on": [1.8, 5.0, 335]}, look=BSUN, text="그 순간, 뭉치의 가슴에서,",
+    B(BC, {"ms": [-2.1, 5.0, 335], "on": [2.1, 5.0, 25]}, look=BSUN, text="그 순간, 뭉치의 가슴에서,",
       do=[fc("on", "shock"), look("on", -6, 12, 0.0), fc("ms", "relief"), pose("ms", HEARTH, 0, keep=True)],
-      shots=[duo(0, ["on", "ms"], 0.38, 0, 3)],
+      shots=[duo(0, ["on", "ms"], 0.33, 0, 3)],
       sfx=[["sv_waves", 0.0, 0.3], ["sv_melt", "w2", 0.4]]),
     # 29b 조개껍데기 하나가 나왔다.
     B(BC, {}, look=BSUN, text="조개껍데기 하나가 나왔다.",
@@ -318,14 +323,14 @@ BEATS = [
       shots=[vshot(0, size=0.52, el=1)],
       sfx=[["sv_shell", "w0", 0.55], ["sv_melt", 0.0, 0.35]]),
     # 30a 아빠가 준 조개였다.
-    B(BC, {"da": [1.8, 5.0, 20], "ok2": [-1.8, 5.4, 330]}, look=BDAYL, text="아빠가 준 조개였다.",
+    B(BC, {"da": [2.5, 4.6, 20], "ok2": [-2.4, 5.2, 330]}, look=BDAYL, text="아빠가 준 조개였다.",
       do=[hold("da", "sv_shell", 0), pose("da", GIVEB, 0, keep=True), fc("da", "smile"), look("da", -16, 10, 0.0), fc("ok2", "excited"), pose("ok2", {"arms.swing": (60, 60), "arms.raise": (-10, -10)}, 0, keep=True), look("ok2", 14, -12, 0.0)],
-      shots=[duo(0, ["da", "ok2"], 0.36, 0, 4)],
+      shots=[duo(0, ["da", "ok2"], 0.32, 0, 4)],
       sfx=[["sv_flash", 0.0, 0.45], ["sv_gull", 0.5, 0.35], ["sv_waves", 0.0, 0.3]]),
     # 30b 뭉치를 만들던 날, 심장 자리에, 넣어 둔 것.
-    B(YD, {"ok": [-1.6, 4.0, 335]}, look=YEV, text="뭉치를 만들던 날, 심장 자리에, 넣어 둔 것.",
+    B(YD, {"ok": [-1.4, 4.0, 335]}, look=YEV, text="뭉치를 만들던 날, 심장 자리에, 넣어 둔 것.",
       do=[hold("ok", "sv_shell", 0), pose("ok", HOLDB, 0, keep=True), *ramp("ok", HOLDB, {"rarm.swing": 78, "rarm.raise": 6, "head.nod": 8, "torso.pitch": 4}, "w3", 0.0), fc("ok", "calm_sad"), look("ok", 16, 4, 0.0)],
-      props=[P("sv_snowball", 1.6, 4.2, 0.0, name="sb"), P("sv_snowfall", 0.0, 3.0, 0.0, name="sn"), mk("cv", 0.0, 4.0, 0.0, 6.8, 6.6)],
+      props=[P("sv_snowball", 1.9, 4.2, 0.0, name="sb"), P("sv_snowfall", 0.0, -2.5, 0.0, name="sn"), mk("cv", 0.0, 4.0, 0.0, 8.0, 7.4)],
       shots=[vshot(0, size=0.56, el=5, fov=54)],
       sfx=[["sv_snowfall", 0.0, 0.4], ["sv_snowpat", "w4", 0.5], ["sv_heart", "w3", 0.35]]),
     # 31 온이: 아빠랑 바다, 같이 가기로 했는데.  (회상 속 온이)
@@ -351,9 +356,9 @@ BEATS = [
       shots=[solo(0, "me", 0.51, 4, 1)],
       sfx=[["sv_heart", 0.0, 0.45], ["sv_waves", 0.0, 0.25]]),
     # 33b 온이를, 바다에 데려가 달라고.
-    B(BC, {"on": [1.8, 5.0, 335], "me": [-1.6, 5.2, 25]}, look=BDUSK, text="온이를, 바다에 데려가 달라고.",
+    B(BC, {"on": [2.1, 5.0, 25], "me": [-2.1, 5.2, 335]}, look=BDUSK, text="온이를, 바다에 데려가 달라고.",
       do=[hold("on", "sv_shell", 0), pose("on", HOLDB, 0, keep=True), fc("on", "teary"), look("on", -8, 10, 0.0), fc("me", "tearsmile"), look("me", 10, -10, 0.0)],
-      shots=[duo(0, ["on", "me"], 0.38, 0, 3)],
+      shots=[duo(0, ["on", "me"], 0.33, 0, 3)],
       sfx=[["sv_waves", 0.0, 0.35], ["sv_warm", "w1", 0.35]]),
     # 34a 나는 처음으로, 엉엉 울었다.
     B(BC, {"on": [0.0, 6.0, 0]}, look=BDUSK, text="나는 처음으로, 엉엉 울었다.",
@@ -361,7 +366,7 @@ BEATS = [
       shots=[solo(0, "on", 0.54, 4, 0, amount=0.12)],
       sfx=[["sv_tear", "w1", 0.45], ["sv_waves", 0.0, 0.3]]),
     # 34b 파도 소리가, 아빠 목소리 같았다.
-    B(BC, {"on": [1.5, 2.0, 180], "me": [-1.4, 2.0, 180]}, look=BDUSK, text="파도 소리가, 아빠 목소리 같았다.",
+    B(BC, {"on": [2.1, 2.0, 180], "me": [-1.9, 2.0, 180]}, look=BDUSK, text="파도 소리가, 아빠 목소리 같았다.",
       do=[pose("on", {"head.nod": 2}, 0, keep=True)],
       props=[mk("cv", 0.0, -2.0, 0.0, 11.0, 12.0)],
       shots=[vshot(0, size=0.60, el=5, fov=58)],
@@ -387,9 +392,9 @@ BEATS = [
       shots=[solo(0, "on", 0.52, 5, 0)],
       sfx=[["sv_waves", 0.0, 0.3]]),
     # 뭉치: 응. 눈사람은, 약속을 안 녹여.
-    B(BC, {"on": [1.8, 5.0, 335], "me": [-1.6, 5.2, 25]}, look=BDUSK,
+    B(BC, {"on": [2.1, 5.0, 25], "me": [-2.1, 5.2, 335]}, look=BDUSK,
       do=[fc("on", "tearsmile"), look("on", -8, 10, 0.0), fc("me", "smile"), fc("me", "wink", "w3"), look("me", 10, -10, 0.0), pose("me", HEARTH, 0, keep=True)],
-      shots=[solo(0, "me", 0.52, -4, 1), duo("w2", ["on", "me"], 0.38, 0, 3)],
+      shots=[solo(0, "me", 0.52, -4, 1), duo("w2", ["on", "me"], 0.33, 0, 3)],
       sfx=[["sv_waves", 0.0, 0.3], ["sv_warm", "w1", 0.4]]),
     # 37a 뭉치: 최고의 휴가였어.
     B(BC, {"me": [0.0, 5.6, 0]}, look=BDUSK, text="최고의 휴가였어.",
@@ -404,12 +409,12 @@ BEATS = [
       sfx=[["sv_wavebig", 0.2, 0.5]]),
     # 38a 파도가 지나간 자리에,
     B(BC, {}, look=BDUSK, text="파도가 지나간 자리에,",
-      props=[P("sv_wave_in", 0.0, 0.0, 0.0, name="wv", delay=-0.6), mk("cv", 0.0, -1.0, 0.0, 9.0, 9.4)],
-      shots=[vshot(0, size=0.58, el=8, fov=56)],
+      props=[mk("cv", 0.0, -4.6, -1.2, 5.6, 6.0)],
+      shots=[vshot(0, size=0.58, el=16, fov=52)],
       sfx=[["sv_wavebig", 0.0, 0.6]]),
     # 38b 선글라스와, 조개만 남았다.
     B(BC, {}, look=BDUSK, text="선글라스와, 조개만 남았다.",
-      props=[P("sv_end", 0.0, 5.0, 0.0, name="ed"), mk("cv", 0.0, 5.0, 0.0, 4.2, 2.4)],
+      props=[P("sv_end", 0.0, 5.0, 0.0, name="ed"), mk("cv", 0.0, 5.0, 0.0, 6.0, 3.4)],
       shots=[vshot(0, size=0.50, el=30)],
       sfx=[["sv_waves", 0.0, 0.4], ["sv_shell", "w1", 0.45]]),
     # 39a 그리고 겨울.
@@ -420,7 +425,7 @@ BEATS = [
     # 39b 그해 첫눈은, 조금 짰다.
     B(YD, {"ow": [0.0, 5.8, 0]}, look=YSNOW, text="그해 첫눈은, 조금 짰다.",
       do=[fc("ow", "relief"), look("ow", 0, -16, 0.0), pose("ow", {"arms.swing": (46, 46), "arms.raise": (18, 18)}, 0, keep=True), fc("ow", "shock", "w3"), look("ow", 0, 0, "w3")],
-      props=[P("sv_snowfall", 0.0, 3.0, 0.0, name="sn")],
+      props=[P("sv_snowfall", 0.0, -2.5, 0.0, name="sn")],
       shots=[solo(0, "ow", 0.49, 4, 0)],
       sfx=[["sv_snowfall", 0.0, 0.35], ["sv_truth", "w3", 0.45]]),
     # 40a 나는 조개를 넣고,
@@ -429,10 +434,10 @@ BEATS = [
       shots=[vshot(0, size=0.50, el=3)],
       sfx=[["sv_shell", "w1", 0.5]]),
     # 40b 다시, 눈사람을 만들었다.
-    B(YD, {"ow": [1.9, 4.6, 335], "mn": [-1.9, 4.6, 10]}, look=YSNOW, text="다시, 눈사람을 만들었다.",
+    B(YD, {"ow": [2.4, 4.6, 25], "mn": [-2.4, 4.6, 350]}, look=YSNOW, text="다시, 눈사람을 만들었다.",
       do=[fc("ow", "worried"), look("ow", -14, 0, 0.0), pose("ow", PRAY, 0, keep=True), fc("mn", "sleep")],
       props=[P("sv_snowfall", 0.0, 2.0, 0.0, name="sn")],
-      shots=[duo(0, ["ow", "mn"], 0.36, 0, 4)],
+      shots=[duo(0, ["ow", "mn"], 0.32, 0, 4)],
       sfx=[["sv_snowpat", "w1", 0.5], ["sv_heart", "w2", 0.35]]),
     # 41a 뭉치: 나 왔어!
     B(YD, {"mn": [0.0, 5.8, 0]}, look=YSNOW, text="나 왔어.",
@@ -441,9 +446,9 @@ BEATS = [
       shots=[solo(0, "mn", 0.45, 4, -1, fov=54, amount=0.12)],
       sfx=[["sv_wake", 0.0, 0.55], ["sv_pop", "w1", 0.4]]),
     # 41b 온이야, 다음엔, 사막 가자!
-    B(YD, {"ow": [2.0, 5.0, 345], "mn": [-2.0, 5.0, 20]}, look=YSNOW, text="온이야, 다음엔, 사막 가자.",
+    B(YD, {"ow": [2.4, 5.0, 15], "mn": [-2.4, 5.0, 340]}, look=YSNOW, text="온이야, 다음엔, 사막 가자.",
       do=[fc("ow", "tearsmile"), fc("mn", "excited"), pose("mn", OPENW, 0, keep=True), fc("ow", "shock", "w2"), look("ow", -12, 0, 0.0), look("mn", 14, 0, 0.0)],
-      shots=[duo(0, ["ow", "mn"], 0.36, 0, 3)],
+      shots=[duo(0, ["ow", "mn"], 0.32, 0, 3)],
       sfx=[["sv_comic", "w2", 0.45]]),
     # 42 온이: 안 돼!
     B(YD, {"ow": [0.0, 5.8, 0]}, look=YSNOW,

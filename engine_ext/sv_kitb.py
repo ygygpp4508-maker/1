@@ -23,7 +23,7 @@ S.LOOKS["sv_road_noon"] = dict(
     sv="noon", exposure=-0.04, sat=1.1, contrast=0.05, lift=(0.008, 0.004, 0.0),
     bloom=0.3, bloom_threshold=0.95, bloom_size=0.6,
     haze=dict(color="#f8e6b4", start=55.0, scale=230.0, max=0.72), dof=_DOF,
-    sun=dict(energy=3.0, elev=62.0, az=30.0, color="#ffe6b0", angle=1.6),
+    sun=dict(energy=1.65, elev=48.0, az=30.0, color="#ffe6b0", angle=1.6),
     ambient=dict(color="#d2d4dc", strength=0.62),
     sky=[(0.0, "#fff0c0"), (0.07, "#fbe6b0"), (0.24, "#a8d8ec"), (0.8, "#4ea6e4")], clouds=[(0.5, "#f6ead0"), (0.75, "#ffffff")])
 S.LOOKS["sv_road_rest"] = dict(

@@ -34,7 +34,7 @@ S.LOOKS["sv_ice_in"] = dict(
 S.LOOKS["sv_ice_open"] = dict(
     exposure=0.12, sat=1.08, contrast=0.05, lift=(0.0, 0.002, 0.008),
     bloom=0.34, bloom_threshold=0.92, bloom_size=0.6, haze=None, dof=_DOF,
-    sun=dict(energy=3.0, elev=34.0, az=172.0, color="#fff0cc", angle=2.0),
+    sun=dict(energy=1.8, elev=34.0, az=172.0, color="#ffe2a8", angle=2.0),
     ambient=dict(color="#a4bfe6", strength=0.74), ice="open",
     sky=[(0.0, "#eef9f6"), (0.1, "#bfe8fa"), (0.4, "#78c6f6"), (1.0, "#4496e4")],
     clouds=[(0.6, "#e8f2f8"), (0.85, "#ffffff")])

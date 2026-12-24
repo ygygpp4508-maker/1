@@ -55,7 +55,7 @@ S.LOOKS["sv_truck_in"] = dict(
 SEA = {   # 먼 바다, 가운데, 얕은 물, 물가, 거품, 빛길
     "sun": ("#8a64aa", "#cc7ea2", "#f4a894", "#ffd0ae", "#fff4e6", "#ffe2a0"),
     "dusk": ("#4c4c98", "#7466b6", "#a688cc", "#d4b0dc", "#f8eaf8", "#ffb8a0"),
-    "day": ("#1f86cc", "#1fb0c8", "#62dccc", "#a8f0de", "#ffffff", None)}
+    "day": ("#1f86cc", "#22a6c4", "#4ec8c0", "#96e2d4", "#ecf6f8", None)}
 LEVEL = -0.16                                                     # 물 면 평균 높이 (물가 선 y -6)
 
 
@@ -107,10 +107,10 @@ def sea(mode, shoal):
         return y if y < -14.0 else -14.0 + 0.3 * (y + 14.0)
 
     def amp(x, y):
-        t = ss((-y - 9.0) / 13.0)
+        t = ss((-y - 7.5) / 9.0)
         return 0.125 * (1 - t) + t * (0.44 + 0.13 * math.sin(x * 0.17 + y * 0.08) + 0.06 * math.sin(x * 0.31 - y * 0.12 + 1.0))
     main = lambda x, y: 2 * math.pi * sy(y) / 14.0 + 0.7 * math.sin(x * 0.075 + 0.4) + 0.3 * math.sin(x * 0.17 + 2.0)       # noqa: E731
-    waves = ((1, amp, main), (2, lambda x, y: 0.26 * amp(x, y) * ss((-y - 11.0) / 8.0), lambda x, y: 2 * main(x, y)))
+    waves = ((1, amp, main), (2, lambda x, y: 0.26 * amp(x, y) * ss((-y - 9.0) / 7.0), lambda x, y: 2 * main(x, y)))
     ob.shape_key_add(name="Basis")
     for i, (h, a, ph) in enumerate(waves):
         for fn in ("cos", "sin"):

@@ -670,18 +670,30 @@ def sv_bus_out(k):
     _bus(k)
 
 
+def _nojump(S, U):
+    """되돌아가는 순간(U 가 줄어드는 칸)의 양 끝 크기를 0 으로: 모션 블러에 세로 줄이 남지 않게. S[0] 과 S[-1] 은 같은 순간."""
+    n = len(S) - 1
+    for j in range(n):
+        if U[j + 1] < U[j]:
+            for q in (j, j + 1):
+                for z in ((0, n) if q in (0, n) else (q,)):
+                    S[z] = (S[z][0], (0.0, 0.0, 0.0))
+    return S
+
+
 def _puffs(k, name, spots, P0, path, cols, R, gate=(0.25, 0.4), vary=0.3):
     """불투명한 덩이가 path(i, q) 를 따라가며 커졌다 작아져 사라짐 (P0 반복). q = 0..1"""
     for i, ph in enumerate(spots):
         p = _pivot(k, "%s_%d" % (name, i), (0, 0, 0), lambda kk: _puff(kk, R * (1 - vary / 2 + vary * ((i * 0.618) % 1)), cols[i % len(cols)], i + 1))
-        n, L, S = 24, [], []
+        n, L, S, U = 24, [], [], []
         for j in range(n + 1):
             q = ((j % n) / n + ph) % 1.0
+            U.append(q)
             L.append((1 + j * P0 / n, path(i, q)))
             s = _ease(min(1.0, q / gate[0], (1 - q) / gate[1])) * (0.65 + 0.6 * q)
             S.append((1 + j * P0 / n, (s if s >= 0.12 else 0.0,) * 3))
         _keys(p, "location", L, "LINEAR", cyc=True)
-        _keys(p, "scale", S, "LINEAR", cyc=True)
+        _keys(p, "scale", _nojump(S, U), "LINEAR", cyc=True)
 
 
 def sv_bus_smoke(k):
@@ -932,16 +944,17 @@ def sv_drips(k):
         x = (0.15, -0.8, 0.95, -0.3, 0.6, -1.1, 0.35, -0.55)[i]
         y, ph, s = 0.45 * math.sin(2.4 * i) + 0.2, (0.37 + (0, 3, 6, 1, 4, 7, 2, 5)[i] * 0.0625 + 0.012 * math.sin(5 * i)) % 1.0, 0.13 + 0.035 * ((i * 0.41) % 1)
         p = _pivot(k, "drop_%d" % i, (0, 0, 0), lambda kk: _drop3(kk, s, "#58bdea"))
-        L, S = [], []
+        L, S, U = [], [], []
         for f in range(1, 50):
-            u = ((f - 1) / 48.0 * 2 + ph * 2) % 1.0                                        # 24프레임에 한 번씩 떨어짐
+            u = ((f - 1) % 48 / 24.0 + ph * 2) % 1.0                                        # 24프레임에 한 번씩 떨어짐
+            U.append(u)
             t = min(1.0, max(0.0, (u - 0.35) / 0.65))
             g = _ease(u / 0.35) if u < 0.35 else 1.0
             L.append((f, (x, y, 2.85 - 2.72 * t * t)))
             w = g if t < 0.9 else max(0.0, 1 - (t - 0.9) / 0.1)
             S.append((f, ((w if w > 0.1 else 0.0) * (1 - 0.12 * t), (w if w > 0.1 else 0.0) * (1 - 0.12 * t), (w if w > 0.1 else 0.0) * (1 + 0.25 * t))))
         _keys(p, "location", L, "LINEAR", cyc=True)
-        _keys(p, "scale", S, "LINEAR", cyc=True)
+        _keys(p, "scale", _nojump(S, U), "LINEAR", cyc=True)
 
 
 def sv_wave_in(k):
@@ -987,15 +1000,16 @@ def sv_snowfall(k):
         p = _pivot(k, "flake_%d" % i, (0, 0, 0), lambda kk: _flake(kk, R))
         x, y, ph = X[i], r.uniform(-1.9, 1.9), (i + r.uniform(0.1, 0.9)) / 24.0
         a0, n = r.uniform(0, 60), 24
-        L, S, Q = [], [], []
+        L, S, Q, U = [], [], [], []
         for j in range(n + 1):
             f, u = 1 + 2 * j, ((j % n) / n + ph) % 1.0
+            U.append(u)
             L.append((f, (x + 0.4 * math.sin(TAU * u + i), y, 11.0 - 10.6 * u)))
             w = _ease(min(1.0, u / 0.08, (1 - u) / 0.08))
             S.append((f, (w, w, w)))
             Q.append((f, (0, a0 + 60 * j / n * (1 if i % 2 else -1), 22 * math.sin(TAU * j / n + i))))
         _keys(p, "location", L, "LINEAR", cyc=True)
-        _keys(p, "scale", S, "LINEAR", cyc=True)
+        _keys(p, "scale", _nojump(S, U), "LINEAR", cyc=True)
         _keys(p, "rotation_euler", Q, "LINEAR", cyc=True, deg=True)
 
 
@@ -1119,7 +1133,7 @@ SIZES = {
     "sv_drips": dict(size=(2.4, 1.4, 3.2)), "sv_wave_in": dict(size=(18.0, 29.0, 0.5)), "sv_melted": dict(size=(4.4, 3.4, 1.7)), "sv_boat": dict(size=(4.5, 1.9, 5.5)), "sv_gulls": dict(size=(16.0, 4.0, 5.8)),
     "sv_snowfall": dict(size=(14.0, 4.0, 11.0)), "sv_snowball": dict(size=(4.2, 3.4, 3.0)), "sv_spark": dict(size=(10.0, 2.0, 9.0)), "sv_aircon": dict(size=(5.5, 5.0, 4.0)),
     "sv_shell": dict(size=(1.5, 0.4, 1.1), hand=True, grip=(0.0, 0.42, -1.3), hold_rot=_R90), "sv_cone": dict(size=(0.95, 0.95, 2.3), hand=True, grip=(0.0, -0.62, -1.3), hold_rot=_R90),
-    "sv_snowpat": dict(size=(1.1, 1.1, 1.05), hand=True, grip=(0.0, 0.42, -1.25), hold_rot=_R90), "sv_water": dict(size=(0.86, 0.86, 2.1), hand=True, grip=(0.0, -0.75, -1.3), hold_rot=_R90),
+    "sv_snowpat": dict(size=(1.1, 1.1, 1.05), hand=True, grip=(0.0, 0.30, -1.12), hold_rot=_R90), "sv_water": dict(size=(0.86, 0.86, 2.1), hand=True, grip=(0.0, -0.75, -1.3), hold_rot=_R90),
     "sv_carrot": dict(size=(0.7, 0.7, 2.1), hand=True, grip=(0.0, 0.15, -1.3), hold_rot=_R90), "sv_parasol": dict(size=(4.4, 4.4, 4.7), hand=True, grip=(0.0, -0.65, -1.3), hold_rot=_R90),
     "sv_handle": dict(size=(1.9, 2.9, 3.1), hand=True, grip=(0.0, 0.0, -1.55), hold_rot=_R90),
 }

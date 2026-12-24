@@ -37,7 +37,7 @@ def ground(rest):
         shoulder = n.blotch("#d6b988", "#c8aa7a", 0.3)
         w = 1.0
     else:
-        near = n.blotch("#d6b98e", "#c9a97c", 0.16)
+        near = n.blotch("#ecd2a6", "#dfc092", 0.16)
         nt = n.nt                                                                # 갈라진 흙: 큰 조각 사이의 굵은 틈 (재질 안 색)
         vo = nt.nodes.new("ShaderNodeTexVoronoi")
         vo.feature = "DISTANCE_TO_EDGE"
@@ -56,7 +56,7 @@ def ground(rest):
         nt.links.new(n.pos, some.inputs["Vector"])
         crack = n.math("MULTIPLY", V.ramp01(n, vo.outputs["Distance"], 0.05, 0.02), V.ramp01(n, some.outputs["Fac"], 0.4, 0.52))
         patch = V.ramp01(n, n.y, 15.0, 9.0)
-        near = n.mix(n.math("MULTIPLY", n.math("MULTIPLY", crack, patch), 0.62), near, "#a98a62")
+        near = n.mix(n.math("MULTIPLY", n.math("MULTIPLY", crack, patch), 0.62), near, "#bf9e72")
         far = n.blotch("#cdbb6e", "#bfae62", 0.05)
         near = n.mix(V.ramp01(n, n.y, 19.0, 27.0), near, far)
         shoulder = n.blotch("#c4a87e", "#b79a70", 0.3)
@@ -133,5 +133,5 @@ def build(rng, lk):
         G = K.SB("sv_sun")                                                      # 이글거리는 큰 해 (화면 왼쪽 위)
         K.ball(G, (92.0, -900.0, 318.0), 44.0, 4.0, 44.0, W.sky_glow("sv_sun", "#fff2b4", 1.5), 64, 32)
         G.build(shadows=False)
-        K.front_fill("#fff2dc", 0.4)
+        K.front_fill("#fff2e2", 1.25, 6.0)
     S.sun(0.7, 14.0, 180.0, "#fff0dc", 20.0, False).data.specular_factor = 0.0                       # 반대 샷에서 얼굴이 어둡지 않게

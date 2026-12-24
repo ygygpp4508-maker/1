@@ -15,7 +15,7 @@ SCENE = '''    B(BC, {"mv": [1.6, 3.4, 350], "on": [-1.9, 2.6, 12]}, look=BSUN,
 '''
 b = open(os.path.join(HERE, "beats.py"), encoding="utf8").read()
 i = b.index("    # 1a ", b.index("BEATS = ["))
-b = b[:i] + SCENE + b[b.index("    # 1b ", i):]
+b = b[:i] + SCENE + b[b.index("    # 2a ", i):]
 tmp = "/tmp/thumb_beats.py"
 open(tmp, "w", encoding="utf8").write(b)
 s = open(os.path.join(HERE, "build_clip.py"), encoding="utf8").read()

@@ -363,7 +363,7 @@ BEATS = [
       shots=[solo(0, "jb", 0.55, -4, 0, amount=0.14)],
       sfx=[["wl_truth", 0.0, 0.45]]),
     # 35b 이 마을 사람들은, 모두, 그 문을 열었다.
-    B(SQ, {"bk": [4.0, 1.3, 0], "sm": [-4.0, 1.1, 0], "gr": [1.75, 2.9, 0], "kd": [-1.7, 4.4, 0], "v0": [0.0, 0.2, 0]}, look=SNIGHT, text="이 마을 사람들은, 모두, 그 문을 열었다.",
+    B(SQ, {"bk": [4.3, 1.3, 0], "sm": [-4.0, 1.1, 0], "gr": [2.2, 2.9, 0], "kd": [-1.0, 4.4, 0], "v0": [0.7, 0.2, 0]}, look=SNIGHT, text="이 마을 사람들은, 모두, 그 문을 열었다.",
       do=[*fcs("smile", "bk", "sm", "gr", "v0"), fc("kd", "cheer"), fc("bk", "relief", "w4")],
       props=[FULL(0.0, 1.0, 0.0, 10.0, 10.4)],
       shots=[vshot(0, size=0.62, el=5, fov=56)],
@@ -391,7 +391,7 @@ BEATS = [
       shots=[solo(0, "gk", 0.46, 4, 3, fov=54)],
       sfx=[["wl_snow", 0.0, 0.4], ["wl_tear", "w1", 0.3]]),
     # D 모두 한 번은, 말 못 할 밤이, 있었던 거다.
-    B(SQ, {"bk": [4.0, 1.8, 345], "sm": [-4.0, 1.9, 15], "gr": [1.75, 3.4, 0], "kd": [-1.7, 4.8, 0]}, look=SNIGHT,
+    B(SQ, {"bk": [4.3, 1.8, 345], "sm": [-4.0, 1.9, 15], "gr": [2.2, 3.4, 0], "kd": [-1.0, 4.8, 0]}, look=SNIGHT,
       do=[fc("bk", "tearsmile"), fc("sm", "calm_sad"), fc("sm", "smile", "w4"), fc("gr", "relief"), fc("kd", "smile"), look("kd", 24, -10, 0.0)],
       props=[FULL(0.0, 2.4, 0.0, 10.0, 10.2)],
       shots=[vshot(0, size=0.60, el=4, fov=54)],

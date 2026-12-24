@@ -79,7 +79,7 @@ def _wind(H, rng, style):
                 bm = b0 + (b1 - b0) * 0.45
                 at = lambda a, r, y: (math.sin(a) * r, y, -math.cos(a) * r)
                 top = max(ye + 0.05, 0.5)
-                P = [CROWN + np.array([math.sin(b0) * 0.05, 0.0, -math.cos(b0) * 0.05]), at(b0, 0.4, 0.635 + lift), at(bm, 0.6 + 0.8 * lift, max(top, 0.5) + 0.6 * lift),
+                P = [CROWN + np.array([-math.sin(b0) * 0.03, 0.035 + 1.05 * lift, math.cos(b0) * 0.03]), at(b0, 0.4, 0.635 + lift), at(bm, 0.6 + 0.8 * lift, max(top, 0.5) + 0.6 * lift),
                      at(b0 + (b1 - b0) * 0.8, 0.672 + lift, ye + (top - ye) * 0.42), at(b1, 0.672 + lift + out, ye + 0.35 * out)]
                 pts = curve(P, N, OFF + 0.006 + 0.5 * lift)
                 H.add(pts, width * rng.uniform(0.92, 1.1), 0.06, _outward, taper=0.93)

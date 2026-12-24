@@ -9,8 +9,8 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 SCENE = '''    B(HL, {"ho": [0.0, 6.4, 0], "mo": [0.0, -1.6, 0]}, look=HD,
-      do=[kp("ho", {"arms.swing": (24, 24), "arms.raise": (34, 34)}), fc("ho", "shock"), fc("mo", "smug"), kp("mo", {"arms.swing": (40, 40), "arms.raise": (58, 58), "head.nod": 12})],
-      props=[tag(1, 2.6, 6.4, 5.0, name="t1", scale=0.9, yaw=-8), tag(100, 0.0, -1.6, 10.6, name="t2", scale=1.4), mk("view", 0.0, 6.4, -0.9, 5.6, 9.4)],
+      do=[kp("ho", {"arms.swing": (24, 24), "arms.raise": (34, 34)}), fc("ho", "shock"), fc("mo", "smug"), kp("mo", {"arms.swing": (40, 40), "arms.raise": (58, 58), "head.nod": 0})],
+      props=[tag(1, 2.25, 6.4, 4.9, name="t1", scale=0.62), tag(100, 0.0, -1.6, 10.6, name="t2", scale=1.4), mk("view", 0.0, 6.4, -2.0, 5.8, 9.8)],
       shots=[vshot(0, "view", size=0.80, el=0, fov=56)]),
 '''
 b = open(os.path.join(HERE, "beats.py"), encoding="utf8").read()

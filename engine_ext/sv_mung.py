@@ -204,7 +204,8 @@ def body_texture(path, body, shell="glow"):
 
 
 # ------------------------------------------------------------------ 머리·팔·다리
-def head_mesh(nu=200, nv=130):
+def head_mesh(cut=None, nu=200, nv=130):
+    """cut: 이 높이보다 위에는 얼굴 그림을 그리지 않음 (선글라스를 쓴 모습에서 눈썹이 렌즈 위로 나오지 않게)."""
     a = np.linspace(0, 2 * math.pi, nu, endpoint=False) + math.pi
     t = np.linspace(0, math.pi, nv)
     d = np.stack(np.broadcast_arrays(np.sin(a)[:, None] * np.sin(t), np.cos(t)[None, :], -np.cos(a)[:, None] * np.sin(t)), -1)
@@ -215,6 +216,8 @@ def head_mesh(nu=200, nv=130):
     U = np.stack([0.5 - 0.82738 * V[:, 0] / FACE_K, 0.5 - 0.83165 * V[:, 1] / FACE_K], 1)
     F = np.array(m["faces"])                                     # 옆과 뒤에는 얼굴 그림 없음: 그쪽 면은 점을 따로 떼어 그림 밖으로
     back = (V[F][:, :, 2] > -0.12).any(1)
+    if cut is not None:
+        back |= (V[F][:, :, 1] > cut).any(1)
     F[back] += len(V)
     return dict(verts=np.concatenate([V, V]).tolist(), normals=np.concatenate([N, N]).tolist(), uvs=np.concatenate([U, U * 0 - 1.0]).round(5).tolist(), faces=F.tolist())
 
@@ -274,14 +277,16 @@ def carrot():
 
 def cone_nose():
     """와플콘 코: 뾰족한 끝을 얼굴에 꽂고, 바깥 끝에 분홍 아이스크림 한 덩이."""
-    z = head_z(*NOSE)
+    x, y0, k = NOSE[0], NOSE[1] + 0.045, 0.72                    # 입을 가리지 않게 당근보다 조금 위, 작고 짧게
+    z = head_z(x, y0)
+    small = lambda m: dict(m, verts=(np.array(m["verts"]) * k).round(4).tolist())
     cone = lathe([(0.0, -0.1), (0.05, -0.1), (0.066, 0.0), (0.122, 0.27), (0.126, 0.29), (0.11, 0.3), (0.0, 0.3)], 48)
     rim = lathe([(0.13 + 0.024 * math.cos(b), 0.285 + 0.034 * math.sin(b)) for b in np.linspace(0, 2 * math.pi, 14, endpoint=False)], 48)
     a = np.linspace(0, 2 * math.pi, 48, endpoint=False)[:, None]
     t = np.linspace(0, math.pi, 28)
     r = 0.142 * (1 + 0.05 * np.sin(3 * a) * np.sin(t) ** 2)
     P = np.stack(np.broadcast_arrays(np.sin(a) * np.sin(t) * r, 0.38 + np.cos(t) * r * 0.95, -np.cos(a) * np.sin(t) * r), -1)
-    return [("Head", _forward(m, NOSE[0], NOSE[1], z, 8), c, None) for m, c in ((cone, WAFFLE), (rim, WAFFLE_D), (grid(P), PINK))]
+    return [("Head", _forward(small(m), x, y0, z, 12), c, None) for m, c in ((cone, WAFFLE), (rim, WAFFLE_D), (grid(P), PINK))]
 
 
 def buttons(body, ys=(-0.32, -0.92)):
@@ -481,7 +486,7 @@ def cast():
         "sv_mung_small": lambda: dict(h=0.60, body=small(), melt=1.0, acc=lambda b: cone_nose() + buttons(b) + vac(b, 0.1) + straw_hat() + glasses_on("brim")),
         "sv_mung_sea": lambda: dict(h=0.60, body=small(True), melt=1.0, shell="dent", acc=lambda b: cone_nose() + buttons(b) + vac(b, 0.1)),
         "sv_mung_new": lambda: dict(h=0.92, body=big(), acc=lambda b: carrot() + buttons(b) + scarf(b, YELLOW, YELLOW_D) + glasses_on("head")),
-        "sv_mung_cool": lambda: dict(h=0.92, body=big(), acc=lambda b: carrot() + buttons(b) + vac(b) + straw_hat() + glasses_on("eyes")),
+        "sv_mung_cool": lambda: dict(h=0.92, body=big(), cut=-0.085, acc=lambda b: carrot() + buttons(b) + vac(b) + straw_hat() + glasses_on("eyes")),
     }
 
 
@@ -495,7 +500,7 @@ def build(eng, name):
     b = s["body"]
     out = os.path.join(eng, "assets", "avatars_classic", name)
     os.makedirs(out, exist_ok=True)
-    mesh = {"Torso": b.mesh(), "Head": head_mesh(), "Left Arm": arm_mesh(-1), "Right Arm": arm_mesh(1), "Left Leg": leg_mesh(-1), "Right Leg": leg_mesh(1)}
+    mesh = {"Torso": b.mesh(), "Head": head_mesh(s.get("cut")), "Left Arm": arm_mesh(-1), "Right Arm": arm_mesh(1), "Left Leg": leg_mesh(-1), "Right Leg": leg_mesh(1)}
     parts = {}
     for p, (c, pv) in PIVOT.items():
         parts[p] = dict(center=list(c), pivot=list(pv), parent=None if p == "Torso" else "Torso", texture="face.png" if p == "Head" else "body.png", **mesh[p])

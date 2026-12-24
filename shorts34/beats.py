@@ -34,6 +34,7 @@ WAVEH2 = {"rarm.swing": 14, "rarm.raise": 84, "head.tilt": 6}
 WADDLE_A = {"torso.roll": 5, "arms.swing": (14, 14), "arms.raise": (34, 34)}
 WADDLE_B = {"torso.roll": -5, "arms.swing": (14, 14), "arms.raise": (34, 34)}
 
+CARRY = {"rarm.swing": 90, "rarm.raise": 2, "larm.swing": 12, "larm.raise": 8, "head.nod": 2}      # 바구니를 앞으로 들어 똑바로 매달리게
 TIPTOE = {"arms.swing": (34, 34), "arms.raise": (34, 34), "torso.pitch": 10, "head.nod": -4}
 COCKY = {**ARMS_X}
 HAIRFLIP = {"rarm.swing": 120, "rarm.raise": 34, "larm.swing": -10, "larm.raise": 30, "head.nod": -8, "head.tilt": 6}
@@ -127,7 +128,7 @@ BEATS = [
       sfx=[["wl_sus", 0.0, 0.5]]),
     # 11b 분명히, 무시무시한 함정이 있는 거다.
     B(DO, {}, look=NIGHT, text="분명히, 무시무시한 함정이 있는 거다.",
-      props=[P("wl_trap_fire", 0.0, 2.6, 0.0, name="fi", show="w1"), FULL(0.0, 0.5, 0.0, 8.6, 9.4)],
+      props=[P("wl_trap_fire", 0.0, 0.4, 0.0, name="fi", show="w1"), FULL(0.0, 0.5, 0.0, 8.6, 9.4)],
       shots=[vshot(0, size=0.60, el=4, fov=56)],
       sfx=[["wl_fire", "w1", 0.55], ["wl_sting", "w2", 0.35]]),
     # 12a 그날 밤, 나는 냄비를 뒤집어쓰고,
@@ -311,7 +312,7 @@ BEATS = [
       sfx=[["wl_creak", 0.0, 0.35]]),
     # 32a 빵집 아저씨는, 빵을.
     B(DO, {"bk": [0.6, 4.2, 20]}, look=NIGHT, text="빵집 아저씨는, 빵을.",
-      do=[fc("bk", "smile"), hold("bk", "wl_basket_h", 0), pose("bk", {**BUCKET, "torso.pitch": 2}, 0, keep=True), look("bk", 24, 0, "w1")],
+      do=[fc("bk", "smile"), hold("bk", "wl_basket_h", 0), pose("bk", CARRY, 0, keep=True), look("bk", 24, 0, "w1")],
       shots=[solo(0, "bk", 0.42, 4, 2, fov=54)],
       sfx=[["wl_put", "w2", 0.5], ["wl_night", 0.0, 0.3]]),
     # 32b 대장장이는, 장작을.
@@ -321,7 +322,7 @@ BEATS = [
       sfx=[["wl_logs", "w1", 0.55], ["wl_night", 0.0, 0.3]]),
     # 32c 몰래 두고, 가고 있었다.
     B(DO, {"bk": [2.0, 2.4, 0], "sm": [-2.0, 1.8, 0]}, look=NIGHT, text="몰래 두고, 가고 있었다.",
-      do=[stroll("bk", 2.6, 8.0, 0.5, 0.55, at=-0.5), stroll("sm", -2.6, 7.6, 0.5, 0.55, at=-0.5), pose("bk", TIPTOE, -0.7, keep=True), pose("sm", TIPTOE, -0.7, keep=True), fc("bk", "whisper"), fc("sm", "relief")],
+      do=[stroll("bk", 2.4, 5.0, 0.5, 0.55, at=-0.5), stroll("sm", -2.4, 4.7, 0.5, 0.55, at=-0.5), pose("bk", TIPTOE, -0.7, keep=True), pose("sm", TIPTOE, -0.7, keep=True), fc("bk", "whisper"), fc("sm", "relief")],
       props=[P("wl_basket", 0.7, 0.4, 0.0, name="ba"), P("wl_logs", -0.9, 0.2, 0.0, name="lo"), FULL(0.0, 2.0, 0.0, 9.0, 9.4)],
       shots=[vshot(0, size=0.60, el=6, fov=56)],
       sfx=[["wl_sneak", 0.0, 0.45], ["wl_warm", "w1", 0.4]]),
@@ -499,7 +500,7 @@ BEATS = [
       sfx=[["wl_snow", 0.0, 0.3], ["wl_warm", "w1", 0.45]]),
     # 46 그날 밤, 나는 문 앞에, 갓 구운 빵을, 두고 왔다.
     B(DO, {"jo": [0.4, 4.6, 350]}, look=DSNOWA,
-      do=[fc("jo", "smile"), hold("jo", "wl_basket_h", 0), pose("jo", BUCKET, 0, keep=True), fc("jo", "relief", "w5"), look("jo", 0, 6, "w4")],
+      do=[fc("jo", "smile"), hold("jo", "wl_basket_h", 0), pose("jo", CARRY, 0, keep=True), fc("jo", "relief", "w5"), look("jo", 0, 6, "w4")],
       props=[P("wl_snowfall", 0.0, -1.0, 0.0, name="sn")],
       shots=[solo(0, "jo", 0.41, 4, 2, fov=54)],
       sfx=[["wl_snow", 0.0, 0.35], ["wl_put", "w6", 0.5], ["wl_warm", "w4", 0.4]]),

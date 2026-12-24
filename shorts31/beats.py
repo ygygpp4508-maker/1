@@ -31,6 +31,7 @@ WEAK = {"arms.swing": (34, 34), "arms.raise": (-6, -6), "torso.pitch": 8, "head.
 ANGRYW = {"torso.pitch": 12, "head.nod": 4}
 BELLYH = {"arms.swing": (66, 66), "arms.raise": (-22, -22), "head.nod": 9}
 
+KING_UP = {"arms.swing": (16, 16), "arms.raise": (74, 74), "head.nod": -4}      # 왕의 넓은 어깨 망토가 볼을 덮지 않는 만세
 BEATS = [
     # 1a 천 년 만에, 눈을 떴다.
     B(TB, {}, look=TDK, text="천 년 만에, 눈을 떴다.",
@@ -50,13 +51,13 @@ BEATS = [
       sfx=[["kw_torch", 0.0, 0.35], ["kw_warm", "w2", 0.3]]),
     # 3 왕: 여봐라! 짐이 돌아왔다!
     B(TB, {"kg": [0.0, 5.0, 0]}, look=TOP,
-      do=[fc("kg", "excited"), *ramp("kg", {}, SIDE_UP, "w1", -0.1), fc("kg", "cheer", "w1")],
+      do=[fc("kg", "excited"), *ramp("kg", {}, KING_UP, "w1", -0.1), fc("kg", "cheer", "w1")],
       props=[mk("cv", 0.0, 5.0, 0.0, 8.0, 8.4)],
       shots=[vshot(0, size=0.56, el=-2, fov=56)],
       sfx=[["kw_echo", "w2+0.5", 0.45], ["kw_torch", 0.0, 0.3]]),
     # 4a 대답이 없었다.
     B(TB, {"kg": [0.0, 5.0, 0]}, look=TOP, text="대답이 없었다.",
-      do=[pose("kg", SIDE_UP, -0.4, keep=True), fc("kg", "cheer"), fc("kg", "flustered", "w1")],
+      do=[pose("kg", KING_UP, -0.4, keep=True), fc("kg", "cheer"), fc("kg", "flustered", "w1")],
       props=[P("kw_bats", 0.0, 1.5, 5.2, name="bt"), mk("cv", 0.0, 4.0, 0.0, 10.0, 10.5)],
       shots=[vshot(0, size=0.60, el=2, fov=56)],
       sfx=[["kw_bats", 0.0, 0.5], ["kw_drip", "w1", 0.45]]),

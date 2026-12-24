@@ -9,18 +9,12 @@ from story import LINES
 import tts as T
 import revoice2 as R
 
-T.VOICE.update({"narr": 6, "hero": 6, "elder": 9, "bami": 0, "gran": 3, "maou": 7})
-UP = {"narr": 1.06, "hero": 1.06, "bami": 1.12, "maou": 0.88, "gran": 0.94}          # 열아홉 살 용사, 꼬마, 낮고 굵은 마왕, 할머니
+T.VOICE.update({"narr": 5, "hero": 5, "girl": 1, "teach": 2, "kid": 8})
+UP = {"narr": 1.07, "hero": 1.07, "girl": 1.03, "kid": 1.12}          # 열여섯 살 유찬, 수줍은 윤슬, 단짝
 SPEEDF = {}
 SPEED = 1.1
 TAIL, FADE = 0.35, 0.18
-SAY = {
-    11: "늡 두꺼비를 이기고, 팔십. 얼음새를 이기고, 오십.",
-    14: "그렇게 삼 년. 갑옷은, 무거워지고, 검은, 두 손으로 겨우 들었다.",
-    21: "전부 함정이었다. 나는 이길 때마다, 지고 있었다.",
-    23: "어리석군. 네 레벨은, 다 사라졌고. 넌, 혼자다.",
-    25: "그때, 성문이 활짝, 열렸다.",
-}          # 읽기 전용 문장 (씹히는 줄 고칠 때, 자막은 그대로)
+SAY = {}          # 읽기 전용 문장 (씹히는 줄 고칠 때, 자막은 그대로)
 
 
 def up(x, r):

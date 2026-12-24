@@ -4,7 +4,7 @@
 set -e
 i=$1; A=$2; B=$3; S=${4:-8}; REPO=$(cd "$(dirname "$0")/.." && pwd)
 bash "$REPO/shorts32/remote_job.sh" "" main                      # 엔진 준비만
-D="/mnt/project-files/32편_레벨이_거꾸로_내려가는_용사/render/part/$i"; mkdir -p "$D"
+D="/mnt/project-files/32편_1분_뒤가_보이는_안경/render/part/$i"; mkdir -p "$D"
 cd /home/user/eng/bounce; M=$(( (A + B) / 2 ))
 half() { SEG=$i /tmp/bvenv/bin/python run.py clips/king_shift/story.py --out /tmp/part32/$i-$1 --res 720x1280 --samples $S --quality final --frames $1-$2 --sheet-only > /tmp/part32/$i-$1.log 2>&1; }
 mkdir -p /tmp/part32; half $A $M & P=$!; half $((M + 1)) $B; wait $P

@@ -7,7 +7,7 @@ writes <engine>/bounce/clips/<clip>/{plan.json, timings.json, captions.json, sub
 - 내레이션: tts.py 줄별 wav 를 감정 태그(쉼/음량)로 이어 붙여 TOTAL 초(2분 45초)로 맞춤
 - 게임 시스템 음성(sys): 살짝 겹친 맑은 울림
 - 자막: 엔진 자막은 끄고 subs.json 으로 overlay.py 에서 아래 자막 하나 (3편 스타일 테두리)
-- 인물: 직접 만든 lv_ 캐릭터 (머릿결 헤어 + 현실감 표정), 넘어짐/눕기 바닥 효과 없음
+- 인물: 직접 만든 mg_ 캐릭터 (머릿결 헤어 + 현실감 표정), 넘어짐/눕기 바닥 효과 없음
 - 음악: 10편부터 장면마다 곡을 바꿈 (CC0 곡 6개, 줄 번호에서 1.5초 겹치며 넘어감)
 """
 import json
@@ -219,12 +219,12 @@ CARRY_MOP = {"rarm.swing": 150, "rarm.raise": 16, "larm.swing": 4}      # 걸레
 STAND_MOP = {"rarm.swing": 60, "rarm.raise": 6, "larm.swing": 4, "head.nod": -4}
 CAST_ARMS = {"arms.swing": (105, 105), "arms.raise": (14, 14), "head.nod": -10, "torso.pitch": -2, "lleg.swing": 14, "rleg.swing": -12}
 
-CAST_MAP = {"he": "lv_hero", "ho": "lv_hero_old", "hh": "lv_hero_home", "bk": "lv_bami", "bb": "lv_bami_big", "gr": "lv_gran", "el": "lv_elder",
-            "mo": "lv_maou", "mt": "lv_maou_sit", "ms": "lv_maou_small", **{"v%d" % i: "lv_vil%d" % i for i in range(10)},
-            **{"w%d" % i: "lv_vil%d" % k for i, k in enumerate((3, 5, 0, 8, 2, 6))}}          # w: 맨 뒷줄에 한 번 더 서는 사람들
-VL, GR, SW, RD, IC, CS, HL, HR, HI = "lv_village", "lv_gorge", "lv_swamp", "lv_road", "lv_ice", "lv_castle", "lv_hall", "lv_halldoor", "lv_hill"
-VD, VS, GD, SWD, RDS, RDW, ICD, CSD = "lv_village_day", "lv_village_sun", "lv_gorge_day", "lv_swamp_day", "lv_road_sun", "lv_road_warm", "lv_ice_day", "lv_castle_dusk"
-HD, HG, HDW, HRO, HID, HIS = "lv_hall_dark", "lv_hall_gold", "lv_hall_dawn", "lv_halldoor_open", "lv_hill_day", "lv_hill_sun"
+CAST_MAP = {"he": "mg_hero", "ho": "mg_hero_old", "hh": "mg_hero_home", "bk": "mg_bami", "bb": "mg_bami_big", "gr": "mg_gran", "el": "mg_elder",
+            "mo": "mg_maou", "mt": "mg_maou_sit", "ms": "mg_maou_small", **{"v%d" % i: "mg_vil%d" % i for i in range(10)},
+            **{"w%d" % i: "mg_vil%d" % k for i, k in enumerate((3, 5, 0, 8, 2, 6))}}          # w: 맨 뒷줄에 한 번 더 서는 사람들
+VL, GR, SW, RD, IC, CS, HL, HR, HI = "mg_village", "mg_gorge", "mg_swamp", "mg_road", "mg_ice", "mg_castle", "mg_hall", "mg_halldoor", "mg_hill"
+VD, VS, GD, SWD, RDS, RDW, ICD, CSD = "mg_village_day", "mg_village_sun", "mg_gorge_day", "mg_swamp_day", "mg_road_sun", "mg_road_warm", "mg_ice_day", "mg_castle_dusk"
+HD, HG, HDW, HRO, HID, HIS = "mg_hall_dark", "mg_hall_gold", "mg_hall_dawn", "mg_halldoor_open", "mg_hill_day", "mg_hill_sun"
 W = dict(world_az=True, drift=0.12)      # 카메라가 계속 다가가는 속도 (%/프레임)
 
 HUG = {"arms.swing": (88, 88), "arms.raise": (-16, -16), "head.nod": 6}
@@ -367,7 +367,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 exec(compile(open(os.path.join(HERE, "beats.py"), encoding="utf8").read(), "beats.py", "exec"))      # BEATS
 
 # ------------------------------------------------------------------ 음악·목소리
-MUSIC_DIR = "/mnt/project-files/32편_레벨이_거꾸로_내려가는_용사/music/"
+MUSIC_DIR = "/mnt/project-files/32편_1분_뒤가_보이는_안경/music/"
 MUSIC_AT = [(0, 1, 0.0, 0.0), (4, 2, 0.0, 0.0), (13, 3, 0.0, -0.5), (17, 4, 0.0, 0.0), (24, 5, 0.0, 0.5), (37, 6, 0.0, 0.0)]          # (시작 줄, 곡 번호, 곡 안 시작 초, dB)
 MUSIC = [(ln, next((f for f in sorted(os.listdir(MUSIC_DIR)) if f.startswith("%d_" % k)), "%d_.wav" % k), off, db) for ln, k, off, db in MUSIC_AT]
 
@@ -418,7 +418,7 @@ def music_bed(subs, total, out):
 
 
 
-# ------------------------------------------------------------------ 표정: 새 표정 세트 rb_ (make_faces_rb.py) -> lv_<인물>_<표정>
+# ------------------------------------------------------------------ 표정: 새 표정 세트 rb_ (make_faces_rb.py) -> mg_<인물>_<표정>
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "engine_ext"))
 from make_faces_rb import talk  # noqa: E402
 
@@ -430,8 +430,8 @@ TALK = True          # 말하는 입 움직임 끄기: False
 def map_faces(beats):
     for b in beats:
         for d in b["do"]:
-            if "face" in d and not d["face"].startswith("lv_"):
-                d["face"] = "lv_%s_%s" % (WHO.get(d["who"], "extra"), d["face"])
+            if "face" in d and not d["face"].startswith("mg_"):
+                d["face"] = "mg_%s_%s" % (WHO.get(d["who"], "extra"), d["face"])
 
 
 def secs(v, wt):
@@ -585,13 +585,13 @@ def main():
     add_talk(beats, times)
     if os.environ.get("DRY"):                          # 아직 없는 인물·소품은 28편 것으로 대신하거나 빼고 구도만 봄
         sys.path.insert(0, os.path.join(eng, "bounce", "render"))
-        src = "".join(open(os.path.join(eng, "bounce", "render", f), encoding="utf8").read() for f in os.listdir(os.path.join(eng, "bounce", "render")) if f.startswith("lv_") and f.endswith(".py"))
+        src = "".join(open(os.path.join(eng, "bounce", "render", f), encoding="utf8").read() for f in os.listdir(os.path.join(eng, "bounce", "render")) if f.startswith("mg_") and f.endswith(".py"))
         import importlib
         try:
             reg = set(importlib.import_module("props").PROPS)
         except Exception:
             reg = set()
-        have = reg | set(re.findall(r"lv_[a-z0-9_]+", src)) | {p["prop"] for b in beats for p in b["props"] if p.get("prop", "").startswith("lv_tag_")}
+        have = reg | set(re.findall(r"mg_[a-z0-9_]+", src)) | {p["prop"] for b in beats for p in b["props"] if p.get("prop", "").startswith("mg_tag_")}
         for b in beats:
             b["props"] = [p for p in b["props"] if p.get("color") == "none" or p.get("prop") in have]
             b["do"] = [d for d in b["do"] if d.get("do") != "hold" or d["item"] in have]

@@ -7,8 +7,8 @@ if [ "$1" = c ]; then
   tar czf /home/user/1/render_pack/32/patch_c.tgz -T /tmp/pack_c.lst; wc -l < /tmp/pack_c.lst; ls -la /home/user/1/render_pack/32/patch_c.tgz; exit 0
 fi
 cd /home/user/1; mkdir -p render_pack/32
-cd /home/user; find eng -type f -newermt "2026-12-24 06:49" -not -path "*/__pycache__/*" -not -path "*/clips/*_tmp/*" -not -path "*/clips/king_thumb/*" -not -path "*/clips/king_shift/segs/*" -not -path "*/clips/king_shift/frames/*" -not -path "*/clips/king_shift/sheet_*" -not -path "*/clips/king_shift/*.mp4" -not -path "*/clips/king_shift/audio/mix.wav" -not -path "*/clips/king_shift/audio/final_audio.wav" -not -path "*/bounce/out*" -not -name ".pack*" > /tmp/pack.lst
-grep "avatars_classic/lv_" /tmp/pack.lst > /tmp/pack_a.lst; grep -v "avatars_classic/lv_" /tmp/pack.lst > /tmp/pack_b.lst
+cd /home/user; find eng -type f -newermt "2026-12-24 12:13" -not -path "*/__pycache__/*" -not -path "*/clips/*_tmp/*" -not -path "*/clips/king_thumb/*" -not -path "*/clips/king_shift/segs/*" -not -path "*/clips/king_shift/frames/*" -not -path "*/clips/king_shift/sheet_*" -not -path "*/clips/king_shift/*.mp4" -not -path "*/clips/king_shift/audio/mix.wav" -not -path "*/clips/king_shift/audio/final_audio.wav" -not -path "*/bounce/out*" -not -name ".pack*" > /tmp/pack.lst
+grep "avatars_classic/mg_" /tmp/pack.lst > /tmp/pack_a.lst; grep -v "avatars_classic/mg_" /tmp/pack.lst > /tmp/pack_b.lst
 rm -f /home/user/1/render_pack/32/patch*.tgz
 split -n l/2 -d /tmp/pack_a.lst /tmp/pack_a_                 # 깃허브 한 파일 100MB 제한 때문에 나눔
 for k in 0 1; do tar cf - -T /tmp/pack_a_0$k | gzip -6 > /home/user/1/render_pack/32/patch_a$k.tgz; done

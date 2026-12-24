@@ -1,13 +1,13 @@
 #!/bin/bash
 # 32편 렌더 창 작업: 미리보기 프레임(540x960 s8 final, 장면마다 몇 장) -> 본 렌더(720x1280 s8 final) 를 맡은 장면만.
 # usage: bash shorts32/remote_job.sh "<seg seg ...>" [pv|main|both]
-#   미리보기 -> /mnt/project-files/32편_레벨이_거꾸로_내려가는_용사/work/pv/<seg>/frames/*.png
-#   본 렌더  -> /mnt/project-files/32편_레벨이_거꾸로_내려가는_용사/render/seg_XX.mp4 (720x1280, 24fps, x264 crf 10 yuv444p)
+#   미리보기 -> /mnt/project-files/32편_1분_뒤가_보이는_안경/work/pv/<seg>/frames/*.png
+#   본 렌더  -> /mnt/project-files/32편_1분_뒤가_보이는_안경/render/seg_XX.mp4 (720x1280, 24fps, x264 crf 10 yuv444p)
 set -e
 REPO=$(cd "$(dirname "$0")/.." && pwd)
 SEGS="$1"; MODE=${2:-both}
 B=${BASEDIR:-/home/user}; export B                       # 빌린 창에서는 BASEDIR=/home/user/ep32 처럼 다른 폴더에 엔진을 풂
-P15="/mnt/project-files/32편_레벨이_거꾸로_내려가는_용사"
+P15="/mnt/project-files/32편_1분_뒤가_보이는_안경"
 OUTD="$P15/render"; PVD="$P15/work/pv"
 (apt-get update >/dev/null 2>&1; apt-get install -y libegl1 libegl-mesa0 libgl1-mesa-dri libgbm1 libvulkan1 mesa-vulkan-drivers ffmpeg >/dev/null 2>&1) || true
 if [ ! -x /tmp/bvenv/bin/python ]; then

@@ -4,7 +4,7 @@
 # usage: bash final.sh
 set -e
 E=/home/user/eng/bounce; C=$E/clips/king_shift
-RES=${RES:-"/mnt/project-files/32편_레벨이_거꾸로_내려가는_용사/render"}
+RES=${RES:-"/mnt/project-files/32편_1분_뒤가_보이는_안경/render"}
 for i in ${SEGLIST:-$(seq 0 78)}; do
   d=$C/segs/$i; rm -rf $d; mkdir -p $d/frames
   m="$RES/seg_$(printf %02d $i).mp4"

@@ -50,7 +50,7 @@ def _slab(bm, cx, cy, cz, w, d, h, r, b, mi, plane="xy", rot=0.0):
 def _desk_bm(bm):
     y, lx, ly = DESK_Y, DESK_W / 2 - 0.25, DESK_D / 2 - 0.27
     _slab(bm, 0, y, DESK_TOP - 0.12, DESK_W, DESK_D, 0.24, 0.20, 0.06, 0)                          # 상판
-    _slab(bm, 0, y + 0.06, DESK_TOP - 0.38, DESK_W - 0.62, DESK_D - 0.50, 0.36, 0.10, 0.04, 2)      # 서랍 칸
+    _slab(bm, 0, y + 0.06, DESK_TOP - 0.33, DESK_W - 0.62, DESK_D - 0.50, 0.26, 0.10, 0.04, 2)      # 서랍 칸
     for s in (-1, 1):
         _slab(bm, s * lx, y + ly, 1.24, 0.24, 0.24, 2.36, 0.08, 0.04, 2)                            # 앞 기둥
         _slab(bm, s * lx, y - 0.05, 0.11, 0.30, DESK_D - 0.12, 0.22, 0.10, 0.05, 2)                  # 썰매 모양 발

@@ -26,9 +26,12 @@ RES = int(os.environ.get("RES", "480"))
 # 이름: (방위각, 올려본 각, 바라보는 상자 lo, hi, 바닥 색, 바닥 높이). 방위각 0 = +y 에서 봄
 GRASS = (0.33, 0.5, 0.25)
 V = {}
+V["mg_garland"] = (0, 0, ((-6, 0, -2.4), (6, 0, 0.3)), GRASS, -4)
+V["mg_mathboard"] = (0, 0, ((-3.5, 0, -1), (3.5, 0, 1)), (0.1, 0.25, 0.16), -4)
+V["mg_broom_h"] = (15, 6, ((-0.8, 0, -2.2), (0.8, 0, 2.6)), GRASS, -2.22)
 for _n, _s in M.SIZES.items():
     _w, _d, _h = _s["size"]
-    V[_n] = (float(os.environ.get("AZ", "0")), 8, ((-_w / 2, -_d / 2, 0), (_w / 2, _d / 2, _h)), GRASS, 0)
+    V.setdefault(_n, (float(os.environ.get("AZ", "0")), 8, ((-_w / 2, -_d / 2, 0), (_w / 2, _d / 2, _h)), GRASS, 0))
 
 
 def setup(col, gz):

@@ -34,7 +34,7 @@ S.LOOKS["mg_yard_sun"] = dict(
     clouds=[(0.6, "#fbc9a4"), (0.85, "#ffe8c4")])
 
 
-def arch(w, z0, z1, n=14, x0=0.0):
+def arch(w, z0, z1, n=32, x0=0.0):
     """둥근 아치 윤곽 (반시계): 아래 오른쪽(+x) -> 꼭대기 -> 아래 왼쪽. w 반폭, z1 = 둥근 부분이 시작하는 높이."""
     return [(x0 + w, z0)] + [(x0 + w * math.cos(math.pi * i / n), z1 + w * math.sin(math.pi * i / n)) for i in range(n + 1)] + [(x0 - w, z0)]
 
@@ -49,14 +49,14 @@ def window(F, G, H, x, y, z, w, h, fr, gl, li, bars=True):
     G.box((x, y, z), (w - 0.1, 0.36, h - 0.1), gl)                                         # 유리 앞면 y+0.18
     t = 0.3
     for s in (-1, 1):
-        F.box((x + s * (w - t) / 2, y + 0.1, z), (t, 0.62, h), fr)
+        F.box((x + s * (w - t) / 2, y + 0.1, z), (t, 0.62, h - 0.12), fr)
         F.box((x, y + 0.08, z + s * (h - t) / 2), (w - 2 * t + 0.1, 0.58, t), fr)
     F.box((x, y + 0.16, z - h / 2 - 0.12), (w + 0.5, 0.9, 0.3), fr)                          # 창턱
     if bars:
         F.box((x, y + 0.06, z), (0.24, 0.52, h - 0.4), fr)
-    for dx, q in ((-0.36, 0.26), (0.02, 0.13)):                                            # 비스듬한 밝은 줄
-        cx, k = x + w * 0.27 + dx, h * 0.24
-        P = [(cx - q, z - k), (cx + q, z - k), (cx + q - 0.5, z + k), (cx - q - 0.5, z + k)]
+    for dx, q in ((-0.2, 0.15), (0.3, 0.08)):                                            # 비스듬한 밝은 줄
+        cx, k = x + w * 0.27 + dx, h * 0.22
+        P = [(cx - q, z - k), (cx + q, z - k), (cx + q - 0.24, z + k), (cx - q - 0.24, z + k)]
         slab(H, P[::-1], y - 0.05, y + 0.26, li)
 
 

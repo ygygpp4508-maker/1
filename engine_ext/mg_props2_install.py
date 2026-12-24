@@ -3,7 +3,7 @@
 
     python mg_props2_install.py <engine_root>
 
-- render/ 에 mg_props2.py, mg_desk_part.py 복사 (game_props, tw_props, yg_props 의 도우미를 씀: 31편 묶음까지 깐 엔진에 이미 있음)
+- render/ 에 mg_props2.py, mg_desk_part.py, mg_digits.json 복사 (game_props, tw_props, yg_props 의 도우미를 씀: 31편 묶음까지 깐 엔진에 이미 있음)
 - kingdom_props.py 끝에서 BUILDERS / SIZES 에 합침 → proplib.build("mg_desk") 등과 propinfo 크기·손 자리에 바로 쓰임
 """
 import os
@@ -13,7 +13,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 eng = sys.argv[1]
 R = os.path.join(eng, "bounce", "render")
-for _f in ("mg_props2.py", "mg_desk_part.py"):
+for _f in ("mg_props2.py", "mg_desk_part.py", "mg_digits.json"):
     shutil.copy(os.path.join(HERE, _f), R)
 
 

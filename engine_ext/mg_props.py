@@ -86,17 +86,17 @@ def _amber(ob, s=1.0):
 
 
 def _shines(k, r, y):
-    """유리의 밝은 줄 두 개 (비스듬한 둥근 막대, 앞면이 유리보다 0.05 앞)."""
+    """유리의 밝은 줄 두 개 (비스듬한 둥근 막대, 앞면이 유리보다 0.15 앞: 폭 1.3 으로 줄여도 0.03 넘게 뜸)."""
     for x, w, h in ((0.30, 0.20, 1.05), (-0.04, 0.115, 0.82)):
-        _pivot(k, "shine", (x * r, y, 0.10 * r), lambda kk: _plate(kk, w * r, h * r, 0.10, SHINE, 0, 0, 0, 0.5 * w * r - 0.011, 0.25, 0.12), rot=(0, 38, 0))
+        _pivot(k, "shine", (x * r, y + 0.11, 0.10 * r), lambda kk: _bevel(_plate(kk, w * r, h * r, 0.22, SHINE, 0, 0, 0, 0.5 * w * r - 0.011, 0.25, 0.12), 0.04), rot=(0, 38, 0))
 
 
 def _lens(k, r, shine=True):
-    """안경알 (원점 = 가운데, 불투명한 옅은 색, 앞면 y = 0.08)."""
-    _crisp(_pivot(k, "lens", (0, 0, 0), lambda kk: _lathe(kk, [(0, -0.08), (r - 0.05, -0.08), (r, -0.04), (r, 0.04), (r - 0.05, 0.08), (0, 0.08)], GLASS, sides=72, rough=0.12), rot=(-90, 0, 0)).children[0], 50)
+    """안경알 (원점 = 가운데, 불투명한 옅은 색, 앞면 y = 0.06)."""
+    _crisp(_pivot(k, "lens", (0, 0, 0), lambda kk: _lathe(kk, [(0, -0.06), (r, -0.06), (r, 0.06), (0, 0.06)], GLASS, sides=72, rough=0.12), rot=(-90, 0, 0)).children[0], 50)
     if shine:
-        _shines(k, r, 0.08)
-        _pivot(k, "back", (0, 0, 0), lambda kk: _shines(kk, r, 0.08), rot=(0, 0, 180))
+        _shines(k, r, 0.0)
+        _pivot(k, "back", (0, 0, 0), lambda kk: _shines(kk, r, 0.0), rot=(0, 0, 180))
 
 
 HIT = (0.30, 0.18)                                            # 금이 모이는 자리 (알 반지름 기준)
@@ -134,12 +134,12 @@ GONE = 2                                                      # 빠져나간 조
 
 def _lens_cracked(k, r, gap=0.11):
     """금이 가고 조각 하나가 빠진 알 (원점 = 가운데). 조각은 도톰하고 틈은 짙은 청회색."""
-    _crisp(_pivot(k, "bk", (0, -0.03, 0), lambda kk: _lathe(kk, [(0, -0.05), (r, -0.05), (r, 0.03), (0, 0.03)], GLASS_DK, sides=72, rough=0.5), rot=(-90, 0, 0)).children[0], 50)   # 앞면 y 0
+    _crisp(_pivot(k, "bk", (0, -0.10, 0), lambda kk: _lathe(kk, [(0, -0.05), (r, -0.05), (r, 0.03), (0, 0.03)], GLASS_DK, sides=72, rough=0.5), rot=(-90, 0, 0)).children[0], 50)   # 앞면 y -0.07
     for i, Q in enumerate(_shard_polys(r - 0.02, gap)):
         if i == GONE:
             continue
         t = 0.10 + 0.035 * (i % 3)
-        _bevel(_prism(k, [(-x, z) for x, z in Q][::-1], t, (GLASS, "#dff0f1", "#bfdbde")[i % 3], "xz", 0.035, rough=0.15), 0.015)
+        _bevel(_prism(k, [(-x, z) for x, z in Q][::-1], t, (GLASS, "#dff0f1", "#bfdbde")[i % 3], "xz", 0.04, rough=0.15), 0.015)
 
 
 def _temple(k, s):
@@ -253,8 +253,180 @@ def mg_lens(k):
     _pivot(k, "l", (0, 0, 0.5), b, scale=0.5 / 1.275)
 
 
+# ================================================================== 공
+def _panel_ball(k, R, N=30):
+    """흰색과 주홍의 큰 조각 공: 여섯 면마다 조각 셋, 사이는 얕고 둥근 골 (원점 = 가운데)."""
+    AX = (((1, 0, 0), (0, 1, 0), (0, 0, 1)), ((-1, 0, 0), (0, 0, 1), (0, 1, 0)), ((0, 1, 0), (0, 0, 1), (1, 0, 0)), ((0, -1, 0), (1, 0, 0), (0, 0, 1)), ((0, 0, 1), (1, 0, 0), (0, 1, 0)), ((0, 0, -1), (0, 1, 0), (1, 0, 0)))
+    E = [-1.0, -1 / 3, 1 / 3, 1.0]                            # 조각 경계 (각도 기준)
+    M = 3 * N // 3
+    V, F, mt = [], [], []
+    for fi, (n, u, v) in enumerate(AX):
+        o = len(V)
+        for j in range(N + 1):
+            for i in range(M + 1):
+                a, b = -1 + 2 * i / M, -1 + 2 * j / N
+                ta, tb = math.tan(a * math.pi / 4), math.tan(b * math.pi / 4)
+                d = [n[c] + ta * u[c] + tb * v[c] for c in range(3)]
+                L = math.sqrt(sum(c * c for c in d))
+                g = min([1 - abs(b)] + [abs(a - e) for e in E])                               # 가까운 골까지 거리
+                q = R * (1 - 0.035 * (1 - _ease(g / 0.10)))
+                V.append(tuple(q * c / L for c in d))
+        for j in range(N):
+            for i in range(M):
+                F.append((o + j * (M + 1) + i, o + j * (M + 1) + i + 1, o + (j + 1) * (M + 1) + i + 1, o + (j + 1) * (M + 1) + i))
+                mt.append(1 if (3 * i // M) == 1 else 0)
+    ob = _mesh(k, V, F, "#fbf7ee", 0.5, mats=mt, extra=((ORANGE, 0.5, 0.0),))
+    import bmesh
+    bm = bmesh.new()
+    bm.from_mesh(ob.data)
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-4 * R)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.to_mesh(ob.data)
+    bm.free()
+    for p in ob.data.polygons:
+        p.use_smooth = True
+    return ob
+
+
+def _spin(p, P0, axis=0, turn=360.0, base=(0, 0, 0)):
+    """P0 프레임에 한 바퀴, 이음매 없이 끝없이 같은 빠르기로 돎."""
+    S = []
+    for j in range(13):
+        e = list(base)
+        e[axis] += turn * j / 12
+        S.append((1 + P0 * j / 12, tuple(e)))
+    _keys(p, "rotation_euler", S, "LINEAR", deg=True)
+    for fc in T._fcurves(p):
+        fc.extrapolation = "LINEAR"
+        for md in list(fc.modifiers):
+            fc.modifiers.remove(md)
+
+
+def mg_ball(k):
+    """흰색과 주홍 큰 조각 공 (지름 1.3, 원점 = 가운데, 24 반복으로 앞(+y)으로 구름)."""
+    _spin(_pivot(k, "ball", (0, 0, 0), lambda kk: _pivot(kk, "b", (0, 0, 0), lambda q: _panel_ball(q, 0.65), rot=(0, 22, 14))), 24, 0, -360)
+
+
+def mg_ball_big(k):
+    """화면으로 날아오는 큰 공 (지름 5, 원점 = 가운데, 24 반복으로 구름)."""
+    _spin(_pivot(k, "ball", (0, 0, 0), lambda kk: _pivot(kk, "b", (0, 0, 0), lambda q: _panel_ball(q, 2.5, 60), rot=(0, 22, 14))), 24, 0, -360)
+
+
+# ================================================================== 급식
+def _leg(k, s=1.0, fine=False):
+    """윤기 나는 닭다리 (z 방향, 뼈 끝이 아래, 원점 = 뼈 끝, 길이 2.4 s, 가장 굵은 폭 1.24 s)."""
+    n, m = (112, 90) if fine else (56, 46)
+    C = _curve([(0.17, 0.62), (0.215, 0.72), (0.23, 0.86), (0.30, 1.05), (0.46, 1.30), (0.60, 1.58), (0.62, 1.84), (0.52, 2.10), (0.32, 2.30), (0.10, 2.39), (0.0, 2.40)], 10)
+    V = []
+    for j in range(m + 1):
+        t = (len(C) - 1) * j / m
+        i0 = min(len(C) - 2, int(t))
+        r, z = (C[i0][c] + (C[i0 + 1][c] - C[i0][c]) * (t - i0) for c in (0, 1))
+        w = _ease((z - 0.75) / 0.6)
+        for i in range(n):
+            a = TAU * i / n
+            q = max(0.004, r) * (1 + w * (0.045 * Y._noise(2.6 * math.cos(a), 2.6 * math.sin(a), 3.2 * z) + 0.05 * math.cos(a)))
+            V.append((s * (q * math.cos(a) + 0.05 * w * math.sin(1.6 * z)), s * 0.92 * q * math.sin(a), s * z))
+    F = [(j * n + i, j * n + (i + 1) % n, (j + 1) * n + (i + 1) % n, (j + 1) * n + i) for j in range(m) for i in range(n)]
+    F += [tuple(range(n)), tuple(m * n + i for i in range(n))]
+    ob = _mesh(k, V, F, "#b9601f", 0.25)
+    _paint(ob, lambda x, y, z: _ramp([(0.0, "#8f4212"), (0.45, "#bd6420"), (0.8, "#dd8a34"), (1.0, "#eda850")], 0.50 + 0.34 * Y._noise(2.3 * x / s, 2.0 * y / s, 1.9 * z / s) - 0.45 * (1 - _ease((z / s - 0.66) / 0.4))), rough=0.24)
+    bone = _curve([(0.0, 0.055), (0.10, 0.05), (0.13, 0.12), (0.12, 0.22), (0.105, 0.36), (0.11, 0.70)], 6)
+    _lathe(k, [(max(0.0, r) * s if i else 0.0, z * s) for i, (r, z) in enumerate(bone)] + [(0.0, 0.70 * s)], "#fff3dc", sides=32, rough=0.5)
+    for sx in (1, -1):
+        k.sphere(1.0, (sx * 0.095 * s, 0, 0.10 * s), "#fff3dc", scale=(0.125 * s, 0.12 * s, 0.10 * s), rough=0.5)
+
+
+def mg_leg_h(k):
+    """윤기 나는 닭다리 (손 소품, 길이 1.9, 뼈를 쥠, 원점 = 뼈 끝)."""
+    _leg(k, 0.8)
+
+
+def mg_leg_big(k):
+    """닭다리 클로즈업 (폭 4 접시 위, 고기 높이 2.2, 김은 5 까지, 48 반복, 원점 = 접시 바닥 가운데)."""
+    _crisp(_lathe(k, [(0, 0), (1.3, 0), (1.5, 0.08), (2.0, 0.34), (2.02, 0.42), (1.94, 0.46), (1.45, 0.24), (1.2, 0.19), (0, 0.19)], "#fbf4e4", sides=96, rough=0.35), 40)
+    _pivot(k, "rim", (0, 0, 0.40), lambda kk: kk.torus(1.98, 0.075, (0, 0, 0), "#4e7a5a", seg=96, ring=16, rough=0.4))
+    for x, y, a, sc in ((-0.75, 0.62, 200, 1.0), (-0.2, 0.95, 250, 1.0), (0.55, 0.55, 300, 0.95)):
+        _pivot(k, "lf", (x, y, 0.38), lambda kk: Y._leaf3(kk, 0.95 * sc, 0.40 * sc, "#6db84a", 0.14), rot=(-12, -14, a))
+    _pivot(k, "leg", (1.72, 0.0, 0.50), lambda kk: _leg(kk, 1.5, True), rot=(0, -72, 6))
+    _steam(k, ((-1.1, -0.3, 0.0), (0.0, -0.4, 0.36), (-0.6, -0.1, 0.7)), 2.2, 2.3, 0.28)
+
+
+def mg_tray_h(k):
+    """급식판 (손 소품, 폭 2.5, 밥·국·김치·달걀말이와 닭다리, 원점 = 바닥, 손바닥 위에 얹힘)."""
+    O = _round_rect(2.5, 1.7, 0.24, 8)
+    _bevel(_prism(k, O, 0.12, STEEL, "xy", 0.06, rough=0.35), 0.03)
+    m, q = len(O), 12
+    V = []
+    for i in range(m):
+        (xa, ya), (xb, yb) = O[i - 1], O[(i + 1) % m]
+        L = math.hypot(xb - xa, yb - ya)
+        for j in range(q):
+            a = TAU * j / q
+            V.append((O[i][0] + 0.07 * math.cos(a) * (yb - ya) / L, O[i][1] - 0.07 * math.cos(a) * (xb - xa) / L, 0.17 + 0.12 * math.sin(a)))
+    _mesh(k, V, [(i * q + j, i * q + (j + 1) % q, ((i + 1) % m) * q + (j + 1) % q, ((i + 1) % m) * q + j) for i in range(m) for j in range(q)], STEEL_DK, 0.35)
+
+    def dish(cx, cy, r, fn):
+        _pivot(k, "cup", (cx, cy, 0.12), lambda kk: (_crisp(_lathe(kk, [(0, -0.02), (r - 0.03, -0.02), (r, 0.16), (r + 0.03, 0.19), (r - 0.02, 0.21), (r - 0.07, 0.08), (0, 0.08)], "#e3e8ec", sides=48, rough=0.35), 50), fn(kk)))
+
+    def rice(kk):
+        _polar(kk, lambda dx, dy, dz: (1 + 0.03 * Y._noise(6 * dx, 6 * dy, 6 * dz)) / math.sqrt((dx / 0.40) ** 2 + (dy / 0.40) ** 2 + (dz / 0.30) ** 2), "#fffaf0", (0, 0, 0.12), 56, 28, rough=0.8)
+
+    def soup(kk):
+        kk.cyl(0.40, 0.08, (0, 0, 0.13), "#e0a24a", sides=48, rough=0.25, bevel=0.0)
+        for i, (x, y) in enumerate(((0.12, 0.10), (-0.15, 0.04), (0.02, -0.17))):
+            kk.box((0.17, 0.17, 0.12), (x, y, 0.21), "#fff6e2", rot=(0, 0, 25 * i), rough=0.6, bevel=0.03)
+
+    def kimchi(kk):
+        r = random.Random(3)
+        for i in range(7):
+            a = i * 2.4
+            _pivot(kk, "km", (0.17 * math.cos(a) * (i > 0), 0.17 * math.sin(a) * (i > 0), 0.13 + 0.05 * (i % 3)), lambda q_: q_.sphere(1.0, (0, 0, 0), ("#d8492c", "#ef7a4a", "#f3d9a8")[i % 3], scale=(0.17, 0.11, 0.08), rough=0.4), rot=(r.uniform(-20, 20), r.uniform(-20, 20), r.uniform(0, 180)))
+    dish(0.62, -0.36, 0.45, rice)
+    dish(-0.62, -0.36, 0.45, soup)
+    dish(0.78, 0.46, 0.33, kimchi)
+    for i in range(3):                                        # 달걀말이
+        _pivot(k, "egg", (0.18 - 0.27 * i, 0.50, 0.30), lambda kk: (kk.cyl(0.19, 0.21, (0, 0, 0), "#f8cf58", rot=(0, 90, 0), sides=32, rough=0.6, bevel=0.04), kk.torus(0.10, 0.028, (0.105, 0, 0), "#e79c3a", rot=(0, 90, 0), seg=28, ring=8, rough=0.6)))
+    _pivot(k, "leg", (-0.42, 0.56, 0.32), lambda kk: _leg(kk, 0.36), rot=(0, -82, -14))
+
+
+# ================================================================== 시험지와 분필
+def mg_paper100(k):
+    """백 점 시험지 (손 소품, 폭 1.5, 높이 1.95, 붉은 100 과 밑줄 두 개, 글씨 없음, 원점 = 아래 가운데, 앞 +y)."""
+    W, H, n = 1.5, 1.95, 24
+
+    def bow(x):
+        return 0.09 * (2 * x / W) ** 2                        # 양옆이 살짝 앞으로 휜 종이
+    V, F = [], []
+    for sg in (1, -1):
+        for j in range(3):
+            for i in range(n + 1):
+                x = -W / 2 + W * i / n
+                V.append((x, bow(x) + sg * 0.03, H * j / 2))
+    N = n + 1
+    for s in (0, 1):
+        F += [(s * 3 * N + j * N + i, s * 3 * N + j * N + i + 1, s * 3 * N + (j + 1) * N + i + 1, s * 3 * N + (j + 1) * N + i) for j in range(2) for i in range(n)]
+    for j in range(2):
+        for i in (0, n):
+            F.append((j * N + i, (j + 1) * N + i, 3 * N + (j + 1) * N + i, 3 * N + j * N + i))
+    for j in (0, 2):
+        F += [(j * N + i, j * N + i + 1, 3 * N + j * N + i + 1, 3 * N + j * N + i) for i in range(n)]
+    _crisp(_mesh(k, V, F, "#fffdf6", 0.85), 40)
+    _pivot(k, "num", (0, 0.07, 1.06), lambda kk: _number(kk, "100", 0.62, RED, 0.08, gap=0.02), rot=(0, 6, 0))
+    for z, w, r in ((0.92, 0.60, 0.042), (0.78, 0.46, 0.038)):
+        _stube(k, [(w, 0.075, z - 0.05), (0.1, 0.055, z + 0.01), (-w, 0.075, z + 0.05)], [0.02, r, 0.02], RED, n=10, sides=14, rough=0.5, emit=0.08)
+    for z, a, b in ((0.52, 0.52, -0.52), (0.36, 0.52, -0.38), (0.20, 0.52, -0.46)):              # 푼 자리는 도톰한 옅은 띠 (글씨 아님)
+        _stube(k, [(a, bow(a) + 0.03, z), ((a + b) / 2, bow((a + b) / 2) + 0.03, z), (b, bow(b) + 0.03, z)], [0.036, 0.036, 0.036], "#b9c6cf", n=10, sides=12, rough=0.8)
+
+
+def mg_chalk_h(k):
+    """분필 (손 소품, 길이 1.0, 원점 = 아래 끝)."""
+    _crisp(_lathe(k, [(0, 0), (0.095, 0), (0.105, 0.015), (0.092, 0.94), (0.075, 0.985), (0, 1.0)], "#fffdf4", sides=32, rough=0.9), 50)
+
+
 # ------------------------------------------------------------------ 목록
-NAMES = "mg_glass mg_glass_big mg_glass_fall mg_glass_broken mg_glass_broken_h mg_lens".split()
+NAMES = ("mg_glass mg_glass_big mg_glass_fall mg_glass_broken mg_glass_broken_h mg_lens "
+         "mg_ball mg_ball_big mg_tray_h mg_leg_h mg_leg_big mg_paper100 mg_chalk_h").split()
 _NS_PART = ("steam", "spark_")                                # 빛·김은 그림자를 안 만듦
 
 
@@ -283,3 +455,10 @@ SIZES = {
     "mg_lens": dict(size=(1.0, 0.12, 1.0), hand=True, grip=(0.0, 0.40, -0.80), hold_rot=_R90),
     "mg_glass_big": dict(size=(6.0, 5.2, 3.0)), "mg_glass_fall": dict(size=(2.4, 2.8, 4.6)), "mg_glass_broken": dict(size=(2.1, 2.6, 1.0)),
 }
+SIZES.update({
+    "mg_ball": dict(size=(1.3, 1.3, 1.3)), "mg_ball_big": dict(size=(5.0, 5.0, 5.0)), "mg_leg_big": dict(size=(4.1, 4.1, 5.0)),
+    "mg_tray_h": dict(size=(2.65, 1.85, 0.7), hand=True, grip=(0.0, 0.50, -1.05), hold_rot=_R90),
+    "mg_leg_h": dict(size=(1.0, 0.95, 1.95), hand=True, grip=(0.0, -0.22, -0.70), hold_rot=_R90),
+    "mg_paper100": dict(size=(1.5, 0.2, 1.95), hand=True, grip=(0.0, 0.05, -1.10), hold_rot=_R90),
+    "mg_chalk_h": dict(size=(0.21, 0.21, 1.0), hand=True, grip=(0.0, -0.05, -0.75), hold_rot=_R90),
+})

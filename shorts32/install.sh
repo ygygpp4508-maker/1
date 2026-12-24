@@ -9,6 +9,6 @@ for d in "$W"/*/code; do
 done
 cd $X
 for f in mg_*install*.py; do [ -f "$f" ] && echo "- $f" && $PY $f $E 2>&1 | tail -1; done
-$PY make_faces_rb.py $E mg:hero,girl,teach,kid,extra 2>&1 | tail -1
+[ -f "$E/.mgfaces32" ] || $PY make_faces_rb.py $E mg:hero,girl,teach,kid,extra 2>&1 | tail -1
 if [ "$1" != nocast ]; then for f in mg_cast.py mg_cast_b.py; do $PY $f $E 2>&1 | tail -1 & done; wait; fi
 cp "$W/32편 효과음/sfx/"*.wav $E/assets/sfx/

@@ -1,6 +1,11 @@
 #!/bin/bash
 # 32편 렌더 팩: 22편·26편 팩 위에 덮어쓸, 32편에서 바뀐 파일만 -> render_pack/32/patch.tgz (앞편 팩은 원격 창에서 먼저 풂)
 set -e
+# 두 번째부터: `bash build_pack.sh c` = 큰 묶음은 그대로 두고 그 뒤 바뀐 파일만 patch_c.tgz 로
+if [ "$1" = c ]; then
+  cd /home/user; find eng -type f -newer /home/user/1/render_pack/32/patch_b.tgz -not -path "*/__pycache__/*" -not -path "*/clips/king_thumb/*" -not -path "*/clips/king_shift/segs/*" -not -path "*/clips/king_shift/frames/*" -not -name "*.mp4" -not -name "mix.wav" -not -name "final_audio.wav" -not -path "*/bounce/out*" -not -name ".pack*" > /tmp/pack_c.lst
+  tar czf /home/user/1/render_pack/32/patch_c.tgz -T /tmp/pack_c.lst; wc -l < /tmp/pack_c.lst; ls -la /home/user/1/render_pack/32/patch_c.tgz; exit 0
+fi
 cd /home/user/1; mkdir -p render_pack/32
 cd /home/user; find eng -type f -newermt "2026-12-24 06:49" -not -path "*/__pycache__/*" -not -path "*/clips/*_tmp/*" -not -path "*/clips/king_thumb/*" -not -path "*/clips/king_shift/segs/*" -not -path "*/clips/king_shift/frames/*" -not -path "*/clips/king_shift/sheet_*" -not -path "*/clips/king_shift/*.mp4" -not -path "*/clips/king_shift/audio/mix.wav" -not -path "*/clips/king_shift/audio/final_audio.wav" -not -path "*/bounce/out*" -not -name ".pack*" > /tmp/pack.lst
 grep "avatars_classic/lv_" /tmp/pack.lst > /tmp/pack_a.lst; grep -v "avatars_classic/lv_" /tmp/pack.lst > /tmp/pack_b.lst

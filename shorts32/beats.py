@@ -36,7 +36,7 @@ SW_LOW = {"rarm.swing": 34, "rarm.raise": 16, "larm.swing": -8, "larm.raise": 12
 SW_RDY = {"rarm.swing": 74, "rarm.raise": 12, "larm.swing": 26, "larm.raise": 16, "torso.pitch": 8, "lleg.swing": 16, "rleg.swing": -14, "head.nod": -4}
 SW_UP = {"rarm.swing": 150, "rarm.raise": 26, "larm.swing": 20, "larm.raise": 26, "torso.pitch": -6, "torso.twist": -14, "lleg.swing": 20, "rleg.swing": -16, "head.nod": -6}
 SW_DN = {"rarm.swing": 52, "rarm.raise": -22, "larm.swing": -22, "larm.raise": 20, "torso.pitch": 18, "torso.twist": 20, "lleg.swing": 28, "rleg.swing": -24, "head.nod": -6}
-SW_SKY = {"rarm.swing": 164, "rarm.raise": 14, "larm.swing": 6, "larm.raise": 18, "head.nod": -10}
+SW_SKY = {"rarm.swing": 116, "rarm.raise": 24, "larm.swing": 6, "larm.raise": 18, "head.nod": -10}
 SW_TWO = {"rarm.swing": 66, "rarm.raise": -20, "larm.swing": 62, "larm.raise": -26, "torso.pitch": 10, "head.nod": 6}   # 두 손으로 겨우
 SW_TWOU = {"rarm.swing": 88, "rarm.raise": -18, "larm.swing": 84, "larm.raise": -24, "torso.pitch": 2, "head.nod": 2}
 TIRED = {"torso.pitch": 16, "head.nod": 12, "arms.swing": (24, 24), "arms.raise": (4, 4)}
@@ -47,7 +47,7 @@ M_IDLE = {"arms.swing": (6, 6), "arms.raise": (20, 20), "head.nod": 8}
 M_OPEN = {"arms.swing": (24, 24), "arms.raise": (62, 62), "head.nod": 4, "torso.pitch": -4}
 M_POINT = {"rarm.swing": 88, "rarm.raise": 0, "larm.swing": -6, "larm.raise": 22, "head.nod": 8}
 M_LAUGH = {"arms.swing": (-8, -8), "arms.raise": (34, 34), "torso.pitch": -10, "head.nod": -14}
-M_UP = {"rarm.swing": 160, "rarm.raise": 16, "larm.swing": 30, "larm.raise": 30, "torso.pitch": -6, "head.nod": 10}
+M_UP = {"rarm.swing": 118, "rarm.raise": 24, "larm.swing": 30, "larm.raise": 30, "torso.pitch": -6, "head.nod": 10}
 M_REEL = {"arms.swing": (60, 60), "arms.raise": (56, 56), "torso.pitch": -18, "head.nod": -16}
 REACH = {"arms.swing": (62, 62), "arms.raise": (4, 4), "head.nod": 12}
 
@@ -96,9 +96,9 @@ def mote_to(name, a, b, t0, t1, up=2.4, n=10):
 GL = (0.0, -11.0)              # 바위 거인 자리
 BEATS = [
     # ================= 1 나는, 이길 때마다 약해진다.
-    B(SW, {"he": [0.0, 5.4, 0]}, look=SWD,
+    B(SW, {"he": [-1.7, 5.4, 0]}, look=SWD,
       do=[sword("he"), kp("he", SW_DN), fc("he", "determined"), fc("he", "flustered", "w2"), *ramp("he", SW_DN, SW_LOW, "w1", 0.0), look("he", 0, -22, "w2")],
-      props=[P("lv_toad_flip", 0.0, -7.0, 0.0, name="td", delay=-0.3), tag("drop80", 0.0, 5.4, delay="w2"), cv(0.0, 2.0, 0.0, 10.4, 10.8)],
+      props=[P("lv_toad_flip", 3.6, -4.6, 0.0, name="td", delay=-0.3), tag("drop80", -1.7, 5.4, delay="w2"), cv(0.2, 3.4, 0.0, 9.0, 9.4)],
       shots=[vshot(0, size=0.58, el=4, fov=54)],
       sfx=[["lv_hit_big", 0.0, 0.5], ["lv_splash", 0.1, 0.4], ["lv_leveldown", "w2", 0.55]]),
     # 2a 남들은 레벨 0으로 태어나는데,
@@ -125,10 +125,10 @@ BEATS = [
       shots=[vshot(0, size=0.58, el=5, fov=54)],
       sfx=[["lv_cheer_clap", 0.0, 0.5]]),
     # 4a 마왕의 레벨은 100.
-    B(HL, {"mo": [0.0, -2.0, 0]}, look=HD, text="마왕의 레벨은 백.",
-      do=[fc("mo", "cold"), kp("mo", M_IDLE), fc("mo", "smug", "w2")],
-      props=[tag(100, 0.0, -2.0, 10.6, scale=1.5), cv(0.0, -2.0, 0.0, 11.0, 13.4)],
-      shots=[vshot(0, size=0.60, el=-6, fov=56)],
+    B(HL, {"mt": [0.0, -12.0, 0]}, look=HD, text="마왕의 레벨은 백.",
+      do=[dict(who="mt", do="sit", on="throne", at=-1.0, sway=0.25, slow=3.0), fc("mt", "cold"), kp("mt", {"arms.swing": (52, 52), "arms.raise": (22, 22), "head.nod": 8}, 0), fc("mt", "smug", "w2")],
+      props=[tag(100, 0.0, -10.4, 13.4, scale=1.5), cv(0.0, -12.0, 1.4, 11.0, 14.4)],
+      shots=[vshot(0, size=0.60, el=-4, fov=54)],
       sfx=[["lv_dark", 0.0, 0.6], ["lv_fire", 0.0, 0.25]]),
     # 4b 딱 하나만 더 올리면 됐다.
     B(VL, {"he": [0.0, 6.6, 0]}, look=VD, text="딱 하나만 더 올리면 됐다.",
@@ -138,13 +138,13 @@ BEATS = [
       sfx=[["lv_tag", "w1", 0.45], ["lv_birds", 0.0, 0.25]]),
     # 5a 열일곱 살, 첫 괴물을 만났다.
     B(GR, {}, look=GD, text="열일곱 살, 첫 괴물을 만났다.",
-      props=[P("lv_golem_walk", 0.0, -20.0, 0.0, name="gl", path=[[0.0, 0.0, -20.0, 0, 0.0], [3.4, 0.0, -8.0, 0, 0.0]]), cv(0.0, -10.0, 0.0, 13.0, 14.0)],
+      props=[P("lv_golem_walk", 0.0, -20.0, 0.0, name="gl", path=[[0.0, 0.0, -20.0, 0, 0.0], [3.4, 0.0, -6.4, 0, 0.0]]), cv(0.0, -10.0, 0.0, 13.0, 14.0)],
       shots=[vshot(0, size=0.62, el=0, fov=56)],
       sfx=[["lv_stomps", 0.0, 0.65], ["lv_golem_roar", "w2", 0.45]]),
     # 5b 바위 거인이, 빵집 아이를 쫓고 있었다.
     B(GR, {"bk": [0.0, 0.0, 0]}, look=GD, text="바위 거인이, 빵집 아이를 쫓고 있었다.",
       do=[run("bk", 0.0, 16.0, 0.0, pace=0.8, stride=0.8), fc("bk", "scream")],
-      props=[P("lv_golem_walk", 0.0, -12.0, 0.0, name="gl", path=[[0.0, 0.0, -13.0, 0, 0.0], [3.2, 0.0, -1.0, 0, 0.0]])],
+      props=[P("lv_golem_walk", 0.0, -12.0, 0.0, name="gl", path=[[0.0, 0.0, -13.0, 0, 0.0], [3.2, 0.0, -0.2, 0, 0.0]])],
       shots=[sh(0, "bk", 0.27, "chest", 0, el=9, fov=58, follow=True, **W)],
       sfx=[["lv_stomps", 0.0, 0.6], ["lv_run", 0.0, 0.5]]),
     # 6a 용사: 멈춰라!
@@ -563,7 +563,7 @@ BEATS += [
 ]
 
 # 소리의 세기 봉우리가 늦게 오는 효과음은 그만큼 먼저 틀어 화면 동작과 맞춤 (README 표를 받으면 채움)
-SFX_LEAD = {}
+SFX_LEAD = {"lv_golem_roar": 0.3, "lv_unlock": 0.12, "lv_armor": 0.1, "lv_truth": 0.35, "lv_whoosh": 0.2, "lv_slime_leap": 0.1}
 for _b in BEATS:
     for _s in _b["sfx"]:
         _d = SFX_LEAD.get(_s[0])

@@ -8,14 +8,14 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-SCENE = '''    B(RM, {"kw": [0.0, 3.4, 0]}, look=RDAY,
-      do=[hold("kw", "lv_scanner", 0), pose("kw", {"rarm.swing": 88, "rarm.raise": 26, "larm.swing": 20, "larm.raise": 62}, 0.0, keep=True), fc("kw", "shock")],
-      props=[mk("view", 0.0, 3.4, -1.0, 4.7, 6.2)],
-      shots=[vshot(0, "view", size=0.66, el=1, fov=52)]),
+SCENE = '''    B(HL, {"ho": [0.0, 6.4, 0], "mo": [0.0, -1.6, 0]}, look=HD,
+      do=[kp("ho", {"arms.swing": (24, 24), "arms.raise": (34, 34)}), fc("ho", "shock"), fc("mo", "smug"), kp("mo", {"arms.swing": (40, 40), "arms.raise": (58, 58), "head.nod": 12})],
+      props=[tag(1, 2.6, 6.4, 5.0, name="t1", scale=0.9, yaw=-8), tag(100, 0.0, -1.6, 10.6, name="t2", scale=1.4), mk("view", 0.0, 6.4, -0.9, 5.6, 9.4)],
+      shots=[vshot(0, "view", size=0.80, el=0, fov=56)]),
 '''
 b = open(os.path.join(HERE, "beats.py"), encoding="utf8").read()
-i = b.index("    # 1a ", b.index("BEATS = ["))
-b = b[:i] + SCENE + b[b.index("    # 2 ", i):]
+i = b.index("    # =", b.index("BEATS = ["))
+b = b[:i] + SCENE + b[b.index("    # 2a ", i):]
 tmp = "/tmp/thumb_beats.py"
 open(tmp, "w", encoding="utf8").write(b)
 s = open(os.path.join(HERE, "build_clip.py"), encoding="utf8").read()

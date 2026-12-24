@@ -220,7 +220,7 @@ STAND_MOP = {"rarm.swing": 60, "rarm.raise": 6, "larm.swing": 4, "head.nod": -4}
 CAST_ARMS = {"arms.swing": (105, 105), "arms.raise": (14, 14), "head.nod": -10, "torso.pitch": -2, "lleg.swing": 14, "rleg.swing": -12}
 
 CAST_MAP = {"he": "lv_hero", "ho": "lv_hero_old", "hh": "lv_hero_home", "bk": "lv_bami", "bb": "lv_bami_big", "gr": "lv_gran", "el": "lv_elder",
-            "mo": "lv_maou", "ms": "lv_maou_small", **{"v%d" % i: "lv_vil%d" % i for i in range(10)},
+            "mo": "lv_maou", "mt": "lv_maou_sit", "ms": "lv_maou_small", **{"v%d" % i: "lv_vil%d" % i for i in range(10)},
             **{"w%d" % i: "lv_vil%d" % k for i, k in enumerate((3, 5, 0, 8, 2, 6))}}          # w: 맨 뒷줄에 한 번 더 서는 사람들
 VL, GR, SW, RD, IC, CS, HL, HR, HI = "lv_village", "lv_gorge", "lv_swamp", "lv_road", "lv_ice", "lv_castle", "lv_hall", "lv_halldoor", "lv_hill"
 VD, VS, GD, SWD, RDS, RDW, ICD, CSD = "lv_village_day", "lv_village_sun", "lv_gorge_day", "lv_swamp_day", "lv_road_sun", "lv_road_warm", "lv_ice_day", "lv_castle_dusk"
@@ -422,8 +422,8 @@ def music_bed(subs, total, out):
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "engine_ext"))
 from make_faces_rb import talk  # noqa: E402
 
-WHO = {"he": "hero", "ho": "hero", "hh": "hero", "bk": "bami", "bb": "bami", "gr": "gran", "el": "elder", "mo": "maou", "ms": "maou"}
-SPK = {"hero": ("he", "ho", "hh"), "bami": ("bk", "bb"), "gran": ("gr",), "elder": ("el",), "maou": ("mo", "ms")}
+WHO = {"he": "hero", "ho": "hero", "hh": "hero", "bk": "bami", "bb": "bami", "gr": "gran", "el": "elder", "mo": "maou", "mt": "maou", "ms": "maou"}
+SPK = {"hero": ("he", "ho", "hh"), "bami": ("bk", "bb"), "gran": ("gr",), "elder": ("el",), "maou": ("mo", "mt", "ms")}
 TALK = True          # 말하는 입 움직임 끄기: False
 
 
@@ -585,7 +585,13 @@ def main():
     add_talk(beats, times)
     if os.environ.get("DRY"):                          # 아직 없는 인물·소품은 28편 것으로 대신하거나 빼고 구도만 봄
         sys.path.insert(0, os.path.join(eng, "bounce", "render"))
-        have = set(os.environ["DRY"].split(","))
+        src = "".join(open(os.path.join(eng, "bounce", "render", f), encoding="utf8").read() for f in os.listdir(os.path.join(eng, "bounce", "render")) if f.startswith("lv_") and f.endswith(".py"))
+        import importlib
+        try:
+            reg = set(importlib.import_module("props").PROPS)
+        except Exception:
+            reg = set()
+        have = reg | set(re.findall(r"lv_[a-z0-9_]+", src)) | {p["prop"] for b in beats for p in b["props"] if p.get("prop", "").startswith("lv_tag_")}
         for b in beats:
             b["props"] = [p for p in b["props"] if p.get("color") == "none" or p.get("prop") in have]
             b["do"] = [d for d in b["do"] if d.get("do") != "hold" or d["item"] in have]

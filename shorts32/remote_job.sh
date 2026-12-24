@@ -22,7 +22,7 @@ BASE=$(ls "$REPO"/render_pack/22/eng.tgz.part*); PATCH="$(ls "$REPO"/render_pack
 mkdir -p $B; PACK=$(cat $PATCH | md5sum | cut -c1-12)
 if [ "$(cat $B/eng/.pack32 2>/dev/null)" != "$PACK" ]; then
   rm -rf /tmp/main32 /tmp/pv32r
-  if [ ! -f $B/eng/.pack32 ]; then rm -rf $B/eng; mkdir -p $B; cat $BASE | tar xz -C $B; fi
+  if [ ! -f $B/eng/.pack32 ]; then rm -rf $B/eng; mkdir -p $B; cat $BASE | tar xz -C $B; else PATCH=$(ls "$REPO"/render_pack/32/patch*.tgz); fi      # 이미 32편 엔진이면 32편 묶음만 다시 풂
   for p in $PATCH; do tar xzf "$p" -C $B; done
   echo "$PACK" > $B/eng/.pack32
 fi

@@ -10,5 +10,5 @@ done
 cd $X
 for f in lv_*install*.py; do [ -f "$f" ] && echo "- $f" && $PY $f $E 2>&1 | tail -1; done
 $PY make_faces_rb.py $E lv:hero,bami,gran,elder,maou,extra 2>&1 | tail -1
-if [ "$1" != nocast ]; then for f in lv_cast.py lv_cast_b.py; do [ -f $f ] && $PY $f $E 2>&1 | tail -2; done; fi
+if [ "$1" != nocast ]; then for f in lv_cast.py lv_cast_b.py; do $PY $f $E 2>&1 | tail -1 & done; wait; fi
 cp "$W/32편 효과음/sfx/"*.wav $E/assets/sfx/

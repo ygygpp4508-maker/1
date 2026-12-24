@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""엔진 클립 만들기 (32편): "무덤에서 깨어난 왕의 첫 출근".
+"""엔진 클립 만들기 (32편): "레벨이 거꾸로 내려가는 용사".
 
 usage: python build_clip.py <engine_root> <voice_dir> [clip_name]
 writes <engine>/bounce/clips/<clip>/{plan.json, timings.json, captions.json, subs.json, audio/vo.wav, audio/music.wav}
@@ -219,13 +219,12 @@ CARRY_MOP = {"rarm.swing": 150, "rarm.raise": 16, "larm.swing": 4}      # 걸레
 STAND_MOP = {"rarm.swing": 60, "rarm.raise": 6, "larm.swing": 4, "head.nod": -4}
 CAST_ARMS = {"arms.swing": (105, 105), "arms.raise": (14, 14), "head.nod": -10, "torso.pitch": -2, "lleg.swing": 14, "rleg.swing": -12}
 
-CAST_MAP = {"kg": "lv_king", "kw": "lv_king_work", "kp": "lv_king_past", "kd": "lv_king_gold", "na": "lv_nare", "ko": "lv_kong", "md": "lv_maid",
-            "m2": "lv_maid2", "m3": "lv_maid3", "ge": "lv_gen", "q0": "lv_poor0", "q1": "lv_poor1", "q2": "lv_poor2",
-            "p0": "lv_ppl0", "p1": "lv_ppl1", "p2": "lv_ppl2", "p3": "lv_ppl3", "p4": "lv_ppl4"}
-TB, PA, RM, ST = "lv_tomb", "lv_past", "lv_store", "lv_street"
-TDK, TOP, PCOLD, PWARM = "lv_tomb_dark", "lv_tomb_open", "lv_past_cold", "lv_past_warm"
-RDAY, RNT, ROFF, RGLOW = "lv_store_day", "lv_store_night", "lv_store_off", "lv_store_glow"
-SDAY, SNT, SOFF, SDAWN = "lv_street_day", "lv_street_night", "lv_street_off", "lv_street_dawn"
+CAST_MAP = {"he": "lv_hero", "ho": "lv_hero_old", "hh": "lv_hero_home", "bk": "lv_bami", "bb": "lv_bami_big", "gr": "lv_gran", "el": "lv_elder",
+            "mo": "lv_maou", "ms": "lv_maou_small", **{"v%d" % i: "lv_vil%d" % i for i in range(10)},
+            **{"w%d" % i: "lv_vil%d" % k for i, k in enumerate((3, 5, 0, 8, 2, 6))}}          # w: 맨 뒷줄에 한 번 더 서는 사람들
+VL, GR, SW, RD, IC, CS, HL, HR, HI = "lv_village", "lv_gorge", "lv_swamp", "lv_road", "lv_ice", "lv_castle", "lv_hall", "lv_halldoor", "lv_hill"
+VD, VS, GD, SWD, RDS, RDW, ICD, CSD = "lv_village_day", "lv_village_sun", "lv_gorge_day", "lv_swamp_day", "lv_road_sun", "lv_road_warm", "lv_ice_day", "lv_castle_dusk"
+HD, HG, HDW, HRO, HID, HIS = "lv_hall_dark", "lv_hall_gold", "lv_hall_dawn", "lv_halldoor_open", "lv_hill_day", "lv_hill_sun"
 W = dict(world_az=True, drift=0.12)      # 카메라가 계속 다가가는 속도 (%/프레임)
 
 HUG = {"arms.swing": (88, 88), "arms.raise": (-16, -16), "head.nod": 6}
@@ -369,8 +368,8 @@ exec(compile(open(os.path.join(HERE, "beats.py"), encoding="utf8").read(), "beat
 
 # ------------------------------------------------------------------ 음악·목소리
 MUSIC_DIR = "/mnt/project-files/32편_레벨이_거꾸로_내려가는_용사/music/"
-MUSIC = [(0, "1_무덤_mystery_plucked.wav", 0.0, 0.0), (5, "2_첫출근_cheery.wav", 0.0, -1.0), (14, "3_밤의가게_calm.wav", 0.0, -0.5),
-         (23, "4_꺼진불_melancholy_violin.wav", 15.0, 0.0), (33, "5_천년의불_piano_climax.wav", 45.0, 0.0), (35, "6_환한아침_joyful_piano.wav", 0.0, 0.0)]
+MUSIC_AT = [(0, 1, 0.0, 0.0), (4, 2, 0.0, 0.0), (13, 3, 0.0, -0.5), (17, 4, 0.0, 0.0), (24, 5, 0.0, 0.5), (37, 6, 0.0, 0.0)]          # (시작 줄, 곡 번호, 곡 안 시작 초, dB)
+MUSIC = [(ln, next((f for f in sorted(os.listdir(MUSIC_DIR)) if f.startswith("%d_" % k)), "%d_.wav" % k), off, db) for ln, k, off, db in MUSIC_AT]
 
 
 def fx_voice(x, spk):
@@ -423,8 +422,8 @@ def music_bed(subs, total, out):
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "engine_ext"))
 from make_faces_rb import talk  # noqa: E402
 
-WHO = {"kg": "king", "kw": "king", "kp": "king", "kd": "king", "na": "nare", "ko": "kong"}
-SPK = {"king": ("kg", "kw", "kp", "kd"), "nare": ("na",), "kong": ("ko",), "gen": ("ge",)}
+WHO = {"he": "hero", "ho": "hero", "hh": "hero", "bk": "bami", "bb": "bami", "gr": "gran", "el": "elder", "mo": "maou", "ms": "maou"}
+SPK = {"hero": ("he", "ho", "hh"), "bami": ("bk", "bb"), "gran": ("gr",), "elder": ("el",), "maou": ("mo", "ms")}
 TALK = True          # 말하는 입 움직임 끄기: False
 
 
@@ -590,7 +589,7 @@ def main():
         for b in beats:
             b["props"] = [p for p in b["props"] if p.get("color") == "none" or p.get("prop") in have]
             b["do"] = [d for d in b["do"] if d.get("do") != "hold" or d["item"] in have]
-        for k_, a_ in dict(kg="yg_mujin_nolid", kw="yg_mujin_nolid", kp="yg_mujin_nolid", kd="yg_mujin_nolid", na="yg_pot1", ko="yg_sodam", md="yg_sodam", m2="yg_pot1", m3="yg_pot1", ge="yg_bello_sit", q0="yg_vil0", q1="yg_vil2", q2="yg_sodam", p0="yg_vil0", p1="yg_vil2", p2="yg_pot1", p3="yg_vil2", p4="yg_vil0").items():
+        for k_, a_ in {k: "yg_vil0" if k[0] in "vw" else "yg_mujin_nolid" for k in CAST_MAP}.items():
             if not os.path.isdir(os.path.join(eng, "assets", "avatars_classic", CAST_MAP[k_])):
                 CAST_MAP[k_] = a_
     used = {k for b in beats for k in b["place"]}
@@ -599,7 +598,8 @@ def main():
     open(story, "w").write("import os, sys\nsys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "
                            "\"..\", \"..\", \"tools\"))\nimport plan_story\nFPS, SEGMENTS, frames_of, build = "
                            "plan_story.load(os.path.dirname(os.path.abspath(__file__)))\n")
-    music_bed(subs, TOTAL, os.path.join(clip, "audio", "music.wav"))
+    if not os.environ.get("DRY"):
+        music_bed(subs, TOTAL, os.path.join(clip, "audio", "music.wav"))
     print(json.dumps(dict(clip=clip, speech=round(speech, 1), gaps=round(sum(gaps), 1), end=round(t, 1), beats=len(beats),
                           cast=len(CAST_MAP))))
 

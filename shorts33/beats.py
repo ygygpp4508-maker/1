@@ -137,7 +137,7 @@ BEATS = [
     # 12 뭉치: 온이야, 여름은, 정말 반짝반짝하다!
     B(BS, {"mv": [-2.0, 3.4, 335], "on": [2.0, 3.6, 25]}, look=BDAY,
       do=[fc("mv", "awe"), fc("mv", "excited", "w2"), *ramp("mv", {}, PRAY, "w0", 0.0), look("mv", -26, -4, "w1"), fc("on", "smile"), look("on", 26, 0, 0.0)],
-      props=[P("sv_spark", 0.0, 0.0, 2.0, name="sp")],
+      props=[P("sv_spark", 0.0, 0.0, 2.0, name="sp", show=0, hide="w2")],
       shots=[solo(0, "mv", 0.49, -6, 0), duo("w2", ["mv", "on"], 0.36, 0, 3)],
       sfx=[["sv_bus", 0.0, 0.3], ["sv_warm", "w2", 0.4]]),
     # 뭉치는 창밖에 보이는 모든 것에, 인사를 했다.

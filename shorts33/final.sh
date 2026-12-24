@@ -5,7 +5,7 @@
 set -e
 E=/home/user/eng/bounce; C=$E/clips/snow_trip
 RES=${RES:-"/mnt/project-files/33편_눈사람의_여름휴가/render"}
-for i in ${SEGLIST:-$(seq 0 ${LAST:-70})}; do
+for i in ${SEGLIST:-$(seq 0 ${LAST:-77})}; do
   d=$C/segs/$i; rm -rf $d; mkdir -p $d/frames
   m="$RES/seg_$(printf %02d $i).mp4"
   if [ -f /tmp/main33/$i/frames/0001.png ] && [ ! -f "$m" ] && grep -q DONE$i /tmp/main33/$i.log; then

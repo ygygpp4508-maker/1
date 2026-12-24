@@ -41,7 +41,7 @@ def vest():
     return ex, [("Torso", lambda: front, MOSS, "plain"), ("Torso", lambda: edge, MOSS_D, "plain"), ("Torso", BTN(-0.68, 0.44, 0.11, -0.66), GOLD, "plain")]
 
 
-def foot(l, y0, y1, w, col, inner=0.47):
+def foot(l, y0, y1, w, col, inner):
     """발에 씌우는 상자. 안쪽 면은 다리 속에서 멈춰, 걸을 때 두 신발이 서로 파고들지 않음."""
     s = -1 if l == LEGS[0] else 1
     return (l, [(s * (w / 2 - inner) / 2, (y0 + y1) / 2, 0, w / 2 + inner, y1 - y0, w)], col)
@@ -49,7 +49,7 @@ def foot(l, y0, y1, w, col, inner=0.47):
 
 def sneakers(col, legs=LEGS):
     """운동화: 몸체 + 도톰한 밑창 + 발등 띠."""
-    out = [foot(l, -0.97, -0.54, 1.13, col) for l in legs] + [foot(l, -1.03, -0.85, 1.25, SOLE, 0.44) for l in legs]
+    out = [foot(l, -0.97, -0.54, 1.13, col, 0.44) for l in legs] + [foot(l, -1.03, -0.85, 1.25, SOLE, 0.485) for l in legs]
     return out + [(l, [(0, -0.68, -0.6, 0.6, 0.12, 0.12)], SOLE if col != SOLE_W else "#DDD6C6") for l in legs]
 
 

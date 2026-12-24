@@ -195,7 +195,7 @@ BEATS = [
       sfx=[["mg_heart", 0.0, 0.5], ["mg_future", 0.0, 0.35]]),
     # 14a 의자는 넘어져 있고,
     B(CL, {}, look=CD, lens=1, text="의자는 넘어져 있고,",
-      props=[DESK_E, cv(2.3, 3.0, -0.7, 3.2, 2.4)],
+      props=[DESK_E, cv(2.3, 3.0, -1.7, 3.2, 2.4)],
       shots=[sh(0, "prop:cv", 0.46, "chest", 6, el=34, fov=48, move="push", amount=0.02, world_az=True, drift=0.06)],
       sfx=[["mg_chair", 0.0, 0.4], ["mg_future", 0.0, 0.35]]),
     # 14b 애들은 모두, 겁먹은 얼굴이었다.

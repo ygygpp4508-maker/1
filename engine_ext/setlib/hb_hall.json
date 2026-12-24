@@ -1,0 +1,3 @@
+{"use": "Korean middle school 2nd-floor hallway: classroom doors 2-1..2-4, lockers, bulletin board, sports-day poster, snack shop window at x=-36 (8편)",
+ "look": "hb_in", "surface": "tile", "ambience": null, "stage": [-40, -4.5, 40, 5.0],
+ "regions": [[[-900, -900, 900, 900], "tile"]], "lanes": [[-40, 3.5, 40, 3.5]], "spots": [[-14, 2, 180], [14, 2, 180]]}

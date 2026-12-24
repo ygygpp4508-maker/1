@@ -1,0 +1,1 @@
+{"use": "The key room trap: a stone room whose middle floor drops into a deep pit, a gold key glowing on a pedestal beyond the pit, wall candles; kids stand on the solid front floor.", "look": "cs_hall", "surface": "concrete", "ambience": null, "stage": [-6, 2, 6, 8], "regions": [[[-10, 1, 10, 9], "concrete"]], "lanes": [[-6, 6, 6, 6]], "spots": [[-5, 6, 180], [5, 6, 180]]}

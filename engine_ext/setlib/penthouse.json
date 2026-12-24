@@ -1,0 +1,10 @@
+{
+  "use": "the chairman's penthouse at the top of the Belora tower: full glass wall with the night city, golden desk, white sofa",
+  "look": "server",
+  "surface": "wood",
+  "ambience": null,
+  "stage": [-14, -12, 14, 14],
+  "regions": [[[-200, -200, 200, 200], "wood"]],
+  "lanes": [],
+  "spots": []
+}

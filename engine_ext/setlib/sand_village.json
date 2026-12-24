@@ -1,0 +1,10 @@
+{
+  "use": "round desert village inside the bottom bulb of a giant hourglass: cobbled plaza at origin, stone monument, adobe houses, palms, sand stream falling into a pile behind (look sand_day / sand_dusk / sand_night)",
+  "look": "sand_day",
+  "surface": "concrete",
+  "ambience": null,
+  "stage": [-16, -14, 16, 18],
+  "regions": [[[-900, -900, 900, 900], "concrete"]],
+  "lanes": [[-40, 14, 40, 14]],
+  "spots": [[-12, 10, 200], [12, 10, 160]]
+}

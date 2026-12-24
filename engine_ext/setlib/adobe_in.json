@@ -1,0 +1,3 @@
+{"use": "inside Doyun's round adobe house: curved earth wall behind (-y), wooden beams, sunlit windows, shelves with pots, rug (look adobe_in)",
+ "look": "adobe_in", "surface": "wood", "ambience": null, "stage": [-10, -8, 10, 8],
+ "regions": [[[-900, -900, 900, 900], "wood"]], "lanes": [[-10, 4, 10, 4]], "spots": [[-6, 2, 200], [6, 2, 160]]}

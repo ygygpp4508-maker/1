@@ -1,0 +1,3 @@
+{"use": "the forbidden edge of the village: wind-rippled dunes up to a huge curved glass wall at y=-14; beyond it the giant's dark room and a far desk-lamp glow (look sand_dusk / sand_night)",
+ "look": "sand_dusk", "surface": "grass", "ambience": null, "stage": [-12, -10, 12, 10],
+ "regions": [[[-900, -900, 900, 900], "grass"]], "lanes": [[-30, 6, 30, 6]], "spots": [[-6, 4, 200], [6, 4, 160]]}

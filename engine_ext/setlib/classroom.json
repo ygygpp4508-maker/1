@@ -1,0 +1,9 @@
+{
+  "use": "classroom, lesson, teacher, blackboard, desks, parents' open class, school indoors",
+  "look": "hall",
+  "surface": "wood",
+  "ambience": null,
+  "stage": [-9, -2, 9, 6],
+  "lanes": [],
+  "spots": [[-12, 3, 120], [12, 4, 220]]
+}

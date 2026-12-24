@@ -1,0 +1,10 @@
+{
+  "use": "underground drainage tunnel of the future city: arched block walls, water channel behind the actors, pipes, green work lamps, wall terminal",
+  "look": "sewer",
+  "surface": "concrete",
+  "ambience": null,
+  "stage": [-20, 3, 20, 10],
+  "regions": [[[-100, 3, 100, 11], "concrete"]],
+  "lanes": [[-60, 6, 60, 6]],
+  "spots": []
+}

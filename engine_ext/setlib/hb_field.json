@@ -1,0 +1,3 @@
+{"use": "school sports field on sports day: dirt ground, track lines, tug-of-war center line, podium, blue/white team tents, goals, sandpit at x 21 (8편)",
+ "look": "hb_noon", "surface": "grass", "ambience": null, "stage": [-24, -14, 24, 14],
+ "regions": [[[-900, -900, 900, 900], "grass"]], "lanes": [[-40, 20, 40, 20]], "spots": [[-12, 8, 180], [12, 8, 180]]}

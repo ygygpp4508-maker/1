@@ -1,0 +1,10 @@
+{
+  "use": "Yuna's small capsule studio apartment, future city: capsule bed, desk, window with neon night view, smart mirror spot",
+  "look": "neon_in",
+  "surface": "wood",
+  "ambience": null,
+  "stage": [-12, -10, 12, 10],
+  "regions": [[[-15, -13, 15, 13], "wood"]],
+  "lanes": [],
+  "spots": []
+}

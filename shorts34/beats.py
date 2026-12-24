@@ -69,7 +69,7 @@ BEATS = [
       sfx=[["wl_cape", 0.0, 0.5], ["wl_shine", "w2", 0.4]]),
     # 3b 못 여는 문이 없는, 도둑이다.
     B(SQ, {"jb": [0.0, 5.8, 0]}, look=SDAY, text="못 여는 문이 없는, 도둑이다.",
-      do=[hold("jb", "wl_key", 0), pose("jb", {"rarm.swing": 50, "rarm.raise": 20}, 0, keep=True), fc("jb", "smug"), fc("jb", "wink", "w4"), *ramp("jb", {"rarm.swing": 50, "rarm.raise": 20}, {"rarm.swing": 84, "rarm.raise": 26, "head.tilt": 6}, "w2", 0.0)],
+      do=[hold("jb", "wl_key", 0), pose("jb", {"rarm.swing": 40, "rarm.raise": 24}, 0, keep=True), fc("jb", "smug"), fc("jb", "wink", "w4"), *ramp("jb", {"rarm.swing": 40, "rarm.raise": 24}, {"rarm.swing": 60, "rarm.raise": 36, "head.tilt": 6}, "w2", 0.0)],
       shots=[solo(0, "jb", 0.45, -5, -1, fov=54)],
       sfx=[["wl_shine", "w4", 0.45], ["wl_village", 0.0, 0.25]]),
     # A 세상 어떤 자물쇠도, 내 앞에선, 삼 초를 못 버틴다.
@@ -84,7 +84,7 @@ BEATS = [
       shots=[solo(0, "jb", 0.48, 4, -2, amount=0.1)],
       sfx=[["wl_cape", "w0", 0.4], ["wl_shine", "w3", 0.45]]),
     # 5 그런데 마을 사람들이, 좀 이상했다.
-    B(SQ, {"v0": [2.7, 2.6, 335], "v1": [-2.7, 2.6, 25], "v2": [0.0, 0.4, 0]}, look=SDAY,
+    B(SQ, {"v0": [2.9, 3.2, 338], "v1": [-2.9, 2.8, 22], "v2": [0.0, 1.4, 0]}, look=SDAY,
       do=[fc("v0", "flustered"), fc("v1", "worried"), fc("v2", "flustered"), look("v0", -20, 0, 0.0), look("v1", 20, 0, 0.0), look("v0", 24, 0, "w3"), look("v1", -24, 0, "w3"), look("v2", 28, 0, "w3")],
       shots=[duo(0, ["v0", "v1", "v2"], 0.31, 0, 4, fov=54)],
       sfx=[["wl_village", 0.0, 0.35], ["wl_sus", "w3", 0.4]]),
@@ -235,8 +235,8 @@ BEATS = [
       sfx=[["wl_hearth", 0.0, 0.4]]),
     # 24a 따뜻한 난로와,
     B(RM, {}, look=WARM, text="따뜻한 난로와,",
-      props=[FULL(0.0, -4.0, 0.0, 9.6, 10.4)],
-      shots=[vshot(0, size=0.62, el=4, fov=56)],
+      props=[FULL(0.0, -4.0, -0.4, 7.6, 6.8)],
+      shots=[vshot(0, size=0.56, el=0, fov=56)],
       sfx=[["wl_hearth", 0.0, 0.55]]),
     # 24b 갓 구운 빵,
     B(RM, {}, look=WARM, text="갓 구운 빵,",
@@ -261,8 +261,8 @@ BEATS = [
     # 25 벽에는, 오래된 글씨가 있었다.
     B(RM, {"jb": [1.6, 1.8, 192]}, look=WARM,
       do=[look("jb", 0, -10, 0.0)],
-      props=[P("wl_writing", 0.0, -6.7, 3.4, name="wr"), FULL(0.0, -3.0, 0.4, 8.0, 9.0)],
-      shots=[vshot(0, size=0.60, el=2, fov=54)],
+      props=[P("wl_writing", 0.0, -6.7, 3.4, name="wr"), FULL(0.0, -3.0, 0.0, 8.0, 7.6)],
+      shots=[vshot(0, size=0.56, el=0, fov=54)],
       sfx=[["wl_hearth", 0.0, 0.35], ["wl_hum", "w1", 0.4]]),
     # 26a 배고프면 먹고, 추우면 자고 가렴.
     B(RM, {}, look=WARM, text="배고프면 먹고, 추우면 자고 가렴.",
@@ -302,8 +302,8 @@ BEATS = [
     # 31a 그런데, 아무도 들어오지 않았다.
     B(RM, {"jq": [2.2, 3.0, 300]}, look=WAJAR, text="그런데, 아무도 들어오지 않았다.",
       do=[fc("jq", "worried"), look("jq", -20, 0, 0.0), pose("jq", {"arms.swing": (50, 50), "arms.raise": (-20, -20)}, 0, keep=True)],
-      props=[FULL(0.0, 1.0, 0.0, 9.0, 9.4)],
-      shots=[vshot(0, size=0.60, el=4, fov=56)],
+      props=[FULL(0.0, 1.0, 0.0, 8.0, 7.2)],
+      shots=[vshot(0, size=0.56, el=1, fov=56)],
       sfx=[["wl_hearth", 0.0, 0.35], ["wl_nothing", "w1", 0.35]]),
     # 31b 문틈으로, 밖을 보니.
     B(RM, {"jq": [0.0, 6.0, 0]}, look=WARM, text="문틈으로, 밖을 보니.",
@@ -379,7 +379,7 @@ BEATS = [
       shots=[solo(0, "sy", 0.42, -4, 1, fov=54)],
       sfx=[["wl_flash", 0.0, 0.4], ["wl_hearth", 0.0, 0.3]]),
     # 37a 할머니는, 꼬마만 하던,
-    B(DO, {"gk": [0.0, 3.4, 180]}, look=DSNOW, text="할머니는, 꼬마만 하던,",
+    B(DO, {"gk": [0.3, 0.9, 186]}, look=DSNOW, text="할머니는, 꼬마만 하던,",
       do=[pose("gk", {"arms.swing": (40, 40), "arms.raise": (-24, -24), "torso.pitch": 6}, 0, keep=True)],
       props=[P("wl_snowfall", 0.0, 2.0, 0.0, name="sn"), FULL(0.0, 0.0, 0.0, 7.8, 8.8)],
       shots=[vshot(0, size=0.60, el=4, fov=56)],
@@ -439,8 +439,8 @@ BEATS = [
     # 41b 자물쇠 고치는 사람이 됐다.
     B(SH, {"jw": [0.0, -0.8, 0]}, look=SHOP, text="자물쇠 고치는 사람이 됐다.",
       do=[fc("jw", "proud"), hold("jw", "wl_lock_h", 0), pose("jw", {**GIVEB, "rarm.swing": 88}, 0, keep=True)],
-      props=[FULL(0.0, 0.0, 0.0, 8.4, 9.0)],
-      shots=[vshot(0, size=0.60, el=5, fov=56)],
+      props=[FULL(0.0, 0.0, 0.2, 7.6, 7.2)],
+      shots=[vshot(0, size=0.58, el=2, fov=56)],
       sfx=[["wl_bell", 0.0, 0.5], ["wl_tinker", "w1", 0.45]]),
     # 42a 그리고 이 자물쇠만은,
     B(DO, {"jw": [1.6, 1.0, 205]}, look=DDAY, text="그리고 이 자물쇠만은,",
@@ -506,7 +506,7 @@ BEATS = [
       sfx=[["wl_snow", 0.0, 0.35], ["wl_put", "w6", 0.5], ["wl_warm", "w4", 0.4]]),
     # 47a 세상에서 제일 약한 자물쇠는,
     B(DO, {}, look=DSNOWA, text="세상에서 제일 약한 자물쇠는,",
-      props=[P("wl_basket", 1.0, 0.6, 0.0, name="ba"), P("wl_cat_sit", -1.6, 1.4, 0.0, name="ct"), P("wl_snowfall", 0.0, 2.0, 0.0, name="sn"), FULL(0.0, -1.0, 0.0, 7.8, 8.8)],
+      props=[P("wl_basket", 1.0, 0.6, 0.0, name="ba"), P("wl_cat_sit", -1.7, 0.2, 0.0, name="ct"), P("wl_snowfall", 0.0, 2.0, 0.0, name="sn"), FULL(0.0, -1.0, -0.9, 7.8, 8.8)],
       shots=[vshot(0, size=0.60, el=5, fov=56)],
       sfx=[["wl_snow", 0.0, 0.4], ["wl_warm", 0.0, 0.35]]),
     # 47b 오늘도, 아무도 안 열었다.

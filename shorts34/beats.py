@@ -428,7 +428,7 @@ BEATS = [
       sfx=[["wl_night", 0.0, 0.2]]),
     # F 할머니: 그럼! 너는 오늘, 여기 온 적도 없단다.
     B(DO, {"gr": [0.0, 5.8, 0]}, look=NOPEN,
-      do=[fc("gr", "laugh"), fc("gr", "wink", "w3"), pose("gr", HUSH, 0, keep=True)],
+      do=[fc("gr", "laugh"), fc("gr", "wink", "w3"), pose("gr", {"rarm.swing": 44, "rarm.raise": 4, "larm.swing": 14, "larm.raise": 4, "head.nod": 4, "head.tilt": 5}, 0, keep=True)],
       shots=[solo(0, "gr", 0.50, 4, 0, amount=0.1)],
       sfx=[["wl_warm", 0.0, 0.4], ["wl_shine", "w5", 0.35]]),
     # 41a 그날부터 나는, 도둑질을 그만두고,

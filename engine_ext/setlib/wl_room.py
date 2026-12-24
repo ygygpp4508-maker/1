@@ -105,7 +105,7 @@ def build(rng, lk):
             K.herbs(H, x, -3.2, CEIL - 0.62, 0.9, c)
         H.build()
         L = K.SB("wl_r_lamp")                                                             # 양옆 들보에 매단 둥근 등 (가운데 글씨판을 가리지 않게)
-        for lx, ly, lz in ((4.7, 5.2, CEIL - 1.35), (-4.7, 1.0, CEIL - 1.55)):
+        for lx, ly, lz in ((4.7, 5.2, CEIL - 1.35), (-5.95, 1.0, CEIL - 1.55)):
             lamp(L, lx, ly, lz)
         L.build(shadows=False)
     # ---------------- 빛: 난로 (주황, 숨 쉬듯 48 반복) + 얼굴 채움

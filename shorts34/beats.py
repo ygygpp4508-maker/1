@@ -116,9 +116,9 @@ BEATS = [
       shots=[solo(0, "kd", 0.45, -4, 3, fov=54)],
       sfx=[["wl_pop", 0.0, 0.4], ["wl_comic", "w4", 0.4]]),
     # 10 할머니가, 꼬마의 입을, 얼른 막았다.
-    B(SQ, {"kd": [0.0, 5.6, 0], "gr": [0.7, 3.9, 350]}, look=SDAY,
-      do=[fc("kd", "shock"), fc("gr", "flustered"), pose("gr", {"arms.swing": (30, 30), "arms.raise": (-6, -6)}, 0, keep=True), *ramp("gr", {"arms.swing": (30, 30), "arms.raise": (-6, -6)}, {"arms.swing": (56, 56), "arms.raise": (-12, -12), "torso.pitch": 8, "head.nod": -4}, "w2", -0.1), fc("kd", "flustered", "w2"), look("gr", 24, 0, "w3")],
-      props=[P("wl_sweat", 0.7, 3.9, 4.0, name="sw", show="w2", scale=0.8)],
+    B(SQ, {"kd": [1.35, 5.2, 14], "gr": [-1.55, 4.7, 24]}, look=SDAY,
+      do=[fc("kd", "shock"), fc("gr", "flustered"), pose("gr", {"rarm.swing": 20, "rarm.raise": 20, "larm.swing": 12, "larm.raise": 10}, 0, keep=True), *ramp("gr", {"rarm.swing": 20, "rarm.raise": 20, "larm.swing": 12, "larm.raise": 10}, {"rarm.swing": 88, "rarm.raise": 34, "larm.swing": 18, "larm.raise": 14, "torso.pitch": 4}, "w2", -0.1), fc("kd", "flustered", "w2"), look("gr", -26, 0, "w3")],
+      props=[P("wl_sweat", -1.55, 4.7, 4.0, name="sw", show="w2", scale=0.8)],
       shots=[duo(0, ["kd", "gr"], 0.36, 0, 6)],
       sfx=[["wl_mouth", "w2", 0.6], ["wl_sweat", "w3", 0.4]]),
     # 11a 수상하다.
@@ -240,8 +240,8 @@ BEATS = [
       sfx=[["wl_hearth", 0.0, 0.55]]),
     # 24b 갓 구운 빵,
     B(RM, {}, look=WARM, text="갓 구운 빵,",
-      props=[P("wl_table", 0.0, 5.0, 0.6, name="tb"), BIG],
-      shots=[vshot(0, size=0.52, el=4)],
+      props=[P("wl_table", 0.0, 5.0, 0.0, name="tb"), mk("cv", 0.0, 5.2, -0.6, 6.4, 5.4)],
+      shots=[vshot(0, size=0.54, el=5)],
       sfx=[["wl_warm", 0.0, 0.4], ["wl_hearth", 0.0, 0.3]]),
     # 24c 그리고 두꺼운 이불.
     B(RM, {"jb": [0.0, 5.6, 0]}, look=WARM, text="그리고 두꺼운 이불.",
@@ -266,8 +266,8 @@ BEATS = [
       sfx=[["wl_hearth", 0.0, 0.35], ["wl_hum", "w1", 0.4]]),
     # 26a 배고프면 먹고, 추우면 자고 가렴.
     B(RM, {}, look=WARM, text="배고프면 먹고, 추우면 자고 가렴.",
-      props=[P("wl_writing", 0.0, 5.0, 1.2, name="wr"), mk("cv", 0.0, 5.2, 0.9, 6.2, 5.6)],
-      shots=[vshot(0, size=0.46, el=1)],
+      props=[P("wl_writing", 0.0, -6.7, 3.4, name="wr"), mk("cv", 0.0, -6.3, 2.4, 6.0, 5.4)],
+      shots=[vshot(0, size=0.46, el=-3)],
       sfx=[["wl_warm", 0.0, 0.4], ["wl_hearth", 0.0, 0.3]]),
     # 26b 아무한테도, 말 안 할게.
     B(RM, {"jb": [0.0, 5.8, 0]}, look=WARM, text="아무한테도, 말 안 할게.",
@@ -381,7 +381,7 @@ BEATS = [
     # 37a 할머니는, 꼬마만 하던,
     B(DO, {"gk": [0.3, 0.9, 186]}, look=DSNOW, text="할머니는, 꼬마만 하던,",
       do=[pose("gk", {"arms.swing": (40, 40), "arms.raise": (-24, -24), "torso.pitch": 6}, 0, keep=True)],
-      props=[P("wl_snowfall", 0.0, 2.0, 0.0, name="sn"), FULL(0.0, 0.0, 0.0, 7.8, 8.8)],
+      props=[P("wl_snowfall", 0.0, -1.6, 0.0, name="sn"), FULL(0.0, 0.0, 0.0, 7.8, 8.8)],
       shots=[vshot(0, size=0.60, el=4, fov=56)],
       sfx=[["wl_flash", 0.0, 0.4], ["wl_snow", 0.0, 0.4]]),
     # 37b 아주 추운 겨울에.
@@ -493,7 +493,7 @@ BEATS = [
       shots=[solo(0, "nw", 0.51, -4, 3, fov=54)],
       sfx=[["wl_snow", 0.0, 0.35]]),
     # I 제비: 그래. 네가, 처음이야.
-    B(SQ, {"nw": [2.0, 5.2, 25], "jo": [-1.8, 4.6, 336]}, look=SSNOW,
+    B(SQ, {"nw": [2.4, 5.0, 25], "jo": [-2.3, 4.4, 336]}, look=SSNOW,
       do=[fc("jo", "smile"), look("jo", -12, 14, 0.0), pose("jo", GIVEB, 0, keep=True), fc("nw", "smile"), look("nw", 12, -14, 0.0)],
       props=[P("wl_snowfall", 0.0, -2.5, 0.0, name="sn")],
       shots=[duo(0, ["nw", "jo"], 0.35, 0, 3, fov=54)],

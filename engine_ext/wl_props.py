@@ -683,7 +683,7 @@ def wl_trap_fire(k):
 
 
 # ================================================================== 바구니, 장작, 양말, 등불
-def _basket(k, s=1.0):
+def _basket(k, s=1.0, rise=1.0):
     """천 덮인 빵 바구니 (폭 1.9 s, 높이 1.7 s, 원점 = 바닥)."""
     W1, W2 = "#c08a4c", "#9c6a35"
     _lathe(k, [(0, 0.02 * s), (0.62 * s, 0.02 * s), (0.7 * s, 0.1 * s), (0.86 * s, 0.7 * s), (0.78 * s, 0.7 * s), (0.6 * s, 0.2 * s), (0, 0.2 * s)], W1, sides=56, rough=0.9)
@@ -714,7 +714,7 @@ def _basket(k, s=1.0):
     F += [(m * n + i, m * n + (i + 1) % n, o + m * n + (i + 1) % n, o + m * n + i) for i in range(n)]
     ob = _mesh(k, V, F, "#efe1c6", 0.9)
     _paint(ob, lambda x, y, z: _ramp([(0.0, "#efe1c6"), (0.68, "#efe1c6"), (0.70, "#d9584a"), (0.82, "#d9584a"), (0.84, "#efe1c6")], math.hypot(x, y - 0.02 * s) / s), rough=0.9)
-    P_ = [(0.86 * s * math.cos(a), -0.02 * s, (0.7 + 1.0 * math.sin(a)) * s) for a in [math.pi * i / 16 for i in range(17)]]
+    P_ = [(0.86 * s * math.cos(a), -0.02 * s, (0.7 + rise * math.sin(a)) * s) for a in [math.pi * i / 16 for i in range(17)]]
     _stube(k, P_, 0.075 * s, W2, sides=16, rough=0.9)
 
 
@@ -892,8 +892,8 @@ def wl_bread_bit(k):
 
 
 def wl_basket_h(k):
-    """천 덮인 빵 바구니 (손 소품, 손잡이를 쥠: 원점 = 손잡이 꼭대기, 바구니는 아래로 1.6)."""
-    _pivot(k, "b", (0, 0, -1.70 * 0.92), lambda kk: _basket(kk, 0.92))
+    """천 덮인 빵 바구니 (손 소품, 손잡이를 쥠: 원점 = 손잡이 꼭대기, 바구니는 아래로 1.85. 주먹에 닿지 않게 손잡이가 wl_basket 보다 높음)."""
+    _pivot(k, "b", (0, 0, -2.10 * 0.88), lambda kk: _basket(kk, 0.88, 1.4))
 
 
 def wl_logs_h(k):
@@ -960,8 +960,8 @@ SIZES = {
     "wl_cat": dict(size=(3.6, 2.6, 3.4)), "wl_cat_sit": dict(size=(3.6, 2.6, 3.4)), "wl_trap_arrows": dict(size=(9.5, 3.0, 2.4)), "wl_trap_fire": dict(size=(8.4, 2.1, 4.6)),
     "wl_basket": dict(size=(1.95, 1.95, 1.8)), "wl_logs": dict(size=(2.1, 1.5, 1.4)), "wl_socks": dict(size=(1.4, 1.1, 1.1)), "wl_sweat": dict(size=(3.4, 0.4, 2.4)),
     "wl_snowfall": dict(size=(14.0, 4.0, 11.0)), "wl_spark": dict(size=(10.0, 2.0, 9.0)), "wl_lantern_st": dict(size=(2.1, 1.1, 5.4)), "wl_burnt": dict(size=(7.2, 4.7, 5.2)), "wl_steps": dict(size=(1.5, 10.2, 0.07)),
-    "wl_bread": dict(size=(1.3, 1.3, 0.76), hand=True, grip=(0.0, 0.42, -1.3), hold_rot=_R90), "wl_bread_bit": dict(size=(1.3, 1.3, 0.76), hand=True, grip=(0.0, 0.42, -1.3), hold_rot=_R90),
-    "wl_basket_h": dict(size=(1.8, 1.8, 1.7), hand=True, grip=(0.0, -0.1, -1.35), hold_rot=_R90), "wl_logs_h": dict(size=(2.1, 1.5, 1.4), hand=True, grip=(-1.5, -0.35, -1.6), hold_rot=_R90),
-    "wl_key": dict(size=(0.92, 0.35, 2.6), hand=True, grip=(0.0, 0.2, -1.3), hold_rot=_R90), "wl_hammer": dict(size=(0.35, 1.1, 1.95), hand=True, grip=(0.0, -0.45, -1.3), hold_rot=_R90),
-    "wl_lantern": dict(size=(1.05, 1.05, 1.9), hand=True, grip=(0.0, -0.45, -1.35), hold_rot=_R90), "wl_lock_h": dict(size=(1.35, 0.72, 1.85), hand=True, grip=(0.0, 0.42, -1.3), hold_rot=_R90),
+    "wl_bread": dict(size=(1.3, 1.3, 0.76), hand=True, grip=(0.0, -0.22, -1.15), hold_rot=_R90), "wl_bread_bit": dict(size=(1.3, 1.3, 0.76), hand=True, grip=(0.0, -0.22, -1.15), hold_rot=_R90),
+    "wl_basket_h": dict(size=(1.8, 1.8, 2.0), hand=True, grip=(0.0, 0.0, -0.88), hold_rot=_R90), "wl_logs_h": dict(size=(2.1, 1.5, 1.4), hand=True, grip=(-1.5, -0.35, -1.6), hold_rot=_R90),
+    "wl_key": dict(size=(0.92, 0.35, 2.6), hand=True, grip=(0.0, -0.55, -0.76), hold_rot=_R90), "wl_hammer": dict(size=(0.35, 1.1, 1.95), hand=True, grip=(0.0, -0.6, -0.76), hold_rot=_R90),
+    "wl_lantern": dict(size=(1.05, 1.05, 1.9), hand=True, grip=(0.0, -0.42, -0.8), hold_rot=_R90), "wl_lock_h": dict(size=(1.35, 0.72, 1.85), hand=True, grip=(0.0, 0.0, -1.18), hold_rot=_R90),
 }

@@ -109,10 +109,10 @@ BEATS = [
       shots=[solo(0, "mq", 0.44, 5, -3, fov=54)],
       sfx=[["sv_pop", "w3", 0.45], ["sv_comic", "w3+0.3", 0.35]]),
     # 10a 우리는 할머니가 준 얼음 상자를 끌고,
-    B(YD, {"gm": [2.5, 3.0, 25], "on": [-1.6, 5.0, 340]}, look=YSUM, text="우리는 할머니가 준 얼음 상자를 끌고,",
+    B(YD, {"gm": [2.8, 2.6, 25], "on": [-2.6, 4.2, 340]}, look=YSUM, text="우리는 할머니가 준 얼음 상자를 끌고,",
       do=[fc("gm", "smile"), fc("on", "worried"), look("on", 30, 0, 0.0), *ramp("gm", {}, {"rarm.swing": 14, "rarm.raise": 96, "head.tilt": 5}, "w1", 0.0), fc("on", "smile", "w3")],
       props=[P("sv_icebox", 0.6, 6.4, 0.0, name="ib")],
-      shots=[duo(0, ["gm", "on", "prop:ib"], 0.34, 0, 6, fov=54)],
+      shots=[duo(0, ["gm", "on", "prop:ib"], 0.31, 0, 6, fov=54)],
       sfx=[["sv_birds", 0.0, 0.35], ["sv_cicada", 0.0, 0.25]]),
     # 10b 길을 나섰다.
     B(YD, {"on": [1.7, 1.0, 0], "mv": [-2.0, 0.6, 0]}, look=YSUM, text="길을 나섰다.",
@@ -409,8 +409,8 @@ BEATS = [
       sfx=[["sv_wavebig", 0.0, 0.6]]),
     # 38b 선글라스와, 조개만 남았다.
     B(BC, {}, look=BDUSK, text="선글라스와, 조개만 남았다.",
-      props=[P("sv_end", 0.0, 5.0, 0.0, name="ed"), mk("cv", 0.0, 5.0, 0.0, 6.6, 5.0)],
-      shots=[vshot(0, size=0.50, el=20)],
+      props=[P("sv_end", 0.0, 5.0, 0.0, name="ed"), mk("cv", 0.0, 5.0, 0.0, 4.2, 2.4)],
+      shots=[vshot(0, size=0.50, el=30)],
       sfx=[["sv_waves", 0.0, 0.4], ["sv_shell", "w1", 0.45]]),
     # 39a 그리고 겨울.
     B(YD, {}, look=YSNOW, text="그리고 겨울.",

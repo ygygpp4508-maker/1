@@ -398,8 +398,12 @@ def music_bed(subs, total, out):
         raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(off), "-t", str(seg), "-i", MUSIC_DIR + f, "-f", "f32le",
                               "-ac", "1", "-ar", str(SR), "-"], capture_output=True, check=True).stdout
         x = np.frombuffer(raw, np.float32).copy()
-        rms = np.sqrt(np.mean(x[: int(min(len(x), 30 * SR))] ** 2)) + 1e-6       # 곡마다 크기를 맞춤
-        x = x / rms * 0.08 * 10 ** (db / 20)
+        hop = SR // 2                                    # 조용히 시작해 점점 커지는 곡도 고르게: 6초 폭 크기의 60% 만큼 보정
+        env = np.array([np.sqrt(np.mean(x[max(0, c - 3 * SR): c + 3 * SR] ** 2)) for c in range(0, len(x), hop)]) + 1e-4
+        ref = np.sqrt(np.mean(env ** 2))
+        gain = np.clip((ref / env) ** 0.6, 0.5, 5.0)
+        x = x * np.interp(np.arange(len(x)), np.arange(len(env)) * hop, gain).astype(np.float32)
+        x = x / (np.sqrt(np.mean(x ** 2)) + 1e-6) * 0.08 * 10 ** (db / 20)      # 곡마다 크기를 맞춤
         n = int(seg * SR)
         if len(x) < n:                                   # 짧은 곡은 처음부터 다시 (겹쳐서 이음)
             reps = [x]

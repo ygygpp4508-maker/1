@@ -8,14 +8,14 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-SCENE = '''    B(RM, {"kw": [0.0, 3.4, 0]}, look=RDAY,
-      do=[hold("kw", "sv_scanner", 0), pose("kw", {"rarm.swing": 88, "rarm.raise": 26, "larm.swing": 20, "larm.raise": 62}, 0.0, keep=True), fc("kw", "shock")],
-      props=[mk("view", 0.0, 3.4, -1.0, 4.7, 6.2)],
-      shots=[vshot(0, "view", size=0.66, el=1, fov=52)]),
+SCENE = '''    B(BC, {"mv": [1.6, 3.4, 350], "on": [-1.9, 2.6, 12]}, look=BSUN,
+      do=[fc("mv", "cheer"), pose("mv", {"arms.swing": (14, 14), "arms.raise": (112, 112)}, 0.0, keep=True), fc("on", "laugh"), pose("on", {"larm.swing": 10, "larm.raise": 124}, 0.0, keep=True)],
+      props=[mk("view", 0.0, 3.0, -3.4, 8.6, 10.6)],
+      shots=[vshot(0, "view", size=0.66, el=3, fov=52)]),
 '''
 b = open(os.path.join(HERE, "beats.py"), encoding="utf8").read()
 i = b.index("    # 1a ", b.index("BEATS = ["))
-b = b[:i] + SCENE + b[b.index("    # 2 ", i):]
+b = b[:i] + SCENE + b[b.index("    # 1b ", i):]
 tmp = "/tmp/thumb_beats.py"
 open(tmp, "w", encoding="utf8").write(b)
 s = open(os.path.join(HERE, "build_clip.py"), encoding="utf8").read()

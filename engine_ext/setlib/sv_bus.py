@@ -101,7 +101,7 @@ def side(s, y0, y1, ctr, mats, inner):
     G = K.SB("sv_b_rail")
     K.capsule(G, (s * 3.7, y0 + 0.2, 8.05), (s * 3.7, y1 + (0.2 if inner else -1.0), 8.05), 0.11, M("sv_b_pole", "#e8b84c", 0.45, spec=0.35), 18)
     for y in (-2.9, 3.2, 6.4, 10.4, 13.6) if inner else ():
-        K.capsule(G, (s * 3.7, y, 8.05), (s * 3.7, y, 7.45), 0.1, M("sv_b_strap", "#fff2d8", 0.8, spec=0.1), 14)
+        K.capsule(G, (s * 3.7, y, 8.05), (s * 3.7, y, 7.55), 0.1, M("sv_b_strap", "#fff2d8", 0.8, spec=0.1), 14)
         V.W.P.torus(G, (s * 3.7, y, 7.12), 0.32, 0.09, M("sv_b_ring", "#e07a62", 0.55, spec=0.2), "y", 32, 12)
     G.build()
 

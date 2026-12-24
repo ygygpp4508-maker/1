@@ -44,8 +44,8 @@ def build(rng, lk):
         B.build()
         B = G.Batch("wl_r_back2")
         for x in (-6.45, 2.86 - 0.02, -2.95):
-            B.box((x, YB + 0.05, CEIL / 2), (0.52, 0.42, CEIL), dark)
-        B.box((-0.05, YB + 0.02, 7.85), (2 * X, 0.52, 0.56), dark)
+            B.box((x, YB + 0.05, CEIL / 2), (0.52, 0.72, CEIL), dark)
+        B.box((-0.05, YB + 0.02, 7.85), (2 * X, 1.0, 0.56), dark)
         G.bev(B.build(), 0.07)
         wain(st, rng, "x", YB, 1, -6.2, 2.5, skip=())
         hearth(past, st, rng)
@@ -129,7 +129,7 @@ def emit_n(past):
 def posts(s, ys, m):
     B = G.Batch("wl_r_posts")
     for y in ys:
-        B.box((s * (X - 0.05), y, CEIL / 2), (0.42, 0.56, CEIL), m)
+        B.box((s * (X - 0.05), y, CEIL / 2), (0.66, 0.56, CEIL), m)
     G.bev(B.build(), 0.07)
 
 
@@ -158,9 +158,9 @@ def wain(st, rng, axis, face, n, a0, a1, skip=()):
     L = a1 - a0
     c = (a0 + a1) / 2
     if axis == "x":
-        K.rbox("wl_r_rail", (c, face + n * 0.12, h0 + 0.12), (L + 0.1, 0.62, 0.26), K.wood("mid"), bevel=0.08)
+        K.rbox("wl_r_rail", (c, face + n * 0.12, h0 + 0.12), (L + 0.1, 0.7, 0.26), K.wood("mid"), bevel=0.08)
     else:
-        K.rbox("wl_r_rail", (face + n * 0.12, c, h0 + 0.12), (0.62, L + 0.1, 0.26), K.wood("mid"), bevel=0.08)
+        K.rbox("wl_r_rail", (face + n * 0.12, c, h0 + 0.17), (0.7, L + 0.1, 0.26), K.wood("mid"), bevel=0.08)
 
 
 def hearth(past, st, rng):
@@ -285,7 +285,7 @@ def bed(past):
     B = K.SB("wl_b_lg")
     for sx in (-1, 1):
         for y in (y0 + 0.2, y1 - 0.28):
-            K.capsule(B, (x + sx * 1.42, y, 0.16), (x + sx * 1.42, y, 1.05 if y > -3 else 2.6), 0.17, K.wood("dark"), 18)
+            K.capsule(B, (x + sx * 1.36, y, 0.16), (x + sx * 1.36, y, 1.05 if y > -3 else 2.6), 0.17, K.wood("dark"), 18)
     straw = [M("wl_straw%d" % i, c, 0.95, spec=0.03) for i, c in enumerate(("#e4bd62", "#d9ae52", "#edcb7a"))]
     K.rbox("wl_b_st", (x, yc + 0.1, 0.98), (2.82, y1 - y0 - 0.5, 0.62), straw[0], bevel=0.24, seg=5)
     rr = random.Random(8)
@@ -302,8 +302,8 @@ def bed(past):
         K.rbox("wl_b_q2", (x, -3.34, 1.72), (2.8, 1.56, 0.32), M("wl_blanket_p2", "#cdb48e", 0.95, spec=0.04), bevel=0.15, seg=5)
     else:
         cols = ("#c85f52", "#f0d9a4", "#5f8f8a", "#e2a24c", "#8b6fa0")
-        for k, (w, d, z) in enumerate(((3.0, 1.9, 1.45), (2.9, 1.8, 1.83), (2.84, 1.72, 2.2))):     # 세 겹으로 접힌 이불
-            K.rbox("wl_b_q%d" % k, (x, -3.3 - 0.03 * k, z), (w, d, 0.44), K.quilt_mat("wl_quilt%d" % k, cols[k:] + cols[:k], 0.74, (x - 0.37, -3.3 - 0.37)), bevel=0.2, seg=5)
+        for k, (w, d, z) in enumerate(((3.0, 1.9, 1.45), (2.9, 1.78, 1.83), (2.8, 1.66, 2.2))):     # 세 겹으로 접힌 이불
+            K.rbox("wl_b_q%d" % k, (x, -3.3, z), (w, d, 0.44), K.quilt_mat("wl_quilt%d" % k, cols[k:] + cols[:k], 0.74, (x - 0.37, -3.3 - 0.37)), bevel=0.2, seg=5)
 
 
 def door(lk, past, st, rng):
@@ -346,7 +346,7 @@ def door(lk, past, st, rng):
     for s in (-1, 1):
         for j in range(6):
             z = 0.46 + 0.89 * j
-            K.lump_stone("wl_dr_js", (-X + 0.02, DY + s * (DR + 0.38 + 0.03 * (j % 2)), z), (0.52, 0.72 + 0.1 * (j % 2), 0.84), st[(j * 3 + (s > 0)) % 4], rng)
+            K.lump_stone("wl_dr_js", (-X + 0.07, DY + s * (DR + 0.43 + 0.03 * (j % 2)), z), (0.52, 0.72 + 0.1 * (j % 2), 0.84), st[(j * 3 + (s > 0)) % 4], rng)
     for k in range(9):
         a = math.pi * (k + 0.5) / 9
         K.rbox("wl_dr_as", (-X + 0.02 + 0.03 * (k % 2), DY + (DR + 0.4) * math.cos(a), DZ + (DR + 0.4) * math.sin(a) + 0.1), (0.52, 0.76, 0.86), st[(k * 3 + 2) % 4], bevel=0.17, seg=4,

@@ -158,6 +158,23 @@ def _lock_y(x, z):
     return LOCK_T * math.sqrt(max(0.0, 1 - min(1.0, r) ** 2.8))
 
 
+def _lock_face(k, S):
+    """크림빛 둥근 판과 열쇠구멍 (세트의 문에 걸린 자물쇠와 같은 앞면)."""
+    zc, R, n, V, F = -0.05, 0.50, 72, [(0, 0.575 * S, -0.05 * S)], []
+    for r, y in ((0.2, 0.572), (0.34, 0.562), (0.42, 0.55), (0.465, 0.535), (0.49, 0.51), (R, 0.47), (R, 0.36)):
+        V += [(S * r * math.sin(TAU * i / n), S * y, S * (zc + r * math.cos(TAU * i / n))) for i in range(n)]
+    F += [(0, 1 + i, 1 + (i + 1) % n) for i in range(n)]
+    for q in range(6):
+        a, b = 1 + q * n, 1 + (q + 1) * n
+        F += [(a + i, a + (i + 1) % n, b + (i + 1) % n, b + i) for i in range(n)]
+    _mesh(k, V, F, BRASS_HI, 0.3)
+    r, w, zt, zb = 0.15, 0.085, 0.05, -0.25                                               # 동그라미와 아래로 긴 홈
+    a0 = math.asin(w / r)
+    O = [(r * math.sin(a), zt - r * math.cos(a)) for a in [a0 + (TAU - 2 * a0) * i / 30 for i in range(31)]]
+    O += [(-w * math.cos(a), zb - w * math.sin(a)) for a in [math.pi * i / 12 for i in range(13)]]
+    _bevel(_prism(k, [(x * S, z * S) for x, z in O], 0.14 * S, "#4a3322", "xz", 0.54 * S, rough=0.8), 0.015 * S)
+
+
 def _lock_body(k, S):
     """놋쇠 몸통 (원점 = 가운데, 앞 +y): 폭 2.1 S, 높이 약 2 S."""
     n, m = 112, 30
@@ -182,13 +199,12 @@ def _lock_body(k, S):
     def col(x, y, z):
         x, z = x / S, z / S
         r = math.hypot(x, z) / _lock_r(math.atan2(x, z))
-        w = math.exp(-((x / 0.62) ** 2 + ((z + 0.02) / 0.56) ** 2) ** 1.5) * (1 if y > 0 else 0.0)                 # 손길로 반들반들한 가운데
+        w = math.exp(-((x / 0.62) ** 2 + ((z + 0.02) / 0.56) ** 2) ** 1.5) * (0.25 if y > 0 else 0.0)                 # 손길로 반들반들한 가운데
         c = _ramp([(0.0, BRASS), (0.72, BRASS), (1.0, "#c08c35")], r)
         return tuple(a + (b - a) * w for a, b in zip(c, _rgb(BRASS_HI)))
     _paint(ob, col, rough=0.28)
     _stube(k, [(S * 1.0 * _lock_r(a) * math.sin(a), 0, S * _lock_r(a) * math.cos(a)) for a in [TAU * i / 72 for i in range(73)]], 0.085 * S, BRASS_DK, n=1, sides=14, rough=0.35)      # 둘레 테
-    k.torus(0.27 * S, 0.075 * S, (0, 0.475 * S, -0.06 * S), BRASS_DK, rot=(90, 0, 0), seg=48, ring=14, rough=0.3)                                                               # 열쇠 구멍
-    k.cyl(0.225 * S, 0.12 * S, (0, 0.495 * S, -0.06 * S), HOLE, rot=(90, 0, 0), sides=40, rough=0.9, bevel=0.0)
+    _lock_face(k, S)
     for s in (1, -1):                                                                     # 고리가 들어가는 구멍 테
         z = 0.80 * S
         k.torus(0.2 * S, 0.065 * S, (s * 0.55 * S, 0, z), BRASS_DK, seg=32, ring=12, rough=0.35)
@@ -440,7 +456,7 @@ def wl_handprints(k):
     for i, (s, skin, sl, cf, tilt, side, t0) in enumerate(H):                                    # 빵집, 할머니, 대장장이, 꼬마, 제비
         c, d = math.cos(math.radians(tilt)), math.sin(math.radians(tilt))
         p = _pivot(k, "hand_%d" % i, (0, 0, 0), lambda kk: _hand(kk, s, skin, sl, cf, side), rot=(0, tilt, 0))
-        y0 = 0.9 + LOCK_T * LS + 0.1
+        y0 = 0.9 + LOCK_T * LS + 0.22
         L, S, Q = [], [], []
         for f in range(1, 73):
             t = (f - t0) / 19.0

@@ -8,13 +8,14 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-SCENE = '''    B(BC, {"mv": [1.6, 3.4, 350], "on": [-1.9, 2.6, 12]}, look=BSUN,
-      do=[fc("mv", "cheer"), pose("mv", {"arms.swing": (14, 14), "arms.raise": (112, 112)}, 0.0, keep=True), fc("on", "laugh"), pose("on", {"larm.swing": 10, "larm.raise": 124}, 0.0, keep=True)],
-      props=[mk("view", 0.0, 3.0, -3.4, 8.6, 10.6)],
+SCENE = '''    B(DO, {"jb": [1.5, 3.2, 344], "gr": [-2.5, 0.6, 14], "kd": [2.9, -0.4, 350]}, look=NAJAR,
+      do=[fc("jb", "shock"), pose("jb", {"rarm.swing": 74, "rarm.raise": 24, "larm.swing": 16, "larm.raise": 40}, 0.0, keep=True),
+          fc("gr", "wink"), pose("gr", {"rarm.swing": 92, "rarm.raise": -24}, 0.0, keep=True), fc("kd", "flustered"), pose("kd", {"arms.swing": (56, 56), "arms.raise": (-12, -12)}, 0.0, keep=True)],
+      props=[P("wl_lock_h", -1.5, 4.6, 1.5, name="lk", scale=2.3), mk("view", 0.0, 3.2, -2.2, 7.6, 9.6)],
       shots=[vshot(0, "view", size=0.66, el=3, fov=52)]),
 '''
 b = open(os.path.join(HERE, "beats.py"), encoding="utf8").read()
-i = b.index("    # 1a ", b.index("BEATS = ["))
+i = b.index("    # 1 ", b.index("BEATS = ["))
 b = b[:i] + SCENE + b[b.index("    # 2a ", i):]
 tmp = "/tmp/thumb_beats.py"
 open(tmp, "w", encoding="utf8").write(b)

@@ -5,7 +5,7 @@
 set -e
 E=/home/user/eng/bounce; C=$E/clips/weak_lock
 RES=${RES:-"/mnt/project-files/34편_세상에서_제일_약한_자물쇠/render"}
-for i in ${SEGLIST:-$(seq 0 ${LAST:-77})}; do
+for i in ${SEGLIST:-$(seq 0 ${LAST:-87})}; do
   d=$C/segs/$i; rm -rf $d; mkdir -p $d/frames
   m="$RES/seg_$(printf %02d $i).mp4"
   if [ -f /tmp/main34/$i/frames/0001.png ] && [ ! -f "$m" ] && grep -q DONE$i /tmp/main34/$i.log; then

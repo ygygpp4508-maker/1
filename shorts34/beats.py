@@ -3,7 +3,7 @@
 
 
 def solo(at, who, size=0.47, az=4, el=0, fov=52, amount=0.08, **kw):
-    return sh(at, who, size, "chest", az, el=el, fov=fov, move="push", amount=amount, **{**W, **kw})
+    return sh(at, who, size * 1.12, "chest", az, el=el, fov=fov, move="push", amount=amount, **{**W, **kw})      # 휴대폰에서 얼굴이 잘 보이게
 
 
 def duo(at, who, size=0.36, az=0, el=4, fov=52, amount=0.06, **kw):
@@ -19,7 +19,7 @@ def seat(who, on, at=-1.0):
 
 
 BIG = mk("cv", 0.0, 5.2, 0.7, 6.8, 6.6)                                                  # 클로즈업 소품 틀
-LOCK = mk("cv", 0.0, 6.0, 2.2, 4.6, 5.2)                                                # 문판 위 자물쇠: 문판 옆이 안 보이게 가까이
+LOCK = mk("cv", 0.0, 6.0, 1.05, 4.6, 5.2)                                                # 문판 위 자물쇠: 문판 옆이 안 보이게 가까이
 PULL = {"rarm.swing": -34, "rarm.raise": 8, "larm.swing": 12, "torso.pitch": 6}            # 얼음 상자를 뒤로 끌기
 HOLDB = {"rarm.swing": 78, "rarm.raise": -22, "larm.swing": 60, "larm.raise": -20, "head.nod": 8}
 GIVEB = {"rarm.swing": 72, "rarm.raise": -4, "larm.swing": 14, "head.nod": 8}
@@ -49,12 +49,12 @@ BEATS = [
     # 1 세상에서 제일 약한, 자물쇠가 있다.
     B(DO, {}, look=NIGHT,
       props=[P("wl_lock_big", 0.0, 5.0, 0.0, name="lk"), LOCK],
-      shots=[vshot(0, size=0.52, el=2)],
+      shots=[vshot(0, size=0.60, el=2)],
       sfx=[["wl_night", 0.0, 0.35], ["wl_glint", "w2", 0.5]]),
     # 2a 콧바람만 불어도, 열린다.
     B(DO, {}, look=NIGHT, text="콧바람만 불어도, 열린다.",
       props=[P("wl_lock_breeze", 0.0, 5.0, 0.0, name="lk"), LOCK],
-      shots=[vshot(0, size=0.56, el=2)],
+      shots=[vshot(0, size=0.64, el=2)],
       sfx=[["wl_whoosh", 0.1, 0.4], ["wl_click", "w2", 0.55]]),
     # 2b 그런데 백 년 동안, 아무도 안 열었다.
     B(SQ, {}, look=SDAY, text="그런데 백 년 동안, 아무도 안 열었다.",
@@ -183,7 +183,7 @@ BEATS = [
     # 17 툭. 자물쇠가, 열렸다.
     B(DO, {}, look=NIGHT,
       props=[P("wl_lock_pop", 0.0, 5.0, 0.0, name="lk", delay=0.1), LOCK],
-      shots=[vshot(0, size=0.54, el=2)],
+      shots=[vshot(0, size=0.64, el=2)],
       sfx=[["wl_click", 0.2, 0.65], ["wl_creak", "w1", 0.45]]),
     # 18 제비: 진짜, 콧바람에 열리네?
     B(DO, {"jb": [0.0, 5.8, 0]}, look=NAJAR,
@@ -199,7 +199,7 @@ BEATS = [
     # 20a 백 년을 닫아 둔 문인데,
     B(DO, {}, look=NAJAR, text="백 년을 닫아 둔 문인데,",
       props=[P("wl_hinge", 0.0, 5.0, 0.0, name="hg"), LOCK],
-      shots=[vshot(0, size=0.50, el=2)],
+      shots=[vshot(0, size=0.62, el=2)],
       sfx=[["wl_glint", "w2", 0.4]]),
     # 20b 먼지가, 하나도 없었다.
     B(DO, {"jb": [0.0, 5.8, 0]}, look=NAJAR, text="먼지가, 하나도 없었다.",
@@ -209,7 +209,7 @@ BEATS = [
     # 21a 자물쇠는, 수많은 사람의 손길로,
     B(DO, {}, look=NAJAR, text="자물쇠는, 수많은 사람의 손길로,",
       props=[P("wl_handprints", 0.0, 5.0, 0.0, name="hp"), LOCK],
-      shots=[vshot(0, size=0.52, el=2)],
+      shots=[vshot(0, size=0.62, el=2)],
       sfx=[["wl_hum", 0.0, 0.45]]),
     # 21b 반질반질 닳아 있었다.
     B(DO, {}, look=NAJAR, text="반질반질 닳아 있었다.",
@@ -240,7 +240,7 @@ BEATS = [
     # 24b 갓 구운 빵,
     B(RM, {}, look=WARM, text="갓 구운 빵,",
       props=[P("wl_table", 0.0, 5.0, 0.6, name="tb"), BIG],
-      shots=[vshot(0, size=0.52, el=12)],
+      shots=[vshot(0, size=0.52, el=4)],
       sfx=[["wl_warm", 0.0, 0.4], ["wl_hearth", 0.0, 0.3]]),
     # 24c 그리고 두꺼운 이불.
     B(RM, {"jb": [0.0, 5.6, 0]}, look=WARM, text="그리고 두꺼운 이불.",

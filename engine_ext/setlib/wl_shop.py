@@ -38,8 +38,8 @@ def build(rng, lk):
         B.box((-0.1, YB + 0.04, 1.1), (2 * X, 0.26, 2.4), low)
         B.box((0.0, YB + 0.1, 2.38), (2 * X, 0.44, 0.24), light)
         for x in (-6.85, 1.95, 6.6):
-            B.box((x, YB + 0.05, CEIL / 2), (0.44, 0.52, CEIL), dark)
-        B.box((0.0, YB + 0.02, 8.5), (2 * X, 0.58, 0.56), dark)
+            B.box((x, YB + 0.05, CEIL / 2), (0.44, 0.64, CEIL), dark)
+        B.box((0.0, YB + 0.02, 8.5), (2 * X, 0.82, 0.56), dark)
         G.bev(B.build(), 0.07)
         board()
     # ---------------- 작업대
@@ -228,9 +228,9 @@ def side_wall(s, wall, low, light, dark, skip=None):
     B = G.Batch("wl_s_side2%d" % s)
     for a, b in ((YB + 0.05, YE),) if not skip else ((YB + 0.05, skip[0]), (skip[1], YE)):
         B.box((s * (X - 0.04), (a + b) / 2, 1.1), (0.26, b - a, 2.4), low)
-        B.box((s * (X - 0.1), (a + b) / 2, 2.38), (0.44, b - a, 0.24), light)
+        B.box((s * (X - 0.1), (a + b) / 2, 2.43), (0.44, b - a, 0.24), light)
     for y in (0.6, 9.2 if s < 0 else 8.6, 14.8, 23.0, 32.0, 41.0):
-        B.box((s * (X - 0.05), y, CEIL / 2), (0.54, 0.44, CEIL), dark)
+        B.box((s * (X - 0.05), y, CEIL / 2), (0.64, 0.44, CEIL), dark)
     G.bev(B.build(), 0.07)
 
 

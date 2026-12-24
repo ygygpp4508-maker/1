@@ -195,7 +195,7 @@ BEATS = [
       sfx=[["mg_heart", 0.0, 0.5], ["mg_future", 0.0, 0.35]]),
     # 14a 의자는 넘어져 있고,
     B(CL, {}, look=CD, lens=1, text="의자는 넘어져 있고,",
-      props=[DESK_E, cv(1.7, 3.2, 0.0, 4.4, 2.6)],
+      props=[DESK_E, cv(2.3, 3.0, -0.7, 3.2, 2.4)],
       shots=[sh(0, "prop:cv", 0.46, "chest", 6, el=34, fov=48, move="push", amount=0.02, world_az=True, drift=0.06)],
       sfx=[["mg_chair", 0.0, 0.4], ["mg_future", 0.0, 0.35]]),
     # 14b 애들은 모두, 겁먹은 얼굴이었다.
@@ -212,7 +212,7 @@ BEATS = [
       sfx=[["mg_heart", 0.0, 0.5]]),
     # 16a 남은 시간, 50초.
     B(CL, {}, look=CD, text="남은 시간, 오십초.",
-      props=[sec(50), cv(0.0, 6.0, 1.6, 3.6, 2.8)],
+      props=[sec(50), cv(0.0, 6.0, 0.9, 3.6, 2.8)],
       shots=[vshot(0, size=0.60, el=2, fov=46)],
       sfx=[["mg_sec", "w2", 0.65], ["mg_tick", 0.0, 0.5]]),
     # 16b 나는 책상을, 꽉 붙잡았다.
@@ -235,7 +235,7 @@ BEATS = [
       sfx=[["mg_future", 0.0, 0.45], ["mg_heart", 0.6, 0.5]]),
     # 19a 40초.
     B(CL, {}, look=CD, text="사십초.",
-      props=[sec(40), cv(0.0, 6.0, 1.6, 3.6, 2.8)],
+      props=[sec(40), cv(0.0, 6.0, 0.9, 3.6, 2.8)],
       shots=[vshot(0, size=0.60, el=2, fov=46)],
       sfx=[["mg_sec", 0.0, 0.65]]),
     # 19b 고개를 돌리다, 창밖 강당이 보였다.
@@ -251,7 +251,7 @@ BEATS = [
       sfx=[["mg_future", 0.0, 0.45], ["mg_gym", 0.0, 0.35], ["mg_heart", "w4", 0.5]]),
     # 21 그 아래에, 운동화 한 짝이, 보였다.
     B(GY, {}, look=GDIM, lens=1,
-      props=[P("mg_star_down", 0.0, -1.0, 0.0, name="st"), cv(0.0, 1.6, 0.0, 4.4, 3.4)],
+      props=[P("mg_star_down", 0.0, -1.0, 0.0, name="st"), cv(0.0, 1.6, -1.3, 4.6, 3.6)],
       shots=[vshot(0, size=0.50, el=12, fov=46)],
       sfx=[["mg_freeze", "w2", 0.6], ["mg_future", 0.0, 0.35]]),
     # 22a 안경을 벗었다.
@@ -268,7 +268,7 @@ BEATS = [
     # 22c 그 밑에, 윤슬이가 혼자 서 있었다.
     B(GY, {"gl": [0.0, 0.0, 0]}, look=GDAY, text="그 밑에, 윤슬이가 혼자 서 있었다.",
       do=[fc("gl", "calm_sad"), kp("gl", {"arms.swing": (54, 54), "arms.raise": (-8, -8), "head.nod": 12})],
-      props=[P("mg_star_hang", 0.0, -1.0, 12.0, name="st"), P("mg_box", 3.0, 1.0, 0.0, name="bx"), P("mg_ladder", -4.4, -3.0, 0.0, name="ld"), cv(0.0, 0.0, 0.0, 11.0, 15.0)],
+      props=[P("mg_star_hang", 0.0, -1.0, 12.0, name="st"), P("mg_box", 3.0, 1.0, 0.0, name="bx"), P("mg_ladder", -4.4, -3.0, 0.0, name="ld"), cv(0.0, 0.0, -3.0, 11.0, 15.0)],
       shots=[vshot(0, size=0.64, el=2, fov=58)],
       sfx=[["mg_gym", 0.0, 0.35], ["mg_heart", "w1", 0.45]]),
     # 23 그제야 알았다. 나는, 사라진 게 아니었다.
@@ -290,7 +290,7 @@ BEATS = [
       sfx=[["mg_whoosh", 0.0, 0.5]]),
     # 26a 30초.
     B(HA, {}, look=HAD, text="삼십초.",
-      props=[sec(30), cv(0.0, 6.0, 1.6, 3.6, 2.8)],
+      props=[sec(30), cv(0.0, 6.0, 0.9, 3.6, 2.8)],
       shots=[vshot(0, size=0.60, el=2, fov=46)],
       sfx=[["mg_sec", 0.0, 0.65], ["mg_tickfast", 0.0, 0.5]]),
     # 26b 계단을 세 칸씩 뛰었다.
@@ -301,7 +301,7 @@ BEATS = [
       sfx=[["mg_jump", 0.1, 0.5], ["mg_land", 0.95, 0.6], ["mg_run", 1.0, 0.5]]),
     # 26c 20초.
     B(HA, {}, look=HAD, text="이십초.",
-      props=[sec(20), cv(0.0, 6.0, 1.6, 3.6, 2.8)],
+      props=[sec(20), cv(0.0, 6.0, 0.9, 3.6, 2.8)],
       shots=[vshot(0, size=0.60, el=2, fov=46)],
       sfx=[["mg_sec", 0.0, 0.65], ["mg_tickfast", 0.0, 0.5]]),
     # 26d 안경이 떨어져, 깨졌다.
@@ -321,7 +321,7 @@ BEATS = [
       sfx=[["mg_runyard", 0.0, 0.65], ["mg_tickfast", 0.0, 0.4]]),
     # 28a 10초.
     B(GY, {}, look=GDIM, text="십초.",
-      props=[sec(10), cv(0.0, 6.0, 1.6, 3.6, 2.8)],
+      props=[sec(10), cv(0.0, 6.0, 0.9, 3.6, 2.8)],
       shots=[vshot(0, size=0.60, el=2, fov=46)],
       sfx=[["mg_sec", 0.0, 0.7]]),
     # 28b 뚝.
@@ -332,7 +332,7 @@ BEATS = [
     # 28c 밧줄이 끊어졌다.
     B(GY, {"gl": [0.0, 0.4, 0]}, look=GDIM, text="밧줄이 끊어졌다.",
       do=[fc("gl", "shock"), look("gl", 0, -30, 0.0), fc("gl", "fear", "w1"), kp("gl", SCARED, "w1")],
-      props=[P("mg_star_creak", 0.0, -1.0, 12.0, name="st"), cv(0.0, 0.0, 0.0, 10.6, 14.4)],
+      props=[P("mg_star_creak", 0.0, -1.0, 12.0, name="st"), cv(0.0, 0.0, -3.0, 10.6, 14.4)],
       shots=[vshot(0, size=0.64, el=2, fov=58)],
       sfx=[["mg_creak", 0.0, 0.65], ["mg_heart", 0.0, 0.5]]),
     # 29 윤슬아! 피해!
@@ -343,12 +343,12 @@ BEATS = [
       sfx=[["mg_doors", 0.0, 0.6], ["mg_run", 0.1, 0.55], ["mg_starfall", "w1+0.75", 0.5]]),
     # 30a 쿵.
     B(GY, {}, look=GDIM, text="쿵. 별은,",
-      props=[P("mg_star_fall", 0.0, -1.0, 0.0, name="st"), P("mg_dust", 0.0, 0.6, 0.0, name="ds", show=0.33, delay=0.33, scale=1.2), cv(0.0, -1.0, 0.0, 13.0, 13.4)],
+      props=[P("mg_star_fall", 0.0, -1.0, 0.0, name="st"), P("mg_dust", 0.0, 0.6, 0.0, name="ds", show=0.33, delay=0.33, scale=1.2), cv(0.0, -1.0, -2.0, 13.0, 13.4)],
       shots=[vshot(0, size=0.62, el=5, fov=56)],
       sfx=[["mg_thud", 0.31, 0.8]]),
     # 30b 별은, 운동화 한 짝만 덮었다.
     B(GY, {}, look=GDIM, text="운동화 한 짝만 덮었다.",
-      props=[P("mg_star_down", 0.0, -1.0, 0.0, name="st"), cv(0.0, 1.2, 0.0, 6.0, 5.0)],
+      props=[P("mg_star_down", 0.0, -1.0, 0.0, name="st"), cv(0.0, 1.2, -1.8, 6.0, 5.0)],
       shots=[vshot(0, size=0.52, el=11, fov=48)],
       sfx=[["mg_dust", 0.0, 0.4]]),
     # 30c 윤슬이는, 내 옆에 있었다.
@@ -447,7 +447,7 @@ BEATS = [
     # 42a 그 뒤로 우리는, 안경을 쓰지 않는다.
     B(GY, {"gl": [-1.5, 5.0, 0], "he": [1.5, 5.0, 0], "kd": [4.2, 3.2, 15], "c1": [-4.2, 3.2, 345], "c2": [2.6, 0.6, 0], "c3": [-2.6, 0.6, 0], "c0": [5.4, -0.6, 15], "c4": [-5.4, -0.6, 345], "c5": [0.0, -0.4, 0]}, look=GF, text="그 뒤로 우리는, 안경을 쓰지 않는다.",
       do=[fc("gl", "laugh"), fc("he", "laugh"), kp("kd", SIDE_UP), kp("c1", CLAP), kp("c0", SIDE_UP), kp("c4", CLAP)] + fcs("cheer", "kd", "c0", "c2") + fcs("laugh", "c1", "c3", "c4", "c5"),
-      props=[P("mg_star_lit", 0.0, -1.0, 12.0, name="st"), P("mg_confetti", 0.0, -4.0, 0.0, name="cf"), cv(0.0, 2.6, 0.0, 12.0, 14.6)],
+      props=[P("mg_star_lit", 0.0, -1.0, 12.0, name="st"), P("mg_confetti", 0.0, -4.0, 0.0, name="cf"), cv(0.0, 2.6, -2.4, 12.0, 14.6)],
       shots=[vshot(0, size=0.62, el=2, fov=58)],
       sfx=[["mg_lights", 0.0, 0.5], ["mg_clap", 0.2, 0.45]]),
     # 42b 1분 뒤에도, 옆에 있을 걸 아니까.

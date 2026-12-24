@@ -7,6 +7,7 @@ usage: python preview.py <engine_root> <clip_name> <pv_dir> <fonts_dir> <out_dir
 import glob
 import os
 import subprocess
+from multiprocessing import Pool
 import sys
 
 from PIL import Image
@@ -32,22 +33,26 @@ for i, (nm, t0, t1, set_name, _) in enumerate(SEGS):
         k = int(os.path.basename(p)[:4])
         items.append((f0 + k, p, i))
 items.sort()
-lst = []
-for j, (n, p, i) in enumerate(items):
-    # overlay.frame reads <clip>/frames/%04d.png: point it at this preview frame
-    t = (n - 1) / FPS
+
+
+def one(a):
+    j, (n, p, i) = a
+    t = (n - 1) / FPS                                  # overlay.frame 과 같은 시각 계산
     im = Image.open(p).convert("RGB").resize((O.W, O.H), Image.LANCZOS).convert("RGBA")
     dt = O.lens_in(t)
     if dt is not None:
         im = O.lens_view(im, dt)
-    O.top_caption(im, t)
     for t0, t1, txt, _ in O.ctx["ev"]:
         if t0 <= t < t1:
             O.stroke_text(im, (O.W // 2, O.SUB_Y), txt, 92, (255, 255, 255), O.SUB_SW)
             break
     q = os.path.join(fdir, "%03d.jpg" % j)
     im.convert("RGB").save(q, quality=88)
-    lst.append((t, q))
+    return t, q
+
+
+with Pool(4) as pool:                                  # 리눅스 fork: O.ctx 를 그대로 물려받음
+    lst = pool.map(one, list(enumerate(items)))
 with open(os.path.join(out, "list.txt"), "w") as f:
     for j, (t, q) in enumerate(lst):
         nxt = lst[j + 1][0] if j + 1 < len(lst) else t + 1.5

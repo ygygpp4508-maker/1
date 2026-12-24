@@ -526,8 +526,8 @@ for _b in BEATS:
             _m = re.match(r"(w\d+)([+-][\d.]+)?$", _s[1])
             _s[1] = "%s%+.2f" % (_m.group(1), float(_m.group(2) or 0) - _d)
 
-# 글씨를 본 뒤의 방 장면에는 벽에 같은 글씨판이 계속 걸려 있음
-for _b in BEATS[42:50]:
+# 방 장면에는 벽에 같은 글씨판이 처음부터 계속 걸려 있음 (40, 41은 장면 안에 따로 있음)
+for _b in BEATS[34:40] + BEATS[42:50]:
     if _b["set"] == RM and _b.get("look") in (WARM, WAJAR):
         _b["props"].append(P("wl_writing", 0.0, -6.7, 3.4, name="wall"))
 # 옛날 이야기 두 장면(빵집 아저씨, 대장장이)도 같은 방이라 글씨판이 걸려 있음

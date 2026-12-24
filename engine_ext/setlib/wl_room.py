@@ -97,17 +97,16 @@ def build(rng, lk):
         B.build()
         B = G.Batch("wl_r_beam")
         for y in (-3.2, 1.0, 5.2, 9.4, 13.6, 23.0, 32.0, 41.0):
-            B.box((0.0, y, CEIL - 0.26), (2 * X + 0.4, 0.72, 0.8), dark)
+            h = 0.8 if y < 3.0 else 0.44                                                  # 앞쪽 들보는 얇게 (높은 카메라를 가리지 않게)
+            B.box((0.0, y, CEIL + 0.14 - h / 2), (2 * X + 0.4, 0.72, h), dark)
         G.bev(B.build(), 0.08)
         H = K.SB("wl_r_herb")
         for x, c in ((-4.6, "#c88a9c"), (-3.5, "#e0b65c"), (2.9, "#a48ac0"), (4.0, "#e0b65c")):
             K.herbs(H, x, -3.2, CEIL - 0.62, 0.9, c)
         H.build()
-        lx, ly, lz = 0.0, 5.2, CEIL - 1.55                                                # 들보에 매단 둥근 등
-        L = K.SB("wl_r_lamp")
-        K.cyl(L, (lx, ly, lz + 0.35), (0, 0, 1), 0.08, 0.7, K.iron(), sides=16)
-        K.loft(L, [K.oval(lx, ly, lz + z, r, r, 32) for r, z in ((0.5, 0.2), (0.46, 0.3), (0.2, 0.46), (0.08, 0.5))], K.iron())
-        K.ball(L, (lx, ly, lz), 0.42, 0.42, 0.42, G.glow("#ffdca0", 1.1), 32, 18)
+        L = K.SB("wl_r_lamp")                                                             # 양옆 들보에 매단 둥근 등 (가운데 글씨판을 가리지 않게)
+        for lx, ly, lz in ((4.7, 5.2, CEIL - 1.35), (-4.7, 1.0, CEIL - 1.55)):
+            lamp(L, lx, ly, lz)
         L.build(shadows=False)
     # ---------------- 빛: 난로 (주황, 숨 쉬듯 48 반복) + 얼굴 채움
     f = S.point((4.3, -3.7, 2.0), "#ffa45c", 210.0, 1.0)
@@ -120,6 +119,12 @@ def build(rng, lk):
         a.data.use_shadow, a.data.specular_factor = False, 0.1
     G.front_fill("#fff2e6", 0.6 if past else 0.7)
     S.sun(0.45, 14.0, 180.0, "#ffdcb8", 20.0, False).data.specular_factor = 0.0
+
+
+def lamp(L, lx, ly, lz):
+    K.cyl(L, (lx, ly, lz + 0.35), (0, 0, 1), 0.08, 1.0, K.iron(), sides=16)
+    K.loft(L, [K.oval(lx, ly, lz + z, r, r, 32) for r, z in ((0.5, 0.2), (0.46, 0.3), (0.2, 0.46), (0.08, 0.5))], K.iron())
+    K.ball(L, (lx, ly, lz), 0.42, 0.42, 0.42, G.glow("#ffdca0", 1.1), 32, 18)
 
 
 def emit_n(past):

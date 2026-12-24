@@ -300,10 +300,10 @@ BEATS = [
       shots=[solo(0, "jq", 0.47, 4, 0, amount=0.14)],
       sfx=[["wl_sting", 0.0, 0.5], ["wl_heart", 0.2, 0.4]]),
     # 31a 그런데, 아무도 들어오지 않았다.
-    B(RM, {"jq": [2.2, 3.0, 300]}, look=WAJAR, text="그런데, 아무도 들어오지 않았다.",
-      do=[fc("jq", "worried"), look("jq", -20, 0, 0.0), pose("jq", {"arms.swing": (50, 50), "arms.raise": (-20, -20)}, 0, keep=True)],
-      props=[FULL(0.0, 1.0, 0.0, 8.0, 7.2)],
-      shots=[vshot(0, size=0.56, el=1, fov=56)],
+    B(RM, {"jq": [0.6, 3.6, 62]}, look=WAJAR, text="그런데, 아무도 들어오지 않았다.",
+      do=[fc("jq", "worried"), look("jq", 0, 0, 0.0), pose("jq", {"arms.swing": (50, 50), "arms.raise": (-20, -20)}, 0, keep=True)],
+      props=[FULL(-3.2, 3.6, 0.0, 7.0, 7.0)],
+      shots=[sh(0, "prop:cv", 0.56, "chest", 36, el=1, fov=56, move="push", amount=0.01, world_az=True, drift=0.05)],
       sfx=[["wl_hearth", 0.0, 0.35], ["wl_nothing", "w1", 0.35]]),
     # 31b 문틈으로, 밖을 보니.
     B(RM, {"jq": [0.0, 6.0, 0]}, look=WARM, text="문틈으로, 밖을 보니.",
@@ -317,7 +317,7 @@ BEATS = [
       sfx=[["wl_put", "w2", 0.5], ["wl_night", 0.0, 0.3]]),
     # 32b 대장장이는, 장작을.
     B(DO, {"sm": [-0.4, 4.0, 345]}, look=NAJAR, text="대장장이는, 장작을.",
-      do=[fc("sm", "smile"), hold("sm", "wl_logs_h", 0), pose("sm", {"arms.swing": (78, 78), "arms.raise": (-30, -30), "head.nod": 2}, 0, keep=True)],
+      do=[fc("sm", "smile"), hold("sm", "wl_logs_h", 0), pose("sm", {"arms.swing": (72, 72), "arms.raise": (-12, -12), "head.nod": 2}, 0, keep=True)],
       shots=[solo(0, "sm", 0.41, -4, 2, fov=54)],
       sfx=[["wl_logs", "w1", 0.55], ["wl_night", 0.0, 0.3]]),
     # 32c 몰래 두고, 가고 있었다.
@@ -333,12 +333,12 @@ BEATS = [
       shots=[vshot(0, size=0.56, el=8, fov=54)],
       sfx=[["wl_night", 0.0, 0.3], ["wl_put", "w3", 0.45]]),
     # C2 나와, 눈이 딱 마주쳤다.
-    B(DO, {"jb": [2.0, 4.6, 25], "gr": [-2.0, 4.8, 335]}, look=NAJAR, text="나와, 눈이 딱 마주쳤다.",
+    B(DO, {"jb": [2.4, 4.4, 25], "gr": [-2.4, 4.6, 335]}, look=NAJAR, text="나와, 눈이 딱 마주쳤다.",
       do=[fc("jb", "shock"), look("jb", 14, 8, 0.0), fc("gr", "shock"), look("gr", -12, -6, 0.0), pose("jb", {"arms.swing": (40, 40), "arms.raise": (24, 24)}, 0, keep=True), pose("gr", {"arms.swing": (40, 40), "arms.raise": (18, 18)}, 0, keep=True)],
       shots=[duo(0, ["jb", "gr"], 0.35, 0, 3, amount=0.12)],
       sfx=[["wl_comic", 0.0, 0.5]]),
     # 33a 제비: 할머니. 저, 도둑이에요.
-    B(DO, {"jb": [2.0, 4.6, 25], "gr": [-2.0, 4.8, 335]}, look=NAJAR, text="할머니. 저, 도둑이에요.",
+    B(DO, {"jb": [2.4, 4.4, 25], "gr": [-2.4, 4.6, 335]}, look=NAJAR, text="할머니. 저, 도둑이에요.",
       do=[fc("jb", "teary"), look("jb", 12, 8, 0.0), pose("jb", SAD, 0, keep=True), fc("gr", "smile"), look("gr", -10, -4, 0.0)],
       shots=[duo(0, ["jb", "gr"], 0.34, 0, 3)],
       sfx=[["wl_night", 0.0, 0.3]]),
@@ -397,7 +397,7 @@ BEATS = [
       shots=[vshot(0, size=0.60, el=4, fov=54)],
       sfx=[["wl_night", 0.0, 0.3], ["wl_warm", "w3", 0.4]]),
     # 38a 그래서 모두, 거짓말을 한다.
-    B(SQ, {"bk": [2.6, 4.0, 340], "sm": [-2.6, 3.6, 20], "gr": [0.0, 5.0, 0]}, look=SDAY, text="그래서 모두, 거짓말을 한다.",
+    B(SQ, {"bk": [3.7, 3.4, 345], "sm": [-3.7, 3.0, 15], "gr": [0.0, 5.0, 0]}, look=SDAY, text="그래서 모두, 거짓말을 한다.",
       do=[fc("bk", "flustered"), fc("sm", "flustered"), fc("gr", "smile"), pose("bk", NOPE, 0, keep=True), pose("sm", NOPE, 0, keep=True), fc("bk", "laugh", "w3"), fc("sm", "laugh", "w3"), fc("gr", "wink", "w3")],
       shots=[duo(0, ["bk", "sm", "gr"], 0.39, 0, 4, fov=54)],
       sfx=[["wl_village", 0.0, 0.3], ["wl_warm", "w2", 0.4]]),
@@ -417,7 +417,7 @@ BEATS = [
       shots=[solo(0, "gr", 0.52, 4, 0)],
       sfx=[["wl_night", 0.0, 0.2]]),
     # 40b 누구든, 열라고 단 거지.
-    B(DO, {"jb": [2.0, 4.8, 25], "gr": [-2.0, 5.0, 335]}, look=NOPEN, text="누구든, 열라고 단 거지.",
+    B(DO, {"jb": [2.4, 4.6, 25], "gr": [-2.4, 4.8, 335]}, look=NOPEN, text="누구든, 열라고 단 거지.",
       do=[fc("jb", "tearsmile"), look("jb", 12, 6, 0.0), fc("gr", "relief"), look("gr", -10, -4, 0.0), *ramp("gr", {}, GIVEB, "w1", 0.0)],
       shots=[duo(0, ["jb", "gr"], 0.33, 0, 3)],
       sfx=[["wl_warm", "w1", 0.5]]),
@@ -443,7 +443,7 @@ BEATS = [
       shots=[vshot(0, size=0.60, el=2, fov=56)],
       sfx=[["wl_bell", 0.0, 0.5], ["wl_tinker", "w1", 0.45]]),
     # 42a 그리고 이 자물쇠만은,
-    B(DO, {"jw": [1.6, 1.0, 205]}, look=DDAY, text="그리고 이 자물쇠만은,",
+    B(DO, {"jw": [0.3, -0.1, 184]}, look=DDAY, text="그리고 이 자물쇠만은,",
       do=[hold("jw", "wl_hammer", 0), *wob("jw", {"rarm.swing": 86, "rarm.raise": 4}, {"rarm.swing": 70, "rarm.raise": 4}, 0.0, 6, 0.24)],
       props=[FULL(0.0, -0.5, 0.0, 7.6, 8.4)],
       shots=[vshot(0, size=0.60, el=4, fov=54)],

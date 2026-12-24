@@ -132,6 +132,7 @@ BAKE_RIM = (0.45, 0.36, 0.22)
 
 def baker_hat(off, col="#FBF6EA", band="#E6DAC0"):
     """짧고 납작한 빵 굽는 모자: 도톰한 테 + 위가 조금 넓은 낮은 몸통 (굵은 주름 여덟)."""
+    off = max(off, 0.12)
     ri = 0.6 + off
     prof = [(ri - 0.05, 0.0), (ri + 0.03, 0.0), (ri + 0.1, 0.08), (ri + 0.11, 0.19), (ri + 0.04, 0.28), (0.45, 0.325), (0.0, 0.335), (0.0, 0.05), (ri - 0.05, 0.0)]
     top = SV.revolve(prof, 112, 6, (0, 0.57, 0.02), wob=lambda t, h: 1 + 0.022 * math.cos(8 * t) * _ss(h, 0.1, 0.5))
@@ -161,7 +162,9 @@ def braid_parts(hair_col, seed, low, out, fat, tie_col, bow=False):
 
 def shawl(col, dark):
     """어깨를 덮는 도톰한 숄: 몸통·팔 덮개 + 앞에서 엇갈려 매듭지은 두 자락."""
-    ex = DR.capelet(col, dark)
+    ex = [("Torso", [(0, 0.63, 0, 2.12, 0.86, 1.24)], col), ("Torso", [(0, 0.19, 0, 2.18, 0.16, 1.34)], dark)]
+    for a in ARMS:                                              # 아랫단 높이를 몸통과 맞춤
+        ex += [(a, [(0, 0.645, 0, 1.16, 0.85, 1.16)], col), (a, [(0, 0.195, 0, 1.28, 0.16, 1.28)], dark)]
     tails = [lambda s=s: loft(smooth([(s * 0.03, 0.3, -0.76), (s * 0.12, 0.12, -0.79), (s * 0.2, -0.12, -0.77)], 14), list(np.linspace(0.08, 0.13, 14)), 16) for s in (-1, 1)]
     ring = lambda: DR.ring_tube(DR._neck_path(0.68, 0.57, 0.9, 1.1), lambda a, b: (0.14, 0.15))
     return ex, [("Torso", ring, col, "plain"), ("Torso", lambda: DR.ball((0, 0.33, -0.76), (0.14, 0.13, 0.11), 26, 16), dark, "grass")] + [("Torso", t, col, "grass") for t in tails]
@@ -225,7 +228,7 @@ def baker():
     ms = [("Torso", tum, SHIRT, "grass"), ("Torso", apron, APR, "grass"), ("Torso", SV.neck_ring, SHIRT_D, "plain"), ("Head", curl_stache, BK_HAIR, "grass")] + straps(APR_D)
     ms += [blot("Torso", (0.36, -0.4, bz), 0.2, FLOUR, 1), blot("Torso", (-0.42, 0.06, bz), 0.15, FLOUR, 4), blot("Head", (-47, -0.12), 0.085, FLOUR, 2)]
     ms += [blot(a, (sx * 0.1, 0.42, lambda x, y: -0.5), 0.16, FLOUR, 3 + sx) for a, sx in zip(ARMS, (-1, 1))]
-    return dict(Q(BK_SKIN, ("sv_crop", BK_HAIR), 3411, 1.02, ex, ms, ((-0.68, "#7A624C"), (-0.92, "#5B3D2A"), (-2, "#35241A")), 0.45,
+    return dict(Q(BK_SKIN, ("wl_crop", BK_HAIR), 3411, 1.02, ex, ms, ((-0.68, "#7A624C"), (-0.92, "#5B3D2A"), (-2, "#35241A")), 0.45,
                   kind="hoodie", main=SHIRT, trim=SHIRT, inner=SHIRT, arm=SHIRT, sleeve=-0.06), pkhat=("bake",))
 
 

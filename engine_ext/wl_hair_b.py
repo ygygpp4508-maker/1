@@ -4,6 +4,7 @@
 
 - wl_gather (할머니): 가운데 가르마로 이마를 드러내고 -x 쪽 뒤로 모은 머리.  wl_gather_f (꼬마): 같은 머리 + 고른 앞머리
   side_braid(): 그 자리에서 어깨 앞으로 넘긴 굵은 한 갈래 땋은 머리 (머리 좌표, 머리에 붙어 고개를 돌려도 끊기지 않음)
+- wl_crop (빵집 아저씨): sv_crop 에서 모자 테에 눌린 자리만 납작하게
 - wl_smith (대장장이): 짧게 넘긴 머리 + 가슴까지 오는 풍성한 턱수염.  wl_smith0: 수염 뺀 것(검사용, 젊은 날에도 씀)
 - wl_shag (새로 온 아이): 오래 못 자른 덥수룩한 층 머리
 """
@@ -11,6 +12,7 @@ import math
 
 import numpy as np
 
+import cv_cast as CV
 import gp_hair as GH
 import kw_hair as KH
 import kw_hair_b as KB
@@ -24,7 +26,8 @@ from dr_hair import _beard as jaw_beard
 from ng_hair import Hair, on_surface, _outward
 
 OFF = W.OFF
-STYLES = ("wl_gather", "wl_gather_f", "wl_smith", "wl_smith0", "wl_shag")
+BAKE_RIM = (0.45, 0.36, 0.22)                                  # 빵집 아저씨 모자 테 높이 (앞, 옆, 뒤)
+STYLES = ("wl_crop", "wl_gather", "wl_gather_f", "wl_smith", "wl_smith0", "wl_shag")
 SH.ROWS["wl_shag"] = ((32, (0.325, -0.28, -0.42), 0.0, 0.012, 0.155), (28, (0.328, -0.22, -0.36), 0.035, 0.03, 0.165), (22, (0.335, -0.07, -0.2), 0.07, 0.05, 0.175),
                       (16, (0.35, 0.14, 0.0), 0.105, 0.06, 0.19), (9, (0.42, 0.36, 0.25), 0.14, 0.05, 0.19))
 SH.ROWS["wl_smith"] = ((36, (0.4, 0.0, -0.36), 0.0, 0.0, 0.13), (32, (0.42, 0.04, -0.26), 0.026, 0.012, 0.14), (24, (0.45, 0.18, -0.06), 0.055, 0.03, 0.155), (15, (0.5, 0.38, 0.2), 0.09, 0.04, 0.16))
@@ -134,7 +137,25 @@ def hair(style, seed=1):
         return _hair(style, seed)
 
 
+def under_hat(m, rim, d=0.055):
+    """모자 테 자리의 머리카락을 머리통에 눌러 붙임 (띠를 뚫고 나오지 않게)."""
+    line, out = CV.rim_line(*rim), []
+    for v in m["verts"]:
+        v = np.array(v, float)
+        k = _ss(v[1], line(math.atan2(v[0], -v[2])) - 0.13, line(math.atan2(v[0], -v[2])) - 0.03)
+        s = CV.sdf_head(v)
+        if k > 0 and s > d:
+            w = v.copy()
+            for _ in range(4):
+                w[[0, 2]] *= 1 - (CV.sdf_head(w) - d) / max(0.2, math.hypot(w[0], w[2]))
+            v = v + (w - v) * k
+        out.append([float(q) for q in v])
+    return dict(m, verts=out)
+
+
 def _hair(style, seed):
+    if style == "wl_crop":
+        return under_hat(SH.hair("sv_crop", seed), BAKE_RIM)
     H = Hair(seed)
     if style == "wl_gather":
         _old_gather(H, H.rng)

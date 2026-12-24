@@ -84,7 +84,10 @@ def stonehouse(rng, winter, lit):
     K.hoop(B, (0.0, DY - 0.12, H + 1.95), (0, 1, 0), 0.78, 0.22, vs)
     B.build()
     sh = K.Shape()
-    sh.prism([(-W + 0.05, 0.0), (W - 0.05, 0.0), (W - 0.05, H), (0, H + RH - 0.05), (-W + 0.05, H)], F - D, F + 0.22, P("mortar", "#85839a", 0.95, 0.03), 0.0)
+    sh.prism([(-W + 0.05, 0.0), (W - 0.05, 0.0), (W - 0.05, H + 0.42), (0, H + RH + 0.42), (-W + 0.05, H + 0.42)], F - D, F + 0.22, P("mortar", "#85839a", 0.95, 0.03), 0.0)
+    for s in (-1, 1):                                                                             # 처마 밑판: 지붕과 벽 사이로 뒷집이 비치지 않게
+        q = [(s * (W - 0.1), H - 0.95), (s * (W + 1.0), H - 0.74), (s * (W - 0.1), H + 0.48)]
+        sh.prism(q if s > 0 else q[::-1], F - D - 0.35, DY + 0.35, P("soffit", "#4d4468", 0.95, 0.03), 0.0)
     sh.prism(K.arch(DW + 0.05, DH + 0.05), F, DY - 0.22, P("doorin", "#54371f", 0.9), 0.0)
     n = 5                                                                                          # 두꺼운 참나무 널
     for i in range(n):
@@ -224,7 +227,7 @@ def well(winter):
 def flakes(rng):
     """먼 뒤쪽에만 내리는 큰 눈송이 (불투명). 네 송이가 한 줄, 48프레임마다 같은 그림."""
     m = K.sky_glow("wl_flakem", "#e6ecfc", 0.95)
-    cols = [(rng.uniform(-10, 10), rng.uniform(-24, -20), 0.24) for _ in range(8)] + [(s * rng.uniform(5.4, 6.4), -9.6 + 0.8 * k, 0.18) for k in range(2) for s in (-1, 1)] + [(rng.uniform(-12, 12), rng.uniform(22, 25), 0.2) for _ in range(9)]
+    cols = [(rng.uniform(-10, 10), rng.uniform(-24, -20), 0.12) for _ in range(8)] + [(s * rng.uniform(5.4, 6.4), -9.6 + 0.8 * k, 0.09) for k in range(2) for s in (-1, 1)] + [(rng.uniform(-12, 12), rng.uniform(22, 25), 0.10) for _ in range(9)]
     for i, (x, y, r) in enumerate(cols):
         B, p = K.SB("wl_snowf%d" % i), rng.random()
         K.ball(B, (0, 0, 0), r, r, r, m, 16, 10)

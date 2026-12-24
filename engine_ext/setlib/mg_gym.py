@@ -65,7 +65,8 @@ def stage(m, mood):
     G = K.SB("mg_cur")
     H.GP.curtain(G, "x", YB + 0.9, -H.X + 0.1, H.X - 0.1, 1.5, 15.0, m["drape"], 0.5)                     # 뒤 막
     for s in (-1, 1):
-        H.GP.curtain(G, "x", YS - 2.6, min(s * 6.6, s * (SW + 0.4)), max(s * 6.6, s * (SW + 0.4)), 1.55, 14.4, m["drape2"], 0.42)
+        H.GP.curtain(G, "x", YS - 2.6, min(s * 6.6, s * (SW + 0.4)), max(s * 6.6, s * (SW + 0.4)), 1.55, 14.4, m["side"], 0.42)
+        K.capsule(G, (s * 6.12, YS - 2.36, 1.72), (s * 6.12, YS - 2.36, 14.0), 0.2, m["gold"], 18)          # 옆 커튼 안쪽 금빛 단 (언덕이 커튼 뒤로 들어가 보이게)
     G.build(shadows=False)
     B = K.Batch("mg_val")                                                                           # 물결 모양 위 막
     n = 6
@@ -91,21 +92,21 @@ def paper_sky(m, mood):
         q = [o[a], o[a + 1], i[a + 1], i[a]]
         ar = sum(q[t][0] * q[(t + 1) % 4][1] - q[(t + 1) % 4][0] * q[t][1] for t in range(4))
         q = q if ar > 0 else q[::-1]
-        W.loft(B, [[(-4.2 + px, yy, 9.0 + pz) for px, pz in q][::-1] for yy in (y, y + 0.3)], mn)
+        W.loft(B, [[(-2.7 + px, yy, 9.0 + pz) for px, pz in q][::-1] for yy in (y, y + 0.3)], mn)
     B.build(shadows=False)
     G = K.SB("mg_cl")
     cw = M("mg_cloud", "#f4efe2", 0.9, spec=0.05)
-    for x, z, s, yy in ((4.4, 8.6, 1.0, y), (-1.6, 10.2, 0.75, y - 0.6), (-4.2, 5.7, 0.8, y + 0.4)):
+    for x, z, s, yy in ((2.7, 8.4, 1.0, y), (0.0, 10.5, 0.68, y - 0.6), (-3.1, 5.8, 0.75, y + 0.4)):
         for dx, dz, r in ((0.0, 0.0, 1.0), (-1.15, -0.25, 0.7), (1.15, -0.22, 0.74), (0.5, 0.45, 0.72)):
             W.ball(G, (x + dx * s, yy + 0.02 * dx, z + dz * s), r * s, 0.26, r * s * 0.86, cw, 32, 18)
     G.build(shadows=False)
     B = K.Batch("mg_flat")                                                                          # 종이 언덕 두 겹
     for yy, c, f in ((y + 0.9, "#7fb28a", lambda x: 3.6 + 0.9 * math.sin(x * 0.55 + 0.6)), (y + 1.7, "#5f9a72", lambda x: 2.7 + 0.6 * math.sin(x * 0.62 + 2.6))):
-        xs = [-8.6 + 17.2 * k / 40 for k in range(41)]
+        xs = [-H.X - 0.2 + (2 * H.X + 0.4) * k / 56 for k in range(57)]
         W.loft(B, [[(x, yy, 1.55), (x, yy + 0.25, 1.55), (x, yy + 0.25, f(x)), (x, yy, f(x))][::-1] for x in xs], M("mg_hl" + c[1:], c, 0.9, spec=0.05))
     B.build(shadows=False)
     G = K.SB("mg_lan")
-    for x, z, r, c in ((-5.0, 11.0, 0.72, "#e8663c"), (5.2, 11.0, 0.72, "#f6c445"), (1.4, 11.3, 0.6, "#f3a0a8")):
+    for x, z, r, c in ((-5.0, 11.0, 0.72, "#e8663c"), (5.2, 11.0, 0.72, "#f6c445"), (2.0, 11.4, 0.6, "#f3a0a8")):
         H.lantern(G, x, YS - 3.4, z, r, c, mood == "fest", m, 13.6)
     G.build(shadows=False)
 

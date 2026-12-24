@@ -77,5 +77,5 @@ def build(rng, lk):
         B.box((0.0, 27.99, 1.95), (2 * H.X - 0.4, 0.3, 4.3), m["green"])
         B.build(shadows=False)
     H.lighting("door")
-    H.S.sun(2.0, 27.0, 174.0, "#ffe6ac", 1.4, True).name = "mg_doorsun"                             # 문으로 들어와 바닥에 눕는 햇살
+    H.S.sun(1.6, 27.0, 174.0, "#ffe6ac", 1.4, True).name = "mg_doorsun"                             # 문으로 들어와 바닥에 눕는 햇살
     K.area((0.0, YB - 1.4, 5.0), "#fff2d4", 180.0, size=7.0, rot=(math.radians(80), 0.0, 0.0))

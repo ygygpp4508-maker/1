@@ -81,9 +81,9 @@ def _plum(H, rng):
                     b = rad(min(182, ac + 7 + 2.6 * u + 3 * math.sin(ph)))
                     y1 = end(b) + 0.155 * tier + 0.03 * math.sin(ph) + 0.03 * abs(u) + rng.uniform(-0.01, 0.01)
                     o = 0.022 * tier
-                    full = 0.085 * _ss(b, rad(75), rad(140))      # 뒤통수 볼륨
+                    full = 0.07 * _ss(b, rad(75), rad(140))      # 뒤통수 볼륨
                     up = 0.055 * _ss(tier, 0, 3)
-                    r1 = 0.665 + o + (0.15 + 0.28 * tier) * full + 0.02 * (tier > 0) + 0.012 * math.sin(3 * ph)
+                    r1 = 0.68 + o + (0.15 + 0.28 * tier) * full + 0.02 * (tier > 0) + 0.012 * math.sin(3 * ph)
                     P = [(PART * (1 - _ss(a, 1.6, 2.8)) + sx * 0.05 * math.sin(a), 0.63, max(-0.4, min(0.3, -math.cos(a) * 0.42))), _at(sx * a, 0.66 + 0.6 * o + up, 0.4), _at(sx * a, 0.5 + 0.03 * tier + 0.5 * up, 0.64 + o + 0.5 * full),
                          _at(sx * (a + b) / 2, y1 + (0.5 - y1) * 0.45, 0.7 + o + full), _at(sx * b, y1, r1)]
                     H.add(curve(P, 30, OFF + 0.008 + 0.008 * tier), rng.uniform(0.095, 0.12), 0.055, _outward, taper=0.82)
@@ -117,20 +117,20 @@ HALF_TIE = np.array([0.0, 0.34, 0.78])
 
 
 def _night(H, rng):
-    H.cap(OFF * 0.8, front_line=0.34, back_low=-0.36, side_low=-0.18)
+    H.cap(OFF * 0.8, front_line=0.34, back_low=-0.335, side_low=-0.18)
     for layer in range(3):                                       # 귀 뒤로 흐르는 옆머리와 뒷머리
         n = 32
         for k in range(n):
             for sx in (-1, 1):
                 a = rad(50 + 131 * (k + 0.5 + 0.33 * layer) / n)
-                bk = _ss(a, 2.4, 2.9)
+                bk = _ss(a, 2.62, 3.0)
                 b = a + rad(34) * (1 - _ss(a, rad(60), rad(150)))  # 볼 앞을 비우고 뒤로 돌아감
                 o = 0.028 * layer
                 ph = 5.0 * a + layer
                 wv = lambda y, m: m * math.sin(8 * y + ph)
                 s = lambda q: sx * (a + (b - a) * q)
                 P = [(sx * 0.05 * math.sin(a), 0.6, max(-0.42, min(0.3, -math.cos(a) * 0.42))), _at(s(0), 0.62 + 0.5 * o, 0.42), _at(s(0.1), 0.37, 0.64 + o), _at(s(0.5) + wv(0.05, 0.02), 0.06, 0.695 + o),
-                     _at(s(0.9) + wv(-0.2, 0.03), -0.18, 0.715 + o + 0.1 * bk), _at(s(1) + wv(-0.4, 0.03), -0.29 + 0.05 * _ss(a, 1.2, 1.9) - 0.2 * bk + 0.02 * layer + rng.uniform(-0.03, 0.03), 0.7 + o + 0.2 * bk)]
+                     _at(s(0.9) + wv(-0.2, 0.03), -0.18, 0.715 + o + 0.08 * bk), _at(s(1) + wv(-0.4, 0.03), -0.29 + 0.07 * _ss(a, 1.2, 1.9) - 0.11 * bk + 0.02 * layer + rng.uniform(-0.025, 0.025), 0.7 + o + 0.15 * bk)]
                 H.add(curve(P, 32, OFF + 0.006 + 0.01 * layer), rng.uniform(0.12, 0.15), 0.055, _outward, taper=0.45 + 0.4 * _ss(a, 1.8, 2.4))
     TW._part_cover(H, rng, 26, part_x=0.0)
     for layer in range(3):                                       # 눈썹 위에서 둥글게 떨어지는 앞머리 (끝이 살짝 모인 다발)
@@ -140,8 +140,8 @@ def _night(H, rng):
             for q in range(6):
                 u = (q - 2.5) / 2.5
                 a0, a1 = rad(49 * c + 6.0 * u), rad(51 * c + 3.6 * u + 1.5 * math.sin(2.6 * k + layer))
-                y1 = 0.325 - 0.1 * _ss(abs(c), 0.72, 1.0) + 0.02 * layer + 0.018 * abs(u) + rng.uniform(-0.008, 0.008)
-                r = 0.675 + 0.018 * layer
+                y1 = 0.325 - 0.1 * _ss(abs(c), 0.72, 1.0) + 0.02 * layer + 0.03 * abs(u) + 0.012 * math.sin(3.7 * k + layer) + rng.uniform(-0.006, 0.006)
+                r = 0.665 + 0.018 * layer
                 P = [(0.05 * c, 0.62, -0.1), _at(a0, 0.67 + 0.01 * layer, 0.42), _at(a0, 0.56, r - 0.045), _at((a0 + a1) / 2, 0.44, r + 0.01), _at(a1, y1, r - 0.005)]
                 H.add(curve(P, 26, OFF + 0.01 + 0.01 * layer), rng.uniform(0.095, 0.115), 0.05, _outward, taper=0.72)
     for sx in (-1, 1):                                           # 반묶음: 관자놀이에서 뒤로 모아 묶은 두 다발
@@ -150,8 +150,8 @@ def _night(H, rng):
                 a = rad(50 + 40 * (k + 0.5 * layer) / 13)
                 y0 = 0.6 - 0.26 * (k + 0.5 * layer) / 13
                 e = HALF_TIE + np.array([sx * rng.uniform(0.0, 0.06), 0.07 - 0.14 * (k / 12), rng.uniform(-0.02, 0.02)])
-                P = [_at(sx * (a - rad(6)), y0 + 0.05, 0.5), _at(sx * a, y0 - 0.02, 0.69 + 0.02 * layer), _at(sx * (a + rad(150)) / 2, (y0 + 0.36) / 2 - 0.02, 0.745 + 0.02 * layer), _at(sx * rad(150), 0.345 + 0.1 * (0.5 - k / 12), 0.77 + 0.02 * layer), tuple(e)]
-                H.add(curve(P, 34, OFF + 0.04 + 0.012 * layer), rng.uniform(0.09, 0.11), 0.055, _outward, taper=0.35)
+                P = [_at(sx * (a - rad(26)), y0 - 0.13, 0.62), _at(sx * a, y0 - 0.02, 0.69 + 0.02 * layer), _at(sx * (a + rad(150)) / 2, (y0 + 0.36) / 2 - 0.02, 0.72 + 0.018 * layer), _at(sx * rad(150), 0.345 + 0.1 * (0.5 - k / 12), 0.745 + 0.018 * layer), tuple(e)]
+                H.add(curve(P, 34, OFF + 0.026 + 0.01 * layer), rng.uniform(0.09, 0.11), 0.055, _outward, taper=0.35)
     for layer in range(2):                                       # 묶은 자리에서 다시 흘러내리는 다발
         for k in range(15):
             u = -1 + 2 * (k + 0.5) / 15
@@ -168,7 +168,7 @@ def back_fall(seed=1, y_end=-1.75):
         for k in range(n):
             u = -1 + 2 * (k + 0.5) / n
             ph = 0.9 * math.floor(k / 4) + 0.7 * layer            # 네 가닥씩 같은 물결
-            z0 = 0.775 + 0.07 * layer
+            z0 = 0.715 + 0.062 * layer
             ye = y_end + 0.1 * layer + 0.3 * abs(u) ** 2.2 + 0.05 * math.sin(2.1 * (k // 4) + layer) + rng.uniform(-0.03, 0.03)
             pts = []
             for i in range(40):
@@ -179,7 +179,7 @@ def back_fall(seed=1, y_end=-1.75):
                 r = 0.6 + 0.05 * layer
                 z = r * math.cos(th) * (1 - t) + z0 * t - 0.03 * u * u * t + 0.05 * _ss(-y, 0.9, 1.75)
                 m = u + 0.12 * _ss(s, 0.72, 1.0) * math.sin(ph) * 0.6   # 끝이 다발로 모임
-                x = r * math.sin(th) * (1 - t) + m * (0.6 + 0.02 * layer + 0.07 * _ss(-y, 0.4, 1.1) - 0.16 * _ss(-y, 1.15, 1.8)) * t
+                x = r * math.sin(th) * (1 - t) + m * (0.68 + 0.02 * layer - 0.12 * _ss(-y, 1.0, 1.8)) * t
                 a = 0.05 * _ss(-y, 0.3, 0.9)
                 x += a * math.sin(4.6 * y + ph)
                 z += 0.35 * a * (1 + math.cos(4.6 * y + ph))
@@ -205,7 +205,7 @@ def _pencil(H, rng):
             a = 2 * math.pi * (k + 0.33 * layer) / n - math.pi
             f = abs(a)
             y0 = 0.42 - 0.46 * _ss(f, 0.8, 1.35) - 0.27 * _ss(f, 1.7, 2.4) + 0.035 * layer + rng.uniform(-0.012, 0.012)
-            puff = 0.03 * math.sin(3 * a + layer) + 0.03
+            puff = (0.03 * math.sin(3 * a + layer) + 0.03) * (0.25 + 0.75 * _ss(f, 0.7, 1.4))
             back = _ss(f, 1.5, 2.5)
             y2 = (0.62 if y0 > 0.2 else 0.5) * (1 - back) + 0.28 * back
             P = [_at(a, y0, 0.655), _at(a, y0 + (y2 - y0) * 0.5, 0.685 + 0.015 * layer + 0.5 * puff), _at(a + (0.25 * (1 if a > 0 else -1)) * (1 - back) * _ss(f, 0.2, 0.9), y2, 0.64 + puff if y2 < 0.55 else 0.52)]
@@ -217,8 +217,8 @@ def _pencil(H, rng):
                 u = (k + 0.5 * layer + 0.2) / n
                 a1 = rad(a0 + (a2 - a0) * u)
                 y1 = 0.4 - 0.05 * u - 0.24 * _ss(u, 0.62, 1.0) + rng.uniform(-0.01, 0.01)
-                P = [(0.14, 0.62, -0.1 - 0.2 * (1 - u)), _at(sx * a1 * 0.7 + 0.08, 0.69 + 0.012 * layer, 0.44), _at(sx * a1 * 0.92, 0.6, 0.62), _at(sx * a1, y1 + 0.09, 0.675 + 0.014 * layer), _at(sx * (a1 + rad(7)), y1, 0.655 + 0.012 * layer)]
-                H.add(curve(P, 28, OFF + 0.03 + 0.01 * layer), rng.uniform(0.1, 0.12), 0.052, _outward, taper=0.78)
+                P = [(0.14, 0.62, -0.1 - 0.2 * (1 - u)), _at(sx * a1 * 0.7 + 0.08, 0.675 + 0.012 * layer, 0.42), _at(sx * a1 * 0.92, 0.585, 0.59), _at(sx * a1, y1 + 0.09, 0.662 + 0.014 * layer), _at(sx * (a1 + rad(7)), y1, 0.648 + 0.012 * layer)]
+                H.add(curve(P, 28, OFF + 0.016 + 0.01 * layer), rng.uniform(0.1, 0.12), 0.05, _outward, taper=0.8)
     HP._wound_bun(H, rng, bun_center(), BUN_DIR, R=0.29)
 
 
@@ -230,7 +230,7 @@ def _parts(style, seed):
     H = Strands(seed)
     _FN[style](H, H.rng)
     r = np.random.default_rng(seed)
-    pick = r.random(len(H.at)) < {"plum_sweep": 0.2, "night_wave": 0.16, "pencil_bun": 0.0}[style]
+    pick = r.random(len(H.at)) < {"plum_sweep": 0.2, "night_wave": 0.12, "pencil_bun": 0.0}[style]
     return H.split(lambda i: pick[i])
 
 

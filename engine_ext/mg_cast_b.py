@@ -68,8 +68,13 @@ def cardigan(col, dark, y=-0.56):
     return out + band(y, 0.2, dark, 1.26)
 
 
+def crotch(col):
+    """다리를 크게 벌릴 때 두 다리와 허리 사이로 배경이 비치지 않게 속을 채움."""
+    return [("Torso", [(0, -1.07, 0, 0.56, 0.26, 0.86)], col)]
+
+
 def uniform(skin, hair, seed, height, girl=False, sleeve=-0.62, extras=(), meshes=(), light=0.5, sock="#FAF8F2", shoe="#EFEAE0", sole="#B9B0A2", kind="vest", main=MOSS, arm=CREAM, **kw):
-    ex, ms = list(extras), collar() + (badge(-0.74, -0.61) if kind == "cardi" else badge()) + list(meshes)
+    ex, ms = list(extras) + crotch(TAUPE_D if girl else TAUPE), collar() + (badge(-0.74, -0.61) if kind == "cardi" else badge()) + list(meshes)
     if girl:
         ex += GP.pleats(TAUPE, TAUPE_D, -0.26)
         legs = ((-0.2, TAUPE_D), (-0.46, "skin"), (-0.68, sock), (-0.88, shoe), (-2, sole))
@@ -92,6 +97,7 @@ def cook():
     A, AD = "#F4A987", "#DB8566"
     ex = CL.apron(A, AD)[:2] + [(l, [(0, 0.3, -0.6, 0.94, 1.2, 0.24)], A) for l in LEGS] + DR.skirt_tail("#7E8FA6", "#66768C", -0.5) + roll(-0.2, "#E6DCC8")
     ex += [("Torso", [(0, -0.5, 0, 2.14, 0.2, 1.2)], AD)]
+    ex += crotch("#66768C")
     ms = [("Torso", lambda: DR.ring_tube(DR._neck_path(0.66, 0.55, 0.96, 1.05), lambda a, b: (0.12, 0.12)), "#FFFDF6", "plain")]
     s = Q("#F0C4A0", ("soft_bun", "#5A3B2C"), 351, 0.98, ex, ms, ((-0.6, "#66768C"), (-0.76, "#F1EBDC"), (-2, "#FFFDF6")), 0.5, kind="old", main="#FBF3E2", belt=AD, arm="#FBF3E2", sleeve=-0.2)
     return dict(s, pkhat=("band", "#FFFDF6", "#E4DCCB"))

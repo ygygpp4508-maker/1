@@ -43,7 +43,7 @@ def vest():
 
 def sneakers(col, legs=LEGS):
     """운동화: 몸체 + 도톰한 크림색 밑창 + 앞코."""
-    out = DR.cuffs(legs, -0.78, 0.48, col, 1.13) + DR.cuffs(legs, -0.9, 0.12, SOLE, 1.25)
+    out = DR.cuffs(legs, -0.755, 0.43, col, 1.13) + DR.cuffs(legs, -0.94, 0.18, SOLE, 1.25)
     return out + [(l, [(0, -0.68, -0.6, 0.6, 0.12, 0.12)], SOLE if col != SOLE_W else "#DDD6C6") for l in legs]
 
 
@@ -87,9 +87,9 @@ def star_pin():
     """반묶음 매듭 옆에 꽂은 도톰한 금빛 별."""
     V = np.array(GP.star(0, 0, 0.15, -0.045, 0.045, 0.52)["verts"])
     F = GP.star(0, 0, 0.15, -0.045, 0.045, 0.52)["faces"]
-    a = math.radians(68)                                         # 화면 왼쪽 옆머리 위
+    a = math.radians(60)                                         # 화면 왼쪽 옆머리 위
     ex, ez = np.array([math.cos(a), 0, math.sin(a)]), np.array([math.sin(a), 0.12, -math.cos(a)])
-    return DR._finish(V[:, :1] * ex + V[:, 1:2] * np.array([0, 1.0, 0]) + -V[:, 2:3] * ez + np.array([math.sin(a) * 0.835, 0.36, -math.cos(a) * 0.835]), F)
+    return DR._finish(V[:, :1] * ex + V[:, 1:2] * np.array([0, 1.0, 0]) + -V[:, 2:3] * ez + np.array([math.sin(a) * 0.815, 0.36, -math.cos(a) * 0.815]), F)
 
 
 def girl(sock=False):
@@ -103,11 +103,11 @@ def girl(sock=False):
 def pencil():
     """머리 뭉치를 비스듬히 가로지르는 굵은 연필."""
     c = mg_hair.bun_center() + np.array([0, 0.02, 0.0])
-    d = np.array([1.0, 0.42, 0.0])
+    d = np.array([1.0, 0.2, 0.0])
     d /= np.linalg.norm(d)
     at = lambda t: c + d * t
-    return [("Head", lambda: loft([at(t) for t in (-0.4, 0.0, 0.44)], (0.052, 0.052, 0.052), 16), "#F2B93B", "grass"), ("Head", lambda: loft([at(0.45), at(0.56)], (0.064, 0.064), 16), "#E8866A", "grass"),
-            ("Head", lambda: loft([at(-0.41), at(-0.5), at(-0.57)], (0.042, 0.03, 0.012), 16), "#6A4632", "grass")]
+    return [("Head", lambda: loft([at(t) for t in (-0.5, 0.0, 0.44)], (0.052, 0.052, 0.052), 16), "#F2B93B", "grass"), ("Head", lambda: loft([at(0.45), at(0.56)], (0.064, 0.064), 16), "#E8866A", "grass"),
+            ("Head", lambda: loft([at(-0.36), at(-0.55), at(-0.64)], (0.04, 0.036, 0.012), 16), "#6A4632", "grass")]
 
 
 def teach():

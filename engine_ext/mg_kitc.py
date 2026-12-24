@@ -51,7 +51,7 @@ def mats():
     return dict(
         wall=M("mg_wall", "#efe3cc", 0.9, spec=0.12), green=M("mg_green", "#4e7a5a", 0.75, spec=0.2), trim=M("mg_trim", "#a8713e", 0.55, spec=0.3),
         beam=M("mg_beam", "#b57c48", 0.65, spec=0.2), beam2=M("mg_beam2", "#94602f", 0.65, spec=0.2), white=M("mg_white", "#fbf6ea", 0.6, spec=0.2),
-        drape=M("mg_drape", "#2f6248", 0.95, spec=0.05), drape2=M("mg_drape2", "#275540", 0.95, spec=0.05), gold=M("mg_gold", "#e4ac3c", 0.45, spec=0.5),
+        drape=M("mg_drape", "#2f6248", 0.95, spec=0.05), drape2=M("mg_drape2", "#275540", 0.95, spec=0.05), side=M("mg_side_d", "#3f7d5c", 0.95, spec=0.05), gold=M("mg_gold", "#e4ac3c", 0.45, spec=0.5),
         floor=K.planks("mg_floor", ("#dcb07c", "#d5a772", "#e2b987"), 1.7, 0.5, seam="#bd8c58"),
         ceil=K.planks("mg_ceilm", ("#d8b48a", "#d0aa7e", "#dfbd95"), 2.4, 0.9, seam="#b88c5c"),
         stage=K.planks("mg_stagem", ("#b98350", "#b07a48", "#c18c5a"), 1.9, 0.5, axis="y", seam="#8c5c32"))

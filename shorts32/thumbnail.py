@@ -14,6 +14,7 @@ import overlay as O
 def make(src, out):
     im = Image.open(src).convert("RGB").resize((1080, 1920), Image.LANCZOS)
     im = ImageEnhance.Contrast(ImageEnhance.Color(im).enhance(1.2)).enhance(1.08).convert("RGBA")
+    im = O.lens_view(im, 9.0)                          # 안경 속 1분 뒤: 영상과 같은 둥근 안경테
     # 글자 안전 구역 (코르소 규칙): 1080x1920 기준 세로 430~1500, 가운데 폭 880 안
     SAFE_Y0, SAFE_Y1, SAFE_W = 430, 1500, 880
     lines = [(1268, "1분 뒤 교실에", 110, (255, 255, 255), 11), (1412, "나만 없다?!", 170, (255, 214, 90), 14)]

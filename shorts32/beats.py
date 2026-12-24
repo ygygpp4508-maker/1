@@ -66,7 +66,7 @@ DESK_R = {"arms.swing": (56, 56), "arms.raise": (-6, -6), "head.nod": -6}
 FEAR = {"arms.swing": (96, 96), "arms.raise": (-22, -22), "torso.pitch": -6, "head.nod": -4}
 ADJ = {"rarm.swing": 116, "rarm.raise": 6, "larm.swing": 4, "torso.twist": 12, "head.turn": -10}          # 안경을 추켜올림
 GIVE = {"rarm.swing": 80, "rarm.raise": -4, "larm.swing": 10, "head.nod": 6}
-EYE = {"rarm.swing": 107, "rarm.raise": 4, "larm.swing": 20, "torso.twist": 34, "head.turn": -30}          # 안경알을 눈앞에
+EYE = {"rarm.swing": 107, "rarm.raise": 4, "larm.swing": 20, "torso.twist": 42, "head.turn": -40}          # 안경알을 눈앞에
 FOLD = {"arms.swing": (62, 62), "arms.raise": (-34, -34), "torso.pitch": -4, "head.nod": 4}
 CATCH = {"arms.swing": (78, 78), "arms.raise": (2, 2), "torso.pitch": 10, "lleg.swing": 18, "rleg.swing": -16}
 TRIP = {"arms.swing": (110, 110), "arms.raise": (22, 22), "torso.pitch": 34, "head.nod": -18, "lleg.swing": 10, "rleg.swing": -34}
@@ -86,7 +86,7 @@ BEATS = [
       shots=[vshot(0, size=0.60, el=11, fov=54)],
       sfx=[["mg_glasson", 0.0, 0.5], ["mg_future", 0.0, 0.4]]),
     # 2a 시작은, 분실물 상자에서 주운,
-    B(LO, {"he": [2.7, 1.9, 62]}, look=LD, text="시작은, 분실물 상자에서 주운,",
+    B(LO, {"he": [3.0, 2.3, 66]}, look=LD, text="시작은, 분실물 상자에서 주운,",
       do=[fc("he", "smile"), fc("he", "awe", "w2"), kp("he", {"larm.swing": 62, "larm.raise": -4, "rarm.swing": 8, "torso.pitch": 10, "head.nod": 14})],
       props=[P("mg_glass", 0.0, 0.4, 2.66, name="gl"), cv(1.0, 1.0, 0.4, 7.2, 6.8)],
       shots=[vshot(0, size=0.58, el=8, fov=50)],
@@ -131,8 +131,8 @@ BEATS = [
       shots=[cam("hg", 0.40, 5, 0)],
       sfx=[["mg_truth", "w1", 0.45], ["mg_glasson", "w3", 0.45]]),
     # 7 그날 나는, 무적이었다.
-    B(HA, {"hg": [0.0, -3.0, 0], "c1": [3.7, 3.6, 62], "c4": [3.9, 0.2, 56], "c0": [-3.7, 3.2, 298], "c8": [-3.9, -0.2, 304]}, look=HAD,
-      do=[stroll("hg", 0.0, 22.0, 0.8, 0.8), fc("hg", "smug"), kp("hg", ARMS_X)] + fcs("awe", "c1", "c4", "c0", "c8"),
+    B(HA, {"hg": [0.0, -6.0, 0], "c1": [3.7, 3.6, 62], "c4": [3.9, 0.2, 56], "c0": [-3.7, 3.2, 298], "c8": [-3.9, -0.2, 304]}, look=HAD,
+      do=[stroll("hg", 0.0, 22.0, 0.75, 0.8), fc("hg", "smug"), kp("hg", ARMS_X)] + fcs("awe", "c1", "c4", "c0", "c8"),
       props=[cv(0.0, 3.0, 0.0, 10.0, 8.6)],
       shots=[vshot(0, size=0.60, el=4, fov=54)],
       sfx=[["mg_step", 0.0, 0.4], ["mg_sting", "w2", 0.45]]),
@@ -195,7 +195,7 @@ BEATS = [
       sfx=[["mg_heart", 0.0, 0.5], ["mg_future", 0.0, 0.35]]),
     # 14a 의자는 넘어져 있고,
     B(CL, {}, look=CD, lens=1, text="의자는 넘어져 있고,",
-      props=[DESK_E, cv(1.9, 3.8, 0.0, 5.4, 3.6)],
+      props=[DESK_E, cv(1.7, 3.2, 0.0, 4.4, 2.6)],
       shots=[sh(0, "prop:cv", 0.46, "chest", 6, el=34, fov=48, move="push", amount=0.02, world_az=True, drift=0.06)],
       sfx=[["mg_chair", 0.0, 0.4], ["mg_future", 0.0, 0.35]]),
     # 14b 애들은 모두, 겁먹은 얼굴이었다.
@@ -278,8 +278,8 @@ BEATS = [
       shots=[cam("he", 0.52, 0, 1, 50, 0.16)],
       sfx=[["mg_truth", 0.0, 0.55]]),
     # 24 뛰어나간 거였다.
-    B(CL, dict(cls(["c2", "kd", "c0", "c1", "c3"]), he=[-1.6, 6.8, 80]), look=CD + "+door_open",
-      do=sits(["c2", "kd", "c0", "c1", "c3"]) + fcs("shock", "c2", "kd", "c0", "c1", "c3") + [run("he", -13.0, 9.6, -0.3), fc("he", "determined")],
+    B(CL, dict(cls(["c2", "kd", "c0", "c1", "c3"]), he=[-1.2, 8.2, 80]), look=CD + "+door_open",
+      do=sits(["c2", "kd", "c0", "c1", "c3"]) + fcs("shock", "c2", "kd", "c0", "c1", "c3") + [run("he", -13.0, 9.6, -0.2, pace=0.7, stride=0.85), fc("he", "determined")],
       props=[DESK_E, cv(-3.2, 5.6, 0.0, 10.4, 8.8)],
       shots=[vshot(0, size=0.60, el=7, fov=54)],
       sfx=[["mg_chair", 0.0, 0.7], ["mg_run", 0.1, 0.55]]),
@@ -295,7 +295,7 @@ BEATS = [
       sfx=[["mg_sec", 0.0, 0.65], ["mg_tickfast", 0.0, 0.5]]),
     # 26b 계단을 세 칸씩 뛰었다.
     B(ST, {"he": [0.0, -14.4, 0, -5.45]}, look=STD, text="계단을 세 칸씩 뛰었다.",
-      do=[run("he", 0.0, 12.0, 0.0, pace=0.5, stride=0.9), sink("he", 0.0, 0.05, 1.45), fc("he", "determined")],
+      do=[run("he", 0.0, 12.0, 0.0, pace=0.5, stride=0.9), sink("he", 0.0, 0.16, 1.45), fc("he", "determined")],
       props=[cv(0.0, -2.0, 0.0, 9.6, 10.6)],
       shots=[vshot(0, size=0.60, el=2, fov=56)],
       sfx=[["mg_jump", 0.1, 0.5], ["mg_land", 0.95, 0.6], ["mg_run", 1.0, 0.5]]),
@@ -337,7 +337,7 @@ BEATS = [
       sfx=[["mg_creak", 0.0, 0.65], ["mg_heart", 0.0, 0.5]]),
     # 29 윤슬아! 피해!
     B(GD, {"he": [0.0, -22.0, 0]}, look=GDD,
-      do=[run("he", 0.0, 26.0, -0.4), fc("he", "scream")],
+      do=[run("he", 0.0, 34.0, -0.4, pace=0.8, stride=0.95), fc("he", "scream")],
       props=[P("mg_doors_open", 0.0, -14.0, 0.0, name="dr", delay=-3.0)],
       shots=[sh(0, "he", 0.42, "chest", 0, el=2, fov=54, follow=True, **W)],
       sfx=[["mg_doors", 0.0, 0.6], ["mg_run", 0.1, 0.55], ["mg_starfall", "w1+0.75", 0.5]]),
@@ -430,7 +430,7 @@ BEATS = [
     B(GD, {"kd": [0.0, -8.0, 0], "c0": [2.4, -10.0, 0], "c1": [-2.4, -10.0, 0], "c4": [1.2, -13.0, 0], "c5": [-1.2, -13.2, 0], "c2": [3.0, -15.6, 0], "c3": [-3.0, -15.6, 0], "c6": [1.5, -18.4, 0], "c7": [-1.5, -18.4, 0]}, look=GDD, text="반 애들이, 전부 뛰어 들어왔다.",
       do=[run(k, x, y + 44.0, -0.5, pace=0.7, stride=0.8) for k, x, y in (("kd", 0.0, -8.0), ("c0", 2.4, -10.0), ("c1", -2.4, -10.0), ("c4", 1.2, -13.0), ("c5", -1.2, -13.2), ("c2", 3.0, -15.6), ("c3", -3.0, -15.6), ("c6", 1.5, -18.4), ("c7", -1.5, -18.4))] + fcs("worried", "kd", "c1", "c4", "c6") + fcs("scream", "c0", "c3") + fcs("shock", "c2", "c5", "c7"),
       props=[P("mg_doors_open", 0.0, -14.0, 0.0, name="dr", delay=-3.0)],
-      shots=[sh(0, "kd", 0.25, "chest", 0, el=6, fov=58, follow=True, **W)],
+      shots=[sh(0, ["kd"], 0.27, "chest", 0, el=7, fov=58, follow=True, **W)],
       sfx=[["mg_crowdrun", 0.0, 0.7]]),
     # 41a 윤슬아, 괜찮아?
     B(GD, {"kd": [0.0, 6.0, 0], "c0": [2.8, 4.0, 10], "c1": [-2.8, 4.0, 350]}, look=GDD, text="윤슬아, 괜찮아?",

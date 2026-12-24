@@ -94,6 +94,8 @@ def build(rng, lk):
             W.rbox("mg_h_lb", (0.0, y, CEIL - 0.14), (1.7, 4.4, 0.4), m["white"], bevel=0.12)
             W.rbox("mg_h_lp", (0.0, y, CEIL - 0.3), (1.2, 3.8, 0.26), lamp, bevel=0.08)
     for y in WY[:-1:2]:
+        if y + 3.5 > 0:                        # 카메라 바로 앞 줄은 화면 위를 크게 가려서 뺌
+            continue
         W.garland(y + 3.5, -X + 0.2, X - 0.2, CEIL - 0.75, 0.9, 9)
     # ---------------- 창밖
     W.trees("mg_h_tree", [(20.0 + (i % 3) * 6, -60.0 + 8.0 * i, -1.0 + (i % 2) * 1.6, 4.6 + (i % 4) * 0.6) for i in range(15)] +

@@ -119,8 +119,8 @@ BEATS = [
       shots=[duo(0, ["gm", "on", "prop:ib"], 0.31, 0, 6, fov=54)],
       sfx=[["sv_birds", 0.0, 0.35], ["sv_cicada", 0.0, 0.25]]),
     # 10b 길을 나섰다.
-    B(YD, {"on": [1.7, 1.0, 0], "mv": [-2.0, 0.6, 0]}, look=YSUM, text="길을 나섰다.",
-      do=[stroll("on", 1.7, 9.0, 0.6, 0.65, at=-0.6), stroll("mv", -2.0, 8.6, 0.6, 0.6, at=-0.6), pose("on", {"larm.swing": -30, "larm.raise": 8}, -0.8, keep=True), fc("on", "smile"), fc("mv", "excited"), pose("mv", {"rarm.swing": 14, "rarm.raise": 92}, -0.8, keep=True)],
+    B(YD, {"on": [2.0, 1.0, 0], "mv": [-2.3, 0.6, 0]}, look=YSUM, text="길을 나섰다.",
+      do=[stroll("on", 2.0, 9.0, 0.6, 0.65, at=-0.6), stroll("mv", -2.3, 8.6, 0.6, 0.6, at=-0.6), pose("on", {"larm.swing": -30, "larm.raise": 8}, -0.8, keep=True), fc("on", "smile"), fc("mv", "excited"), pose("mv", {"larm.swing": 14, "larm.raise": 92}, -0.8, keep=True)],
       shots=[sh(0, ["on", "mv"], 0.33, "chest", 0, el=4, fov=56, follow=True, **W)],
       sfx=[["sv_wheels", 0.0, 0.45], ["sv_birds", 0.0, 0.3]]),
     # 할머니: 녹지 말고, 잘 다녀오너라!
@@ -169,15 +169,15 @@ BEATS = [
       shots=[solo(0, "mc", 0.48, 5, -2, fov=54)],
       sfx=[["sv_pop", "w0", 0.4]]),
     # 15 그런데 다섯 시간째, 버스가 고장 나고 말았다.
-    B(RD, {"bd": [2.4, 3.6, 10], "on": [-2.1, 4.6, 350]}, look=RNOON,
+    B(RD, {"bd": [1.2, 4.0, 10], "on": [-3.1, 5.0, 350]}, look=RNOON,
       do=[fc("bd", "flustered"), pose("bd", SHRUG_S, 0, keep=True), fc("on", "shock"), look("on", -24, 0, 0.0)],
       props=[P("sv_bus_out", 0.0, -6.0, 0.0, name="bs"), P("sv_bus_smoke", 5.0, -3.0, 2.6, name="sm")],
       shots=[duo(0, ["bd", "on"], 0.32, 0, 6, fov=56)],
       sfx=[["sv_breakdown", 0.0, 0.65], ["sv_cicada", 0.0, 0.35]]),
     # 16a 그늘 하나 없는 길.
-    B(RD, {"on": [2.1, 4.0, 5], "mc": [-2.1, 4.0, 355]}, look=RNOON, text="그늘 하나 없는 길.",
+    B(RD, {"on": [1.2, 4.6, 5], "mc": [-2.8, 4.6, 355]}, look=RNOON, text="그늘 하나 없는 길.",
       do=[fc("on", "worried"), fc("mc", "dizzy"), pose("on", {**WEARY, "head.nod": -2}, 0, keep=True), pose("mc", {**WEARY, "head.nod": -4}, 0, keep=True)],
-      props=[mk("cv", 0.0, 3.0, 0.0, 9.0, 9.6)],
+      props=[mk("cv", -0.8, 3.4, 0.0, 9.0, 9.6)],
       shots=[vshot(0, size=0.60, el=5, fov=56)],
       sfx=[["sv_cicada", 0.0, 0.6]]),
     # 16b 뭉치가, 뚝뚝 녹기 시작했다.
@@ -244,7 +244,7 @@ BEATS = [
       shots=[vshot(0, size=0.50, el=2)],
       sfx=[["sv_tickdrop", 0.05, 0.6]]),
     # 온이: 뭉치야, 이제, 집에 가자. 응?
-    B(RD, {"on": [2.1, 4.6, 25], "ms": [-2.1, 5.2, 330]}, look=RNOON,
+    B(RD, {"on": [1.0, 5.2, 25], "ms": [-3.0, 5.8, 330]}, look=RNOON,
       do=[fc("on", "teary"), look("on", 8, 14, 0.0), pose("on", {"arms.swing": (40, 40), "arms.raise": (-8, -8)}, 0, keep=True), fc("ms", "calm_sad"), look("ms", -8, -10, 0.0)],
       shots=[duo(0, ["on", "ms"], 0.33, 0, 5)],
       sfx=[["sv_heart", 0.0, 0.35], ["sv_drip", "w1", 0.4]]),
@@ -255,7 +255,7 @@ BEATS = [
       shots=[solo(0, "ms", 0.46, 4, 3)],
       sfx=[["sv_drip", 0.2, 0.4], ["sv_warm", "w1", 0.35]]),
     # 22a 기사: 우리 딸을 살렸구나!
-    B(RD, {"dr": [2.3, 4.4, 5], "gi": [-2.3, 5.4, 340]}, look=RNOON, text="우리 딸을 살렸구나.",
+    B(RD, {"dr": [1.3, 5.2, 5], "gi": [-3.1, 6.0, 340]}, look=RNOON, text="우리 딸을 살렸구나.",
       do=[fc("dr", "tearsmile"), pose("dr", {"larm.swing": 20, "larm.raise": 20}, 0, keep=True), fc("gi", "cheer"), look("dr", 16, 6, 0.0)],
       shots=[duo(0, ["dr", "gi"], 0.32, 0, 4)],
       sfx=[["sv_truckhorn", 0.0, 0.45], ["sv_warm", "w1", 0.3]]),

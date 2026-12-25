@@ -298,9 +298,14 @@ def main():
            "-i", "-", "-i", audio, "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
            "-c:a", "aac", "-b:a", "192k", "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-shortest",
            "-movflags", "+faststart", out]
+    fa, fb = 1, n
+    if os.environ.get("FR"):                                   # 일부 프레임만 소리 없이 (나중에 이어 붙임): FR=1-3848
+        fa, fb = map(int, os.environ["FR"].split("-"))
+        i, j = cmd.index(audio), cmd.index("-c:a")
+        cmd = cmd[:i - 1] + cmd[i + 1:j] + ["-an", out]
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     with Pool(jobs, initializer=init, initargs=(clip, fonts, meta["title"], meta["subs"])) as pool:
-        for k, buf in enumerate(pool.imap(frame, range(1, n + 1), chunksize=8)):
+        for k, buf in enumerate(pool.imap(frame, range(fa, fb + 1), chunksize=8)):
             p.stdin.write(buf)
             if k % 480 == 0:
                 print("frame", k, "/", n, flush=True)

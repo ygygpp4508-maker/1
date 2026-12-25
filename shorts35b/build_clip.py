@@ -374,7 +374,7 @@ exec(compile(open(os.path.join(HERE, "beats.py"), encoding="utf8").read(), "beat
 
 # ------------------------------------------------------------------ 음악·목소리
 MUSIC_DIR = "/mnt/project-files/35편_인간은_나_하나뿐인_로봇_학교/music/"
-MUSIC = [(0, "1_", 0.0, 0.0), (8, "2_", 0.0, 0.0), (19, "3_", 0.0, 0.0), (22, "4_", 0.0, 0.0), (33, "5_", 0.0, 0.0), (46, "6_", 0.0, 0.0)]
+MUSIC = [(0, "1_", 0.0, 0.0), (8, "2_", 0.0, 0.0), (19, "3_", 0.0, 0.0), (22, "4_", 0.0, 0.0), (33, "5_", 7.5, 0.0), (46, "6_", 0.0, 0.0)]
 os.makedirs(MUSIC_DIR, exist_ok=True)
 MUSIC = [(a, next((f for f in sorted(os.listdir(MUSIC_DIR)) if f.startswith(p) and f.endswith(".wav")), None), o, g) for a, p, o, g in MUSIC]
 

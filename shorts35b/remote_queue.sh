@@ -17,8 +17,8 @@ worker() {
     done
     [ -z "$i" ] && break
     o=/tmp/main35b/$i; rm -rf $o $o.log; mkdir -p $o
-    n=0; for t in 1 2; do
-      RESUME=1 CHUNK=12 SEG=$i /tmp/bvenv/bin/python run.py clips/robot_school/story.py --out $o --res 720x1280 --samples 8 --quality final --sheet-only > $o.log 2>&1 || true
+    n=0; for t in 1 2 3 4 5 6; do
+      RESUME=1 CHUNK=8 SEG=$i /tmp/bvenv/bin/python run.py clips/robot_school/story.py --out $o --res 720x1280 --samples 8 --quality final --sheet-only > $o.log 2>&1 || true
       n=$(/tmp/bvenv/bin/python -c "import json;print(len(json.load(open('$o/bake.json'))['frames']))" 2>/dev/null || echo 0)
       [ "$n" -gt 0 ] && [ "$(ls $o/frames | wc -l)" = "$n" ] && break
     done

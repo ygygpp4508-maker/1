@@ -14,7 +14,7 @@ def lie(who, yaw=90, z=0.0, at=-1.0):
     return dict(who=who, do="lie", at=at, yaw=yaw, z=z)
 
 
-def seat(who, on, at=-1.0):
+def seat(who, on, at=-3.0):
     return dict(who=who, do="sit", on=on, at=at, sway=0.2, slow=3.0)
 
 
@@ -46,7 +46,7 @@ SNEAKP = {"arms.swing": (56, 56), "arms.raise": (-10, -10), "torso.pitch": 10, "
 FULL = lambda x=0.0, y=-3.0, z=0.0, w=9.0, h=10.0: mk("cv", x, y, z, w, h)
 
 TALKH = {"arms.swing": (24, 24), "arms.raise": (10, 10)}
-HOLDUP = {"arms.swing": (6, 6), "arms.raise": (166, 166), "head.nod": -4}                # 두 팔로 천장 받치기
+HOLDUP = {"arms.swing": (6, 6), "arms.raise": (146, 146), "head.nod": -4}                # 두 팔로 천장 받치기
 HANDS = {"rarm.swing": 30, "rarm.raise": 26, "larm.swing": 10, "head.nod": 6}              # 옆 사람 손 잡기
 STIFF = {"arms.swing": (4, 4), "arms.raise": (4, 4)}                                       # 가만히 선 인형
 CANH = {"rarm.swing": 78, "rarm.raise": -14, "larm.swing": 12, "head.nod": 6}
@@ -65,13 +65,14 @@ T8 = {"cp": [0.0, -0.8, 0], "dr": [3.2, -0.8, 0], "gr": [1.6, -0.8, 0], "cj": [-
 
 
 TT = {"cp": 0.82, "dr": 0.82, "pm": 0.82}
-TH = {k: 1.15 for k in ("dc", "dj", "dp", "ds", "dd", "dg", "df")}      # 천장을 받칠 때 손이 닿게
+TH = {k: 1.08 for k in ("dc", "dj", "dp", "ds", "dd", "dg", "df")}      # 천장을 받칠 때 손이 닿게
 
 
 def table(*who, **extra):
     """식탁 뒤쪽 자리에 앉은 사람들."""
     seats = dict(dr="t0", gr="t1", cp="t2", cj="t3", pm="t4", sg="e1", br="e0", dg="t1", dc="t2", dd="t0", dj="t3", dp="t4", ds="e1", db="e0")
-    return [seat(w, seats[w]) for w in who if w not in ("gr", "cj")]
+    sit = [w for w in who if w in ("cp", "dr", "pm")]
+    return [seat(w, seats[w]) for w in sit] + [pose(w, {"arms.swing": (62, 62), "arms.raise": (-6, -6)}, 0, keep=True) for w in sit]
 
 
 BEATS = [
@@ -133,9 +134,9 @@ BEATS = [
       shots=[solo(0, "cp", 0.43, 4, 0, fov=54)],
       sfx=[["fk_comic", 0.0, 0.4], ["fk_breath", 0.2, 0.3]]),
     # 9 그런데 다음 날. / 여덟 명이 먹었는데, 아홉 개가 사라졌다.
-    B(HL, {"cp": [0, 0, 0], "dr": [0, 0, 0], "gr": [2.1, -3.2, 0], "cj": [-2.1, -3.2, 0], "sg": [4.4, -3.4, 0], "pm": [0, 0, 0], "br": [0, 0, 0], "sb": [0, 0, 0]}, talls=TT, look=DAY + "+table", text="그런데 다음 날. 여덟 명이 먹었는데,",
-      do=[*table("dr", "gr", "cp", "cj", "pm", "br"), seat("sb", "e1"), *fcs("smile", "dr", "gr", "cp", "cj", "pm", "sg", "br", "sb")],
-      props=[P("fk_pots", 0.0, 1.0, 2.2, name="pt"), FULL(0.0, 0.4, 0.4, 11.4, 7.6)],
+    B(HL, {"cp": [0, 0, 0], "dr": [0, 0, 0], "pm": [0, 0, 0], "gr": [4.2, -3.2, 0], "cj": [0.0, -3.2, 0], "sg": [-4.2, -3.2, 0], "br": [3.6, 3.5, 18], "sb": [-4.3, 3.2, 338]}, talls=TT, look=DAY + "+table", text="그런데 다음 날. 여덟 명이 먹었는데,",
+      do=[*table("dr", "gr", "cp", "cj", "pm", "br"), *fcs("smile", "dr", "gr", "cp", "cj", "pm", "sg", "br", "sb")],
+      props=[P("fk_pots", 0.0, 1.0, 2.2, name="pt"), FULL(0.0, 0.4, 0.4, 11.8, 7.6)],
       shots=[vshot(0, size=0.50, el=9, fov=56)],
       sfx=[["fk_page", 0.0, 0.4], ["fk_feast", "w3", 0.4]]),
     B(ST, {"sb": [0.0, 5.8, 0]}, look=FULLS, text="아홉 개가 사라졌다.",
@@ -233,14 +234,14 @@ BEATS = [
       shots=[vshot(0, size=0.60, el=4, fov=54)],
       sfx=[["fk_heart", 0.0, 0.5], ["fk_drone", 0.0, 0.4]]),
     # 24 그날 저녁, 밥을 먹던 일곱 명이, / 동시에, 나를 봤다.
-    B(HL, {"cp": [0, 0, 0], "dr": [0, 0, 0], "gr": [2.1, -3.2, 0], "cj": [-2.1, -3.2, 0], "pm": [0, 0, 0], "br": [0, 0, 0], "sg": [0, 0, 0]}, talls=TT, look=EVE + "+table", text="그날 저녁, 밥을 먹던 일곱 명이,",
+    B(HL, {"cp": [0, 0, 0], "dr": [0, 0, 0], "pm": [0, 0, 0], "gr": [4.2, -3.2, 0], "cj": [0.0, -3.2, 0], "sg": [-4.2, -3.2, 0], "br": [3.6, 3.5, 18]}, talls=TT, look=EVE + "+table", text="그날 저녁, 밥을 먹던 일곱 명이,",
       do=[*table("dr", "gr", "cp", "cj", "pm", "br", "sg"), *fcs("neutral", "dr", "gr", "cp", "cj", "pm", "br", "sg"), *[look(w, 0, 20, 0.0) for w in ("dr", "gr", "cp", "cj", "pm", "br", "sg")]],
-      props=[P("fk_pots", 0.0, 1.0, 2.2, name="pt"), FULL(0.0, 0.4, 0.4, 11.4, 7.6)],
+      props=[P("fk_pots", 0.0, 1.0, 2.2, name="pt"), FULL(0.0, 0.4, 0.4, 11.8, 7.6)],
       shots=[vshot(0, size=0.50, el=6, fov=56)],
       sfx=[["fk_feast", 0.0, 0.4], ["fk_wind", 0.0, 0.3]]),
-    B(HL, {"cp": [0, 0, 0], "dr": [0, 0, 0], "gr": [2.1, -3.2, 0], "cj": [-2.1, -3.2, 0], "pm": [0, 0, 0], "br": [0, 0, 0], "sg": [0, 0, 0]}, talls=TT, look=EVE + "+table", text="동시에, 나를 봤다.",
+    B(HL, {"cp": [0, 0, 0], "dr": [0, 0, 0], "pm": [0, 0, 0], "gr": [4.2, -3.2, 0], "cj": [0.0, -3.2, 0], "sg": [-4.2, -3.2, 0], "br": [3.6, 3.5, 18]}, talls=TT, look=EVE + "+table", text="동시에, 나를 봤다.",
       do=[*table("dr", "gr", "cp", "cj", "pm", "br", "sg"), *fcs("neutral", "dr", "gr", "cp", "cj", "pm", "br", "sg"), *[look(w, 0, 20, 0.0) for w in ("dr", "gr", "cp", "cj", "pm", "br", "sg")], *[look(w, 0, -2, "w0") for w in ("dr", "gr", "cp", "cj", "pm", "br", "sg")]],
-      props=[P("fk_pots", 0.0, 1.0, 2.2, name="pt"), FULL(0.0, 0.2, 0.6, 10.4, 6.4)],
+      props=[P("fk_pots", 0.0, 1.0, 2.2, name="pt"), FULL(0.0, 0.2, 0.6, 11.0, 6.4)],
       shots=[vshot(0, size=0.52, el=3, fov=54)],
       sfx=[["fk_turn", 0.0, 0.6], ["fk_sting", "w1", 0.45]]),
     # 25 대장 인형: 새봄아. 오늘 밤은, 네 차례야.
@@ -298,9 +299,9 @@ BEATS = [
       props=[P("fk_count15", 0.0, 5.0, 0.0, name="ct", delay=9.0), mk("cv", 0.0, 5.0, 0.0, 6.3, 9.1)],
       shots=[vshot(0, size=0.70, el=3)],
       sfx=[["fk_canrow", 0.0, 0.5]]),
-    B(HL, {"cp": [0, 0, 0], "dr": [0, 0, 0], "gr": [2.1, -3.2, 0], "cj": [-2.1, -3.2, 0], "pm": [0, 0, 0], "br": [0, 0, 0], "sg": [0, 0, 0]}, talls=TT, look=EVE + "+table", text="여기서 먹은 건, 여덟 개.",
+    B(HL, {"cp": [0, 0, 0], "dr": [0, 0, 0], "pm": [0, 0, 0], "gr": [4.2, -3.2, 0], "cj": [0.0, -3.2, 0], "sg": [-4.2, -3.2, 0], "br": [3.6, 3.5, 18]}, talls=TT, look=EVE + "+table", text="여기서 먹은 건, 여덟 개.",
       do=[*table("dr", "gr", "cp", "cj", "pm", "br", "sg"), *fcs("smile", "dr", "gr", "cp", "cj", "pm", "br", "sg")],
-      props=[P("fk_pots", 0.0, 1.0, 2.2, name="pt"), FULL(0.0, 0.4, 0.4, 11.4, 7.6)],
+      props=[P("fk_pots", 0.0, 1.0, 2.2, name="pt"), FULL(0.0, 0.4, 0.4, 11.8, 7.6)],
       shots=[vshot(0, size=0.52, el=9, fov=56)],
       sfx=[["fk_feast", 0.0, 0.4], ["fk_count", "w3", 0.5]]),
     # 33 남는 건, 일곱 개. / 바뀐 사람도, 일곱 명!
@@ -401,7 +402,7 @@ BEATS = [
       shots=[solo(0, "sb", 0.48, 4, 0, amount=0.14)],
       sfx=[["fk_rumble", 0.0, 0.4], ["fk_tear", "w1", 0.35]]),
     # 45 새봄 인형: 괜찮아. / 우린, 숨을 안 쉬잖아. 어서 가.
-    B(ST, {"df": [0.0, 2.2, 0], "dc": [3.0, 0.0, 0], "dp": [-3.0, 0.0, 0]}, talls={"dc": 1.15, "dp": 1.15}, look=BROK, text="괜찮아.",
+    B(ST, {"df": [0.0, 2.2, 0], "dc": [3.0, 0.0, 0], "dp": [-3.0, 0.0, 0]}, talls={"dc": 1.08, "dp": 1.08}, look=BROK, text="괜찮아.",
       do=[*[pose(w, HOLDUP, 0, keep=True) for w in ("dc", "dp")], *fcs("grit", "dc", "dp"), fc("df", "smile"), pose("df", STIFF, 0, keep=True)],
       props=[FULL(0.0, 1.6, -1.4, 8.0, 7.6)],
       shots=[vshot(0, size=0.60, el=1, fov=54)],
@@ -458,8 +459,8 @@ BEATS = [
       shots=[duo(0, ["ss", "cp", "cj"], 0.38, 0, 4, fov=54)],
       sfx=[["fk_dig", 0.0, 0.5], ["fk_dig", 1.4, 0.45], ["fk_spring", 0.0, 0.3]]),
     # 52 인형들은, 그때까지, 두 팔을 들고 있었다.
-    B(DG, {"df": [-2.4, 0.8, 0], "db": [1.6, 0.9, 0], "dc": [0.0, -0.9, 0], "dg": [4.8, -0.9, 0], "dj": [-4.8, -0.9, 0], "dp": [2.4, -2.6, 0], "ds": [-2.4, -2.6, 0], "dd": [4.9, -2.7, 0]}, talls=TH, look=DIG,
-      do=[*fcs("sleep", "dc", "dj", "dp", "ds", "dd", "df", "dg", "db"), *[pose(w, HOLDUP, 0, keep=True) for w in ("dc", "dj", "dp", "ds", "dd", "df", "dg", "db")], *[fc(w, "smile", "w3") for w in ("df", "db", "dc")]],
+    B(DG, {"df": [-2.4, 0.8, 0], "db": [1.6, 0.9, 0], "dc": [0.0, -0.9, 0], "dg": [4.7, -1.0, 0], "dj": [-4.9, -1.0, 0]}, talls=TH, look=DIG,
+      do=[*fcs("sleep", "dc", "dj", "df", "dg", "db"), *[pose(w, HOLDUP, 0, keep=True) for w in ("dc", "dj", "df", "dg", "db")], *[fc(w, "smile", "w3") for w in ("df", "db", "dc")]],
       props=[FULL(0.0, -0.4, 0.0, 10.8, 8.4)],
       shots=[vshot(0, size=0.60, el=3, fov=54)],
       sfx=[["fk_truth", 0.0, 0.4], ["fk_warm", "w2", 0.5]]),
@@ -490,8 +491,8 @@ BEATS = [
       shots=[vshot(0, size=0.60, el=10, fov=54)],
       sfx=[["fk_spring", 0.0, 0.4], ["fk_warm", "w3", 0.4]]),
     # 57 식량은, 두 배로 빨리 줄어든다.
-    B(VL, {"cp": [0, 0, 0], "dc": [0, 0, 0], "gr": [0, 0, 0], "dg": [0, 0, 0], "bs": [0, 0, 0], "db": [0, 0, 0]}, look=VDAY,
-      do=[seat("bs", "v0"), seat("db", "v1"), seat("cp", "v2"), seat("dc", "v3"), seat("gr", "v4"), seat("dg", "v5"), *fcs("laugh", "cp", "dc"), *fcs("joy", "bs", "db"), *fcs("smile", "gr", "dg")],
+    B(VL, {"cp": [0, 0, 0], "dc": [0.0, -4.2, 0], "gr": [4.2, -4.2, 0], "dg": [-4.2, -4.2, 0], "bs": [0, 0, 0], "db": [0, 0, 0]}, talls={"cp": 0.82}, look=VDAY,
+      do=[seat("bs", "v1"), seat("db", "v5"), seat("cp", "v3"), *[pose(w, {"arms.swing": (62, 62), "arms.raise": (-6, -6)}, 0, keep=True) for w in ("bs", "db", "cp")], *fcs("laugh", "cp", "dc"), *fcs("joy", "bs", "db"), *fcs("smile", "gr", "dg")],
       props=[P("fk_feast", 0.0, 0.0, 2.2, name="fe"), FULL(0.0, -0.6, 0.4, 11.4, 7.6)],
       shots=[vshot(0, size=0.52, el=8, fov=56)],
       sfx=[["fk_feast", 0.0, 0.5], ["fk_canrow", "w1", 0.4], ["fk_spring", 0.0, 0.25]]),

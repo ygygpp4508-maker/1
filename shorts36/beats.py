@@ -93,12 +93,12 @@ BEATS = [
     # 1 우리 대피소엔, 여덟 명이 산다. / 그중 한 명은, 가짜다.
     B(HL, dict(G8), look=EVE, text="우리 대피소엔, 여덟 명이 산다.",
       do=[*fcs("smile", "sb", "br", "cp", "gr", "sg", "dr", "cj", "pm"), *still("cp", "gr", "sg", "dr", "cj", "pm")],
-      props=[FULL(0.0, 2.4, 0.0, 10.4, 9.4)],
+      props=[FULL(0.0, 2.4, -1.8, 10.4, 9.4)],
       shots=[vshot(0, size=0.60, el=9, fov=54)],
       sfx=[["fk_wind", 0.0, 0.4], ["fk_stove", 0.0, 0.3]]),
     B(HL, dict(G8), look=REDL, text="그중 한 명은, 가짜다.",
       do=[*fcs("neutral", "sb", "br", "cp", "gr", "sg", "dr", "cj", "pm"), *still("sb", "br", "cp", "gr", "sg", "dr", "cj", "pm")],
-      props=[FULL(0.4, 2.6, 0.6, 12.4, 8.6)],
+      props=[FULL(0.4, 2.6, -1.2, 12.4, 8.6)],
       shots=[vshot(0, size=0.62, el=5, fov=52)],
       sfx=[["fk_stinger", 0.0, 0.5], ["fk_drone", 0.0, 0.5]]),
     # 2 누가 가짜인지는, 아무도 모른다.
@@ -196,13 +196,13 @@ BEATS = [
       shots=[solo(0, "sb", 0.48, 4, 0, fov=54)],
       sfx=[["fk_wind", 0.0, 0.35], ["fk_low", "w3", 0.35]]),
     B(HL, {}, look=EVE, text="들어온 사람, 일곱 명.",
-      props=[P("fk_tally", 0.0, 5.0, 0.0, name="ta"), mk("cv", 0.0, 5.0, -0.8, 6.4, 6.8)],
+      props=[P("fk_tally", 0.0, 5.0, 0.0, name="ta"), mk("cv", 0.0, 5.0, -2.4, 6.4, 6.8)],
       shots=[vshot(0, size=0.58, el=2)],
       sfx=[["fk_chalk", 0.0, 0.45], ["fk_low", "w2", 0.5]]),
     # 14 지금은, 여덟 명이다.
     B(HL, dict(G8), look=EVE,
       do=[*fcs("neutral", "br", "cp", "gr", "sg", "dr", "cj", "pm"), fc("sb", "fear"), *still("cp", "gr", "sg", "dr", "cj", "pm", "br")],
-      props=[FULL(0.0, 2.4, 0.0, 10.4, 9.4)],
+      props=[FULL(0.0, 2.4, -1.8, 10.4, 9.4)],
       shots=[vshot(0, size=0.66, el=8, fov=52)],
       sfx=[["fk_stinger", "w1", 0.45], ["fk_drone", 0.0, 0.5]]),
     # 15 강 대장: 다들, 서로 눈을 떼지 마라.
@@ -297,7 +297,7 @@ BEATS = [
     # 26 한 명씩, 등불 앞에 섰다. / 검사는, 내가 맡았다.
     B(HL, dict(G7), look=DARKL, text="한 명씩, 등불 앞에 섰다.",
       do=[*fcs("worried", *SEVEN), *still(*SEVEN)],
-      props=[FULL(0.0, 2.6, 0.0, 10.2, 9.0)],
+      props=[FULL(0.0, 2.6, -1.8, 10.2, 9.0)],
       shots=[vshot(0, size=0.60, el=8, fov=54)],
       sfx=[["fk_wind", 0.0, 0.35]]),
     B(HL, {"sx": [0.0, 5.8, 0]}, look=DARKL, text="검사는, 내가 맡았다.",
@@ -354,7 +354,7 @@ BEATS = [
     # 31 일곱 명 모두, 진짜였다.
     B(HL, dict(G7), look=DARKL,
       do=[*fcs("smile", *SEVEN), *still(*SEVEN)],
-      props=[br_at(0.0, 5.0, 2.9, name="b0"), br_at(2.1, 3.0, 4.2, name="b1"), br_at(-2.1, 3.0, 4.2, name="b2", side=-1), FULL(0.0, 2.6, 0.0, 10.2, 9.0)],
+      props=[br_at(0.0, 5.0, 2.9, name="b0"), br_at(2.1, 3.0, 4.2, name="b1"), br_at(-2.1, 3.0, 4.2, name="b2", side=-1), FULL(0.0, 2.6, -1.8, 10.2, 9.0)],
       shots=[vshot(0, size=0.60, el=8, fov=54)],
       sfx=[["fk_breath", 0.0, 0.4], ["fk_warm", 0.0, 0.35]]),
     # 32 새봄: 다행이다. 가짜는, 없었어!
@@ -374,7 +374,7 @@ BEATS = [
     # 34 일곱 명이, 동시에, 나를 봤다.
     B(HL, dict(G7), look=DARKL,
       do=[*fcs("neutral", *SEVEN), *still(*SEVEN), *[look(w, 40 if G7[w][0] < 0 else -40, 0, 0.0) for w in SEVEN], *[look(w, 0, 0, "w1") for w in SEVEN]],
-      props=[FULL(0.0, 2.8, 0.4, 10.8, 8.0)],
+      props=[FULL(0.0, 2.8, -1.4, 10.8, 8.0)],
       shots=[vshot(0, size=0.62, el=3, fov=52)],
       sfx=[["fk_turn", "w1", 0.65], ["fk_stinger", "w2", 0.5]]),
     # 35 나는 웃으면서, / 숨을, 내쉬었다.
@@ -424,7 +424,7 @@ BEATS = [
     # 42 (무전기) 다시 알립니다. / 가짜는, 자기가 가짜인 걸, 모릅니다.
     B(HL, dict(G7), look=REDL, text="다시 알립니다.",
       do=[*fcs("fear", *SEVEN), *still(*SEVEN)],
-      props=[FULL(0.0, 2.8, 0.4, 9.0, 8.0)],
+      props=[FULL(0.0, 2.8, -1.4, 9.0, 8.0)],
       shots=[vshot(0, size=0.60, el=5, fov=52)],
       sfx=[["fk_static", 0.0, 0.35]]),
     B(HL, {"sx": [0.0, 5.8, 0]}, look=REDL, text="가짜는, 자기가 가짜인 걸, 모릅니다.",
@@ -448,7 +448,7 @@ BEATS = [
     # 45 (진짜 새봄) 그런데, 거기 있는 나는, / 누구야?
     B(HL, {"br": [2.2, 5.6, 0], "cp": [3.7, 2.4, 16], "dr": [2.4, 1.8, 12], "gr": [0.2, 0.0, 0], "sx": [-2.6, 3.4, 350]}, look=REDL,
       do=[*fcs("fear", "br", "cp", "dr", "gr"), fc("sx", "cry"), *still("br", "cp", "dr", "gr", "sx"), *[look(w, 28, 0, 0.0) for w in ("br", "cp", "dr", "gr")], look("sx", 0, 14, 0.0)],
-      props=[FULL(0.7, 3.6, 0.4, 12.0, 7.6)],
+      props=[FULL(0.7, 3.6, -1.4, 12.0, 7.6)],
       shots=[vshot(0, size=0.62, el=4, fov=52)],
       sfx=[["fk_static", 0.0, 0.3], ["fk_dread", 0.2, 0.55]]),
     # 46 등불이 꺼졌다. / 나는, 눈보라 속으로, 걸어 나갔다.
@@ -474,7 +474,7 @@ BEATS = [
       sfx=[["fk_warm", 0.0, 0.45], ["fk_breath", 0.1, 0.35]]),
     B(OU, dict(G7), look=DAWNL, text="일곱 명은, 모두 무사했다.",
       do=[*fcs("smile", *SEVEN)],
-      props=[br_at(0.0, 5.0, 2.9, name="b0"), br_at(2.1, 3.0, 4.2, name="b1"), br_at(-2.1, 3.0, 4.2, name="b2", side=-1), FULL(0.0, 2.6, 0.0, 10.2, 9.0)],
+      props=[br_at(0.0, 5.0, 2.9, name="b0"), br_at(2.1, 3.0, 4.2, name="b1"), br_at(-2.1, 3.0, 4.2, name="b2", side=-1), FULL(0.0, 2.6, -1.8, 10.2, 9.0)],
       shots=[vshot(0, size=0.60, el=8, fov=54)],
       sfx=[["fk_wind", 0.0, 0.25], ["fk_warm", 0.3, 0.4]]),
     # 49 나는 걷고, 또 걸었다. / 그리고, 잊어버렸다. / 내가, 가짜라는 걸.
@@ -513,7 +513,7 @@ BEATS = [
       sfx=[["fk_can", "w2", 0.5]]),
     B(DP, {"sx": [-2.1, 4.6, 0], "nk": [1.5, 5.0, 0], "n1": [0.0, 2.5, 0], "n2": [4.2, 2.5, 0], "n3": [-4.2, 2.5, 0], "n4": [2.2, 0.4, 0], "n5": [-2.2, 0.4, 0], "n6": [4.4, -1.6, 0]}, look=WARM, text="우리 대피소엔, 여덟 명이 산다.",
       do=[*fcs("smile", "sx", "nk", "n1", "n2", "n3", "n4", "n5", "n6"), *still("n1", "n2", "n3", "n4", "n5", "n6")],
-      props=[FULL(0.0, 2.4, 0.0, 10.4, 9.4)],
+      props=[FULL(0.0, 2.4, -1.8, 10.4, 9.4)],
       shots=[vshot(0, size=0.60, el=9, fov=54)],
       sfx=[["fk_warm", 0.0, 0.4], ["fk_musicbox", "w2", 0.35]]),
     # 53 그런데 이상하다. / 오늘도 통조림이, / 하나 남았다.

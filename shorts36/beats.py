@@ -59,7 +59,7 @@ def br_at(x, y, z, name="bt", side=1, once=False, **kw):
     """입김: 볼 옆에서 작게 시작해 얼굴 바깥으로 흘러감 (눈과 입을 가리지 않게)."""
     s = 0.7 if z < 3.5 else 1.0                      # 보리는 몸이 작음
     kw["scale"] = 0.55 * (0.85 if s < 1 else 1.0)
-    return P("fk_breath" + ("1" if once else "") + ("" if side > 0 else "_r"), x - 0.2 * s * side, y + 0.85 * s, z + 0.05 * s, name=name, **kw)
+    return P("fk_breath" + ("1" if once else "") + ("" if side > 0 else "_r"), x + 0.12 * s * side, y + 0.85 * s, z + 0.02 * s, name=name, **kw)
 
 
 T8 = {"cp": [0.0, -0.8, 0], "dr": [3.2, -0.8, 0], "gr": [1.6, -0.8, 0], "cj": [-1.6, -0.8, 0], "pm": [-3.2, -0.8, 0]}

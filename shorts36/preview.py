@@ -55,9 +55,8 @@ with open(os.path.join(out, "list.txt"), "w") as f:
     f.write("file '%s'\n" % lst[-1][1])
 total = lst[-1][0] + 1.5
 mp4 = os.path.join(out, "미리보기_100프레임.mp4")
-subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", os.path.join(out, "list.txt"),
-                "-i", os.path.join(clip, "audio", "vo.wav"), "-i", os.path.join(clip, "audio", "music.wav"),
-                "-filter_complex", "[2:a]volume=0.35[m];[1:a][m]amix=inputs=2:normalize=0[a]", "-map", "0:v", "-map", "[a]",
-                "-vf", "scale=540:960,fps=24,format=yuv420p", "-c:v", "libx264", "-crf", "26", "-c:a", "aac", "-b:a", "128k",
-                "-t", "%.2f" % total, mp4], check=True)
+mix = os.path.join(clip, "audio", "final_audio.wav")            # 내레이션 + 음악 + 효과음 (amix.py)
+subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", os.path.join(out, "list.txt"), "-i", mix,
+                "-map", "0:v", "-map", "1:a", "-vf", "scale=540:960,fps=24,format=yuv420p", "-c:v", "libx264", "-crf", "24",
+                "-c:a", "aac", "-b:a", "160k", "-t", "165", mp4], check=True)
 print("frames", len(lst), "->", mp4)

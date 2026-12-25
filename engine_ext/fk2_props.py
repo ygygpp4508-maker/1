@@ -142,7 +142,16 @@ BEAT = (6, 10, 14, 18, 22, 25, 29)                            # 효과음 fk_can
 
 def fk_left1(k):
     """fk_shelf8 과 같은 선반. 일곱 개가 화면 왼쪽부터 6 10 14 18 22 25 29 에 하나씩 사라지고(32 에 끝) 아랫줄 오른쪽에서 세 번째 하나만 남음."""
-    q = iter(BEAT)
+    _left(k, BEAT)
+
+
+def fk_left1e(k):
+    """fk_left1 과 같지만 네 프레임 먼저 시작 (28 프레임짜리 짧은 장면에서도 하나만 남게)."""
+    _left(k, [f - 4 for f in BEAT])
+
+
+def _left(k, beat):
+    q = iter(beat)
     for i, (x, z) in enumerate(_grid(8, 4, _shelf(k, 4, 2))):
         p = _pivot(k, "can", (x, -0.02, z), lambda kk: _can(kk, F.CS))
         if i == LEFT:
@@ -394,7 +403,7 @@ def fk_doorgap(k):
 
 
 # ------------------------------------------------------------------ 목록
-NAMES = ("fk_radio_on fk_radio_off fk_radio_s fk_radio_s_off fk_left1 fk_fstep fk_fstep_on fk_lantern fk_lantern_x "
+NAMES = ("fk_radio_on fk_radio_off fk_radio_s fk_radio_s_off fk_left1 fk_left1e fk_fstep fk_fstep_on fk_lantern fk_lantern_x "
          "fk_mat fk_bed2 fk_bed2_in fk_tally fk_doorgap").split()
 _NS_PART = ("flake", "foot")                                  # 눈·발자국은 그림자를 안 만듦
 
@@ -421,7 +430,7 @@ _R90 = (-90.0, 0.0, 0.0)
 SIZES = {
     "fk_radio_on": dict(size=(5.4, 2.4, 4.1)), "fk_radio_off": dict(size=(5.4, 2.4, 4.1)),
     "fk_radio_s": dict(size=(2.45, 1.8, 3.4)), "fk_radio_s_off": dict(size=(2.45, 1.8, 3.4)),
-    "fk_left1": dict(size=(6.3, 1.9, 4.4)), "fk_fstep": dict(size=(1.4, 10.6, 0.1)), "fk_fstep_on": dict(size=(1.4, 10.6, 0.1)),
+    "fk_left1": dict(size=(6.3, 1.9, 4.4)), "fk_left1e": dict(size=(6.3, 1.9, 4.4)), "fk_fstep": dict(size=(1.4, 10.6, 0.1)), "fk_fstep_on": dict(size=(1.4, 10.6, 0.1)),
     "fk_lantern": dict(size=(0.95, 0.9, 1.6), hand=True, grip=(0.0, -1.54, -0.80), hold_rot=_R90),
     "fk_lantern_x": dict(size=(0.95, 0.9, 1.6), hand=True, grip=(0.0, -1.54, -0.80), hold_rot=_R90),
     "fk_mat": dict(size=(4.8, 6.0, 1.15)), "fk_bed2": dict(size=(5.0, 6.0, 1.4)), "fk_bed2_in": dict(size=(5.0, 6.0, 2.0)),

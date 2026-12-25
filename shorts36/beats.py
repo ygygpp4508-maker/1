@@ -458,7 +458,7 @@ BEATS = [
       sfx=[["fk_off", "w1", 0.7]]),
     B(OU, {"sx": [0.0, 0.4, 0]}, look=STORM, text="나는, 눈보라 속으로, 걸어 나갔다.",
       do=[stroll("sx", 0.0, 5.2, pace=0.17, stride=0.8, at=-0.3), fc("sx", "neutral")],
-      props=[FULL(0.0, 1.0, 0.0, 9.0, 9.0)],
+      props=[FULL(0.0, 1.0, -2.0, 9.0, 9.0)],
       shots=[vshot(0, size=0.60, el=4, fov=54)],
       sfx=[["fk_storm", 0.0, 0.6]]),
     # 47 하나도, 춥지 않았다.

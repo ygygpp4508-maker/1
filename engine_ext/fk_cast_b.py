@@ -91,7 +91,7 @@ def quilt(rx=1.13, rz=0.73, puff=0.1, y0=-1.0, y1=1.04, n=3):
         t = k / (n * 12)
         b = math.sqrt(abs(math.sin(math.pi * n * t)))
         e = _ss(t, 0.86, 1.0)
-        rows.append((y0 + 0.02 + (y1 - y0 - 0.02) * t, rx - 0.05 + 0.05 * b - 0.02 * e, rz - puff + puff * b - 0.1 * e))
+        rows.append((y0 + 0.02 + (y1 - y0 - 0.02) * t, rx - 0.05 + 0.05 * b - 0.17 * e, rz - puff + puff * b - 0.1 * e))
     return KW._barrel(rows + [(y1 + 0.02, 0.5, 0.25)])
 
 
@@ -152,6 +152,23 @@ def buttons(col, x, ys, z, r=0.1):
     return [("Torso", (lambda y=y: SV.dot(x, y, z, r)), col, "grass") for y in ys]
 
 
+def boots(col, cuff, top=-0.34):
+    """두 짝이 한 덩어리로 보이지 않게 안쪽을 비운 방한 장화."""
+    out = []
+    for l, sx in zip(LEGS, (-1, 1)):
+        out += [(l, [(sx * 0.05, (top - 1.02) / 2, 0, 1.04, top + 1.02, 1.14)], col), (l, [(sx * 0.12, top, 0, 1.0, 0.16, 1.26)], cuff)]
+    return out
+
+
+def shell(col):
+    """앞을 연 외투 몸통: 어깨 윗면까지 덮음."""
+    return [("Torso", [(sx * 0.77, -0.01, 0, 0.6, 2.1, 1.22)], col) for sx in (-1, 1)] + [("Torso", [(0, -0.05, 0.33, 1.94, 1.94, 0.66)], col)]
+
+
+def long_sleeves(col, roll, y0, w, h):
+    return [q for a in ARMS for q in ((a, [(0, (1.06 + y0) / 2, 0, w, 1.06 - y0, w)], col), (a, [(0, y0, 0, w + 0.12, h, w + 0.12)], roll))]
+
+
 def gloves(col, cuff):
     out = []
     for a in ARMS:
@@ -162,7 +179,7 @@ def gloves(col, cuff):
 # ------------------------------------------------------------------ 강 대장
 def captain():
     O, OD, N, ND = "#EE8A2E", "#C96B1C", "#2B3A5E", "#1F2B48"
-    ex = [(a, [(0, 0.36, 0, 1.18, 1.36, 1.18)], N) for a in ARMS] + DR.cuffs(ARMS, -0.42, 0.24, ND, 1.3) + [(l, [(0, -0.66, 0, 1.14, 0.66, 1.14)], "#4A3A32") for l in LEGS] + DR.cuffs(LEGS, -0.34, 0.16, "#33281F", 1.26)
+    ex = [(a, [(0, 0.36, 0, 1.18, 1.36, 1.18)], N) for a in ARMS] + DR.cuffs(ARMS, -0.42, 0.24, ND, 1.3) + boots("#4A3A32", "#33281F")
     ms = [("Torso", quilt, O, "grass"), ("Torso", lambda: prism([(-0.11, 0.86), (0.11, 0.86), (0.11, -0.96), (-0.11, -0.96)], -0.82, -0.5), OD, "grass"), ("Torso", tall_collar(0.17, 0.99, 1.09), O, "plain"),
           ("Torso", lambda: DR.ring_tube(DR._neck_path(0.6, 0.5, 1.06, 1.16), lambda a, b: (0.1, 0.12)), N, "plain")]
     ms += [("Torso", (lambda s=s: soft_box((s * 0.55, -0.5, -0.73), (0.27, 0.2, 0.09), 0.5, nu=36, nv=24)), OD, "grass") for s in (-1, 1)]
@@ -182,7 +199,7 @@ def specs():
 
 def doctor():
     W, WD, S = "#E9ECEB", "#C9D0D6", "#6FA3A6"
-    ex = PK.coat(W, WD, WD, -0.42)
+    ex = shell(W) + long_sleeves(W, WD, -0.5, 1.32, 0.3) + DR.skirt_tail(W, WD, -0.42) + [("Torso", [(0, -0.72, 0, 2.18, 0.2, 1.4)], WD)]
     ms = SV.muffler("#8D939E", "#737986") + [("Head", specs, "#4A2E24", "grass")] + buttons("#C9CFD6", -0.72, (-0.05, -0.45), -0.63, 0.09)
     return Q("#F3CDAE", ("maid_low", "#4A2E22"), 3612, 1.0, ex, ms, ((-0.5, "#4C5566"), (-2, "#3A2C26")), 0.5, kind="cardi", main=W, inner=S, waist="#4C5566", arm=W, sleeve=-0.68)
 
@@ -199,10 +216,10 @@ def granny():
 # ------------------------------------------------------------------ 목수 청년
 def carpenter(glove=True):
     G, GD = "#4E8A52", "#3B6E41"
-    ex = [(a, [(0, 0.33, 0, 1.16, 1.4, 1.16)], G) for a in ARMS] + [("Torso", [(0, -0.05, 0, 2.1, 1.98, 1.16)], G), ("Torso", [(0, 0.02, -0.6, 0.26, 1.64, 0.12)], GD), ("Torso", [(0, -0.88, 0, 2.2, 0.24, 1.32)], LEATHER)]
-    ex += (gloves("#8F5A34", "#6B4126") if glove else DR.cuffs(ARMS, -0.46, 0.22, GD, 1.28)) + [(l, [(0, -0.74, 0, 1.14, 0.56, 1.14)], "#7A5234") for l in LEGS]
+    ex = [(a, [(0, 0.33, 0, 1.16, 1.4, 1.16)], G) for a in ARMS] + [("Torso", [(0, -0.05, 0, 2.1, 1.98, 1.16)], G), ("Torso", [(0, 0.02, -0.6, 0.26, 1.64, 0.12)], GD), ("Torso", [(0, -0.88, 0, 2.2, 0.24, 1.42)], LEATHER)]
+    ex += (gloves("#8F5A34", "#6B4126") if glove else DR.cuffs(ARMS, -0.46, 0.22, GD, 1.28)) + boots("#7A5234", "#5E3D26", -0.44)
     ms = [("Torso", (lambda s=s: prism([(s * x, y) for x, y in ((0.06, 1.0), (0.62, 1.0), (0.6, 0.7), (0.3, 0.52))], -0.76, -0.6)), GD, "grass") for s in (-1, 1)] + buttons("#EFE0BE", 0, (0.2, -0.2, -0.56), -0.67, 0.085)
-    ms += [("Torso", lambda: DR.ring_tube(DR._neck_path(0.64, 0.53, 0.98, 1.07), lambda a, b: (0.13, 0.12)), GD, "plain"), ("Torso", lambda: soft_box((0.6, -0.92, -0.7), (0.24, 0.24, 0.13), 0.5, nu=36, nv=24), LEATHER_D, "grass")]
+    ms += [("Torso", lambda: DR.ring_tube(DR._neck_path(0.64, 0.53, 0.98, 1.07), lambda a, b: (0.13, 0.12)), GD, "plain"), ("Torso", lambda: soft_box((0.6, -0.92, -0.74), (0.24, 0.24, 0.13), 0.5, nu=36, nv=24), LEATHER_D, "grass")]
     return Q("#E8B88E", ("perm_round", "#D3B07A"), 3614, 1.06, ex, ms, ((-0.46, "#5E5A52"), (-2, "#3E2A1D")), 0.35, kind="hoodie", main=G, trim=G, inner=G, arm=G, sleeve=-0.44)
 
 
@@ -218,7 +235,7 @@ def stache():
 
 def postman():
     B, BD, F_ = "#3E76BE", "#2B5894", "#E9DCC3"
-    ex = [("Torso", [(0, -0.05, 0, 2.12, 2.0, 1.2)], B), ("Torso", [(0, -0.1, -0.62, 0.32, 1.84, 0.14)], BD)] + MU.sleeves(B, BD, -0.44, 1.18, 0.24) + DR.skirt_tail(B, BD, 0.0)
+    ex = [("Torso", [(0, 0.01, 0, 2.12, 2.1, 1.2)], B), ("Torso", [(0, -0.1, -0.62, 0.32, 1.84, 0.14)], BD)] + long_sleeves(B, BD, -0.44, 1.28, 0.24) + DR.skirt_tail(B, BD, 0.0)
     ms = [("Torso", tall_collar(0.17, 0.98, 1.08), F_, "plain"), ("Head", stache, "#6B4A34", "grass")] + buttons("#F0C860", 0.36, (0.36, -0.1, -0.56), -0.65, 0.095)
     ms += [(p, (lambda f=f: DR._finish(np.array(f()["verts"]) * [-1, 1, 1] + np.array([[0, 0, 0.1 * math.tanh(6 * v[2])] for v in f()["verts"]]), [q[::-1] for q in f()["faces"]])), c, k) for p, f, c, k in SV.satchel(LEATHER, LEATHER_D)]
     return dict(Q("#E6B48C", ("sv_crop", "#6B4A34"), 3615, 1.0, ex, ms, ((-0.4, "#55596A"), (-2, "#3B2A20")), 0.5, kind="hoodie", main=B, trim=B, inner=B, arm=B, sleeve=-0.5), pkhat=("flap", B, BD, F_))

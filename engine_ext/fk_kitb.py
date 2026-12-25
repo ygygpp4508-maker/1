@@ -153,6 +153,11 @@ def SCALE():
     return _SC["s"]
 
 
+def crack_mat():
+    """금 속 어둠: 빛을 거의 받지 않는 짙은 남색 (옆면이 밝게 떠 보이지 않게)."""
+    return cached("fk_crackd", lambda nm: S.mat(nm, "#0d1420", 1.0, emit=0.0, spec=0.0))
+
+
 def crack(name, pts, w, m, z, up=False, branches=()):
     """천장(또는 판 밑면)의 굵은 금. pts [(x, y)], z 면 높이: 면 아래로 0.05 만 나온 얇은 판이라 떠 보이지 않음."""
     d = Shape()
@@ -168,7 +173,7 @@ def crack(name, pts, w, m, z, up=False, branches=()):
             h = 0.5 * w0 * ((1 - t) ** 0.7 if tail else math.sin(math.pi * min(0.985, max(0.015, t))) ** 0.55) * (1.0 if i % 2 else 0.72) + 0.015
             L.append((x - dy / q * h, y + dx / q * h))
             R.append((x + dy / q * h, y - dx / q * h))
-        d.prism(L + R[::-1], z - 0.05, z + 0.04, m, 0.0)
+        d.prism(L + R[::-1], z - 0.05, z + 0.04, crack_mat(), 0.0)
     one(pts, w, False)
     for P, q in branches:
         one(P, q, True)

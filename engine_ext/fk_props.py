@@ -170,7 +170,7 @@ def fk_count15(k):
         _pivot(k, "can", (x, -0.42, z), lambda kk: _can(kk, 1.0))
     for i, (x, z) in enumerate(_grid(7, 4, Z[2:])):
         f = BEAT[i] - 1                                       # 2 .. 25 에 톡, 32 에 끝
-        d = _pivot(k, "glow", (x, -0.62, z + 0.86), lambda kk: _bevel(_plate(kk, 1.33, 1.60, 0.10, GOLD, 0, 0, 0, 0.64, 0.6, 1.1), 0.03))
+        d = _pivot(k, "glow", (x, -0.62, z + 0.86), lambda kk: _bevel(_plate(kk, 1.33, 1.60, 0.10, GOLD, 0, 0, 0, 0.64, 0.6, 0.45), 0.03))
         _keys(d, "scale", [(1, (0,) * 3), (f + 0.5, (0,) * 3), (f + 2, (0.8,) * 3), (f + 4, (1.06,) * 3), (f + 6, (1,) * 3)], "LINEAR")
         p = _pivot(k, "can", (x, -0.42, z), lambda kk: _can(kk, 1.0))
         _keys(p, "location", [(1, (x, -0.42, z)), (f + 0.5, (x, -0.42, z)), (f + 2, (x, -0.24, z + 0.16)), (f + 4, (x, 0.0, z + 0.14)), (f + 6, (x, 0.10, z)), (f + 7, (x, 0.10, z))], "LINEAR")

@@ -179,5 +179,5 @@ def build(rng, lk):
         K.front_fill("#ffe2c0", 1.3, 10.0)
     else:
         K.area((0.0, 6.0, 10.4), "#6f8ad0", 300.0, size=10.0)
-        K.front_fill("#ffdcbc", 1.35, 8.0)
+        K.front_fill("#ffe2c6", 1.8, 8.0)
     S.sun(0.5, 12.0, 180.0, {"day": "#e6eef8", "eve": "#c0b4c8", "night": "#94a4d4"}[k], 20.0, False).data.specular_factor = 0.0      # 앞 벽(반대 샷) 채움

@@ -611,6 +611,9 @@ def main():
         kid = {k: KID for k in ("br", "bs", "db") if k in b["place"]}
         if kid:
             b["talls"] = {**kid, **b.get("talls", {})}
+        for d in b.get("do", []):         # 흙인형의 눈동자는 호박색 (fk_faces.py)
+            if d.get("do") == "face" and d.get("who") in ("df", "db", "dc", "dd", "dg", "dj", "dp", "ds"):
+                d["face"] = re.sub(r"^fk_(sb|extra)_", "fk_doll_", d["face"])
     json.dump(dict(cast={k: v for k, v in CAST_MAP.items() if k in used}, belly=False, beats=beats), open(os.path.join(clip, "plan.json"), "w"), ensure_ascii=False, indent=1)
     story = os.path.join(clip, "story.py")
     open(story, "w").write("import os, sys\nsys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "

@@ -41,22 +41,25 @@ def lock(H, rng, pts, R=0.13, amp=0.06, waves=2.0, ph=0.0, turns=0.7, n=11, m=46
     for i in range(m):
         t = i / (m - 1)
         A[i] = A[i] + np.array([amp * _ss(t, 0.1, 0.4) * math.sin(2 * math.pi * waves * t + ph), 0.0, 0.35 * amp * math.cos(2 * math.pi * waves * t + ph) * _ss(t, 0.1, 0.4)])
+    U, W, u = [], [], None                                       # 축을 따라 부드럽게 옮겨 가는 단면 방향 (급히 꺾여도 뒤집히지 않음)
+    for i in range(m):
+        T = A[min(m - 1, i + 1)] - A[max(0, i - 1)]
+        T = T / np.linalg.norm(T)
+        u = np.cross(T, [0.0, 0.0, 1.0] if abs(T[2]) < 0.9 else [0.0, 1.0, 0.0]) if u is None else u - T * np.dot(u, T)
+        u = u / np.linalg.norm(u)
+        U.append(u)
+        W.append(np.cross(T, u))
     for ring, k0 in ((1.0, n), (0.5, n // 2)):
         for k in range(k0):
             q0, P, out = 2 * math.pi * (k + rng.uniform(-0.15, 0.15)) / k0, [], []
             for i in range(m):
                 t = i / (m - 1)
-                T = A[min(m - 1, i + 1)] - A[max(0, i - 1)]
-                T = T / np.linalg.norm(T)
-                u = np.cross(T, [0.0, 0.0, 1.0] if abs(T[2]) < 0.9 else [0.0, 1.0, 0.0])
-                u = u / np.linalg.norm(u)
-                v = np.cross(T, u)
+                u, v = U[i], W[i]
                 q = q0 + 2 * math.pi * turns * t
                 r = R * ring * (0.75 + 0.25 * _ss(t, 0.0, 0.3)) * (1 - 0.93 * _ss(t, 0.74, 1.0) ** 1.3)
                 o = u * math.cos(q) + v * math.sin(q)
                 P.append(A[i] + o * r)
                 out.append(o)
-            c = np.array(P).mean(0)
             H.add(P, 0.135, 0.055, lambda x, P=P, out=out: out[int(np.argmin([np.dot(p - x, p - x) for p in P]))], taper=0.7)
 
 

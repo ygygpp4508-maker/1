@@ -488,7 +488,7 @@ BEATS = [
       shots=[vshot(0, size=0.56, el=0)],
       sfx=[["rs_win", 0.0, 0.4]]),
     # 48 이제는 다 같이, / 진짜 밥을 먹는다.
-    B(CF, {"eu": [2.75, -0.6, 0], "nu": [-2.75, -0.6, 0], "x2": [0.0, -2.3, 0], "x1": [5.2, -2.3, 0], "x5": [-5.2, -2.3, 0]}, look=CFR, text="이제는 다 같이,",
+    B(CF, {"eu": [2.75, -0.6, 0], "nu": [-2.75, -0.6, 0], "x2": [0.0, -2.3, 0], "x1": [3.9, -2.3, 0], "x5": [-3.9, -2.3, 0]}, look=CFR, text="이제는 다 같이,",
       do=[seat("eu", "t1", -4.0), seat("nu", "t2", -4.0), fc("eu", "laugh"), fc("nu", "smile"), *fcs("cheer", "x1", "x2", "x5"), hold("eu", "rs_spoon", 0), pose("eu", {"rarm.swing": 78, "rarm.raise": 6, "larm.swing": 26, "larm.raise": 2}, 0, keep=True),
           pose("nu", {"arms.swing": (26, 26), "arms.raise": (2, 6)}, 0, keep=True)],
       props=[P("rs_lunch", 1.75, 1.25, 2.69, name="l1", scale=0.62), P("rs_lunch", -1.75, 1.25, 2.69, name="l2", scale=0.62), FULL(0.0, 0.6, 1.3, 10.6, 7.2)],

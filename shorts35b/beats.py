@@ -55,8 +55,8 @@ TUG0 = {"rarm.swing": 40, "rarm.raise": 30}
 TUG1 = {"rarm.swing": 34, "rarm.raise": 44}
 ARMSUP = {"arms.swing": (14, 14), "arms.raise": (104, 104), "head.nod": -4}
 DRINK = {"rarm.swing": 96, "rarm.raise": -20, "larm.swing": 12, "head.nod": -4}
-SIGN = lambda: P("rs_sign", 0.0, -2.75, 7.6, name="gs", scale=1.0)          # 간판 자리는 세트A README 에 맞춤
-SIGNN = lambda: P("rs_sign_new", 0.0, -2.75, 7.6, name="gs", scale=1.0)
+SIGN = lambda: P("rs_sign", 0.0, -2.75, 6.75, name="gs", scale=1.0)          # 간판 자리는 세트A README 에 맞춤
+SIGNN = lambda: P("rs_sign_new", 0.0, -2.75, 6.75, name="gs", scale=1.0)
 BIGB = mk("cv", 0.0, 5.0, 1.0, 5.6, 4.6)
 ROBO = {"arms.swing": (90, 0), "arms.raise": (4, 4)}                                        # 로봇인 척: 한 팔 앞으로 직각
 ROBO2 = {"arms.swing": (0, 90), "arms.raise": (4, 4)}
@@ -104,8 +104,8 @@ BEATS = [
       shots=[solo(0, "eu", 0.55, 4, 0)],
       sfx=[["rs_heart", 0.0, 0.3]]),
     # 3 우리 도시에는 학교가 하나뿐인데, / 로봇만 다닐 수 있다.
-    B(GT, {"c0": [2.6, 0.0, 180], "c1": [-2.4, 1.6, 180]}, look=GTE, text="우리 도시에는 학교가 하나뿐인데,",
-      do=[stroll("c0", 1.4, -9.0, 0.6, 0.6, at=-0.5), stroll("c1", -1.2, -8.0, 0.6, 0.6, at=-0.5)],
+    B(GT, {"c0": [1.0, -0.6, 180], "c1": [-1.0, 3.6, 180]}, look=GTE, text="우리 도시에는 학교가 하나뿐인데,",
+      do=[stroll("c0", 1.0, -10.2, 0.6, 0.6, at=-0.5), stroll("c1", -1.0, -6.0, 0.6, 0.6, at=-0.5)],
       props=[SIGN(), FULL(0.0, -3.0, 0.0, 12.0, 13.0)],
       shots=[vshot(0, size=0.60, el=0, fov=58)],
       sfx=[["rs_city", 0.0, 0.4]]),

@@ -286,9 +286,9 @@ BEATS = [
       do=[pose("pr", FIST, 0, keep=True)],
       shots=[solo(0, "pr", 0.42, 4, -3, amount=0.14)],
       sfx=[["rs_glare", 0.0, 0.4]]),
-    B(CL, {"ec": [0.0, 5.6, 0]}, look=CLR, text="지금 당장 검사하겠다.",
+    B(CL, {"ec": [5.0, 9.6, 0]}, look=CLR, text="지금 당장 검사하겠다.",
       do=[fc("ec", "fear"), pose("ec", SCARED, 0, keep=True)],
-      shots=[solo(0, "ec", 0.44, -4, 0, amount=0.12)],
+      shots=[solo(0, "ec", 0.44, 4, 0, amount=0.12)],
       sfx=[["rs_alarm", 0.0, 0.3]]),
     # 25 검사는 간단했다. / 기계 위에 서서, / 심장 소리가 나면 인간이다.
     B(AU, {"pr": [-3.0, 1.6, 345]}, look=AUC, text="검사는 간단했다.",

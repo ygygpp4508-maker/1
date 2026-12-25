@@ -5,7 +5,7 @@ usage: python build_clip.py <engine_root> <voice_dir> [clip_name]
 writes <engine>/bounce/clips/<clip>/{plan.json, timings.json, captions.json, subs.json, audio/vo.wav, audio/music.wav}
 
 - 내레이션: tts.py 줄별 wav 를 감정 태그(쉼/음량)로 이어 붙여 TOTAL 초(2분 45초)로 맞춤
-- 게임 시스템 음성(sys): 살짝 겹친 맑은 울림
+- 청소 로봇 음성(cl): 살짝 겹친 맑은 울림
 - 자막: 엔진 자막은 끄고 subs.json 으로 overlay.py 에서 아래 자막 하나 (3편 스타일 테두리)
 - 인물: 직접 만든 rs_ 캐릭터 (머릿결 헤어 + 현실감 표정), 넘어짐/눕기 바닥 효과 없음
 - 음악: 10편부터 장면마다 곡을 바꿈 (CC0 곡 6개, 줄 번호에서 1.5초 겹치며 넘어감)
@@ -219,12 +219,12 @@ CARRY_MOP = {"rarm.swing": 150, "rarm.raise": 16, "larm.swing": 4}      # 걸레
 STAND_MOP = {"rarm.swing": 60, "rarm.raise": 6, "larm.swing": 4, "head.nod": -4}
 CAST_ARMS = {"arms.swing": (105, 105), "arms.raise": (14, 14), "head.nod": -10, "torso.pitch": -2, "lleg.swing": 14, "rleg.swing": -12}
 
-CAST_MAP = {"jh": "rs_jh", "hs": "rs_jh_hs", "jr": "rs_jr", "jo": "rs_jo", "ru": "rs_ru", "r2": "rs_r2", "nd": "rs_nd", "mo": "rs_mom",
-            "c0": "rs_c0", "c1": "rs_c1", "c2": "rs_c2", "c3": "rs_c3"}
-RM, AL, TR, WD = "rs_room", "rs_alley", "rs_train", "rs_ward"
-RN, RR, ROFF, RREAL = "rs_room_night", "rs_room_red", "rs_room_off", "rs_room_real"
-AN, AR, AOFF = "rs_al_night", "rs_al_red", "rs_al_off"
-TRR, TS, TOFF, WDAWN = "rs_tr_red", "rs_tr_soft", "rs_tr_off", "rs_ward_dawn"
+CAST_MAP = {"ec": "rs_ec", "ex": "rs_ecx", "eu": "rs_ecu", "nn": "rs_nn", "nx": "rs_nnx", "nu": "rs_nnu", "pr": "rs_pr", "px": "rs_prx",
+            **{"c%d" % i: "rs_c%d" % i for i in range(6)}, **{"x%d" % i: "rs_c%dx" % i for i in range(6)}}
+GT, HM, CL, CF, AU, GY, HL = "rs_gate", "rs_home", "rs_class", "rs_cafe", "rs_aud", "rs_gym", "rs_hall"
+GTE, GTD, HME = "rs_gate_eve", "rs_gate_day", "rs_home_eve"
+CLD, CLR, CFD, CFR = "rs_class_day", "rs_class_red", "rs_cafe_day", "rs_cafe_rice"
+AUC, AUW, GYD, HLD = "rs_aud_calm", "rs_aud_warm", "rs_gym_day", "rs_hall_day"
 W = dict(world_az=True, drift=0.12)      # 카메라가 계속 다가가는 속도 (%/프레임)
 
 HUG = {"arms.swing": (88, 88), "arms.raise": (-16, -16), "head.nod": 6}
@@ -374,16 +374,17 @@ exec(compile(open(os.path.join(HERE, "beats.py"), encoding="utf8").read(), "beat
 
 # ------------------------------------------------------------------ 음악·목소리
 MUSIC_DIR = "/mnt/project-files/35편_인간은_나_하나뿐인_로봇_학교/music/"
-MUSIC = [(0, "1_", 0.0, 0.0), (7, "2_", 0.0, 0.0), (21, "3_", 0.0, -1.0), (29, "4_", 0.0, 0.0), (37, "5_", 0.0, 0.0), (46, "6_", 0.0, 0.0)]
+MUSIC = [(0, "1_", 0.0, 0.0), (8, "2_", 0.0, 0.0), (19, "3_", 0.0, 0.0), (22, "4_", 0.0, 0.0), (33, "5_", 0.0, 0.0), (46, "6_", 0.0, 0.0)]
+os.makedirs(MUSIC_DIR, exist_ok=True)
 MUSIC = [(a, next((f for f in sorted(os.listdir(MUSIC_DIR)) if f.startswith(p) and f.endswith(".wav")), None), o, g) for a, p, o, g in MUSIC]
 
 
 def fx_voice(x, spk):
-    """게임 시스템 음성(sys): 아주 짧은 겹침 두 번 (맑은 울림)."""
+    """청소 로봇 음성(cl): 아주 짧은 겹침 두 번 (맑은 울림)."""
     def rate(y, r):
         n = int(len(y) / r)
         return np.interp(np.linspace(0, len(y) - 1, n), np.arange(len(y)), y).astype(np.float32)
-    if spk != "sys":
+    if spk != "cl":
         return x
     y = x.copy()
     out = np.zeros(len(y) + int(0.05 * SR), np.float32)
@@ -432,8 +433,8 @@ def music_bed(subs, total, out):
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "engine_ext"))
 from make_faces_rb import talk  # noqa: E402
 
-WHO = {k: "jh" for k in ("jh", "hs", "jr", "jo")}
-SPK = {"jh": ("jh", "hs", "jr", "jo"), "ru": ("ru",), "r2": ("r2",), "nd": ("nd",), "mom": ("mo",)}
+WHO = {k: "ec" for k in ("ec", "ex", "eu")}
+SPK = {"ec": ("ec", "ex", "eu"), "nn": ("nx",), "pr": ("px",), "kd": ("x0",)}
 TALK = True          # 말하는 입 움직임 끄기: False
 
 
@@ -571,7 +572,7 @@ def main():
         s = int(t * SR)
         vo[s:s + len(w)] += w[: len(vo) - s]
         d = len(w) / SR
-        if L["spk"] == "sys":
+        if L["spk"] == "cl":
             d -= 0.05                                       # 메아리 꼬리는 자막 길이에서 뺌
         ws = L["tts"].split()
         lens = np.array([len(x) + 1.0 for x in ws])
@@ -601,7 +602,7 @@ def main():
         for b in beats:
             b["props"] = [p for p in b["props"] if p.get("color") == "none" or p.get("prop") in have]
             b["do"] = [d for d in b["do"] if d.get("do") != "hold" or d["item"] in have]
-        for k_, a_ in {**{k: "wl_jb" for k in CAST_MAP}, "ru": "wl_kd", "r2": "wl_kd", "nd": "wl_v0", "mo": "wl_v0", "jo": "wl_jo", "jr": "wl_jo", "c0": "wl_sm_y"}.items():
+        for k_, a_ in {**{k: "wl_jb" for k in CAST_MAP}, "pr": "wl_v0", "px": "wl_v0"}.items():
             if not os.path.isdir(os.path.join(eng, "assets", "avatars_classic", CAST_MAP[k_])):
                 CAST_MAP[k_] = a_
     used = {k for b in beats for k in b["place"]}

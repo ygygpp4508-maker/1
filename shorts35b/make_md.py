@@ -4,7 +4,7 @@ import os
 
 from story import LINES
 
-N = dict(narr="은찬(내레이션)", ec="은찬", nn="나나", pr="교장 선생님", cl="청소 로봇", kd="반 친구")
+N = dict(narr="은찬(내레이션)", ec="은찬", nn="소라", pr="교장 선생님", cl="청소 로봇", kd="반 친구")
 HERE = os.path.dirname(os.path.abspath(__file__))
 t = open(os.path.join(HERE, "대본_머리말.md"), encoding="utf8").read()
 t += "".join("| %d | %s | %s |\n" % (i + 1, N[ln["spk"]], ln["cap"]) for i, ln in enumerate(LINES))

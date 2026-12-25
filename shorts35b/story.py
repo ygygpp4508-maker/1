@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """35편 (3D): 인간은 나 하나뿐인 로봇 학교. (미래 도시 코미디·감동, 완전 오리지널)
 
-spk: narr(은찬 내레이션, 남자) / ec(은찬) / nn(짝꿍 나나) / pr(교장) / cl(청소 로봇 삐삐) / kd(반 친구)
+spk: narr(은찬 내레이션, 남자) / ec(은찬) / nn(짝꿍 소라) / pr(교장) / cl(청소 로봇 삐삐) / kd(반 친구)
 tts: 읽을 문장 (느낌표 없이), cap: 화면 자막. tag: 감정. LINES[i] = i+1 번
 """
 TITLE = ("인간은 나 하나뿐인", "로봇 학교")
@@ -25,12 +25,12 @@ LINES = [
     L("narr", "pause intense", "그때 내 배에서, 꼬르륵 소리가 났다."),
     L("pr", "intense", "방금, 무슨 소리지?"),
     L("ec", "amazed", "엔진 소리입니다! 삐빅."),
-    L("narr", "warmly", "그러자 짝꿍 나나가, 얼른 손을 들었다."),
+    L("narr", "warmly", "그러자 짝꿍 소라가, 얼른 손을 들었다."),
     L("nn", "warmly", "제 엔진도, 가끔 그럽니다. 삐빅."),
     L("narr", "calm", "다음은 체육 시간. 로봇은 땀이 안 나는데, 나는 땀이 뻘뻘 났다."),
     L("pr", "intense", "너, 왜 젖었지?"),
     L("ec", "amazed", "냉각수가 샙니다! 삐빅."),
-    L("narr", "warmly", "이번에도 나나가, 수건을 던져 줬다."),
+    L("narr", "warmly", "이번에도 소라가, 수건을 던져 줬다."),
     L("narr", "mysterious", "그런데 이 학교, 어딘가 좀 이상했다."),
     L("narr", "mysterious", "로봇만 다니는데, 화장실 줄이 너무 길었다."),
     L("narr", "mysterious", "책상 서랍에서는, 빵 부스러기가 나왔다."),
@@ -38,15 +38,15 @@ LINES = [
     L("pr", "intense", "우리 학교에, 인간이 숨어 있다. 지금 당장 검사하겠다."),
     L("narr", "calm", "검사는 간단했다. 기계 위에 서서, 심장 소리가 나면 인간이다."),
     L("narr", "intense", "내 심장은, 벌써 쿵쿵 뛰고 있었다."),
-    L("narr", "calm", "맨 앞은, 내 짝꿍 나나였다."),
-    L("narr", "pause mysterious", "그런데 나나가, 내 손을 꼭 잡았다."),
-    L("narr", "mysterious", "나나의 손은, 따뜻했다. 그리고, 덜덜 떨고 있었다."),
-    L("narr", "pause intense", "그제야 알았다. 나나도, 인간이었다."),
-    L("narr", "emotional", "나나가 들키면, 이 학교에서 쫓겨난다."),
+    L("narr", "calm", "맨 앞은, 내 짝꿍 소라였다."),
+    L("narr", "pause mysterious", "그런데 소라가, 내 손을 꼭 잡았다."),
+    L("narr", "mysterious", "소라의 손은, 따뜻했다. 그리고, 덜덜 떨고 있었다."),
+    L("narr", "pause intense", "그제야 알았다. 소라도, 인간이었다."),
+    L("narr", "emotional", "소라가 들키면, 이 학교에서 쫓겨난다."),
     L("narr", "intense", "나는, 앞으로 뛰어나갔다."),
     L("ec", "shouting", "잠깐만요! 인간은, 저예요!"),
     L("narr", "emotional", "나는 로봇 머리를 벗었다. 강당이 조용해졌다."),
-    L("narr", "pause emotional", "이제 끝이구나. 그때, 나나가 내 옆에 섰다."),
+    L("narr", "pause emotional", "이제 끝이구나. 그때, 소라가 내 옆에 섰다."),
     L("nn", "emotional", "저도, 인간이에요."),
     L("kd", "warmly", "어? 나도 인간인데?"),
     L("narr", "amazed", "한 명, 두 명, 세 명. 모두 로봇 머리를 벗기 시작했다."),

@@ -28,7 +28,7 @@ def look(name, base, **kw):
 look("fk_hall_dark", "fk_hall_night", fk2="dark", exposure=0.16, sat=1.1, contrast=0.08, lift=(0.0, 0.002, 0.014),
      ambient=dict(color="#3f58a8", strength=0.42))
 look("fk_hall_red", "fk_hall_night", fk2="red", exposure=0.16, sat=1.08, contrast=0.07, lift=(0.003, 0.002, 0.014),
-     ambient=dict(color="#465694", strength=0.42))
+     ambient=dict(color="#4c5c9c", strength=0.52))
 look("fk_out_dawn", "fk_out_night", fk2="dawn", night=False, exposure=0.06, sat=1.08, contrast=0.04, lift=(0.004, 0.002, 0.008),
      bloom=0.28, bloom_threshold=0.92, haze=dict(color="#f0c6cf", start=36.0, scale=170.0, max=0.72),
      sun=dict(energy=2.0, elev=24.0, az=48.0, color="#ffd9c0", angle=4.0), ambient=dict(color="#b9b6e0", strength=0.8),
@@ -87,7 +87,7 @@ def hall_dark(lk):
     K.area((0.0, 4.0, 10.4), "#5673cc", 210.0 if not out else 260.0, size=10.0)
     K.front_fill("#8ea6e6" if out else "#ffd9a4", 1.0 if out else 0.38, 8.0)
     if not out:
-        L = K.light((1.8, 10.5, 4.6), "#ffbe5c", 1250.0, 1.0)                                   # 등불 (카메라 옆, 살짝 화면 왼쪽)
+        L = K.light((1.8, 10.5, 4.6), "#ffd096", 820.0, 1.0)                                   # 등불 (카메라 옆, 살짝 화면 왼쪽)
         F.drive(L.data, "energy", "1250*(1+0.03*sin(frame*2*pi*2/48)+0.02*sin(frame*2*pi*3/48+1))")
 
 

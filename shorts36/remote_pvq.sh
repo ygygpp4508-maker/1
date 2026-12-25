@@ -2,6 +2,7 @@
 # 36편 미리보기 줄서기: 남은 장면을 하나씩 집어 세 장씩(540x960) 그림.  usage: bash shorts36/remote_pvq.sh [동시에 몇 장면, 기본 2]
 #   결과: work/pv/<장면>/frames/*.png   자리 맡기: work/pv_claim/<장면>
 REPO=$(cd "$(dirname "$0")/.." && pwd)
+export MESA_SHADER_CACHE_DIR=${MESA_SHADER_CACHE_DIR:-/tmp/mesa_new}
 export P="/mnt/project-files/36편_밤마다_한_명이_가짜로_바뀌는_대피소"; export BASEDIR=${BASEDIR:-/home/user/ep36}; export B=$BASEDIR
 bash "$REPO/shorts36/remote_job.sh" "" setup || { echo "SETUP FAIL"; exit 1; }
 mkdir -p "$P/work/pv" "$P/work/pv_claim"; ORDER="${ORDER:-$(seq 0 88)}"; export ORDER

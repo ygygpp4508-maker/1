@@ -3,6 +3,7 @@
 # usage: bash shorts36/remote_queue.sh [동시에 몇 장면, 기본 2]
 #   먼저 fix.txt (다시 그릴 장면) -> 그다음 0~88.  결과: render/seg_XX.mp4 (fix 는 render/fix/seg_XX.mp4)
 REPO=$(cd "$(dirname "$0")/.." && pwd); export REPO
+export MESA_SHADER_CACHE_DIR=${MESA_SHADER_CACHE_DIR:-/tmp/mesa_new}
 export P="/mnt/project-files/36편_밤마다_한_명이_가짜로_바뀌는_대피소" ; export BASEDIR=${BASEDIR:-/home/user/ep36}
 export B=$BASEDIR
 bash "$REPO/shorts36/remote_job.sh" "" setup || { echo "SETUP FAIL"; exit 1; }

@@ -51,8 +51,8 @@ def walk(who, x, y, at="w0"):
     return dict(who=who, do="walk", to=[x, y], at=at)
 
 
-def hold(who, item, at=0, until=None):
-    d = dict(who=who, do="hold", item=item, at=at)
+def hold(who, item, at=0, until=None, **kw):
+    d = dict(who=who, do="hold", item=item, at=at, **kw)
     if until is not None:
         d["until"] = until
     return d

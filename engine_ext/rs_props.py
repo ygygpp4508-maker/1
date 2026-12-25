@@ -223,12 +223,13 @@ def _curls(k, col="#e07f30"):
 def _bb(k, mode="idle"):
     """청소 로봇. mode: idle, up, go, hum, achoo."""
     K, hum = {}, mode in ("hum", "achoo")
+    BY, BY_DK = "#f6f1e6", "#ff8f73"                                                        # 크림색 몸 + 산호색 띠 (노란 몸 + 안경은 다른 회사 캐릭터가 떠올라 쓰지 않음)
 
     def brush(q):
-        _lathe(q, [(0, 0.36), (0.50, 0.36), (0.62, 0.2), (0.62, 0.14), (0, 0.14)], "#2b7f96", sides=48, rough=0.6)
+        _lathe(q, [(0, 0.36), (0.50, 0.36), (0.62, 0.2), (0.62, 0.14), (0, 0.14)], "#5f6880", sides=48, rough=0.6)
         for i in range(10):
             a = TAU * i / 10
-            q.sphere(1.0, (0.56 * math.cos(a), 0.56 * math.sin(a), 0.13), "#58c6d8" if i % 2 else "#3aa5bb", scale=(0.17, 0.17, 0.13), rough=0.95)
+            q.sphere(1.0, (0.56 * math.cos(a), 0.56 * math.sin(a), 0.13), "#aeb6c8" if i % 2 else "#949db2", scale=(0.17, 0.17, 0.13), rough=0.95)
     K["br"] = _pivot(k, "brush", (0, 0, 0), brush)
 
     def arm(q, s):

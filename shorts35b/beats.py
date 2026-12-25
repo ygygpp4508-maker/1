@@ -206,7 +206,7 @@ BEATS = [
       shots=[solo(0, "nn", 0.42, 4, 1)],
       sfx=[["rs_beep", "w4", 0.5]]),
     # 16 다음은 체육 시간. / 로봇은 땀이 안 나는데, / 나는 땀이 뻘뻘 났다.
-    B(GY, {"c0": [4.3, -6.0, 0], "ec": [0.0, -6.0, 0], "c1": [-4.3, -6.0, 0]}, look=GYD, text="다음은 체육 시간.",
+    B(GY, {"c0": [3.6, -2.2, 0], "ec": [0.0, -6.0, 0], "c1": [-3.6, -2.2, 0]}, look=GYD, text="다음은 체육 시간.",
       do=[run("c0", 4.3, 1.8, at=-0.6), run("ec", 0.0, 4.4, at=-0.6), run("c1", -4.3, 1.8, at=-0.6), fc("ec", "grit")],
       props=[FULL(0.0, 2.6, 0.0, 11.0, 10.4)],
       shots=[vshot(0, size=0.60, el=5, fov=56)],
@@ -390,9 +390,9 @@ BEATS = [
       do=[*off("ex", "ec", "teary"), look("ex", 0, 12, 0.0)],
       shots=[solo(0, "ex", 0.43, 4, 1, amount=0.12)],
       sfx=[["rs_hush", 0.0, 0.3]]),
-    B(AU, {"ex": [1.7, 4.4, 10], "nn": [-6.6, 3.2, 270]}, look=AUC, text="그때, 소라가 내 옆에 섰다.",
-      do=[*off("ex", "ec", "teary"), fc("ex", "shock", "w3"), look("ex", 30, 0, "w1"), {**stroll("nn", -2.7, 4.4, 0.6, 0.6, at=-0.2), "stop": True}],
-      props=[FULL(0.0, 3.8, 0.0, 9.6, 8.8)],
+    B(AU, {"ex": [1.5, 4.4, 10], "nn": [-6.8, 3.2, 270]}, look=AUC, text="그때, 소라가 내 옆에 섰다.",
+      do=[*off("ex", "ec", "teary"), fc("ex", "shock", "w3"), look("ex", 30, 0, "w1"), {**stroll("nn", -2.8, 4.4, 0.6, 0.6, at=-0.2), "stop": True}],
+      props=[FULL(-0.1, 3.8, 0.0, 11.0, 10.2)],
       shots=[vshot(0, size=0.60, el=3, fov=54)],
       sfx=[["rs_step", 0.0, 0.4]]),
     # 36 소라: 저도, 인간이에요.
@@ -461,7 +461,7 @@ BEATS = [
     # 44 은찬: 네? 그럼 진짜 로봇은, 누구예요?
     B(AU, {"ex": [2.2, 4.4, 10], "nx": [-2.2, 4.4, 350]}, look=AUW,
       do=[fc("ex", "shock"), fc("nx", "awe"), pose("ex", SHRUG_S, "w1", keep=True), look("ex", -22, 0, "w1"), look("nx", 22, 0, "w1")],
-      shots=[duo(0, ["ex", "nx"], 0.33, 0, 3, amount=0.08)],
+      shots=[duo(0, ["ex", "nx"], 0.30, 0, 3, amount=0.05)],
       sfx=[["rs_comic", 0.0, 0.4]]),
     # 45 그때 구석에서, / 청소하던 로봇이 손을 들었다.
     B(AU, {}, look=AUW, text="그때 구석에서,",

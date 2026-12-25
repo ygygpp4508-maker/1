@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""엔진 클립 만들기 (34편): "세상에서 제일 약한 자물쇠".
+"""엔진 클립 만들기 (36편): "밤마다 한 명이 가짜로 바뀌는 대피소".
 
 usage: python build_clip.py <engine_root> <voice_dir> [clip_name]
 writes <engine>/bounce/clips/<clip>/{plan.json, timings.json, captions.json, subs.json, audio/vo.wav, audio/music.wav}
@@ -7,7 +7,7 @@ writes <engine>/bounce/clips/<clip>/{plan.json, timings.json, captions.json, sub
 - 내레이션: tts.py 줄별 wav 를 감정 태그(쉼/음량)로 이어 붙여 TOTAL 초(2분 45초)로 맞춤
 - 게임 시스템 음성(sys): 살짝 겹친 맑은 울림
 - 자막: 엔진 자막은 끄고 subs.json 으로 overlay.py 에서 아래 자막 하나 (3편 스타일 테두리)
-- 인물: 직접 만든 wl_ 캐릭터 (머릿결 헤어 + 현실감 표정), 넘어짐/눕기 바닥 효과 없음
+- 인물: 직접 만든 fk_ 캐릭터 (머릿결 헤어 + 현실감 표정), 넘어짐/눕기 바닥 효과 없음
 - 음악: 10편부터 장면마다 곡을 바꿈 (CC0 곡 6개, 줄 번호에서 1.5초 겹치며 넘어감)
 """
 import json
@@ -219,13 +219,13 @@ CARRY_MOP = {"rarm.swing": 150, "rarm.raise": 16, "larm.swing": 4}      # 걸레
 STAND_MOP = {"rarm.swing": 60, "rarm.raise": 6, "larm.swing": 4, "head.nod": -4}
 CAST_ARMS = {"arms.swing": (105, 105), "arms.raise": (14, 14), "head.nod": -10, "torso.pitch": -2, "lleg.swing": 14, "rleg.swing": -12}
 
-CAST_MAP = {"jb": "wl_jb", "jp": "wl_jb_pot", "jq": "wl_jb_quilt", "jo": "wl_jo", "jw": "wl_jw", "bk": "wl_bk", "sm": "wl_sm", "gr": "wl_gr", "kd": "wl_kd",
-            "nw": "wl_nw", "gk": "wl_gr_kid", "by": "wl_bk_y", "sy": "wl_sm_y", "v0": "wl_v0", "v1": "wl_v1", "v2": "wl_v2"}
-SQ, DO, RM, SH = "wl_square", "wl_door", "wl_room", "wl_shop"
-SDAY, SNIGHT, SSNOW = "wl_sq_day", "wl_sq_night", "wl_sq_snow"
-NIGHT, NAJAR, NOPEN = "wl_door_night", "wl_door_night+ajar", "wl_door_night+open"
-DDAY, DSNOW, DSNOWA = "wl_door_day", "wl_door_snow", "wl_door_snow+ajar"
-WARM, WAJAR, PAST, SHOP = "wl_room_warm", "wl_room_warm+ajar", "wl_room_past", "wl_shop_day"
+CAST_MAP = {"sb": "fk_sb", "ss": "fk_sb_s", "df": "fk_sb_d", "br": "fk_br", "bs": "fk_br_s", "db": "fk_br_d", "cp": "fk_cp", "dc": "fk_cp_d", "dr": "fk_dr", "dd": "fk_dr_d",
+            "gr": "fk_gr", "dg": "fk_gr_d", "cj": "fk_cj", "dj": "fk_cj_d", "pm": "fk_pm", "dp": "fk_pm_d", "sg": "fk_sg", "ds": "fk_sg_d"}
+HL, ST, LF, OU, DG, VL, DP = "fk_hall", "fk_store", "fk_lift", "fk_out", "fk_dig", "fk_vill", "fk_deep"
+DAY, EVE, NIGHTL = "fk_hall_day", "fk_hall_eve", "fk_hall_night"
+FULLS, LOW, LOWD, LOWL, BROK = "fk_store_full", "fk_store_low", "fk_store_low+dark", "fk_store_low+lift", "fk_store_low+lift+broken"
+LIFTL, STORM, DIG, VDAY, VMORN = "fk_lift_go", "fk_out_storm", "fk_dig_spring", "fk_vill_day", "fk_vill_morn"
+WARM, WARMO = "fk_deep_warm", "fk_deep_warm+open"
 W = dict(world_az=True, drift=0.12)      # 카메라가 계속 다가가는 속도 (%/프레임)
 
 HUG = {"arms.swing": (88, 88), "arms.raise": (-16, -16), "head.nod": 6}
@@ -374,8 +374,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 exec(compile(open(os.path.join(HERE, "beats.py"), encoding="utf8").read(), "beats.py", "exec"))      # BEATS
 
 # ------------------------------------------------------------------ 음악·목소리
-MUSIC_DIR = "/mnt/project-files/34편_세상에서_제일_약한_자물쇠/music/"
-MUSIC = [(0, "1_", 0.0, 0.0), (12, "2_", 0.0, -1.0), (19, "3_", 0.0, 0.0), (23, "4_", 0.0, 0.0), (35, "5_", 0.0, 0.0), (49, "6_", 0.0, 0.0)]
+MUSIC_DIR = "/mnt/project-files/36편_밤마다_한_명이_가짜로_바뀌는_대피소/music/"
+MUSIC = [(0, "1_", 0.0, 0.0), (10, "2_", 0.0, 0.0), (21, "3_", 0.0, 0.0), (28, "4_", 0.0, 0.0), (40, "5_", 0.0, 0.0), (47, "6_", 0.0, 0.0)]
 MUSIC = [(a, next((f for f in sorted(os.listdir(MUSIC_DIR)) if f.startswith(p) and f.endswith(".wav")), None), o, g) for a, p, o, g in MUSIC]
 
 
@@ -429,20 +429,20 @@ def music_bed(subs, total, out):
 
 
 
-# ------------------------------------------------------------------ 표정: 새 표정 세트 rb_ (make_faces_rb.py) -> wl_<인물>_<표정>
+# ------------------------------------------------------------------ 표정: 새 표정 세트 rb_ (make_faces_rb.py) -> fk_<인물>_<표정>
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "engine_ext"))
 from make_faces_rb import talk  # noqa: E402
 
-WHO = {k: "jb" for k in ("jb", "jp", "jq", "jo", "jw")}
-SPK = {"jb": ("jb", "jp", "jq", "jw"), "jo": ("jo",), "bk": ("bk",), "sm": ("sm",), "kd": ("kd",), "gr": ("gr",), "nw": ("nw",)}
+WHO = {k: "sb" for k in ("sb", "ss", "df")}
+SPK = {"sb": ("sb", "ss"), "sf": ("df",), "br": ("br",), "bf": ("db", "br"), "cp": ("cp",), "cf": ("cp",)}
 TALK = True          # 말하는 입 움직임 끄기: False
 
 
 def map_faces(beats):
     for b in beats:
         for d in b["do"]:
-            if "face" in d and not d["face"].startswith("wl_"):
-                d["face"] = "wl_%s_%s" % (WHO.get(d["who"], "extra"), d["face"])
+            if "face" in d and not d["face"].startswith("fk_"):
+                d["face"] = "fk_%s_%s" % (WHO.get(d["who"], "extra"), d["face"])
 
 
 def secs(v, wt):
@@ -540,7 +540,7 @@ def early(beats):
 
 def main():
     eng, vdir = sys.argv[1], sys.argv[2]
-    name = sys.argv[3] if len(sys.argv) > 3 else "weak_lock"
+    name = sys.argv[3] if len(sys.argv) > 3 else "fake_shelter"
     clip = os.path.join(eng, "bounce", "clips", name)
     os.makedirs(os.path.join(clip, "audio"), exist_ok=True)
     wavs = []
@@ -602,7 +602,7 @@ def main():
         for b in beats:
             b["props"] = [p for p in b["props"] if p.get("color") == "none" or p.get("prop") in have]
             b["do"] = [d for d in b["do"] if d.get("do") != "hold" or d["item"] in have]
-        for k_, a_ in {**{k: "sv_on" for k in CAST_MAP}, "bk": "sv_drv", "by": "sv_drv", "sm": "sv_dad", "sy": "sv_dad", "jo": "sv_dad", "gr": "sv_gma", "kd": "sv_girl", "nw": "sv_girl", "gk": "sv_girl"}.items():
+        for k_, a_ in {**{k: "wl_v1" for k in CAST_MAP}, "sb": "wl_v0", "ss": "wl_v0", "df": "wl_v0", "br": "wl_nw", "bs": "wl_nw", "db": "wl_nw", "cp": "wl_sm", "dc": "wl_sm", "gr": "wl_gr", "dg": "wl_gr"}.items():
             if not os.path.isdir(os.path.join(eng, "assets", "avatars_classic", CAST_MAP[k_])):
                 CAST_MAP[k_] = a_
     used = {k for b in beats for k in b["place"]}

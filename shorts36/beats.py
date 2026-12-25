@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# 34편 장면 연출 (build_clip.py 가 exec 로 읽음). 문은 wl_door (0, -3), 자물쇠 높이 z 3.6
+# 36편 장면 연출 (build_clip.py 가 exec 로 읽음). 큰방 fk_hall, 창고 fk_store(글씨벽 y -6, 승강기 문 x -4.2), 받치는 판 z 5.9
 
 
 def solo(at, who, size=0.47, az=4, el=0, fov=52, amount=0.08, **kw):
@@ -19,7 +19,6 @@ def seat(who, on, at=-1.0):
 
 
 BIG = mk("cv", 0.0, 5.2, 0.7, 6.8, 6.6)                                                  # 클로즈업 소품 틀
-LOCK = mk("cv", 0.0, 6.0, 1.35, 4.6, 5.2)                                                # 문판 위 자물쇠: 문판 옆이 안 보이게 가까이
 PULL = {"rarm.swing": -34, "rarm.raise": 8, "larm.swing": 12, "torso.pitch": 6}            # 얼음 상자를 뒤로 끌기
 HOLDB = {"rarm.swing": 74, "rarm.raise": -38, "larm.swing": 60, "larm.raise": -34, "head.nod": 8}
 GIVEB = {"rarm.swing": 72, "rarm.raise": -4, "larm.swing": 14, "head.nod": 8}
@@ -46,502 +45,475 @@ EAT = {"rarm.swing": 92, "rarm.raise": -42, "larm.swing": 62, "larm.raise": -34,
 SNEAKP = {"arms.swing": (56, 56), "arms.raise": (-10, -10), "torso.pitch": 10, "head.nod": 2}
 FULL = lambda x=0.0, y=-3.0, z=0.0, w=9.0, h=10.0: mk("cv", x, y, z, w, h)
 
+TALKH = {"arms.swing": (24, 24), "arms.raise": (10, 10)}
+HOLDUP = {"arms.swing": (168, 168), "arms.raise": (12, 12), "head.nod": -4}                # 두 팔로 천장 받치기
+HANDS = {"rarm.swing": 30, "rarm.raise": 26, "larm.swing": 10, "head.nod": 6}              # 옆 사람 손 잡기
+STIFF = {"arms.swing": (4, 4), "arms.raise": (4, 4)}                                       # 가만히 선 인형
+CANH = {"rarm.swing": 78, "rarm.raise": -14, "larm.swing": 12, "head.nod": 6}
+NOTE = {"arms.swing": (66, 66), "arms.raise": (-16, -16), "head.nod": 12}
+PRESSD = {"arms.swing": (88, 88), "arms.raise": (4, 4), "torso.pitch": 12, "head.nod": 8}  # 문을 두 손으로 막기
+CV = mk("cv", 0.0, 5.2, -0.2, 6.4, 6.2)                                                    # 클로즈업 소품 틀
+
+
+def br_at(x, y, z, name="bt", **kw):
+    """입김: 입 앞 (x, y, z)."""
+    return P("fk_breath", x, y + 0.75, z, name=name, **kw)
+
+
+T8 = {"cp": [0.0, -0.8, 0], "dr": [3.2, -0.8, 0], "gr": [1.6, -0.8, 0], "cj": [-1.6, -0.8, 0], "pm": [-3.2, -0.8, 0]}
+
+
+def table(*who, **extra):
+    """식탁 뒤쪽 자리에 앉은 사람들."""
+    seats = dict(dr="t0", gr="t1", cp="t2", cj="t3", pm="t4", sg="e1", br="e0", dg="t1", dc="t2", dd="t0", dj="t3", dp="t4", ds="e1", db="e0")
+    return [seat(w, seats[w]) for w in who]
+
+
 BEATS = [
-    # 1 세상에서 제일 약한, 자물쇠가 있다.
-    B(DO, {}, look=NIGHT,
-      props=[P("wl_lock_big", 0.0, 5.0, 0.0, name="lk"), LOCK],
+    # 1 우리 대피소에선, 밤마다 한 명이, 가짜로 바뀐다.
+    B(HL, {"cp": [0.0, 3.6, 0], "dr": [3.4, 2.2, 0], "sg": [-3.4, 2.2, 0], "gr": [1.8, 4.8, 0], "pm": [-1.8, 1.0, 0]}, look=EVE, text="우리 대피소에선, 밤마다 한 명이,",
+      do=[*[pose(w, STIFF, 0, keep=True) for w in ("cp", "dr", "sg", "gr", "pm")], *fcs("neutral", "cp", "dr", "sg", "gr", "pm")],
+      props=[FULL(0.0, 2.0, 0.0, 9.0, 9.0)],
+      shots=[vshot(0, size=0.60, el=3, fov=54)],
+      sfx=[["fk_drone", 0.0, 0.5], ["fk_wind", 0.0, 0.3]]),
+    B(HL, {"dc": [0.0, 5.4, 0]}, look=EVE, text="가짜로 바뀐다.",
+      do=[fc("dc", "neutral"), pose("dc", STIFF, 0, keep=True), *ramp("dc", STIFF, {**STIFF, "head.tilt": 14}, "w0", 0.1)],
+      shots=[solo(0, "dc", 0.46, 0, 0, amount=0.14)],
+      sfx=[["fk_sting", "w0", 0.5]]),
+    # 2 그런데 아침마다, 사람 수는, 그대로 여덟 명.
+    B(HL, {"cp": [0.0, 1.0, 0], "dr": [3.6, 2.2, 0], "sg": [-3.6, 2.2, 0], "cj": [-1.9, 0.6, 0], "pm": [1.9, 0.6, 0], "gr": [2.1, 4.0, 0], "br": [-0.7, 5.2, 0], "sb": [-2.2, 4.2, 0]}, look=DAY,
+      do=[*fcs("neutral", "cp", "cj", "pm", "gr"), *fcs("smile", "dr", "sg", "br"), fc("sb", "suspicious"), look("sb", 26, 0, "w3")],
+      props=[FULL(0.0, 2.4, 0.0, 9.6, 9.4)],
+      shots=[vshot(0, size=0.60, el=5, fov=54)],
+      sfx=[["fk_wind", 0.0, 0.35], ["fk_chime", "w4", 0.4]]),
+    # 3 줄어드는 건, 식량뿐이다.
+    B(ST, {}, look=FULLS, 
+      props=[P("fk_shelf_go", 0.0, 5.0, 0.0, name="sf"), CV],
+      shots=[vshot(0, size=0.56, el=3)],
+      sfx=[["fk_canrow", 0.0, 0.6], ["fk_low", "w2", 0.4]]),
+    # 4 밖은, 백 일째 눈보라. / 나가면, 십 분도 못 버틴다.
+    B(OU, {}, look=STORM, text="밖은, 백 일째 눈보라.",
+      props=[P("fk_storm", 0.0, 2.0, 0.0, name="sm"), FULL(0.0, -7.0, 0.0, 12.0, 12.0)],
+      shots=[vshot(0, size=0.60, el=4, fov=56)],
+      sfx=[["fk_storm", 0.0, 0.55]]),
+    B(HL, {"sb": [0.0, 5.8, 0]}, look=DAY, text="나가면, 십 분도 못 버틴다.",
+      do=[fc("sb", "worried"), *wob("sb", {"arms.swing": (56, 56), "arms.raise": (-34, -34), "torso.pitch": 5}, {"arms.swing": (62, 62), "arms.raise": (-36, -36), "torso.pitch": 7}, 0.0, 8, 0.24)],
+      props=[br_at(0.0, 5.8, 3.45)],
+      shots=[solo(0, "sb", 0.48, 4, 0)],
+      sfx=[["fk_wind", 0.0, 0.4], ["fk_breath", "w1", 0.4]]),
+    # 5 나는 새봄. / 매일 통조림을 세는, 식량 당번이다.
+    B(ST, {"sb": [0.0, 5.8, 0]}, look=FULLS, text="나는 새봄.",
+      do=[fc("sb", "smile"), pose("sb", TALKH, 0, keep=True)],
+      shots=[solo(0, "sb", 0.52, -4, 0, amount=0.12)],
+      sfx=[["fk_pop", 0.0, 0.4]]),
+    B(ST, {"sb": [0.0, 5.6, 0]}, look=FULLS, text="매일 통조림을 세는, 식량 당번이다.",
+      do=[hold("sb", "fk_can", 0), pose("sb", CANH, 0, keep=True), fc("sb", "proud")],
+      shots=[solo(0, "sb", 0.45, 4, 0, fov=54)],
+      sfx=[["fk_can", "w1", 0.5], ["fk_glint", "w4", 0.35]]),
+    # 6 일주일 전, 창고 벽에서, 이상한 글씨를 봤다.
+    B(ST, {"sb": [1.5, 2.6, 188]}, look=FULLS,
+      do=[look("sb", 0, -14, 0.0), pose("sb", {"arms.swing": (12, 12), "arms.raise": (8, 8)}, 0, keep=True)],
+      props=[FULL(0.0, -3.4, 0.4, 8.4, 9.0)],
+      shots=[vshot(0, size=0.62, el=2, fov=54)],
+      sfx=[["fk_page", 0.0, 0.4], ["fk_low", "w3", 0.45]]),
+    # 7 (벽) 밤마다 한 명이, 가짜로 바뀐다.
+    B(ST, {}, look=FULLS,
+      props=[mk("cv", 0.0, -6.0, 4.4, 6.8, 5.0)],
+      shots=[vshot(0, size=0.46, el=0)],
+      sfx=[["fk_chalk", 0.0, 0.45], ["fk_drone", 0.0, 0.4]]),
+    # 8 대장: 하하! 누가 장난친 거야. 걱정 마!
+    B(ST, {"cp": [0.0, 5.2, 0]}, look=FULLS,
+      do=[fc("cp", "laugh"), fc("cp", "wink", "w4"), pose("cp", ARMS_X, 0, keep=True)],
+      props=[br_at(0.0, 5.2, 4.25)],
+      shots=[solo(0, "cp", 0.43, 4, 0, fov=54)],
+      sfx=[["fk_comic", 0.0, 0.4], ["fk_breath", 0.2, 0.3]]),
+    # 9 그런데 다음 날. / 여덟 명이 먹었는데, 아홉 개가 사라졌다.
+    B(HL, {"cp": [0, 0, 0], "dr": [0, 0, 0], "gr": [0, 0, 0], "cj": [0, 0, 0], "pm": [0, 0, 0], "br": [0, 0, 0], "sb": [0, 0, 0]}, look=DAY + "+table", text="그런데 다음 날. 여덟 명이 먹었는데,",
+      do=[*table("dr", "gr", "cp", "cj", "pm", "br"), seat("sb", "e1"), *fcs("smile", "dr", "gr", "cp", "cj", "pm", "br", "sb")],
+      props=[P("fk_pots", 0.0, 1.0, 2.2, name="pt"), FULL(0.0, 0.4, 0.4, 10.4, 7.6)],
+      shots=[vshot(0, size=0.50, el=9, fov=56)],
+      sfx=[["fk_page", 0.0, 0.4], ["fk_feast", "w3", 0.4]]),
+    B(ST, {"sb": [0.0, 5.8, 0]}, look=FULLS, text="아홉 개가 사라졌다.",
+      do=[fc("sb", "suspicious"), fc("sb", "shock", "w1"), hold("sb", "fk_note", 0), pose("sb", NOTE, 0, keep=True)],
+      shots=[solo(0, "sb", 0.48, -4, 0, amount=0.12)],
+      sfx=[["fk_low", "w1", 0.5]]),
+    # 10 그다음 날은, 열 개. 또 그다음 날은, 열한 개.
+    B(ST, {}, look=FULLS,
+      props=[P("fk_paper", 0.0, 5.0, 0.0, name="pp"), CV],
       shots=[vshot(0, size=0.60, el=2)],
-      sfx=[["wl_night", 0.0, 0.35], ["wl_glint", "w2", 0.5]]),
-    # 2a 입김만 불어도, 열린다.
-    B(DO, {}, look=NIGHT, text="입김만 불어도, 열린다.",
-      props=[P("wl_lock_breeze", 0.0, 5.0, 0.0, name="lk"), LOCK],
-      shots=[vshot(0, size=0.64, el=2)],
-      sfx=[["wl_whoosh", 0.1, 0.4], ["wl_click", "w2", 0.55]]),
-    # 2b 그런데 백 년 동안, 아무도 안 열었다.
-    B(SQ, {}, look=SDAY, text="그런데 백 년 동안, 아무도 안 열었다.",
-      props=[FULL(0.0, -8.0, 0.0, 12.0, 13.0)],
-      shots=[vshot(0, size=0.60, el=6, fov=56)],
-      sfx=[["wl_village", 0.0, 0.4], ["wl_hum", "w1", 0.35]]),
-    # 3a 내 이름은 제비.
-    B(SQ, {"jb": [0.0, 5.8, 0]}, look=SDAY, text="내 이름은 제비.",
-      do=[fc("jb", "smug"), *ramp("jb", {}, COCKY, "w1", -0.1)],
-      shots=[solo(0, "jb", 0.47, 5, -3, amount=0.12)],
-      sfx=[["wl_cape", 0.0, 0.5], ["wl_shine", "w2", 0.4]]),
-    # 3b 못 여는 문이 없는, 도둑이다.
-    B(SQ, {"jb": [0.0, 5.8, 0]}, look=SDAY, text="못 여는 문이 없는, 도둑이다.",
-      do=[hold("jb", "wl_key", 0), pose("jb", {"rarm.swing": 70, "rarm.raise": -10}, 0, keep=True), fc("jb", "smug"), fc("jb", "wink", "w4"), *ramp("jb", {"rarm.swing": 70, "rarm.raise": -10}, {"rarm.swing": 88, "rarm.raise": -12, "head.tilt": 6}, "w2", 0.0)],
-      shots=[solo(0, "jb", 0.45, -5, -1, fov=54)],
-      sfx=[["wl_shine", "w4", 0.45], ["wl_village", 0.0, 0.25]]),
-    # A 세상 어떤 자물쇠도, 내 앞에선, 삼 초를 못 버틴다.
-    B(SQ, {"jb": [0.0, 5.8, 0]}, look=SDAY,
-      do=[hold("jb", "wl_lock_h", 0), pose("jb", {"rarm.swing": 80, "rarm.raise": -10, "head.tilt": 5}, 0, keep=True), fc("jb", "smug"), fc("jb", "proud", "w5")],
-      shots=[solo(0, "jb", 0.49, 4, -2, amount=0.1)],
-      sfx=[["wl_tinker", 0.0, 0.35], ["wl_click", "w5", 0.55]]),
-    # 4 제비: 훗. 오늘 밤, 내가 처음으로 연다!
-    B(SQ, {"jb": [0.0, 5.8, 0]}, look=SDAY,
-      do=[fc("jb", "smug"), *ramp("jb", {}, HAIRFLIP, "w0", 0.0), fc("jb", "proud", "w3"), *ramp("jb", HAIRFLIP, COCKY, "w3", 0.0)],
-      props=[P("wl_spark", 0.0, 3.0, 1.0, name="sp")],
-      shots=[solo(0, "jb", 0.48, 4, -2, amount=0.1)],
-      sfx=[["wl_cape", "w0", 0.4], ["wl_shine", "w3", 0.45]]),
-    # 5 그런데 마을 사람들이, 좀 이상했다.
-    B(SQ, {"v0": [2.9, 3.2, 338], "v1": [-2.9, 2.8, 22], "v2": [0.0, 1.4, 0]}, look=SDAY,
-      do=[fc("v0", "flustered"), fc("v1", "worried"), fc("v2", "flustered"), look("v0", -20, 0, 0.0), look("v1", 20, 0, 0.0), look("v0", 24, 0, "w3"), look("v1", -24, 0, "w3"), look("v2", 28, 0, "w3")],
-      shots=[duo(0, ["v0", "v1", "v2"], 0.31, 0, 4, fov=54)],
-      sfx=[["wl_village", 0.0, 0.35], ["wl_sus", "w3", 0.4]]),
-    # 6a 빵집: 저 문? 아무도 안 열었어!
-    B(SQ, {"bk": [0.0, 5.6, 0]}, look=SDAY, text="저 문? 아무도 안 열었어.",
-      do=[fc("bk", "shock"), fc("bk", "flustered", "w2"), pose("bk", NOPE, 0, keep=True), *wob("bk", NOPE, NOPE2, 0.55, 6, 0.26)],
-      shots=[solo(0, "bk", 0.44, 4, 0)],
-      sfx=[["wl_sting", 0.0, 0.35], ["wl_sweat", "w2", 0.45]]),
-    # 6b 나도 안 열었고!
-    B(SQ, {"bk": [0.0, 5.8, 0]}, look=SDAY, text="나도 안 열었고.",
-      do=[fc("bk", "scream"), pose("bk", {"arms.swing": (56, 56), "arms.raise": (10, 10), "torso.pitch": 6}, 0, keep=True)],
-      shots=[solo(0, "bk", 0.52, -4, 0, amount=0.12)],
-      sfx=[["wl_comic", 0.0, 0.45]]),
-    # 7 묻지도 않았는데, 빵집 아저씨는, 땀을 뻘뻘 흘렸다.
-    B(SQ, {"jb": [2.4, 5.0, 25], "bk": [-2.3, 4.6, 338]}, look=SDAY,
-      do=[fc("jb", "suspicious"), look("jb", 18, 0, 0.0), fc("bk", "flustered"), look("bk", 26, -4, 0.0), pose("bk", {"arms.swing": (40, 40), "arms.raise": (-10, -10)}, 0, keep=True)],
-      props=[P("wl_sweat", -2.3, 4.6, 4.2, name="sw", scale=0.9)],
-      shots=[duo(0, ["jb", "bk"], 0.32, 0, 3)],
-      sfx=[["wl_sweat", 0.1, 0.45], ["wl_sweat", "w4", 0.45], ["wl_sus", "w2", 0.35]]),
-    # 8 대장장이: 백 년 동안, 아무도! 절대로!
-    B(SQ, {"sm": [0.0, 5.2, 0]}, look=SDAY,
-      do=[hold("sm", "wl_hammer", 0), fc("sm", "determined"), pose("sm", {"rarm.swing": 40, "rarm.raise": 24, "larm.swing": 10}, 0, keep=True), fc("sm", "flustered", "w4")],
-      props=[P("wl_sweat", 0.0, 5.2, 4.7, name="sw", show="w4")],
-      shots=[solo(0, "sm", 0.42, 5, 0, fov=54)],
-      sfx=[["wl_hammer", 0.0, 0.5], ["wl_sweat", "w4", 0.45]]),
-    # 9 꼬마: 맞아요! 우리 할머니도, 안 열었다고 하랬어요!
-    B(SQ, {"kd": [0.0, 6.0, 0]}, look=SDAY,
-      do=[fc("kd", "cheer"), fc("kd", "excited", "w3"), *ramp("kd", {}, {"rarm.swing": 14, "rarm.raise": 118}, "w0", 0.0)],
-      shots=[solo(0, "kd", 0.45, -4, 3, fov=54)],
-      sfx=[["wl_pop", 0.0, 0.4], ["wl_comic", "w4", 0.4]]),
-    # 10 할머니가, 꼬마의 입을, 얼른 막았다.
-    B(SQ, {"kd": [1.35, 4.3, 10], "gr": [-1.05, 5.4, 352]}, look=SDAY,
-      do=[fc("kd", "shock"), fc("gr", "flustered"), pose("gr", {"rarm.swing": 20, "rarm.raise": 20, "larm.swing": 12, "larm.raise": 10}, 0, keep=True), *ramp("gr", {"rarm.swing": 20, "rarm.raise": 20, "larm.swing": 12, "larm.raise": 10}, {"rarm.swing": 16, "rarm.raise": 94, "larm.swing": 18, "larm.raise": 14}, "w2", -0.1), fc("kd", "flustered", "w2"), look("gr", -26, 0, "w3")],
-      props=[P("wl_sweat", -1.05, 5.4, 4.0, name="sw", show="w2", scale=0.8)],
-      shots=[duo(0, ["kd", "gr"], 0.36, 0, 6)],
-      sfx=[["wl_mouth", "w2", 0.6], ["wl_sweat", "w3", 0.4]]),
-    # 11a 수상하다.
-    B(SQ, {"jb": [0.0, 6.0, 0]}, look=SDAY, text="수상하다.",
-      do=[fc("jb", "suspicious"), pose("jb", THINK, 0, keep=True)],
-      shots=[solo(0, "jb", 0.54, 4, 0, amount=0.12)],
-      sfx=[["wl_sus", 0.0, 0.5]]),
-    # 11b 분명히, 무시무시한 함정이 있는 거다.
-    B(DO, {}, look=NIGHT, text="분명히, 무시무시한 함정이 있는 거다.",
-      props=[P("wl_trap_fire", 0.0, 0.4, 0.0, name="fi"), FULL(0.0, 0.5, 0.0, 8.6, 9.4)],
-      shots=[vshot(0, size=0.60, el=4, fov=56)],
-      sfx=[["wl_fire", 0.0, 0.55], ["wl_sting", "w2", 0.35]]),
-    # 12a 그날 밤, 나는 냄비를 뒤집어쓰고,
-    B(SQ, {"jp": [0.0, 5.8, 0]}, look=SNIGHT, text="그날 밤, 나는 냄비를 뒤집어쓰고,",
-      do=[fc("jp", "determined"), *ramp("jp", {}, {"rarm.swing": 14, "rarm.raise": 96, "head.nod": 4}, "w3", 0.0)],
-      shots=[solo(0, "jp", 0.47, -5, 0)],
-      sfx=[["wl_night", 0.0, 0.4], ["wl_pot", "w3", 0.55]]),
-    # 12b 문 앞으로 갔다.
-    B(SQ, {"jp": [0.6, 1.0, 180]}, look=SNIGHT, text="문 앞으로 갔다.",
-      do=[stroll("jp", 0.2, -6.0, 0.55, 0.55, at=-0.4), pose("jp", TIPTOE, -0.6, keep=True)],
-      props=[FULL(0.0, -5.0, 0.0, 10.0, 11.0)],
-      shots=[vshot(0, size=0.60, el=5, fov=56)],
-      sfx=[["wl_sneak", 0.0, 0.5], ["wl_night", 0.0, 0.3]]),
-    # 13a 화살을 피해, 한 발.
-    B(DO, {"jp": [0.0, 4.4, 0]}, look=NIGHT, text="화살을 피해, 한 발.",
-      do=[fc("jp", "grit"), pose("jp", READY, 0, keep=True), *ramp("jp", READY, DODGE, "w1", -0.1)],
-      props=[P("wl_trap_arrows", 0.0, 0.4, 0.0, name="ar"), FULL(0.0, 3.4, 0.0, 7.0, 7.4)],
-      shots=[vshot(0, size=0.58, el=3, fov=54)],
-      sfx=[["wl_arrows", 0.0, 0.55], ["wl_whoosh", "w1", 0.35]]),
-    # 13b 불길을 피해, 또 한 발.
-    B(DO, {"jp": [0.0, 5.0, 0]}, look=NIGHT, text="불길을 피해, 또 한 발.",
-      do=[fc("jp", "scream"), pose("jp", TIPTOE, 0, keep=True), *ramp("jp", TIPTOE, {"arms.swing": (20, 20), "arms.raise": (84, 84), "lleg.swing": 44, "torso.pitch": -4}, "w1", -0.1)],
-      props=[P("wl_trap_fire", 0.0, 1.0, 0.0, name="fi"), FULL(0.0, 3.8, 0.0, 7.0, 7.4)],
-      shots=[vshot(0, size=0.58, el=3, fov=54)],
-      sfx=[["wl_fire", 0.0, 0.55], ["wl_whoosh", "w1", 0.35]]),
-    # 14a 아무 일도, 없었다.
-    B(DO, {"jp": [0.0, 4.6, 0]}, look=NIGHT, text="아무 일도, 없었다.",
-      do=[fc("jp", "neutral"), pose("jp", {"arms.swing": (20, 20), "arms.raise": (84, 84), "lleg.swing": 30}, 0, keep=True), look("jp", 24, 0, "w1"), look("jp", -24, 0, "w2")],
-      props=[FULL(0.0, 3.4, 0.0, 8.0, 8.4)],
-      shots=[vshot(0, size=0.58, el=3, fov=54)],
-      sfx=[["wl_nothing", 0.0, 0.5]]),
-    # 14b 고양이만, 하품을 했다.
-    B(DO, {}, look=NIGHT, text="고양이만, 하품을 했다.",
-      props=[P("wl_cat", 0.0, 5.0, 0.0, name="ct", scale=1.5, delay="w1"), mk("cv", 0.0, 5.0, 0.0, 5.0, 4.8)],
-      shots=[vshot(0, size=0.52, el=5)],
-      sfx=[["wl_yawn", "w1", 0.55], ["wl_night", 0.0, 0.3]]),
-    # 15a 나는 숨을 참고, 자물쇠에, 손을 뻗었다.
-    B(DO, {"jp": [1.0, 0.6, 196]}, look=NIGHT, text="나는 숨을 참고, 자물쇠에, 손을 뻗었다.",
-      do=[pose("jp", {"head.nod": -4}, 0, keep=True), *ramp("jp", {"head.nod": -4}, {"rarm.swing": 84, "rarm.raise": 4, "torso.pitch": 6}, "w3", 0.0, n=10)],
-      props=[FULL(0.0, -0.5, 0.0, 7.6, 8.2)],
+      sfx=[["fk_chalk", "w2", 0.45], ["fk_chalk", "w6", 0.45], ["fk_low", "w6", 0.4]]),
+    # 12 그날 아침, 나는, 더 무서운 걸 봤다.
+    B(HL, {"sb": [0.0, 5.8, 0]}, look=DAY,
+      do=[fc("sb", "worried"), fc("sb", "shock", "w4")],
+      shots=[solo(0, "sb", 0.54, -4, 0, amount=0.14)],
+      sfx=[["fk_heart", 0.0, 0.5], ["fk_drone", 0.0, 0.35]]),
+    # 13 여기는 너무 추워서, / 말할 때마다, 하얀 입김이 난다.
+    B(HL, {"sb": [1.7, 4.6, 12], "br": [-1.6, 5.4, 348]}, look=DAY, text="여기는 추워서,",
+      do=[*wob("sb", HUG, {**HUG, "torso.pitch": 4}, 0.0, 6, 0.24), *wob("br", HUG, {**HUG, "torso.pitch": 4}, 0.1, 6, 0.24), fc("sb", "worried"), fc("br", "worried")],
+      props=[br_at(1.7, 4.6, 3.45), br_at(-1.6, 5.4, 2.2, name="b2", scale=0.8)],
+      shots=[duo(0, ["sb", "br"], 0.37, 0, 4)],
+      sfx=[["fk_wind", 0.0, 0.45]]),
+    B(HL, {"br": [0.0, 6.0, 0]}, look=DAY, text="말할 때마다, 하얀 입김이 난다.",
+      do=[fc("br", "awe"), fc("br", "smile", "w2")],
+      props=[br_at(0.0, 6.0, 2.2, scale=1.1)],
+      shots=[solo(0, "br", 0.50, 5, 2, fov=54)],
+      sfx=[["fk_breath", 0.1, 0.55], ["fk_breath", "w2", 0.45]]),
+    # 14 대장 인형: 다들, 잘 잤나?
+    B(HL, {"cp": [0.0, 5.2, 0]}, look=DAY,
+      do=[fc("cp", "smile"), pose("cp", STIFF, 0, keep=True)],
+      shots=[solo(0, "cp", 0.46, 0, 0, amount=0.1)],
+      sfx=[["fk_drone", 0.0, 0.4]]),
+    # 15 대장님 입에서는, 입김이, 안 나왔다.
+    B(HL, {"cp": [0.0, 5.4, 0]}, look=DAY, text="대장님 입에서는, 입김이,",
+      do=[fc("cp", "smile"), pose("cp", STIFF, 0, keep=True)],
+      shots=[solo(0, "cp", 0.58, 0, 0, amount=0.16)],
+      sfx=[["fk_heart", 0.0, 0.45]]),
+    B(HL, {"sb": [0.0, 5.8, 0]}, look=DAY, text="안 나왔다.",
+      do=[fc("sb", "fear"), pose("sb", SCARED, 0, keep=True)],
+      props=[br_at(0.0, 5.8, 3.45)],
+      shots=[solo(0, "sb", 0.52, 4, 0, amount=0.14)],
+      sfx=[["fk_sting", 0.0, 0.5]]),
+    # 16 둘러보니, 입김 없는 사람이, 벌써, 세 명.
+    B(HL, {"cp": [0.0, 3.2, 0], "pm": [2.9, 3.8, 0], "sg": [-2.9, 3.8, 0]}, look=DAY,
+      do=[*fcs("smile", "cp", "pm", "sg"), *[pose(w, STIFF, 0, keep=True) for w in ("cp", "pm", "sg")], look("pm", 0, 0, 0.0)],
+      shots=[duo(0, ["cp", "pm", "sg"], 0.34, 0, 2, fov=54, amount=0.1)],
+      sfx=[["fk_count", "w1", 0.5], ["fk_count", "w3", 0.5], ["fk_sting", "w4", 0.45]]),
+    # 17 그리고 하룻밤에 한 명씩, 더 늘어났다.
+    B(HL, {"cp": [0.0, 1.2, 0], "pm": [2.9, 2.2, 0], "sg": [-2.9, 2.2, 0], "dr": [1.5, 4.0, 0], "cj": [-1.6, 4.0, 0], "gr": [0.0, 5.2, 0]}, look=EVE,
+      do=[*fcs("smile", "cp", "pm", "sg", "dr", "cj", "gr"), *[pose(w, STIFF, 0, keep=True) for w in ("cp", "pm", "sg", "dr", "cj", "gr")],
+          dict(who="dr", do="hide", at=-1.0), dict(who="cj", do="hide", at=-1.0), dict(who="gr", do="hide", at=-1.0),
+          dict(who="dr", do="show", at="w2"), dict(who="cj", do="show", at="w3"), dict(who="gr", do="show", at="w4")],
+      props=[FULL(0.0, 2.6, 0.0, 8.8, 8.8)],
+      shots=[vshot(0, size=0.60, el=3, fov=54)],
+      sfx=[["fk_drone", 0.0, 0.5], ["fk_low", "w2", 0.4], ["fk_low", "w3", 0.4], ["fk_low", "w4", 0.45]]),
+    # 18 새봄: 보리야. 누나 손, 절대 놓지 마.
+    B(HL, {"sb": [1.5, 4.6, 16], "br": [-1.4, 5.2, 344]}, look=NIGHTL,
+      do=[fc("sb", "worried"), look("sb", 16, 12, 0.0), fc("br", "calm_sad"), look("br", -14, -14, 0.0), pose("sb", {"larm.swing": 12, "rarm.swing": 34, "rarm.raise": 22, "head.nod": 8}, 0, keep=True), pose("br", {"larm.swing": 40, "larm.raise": 30}, 0, keep=True)],
+      props=[br_at(1.5, 4.6, 3.45)],
+      shots=[duo(0, ["sb", "br"], 0.36, 0, 4)],
+      sfx=[["fk_stove", 0.0, 0.35], ["fk_heart", 0.0, 0.3]]),
+    # 19 나는 동생 보리와, 손목을 끈으로 묶고, 잠들었다.
+    B(HL, {}, look=NIGHTL, text="나는 동생 보리와, 손목을 끈으로 묶고,",
+      props=[P("fk_wrist", 0.0, 5.0, 0.0, name="wr"), CV],
+      shots=[vshot(0, size=0.58, el=3)],
+      sfx=[["fk_rope", "w3", 0.55], ["fk_stove", 0.0, 0.3]]),
+    B(HL, {"sb": [0.9, 5.2, 0], "br": [-1.3, 5.8, 0]}, look=NIGHTL, text="잠들었다.",
+      do=[fc("sb", "sleep"), fc("br", "sleep"), pose("sb", {"head.tilt": -12, "head.nod": 12}, 0, keep=True), pose("br", {"head.tilt": 12, "head.nod": 10}, 0, keep=True)],
+      shots=[duo(0, ["sb", "br"], 0.42, 0, 4)],
+      sfx=[["fk_stove", 0.0, 0.35]]),
+    # 20 아침에 보니, 끈은, / 더 예쁘게 묶여 있었다.
+    B(HL, {"sb": [0.0, 5.8, 0]}, look=DAY, text="아침에 보니, 끈은,",
+      do=[fc("sb", "awe"), look("sb", 0, 16, 0.0), pose("sb", {"larm.swing": 74, "larm.raise": -10}, 0, keep=True)],
+      shots=[solo(0, "sb", 0.48, 4, 1)],
+      sfx=[["fk_page", 0.0, 0.4], ["fk_wind", 0.0, 0.3]]),
+    B(HL, {}, look=DAY, text="더 예쁘게 묶여 있었다.",
+      props=[P("fk_wrist_bow", 0.0, 5.0, 0.0, name="wr"), CV],
+      shots=[vshot(0, size=0.60, el=3)],
+      sfx=[["fk_bow", 0.0, 0.5], ["fk_drone", "w1", 0.45]]),
+    # 21 보리 인형: 누나, 잘 잤어?
+    B(HL, {"br": [0.0, 6.0, 0]}, look=DAY,
+      do=[fc("br", "smile"), pose("br", {**STIFF, "head.tilt": 10}, 0, keep=True)],
+      shots=[solo(0, "br", 0.48, 0, 2, fov=54, amount=0.12)],
+      sfx=[["fk_drone", 0.0, 0.4]]),
+    # 22 입김이, 없었다.
+    B(HL, {"sb": [0.0, 5.8, 0]}, look=DAY,
+      do=[fc("sb", "fear"), fc("sb", "teary", "w1")],
+      props=[br_at(0.0, 5.8, 3.45)],
+      shots=[solo(0, "sb", 0.56, -4, 0, amount=0.16)],
+      sfx=[["fk_sting", 0.0, 0.5], ["fk_heart", 0.3, 0.45]]),
+    # 23 이제 진짜는, 나 하나뿐이다.
+    B(HL, {"sb": [0.0, 4.8, 0], "cp": [2.7, 0.4, 0], "pm": [-2.7, 0.4, 0], "dr": [4.0, 2.0, 0], "sg": [-4.0, 2.0, 0]}, look=EVE,
+      do=[fc("sb", "fear"), pose("sb", {"arms.swing": (40, 40), "arms.raise": (-24, -24)}, 0, keep=True), *fcs("neutral", "cp", "pm", "dr", "sg"), *[pose(w, STIFF, 0, keep=True) for w in ("cp", "pm", "dr", "sg")]],
+      props=[br_at(0.0, 4.8, 3.45), FULL(0.0, 2.8, 0.0, 8.6, 8.6)],
       shots=[vshot(0, size=0.60, el=4, fov=54)],
-      sfx=[["wl_heart", 0.0, 0.5], ["wl_night", 0.0, 0.25]]),
-    # 15b 그때.
-    B(DO, {"jp": [0.0, 6.0, 0]}, look=NIGHT, text="그때.",
-      do=[fc("jp", "shock"), look("jp", 0, -8, 0.0)],
-      shots=[solo(0, "jp", 0.56, 0, 0, amount=0.14)],
-      sfx=[["wl_sting", 0.0, 0.4]]),
-    # 16 내 배가, 꼬르륵!
-    B(DO, {"jp": [0.0, 5.8, 0]}, look=NIGHT,
-      do=[fc("jp", "shock"), pose("jp", BELLY0, 0, keep=True), *wob("jp", BELLY0, BELLY1, 0.6, 5, 0.14), fc("jp", "worried", "w2")],
-      shots=[solo(0, "jp", 0.49, 4, 0, amount=0.1)],
-      sfx=[["wl_growl", "w2", 0.8], ["wl_pot", "w2+0.5", 0.25]]),
-    # 17 툭. 자물쇠가, 열렸다.
-    B(DO, {}, look=NIGHT,
-      props=[P("wl_lock_pop", 0.0, 5.0, 0.0, name="lk", delay=0.1), LOCK],
-      shots=[vshot(0, size=0.64, el=2)],
-      sfx=[["wl_click", 0.2, 0.65], ["wl_creak", "w1", 0.45]]),
-    # 18 제비: 진짜, 꼬르륵 소리에 열리네?
-    B(DO, {"jb": [0.0, 5.8, 0]}, look=NAJAR,
-      do=[fc("jb", "shock"), fc("jb", "awe", "w1"), pose("jb", SHRUG_S, 0, keep=True)],
-      shots=[solo(0, "jb", 0.50, -4, 0)],
-      sfx=[["wl_comic", "w1", 0.45]]),
-    # 19 그런데 가까이서 보니, 더 이상했다.
-    B(DO, {"jb": [1.5, 1.0, 215]}, look=NAJAR,
-      do=[pose("jb", PEER, 0, keep=True), fc("jb", "suspicious")],
-      props=[FULL(0.0, -0.5, 0.0, 7.6, 8.4)],
-      shots=[vshot(0, size=0.62, el=3, fov=54)],
-      sfx=[["wl_hum", 0.0, 0.45], ["wl_night", 0.0, 0.25]]),
-    # 20a 백 년을 닫아 둔 문인데,
-    B(DO, {}, look=NAJAR, text="백 년을 닫아 둔 문인데,",
-      props=[P("wl_hinge", 0.0, 5.0, 0.0, name="hg"), LOCK],
-      shots=[vshot(0, size=0.62, el=2)],
-      sfx=[["wl_glint", "w2", 0.4]]),
-    # 20b 먼지가, 하나도 없었다.
-    B(DO, {"jb": [0.0, 5.8, 0]}, look=NAJAR, text="먼지가, 하나도 없었다.",
-      do=[fc("jb", "suspicious"), pose("jb", {"rarm.swing": 74, "rarm.raise": -4, "head.nod": 10}, 0, keep=True), fc("jb", "shock", "w2")],
-      shots=[solo(0, "jb", 0.49, 5, 1)],
-      sfx=[["wl_wipe", 0.0, 0.5], ["wl_truth", "w2", 0.4]]),
-    # 21a 자물쇠는, 수많은 사람의 손길로,
-    B(DO, {}, look=NAJAR, text="자물쇠는, 수많은 사람의 손길로,",
-      props=[P("wl_handprints", 0.0, 5.0, 0.0, name="hp"), LOCK],
-      shots=[vshot(0, size=0.62, el=2)],
-      sfx=[["wl_hum", 0.0, 0.45]]),
-    # 21b 반질반질 닳아 있었다.
-    B(DO, {}, look=NAJAR, text="반질반질 닳아 있었다.",
-      props=[P("wl_lock_big", 0.0, 5.0, 0.0, name="lk"), mk("cv", 0.0, 6.0, 2.7, 3.4, 3.8)],
-      shots=[vshot(0, size=0.60, el=6)],
-      sfx=[["wl_glint", "w0", 0.55]]),
-    # 22 제비: 뭐야. 다들, 열었잖아!
-    B(DO, {"jb": [0.0, 5.8, 0]}, look=NAJAR,
-      do=[fc("jb", "suspicious"), fc("jb", "scream", "w2"), *ramp("jb", {}, {"arms.swing": (40, 40), "arms.raise": (40, 40), "torso.pitch": 4}, "w2", -0.1)],
-      shots=[solo(0, "jb", 0.48, -4, 0, amount=0.12)],
-      sfx=[["wl_truth", "w2", 0.5]]),
-    # 23a 문 안에는, 보물도, 괴물도,
-    B(DO, {"jb": [1.4, 2.0, 190]}, look=NOPEN, text="문 안에는, 보물도, 괴물도,",
-      props=[FULL(0.0, -1.0, 0.0, 7.8, 8.8)],
-      do=[pose("jb", {"arms.swing": (14, 14), "arms.raise": (14, 14)}, 0, keep=True)],
-      shots=[vshot(0, size=0.60, el=4, fov=56)],
-      sfx=[["wl_creak", 0.0, 0.55], ["wl_hearth", 0.0, 0.25]]),
-    # 23b 없었다.
-    B(RM, {"jb": [0.0, 5.8, 0]}, look=WARM, text="없었다.",
-      do=[fc("jb", "awe"), look("jb", 14, -4, 0.0)],
-      shots=[solo(0, "jb", 0.50, 4, 0, amount=0.1)],
-      sfx=[["wl_hearth", 0.0, 0.4]]),
-    # 24a 따뜻한 난로와,
-    B(RM, {}, look=WARM, text="따뜻한 난로와,",
-      props=[FULL(3.5, -5.0, -0.4, 5.8, 6.4)],
-      shots=[vshot(0, size=0.56, el=0, fov=56)],
-      sfx=[["wl_hearth", 0.0, 0.55]]),
-    # 24b 갓 구운 빵,
-    B(RM, {}, look=WARM, text="갓 구운 빵,",
-      props=[P("wl_table", 0.0, 5.0, 0.0, name="tb"), mk("cv", 0.0, 5.2, -0.6, 6.4, 5.4)],
-      shots=[vshot(0, size=0.54, el=5)],
-      sfx=[["wl_warm", 0.0, 0.4], ["wl_hearth", 0.0, 0.3]]),
-    # 24c 그리고 두꺼운 이불.
-    B(RM, {"jb": [0.0, 5.6, 0]}, look=WARM, text="그리고 두꺼운 이불.",
-      do=[fc("jb", "awe"), fc("jb", "calm_sad", "w2"), look("jb", -18, 6, 0.0), pose("jb", {"arms.swing": (30, 30), "arms.raise": (-6, -6)}, 0, keep=True)],
-      shots=[solo(0, "jb", 0.44, -5, 2, fov=54)],
-      sfx=[["wl_hearth", 0.0, 0.35]]),
-    # B1 이상했다.
-    B(RM, {"jb": [0.0, 5.8, 0]}, look=WARM, text="이상했다.",
-      do=[fc("jb", "suspicious"), look("jb", -10, 6, 0.0)],
-      shots=[solo(0, "jb", 0.54, 4, 0, amount=0.12)],
-      sfx=[["wl_hum", 0.0, 0.4]]),
-    # B2 백 년 된 방인데, 빵이, 아직 따뜻했다.
-    B(RM, {"jb": [0.0, 5.6, 0]}, look=WARM, text="백 년 된 방인데, 빵이, 아직 따뜻했다.",
-      do=[hold("jb", "wl_bread", 0), pose("jb", HOLDB, 0, keep=True), fc("jb", "suspicious"), look("jb", 0, 10, 0.0), fc("jb", "awe", "w5")],
-      shots=[solo(0, "jb", 0.48, -4, 2)],
-      sfx=[["wl_hearth", 0.0, 0.35], ["wl_truth", "w5", 0.35]]),
-    # 25 벽에는, 오래된 글씨가 있었다.
-    B(RM, {"jb": [1.6, 1.8, 192]}, look=WARM,
-      do=[look("jb", 0, -10, 0.0)],
-      props=[P("wl_writing", 0.0, -6.7, 3.4, name="wr"), FULL(0.0, -3.0, 0.0, 8.0, 7.6)],
-      shots=[vshot(0, size=0.56, el=0, fov=54)],
-      sfx=[["wl_hearth", 0.0, 0.35], ["wl_hum", "w1", 0.4]]),
-    # 26a 배고프면 먹고, 추우면 자고 가렴.
-    B(RM, {}, look=WARM, text="배고프면 먹고, 추우면 자고 가렴.",
-      props=[P("wl_writing", 0.0, -6.7, 3.4, name="wr"), mk("cv", 0.0, -6.3, 2.4, 6.0, 5.4)],
-      shots=[vshot(0, size=0.46, el=-3)],
-      sfx=[["wl_warm", 0.0, 0.4], ["wl_hearth", 0.0, 0.3]]),
-    # 26b 아무한테도, 말 안 할게.
-    B(RM, {"jb": [0.0, 5.8, 0]}, look=WARM, text="아무한테도, 말 안 할게.",
-      do=[fc("jb", "calm_sad"), fc("jb", "teary", "w1"), look("jb", 0, -8, 0.0)],
-      shots=[solo(0, "jb", 0.54, 4, 0, amount=0.12)],
-      sfx=[["wl_warm", 0.0, 0.35], ["wl_hearth", 0.0, 0.25]]),
-    # 27a 나는 사흘을 굶었다.
-    B(RM, {"jb": [0.0, 5.6, 0]}, look=WARM, text="나는 사흘을 굶었다.",
-      do=[fc("jb", "calm_sad"), *ramp("jb", {}, {"arms.swing": (44, 44), "arms.raise": (-34, -34), "torso.pitch": 10, "head.nod": 12}, "w1", 0.0)],
-      shots=[solo(0, "jb", 0.45, -4, 3, fov=54)],
-      sfx=[["wl_growl", 0.2, 0.55], ["wl_hearth", 0.0, 0.25]]),
-    # 27b 그걸, 아무한테도, 말 못 했다.
-    B(RM, {"jb": [0.0, 5.8, 0]}, look=WARM, text="그걸, 아무한테도, 말 못 했다.",
-      do=[fc("jb", "calm_sad"), look("jb", -16, 4, 0.0), pose("jb", {**SAD, "head.nod": 4}, 0, keep=True)],
-      shots=[solo(0, "jb", 0.52, 5, 1, amount=0.1)],
-      sfx=[["wl_truth", "w1", 0.35], ["wl_hearth", 0.0, 0.25]]),
-    # 28 빵을 한 입 먹었는데, 자꾸, 눈물이 났다.
-    B(RM, {"jq": [0.0, 5.6, 0]}, look=WARM,
-      do=[hold("jq", "wl_bread_bit", 0), pose("jq", EAT, 0, keep=True), fc("jq", "smile"), fc("jq", "teary", "w4"), fc("jq", "cry", "w5"), look("jq", 0, 4, 0.0)],
-      shots=[solo(0, "jq", 0.49, 4, 1, amount=0.1)],
-      sfx=[["wl_bite", "w1", 0.55], ["wl_tear", "w5", 0.45], ["wl_hearth", 0.0, 0.25]]),
-    # 29 그때, 문밖에서, 발소리가 들렸다.
-    B(RM, {"jq": [0.0, 5.8, 0]}, look=WARM,
-      do=[hold("jq", "wl_bread_bit", 0), pose("jq", EAT, 0, keep=True), fc("jq", "teary"), fc("jq", "shock", "w1"), look("jq", -34, 0, "w1")],
-      shots=[solo(0, "jq", 0.50, -4, 0)],
-      sfx=[["wl_steps", 0.0, 0.6], ["wl_heart", "w1", 0.4]]),
-    # 30 제비: 큰일 났다! 들켰어!
-    B(RM, {"jq": [0.0, 5.8, 0]}, look=WARM,
-      do=[fc("jq", "scream"), pose("jq", {"arms.swing": (62, 62), "arms.raise": (30, 30), "torso.pitch": 4}, 0, keep=True), fc("jq", "fear", "w2")],
-      shots=[solo(0, "jq", 0.47, 4, 0, amount=0.14)],
-      sfx=[["wl_sting", 0.0, 0.5], ["wl_heart", 0.2, 0.4]]),
-    # 31a 그런데, 아무도 들어오지 않았다.
-    B(RM, {"jq": [-0.2, 3.4, 62]}, look=WAJAR, text="그런데, 아무도 들어오지 않았다.",
-      do=[fc("jq", "worried"), look("jq", 0, 0, 0.0), pose("jq", {"arms.swing": (50, 50), "arms.raise": (-20, -20)}, 0, keep=True)],
-      props=[FULL(-2.2, 3.6, 0.0, 7.6, 7.4)],
-      shots=[sh(0, "prop:cv", 0.56, "chest", -36, el=1, fov=56, move="push", amount=0.01, world_az=True, drift=0.05)],
-      sfx=[["wl_hearth", 0.0, 0.35], ["wl_nothing", "w1", 0.35]]),
-    # 31b 문틈으로, 밖을 보니.
-    B(RM, {"jq": [0.0, 6.0, 0]}, look=WARM, text="문틈으로, 밖을 보니.",
-      do=[fc("jq", "worried"), pose("jq", {"torso.pitch": 8, "arms.swing": (46, 46), "arms.raise": (-10, -10), "head.tilt": 8}, 0, keep=True), fc("jq", "awe", "w2")],
-      shots=[solo(0, "jq", 0.56, -4, 0, amount=0.12)],
-      sfx=[["wl_creak", 0.0, 0.35]]),
-    # 32a 빵집 아저씨는, 빵을.
-    B(DO, {"bk": [0.6, 4.2, 20]}, look=NAJAR, text="빵집 아저씨는, 빵을.",
-      do=[fc("bk", "smile"), hold("bk", "wl_basket_h", 0), pose("bk", CARRY, 0, keep=True), look("bk", 24, 0, "w1")],
-      shots=[solo(0, "bk", 0.42, 4, 2, fov=54)],
-      sfx=[["wl_put", "w2", 0.5], ["wl_night", 0.0, 0.3]]),
-    # 32b 대장장이는, 장작을.
-    B(DO, {"sm": [-0.4, 4.0, 345]}, look=NAJAR, text="대장장이는, 장작을.",
-      do=[fc("sm", "smile"), hold("sm", "wl_logs_h", 0), pose("sm", {"arms.swing": (72, 72), "arms.raise": (-12, -12), "head.nod": 2}, 0, keep=True)],
-      shots=[solo(0, "sm", 0.41, -4, 2, fov=54)],
-      sfx=[["wl_logs", "w1", 0.55], ["wl_night", 0.0, 0.3]]),
-    # 32c 몰래 두고, 가고 있었다.
-    B(DO, {"bk": [2.6, 2.6, 0], "sm": [-2.6, 2.0, 0]}, look=NAJAR, text="몰래 두고, 가고 있었다.",
-      do=[stroll("bk", 3.1, 5.0, 0.5, 0.55, at=-0.5), stroll("sm", -3.1, 4.7, 0.5, 0.55, at=-0.5), pose("bk", TIPTOE, -0.7, keep=True), pose("sm", TIPTOE, -0.7, keep=True), fc("bk", "whisper"), fc("sm", "relief")],
-      props=[P("wl_basket", 0.7, 0.4, 0.0, name="ba"), P("wl_logs", -0.9, 0.2, 0.0, name="lo"), FULL(0.0, 2.0, 0.0, 10.6, 11.0)],
-      shots=[vshot(0, size=0.60, el=6, fov=56)],
-      sfx=[["wl_sneak", 0.0, 0.45], ["wl_warm", "w1", 0.4]]),
-    # C1 할머니는, 작은 털양말을 놓다가,
-    B(DO, {"gr": [0.9, 3.4, 336]}, look=NAJAR, text="할머니는, 작은 털양말을 놓다가,",
-      do=[fc("gr", "smile"), pose("gr", {"torso.pitch": 18, "head.nod": 10, "arms.swing": (46, 46), "arms.raise": (-8, -8)}, 0, keep=True)],
-      props=[P("wl_socks", -1.7, 4.9, 0.0, name="sk"), mk("cv", 0.0, 4.2, 0.0, 6.0, 5.8)],
-      shots=[vshot(0, size=0.56, el=8, fov=54)],
-      sfx=[["wl_night", 0.0, 0.3], ["wl_put", "w3", 0.45]]),
-    # C2 나와, 눈이 딱 마주쳤다.
-    B(DO, {"jb": [2.4, 4.4, 25], "gr": [-2.4, 4.6, 335]}, look=NAJAR, text="나와, 눈이 딱 마주쳤다.",
-      do=[fc("jb", "shock"), look("jb", 14, 8, 0.0), fc("gr", "shock"), look("gr", -12, -6, 0.0), pose("jb", {"arms.swing": (44, 44), "arms.raise": (4, 4)}, 0, keep=True), pose("gr", {"arms.swing": (30, 30), "arms.raise": (2, 2)}, 0, keep=True)],
-      shots=[duo(0, ["jb", "gr"], 0.35, 0, 3, amount=0.12)],
-      sfx=[["wl_comic", 0.0, 0.5]]),
-    # 33a 제비: 할머니. 저, 도둑이에요.
-    B(DO, {"jb": [2.4, 4.4, 25], "gr": [-2.4, 4.6, 335]}, look=NAJAR, text="할머니. 저, 도둑이에요.",
-      do=[fc("jb", "teary"), look("jb", 12, 8, 0.0), pose("jb", SAD, 0, keep=True), fc("gr", "smile"), look("gr", -10, -4, 0.0)],
-      shots=[duo(0, ["jb", "gr"], 0.34, 0, 3)],
-      sfx=[["wl_night", 0.0, 0.3]]),
-    # 33b 왜, 안 잡아가요?
-    B(DO, {"jb": [0.0, 5.8, 0]}, look=NAJAR, text="왜, 안 잡아가요?",
-      do=[fc("jb", "teary"), pose("jb", {"arms.swing": (34, 34), "arms.raise": (-4, -4)}, 0, keep=True)],
-      shots=[solo(0, "jb", 0.54, 4, 0, amount=0.1)],
-      sfx=[["wl_tear", "w1", 0.4]]),
-    # 34a 할머니: 무슨 소리니.
-    B(DO, {"gr": [0.0, 5.8, 0]}, look=NAJAR, text="무슨 소리니.",
-      do=[fc("gr", "neutral"), pose("gr", {"head.tilt": 7}, 0, keep=True)],
-      shots=[solo(0, "gr", 0.50, -4, 1)],
-      sfx=[["wl_night", 0.0, 0.25]]),
-    # 34b 그 문은, 아무도 안 열었는데.
-    B(DO, {"gr": [0.0, 5.8, 0]}, look=NAJAR, text="그 문은, 아무도 안 열었는데.",
-      do=[fc("gr", "smile"), fc("gr", "wink", "w3"), pose("gr", HEARTH, 0, keep=True)],
-      shots=[solo(0, "gr", 0.55, 4, 0, amount=0.12)],
-      sfx=[["wl_warm", "w2", 0.5]]),
-    # 35a 그제야, 알았다.
-    B(DO, {"jb": [0.0, 5.8, 0]}, look=NAJAR, text="그제야, 알았다.",
-      do=[fc("jb", "awe"), fc("jb", "teary", "w1")],
-      shots=[solo(0, "jb", 0.55, -4, 0, amount=0.14)],
-      sfx=[["wl_truth", 0.0, 0.45]]),
-    # 35b 이 마을 사람들은, 모두, 그 문을 열었다.
-    B(SQ, {"bk": [4.3, 1.3, 0], "sm": [-4.0, 1.1, 0], "gr": [2.2, 2.9, 0], "kd": [-1.0, 4.4, 0], "v0": [0.7, 0.2, 0]}, look=SNIGHT, text="이 마을 사람들은, 모두, 그 문을 열었다.",
-      do=[*fcs("smile", "bk", "sm", "gr", "v0"), fc("kd", "cheer"), fc("bk", "relief", "w4")],
-      props=[FULL(0.0, 1.0, 0.0, 10.0, 10.4)],
-      shots=[vshot(0, size=0.62, el=5, fov=56)],
-      sfx=[["wl_night", 0.0, 0.3], ["wl_warm", "w3", 0.45]]),
-    # 36a 빵집 아저씨는, 가게가 불탄 날.
-    B(RM, {"by": [0.0, 5.6, 0]}, look=PAST, text="빵집 아저씨는, 가게가 불탄 날.",
-      do=[fc("by", "calm_sad"), fc("by", "teary", "w2"), hold("by", "wl_bread", 0), pose("by", {**HOLDB, "torso.pitch": 6}, 0, keep=True)],
-      shots=[solo(0, "by", 0.44, 4, 1, fov=54)],
-      sfx=[["wl_flash", 0.0, 0.45], ["wl_hearth", 0.0, 0.3]]),
-    # 36b 대장장이는, 혼자가 된 날.
-    B(RM, {"sy": [0.0, 5.4, 0]}, look=PAST, text="대장장이는, 혼자가 된 날.",
-      do=[fc("sy", "calm_sad"), look("sy", -12, 14, 0.0), pose("sy", SAD, 0, keep=True)],
-      shots=[solo(0, "sy", 0.42, -4, 1, fov=54)],
-      sfx=[["wl_flash", 0.0, 0.4], ["wl_hearth", 0.0, 0.3]]),
-    # 37a 할머니는, 꼬마만 하던,
-    B(DO, {"gk": [0.3, 0.9, 186]}, look=DSNOW, text="할머니는, 꼬마만 하던,",
-      do=[pose("gk", {"arms.swing": (40, 40), "arms.raise": (-24, -24), "torso.pitch": 6}, 0, keep=True)],
-      props=[P("wl_snowfall", 0.0, -1.6, 0.0, name="sn"), FULL(0.0, 0.0, 0.0, 7.8, 8.8)],
-      shots=[vshot(0, size=0.60, el=4, fov=56)],
-      sfx=[["wl_flash", 0.0, 0.4], ["wl_snow", 0.0, 0.4]]),
-    # 37b 아주 추운 겨울에.
-    B(DO, {"gk": [0.0, 6.0, 0]}, look=DSNOW, text="아주 추운 겨울에.",
-      do=[fc("gk", "teary"), pose("gk", {"arms.swing": (54, 54), "arms.raise": (-30, -30), "torso.pitch": 6, "head.nod": 6}, 0, keep=True)],
-      props=[P("wl_snowfall", 0.0, -2.0, 0.0, name="sn")],
-      shots=[solo(0, "gk", 0.46, 4, 3, fov=54)],
-      sfx=[["wl_snow", 0.0, 0.4], ["wl_tear", "w1", 0.3]]),
-    # D 모두 한 번은, 말 못 할 밤이, 있었던 거다.
-    B(SQ, {"bk": [4.3, 1.8, 345], "sm": [-4.0, 1.9, 15], "gr": [2.2, 3.4, 0], "kd": [-1.0, 4.8, 0]}, look=SNIGHT,
-      do=[fc("bk", "tearsmile"), fc("sm", "calm_sad"), fc("sm", "smile", "w4"), fc("gr", "relief"), fc("kd", "smile"), look("kd", 24, -10, 0.0)],
-      props=[FULL(0.0, 2.4, 0.0, 10.0, 10.2)],
+      sfx=[["fk_heart", 0.0, 0.5], ["fk_drone", 0.0, 0.4]]),
+    # 24 그날 저녁, 밥을 먹던 일곱 명이, / 동시에, 나를 봤다.
+    B(HL, {"cp": [0, 0, 0], "dr": [0, 0, 0], "gr": [0, 0, 0], "cj": [0, 0, 0], "pm": [0, 0, 0], "br": [0, 0, 0], "sg": [0, 0, 0]}, look=EVE + "+table", text="그날 저녁, 밥을 먹던 일곱 명이,",
+      do=[*table("dr", "gr", "cp", "cj", "pm", "br", "sg"), *fcs("neutral", "dr", "gr", "cp", "cj", "pm", "br", "sg"), *[look(w, 0, 20, 0.0) for w in ("dr", "gr", "cp", "cj", "pm", "br", "sg")]],
+      props=[P("fk_pots", 0.0, 1.0, 2.2, name="pt"), FULL(0.0, 0.4, 0.4, 10.4, 7.6)],
+      shots=[vshot(0, size=0.50, el=6, fov=56)],
+      sfx=[["fk_feast", 0.0, 0.4], ["fk_wind", 0.0, 0.3]]),
+    B(HL, {"cp": [0, 0, 0], "dr": [0, 0, 0], "gr": [0, 0, 0], "cj": [0, 0, 0], "pm": [0, 0, 0], "br": [0, 0, 0], "sg": [0, 0, 0]}, look=EVE + "+table", text="동시에, 나를 봤다.",
+      do=[*table("dr", "gr", "cp", "cj", "pm", "br", "sg"), *fcs("neutral", "dr", "gr", "cp", "cj", "pm", "br", "sg"), *[look(w, 0, 20, 0.0) for w in ("dr", "gr", "cp", "cj", "pm", "br", "sg")], *[look(w, 0, -2, "w0") for w in ("dr", "gr", "cp", "cj", "pm", "br", "sg")]],
+      props=[P("fk_pots", 0.0, 1.0, 2.2, name="pt"), FULL(0.0, 0.2, 0.6, 8.6, 6.4)],
+      shots=[vshot(0, size=0.52, el=3, fov=54)],
+      sfx=[["fk_turn", 0.0, 0.6], ["fk_sting", "w1", 0.45]]),
+    # 25 대장 인형: 새봄아. 오늘 밤은, 네 차례야.
+    B(HL, {"cp": [0.0, 5.2, 0]}, look=EVE, text="오늘 밤은,",
+      do=[fc("cp", "neutral"), pose("cp", STIFF, 0, keep=True)],
+      shots=[solo(0, "cp", 0.48, 0, -3, amount=0.12)],
+      sfx=[["fk_drone", 0.0, 0.5]]),
+    B(HL, {"cp": [0.0, 5.2, 0]}, look=EVE, text="새봄이, 네 차례야.",
+      do=[fc("cp", "smile"), pose("cp", {**STIFF, "head.tilt": 10}, 0, keep=True), *ramp("cp", {**STIFF, "head.tilt": 10}, {**OFFER, "head.tilt": 10}, "w0", 0.0)],
+      shots=[solo(0, "cp", 0.52, 0, -3, amount=0.14)],
+      sfx=[["fk_sting", 0.0, 0.45]]),
+    # 26 나는 창고로 뛰어가, / 문을 잠갔다.
+    B(HL, {"sb": [1.6, 0.0, 330]}, look=EVE, text="나는 창고로 뛰어가,",
+      do=[run("sb", -2.4, 7.0, at=-0.3), fc("sb", "scream")],
+      props=[FULL(0.0, 3.0, 0.0, 7.4, 7.8)],
       shots=[vshot(0, size=0.60, el=4, fov=54)],
-      sfx=[["wl_night", 0.0, 0.3], ["wl_warm", "w3", 0.4]]),
-    # 38a 그래서 모두, 거짓말을 한다.
-    B(SQ, {"bk": [3.7, 3.4, 345], "sm": [-3.7, 3.0, 15], "gr": [0.0, 5.0, 0]}, look=SDAY, text="그래서 모두, 거짓말을 한다.",
-      do=[fc("bk", "flustered"), fc("sm", "flustered"), fc("gr", "smile"), pose("bk", NOPE, 0, keep=True), pose("sm", NOPE, 0, keep=True), fc("bk", "laugh", "w3"), fc("sm", "laugh", "w3"), fc("gr", "wink", "w3")],
-      shots=[duo(0, ["bk", "sm", "gr"], 0.39, 0, 4, fov=54)],
-      sfx=[["wl_village", 0.0, 0.3], ["wl_warm", "w2", 0.4]]),
-    # 38b 다음에 열 사람이, 부끄럽지 않도록.
-    B(DO, {}, look=NAJAR, text="다음에 열 사람이, 부끄럽지 않도록.",
-      props=[P("wl_basket", 1.8, 0.6, 0.0, name="ba"), P("wl_logs", -2.0, 0.5, 0.0, name="lo"), P("wl_socks", 0.0, 1.2, 0.0, name="sk"), FULL(0.0, -1.0, 0.0, 7.8, 8.8)],
-      shots=[vshot(0, size=0.60, el=5, fov=56)],
-      sfx=[["wl_night", 0.0, 0.3], ["wl_warm", 0.0, 0.45]]),
-    # 39 제비: 그럼, 자물쇠는, 왜 달아 놨어요?
-    B(DO, {"jb": [0.0, 5.8, 0]}, look=NAJAR,
-      do=[fc("jb", "tearsmile"), fc("jb", "smile", "w2"), hold("jb", "wl_lock_h", 0), pose("jb", HOLDB, 0, keep=True)],
-      shots=[solo(0, "jb", 0.50, -4, 1)],
-      sfx=[["wl_night", 0.0, 0.25], ["wl_glint", "w1", 0.35]]),
-    # 40a 할머니: 잠그려고 단 게 아니야.
-    B(DO, {"gr": [0.0, 5.8, 0]}, look=NAJAR, text="잠그려고 단 게 아니야.",
-      do=[fc("gr", "smile"), pose("gr", {"head.tilt": -5}, 0, keep=True)],
-      shots=[solo(0, "gr", 0.52, 4, 0)],
-      sfx=[["wl_night", 0.0, 0.2]]),
-    # 40b 누구든, 열라고 단 거지.
-    B(DO, {"jb": [2.4, 4.6, 25], "gr": [-2.4, 4.8, 335]}, look=NOPEN, text="누구든, 열라고 단 거지.",
-      do=[fc("jb", "tearsmile"), look("jb", 12, 6, 0.0), fc("gr", "relief"), look("gr", -10, -4, 0.0), *ramp("gr", {}, GIVEB, "w1", 0.0)],
-      shots=[duo(0, ["jb", "gr"], 0.33, 0, 3)],
-      sfx=[["wl_warm", "w1", 0.5]]),
-    # E 제비: 그러면 저도, 오늘, 안 연 거네요?
-    B(DO, {"jb": [0.0, 5.8, 0]}, look=NOPEN,
-      do=[fc("jb", "shy"), fc("jb", "tearsmile", "w3"), pose("jb", PRAY, 0, keep=True)],
-      shots=[solo(0, "jb", 0.52, -4, 0)],
-      sfx=[["wl_night", 0.0, 0.2]]),
-    # F 할머니: 그럼! 너는 오늘, 여기 온 적도 없단다.
-    B(DO, {"gr": [0.0, 5.8, 0]}, look=NOPEN,
-      do=[fc("gr", "laugh"), fc("gr", "wink", "w3"), pose("gr", {"rarm.swing": 44, "rarm.raise": 4, "larm.swing": 14, "larm.raise": 4, "head.nod": 4, "head.tilt": 5}, 0, keep=True)],
-      shots=[solo(0, "gr", 0.50, 4, 0, amount=0.1)],
-      sfx=[["wl_warm", 0.0, 0.4], ["wl_shine", "w5", 0.35]]),
-    # 41a 그날부터 나는, 도둑질을 그만두고,
-    B(SQ, {"jb": [0.0, 5.8, 0]}, look=SDAY, text="그날부터 나는, 도둑질을 그만두고,",
-      do=[fc("jb", "smile"), fc("jb", "proud", "w3"), hold("jb", "wl_bread", 0), pose("jb", GIVEB, 0, keep=True)],
-      shots=[solo(0, "jb", 0.46, 4, -1, fov=54)],
-      sfx=[["wl_village", 0.0, 0.35], ["wl_cape", 0.0, 0.3]]),
-    # 41b 자물쇠 고치는 사람이 됐다.
-    B(SH, {"jw": [0.0, -0.8, 0]}, look=SHOP, text="자물쇠 고치는 사람이 됐다.",
-      do=[fc("jw", "proud"), hold("jw", "wl_lock_h", 0), pose("jw", {**GIVEB, "rarm.swing": 88}, 0, keep=True)],
-      props=[FULL(0.0, 0.0, 0.2, 6.6, 6.2)],
-      shots=[vshot(0, size=0.60, el=2, fov=56)],
-      sfx=[["wl_bell", 0.0, 0.5], ["wl_tinker", "w1", 0.45]]),
-    # 42a 그리고 이 자물쇠만은,
-    B(DO, {"jw": [1.1, -0.1, 192]}, look=DDAY, text="그리고 이 자물쇠만은,",
-      do=[hold("jw", "wl_hammer", 0), *wob("jw", {"rarm.swing": 86, "rarm.raise": 4}, {"rarm.swing": 70, "rarm.raise": 4}, 0.0, 6, 0.24)],
-      props=[FULL(0.0, -0.5, 0.0, 7.6, 8.4)],
+      sfx=[["fk_run", 0.0, 0.6]]),
+    B(ST, {"sb": [2.6, 3.4, 62]}, look=LOWD, text="문을 잠갔다.",
+      do=[pose("sb", PRESSD, 0, keep=True), fc("sb", "grit")],
+      props=[FULL(2.4, 3.2, 0.0, 6.4, 6.8)],
+      shots=[sh(0, "prop:cv", 0.56, "chest", 24, el=2, fov=54, move="push", amount=0.01, world_az=True, drift=0.05)],
+      sfx=[["fk_lock", "w1", 0.65], ["fk_heart", 0.0, 0.4]]),
+    # 27 보리 인형: 누나, 문 열어 줘. / 시간이, 없어.
+    B(ST, {"sb": [0.0, 5.8, 0]}, look=LOWD, text="누나, 문 열어 줘.",
+      do=[fc("sb", "fear"), pose("sb", SCARED, 0, keep=True), look("sb", 40, 0, "w1")],
+      props=[br_at(0.0, 5.8, 3.45)],
+      shots=[solo(0, "sb", 0.50, 4, 0)],
+      sfx=[["fk_knock", 0.0, 0.6]]),
+    B(HL, {"br": [0.0, 5.8, 0]}, look=EVE, text="시간이, 없어.",
+      do=[fc("br", "worried"), pose("br", {"rarm.swing": 96, "rarm.raise": 6}, 0, keep=True)],
+      shots=[solo(0, "br", 0.50, 0, 3, fov=54, amount=0.14)],
+      sfx=[["fk_knock", 0.0, 0.45], ["fk_drone", 0.0, 0.35]]),
+    # 28 그런데 상자가 줄어든 자리에, 글씨가, 더 있었다.
+    B(ST, {"sb": [1.9, 2.6, 188]}, look=LOW,
+      do=[look("sb", 0, -8, 0.0), pose("sb", {"arms.swing": (14, 14), "arms.raise": (16, 16)}, 0, keep=True)],
+      props=[FULL(0.0, -3.4, 0.0, 8.4, 9.0)],
+      shots=[vshot(0, size=0.62, el=2, fov=54)],
+      sfx=[["fk_truth", "w3", 0.45], ["fk_wind", 0.0, 0.3]]),
+    # 29 (벽) 무서워 말고, 따라가라. / 진짜는, 아래에 있다.
+    B(ST, {}, look=LOW, text="무서워 말고, 따라가라.",
+      props=[mk("cv", 0.0, -6.0, 2.9, 6.6, 2.7)],
+      shots=[vshot(0, size=0.30, el=0)],
+      sfx=[["fk_chalk", 0.0, 0.4], ["fk_warm", 0.0, 0.35]]),
+    B(ST, {}, look=LOW, text="진짜는, 아래에 있다.",
+      props=[mk("cv", 0.0, -6.0, 1.0, 6.6, 2.7)],
+      shots=[vshot(0, size=0.30, el=0)],
+      sfx=[["fk_truth", "w1", 0.5]]),
+    # 31 나는, 통조림을, 다시 세어 봤다.
+    B(ST, {"sb": [0.0, 5.6, 0]}, look=LOW,
+      do=[hold("sb", "fk_note", 0), pose("sb", NOTE, 0, keep=True), fc("sb", "determined"), look("sb", 0, 12, 0.0)],
+      shots=[solo(0, "sb", 0.46, -4, 1, fov=54)],
+      sfx=[["fk_count", "w1", 0.45], ["fk_count", "w2", 0.45], ["fk_count", "w3", 0.45]]),
+    # 32 오늘 사라진 건, 열다섯 개. / 여기서 먹은 건, 여덟 개.
+    B(ST, {}, look=LOW, text="오늘 사라진 건, 열다섯 개.",
+      props=[P("fk_count15", 0.0, 5.0, 0.0, name="ct", delay=9.0), CV],
+      shots=[vshot(0, size=0.56, el=3)],
+      sfx=[["fk_canrow", 0.0, 0.5]]),
+    B(HL, {"cp": [0, 0, 0], "dr": [0, 0, 0], "gr": [0, 0, 0], "cj": [0, 0, 0], "pm": [0, 0, 0], "br": [0, 0, 0], "sg": [0, 0, 0]}, look=EVE + "+table", text="여기서 먹은 건, 여덟 개.",
+      do=[*table("dr", "gr", "cp", "cj", "pm", "br", "sg"), *fcs("smile", "dr", "gr", "cp", "cj", "pm", "br", "sg")],
+      props=[P("fk_pots", 0.0, 1.0, 2.2, name="pt"), FULL(0.0, 0.4, 0.4, 10.4, 7.6)],
+      shots=[vshot(0, size=0.52, el=9, fov=56)],
+      sfx=[["fk_feast", 0.0, 0.4], ["fk_count", "w3", 0.5]]),
+    # 33 남는 건, 일곱 개. / 바뀐 사람도, 일곱 명!
+    B(ST, {}, look=LOW, text="남는 건, 일곱 개.",
+      props=[P("fk_count15", 0.0, 5.0, 0.0, name="ct", delay="w1"), CV],
+      shots=[vshot(0, size=0.60, el=3)],
+      sfx=[["fk_canrow", "w1", 0.5], ["fk_glint", "w2", 0.4]]),
+    B(ST, {"sb": [0.0, 5.8, 0]}, look=LOW, text="바뀐 사람도, 일곱 명.",
+      do=[fc("sb", "awe"), fc("sb", "excited", "w2"), *ramp("sb", {}, FIST, "w2", -0.1)],
+      shots=[solo(0, "sb", 0.50, 4, 0, amount=0.14)],
+      sfx=[["fk_truth", "w2", 0.55]]),
+    # 34 새봄: 다들, 살아 있어. / 어디선가, 먹고 있는 거야!
+    B(ST, {"sb": [0.0, 5.8, 0]}, look=LOW, text="다들, 살아 있어.",
+      do=[fc("sb", "tearsmile"), pose("sb", PRAY, 0, keep=True)],
+      props=[br_at(0.0, 5.8, 3.45)],
+      shots=[solo(0, "sb", 0.54, -4, 0, amount=0.1)],
+      sfx=[["fk_warm", 0.0, 0.45]]),
+    B(ST, {"sb": [0.0, 5.6, 0]}, look=LOW, text="어디선가, 먹고 있는 거야.",
+      do=[fc("sb", "excited"), hold("sb", "fk_can", 0), pose("sb", CANH, 0, keep=True)],
+      shots=[solo(0, "sb", 0.46, 4, 0, fov=54)],
+      sfx=[["fk_glint", "w1", 0.45]]),
+    # 35 그 순간, 천장이, 쩍 갈라졌다.
+    B(ST, {}, look=LOWD,
+      props=[P("fk_crack", 0.0, 5.0, 0.0, name="ck", delay="w3"), CV],
+      shots=[vshot(0, size=0.62, el=0)],
+      sfx=[["fk_crack", "w3", 0.7], ["fk_dust", "w3+0.3", 0.45]]),
+    # 36 그리고 어둠 속에서, / 나와 똑같은 얼굴이, 걸어 나왔다.
+    B(ST, {"sb": [2.0, 4.6, 200]}, look=LOWD + "+lift", text="그리고 어둠 속에서,",
+      do=[pose("sb", {"arms.swing": (30, 30), "arms.raise": (14, 14)}, 0, keep=True)],
+      props=[P("fk_dust", 0.0, 0.0, 0.0, name="du"), FULL(-1.0, -1.0, 0.0, 8.2, 8.8)],
+      shots=[vshot(0, size=0.60, el=3, fov=56)],
+      sfx=[["fk_door", 0.0, 0.6], ["fk_steps", "w1", 0.5]]),
+    B(ST, {"df": [-3.4, -1.6, 0]}, look=LOWD + "+lift", text="나와 똑같은 얼굴이, 나왔다.",
+      do=[stroll("df", -2.2, 4.6, 0.6, 0.6, at=-0.3), fc("df", "neutral"), pose("df", STIFF, -0.6, keep=True)],
+      props=[mk("cv", -2.6, 3.0, 0.4, 5.2, 5.4)],
+      shots=[vshot(0, size=0.56, el=2, fov=54)],
+      sfx=[["fk_steps", 0.0, 0.5], ["fk_drone", 0.0, 0.4], ["fk_sting", "w2", 0.35]]),
+    # 37 새봄 인형: 놀라지 마. / 우린, 사람을 살리는, 흙인형이야.
+    B(ST, {"sb": [2.2, 4.6, 22], "df": [-2.1, 4.6, 338]}, look=LOWL, text="놀라지 마.",
+      do=[fc("sb", "shock"), look("sb", 14, 0, 0.0), pose("sb", SCARED, 0, keep=True), fc("df", "smile"), look("df", -12, 0, 0.0), pose("df", {"arms.swing": (44, 44), "arms.raise": (8, 8)}, 0, keep=True)],
+      props=[br_at(2.2, 4.6, 3.45)],
+      shots=[duo(0, ["sb", "df"], 0.35, 0, 3)],
+      sfx=[["fk_heart", 0.0, 0.35]]),
+    B(ST, {"df": [0.0, 5.8, 0]}, look=LOWL, text="우린, 사람을 살리는, 흙인형이야.",
+      do=[fc("df", "smile"), pose("df", HEARTH, 0, keep=True)],
+      shots=[solo(0, "df", 0.52, 4, 0, amount=0.12)],
+      sfx=[["fk_warm", "w1", 0.5]]),
+    # 38 새봄 인형: 곧 여기가 무너져. / 승강기는, 하룻밤에 한 명만, 탈 수 있어.
+    B(ST, {"df": [0.0, 5.8, 0]}, look=LOWL, text="곧 여기가 무너져.",
+      do=[fc("df", "worried"), look("df", 0, -16, "w1")],
+      props=[P("fk_dust", 0.0, 1.5, 0.0, name="du")],
+      shots=[solo(0, "df", 0.48, -4, 0)],
+      sfx=[["fk_dust", 0.0, 0.5], ["fk_rumble", 0.0, 0.35]]),
+    B(ST, {"df": [1.8, 1.6, 0]}, look=LOWL, text="승강기는, 하룻밤에, 한 명뿐이야.",
+      do=[fc("df", "determined"), pose("df", {"rarm.swing": 30, "rarm.raise": 76}, 0, keep=True)],
+      props=[FULL(-1.0, -1.0, 0.0, 7.8, 8.4)],
+      shots=[vshot(0, size=0.60, el=3, fov=56)],
+      sfx=[["fk_ding", "w0", 0.45], ["fk_glint", "w3", 0.3]]),
+    # 39 새봄: 그럼, 왜 말 안 했어?
+    B(ST, {"sb": [0.0, 5.8, 0]}, look=LOWL,
+      do=[fc("sb", "teary"), pose("sb", {"arms.swing": (34, 34), "arms.raise": (-4, -4)}, 0, keep=True)],
+      props=[br_at(0.0, 5.8, 3.45)],
+      shots=[solo(0, "sb", 0.52, 4, 0)],
+      sfx=[["fk_tear", "w1", 0.4]]),
+    # 40 새봄 인형: 말하면, 다들 무서워서, / 눈보라 속으로 도망가거든.
+    B(ST, {"df": [0.0, 5.8, 0]}, look=LOWL, text="말하면, 다들 무서워서,",
+      do=[fc("df", "calm_sad"), pose("df", {"head.tilt": 6}, 0, keep=True)],
+      shots=[solo(0, "df", 0.52, -4, 0)],
+      sfx=[["fk_low", "w1", 0.3]]),
+    B(OU, {}, look=STORM, text="눈보라 속으로 도망가거든.",
+      props=[P("fk_storm", 0.0, 3.0, 0.0, name="sm"), FULL(0.0, -7.0, 0.0, 11.0, 11.0)],
+      shots=[vshot(0, size=0.62, el=4, fov=56)],
+      sfx=[["fk_storm", 0.0, 0.5]]),
+    # 41 새봄: 그럼 우리 통조림은, 왜 먹었어?
+    B(ST, {"sb": [0.0, 5.6, 0]}, look=LOWL,
+      do=[fc("sb", "suspicious"), hold("sb", "fk_can", 0), pose("sb", CANH, 0, keep=True)],
+      shots=[solo(0, "sb", 0.48, 4, 0)],
+      sfx=[["fk_can", "w2", 0.45]]),
+    # 42 보리 인형: 그건, 맛있어서.
+    B(ST, {"db": [0.0, 6.0, 0]}, look=LOWL,
+      do=[hold("db", "fk_can_open", 0), pose("db", {"rarm.swing": 64, "rarm.raise": -22, "head.tilt": 7}, 0, keep=True), fc("db", "shy"), fc("db", "smile", "w1")],
+      shots=[solo(0, "db", 0.50, -4, 2, fov=54)],
+      sfx=[["fk_comic", "w1", 0.5]]),
+    # 43 쿵! 천장이 내려앉자, / 인형들이, 두 팔로 받쳤다.
+    B(ST, {"sb": [0.0, 5.0, 0]}, look=LOWL, text="쿵. 천장이 내려앉자,",
+      do=[fc("sb", "scream"), pose("sb", {"torso.pitch": 14, "arms.swing": (120, 120), "arms.raise": (30, 30)}, 0, keep=True)],
+      props=[P("fk_slab", 0.0, -1.0, 0.0, name="sl"), P("fk_dust", 0.0, 2.0, 0.0, name="du"), FULL(0.0, 2.4, 0.0, 7.6, 8.0)],
+      shots=[vshot(0, size=0.60, el=2, fov=54)],
+      sfx=[["fk_slab", 0.0, 0.7], ["fk_dust", 0.3, 0.45]]),
+    B(ST, {"dc": [0.0, 0.2, 0], "dj": [2.4, 0.4, 0], "dp": [-2.2, 0.4, 0], "ds": [-3.4, 1.8, 0], "dd": [3.6, 1.8, 0]}, look=BROK, text="인형들이, 두 팔로 받쳤다.",
+      do=[*fcs("grit", "dc", "dj", "dp", "ds", "dd"), *[pose(w, HOLDUP, 0, keep=True) for w in ("dc", "dj", "dp", "ds", "dd")]],
+      props=[P("fk_dust", 0.0, 2.6, 0.0, name="du"), FULL(0.0, 0.8, 0.0, 8.8, 8.2)],
+      shots=[vshot(0, size=0.60, el=0, fov=54)],
+      sfx=[["fk_slab", 0.0, 0.45], ["fk_truth", "w1", 0.4]]),
+    # 44 새봄: 너희도, 같이 가!
+    B(LF, {"sb": [0.0, 5.6, 0]}, look=LIFTL,
+      do=[fc("sb", "cry"), *ramp("sb", {}, {**OFFER, "torso.pitch": 8}, "w0", 0.0)],
+      shots=[solo(0, "sb", 0.48, 4, 0, amount=0.14)],
+      sfx=[["fk_rumble", 0.0, 0.4], ["fk_tear", "w1", 0.35]]),
+    # 45 새봄 인형: 괜찮아. / 우린, 숨을 안 쉬잖아. 어서 가.
+    B(ST, {"df": [0.0, 2.2, 0], "dc": [2.8, 0.4, 0], "dp": [-2.8, 0.4, 0]}, look=BROK, text="괜찮아.",
+      do=[*[pose(w, HOLDUP, 0, keep=True) for w in ("dc", "dp")], *fcs("grit", "dc", "dp"), fc("df", "smile"), pose("df", STIFF, 0, keep=True)],
+      props=[FULL(0.0, 1.6, 0.0, 7.6, 7.6)],
+      shots=[vshot(0, size=0.60, el=1, fov=54)],
+      sfx=[["fk_dust", 0.0, 0.4]]),
+    B(ST, {"df": [0.0, 5.8, 0]}, look=LOWL, text="우린, 숨을 안 쉬잖아. 어서 가.",
+      do=[fc("df", "smile"), fc("df", "tearsmile", "w3"), pose("df", {"head.tilt": 5}, 0, keep=True)],
+      shots=[solo(0, "df", 0.54, 4, 0, amount=0.12)],
+      sfx=[["fk_warm", 0.0, 0.45], ["fk_rumble", 0.0, 0.3]]),
+    # 47 승강기 문이 닫히고, / 위에서, 무너지는 소리가 들렸다.
+    B(LF, {"sb": [0.0, 5.6, 0]}, look=LIFTL, text="승강기 문이 닫히고,",
+      do=[fc("sb", "teary"), pose("sb", {"arms.swing": (70, 70), "arms.raise": (6, 6)}, 0, keep=True)],
+      shots=[solo(0, "sb", 0.46, -4, 0, fov=54)],
+      sfx=[["fk_door", 0.0, 0.5], ["fk_lift", "w1", 0.45]]),
+    B(LF, {"sb": [0.0, 5.8, 0]}, look=LIFTL, text="위에서, 무너지는 소리가 들렸다.",
+      do=[fc("sb", "fear"), look("sb", 0, -20, 0.0), fc("sb", "cry", "w2"), look("sb", 0, 8, "w3")],
+      shots=[solo(0, "sb", 0.54, 4, 0, amount=0.12)],
+      sfx=[["fk_rumble", 0.0, 0.65], ["fk_lift", 0.0, 0.35]]),
+    # 48 문이 열리자, / 따뜻한 빛 속에, 모두가 있었다.
+    B(DP, {"sb": [0.0, 4.8, 0]}, look=WARMO, text="문이 열리자,",
+      do=[fc("sb", "teary"), fc("sb", "awe", "w1"), pose("sb", {"arms.swing": (20, 20), "arms.raise": (12, 12)}, 0, keep=True)],
+      props=[FULL(0.0, 1.0, 0.0, 7.6, 8.2)],
       shots=[vshot(0, size=0.60, el=4, fov=54)],
-      sfx=[["wl_tinker", 0.0, 0.5], ["wl_village", 0.0, 0.3]]),
-    # 42b 더 약하게, 고쳐 놨다.
-    B(DO, {}, look=DDAY, text="더 약하게, 고쳐 놨다.",
-      props=[P("wl_fix", 0.0, 5.0, 0.0, name="fx"), mk("cv", 0.0, 5.2, -0.3, 6.8, 6.6)],
-      shots=[vshot(0, size=0.52, el=2)],
-      sfx=[["wl_tinker", 0.0, 0.45], ["wl_glint", "w2", 0.45]]),
-    # G 이제는, 꼬르륵 소리도, 필요 없다.
-    B(DO, {"jw": [0.0, 5.8, 0]}, look=DDAY,
-      do=[fc("jw", "smug"), fc("jw", "proud", "w2"), *ramp("jw", {}, COCKY, "w1", 0.0)],
-      shots=[solo(0, "jw", 0.48, 4, -2, amount=0.1)],
-      sfx=[["wl_click", 0.2, 0.4], ["wl_shine", "w2", 0.45]]),
-    # 43a 십 년 뒤, 눈 오는 밤.
-    B(SQ, {}, look=SSNOW, text="십 년 뒤, 눈 오는 밤.",
-      props=[P("wl_snowfall", 0.0, 0.0, 0.0, name="sn"), FULL(0.0, -8.0, 0.0, 12.0, 13.0)],
+      sfx=[["fk_ding", 0.0, 0.6], ["fk_door", 0.1, 0.35]]),
+    B(DP, {"cp": [0.0, 0.8, 0], "dr": [3.6, 2.2, 0], "sg": [-3.6, 2.2, 0], "cj": [-1.9, 0.4, 0], "pm": [1.9, 0.4, 0], "gr": [2.1, 4.0, 0], "br": [-0.7, 5.0, 0]}, look=WARM, text="따뜻한 불빛 속에, 모두가 있었다.",
+      do=[*fcs("smile", "cj", "pm", "gr"), *fcs("laugh", "cp", "dr", "sg"), fc("br", "cheer"), *ramp("br", {}, {"arms.swing": (14, 14), "arms.raise": (112, 112)}, "w1", 0.0), pose("cp", {"rarm.swing": 14, "rarm.raise": 104}, 0, keep=True)],
+      props=[FULL(0.0, 2.2, 0.0, 9.6, 9.2)],
+      shots=[vshot(0, size=0.60, el=5, fov=54)],
+      sfx=[["fk_warm", 0.0, 0.55], ["fk_truth", "w2", 0.3]]),
+    # 49 보리: 누나! 왜 이렇게, 늦게 왔어!
+    B(DP, {"br": [0.0, 6.0, 0]}, look=WARM,
+      do=[fc("br", "cry"), fc("br", "tearsmile", "w2"), pose("br", OPENW, 0, keep=True)],
+      shots=[solo(0, "br", 0.48, -4, 3, fov=54)],
+      sfx=[["fk_pop", 0.0, 0.35]]),
+    # 50 보리가 내 언 손에, 호, 하고 입김을 불었다. / 진짜였다.
+    B(DP, {"sb": [1.7, 4.4, 24], "br": [-1.2, 5.2, 334]}, look=WARM, text="보리가, 꽁꽁 언 내 손에, 입김을 불었다.",
+      do=[fc("sb", "teary"), look("sb", 14, 14, 0.0), pose("sb", {"rarm.swing": 62, "rarm.raise": -4, "larm.swing": 50, "larm.raise": -26, "torso.pitch": 8}, 0, keep=True), fc("br", "whisper"), look("br", -14, -6, 0.0), pose("br", {"arms.swing": (76, 76), "arms.raise": (-10, -10)}, 0, keep=True)],
+      props=[br_at(-1.0, 5.0, 2.3, name="b2", scale=0.9)],
+      shots=[duo(0, ["sb", "br"], 0.40, 0, 4)],
+      sfx=[["fk_blow", "w4", 0.6], ["fk_warm", "w5", 0.35]]),
+    B(DP, {"sb": [0.0, 5.8, 0]}, look=WARM, text="진짜였다.",
+      do=[fc("sb", "tearsmile"), pose("sb", PRAY, 0, keep=True)],
+      shots=[solo(0, "sb", 0.56, 4, 0, amount=0.12)],
+      sfx=[["fk_warm", 0.0, 0.5], ["fk_tear", 0.1, 0.35]]),
+    # 51 그리고 봄이 왔다. / 우리는 올라가서, 무너진 눈을 파냈다.
+    B(VL, {}, look=VDAY, text="봄이 왔다.",
+      props=[P("fk_petals", 0.0, 1.0, 0.0, name="pe"), FULL(0.0, -6.0, 0.0, 12.0, 12.0)],
       shots=[vshot(0, size=0.60, el=6, fov=56)],
-      sfx=[["wl_page", 0.0, 0.45], ["wl_snow", 0.0, 0.45]]),
-    # 43b 꽁꽁 언 아이가, 나에게 물었다.
-    B(SQ, {"nw": [2.0, 5.4, 25], "jo": [-1.9, 4.4, 338]}, look=SSNOW, text="꽁꽁 언 아이가, 나에게 물었다.",
-      do=[fc("nw", "calm_sad"), look("nw", 12, -14, 0.0), pose("nw", {"arms.swing": (50, 50), "arms.raise": (-28, -28), "torso.pitch": 5}, 0, keep=True), fc("jo", "neutral"), fc("jo", "worried", "w3"), look("jo", -12, 14, 0.0)],
-      props=[P("wl_snowfall", 0.0, -2.5, 0.0, name="sn")],
-      shots=[duo(0, ["nw", "jo"], 0.33, 0, 3, fov=54)],
-      sfx=[["wl_snowstep", 0.0, 0.4], ["wl_snow", 0.0, 0.35]]),
-    # 44 새 아이: 아저씨. 저 문, 열어 본 사람, 있어요?
-    B(SQ, {"nw": [0.0, 6.0, 0]}, look=SSNOW,
-      do=[fc("nw", "calm_sad"), pose("nw", {"arms.swing": (50, 50), "arms.raise": (-28, -28), "torso.pitch": 4}, 0, keep=True), look("nw", 0, -8, 0.0), fc("nw", "shy", "w3")],
-      props=[P("wl_snowfall", 0.0, -2.5, 0.0, name="sn")],
-      shots=[solo(0, "nw", 0.48, 4, 3, fov=54)],
-      sfx=[["wl_snow", 0.0, 0.35]]),
-    # 45a 십 년 뒤 제비: 아, 아니!
-    B(SQ, {"jo": [0.0, 5.6, 0]}, look=SSNOW, text="아, 아니.",
-      do=[fc("jo", "shock"), fc("jo", "flustered", "w1"), pose("jo", {"arms.swing": (54, 54), "arms.raise": (20, 20)}, 0, keep=True)],
-      shots=[solo(0, "jo", 0.50, -4, 0, amount=0.14)],
-      sfx=[["wl_sting", 0.0, 0.4], ["wl_sweat", "w1", 0.45]]),
-    # 45b 백십 년 동안, 아무도!
-    B(SQ, {"jo": [0.0, 5.4, 0]}, look=SSNOW, text="백십 년 동안, 아무도.",
-      do=[fc("jo", "flustered"), *wob("jo", NOPE, NOPE2, 0.0, 8, 0.26)],
-      props=[P("wl_sweat", 0.0, 5.4, 4.6, name="sw")],
-      shots=[solo(0, "jo", 0.43, 4, 0, fov=54)],
-      sfx=[["wl_sweat", 0.1, 0.45], ["wl_comic", "w3", 0.45]]),
-    # H 새 아이: 그럼, 제가, 처음이에요?
-    B(SQ, {"nw": [0.0, 6.0, 0]}, look=SSNOW,
-      do=[fc("nw", "awe"), look("nw", 0, -8, 0.0), pose("nw", {"arms.swing": (54, 54), "arms.raise": (-20, -20)}, 0, keep=True)],
-      props=[P("wl_snowfall", 0.0, -2.5, 0.0, name="sn")],
-      shots=[solo(0, "nw", 0.51, -4, 3, fov=54)],
-      sfx=[["wl_snow", 0.0, 0.35]]),
-    # I 제비: 그래. 네가, 처음이야.
-    B(SQ, {"nw": [2.4, 5.0, 25], "jo": [-2.3, 4.4, 336]}, look=SSNOW,
-      do=[fc("jo", "smile"), look("jo", -12, 14, 0.0), pose("jo", GIVEB, 0, keep=True), fc("nw", "smile"), look("nw", 12, -14, 0.0)],
-      props=[P("wl_snowfall", 0.0, -2.5, 0.0, name="sn")],
-      shots=[duo(0, ["nw", "jo"], 0.35, 0, 3, fov=54)],
-      sfx=[["wl_snow", 0.0, 0.3], ["wl_warm", "w1", 0.45]]),
-    # 46 그날 밤, 나는 문 앞에, 갓 구운 빵을, 두고 왔다.
-    B(DO, {"jo": [0.4, 4.6, 350]}, look=DSNOWA,
-      do=[fc("jo", "smile"), hold("jo", "wl_basket_h", 0), pose("jo", CARRY, 0, keep=True), fc("jo", "relief", "w5"), look("jo", 0, 6, "w4")],
-      props=[P("wl_snowfall", 0.0, -1.0, 0.0, name="sn")],
-      shots=[solo(0, "jo", 0.41, 4, 2, fov=54)],
-      sfx=[["wl_snow", 0.0, 0.35], ["wl_put", "w6", 0.5], ["wl_warm", "w4", 0.4]]),
-    # 47a 세상에서 제일 약한 자물쇠는,
-    B(DO, {}, look=DSNOWA, text="세상에서 제일 약한 자물쇠는,",
-      props=[P("wl_basket", 1.5, 0.6, 0.0, name="ba"), P("wl_cat_sit", -1.9, 0.2, 0.0, name="ct"), P("wl_snowfall", 0.0, 2.0, 0.0, name="sn"), FULL(0.0, -1.0, -0.9, 7.8, 8.8)],
-      shots=[vshot(0, size=0.60, el=5, fov=56)],
-      sfx=[["wl_snow", 0.0, 0.4], ["wl_warm", 0.0, 0.35]]),
-    # 47b 오늘도, 아무도 안 열었다.
-    B(DO, {"jo": [0.0, 5.8, 0]}, look=DSNOWA, text="오늘도, 아무도 안 열었다.",
-      do=[fc("jo", "smile"), pose("jo", HUSH, 0, keep=True), fc("jo", "wink", "w3")],
-      props=[P("wl_snowfall", 0.0, -2.0, 0.0, name="sn")],
-      shots=[solo(0, "jo", 0.50, 4, 0, amount=0.1)],
-      sfx=[["wl_shine", "w3", 0.45], ["wl_snow", 0.0, 0.35]]),
+      sfx=[["fk_spring", 0.0, 0.5], ["fk_page", 0.0, 0.35]]),
+    B(DG, {"ss": [0.0, 5.0, 0], "cp": [3.0, 3.2, 345], "cj": [-3.0, 3.2, 15]}, look=DIG, text="우리는, 무너진 눈을 파냈다.",
+      do=[*[hold(w, "fk_shovel", 0) for w in ("ss", "cp", "cj")], *fcs("determined", "ss", "cp", "cj"),
+          *wob("ss", {"rarm.swing": 50, "larm.swing": 50, "torso.pitch": 14}, {"rarm.swing": 72, "larm.swing": 66, "torso.pitch": 4}, 0.0, 8, 0.36),
+          *wob("cp", {"rarm.swing": 72, "larm.swing": 66, "torso.pitch": 4}, {"rarm.swing": 50, "larm.swing": 50, "torso.pitch": 14}, 0.1, 8, 0.38),
+          *wob("cj", {"rarm.swing": 50, "larm.swing": 50, "torso.pitch": 14}, {"rarm.swing": 72, "larm.swing": 66, "torso.pitch": 4}, 0.15, 8, 0.36)],
+      shots=[duo(0, ["ss", "cp", "cj"], 0.33, 0, 5, fov=54)],
+      sfx=[["fk_dig", 0.0, 0.5], ["fk_dig", 1.4, 0.45], ["fk_spring", 0.0, 0.3]]),
+    # 52 인형들은, 그때까지, 두 팔을 들고 있었다.
+    B(DG, {"dc": [0.0, -1.4, 0], "dj": [-1.8, -1.2, 0], "dp": [1.8, -1.2, 0], "ds": [-3.6, -0.6, 0], "dd": [3.6, -0.6, 0], "df": [-1.0, 0.6, 0], "dg": [2.4, 0.8, 0], "db": [0.7, 1.0, 0]}, look=DIG,
+      do=[*fcs("sleep", "dc", "dj", "dp", "ds", "dd", "df", "dg", "db"), *[pose(w, HOLDUP, 0, keep=True) for w in ("dc", "dj", "dp", "ds", "dd", "df", "dg", "db")], *[fc(w, "smile", "w3") for w in ("df", "db", "dc")]],
+      props=[FULL(0.0, -0.4, 0.0, 9.6, 8.4)],
+      shots=[vshot(0, size=0.60, el=3, fov=54)],
+      sfx=[["fk_truth", 0.0, 0.4], ["fk_warm", "w2", 0.5]]),
+    # 53 하나, 둘, 셋. 여덟. / 사람 수는, 그대로였다.
+    B(DG, {"df": [0.0, 3.6, 0], "db": [2.0, 4.6, 0], "dg": [-2.1, 4.2, 0], "dc": [3.6, 1.8, 0], "dj": [-3.6, 1.8, 0], "dp": [1.8, 0.8, 0], "ds": [-1.8, 0.8, 0], "dd": [0.0, -0.6, 0]}, look=DIG, text="하나, 둘, 셋. 여덟.",
+      do=[*fcs("smile", "df", "db", "dg", "dc", "dj", "dp", "ds", "dd")],
+      props=[FULL(0.0, 2.0, 0.0, 9.2, 8.8)],
+      shots=[vshot(0, size=0.60, el=6, fov=54)],
+      sfx=[["fk_chime", "w0", 0.5], ["fk_chime", "w1", 0.5], ["fk_chime", "w2", 0.5], ["fk_chime", "w3", 0.6]]),
+    B(DG, {"ss": [0.0, 5.8, 0]}, look=DIG, text="사람 수는, 그대로였다.",
+      do=[fc("ss", "tearsmile"), pose("ss", HEARTH, 0, keep=True)],
+      shots=[solo(0, "ss", 0.52, 4, 0, amount=0.12)],
+      sfx=[["fk_warm", 0.0, 0.5], ["fk_spring", 0.0, 0.25]]),
+    # 54 보리 인형: 누나. 통조림, 남았어?
+    B(DG, {"db": [0.0, 6.0, 0]}, look=DIG,
+      do=[fc("db", "shy"), pose("db", {**PRAY, "head.tilt": 7}, 0, keep=True)],
+      shots=[solo(0, "db", 0.50, -4, 3, fov=54)],
+      sfx=[["fk_comic", "w1", 0.4], ["fk_spring", 0.0, 0.25]]),
+    # 55 새봄: 응. 네 거, 남겨 뒀어.
+    B(DG, {"ss": [2.0, 4.4, 24], "db": [-1.7, 5.2, 336]}, look=DIG,
+      do=[fc("ss", "tearsmile"), look("ss", 14, 14, 0.0), hold("ss", "fk_can", 0), pose("ss", {"rarm.swing": 62, "rarm.raise": -10, "torso.pitch": 6}, 0, keep=True), fc("db", "awe"), fc("db", "joy", "w2"), look("db", -14, -12, 0.0), pose("db", OPENW, 0, keep=True)],
+      shots=[duo(0, ["ss", "db"], 0.37, 0, 4)],
+      sfx=[["fk_warm", 0.0, 0.45], ["fk_glint", "w1", 0.4]]),
+    # 56 지금 우리 마을엔, 열여섯 명이 산다.
+    B(VL, {"ss": [-0.9, 5.6, 0], "df": [1.0, 5.6, 0], "bs": [-2.6, 6.2, 0], "db": [2.6, 6.2, 0], "cp": [-1.3, 3.0, 0], "dc": [1.3, 3.0, 0], "dr": [-3.7, 3.4, 0], "dd": [3.7, 3.4, 0]}, look=VDAY,
+      do=[*fcs("smile", "ss", "df", "cp", "dc", "dr", "dd"), *fcs("cheer", "bs", "db"), pose("bs", {"rarm.swing": 14, "rarm.raise": 104}, 0, keep=True), pose("db", {"larm.swing": 14, "larm.raise": 104}, 0, keep=True)],
+      props=[P("fk_petals", 0.0, 0.0, 0.0, name="pe"), FULL(0.0, 4.4, 0.0, 9.2, 8.6)],
+      shots=[vshot(0, size=0.60, el=4, fov=54)],
+      sfx=[["fk_spring", 0.0, 0.4], ["fk_warm", "w3", 0.4]]),
+    # 57 식량은, 두 배로 빨리 줄어든다.
+    B(VL, {"cp": [0, 0, 0], "dc": [0, 0, 0], "gr": [0, 0, 0], "dg": [0, 0, 0], "bs": [0, 0, 0], "db": [0, 0, 0]}, look=VDAY,
+      do=[seat("bs", "v0"), seat("db", "v1"), seat("cp", "v2"), seat("dc", "v3"), seat("gr", "v4"), seat("dg", "v5"), *fcs("laugh", "cp", "dc"), *fcs("joy", "bs", "db"), *fcs("smile", "gr", "dg")],
+      props=[P("fk_feast", 0.0, 0.0, 2.2, name="fe"), FULL(0.0, -0.6, 0.4, 10.4, 7.6)],
+      shots=[vshot(0, size=0.52, el=8, fov=56)],
+      sfx=[["fk_feast", 0.0, 0.5], ["fk_canrow", "w1", 0.4], ["fk_spring", 0.0, 0.25]]),
+    # 58 그런데 이제는, 아무도, 세지 않는다.
+    B(VL, {"ss": [0.0, 5.6, 0]}, look=VDAY,
+      do=[fc("ss", "smile"), hold("ss", "fk_can_open", 0), pose("ss", CANH, 0, keep=True), fc("ss", "wink", "w3")],
+      props=[P("fk_petals", 0.0, -1.0, 0.0, name="pe")],
+      shots=[solo(0, "ss", 0.46, 4, 0, fov=54)],
+      sfx=[["fk_glint", "w3", 0.4], ["fk_spring", 0.0, 0.3]]),
+    # 59 누가 가짜냐고? / 그런 사람은, 여기 없다.
+    B(VL, {"ss": [1.35, 5.2, 8], "df": [-1.35, 5.2, 352]}, look=VMORN, text="누가 가짜냐고?",
+      do=[fc("ss", "smile"), fc("df", "smile"), hold("ss", "fk_bowl", 0), hold("df", "fk_bowl", 0), pose("ss", CANH, 0, keep=True), pose("df", CANH, 0, keep=True), look("ss", 14, 0, "w1"), look("df", -14, 0, "w1")],
+      props=[br_at(1.35, 5.2, 3.45), br_at(-1.35, 5.2, 3.45, name="b2")],
+      shots=[duo(0, ["ss", "df"], 0.44, 0, 2)],
+      sfx=[["fk_spring", 0.0, 0.35], ["fk_breath", 0.1, 0.35]]),
+    B(VL, {"ss": [1.1, 5.0, 6], "df": [-1.1, 5.0, 354], "bs": [2.7, 5.8, 4], "db": [-2.7, 5.8, 356], "cp": [1.9, 2.8, 0], "dc": [-1.9, 2.8, 0]}, look=VMORN, text="그런 사람은, 여기 없다.",
+      do=[*fcs("laugh", "ss", "df", "cp", "dc"), *fcs("joy", "bs", "db")],
+      props=[P("fk_petals", 0.0, -1.0, 0.0, name="pe"), FULL(0.0, 4.4, 0.0, 8.8, 8.4)],
+      shots=[vshot(0, size=0.60, el=3, fov=54)],
+      sfx=[["fk_warm", 0.0, 0.5], ["fk_spring", 0.0, 0.35], ["fk_glint", "w2", 0.4]]),
 ]
 
 # 소리의 세기 봉우리가 늦게 오는 효과음은 그만큼 먼저 틀어 화면 동작과 맞춤 (README 의 충격 시점)
-SFX_LEAD = {"wl_cape": 0.16, "wl_shine": 0.2, "wl_sweat": 0.3, "wl_fire": 0.12, "wl_click": 0.03, "wl_truth": 0.45, "wl_flash": 0.45, "wl_whoosh": 0.24}
+SFX_LEAD = {}
 for _b in BEATS:
     for _s in _b["sfx"]:
         _d = SFX_LEAD.get(_s[0])
         if _d and isinstance(_s[1], str):
             _m = re.match(r"(w\d+)([+-][\d.]+)?$", _s[1])
             _s[1] = "%s%+.2f" % (_m.group(1), float(_m.group(2) or 0) - _d)
-
-# 방 장면에는 벽에 같은 글씨판이 처음부터 계속 걸려 있음 (40, 41은 장면 안에 따로 있음)
-for _b in BEATS[34:40] + BEATS[42:50]:
-    if _b["set"] == RM and _b.get("look") in (WARM, WAJAR):
-        _b["props"].append(P("wl_writing", 0.0, -6.7, 3.4, name="wall"))
-# 옛날 이야기 두 장면(빵집 아저씨, 대장장이)도 같은 방이라 글씨판이 걸려 있음
-for _b in BEATS[61:63]:
-    _b["props"].append(P("wl_writing", 0.0, -6.7, 3.4, name="wall"))
-# 글씨판 양옆 기둥 사이 틈이 1픽셀로 비쳐 깜빡이지 않게 조금 줄여 틈을 넓힘
-for _b in BEATS:
-    for _p in _b["props"]:
-        if _p.get("prop") == "wl_writing":
-            _p["scale"], _p["pos"] = 0.92, [_p["pos"][0], _p["pos"][1], 3.6]
-# 눈 오는 밤 광장은 이어지는 모든 장면에 같은 눈송이가 내림
-for _b in BEATS[81:83]:
-    _b["props"].append(P("wl_snowfall", 0.0, -2.5, 0.0, name="sn"))
-# 말소리가 효과음에 묻히던 줄(화살·불길, 추운 겨울)은 효과음을 줄임
-for _i in (18, 19, 63, 64):
-    for _s in BEATS[_i]["sfx"]:
-        _s[2] = round(_s[2] * 0.5, 3)

@@ -15,7 +15,7 @@ one() {
   n=$(ls $d/frames 2>/dev/null | wc -l); k=$(/tmp/bvenv/bin/python -c "import json;print(len(json.load(open('$d/bake.json'))['frames']))"); [ "$n" = "$k" ] || echo "seg $i $n / $k"
 }
 export -f one; export E C RES
-echo ${SEGLIST:-$(seq 0 ${LAST:-89})} | tr ' ' '\n' | xargs -P 4 -I{} bash -c 'one {}'
+echo ${SEGLIST:-$(seq 0 ${LAST:-87})} | tr ' ' '\n' | xargs -P 4 -I{} bash -c 'one {}'
 [ -n "$SEGONLY" ] && exit 0
 cd $E && /tmp/bvenv/bin/python tools/story_render.py clips/robot_school --only-post --grade ${GRADE:-none} 2>&1 | tail -3
 cd /home/user/r35/shorts35b && /tmp/bvenv/bin/python overlay.py $C /tmp/fonts/fonts /tmp/final35b.mp4 ${JOBS:-4}

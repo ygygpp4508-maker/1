@@ -5,14 +5,15 @@ set -e
 W=${1:-window}; REPO=$(cd "$(dirname "$0")/.." && pwd)
 P="/mnt/project-files/35편_접속을_끊을_수_없는_게임"; Q="$P/render/queue"; B=${BASEDIR:-/home/user}; export W P Q B
 bash "$REPO/shorts35/remote_job.sh" "" main                 # 엔진 준비만
-V=$(cat $B/eng/.pack35)
+export VER=$(cat "$REPO/shorts35/VERSION")               # 수정본 번호: fix.txt 의 "번호:장면" 가운데 이 번호 이하만 집음
 worker() {
   cd $B/eng/bounce
   while true; do
     i=""
-    for s in $(cat "$Q/list.txt"); do
+    for s in $(cat "$Q/fix.txt" 2>/dev/null) $(cat "$Q/list.txt"); do
       [ -d "$Q/claim/$s" ] && continue
-      if mkdir "$Q/claim/$s" 2>/dev/null; then echo "$W $(date -u +%H:%M)" > "$Q/claim/$s/who"; i=$s; break; fi
+      case $s in *:*) [ "${s%%:*}" -le "$VER" ] || continue;; esac
+      if mkdir "$Q/claim/$s" 2>/dev/null; then echo "$W $(date -u +%H:%M)" > "$Q/claim/$s/who"; c=$s; i=${s#*:}; break; fi
     done
     [ -z "$i" ] && break
     o=/tmp/main35/$i; rm -rf $o $o.log; mkdir -p $o
@@ -25,11 +26,11 @@ worker() {
     if [ "$n" -gt 0 ] && [ "$m" = "$n" ]; then
       f=seg_$(printf %02d $i).mp4
       ffmpeg -v error -y -framerate 24 -i $o/frames/%04d.png -c:v libx264 -crf 10 -preset slow -pix_fmt yuv444p /tmp/main35/$f
-      cp /tmp/main35/$f "$P/render/$f"; echo "$W $n $1 $(date -u +%H:%M)" > "$Q/claim/$i/done"; echo "OK $i $n"
-    else echo "$W $m/$n $(tail -1 $o.log)" > "$Q/claim/$i/fail"; echo "FAIL $i $m/$n"; fi
+      D="$P/render"; case $c in *:*) D="$P/render/fix"; mkdir -p "$D";; esac; cp /tmp/main35/$f "$D/$f"; echo "$W $n $1 $(date -u +%H:%M)" > "$Q/claim/$c/done"; echo "OK $i $n"
+    else echo "$W $m/$n $(tail -1 $o.log)" > "$Q/claim/$c/fail"; echo "FAIL $i $m/$n"; fi
   done
 }
 export -f worker
 J=$(( $(nproc) / 2 )); [ $J -lt 1 ] && J=1
-for k in $(seq $J); do worker $V & done; wait
+for k in $(seq $J); do worker & done; wait
 echo "QUEUE DONE $W"

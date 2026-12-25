@@ -7,7 +7,7 @@ E=/home/user/eng/bounce; C=$E/clips/no_logout
 RES=${RES:-"/mnt/project-files/35편_접속을_끊을_수_없는_게임/render"}
 for i in ${SEGLIST:-$(seq 0 ${LAST:-89})}; do
   d=$C/segs/$i; rm -rf $d; mkdir -p $d/frames
-  m="$RES/seg_$(printf %02d $i).mp4"
+  m="$RES/seg_$(printf %02d $i).mp4"; g="$RES/fix/seg_$(printf %02d $i).mp4"; [ -f "$g" ] && m="$g"      # 고친 장면이 있으면 그것을 씀
   if [ -f /tmp/main35/$i/frames/0001.png ] && [ ! -f "$m" ] && grep -q DONE$i /tmp/main35/$i.log; then
     cp /tmp/main35/$i/frames/*.png $d/frames/
   else

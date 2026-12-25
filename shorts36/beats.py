@@ -256,7 +256,7 @@ BEATS = [
       sfx=[["fk_sting", 0.0, 0.45]]),
     # 26 나는 창고로 뛰어가, / 문을 잠갔다.
     B(HL, {"sb": [1.6, 0.0, 330]}, look=EVE, text="나는 창고로 뛰어가,",
-      do=[run("sb", -2.4, 7.0, at=-0.3), fc("sb", "scream")],
+      do=[run("sb", -4.6, 11.5, at=-0.3), fc("sb", "scream")],
       props=[FULL(0.0, 3.0, 0.0, 7.4, 7.8)],
       shots=[vshot(0, size=0.60, el=4, fov=54)],
       sfx=[["fk_run", 0.0, 0.6]]),

@@ -56,9 +56,10 @@ CV = mk("cv", 0.0, 5.2, -0.2, 6.4, 6.2)                                         
 
 
 def br_at(x, y, z, name="bt", **kw):
-    """입김: 입 앞 (x, y, z)."""
-    kw["scale"] = 0.72 * kw.get("scale", 1.0)
-    return P("fk_breath", x, y + 0.62, z, name=name, **kw)
+    """입김: 볼 옆에서 작게 시작해 얼굴 바깥으로 흘러감 (눈과 입을 가리지 않게)."""
+    s = 0.7 if z < 3.5 else 1.0                      # 보리는 몸이 작음
+    kw["scale"] = 0.55 * (0.85 if s < 1 else 1.0)
+    return P("fk_breath", x + 0.5 * s, y + 0.62 * s, z - 0.2 * s, name=name, **kw)
 
 
 T8 = {"cp": [0.0, -0.8, 0], "dr": [3.2, -0.8, 0], "gr": [1.6, -0.8, 0], "cj": [-1.6, -0.8, 0], "pm": [-3.2, -0.8, 0]}

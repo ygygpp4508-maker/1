@@ -294,6 +294,7 @@ def lg_btn_red(k):
 
     def x(kk):
         kk.cyl(0.42, 0.2, (0, 0, 0), WARN_L, rot=(90, 0, 0), sides=48, rough=0.45, emit=0.4, bevel=0.05)
+        kk.cyl(0.50, 0.12, (0, -0.06, 0), "#ffffff", rot=(90, 0, 0), sides=48, rough=0.5, emit=0.3, bevel=0.03)      # 도는 빨간 원과 붙어 보이지 않게 흰 테두리
         for a in (45, -45):
             _pivot(kk, "x", (0, 0.0, 0), lambda q: q.box((0.5, 0.12, 0.13), (0, 0.13 + (0.012 if a > 0 else 0), 0), "#ffffff", rough=0.5, emit=0.3, bevel=0.03), rot=(0, a, 0))
     q = _pivot(k, "badge", (-1.22, 0.36, -0.72), x)

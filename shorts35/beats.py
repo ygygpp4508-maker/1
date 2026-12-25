@@ -168,9 +168,9 @@ BEATS = [
       shots=[solo(0, "nd", 0.52, 4, 0, amount=0.12)],
       sfx=[["lg_soft", 0.0, 0.35], ["lg_city", 0.0, 0.25]]),
     # 12a 그리고 이 도시의 비는,
-    B(AL, {"jh": [-0.7, 2.6, 0], "c1": [3.1, 1.7, 335], "c2": [1.0, -6.0, 0]}, look=AN, text="그리고 이 도시의 비는,",
+    B(AL, {"jh": [-0.9, 2.6, 0], "c1": [3.4, 0.6, 335], "c2": [1.0, -6.0, 0]}, look=AN, text="그리고 이 도시의 비는,",
       do=[fc("jh", "awe"), look("jh", 0, -22, 0.0), look("c1", 0, -18, 0.0), stroll("c2", 0.8, 2.0, 0.5, 0.55, at=-0.5)],
-      props=[P("lg_rain", 0.0, 4.0, 0.0, name="rn"), FULL(0.0, 2.0, 0.0, 7.4, 8.2)],
+      props=[P("lg_rain", 0.0, 4.0, 0.0, name="rn"), FULL(0.3, 2.0, 0.0, 8.2, 8.8)],
       shots=[vshot(0, size=0.60, el=4, fov=56)],
       sfx=[["lg_rain", 0.0, 0.5]]),
     # 12b 이상하게, 늘 따뜻했다.
@@ -210,9 +210,9 @@ BEATS = [
       shots=[vshot(0, size=0.60, el=4, fov=56)],
       sfx=[["lg_flash", 0.0, 0.35]]),
     # 16c 저 하늘도, 전부 게임이야.
-    B(AL, {"ru": [2.0, 3.0, 8], "jh": [-2.0, 3.0, 352]}, look=AN, text="저 하늘도, 전부 게임이야.",
+    B(AL, {"ru": [2.4, 3.0, 8], "jh": [-2.4, 3.0, 352]}, look=AN, text="저 하늘도, 전부 게임이야.",
       do=[fc("ru", "calm_sad"), *ramp("ru", {}, {"rarm.swing": 20, "rarm.raise": 118, "head.nod": -10}, "w0", 0.0), fc("jh", "awe"), look("jh", 0, -20, "w1")],
-      props=[FULL(0.1, 2.0, 0.4, 8.6, 9.4)],
+      props=[FULL(0.1, 2.0, 0.4, 9.6, 10.0)],
       shots=[vshot(0, size=0.60, el=-3, fov=58)],
       sfx=[["lg_truth", 0.0, 0.45]]),
     # 17 지한: 말도 안 돼! 난 매일, 게임을 껐어!
@@ -390,7 +390,7 @@ BEATS = [
       shots=[solo(0, "jh", 0.58, -4, 0, amount=0.12)],
       sfx=[["lg_tear", 0.2, 0.35]]),
     # 36 지한: 너, 루아지?
-    B(RM, {"jh": [2.0, 4.4, 35], "ru": [-1.7, 5.0, 325]}, look=RN,
+    B(RM, {"jh": [2.3, 4.4, 35], "ru": [-2.1, 5.0, 325]}, look=RN,
       do=[fc("jh", "teary"), look("jh", 14, 14, 0.0), fc("ru", "shock"), fc("ru", "teary", "w1"), look("ru", -10, -16, 0.0)],
       shots=[duo(0, ["jh", "ru"], 0.36, 0, 4, amount=0.1)],
       sfx=[["lg_heart", 0.0, 0.35]]),
@@ -446,9 +446,9 @@ BEATS = [
       shots=[vshot(0, size=0.56, el=0, fov=54)],
       sfx=[["lg_soft", 0.0, 0.4]]),
     # 42b 안녕히, 가세요.
-    B(TR, {"jh": [2.2, 4.4, 28], "ru": [-0.4, 0.0, 350]}, look=TS, text="안녕히, 가세요.",
+    B(TR, {"jh": [1.9, 4.2, 28], "ru": [-0.6, 0.0, 350]}, look=TS, text="안녕히, 가세요.",
       do=[fc("jh", "tearsmile"), look("jh", 14, -8, 0.0), pose("jh", WAVEH2, 0, keep=True), fc("ru", "smile"), look("ru", -20, -14, 0.0)],
-      props=[P("lg_zero_smile", -2.4, 3.2, 3.3, name="ze", yaw=342, scale=0.9), FULL(0.0, 4.0, 0.0, 8.2, 8.2)],
+      props=[P("lg_zero_smile", -2.4, 3.2, 3.3, name="ze", yaw=342, scale=0.9), FULL(0.0, 4.0, 0.0, 9.6, 9.4)],
       shots=[vshot(0, size=0.60, el=2, fov=54)],
       sfx=[["lg_warm", 0.0, 0.45]]),
     # 43a 도시의 불이, 하나씩, 꺼졌다.
@@ -532,9 +532,9 @@ BEATS = [
       shots=[solo(0, "jo", 0.54, 4, 0, amount=0.14)],
       sfx=[["lg_ting", 0.0, 0.35]]),
     # 52b 지금, 로그아웃!
-    B(RM, {"jo": [2.1, 4.0, 12], "r2": [-2.1, 4.2, 348]}, look=RREAL, text="지금, 로그아웃.",
+    B(RM, {"jo": [2.0, 4.0, 12], "r2": [-2.0, 4.2, 348]}, look=RREAL, text="지금, 로그아웃.",
       do=[fc("jo", "laugh"), fc("r2", "laugh"), *ramp("jo", {}, {"rarm.swing": 14, "rarm.raise": 112, "head.nod": -4}, "w1", -0.1), *ramp("r2", {}, {"larm.swing": 14, "larm.raise": 112, "head.nod": -4}, "w1", 0.05)],
-      props=[BTN("lg_btn_paper"), FULL(0.0, 2.4, 0.0, 8.8, 8.8)],
+      props=[BTN("lg_btn_paper"), FULL(0.0, 2.4, 0.0, 10.6, 10.0)],
       shots=[vshot(0, size=0.60, el=4, fov=54)],
       sfx=[["lg_warm", 0.0, 0.5], ["lg_morning", 0.0, 0.35]]),
 ]

@@ -290,7 +290,6 @@ def lg_btn_red(k):
     """로그아웃 버튼 둘레에 빨간 삭제 표시 원이 돌아감 (48 반복, 폭 4.5, 버튼은 lg_btn 과 같음, 원점 = 버튼 가운데). 오른쪽 아래에 빨간 X 표."""
     _button(k)
     p = _pivot(k, "ring", (0, 0, 0), lambda kk: [_arc_band(kk, 1.78, 2.02, 120 * i, 120 * i + 84, 0.08, 0.2, WARN_L, 0.4, head=0.16) for i in range(3)])
-    _cyc(p, "rotation_euler", lambda u: (0, 0, 0), 48)
     _keys(p, "rotation_euler", [(1, (0, 0, 0)), (49, (0, -120, 0))], "LINEAR", cyc=True, deg=True)
 
     def x(kk):
@@ -592,7 +591,7 @@ FUR, FUR_DK, FUR_LT = "#8f89ad", "#565074", "#ece6f4"
 
 
 def lg_cat(k):
-    """얼룩무늬 네온 목걸이 고양이 (1->40: 세 걸음 걷다 발라당 넘어져 버둥거리고 일어남. 넘어지는 때 15~20, 일어나는 때 31~37. 화면 오른쪽(-x)으로 1.5 걸어가 멈춤. 길이 2.6, 높이 1.9, 원점 = 걷기 시작하는 자리의 바닥)."""
+    """얼룩무늬 네온 목걸이 고양이 (1->120: 세 걸음 걷다 15~26 에 부드럽게 발라당 넘어져, 끝까지 누운 채 발만 살짝 움직임. 화면 오른쪽(-x)으로 1.5 걸어가 멈춤. 길이 2.6, 높이 1.9, 원점 = 걷기 시작하는 자리의 바닥)."""
     def tabby(x, y, z):
         w = _ease((math.sin(7.0 * y + 0.6 * math.cos(3 * x)) - 0.25) / 0.3) * _ease((z + 0.12) / 0.15)
         b = _ease((-0.16 - z) / 0.14)
@@ -632,31 +631,31 @@ def lg_cat(k):
     Z0 = 0.83
     mv = _pivot(k, "move", (0, 0, Z0), lambda kk: K.__setitem__("roll", _pivot(kk, "roll", (0, 0, 0), cat)), rot=(0, 0, 90))
     MO, L, R_, H, TL, O, C, G_ = [], [], [], [], [], [], [], [[] for _ in range(4)]
-    for f in range(1, 41):
+    for f in range(1, 121):
         wk = 1 - _ease((f - 13) / 3.0)                                                    # 걷는 동안
         st = min(1.0, (f - 1) / 14.0)
-        fl = _ease((f - 15) / 5.0) * (1 - _ease((f - 31) / 6.0))                             # 0 서 있음 .. 1 등을 대고 누움
-        wr = _ease((f - 20) / 2.0) * (1 - _ease((f - 30) / 2.0))                             # 버둥
-        hop = 0.42 * math.sin(math.pi * min(1.0, max(0.0, (f - 14.5) / 5.5))) + 0.16 * math.sin(math.pi * min(1.0, max(0.0, (f - 31) / 6.0)))
-        bump = 0.09 * math.sin(math.pi * min(1.0, max(0.0, (f - 20.5) / 3.0)))
+        fl = _ease((f - 15) / 11.0)                             # 0 서 있음 .. 1 등을 대고 누움
+        wr = _ease((f - 24) / 8.0)                             # 버둥
+        hop = 0.30 * math.sin(math.pi * min(1.0, max(0.0, (f - 14.5) / 11.0))) ** 2
+        bump = 0.03 * math.sin(math.pi * min(1.0, max(0.0, (f - 26) / 6.0))) ** 2
         z = Z0 + (0.42 - Z0) * fl + hop * 0.8 + bump + 0.035 * wk * abs(math.sin(TAU * 1.5 * st))
-        L.append((f, (-1.2 * st - 0.3 * _ease((f - 15) / 5.0), 0, z)))
-        R_.append((f, (0, 180 * fl + 7 * wr * math.sin(TAU * f / 6.0), 0)))
-        H.append((f, (-6 * wr + 3 * wk * math.sin(TAU * 3 * st), 10 * wr * math.sin(TAU * f / 9.0), -38 * (1 - fl) + 52 * fl)))
-        TL.append((f, (96 * fl, 0, 16 * math.sin(TAU * f / 13.0) * (0.4 + 0.6 * wr) * (1 - _ease((f - 36) / 4.0)))))
-        cl = 17 <= f <= 28
-        MO.append((f, (_ease((f - 15) / 3.0) * (1 - _ease((f - 30) / 3.0)),) * 3))
+        L.append((f, (-1.2 * st - 0.3 * _ease((f - 15) / 11.0), 0, z)))
+        R_.append((f, (0, 180 * fl + 3 * wr * math.sin(TAU * f / 40.0), 0)))
+        H.append((f, (-3 * wr + 3 * wk * math.sin(TAU * 3 * st), 5 * wr * math.sin(TAU * f / 40.0), -38 * (1 - fl) + 52 * fl)))
+        TL.append((f, (96 * fl, 0, 12 * math.sin(TAU * f / 30.0))))
+        cl = f >= 22
+        MO.append((f, (0.7 * _ease((f - 18) / 8.0),) * 3))
         O.append((f, (0, 0, 0) if cl else (1, 1, 1)))
         C.append((f, (1, 1, 1) if cl else (0, 0, 0)))
         for i in range(4):
             ph = (0.0, 0.5, 0.5, 0.0)[i]
             g = 27 * wk * math.sin(TAU * (1.5 * st + ph)) * _ease((f - 1) / 2.0)
-            G_[i].append((f, (g + fl * (1 - wr) * (18 if i < 2 else -18) + wr * (26 * math.sin(TAU * (f / 5.0 + 0.27 * i))), 0, 0)))
+            G_[i].append((f, (g + fl * (1 - wr) * (18 if i < 2 else -18) + wr * ((18 if i < 2 else -18) + 11 * math.sin(TAU * (f / 24.0 + 0.27 * i))), 0, 0)))
     _keys(mv, "location", L, "LINEAR")
     _keys(K["roll"], "rotation_euler", R_, "LINEAR", deg=True)
     _keys(K["h"], "rotation_euler", H, "LINEAR", deg=True)
     _keys(K["m"], "scale", MO, "LINEAR")
-    _keys(K["h"], "location", [(f, (0, 0.86 + 0.04 * a, 0.42 - 0.50 * a)) for f, a in [(f, _ease((f - 15) / 5.0) * (1 - _ease((f - 31) / 6.0))) for f in range(1, 41)]], "LINEAR")
+    _keys(K["h"], "location", [(f, (0, 0.86 + 0.04 * a, 0.42 - 0.50 * a)) for f, a in [(f, _ease((f - 15) / 11.0)) for f in range(1, 121)]], "LINEAR")
     _keys(K["t"], "rotation_euler", TL, "LINEAR", deg=True)
     for i in range(4):
         _keys(K["l%d" % i], "rotation_euler", G_[i], "LINEAR", deg=True)

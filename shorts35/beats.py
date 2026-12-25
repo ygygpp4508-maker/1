@@ -142,7 +142,7 @@ BEATS = [
       sfx=[["lg_hum", 0.0, 0.4]]),
     # 9a 골목 고양이는, 매일 같은 자리에서,
     B(AL, {}, look=AN, text="골목 고양이는, 매일 같은 자리에서,",
-      props=[P("lg_cat", 1.2, 5.0, 0.0, name="ct", scale=1.3, delay="w2"), mk("cv", 0.0, 5.0, 0.0, 5.4, 4.8)],
+      props=[P("lg_cat", 1.6, 5.0, 0.0, name="ct", scale=1.3, delay="w2"), mk("cv", 0.0, 5.0, 0.0, 5.4, 4.8)],
       shots=[vshot(0, size=0.52, el=6)],
       sfx=[["lg_city", 0.0, 0.3], ["lg_trip", "w3", 0.5]]),
     # 9b 똑같이 넘어졌다.

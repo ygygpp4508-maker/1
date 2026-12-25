@@ -219,13 +219,12 @@ CARRY_MOP = {"rarm.swing": 150, "rarm.raise": 16, "larm.swing": 4}      # 걸레
 STAND_MOP = {"rarm.swing": 60, "rarm.raise": 6, "larm.swing": 4, "head.nod": -4}
 CAST_ARMS = {"arms.swing": (105, 105), "arms.raise": (14, 14), "head.nod": -10, "torso.pitch": -2, "lleg.swing": 14, "rleg.swing": -12}
 
-CAST_MAP = {"jb": "lg_jb", "jp": "lg_jb_pot", "jq": "lg_jb_quilt", "jo": "lg_jo", "jw": "lg_jw", "bk": "lg_bk", "sm": "lg_sm", "gr": "lg_gr", "kd": "lg_kd",
-            "nw": "lg_nw", "gk": "lg_gr_kid", "by": "lg_bk_y", "sy": "lg_sm_y", "v0": "lg_v0", "v1": "lg_v1", "v2": "lg_v2"}
-SQ, DO, RM, SH = "lg_square", "lg_door", "lg_room", "lg_shop"
-SDAY, SNIGHT, SSNOW = "lg_sq_day", "lg_sq_night", "lg_sq_snow"
-NIGHT, NAJAR, NOPEN = "lg_door_night", "lg_door_night+ajar", "lg_door_night+open"
-DDAY, DSNOW, DSNOWA = "lg_door_day", "lg_door_snow", "lg_door_snow+ajar"
-WARM, WAJAR, PAST, SHOP = "lg_room_warm", "lg_room_warm+ajar", "lg_room_past", "lg_shop_day"
+CAST_MAP = {"jh": "lg_jh", "hs": "lg_jh_hs", "jr": "lg_jr", "jo": "lg_jo", "ru": "lg_ru", "r2": "lg_r2", "nd": "lg_nd", "mo": "lg_mom",
+            "c0": "lg_c0", "c1": "lg_c1", "c2": "lg_c2", "c3": "lg_c3"}
+RM, AL, TR, WD = "lg_room", "lg_alley", "lg_train", "lg_ward"
+RN, RR, ROFF, RREAL = "lg_room_night", "lg_room_red", "lg_room_off", "lg_room_real"
+AN, AR, AOFF = "lg_al_night", "lg_al_red", "lg_al_off"
+TRR, TS, TOFF, WDAWN = "lg_tr_red", "lg_tr_soft", "lg_tr_off", "lg_ward_dawn"
 W = dict(world_az=True, drift=0.12)      # 카메라가 계속 다가가는 속도 (%/프레임)
 
 HUG = {"arms.swing": (88, 88), "arms.raise": (-16, -16), "head.nod": 6}
@@ -375,7 +374,7 @@ exec(compile(open(os.path.join(HERE, "beats.py"), encoding="utf8").read(), "beat
 
 # ------------------------------------------------------------------ 음악·목소리
 MUSIC_DIR = "/mnt/project-files/35편_접속을_끊을_수_없는_게임/music/"
-MUSIC = [(0, "1_", 0.0, 0.0), (8, "2_", 0.0, 0.0), (22, "3_", 0.0, -1.0), (30, "4_", 0.0, 0.0), (39, "5_", 0.0, 0.0), (48, "6_", 0.0, 0.0)]
+MUSIC = [(0, "1_", 0.0, 0.0), (7, "2_", 0.0, 0.0), (21, "3_", 0.0, -1.0), (29, "4_", 0.0, 0.0), (37, "5_", 0.0, 0.0), (46, "6_", 0.0, 0.0)]
 MUSIC = [(a, next((f for f in sorted(os.listdir(MUSIC_DIR)) if f.startswith(p) and f.endswith(".wav")), None), o, g) for a, p, o, g in MUSIC]
 
 
@@ -433,8 +432,8 @@ def music_bed(subs, total, out):
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "engine_ext"))
 from make_faces_rb import talk  # noqa: E402
 
-WHO = {k: "jb" for k in ("jb", "jp", "jq", "jo", "jw")}
-SPK = {"jb": ("jb", "jp", "jq", "jw"), "jo": ("jo",), "bk": ("bk",), "sm": ("sm",), "kd": ("kd",), "gr": ("gr",), "nw": ("nw",)}
+WHO = {k: "jh" for k in ("jh", "hs", "jr", "jo")}
+SPK = {"jh": ("jh", "hs", "jr", "jo"), "ru": ("ru",), "r2": ("r2",), "nd": ("nd",), "mom": ("mo",)}
 TALK = True          # 말하는 입 움직임 끄기: False
 
 

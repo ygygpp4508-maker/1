@@ -229,9 +229,9 @@ BEATS = [
       shots=[solo(0, "sb", 0.56, -4, 0, amount=0.16)],
       sfx=[["fk_sting", 0.0, 0.5], ["fk_heart", 0.3, 0.45]]),
     # 23 이제 진짜는, 나 하나뿐이다.
-    B(HL, {"sb": [0.0, 4.8, 0], "cp": [2.7, 0.4, 0], "pm": [-2.7, 0.4, 0], "dr": [4.0, 2.0, 0], "sg": [-4.0, 2.0, 0]}, look=EVE,
+    B(HL, {"sb": [1.9, 4.8, 0], "cp": [4.3, 0.2, 0], "pm": [-0.5, 0.2, 0], "dr": [6.2, 2.0, 0], "sg": [-2.4, 2.0, 0]}, look=EVE,
       do=[fc("sb", "fear"), pose("sb", {"arms.swing": (40, 40), "arms.raise": (-24, -24)}, 0, keep=True), *fcs("neutral", "cp", "pm", "dr", "sg"), *[pose(w, STIFF, 0, keep=True) for w in ("cp", "pm", "dr", "sg")]],
-      props=[br_at(0.0, 4.8, 4.2), FULL(0.0, 2.8, 0.0, 8.6, 8.6)],
+      props=[br_at(1.9, 4.8, 4.2), FULL(1.9, 2.8, 0.0, 8.6, 8.6)],
       shots=[vshot(0, size=0.60, el=4, fov=54)],
       sfx=[["fk_heart", 0.0, 0.5], ["fk_drone", 0.0, 0.4]]),
     # 24 그날 저녁, 밥을 먹던 일곱 명이, / 동시에, 나를 봤다.

@@ -13,7 +13,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 B = os.path.join(sys.argv[1], "bounce")
 R = os.path.join(B, "render")
 shutil.copy(os.path.join(HERE, "fk_kitc.py"), R)
-for s in ("fk_out", "fk_dig", "fk_vill"):
+for s in ("fk_out", "fk_dig", "fk_dig2", "fk_vill"):
     for e in (".py", ".json"):
         shutil.copy(os.path.join(HERE, "setlib", s + e), os.path.join(R, "setlib"))
 

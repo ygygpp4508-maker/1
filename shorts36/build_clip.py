@@ -222,6 +222,7 @@ CAST_ARMS = {"arms.swing": (105, 105), "arms.raise": (14, 14), "head.nod": -10, 
 KID = 0.7
 CAST_MAP = {"sb": "fk_sb", "ss": "fk_sb_s", "df": "fk_sb_d", "br": "fk_br", "bs": "fk_br_s", "db": "fk_br_d", "cp": "fk_cp", "dc": "fk_cp_d", "dr": "fk_dr", "dd": "fk_dr_d",
             "gr": "fk_gr", "dg": "fk_gr_d", "cj": "fk_cj", "dj": "fk_cj_d", "pm": "fk_pm", "dp": "fk_pm_d", "sg": "fk_sg", "ds": "fk_sg_d"}
+DG2 = "fk_dig2"
 HL, ST, LF, OU, DG, VL, DP = "fk_hall", "fk_store", "fk_lift", "fk_out", "fk_dig", "fk_vill", "fk_deep"
 DAY, EVE, NIGHTL = "fk_hall_day", "fk_hall_eve", "fk_hall_night"
 FULLS, LOW, LOWD, LOWL, BROK = "fk_store_full", "fk_store_low", "fk_store_low+dark", "fk_store_low+lift", "fk_store_low+lift+broken"

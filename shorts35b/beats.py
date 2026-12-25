@@ -140,7 +140,7 @@ BEATS = [
     # 6 교문 앞에서, 교장 선생님이 나를 노려봤다.
     B(GT, {"ec": [2.5, 4.2, 35], "pr": [-2.3, 4.0, 320]}, look=GTE,
       do=[fc("ec", "fear"), look("ec", 10, -16, 0.0), look("pr", -14, 16, 0.0), pose("pr", {"torso.pitch": 12, **ARMS_X}, 0, keep=True)],
-      props=[SIGN(), FULL(0.0, 3.6, 0.0, 9.6, 9.2)],
+      props=[SIGN(), FULL(0.0, 3.6, 0.0, 10.6, 10.3)],
       shots=[vshot(0, size=0.60, el=3, fov=54)],
       sfx=[["rs_city", 0.0, 0.25], ["rs_glare", "w4", 0.4]]),
     # 7 교장: 너, 로봇이 맞나?
@@ -351,7 +351,7 @@ BEATS = [
     # 31 소라가 들키면, / 이 학교에서 쫓겨난다.
     B(AU, {"pr": [2.4, 3.4, 30], "nn": [-2.4, 4.4, 330]}, look=AUC, text="소라가 들키면,",
       do=[pose("pr", {"larm.swing": 80, "larm.raise": 4, "torso.pitch": 8}, 0, keep=True), look("nn", -10, 10, 0.0), pose("nn", {"arms.swing": (52, 52), "arms.raise": (-26, -26)}, 0, keep=True)],
-      props=[FULL(0.0, 3.2, 0.0, 9.6, 9.2)],
+      props=[FULL(0.0, 3.2, 0.0, 10.6, 10.3)],
       shots=[vshot(0, size=0.60, el=3, fov=54)],
       sfx=[["rs_glare", 0.0, 0.4]]),
     B(GT, {"nn": [0.0, -4.4, 0]}, look=GTE, text="이 학교에서 쫓겨난다.",
@@ -415,8 +415,8 @@ BEATS = [
       sfx=[["rs_off", 0.1, 0.5], ["rs_off", "w2+0.1", 0.5], ["rs_off", "w4+0.1", 0.5]]),
     B(AU, {"x0": [5.0, 0.4, 10], "x1": [-5.0, 0.4, 350], "c4": [2.4, 3.6, 0], "x4": [2.4, 3.6, 0], "c5": [-2.4, 3.6, 0], "x5": [-2.4, 3.6, 0]}, look=AUW, text="모두 로봇 머리를 벗기 시작했다.",
       do=[fc("x0", "laugh"), fc("x1", "awe"), pose("x0", SIDE_UP, 0, keep=True), *takeoff("c4", "x4", "w1", "cheer", 0.0), *takeoff("c5", "x5", "w3", "smile", 0.0)],
-      props=[FULL(0.0, 2.8, 0.0, 12.6, 11.2)],
-      shots=[vshot(0, size=0.60, el=4, fov=56)],
+      props=[FULL(0.3, 2.8, 0.0, 13.2, 12.0)],
+      shots=[vshot(0, size=0.60, el=4, fov=62)],
       sfx=[["rs_offs", 0.0, 0.5]]),
     # 39 우리 반은, 전부 인간이었다!
     B(AU, {"ex": [2.3, 4.6, 0], "nx": [-2.3, 4.6, 0], "x0": [5.2, 1.2, 10], "x1": [-5.2, 1.2, 350], "x2": [2.4, -2.0, 0], "x3": [-2.4, -2.0, 0]}, look=AUW,
@@ -489,9 +489,9 @@ BEATS = [
       sfx=[["rs_win", 0.0, 0.4]]),
     # 48 이제는 다 같이, / 진짜 밥을 먹는다.
     B(CF, {"eu": [2.75, -0.6, 0], "nu": [-2.75, -0.6, 0], "x2": [0.0, -2.3, 0], "x1": [5.2, -2.3, 0], "x5": [-5.2, -2.3, 0]}, look=CFR, text="이제는 다 같이,",
-      do=[seat("eu", "t1"), seat("nu", "t2"), fc("eu", "laugh"), fc("nu", "smile"), *fcs("cheer", "x1", "x2", "x5"), hold("eu", "rs_spoon", 0), pose("eu", {"rarm.swing": 78, "rarm.raise": 10, "larm.swing": 50, "larm.raise": -20}, 0, keep=True),
-          pose("nu", {"arms.swing": (58, 58), "arms.raise": (-14, -14)}, 0, keep=True)],
-      props=[FULL(0.0, 0.6, 0.2, 10.6, 7.6)],
+      do=[seat("eu", "t1", -4.0), seat("nu", "t2", -4.0), fc("eu", "laugh"), fc("nu", "smile"), *fcs("cheer", "x1", "x2", "x5"), hold("eu", "rs_spoon", 0), pose("eu", {"rarm.swing": 78, "rarm.raise": 6, "larm.swing": 26, "larm.raise": 2}, 0, keep=True),
+          pose("nu", {"arms.swing": (26, 26), "arms.raise": (2, 6)}, 0, keep=True)],
+      props=[P("rs_lunch", 1.75, 1.25, 2.69, name="l1", scale=0.62), P("rs_lunch", -1.75, 1.25, 2.69, name="l2", scale=0.62), FULL(0.0, 0.6, 1.3, 10.6, 7.2)],
       shots=[vshot(0, size=0.60, el=13, fov=56)],
       sfx=[["rs_lunch", 0.0, 0.45]]),
     B(CF, {}, look=CFR, text="진짜 밥을 먹는다.",

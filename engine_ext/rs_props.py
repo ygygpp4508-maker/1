@@ -772,7 +772,10 @@ def rs_lunch(k):
         _stube(q, P_, 0.032, "#e89a2c", sides=10, rough=0.7)
     for i in range(4):
         _pivot(k, "egg", (1.17 - 0.78 * i, 1.0, 0.36), egg, rot=(0, 0, 6 * math.sin(2 * i)))
-    _puffs(k, "smoke", (0.0, 0.5, 0.25, 0.75), 48, lambda i, q: ((1.12 if i < 2 else -1.12) + 0.22 * (1 if i % 2 else -1) + 0.1 * math.sin(TAU * q + i), -0.5, 1.6 + 1.4 * q), SMOKE, 0.24)
+    for x, z0, a0 in ((1.42, 1.42, 0), (0.84, 1.46, 140), (-0.84, 1.18, 70), (-1.42, 1.14, 220)):   # 물결치며 오르는 가는 김 줄기 (나선을 돌려 위로 흐르게)
+        B = [(0.13 * math.cos(6.0 * u), 0.13 * math.sin(6.0 * u), 1.15 * u, 0.012 + 0.085 * math.sin(math.pi * min(1.0, 0.06 + 0.94 * u)) ** 0.8) for u in (n / 30 for n in range(31))]
+        w = _pivot(k, "smoke_w", (x, -0.46, z0), lambda q: _blob(q, B, "#ffffff", voxel=0.02, smooth=3, rough=1.0, emit=0.45))
+        _keys(w, "rotation_euler", [(1, (0, 0, a0)), (49, (0, 0, a0 - 360))], "LINEAR", cyc=True, deg=True)
 
 
 def rs_heads(k):

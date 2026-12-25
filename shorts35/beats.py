@@ -210,9 +210,9 @@ BEATS = [
       shots=[vshot(0, size=0.60, el=4, fov=56)],
       sfx=[["lg_flash", 0.0, 0.35]]),
     # 16c 저 하늘도, 전부 게임이야.
-    B(AL, {"ru": [1.4, 3.2, 12], "jh": [-1.3, 2.6, 350]}, look=AN, text="저 하늘도, 전부 게임이야.",
+    B(AL, {"ru": [2.0, 3.0, 8], "jh": [-2.0, 3.0, 352]}, look=AN, text="저 하늘도, 전부 게임이야.",
       do=[fc("ru", "calm_sad"), *ramp("ru", {}, {"rarm.swing": 20, "rarm.raise": 118, "head.nod": -10}, "w0", 0.0), fc("jh", "awe"), look("jh", 0, -20, "w1")],
-      props=[FULL(0.0, 2.0, 0.6, 7.4, 8.6)],
+      props=[FULL(0.1, 2.0, 0.4, 8.6, 9.4)],
       shots=[vshot(0, size=0.60, el=-3, fov=58)],
       sfx=[["lg_truth", 0.0, 0.45]]),
     # 17 지한: 말도 안 돼! 난 매일, 게임을 껐어!

@@ -120,7 +120,7 @@ BEATS = [
       do=[fc("sb", "smile"), pose("sb", TALKH, 0, keep=True)],
       shots=[solo(0, "sb", 0.54, -4, 0, amount=0.12)],
       sfx=[["fk_pop", 0.0, 0.35]]),
-    B(HL, {"sb": [-2.0, 4.4, 336], "gr": [2.1, 4.4, 26]}, look=DAY, text="매일 통조림을 나눠 주는, 식량 당번이다.",
+    B(HL, {"sb": [-2.35, 4.4, 336], "gr": [2.55, 4.4, 26]}, look=DAY, text="매일 통조림을 나눠 주는, 식량 당번이다.",
       do=[hold("sb", "fk_can", 0), pose("sb", {**OFFER, "rarm.swing": 66}, 0, keep=True), *fcs("smile", "sb", "gr"), pose("gr", {"arms.swing": (52, 52), "arms.raise": (-10, -10)}, 0, keep=True)],
       shots=[duo(0, ["sb", "gr"], 0.40, 0, 3)],
       sfx=[["fk_can", "w1", 0.5]]),

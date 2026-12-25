@@ -55,11 +55,11 @@ PRESSD = {"arms.swing": (88, 88), "arms.raise": (4, 4), "torso.pitch": 12, "head
 CV = mk("cv", 0.0, 5.2, -0.2, 6.4, 6.2)                                                    # 클로즈업 소품 틀
 
 
-def br_at(x, y, z, name="bt", side=1, **kw):
+def br_at(x, y, z, name="bt", side=1, once=False, **kw):
     """입김: 볼 옆에서 작게 시작해 얼굴 바깥으로 흘러감 (눈과 입을 가리지 않게)."""
     s = 0.7 if z < 3.5 else 1.0                      # 보리는 몸이 작음
     kw["scale"] = 0.55 * (0.85 if s < 1 else 1.0)
-    return P("fk_breath" if side > 0 else "fk_breath_r", x + 0.5 * s * side, y + 0.62 * s, z - 0.2 * s, name=name, **kw)
+    return P("fk_breath" + ("1" if once else "") + ("" if side > 0 else "_r"), x + 0.5 * s * side, y + 0.62 * s, z - 0.2 * s, name=name, **kw)
 
 
 T8 = {"cp": [0.0, -0.8, 0], "dr": [3.2, -0.8, 0], "gr": [1.6, -0.8, 0], "cj": [-1.6, -0.8, 0], "pm": [-3.2, -0.8, 0]}
@@ -105,7 +105,7 @@ BEATS = [
       sfx=[["fk_storm", 0.0, 0.55]]),
     B(HL, {"sb": [0.0, 5.8, 0]}, look=DAY, text="나가면, 십 분도 못 버틴다.",
       do=[fc("sb", "worried"), *wob("sb", {"arms.swing": (56, 56), "arms.raise": (-34, -34), "torso.pitch": 5}, {"arms.swing": (62, 62), "arms.raise": (-36, -36), "torso.pitch": 7}, 0.0, 8, 0.24)],
-      props=[br_at(0.0, 5.8, 4.2)],
+      props=[br_at(0.0, 5.8, 4.2, once=True)],
       shots=[solo(0, "sb", 0.48, 4, 0)],
       sfx=[["fk_wind", 0.0, 0.4], ["fk_breath", "w1", 0.4]]),
     # 5 나는 새봄. / 매일 통조림을 세는, 식량 당번이다.
@@ -162,7 +162,7 @@ BEATS = [
       sfx=[["fk_wind", 0.0, 0.45]]),
     B(HL, {"br": [1.7, 6.0, 0]}, look=DAY, text="말할 때마다, 하얀 입김이 난다.",
       do=[fc("br", "awe"), fc("br", "smile", "w2")],
-      props=[br_at(1.7, 6.0, 2.9, scale=1.1)],
+      props=[br_at(1.7, 6.0, 2.9, scale=1.1, once=True)],
       shots=[solo(0, "br", 0.50, 5, 2, fov=54)],
       sfx=[["fk_breath", 0.1, 0.55], ["fk_breath", "w2", 0.45]]),
     # 14 대장 인형: 다들, 잘 잤나?
@@ -196,7 +196,7 @@ BEATS = [
     # 18 새봄: 보리야. 누나 손, 절대 놓지 마.
     B(HL, {"sb": [1.5, 4.6, 16], "br": [-2.0, 5.2, 344]}, look=NIGHTL,
       do=[fc("sb", "worried"), look("sb", 16, 12, 0.0), fc("br", "calm_sad"), look("br", -14, -14, 0.0), pose("sb", {"larm.swing": 12, "rarm.swing": 34, "rarm.raise": 22, "head.nod": 8}, 0, keep=True), pose("br", {"larm.swing": 40, "larm.raise": 30}, 0, keep=True)],
-      props=[br_at(1.5, 4.6, 4.2, side=-1)],
+      props=[br_at(1.5, 4.6, 4.2, side=-1, once=True)],
       shots=[duo(0, ["sb", "br"], 0.36, 0, 4)],
       sfx=[["fk_stove", 0.0, 0.35], ["fk_heart", 0.0, 0.3]]),
     # 19 나는 동생 보리와, 손목을 끈으로 묶고, 잠들었다.
@@ -231,7 +231,7 @@ BEATS = [
     # 23 이제 진짜는, 나 하나뿐이다.
     B(HL, {"sb": [1.9, 4.8, 0], "cp": [4.3, 0.2, 0], "pm": [-0.5, 0.2, 0], "dr": [6.2, 2.0, 0], "sg": [-2.4, 2.0, 0]}, look=EVE,
       do=[fc("sb", "fear"), pose("sb", {"arms.swing": (40, 40), "arms.raise": (-24, -24)}, 0, keep=True), *fcs("neutral", "cp", "pm", "dr", "sg"), *[pose(w, STIFF, 0, keep=True) for w in ("cp", "pm", "dr", "sg")]],
-      props=[br_at(1.9, 4.8, 4.2), FULL(1.9, 2.8, 0.0, 8.6, 8.6)],
+      props=[br_at(1.9, 4.8, 4.2, once=True), FULL(1.9, 2.8, 0.0, 8.6, 8.6)],
       shots=[vshot(0, size=0.60, el=4, fov=54)],
       sfx=[["fk_heart", 0.0, 0.5], ["fk_drone", 0.0, 0.4]]),
     # 24 그날 저녁, 밥을 먹던 일곱 명이, / 동시에, 나를 봤다.

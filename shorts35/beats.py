@@ -278,9 +278,9 @@ BEATS = [
       shots=[vshot(0, size=0.60, el=0, fov=54)],
       sfx=[["lg_alarm", 0.0, 0.45]]),
     # 23b 잠시 뒤, 삭제합니다.
-    B(AL, {"jh": [2.0, 4.6, 5], "ru": [-1.6, 5.4, 355]}, look=AR, text="삭제를, 시작합니다.",
+    B(AL, {"jh": [2.4, 4.8, 5], "ru": [-2.1, 5.2, 355]}, look=AR, text="삭제를, 시작합니다.",
       do=[fc("jh", "shock"), look("jh", 0, -16, 0.0), fc("ru", "fear"), look("ru", 0, -16, 0.0), pose("ru", SCARED, 0, keep=True)],
-      shots=[duo(0, ["jh", "ru"], 0.35, 0, 1, amount=0.1)],
+      shots=[duo(0, ["jh", "ru"], 0.31, 0, 1, amount=0.06)],
       sfx=[["lg_alarm", 0.0, 0.4], ["lg_heart", 0.0, 0.4]]),
     # 24 도시의 관리자, 제로였다.
     B(AL, {}, look=AR,
@@ -366,7 +366,7 @@ BEATS = [
     # 33a 방으로 돌아온 나는,
     B(RM, {"jh": [2.6, 1.0, 186], "ru": [-2.6, 1.4, 174]}, look=RN, text="방으로 돌아온 나는,",
       do=[stroll("jh", 2.5, -2.0, 0.5, 0.55, at=-0.4), stroll("ru", -2.5, -1.6, 0.5, 0.5, at=-0.4)],
-      props=[BTN(), FULL(0.0, -1.8, -0.4, 8.2, 8.6)],
+      props=[BTN(), FULL(-0.2, -1.8, -0.4, 9.6, 9.8)],
       shots=[vshot(0, size=0.60, el=5, fov=56)],
       sfx=[["lg_door", 0.0, 0.45]]),
     # 33b 버튼을, 가까이서 봤다.
@@ -401,8 +401,8 @@ BEATS = [
       sfx=[["lg_tear", 0.3, 0.4]]),
     # 37b 이거 만드는 데, 천 일이나, 걸렸어.
     B(RM, {"ru": [0.0, 6.0, 0]}, look=RN, text="이거 만드는 데, 꼬박 천 일이, 걸렸어.",
-      do=[hold("ru", "lg_crayon", 0), pose("ru", {"rarm.swing": 74, "rarm.raise": 6}, 0, keep=True), fc("ru", "tearsmile")],
-      shots=[solo(0, "ru", 0.45, -4, 3, fov=54)],
+      do=[hold("ru", "lg_crayon", 0), pose("ru", {"rarm.swing": 30, "rarm.raise": 44}, 0, keep=True), fc("ru", "tearsmile")],
+      shots=[solo(0, "ru", 0.41, -4, 3, fov=54)],
       sfx=[["lg_warm", 0.0, 0.45]]),
     # 38a 그제야, 알았다.
     B(RM, {"jh": [0.0, 5.8, 0]}, look=RN, text="그제야, 알았다.",
@@ -446,7 +446,7 @@ BEATS = [
       shots=[vshot(0, size=0.56, el=0, fov=54)],
       sfx=[["lg_soft", 0.0, 0.4]]),
     # 42b 안녕히, 가세요.
-    B(TR, {"jh": [2.2, 4.4, 28], "ru": [-0.2, 1.0, 350]}, look=TS, text="안녕히, 가세요.",
+    B(TR, {"jh": [2.2, 4.4, 28], "ru": [-0.4, 0.0, 350]}, look=TS, text="안녕히, 가세요.",
       do=[fc("jh", "tearsmile"), look("jh", 14, -8, 0.0), pose("jh", WAVEH2, 0, keep=True), fc("ru", "smile"), look("ru", -20, -14, 0.0)],
       props=[P("lg_zero_smile", -2.4, 3.2, 3.3, name="ze", yaw=342, scale=0.9), FULL(0.0, 4.0, 0.0, 8.2, 8.2)],
       shots=[vshot(0, size=0.60, el=2, fov=54)],

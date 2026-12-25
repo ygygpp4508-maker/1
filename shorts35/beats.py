@@ -317,7 +317,7 @@ BEATS = [
     # 28a 제로: 왕관도, 케이크도 드립니다.
     B(TR, {"jh": [2.3, 4.4, 8], "ru": [-2.1, 5.0, 352]}, look=TRR, text="왕관도, 케이크도 드립니다.",
       do=[fc("jh", "flustered"), fc("ru", "pout"), look("jh", 0, -14, 0.0), look("ru", 0, -14, 0.0)],
-      props=[P("lg_drone_crown", 2.3, 4.2, 5.4, name="d1"), P("lg_drone_cake", -2.2, 2.6, 4.2, name="d2"), FULL(0.0, 4.0, 0.0, 8.0, 8.4)],
+      props=[P("lg_drone_crown", 2.3, 4.2, 5.4, name="d1"), P("lg_drone_cake", -2.2, 2.6, 4.2, name="d2"), FULL(0.0, 4.0, 0.0, 9.0, 9.2)],
       shots=[vshot(0, size=0.60, el=3, fov=56)],
       sfx=[["lg_gift", 0.0, 0.5], ["lg_gift", "w1", 0.5], ["lg_train", 0.0, 0.3]]),
     # 28b 그러니, 가지 마세요.
@@ -338,7 +338,7 @@ BEATS = [
     # 30b 아플 수도, 있습니다.
     B(TR, {"jh": [2.0, 4.6, 35]}, look=TS, text="아플 수도, 있습니다.",
       do=[fc("jh", "worried"), look("jh", 20, -8, 0.0)],
-      props=[P("lg_zero_sad", -1.9, 3.8, 2.6, name="ze", yaw=340), FULL(0.0, 4.2, 0.0, 6.8, 7.0)],
+      props=[P("lg_zero_sad", -1.9, 3.8, 2.6, name="ze", yaw=340), FULL(0.0, 4.2, 0.0, 8.0, 8.0)],
       shots=[vshot(0, size=0.58, el=2, fov=54)],
       sfx=[["lg_train", 0.0, 0.2]]),
     # 31a 천 일 전, 당신이, 울었습니다.
@@ -350,7 +350,7 @@ BEATS = [
     # 31b 그래서, 방을, 만들었습니다.
     B(RM, {"jh": [1.6, 2.6, 25]}, look=RN, text="그래서, 방을, 만들었습니다.",
       do=[fc("jh", "teary"), fc("jh", "awe", "w1"), look("jh", 14, -6, "w1")],
-      props=[P("lg_zero_smile", -2.2, 0.6, 2.2, name="ze", yaw=346), P("lg_sparks", 0.0, 1.0, 1.0, name="sp"), FULL(0.0, 1.6, 0.0, 7.2, 7.6)],
+      props=[P("lg_zero_smile", -2.2, 0.6, 2.2, name="ze", yaw=346), P("lg_sparks", 0.0, 1.0, 1.0, name="sp"), FULL(0.0, 1.6, 0.0, 8.4, 8.4)],
       shots=[vshot(0, size=0.58, el=4, fov=56)],
       sfx=[["lg_ting", 0.0, 0.4], ["lg_warm", "w1", 0.4]]),
     # 32a 제로는, 나를 가둔 게 아니라,

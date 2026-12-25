@@ -5,17 +5,17 @@
 set -e
 E=/home/user/eng/bounce; C=$E/clips/no_logout
 RES=${RES:-"/mnt/project-files/35편_접속을_끊을_수_없는_게임/render"}
-for i in ${SEGLIST:-$(seq 0 ${LAST:-89})}; do
-  d=$C/segs/$i; rm -rf $d; mkdir -p $d/frames
+one() {
+  i=$1; d=$C/segs/$i; mkdir -p $d
   m="$RES/seg_$(printf %02d $i).mp4"; g="$RES/fix/seg_$(printf %02d $i).mp4"; [ -f "$g" ] && m="$g"      # 고친 장면이 있으면 그것을 씀
-  if [ -f /tmp/main35/$i/frames/0001.png ] && [ ! -f "$m" ] && grep -q DONE$i /tmp/main35/$i.log; then
-    cp /tmp/main35/$i/frames/*.png $d/frames/
-  else
-    ffmpeg -v error -i "$m" -start_number 1 $d/frames/%04d.png
+  if [ -f "$m" ] && [ "$(cat $d/.src 2>/dev/null)" != "$m $(stat -c %Y-%s "$m")" ]; then
+    rm -rf $d/frames; mkdir -p $d/frames; ffmpeg -v error -i "$m" -start_number 1 $d/frames/%04d.png; echo "$m $(stat -c %Y-%s "$m")" > $d/.src
   fi
-  (cd $E && SEG=$i /tmp/bvenv/bin/python run.py clips/no_logout/story.py --out $d --curves > $d/bake.log 2>&1)
-  echo "seg $i $(ls $d/frames | wc -l) / $(/tmp/bvenv/bin/python -c "import json;print(len(json.load(open('$d/bake.json'))['frames']))")"
-done
+  if [ "$C/plan.json" -nt $d/bake.json ]; then (cd $E && SEG=$i /tmp/bvenv/bin/python run.py clips/no_logout/story.py --out $d --curves > $d/bake.log 2>&1); fi
+  n=$(ls $d/frames 2>/dev/null | wc -l); k=$(/tmp/bvenv/bin/python -c "import json;print(len(json.load(open('$d/bake.json'))['frames']))"); [ "$n" = "$k" ] || echo "seg $i $n / $k"
+}
+export -f one; export E C RES
+echo ${SEGLIST:-$(seq 0 ${LAST:-89})} | tr ' ' '\n' | xargs -P 4 -I{} bash -c 'one {}'
 [ -n "$SEGONLY" ] && exit 0
 cd $E && /tmp/bvenv/bin/python tools/story_render.py clips/no_logout --only-post --grade ${GRADE:-none} 2>&1 | tail -3
 cd /home/user/r35/shorts35 && /tmp/bvenv/bin/python overlay.py $C /tmp/fonts/fonts /tmp/final35.mp4 ${JOBS:-4}

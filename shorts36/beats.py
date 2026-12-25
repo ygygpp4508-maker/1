@@ -307,7 +307,7 @@ BEATS = [
       sfx=[["fk_feast", 0.0, 0.4], ["fk_count", "w3", 0.5]]),
     # 33 남는 건, 일곱 개. / 바뀐 사람도, 일곱 명!
     B(ST, {}, look=LOW, text="남는 건, 일곱 개.",
-      props=[P("fk_count15", 0.0, 5.0, 0.0, name="ct", delay="w1"), mk("cv", 0.0, 5.0, -1.3, 6.3, 9.1)],
+      props=[P("fk_count15", 0.0, 5.0, 0.0, name="ct"), mk("cv", 0.0, 5.0, -1.3, 6.3, 9.1)],
       shots=[vshot(0, size=0.70, el=3)],
       sfx=[["fk_canrow", "w1", 0.5], ["fk_glint", "w2", 0.4]]),
     B(ST, {"sb": [0.0, 5.8, 0]}, look=LOW, text="바뀐 사람도, 일곱 명.",

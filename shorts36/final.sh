@@ -3,9 +3,9 @@
 # -> 효과음 믹스 + 색보정 -> overlay.py (1080x1920 업스케일 + 3편 스타일 아래 자막)
 # usage: bash final.sh
 set -e
-E=/home/user/eng/bounce; C=$E/clips/fake_shelter
+E=/home/user/eng/bounce; C=$E/clips/one_fake
 RES=${RES:-"/mnt/project-files/36편_밤마다_한_명이_가짜로_바뀌는_대피소/render"}
-for i in ${SEGLIST:-$(seq 0 ${LAST:-83})}; do
+for i in ${SEGLIST:-$(seq 0 ${LAST:-88})}; do
   d=$C/segs/$i; rm -rf $d; mkdir -p $d/frames
   m="$RES/seg_$(printf %02d $i).mp4"; [ -s "$RES/fix/seg_$(printf %02d $i).mp4" ] && m="$RES/fix/seg_$(printf %02d $i).mp4"; [ -s "$RES/fix/n_$(printf %02d $i).mp4" ] && m="$RES/fix/n_$(printf %02d $i).mp4"
   if [ -f /tmp/main36/$i/frames/0001.png ] && [ ! -f "$m" ] && grep -q DONE$i /tmp/main36/$i.log; then
@@ -13,9 +13,9 @@ for i in ${SEGLIST:-$(seq 0 ${LAST:-83})}; do
   else
     ffmpeg -v error -i "$m" -start_number 1 $d/frames/%04d.png
   fi
-  (cd $E && SEG=$i /tmp/bvenv/bin/python run.py clips/fake_shelter/story.py --out $d --curves > $d/bake.log 2>&1)
+  (cd $E && SEG=$i /tmp/bvenv/bin/python run.py clips/one_fake/story.py --out $d --curves > $d/bake.log 2>&1)
   echo "seg $i $(ls $d/frames | wc -l) / $(/tmp/bvenv/bin/python -c "import json;print(len(json.load(open('$d/bake.json'))['frames']))")"
 done
 [ -n "$SEGONLY" ] && exit 0
-cd $E && /tmp/bvenv/bin/python tools/story_render.py clips/fake_shelter --only-post --grade ${GRADE:-none} 2>&1 | tail -3
+cd $E && /tmp/bvenv/bin/python tools/story_render.py clips/one_fake --only-post --grade ${GRADE:-none} 2>&1 | tail -3
 cd /home/user/r36/shorts36 && /tmp/bvenv/bin/python overlay.py $C /tmp/fonts/fonts /tmp/final36.mp4 ${JOBS:-4}

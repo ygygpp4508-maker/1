@@ -31,16 +31,16 @@ mkdir -p /tmp/main36 /tmp/pv36r "$OUTD" "$PVD"
 N=$(nproc); J=$(( N / 2 )); [ $J -lt 1 ] && J=1
 pv_one() {
   i=$1; cd $B/eng/bounce; O=/tmp/pv36r/$i; mkdir -p $O
-  SEG=$i /tmp/bvenv/bin/python run.py clips/fake_shelter/story.py --out $O --curves > $O.log 2>&1
+  SEG=$i /tmp/bvenv/bin/python run.py clips/one_fake/story.py --out $O --curves > $O.log 2>&1
   n=$(/tmp/bvenv/bin/python -c "import json;print(len(json.load(open('$O/bake.json'))['frames']))")
   a=$(( n/5 > 0 ? n/5 : 1 )); st=$(( n*2/5 > 0 ? n*2/5 : 1 ))
-  FSTEP=$st SEG=$i /tmp/bvenv/bin/python run.py clips/fake_shelter/story.py --out $O --res 540x960 --samples 8 --quality final --frames $a-$n --sheet-only >> $O.log 2>&1
+  FSTEP=$st SEG=$i /tmp/bvenv/bin/python run.py clips/one_fake/story.py --out $O --res 540x960 --samples 8 --quality final --frames $a-$n --sheet-only >> $O.log 2>&1
   mkdir -p $PVD/$i/frames; cp $O/frames/*.png $PVD/$i/frames/
   echo "pv $i n=$n frames $(ls $O/frames | wc -l)"
 }
 main_one() {
   i=$1; cd $B/eng/bounce
-  RESUME=1 CHUNK=12 SEG=$i /tmp/bvenv/bin/python run.py clips/fake_shelter/story.py --out /tmp/main36/$i \
+  RESUME=1 CHUNK=12 SEG=$i /tmp/bvenv/bin/python run.py clips/one_fake/story.py --out /tmp/main36/$i \
      --res 720x1280 --samples ${SAMPLES:-8} --quality final --sheet-only > /tmp/main36/$i.log 2>&1
   ffmpeg -v error -y -framerate 24 -i /tmp/main36/$i/frames/%04d.png -c:v libx264 -crf 10 -preset slow -pix_fmt yuv444p \
      /tmp/main36/seg_$(printf %02d $i).mp4

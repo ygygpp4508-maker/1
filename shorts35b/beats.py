@@ -27,7 +27,7 @@ OPENW = {"arms.swing": (14, 14), "arms.raise": (58, 58), "head.nod": -6}        
 PRAY = {"arms.swing": (60, 60), "arms.raise": (-28, -28), "head.nod": 4}
 REACH = {"arms.swing": (74, 74), "arms.raise": (4, 4), "torso.pitch": 4}
 BENDH = {"torso.pitch": 14, "head.nod": 12, "rarm.swing": 62, "rarm.raise": -10}
-HEARTH = {"rarm.swing": 60, "rarm.raise": -34, "head.nod": 8}                             # 가슴에 손
+HEARTH = {"rarm.swing": 68, "rarm.raise": -34, "head.nod": 8}                             # 가슴에 손
 WEARY = {"torso.pitch": 10, "head.nod": 12, "arms.swing": (10, 10)}
 WAVEH = {"rarm.swing": 14, "rarm.raise": 108, "head.tilt": 6}
 WAVEH2 = {"rarm.swing": 14, "rarm.raise": 84, "head.tilt": 6}
@@ -63,8 +63,8 @@ ROBO2 = {"arms.swing": (0, 90), "arms.raise": (4, 4)}
 HEADH = {"arms.swing": (150, 150), "arms.raise": (-10, -10), "head.nod": 4}                  # 로봇 머리를 두 손으로 잡기
 HEADDN = {"rarm.swing": 80, "rarm.raise": 6, "larm.swing": 12}                             # 벗은 머리를 옆에 들기
 FROZEN = {"arms.swing": (18, 18), "arms.raise": (12, 12)}
-SQUIRM1 = {"torso.roll": 5, "arms.swing": (34, 34), "arms.raise": (-14, -14), "lleg.raise": -4, "rleg.raise": -4}
-SQUIRM2 = {"torso.roll": -5, "arms.swing": (34, 34), "arms.raise": (-14, -14), "lleg.raise": -4, "rleg.raise": -4}
+SQUIRM1 = {"torso.roll": 2, "arms.swing": (34, 34), "arms.raise": (-14, -14), "lleg.raise": -4, "rleg.raise": -4}
+SQUIRM2 = {"torso.roll": -2, "arms.swing": (34, 34), "arms.raise": (-14, -14), "lleg.raise": -4, "rleg.raise": -4}
 HANDUP = {"rarm.swing": 14, "rarm.raise": 150}
 ITEM = {"ec": "rs_hbox", "nn": "rs_hnn", "pr": "rs_hpr", "c0": "rs_h0", "c1": "rs_h1", "c2": "rs_h2", "c3": "rs_h3", "c4": "rs_h4", "c5": "rs_h5"}
 
@@ -78,6 +78,9 @@ def takeoff(a, b, at, f="smile", d=0.0):
 def off(who, a, f):
     """벌써 벗은 상태: 머리를 옆에 들고 있음."""
     return [hold(who, ITEM[a], 0), pose(who, HEADDN, 0, keep=True), fc(who, f)]
+
+
+SEATARM = {"arms.swing": (62, 62), "arms.raise": (-30, -30)}                                 # 식탁에서 팔을 몸 앞으로 모음
 
 
 BEATS = [
@@ -127,6 +130,7 @@ BEATS = [
     # 5 교장: 인간은 들어올 수 없다. / 들키면 바로 쫓겨난다.
     B(GT, {"pr": [0.0, 5.4, 0]}, look=GTE, text="인간은 들어올 수 없다.",
       do=[pose("pr", STOP, 0, keep=True)],
+      props=[SIGN()],
       shots=[solo(0, "pr", 0.42, 4, -3, amount=0.12)],
       sfx=[["rs_glare", 0.0, 0.4]]),
     B(GT, {}, look=GTE, text="들키면 바로 쫓겨난다.",
@@ -142,11 +146,13 @@ BEATS = [
     # 7 교장: 너, 로봇이 맞나?
     B(GT, {"pr": [0.0, 5.4, 0]}, look=GTE,
       do=[pose("pr", {"torso.pitch": 8, "head.nod": 6}, 0, keep=True)],
+      props=[SIGN()],
       shots=[solo(0, "pr", 0.50, -4, -2, amount=0.16)],
       sfx=[["rs_sus", 0.0, 0.3]]),
     # 8 은찬: 네! 저는 로봇입니다. 삐빅.
     B(GT, {"ec": [0.0, 5.6, 0]}, look=GTE,
       do=[fc("ec", "fear"), fc("ec", "flustered", "w1"), pose("ec", ROBO, 0, keep=True), *ramp("ec", ROBO, ROBO2, "w2", 0.0)],
+      props=[SIGN()],
       shots=[solo(0, "ec", 0.44, 4, 0)],
       sfx=[["rs_beep", "w3", 0.5]]),
     # 9 통과했다. / 그런데 문제는, 점심시간이었다.
@@ -155,13 +161,13 @@ BEATS = [
       shots=[vshot(0, size=0.56, el=0)],
       sfx=[["rs_ok", 0.0, 0.5]]),
     B(CF, {"ec": [0.0, 4.4, 0], "c0": [5.55, -0.6, 0], "c1": [-5.55, -0.6, 0], "c4": [1.85, -5.6, 0], "c5": [-1.85, -5.6, 0]}, look=CFD, text="그런데 문제는, 점심시간이었다.",
-      do=[fc("ec", "worried"), look("ec", 20, 0, 0.0), look("ec", -20, 0, "w2"), seat("c0", "t0"), seat("c1", "t3"), seat("c4", "t5"), seat("c5", "t6"), hold("c0", "rs_cup", 0), hold("c1", "rs_cup", 0), pose("c0", DRINK, 0, keep=True), pose("c1", DRINK, 0, keep=True)],
+      do=[fc("ec", "worried"), look("ec", 20, 0, 0.0), look("ec", -20, 0, "w2"), seat("c0", "t0"), seat("c1", "t3"), seat("c4", "t5"), seat("c5", "t6"), hold("c0", "rs_cup", 0), hold("c1", "rs_cup", 0), pose("c4", SEATARM, 0, keep=True), pose("c5", SEATARM, 0, keep=True), pose("c0", DRINK, 0, keep=True), pose("c1", DRINK, 0, keep=True)],
       props=[FULL(0.0, 2.0, 0.0, 9.0, 9.0)],
       shots=[vshot(0, size=0.60, el=5, fov=56)],
       sfx=[["rs_bell", 0.0, 0.35], ["rs_room", 0.0, 0.3]]),
     # 10 로봇은 밥 대신 기름을 마신다. / 나는 마시는 척만 했다.
     B(CF, {}, look=CFD, text="로봇은 밥 대신 기름을 마신다.",
-      props=[P("rs_oil", 0.0, 5.0, 1.7, name="ol"), mk("cv", 0.0, 5.0, 0.6, 5.2, 4.8)],
+      props=[P("rs_oil", 0.0, 1.1, 2.69, name="ol"), mk("cv", 0.0, 1.1, 1.7, 5.2, 4.8)],
       shots=[vshot(0, size=0.56, el=8)],
       sfx=[["rs_oil", 0.3, 0.5], ["rs_oil", 1.1, 0.4]]),
     B(CF, {"ec": [0.0, 5.6, 0]}, look=CFD, text="나는 마시는 척만 했다.",
@@ -200,9 +206,9 @@ BEATS = [
       shots=[solo(0, "nn", 0.42, 4, 1)],
       sfx=[["rs_beep", "w4", 0.5]]),
     # 16 다음은 체육 시간. / 로봇은 땀이 안 나는데, / 나는 땀이 뻘뻘 났다.
-    B(GY, {"c0": [2.8, -5.0, 0], "ec": [0.0, -6.0, 0], "c1": [-2.8, -5.0, 0]}, look=GYD, text="다음은 체육 시간.",
-      do=[run("c0", 2.8, 4.0, at=-0.6), run("ec", 0.0, 4.4, at=-0.6), run("c1", -2.8, 4.0, at=-0.6), fc("ec", "grit")],
-      props=[FULL(0.0, 2.6, 0.0, 9.2, 8.8)],
+    B(GY, {"c0": [3.8, -5.0, 0], "ec": [0.0, -6.0, 0], "c1": [-3.8, -5.0, 0]}, look=GYD, text="다음은 체육 시간.",
+      do=[run("c0", 3.8, 3.0, at=-0.6), run("ec", 0.0, 4.4, at=-0.6), run("c1", -3.8, 3.0, at=-0.6), fc("ec", "grit")],
+      props=[FULL(0.0, 2.6, 0.0, 11.0, 9.6)],
       shots=[vshot(0, size=0.60, el=5, fov=56)],
       sfx=[["rs_run", 0.0, 0.45], ["rs_ball", 0.2, 0.3]]),
     B(GY, {"c2": [2.2, 4.0, 10], "c3": [-2.2, 4.0, 350]}, look=GYD, text="로봇은 땀이 안 나는데,",
@@ -251,7 +257,7 @@ BEATS = [
       do=[*shake("c5", SQUIRM1, SQUIRM2, -0.5, 10)],
       shots=[solo(0, "c5", 0.42, -4, 1)],
       sfx=[["rs_comic", 0.0, 0.35]]),
-    B(HL, {"c0": [-1.0, 0.4, 62], "c1": [1.9, 0.4, 62], "c2": [4.8, 0.4, 62], "c3": [7.7, 0.4, 62], "c4": [10.6, 0.4, 62]}, look=HLD, text="화장실 줄이 너무 길었다.",
+    B(HL, {"c0": [-1.2, 0.4, 62], "c1": [2.1, 0.4, 62], "c2": [5.4, 0.4, 62], "c3": [8.7, 0.4, 62]}, look=HLD, text="화장실 줄이 너무 길었다.",
       do=[*shake("c0", SQUIRM1, SQUIRM2, -0.5, 14), *shake("c1", SQUIRM2, SQUIRM1, -0.4, 14), *shake("c2", SQUIRM1, SQUIRM2, -0.6, 14)],
       props=[FULL(2.4, 0.4, 0.0, 14.6, 10.4)],
       shots=[vshot(0, size=0.60, el=4, fov=72)],
@@ -350,7 +356,7 @@ BEATS = [
       sfx=[["rs_glare", 0.0, 0.4]]),
     B(GT, {"nn": [0.0, -4.4, 0]}, look=GTE, text="이 학교에서 쫓겨난다.",
       do=[stroll("nn", 0.0, 3.6, 0.45, 0.45, at=-0.5), look("nn", 0, 18, 0.0)],
-      props=[FULL(0.0, 0.4, 0.0, 9.0, 9.4)],
+      props=[SIGN(), FULL(0.0, 0.4, 0.0, 9.0, 9.4)],
       shots=[vshot(0, size=0.60, el=5, fov=56)],
       sfx=[["rs_city", 0.0, 0.3], ["rs_step", 0.0, 0.25]]),
     # 32 나는, 앞으로 뛰어나갔다.
@@ -392,19 +398,19 @@ BEATS = [
     # 36 소라: 저도, 인간이에요.
     B(AU, {"nn": [0.0, 5.4, 0], "nx": [0.0, 5.4, 0]}, look=AUC,
       do=[*takeoff("nn", "nx", "w0", "tearsmile", 0.35)],
-      props=[FULL(0.0, 5.0, 0.0, 6.0, 6.6)],
+      props=[FULL(0.0, 5.0, 0.0, 7.0, 7.4)],
       shots=[vshot(0, size=0.62, el=2, fov=54)],
       sfx=[["rs_off", 0.35, 0.55], ["rs_warm", "w1", 0.35]]),
     # 37 친구: 어? 나도 인간인데?
     B(AU, {"c0": [0.0, 5.4, 0], "x0": [0.0, 5.4, 0]}, look=AUC,
       do=[*takeoff("c0", "x0", "w1", "awe", 0.0)],
-      props=[FULL(0.0, 5.0, 0.0, 6.0, 6.6)],
+      props=[FULL(0.0, 5.0, 0.0, 7.0, 7.4)],
       shots=[vshot(0, size=0.62, el=2, fov=54)],
       sfx=[["rs_off", "w1", 0.55], ["rs_comic", "w1", 0.35]]),
     # 38 한 명, 두 명, 세 명. / 모두 로봇 머리를 벗기 시작했다.
-    B(AU, {"c1": [4.5, 3.2, 10], "x1": [4.5, 3.2, 10], "c2": [0.0, 4.2, 0], "x2": [0.0, 4.2, 0], "c3": [-4.5, 3.2, 350], "x3": [-4.5, 3.2, 350]}, look=AUC, text="한 명, 두 명, 세 명.",
+    B(AU, {"c1": [4.9, 2.4, 10], "x1": [4.9, 2.4, 10], "c2": [0.0, 4.2, 0], "x2": [0.0, 4.2, 0], "c3": [-4.9, 2.4, 350], "x3": [-4.9, 2.4, 350]}, look=AUC, text="한 명, 두 명, 세 명.",
       do=[*takeoff("c1", "x1", "w0", "smile", 0.1), *takeoff("c2", "x2", "w2", "laugh", 0.1), *takeoff("c3", "x3", "w4", "relief", 0.1)],
-      props=[FULL(0.0, 3.4, 0.0, 13.0, 11.4)],
+      props=[FULL(0.0, 3.4, 0.0, 13.0, 11.8)],
       shots=[vshot(0, size=0.60, el=3, fov=54)],
       sfx=[["rs_off", 0.1, 0.5], ["rs_off", "w2+0.1", 0.5], ["rs_off", "w4+0.1", 0.5]]),
     B(AU, {"x0": [5.0, 0.4, 10], "x1": [-5.0, 0.4, 350], "c4": [2.4, 3.6, 0], "x4": [2.4, 3.6, 0], "c5": [-2.4, 3.6, 0], "x5": [-2.4, 3.6, 0]}, look=AUW, text="모두 로봇 머리를 벗기 시작했다.",
@@ -482,17 +488,18 @@ BEATS = [
       shots=[vshot(0, size=0.56, el=0)],
       sfx=[["rs_win", 0.0, 0.4]]),
     # 48 이제는 다 같이, / 진짜 밥을 먹는다.
-    B(CF, {"eu": [1.85, -0.6, 0], "nu": [-1.85, -0.6, 0], "x1": [5.55, -0.6, 0], "x5": [-5.55, -0.6, 0]}, look=CFR, text="이제는 다 같이,",
-      do=[seat("eu", "t1"), seat("nu", "t2"), seat("x1", "t0"), seat("x5", "t3"), fc("eu", "laugh"), fc("nu", "smile"), *fcs("cheer", "x1", "x5"), hold("eu", "rs_spoon", 0), pose("eu", {"rarm.swing": 60, "rarm.raise": 24}, 0, keep=True)],
-      props=[FULL(0.0, 0.6, -0.2, 10.6, 7.8)],
+    B(CF, {"eu": [2.75, -0.6, 0], "nu": [-2.75, -0.6, 0], "x2": [0.0, -2.3, 0], "x1": [5.2, -2.3, 0], "x5": [-5.2, -2.3, 0]}, look=CFR, text="이제는 다 같이,",
+      do=[seat("eu", "t1"), seat("nu", "t2"), fc("eu", "laugh"), fc("nu", "smile"), *fcs("cheer", "x1", "x2", "x5"), hold("eu", "rs_spoon", 0), pose("eu", {"rarm.swing": 78, "rarm.raise": 10, "larm.swing": 50, "larm.raise": -20}, 0, keep=True),
+          pose("nu", {"arms.swing": (58, 58), "arms.raise": (-14, -14)}, 0, keep=True)],
+      props=[FULL(0.0, 0.6, 0.2, 10.6, 7.6)],
       shots=[vshot(0, size=0.60, el=13, fov=56)],
       sfx=[["rs_lunch", 0.0, 0.45]]),
     B(CF, {}, look=CFR, text="진짜 밥을 먹는다.",
-      props=[P("rs_lunch", 0.0, 5.0, 1.8, name="ln"), mk("cv", 0.0, 5.0, 0.6, 5.6, 4.8)],
+      props=[P("rs_lunch", 0.0, 1.1, 2.69, name="ln"), mk("cv", 0.0, 1.1, 1.2, 5.6, 4.8)],
       shots=[vshot(0, size=0.58, el=16)],
       sfx=[["rs_lunch", 0.0, 0.5]]),
     # 49 그리고 오늘, / 새 친구가 우리 반에 왔다.
-    B(CL, {"eu": [2.1, 4.4, 20], "nu": [-2.1, 4.4, 340]}, look=CLD, text="그리고 오늘,",
+    B(CL, {"eu": [2.1, 7.6, 20], "nu": [-2.1, 7.6, 340]}, look=CLD, text="그리고 오늘,",
       do=[fc("eu", "excited"), fc("nu", "excited"), look("eu", 10, 0, 0.0), look("nu", -10, 0, 0.0)],
       shots=[duo(0, ["eu", "nu"], 0.33, 0, 3)],
       sfx=[["rs_bell", 0.0, 0.4]]),
@@ -514,9 +521,9 @@ BEATS = [
       do=[fc("eu", "laugh")],
       shots=[solo(0, "eu", 0.52, 4, 0, amount=0.12)],
       sfx=[["rs_warm", 0.0, 0.35]]),
-    B(CL, {"eu": [2.6, 3.8, 15], "nu": [-2.6, 3.8, 345], "x2": [2.5, -2.4, 10], "x4": [-2.5, -2.4, 350]}, look=CLD, text="여기서는, 로봇이어도 돼.",
+    B(CL, {"eu": [2.9, 7.4, 15], "nu": [-2.9, 7.4, 345], "x2": [2.5, 1.6, 10], "x4": [-2.5, 1.6, 350]}, look=CLD, text="여기서는, 로봇이어도 돼.",
       do=[fc("eu", "cheer"), fc("nu", "laugh"), *fcs("smile", "x2", "x4"), *ramp("eu", {}, SIDE_UP, "w1", 0.0), *ramp("nu", {}, SIDE_UP, "w1", 0.1), pose("x2", SIDE_UP, 0, keep=True), pose("x4", SIDE_UP, 0, keep=True)],
-      props=[P("rs_clean_hum", 0.0, 3.2, 0.0, name="ch", scale=1.4), P("rs_confetti", 0.0, 0.6, 0.0, name="cf"), FULL(0.0, 2.8, 0.0, 11.4, 10.0)],
+      props=[P("rs_clean_hum", 0.0, 7.2, 0.0, name="ch", scale=1.2), P("rs_confetti", 0.0, 4.0, 0.0, name="cf"), FULL(0.0, 6.4, 0.0, 11.4, 10.0)],
       shots=[vshot(0, size=0.60, el=4, fov=56)],
       sfx=[["rs_win", 0.0, 0.5], ["rs_bell", 0.4, 0.3]]),
 ]

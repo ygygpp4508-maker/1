@@ -649,7 +649,9 @@ def _baked(k, n):
         _crisp(_mesh(k, d["v"].tolist(), [tuple(f) for f in d["f"].tolist()], c, 0.25 if c.upper() in _DARK else (0.95 if n == "ec" else 0.45), 0.35 if lit else 0.0), 40)
     if n == "ec":                                                                          # 빈 상자 속: 어두운 안판 (책상처럼 뒤가 비쳐 보이지 않게)
         k.box((1.52, 0.06, 1.02), (0, 0.42, 0.62), "#3a2a22", rough=0.95, bevel=0.01)
-        k.box((1.52, 1.0, 0.06), (0, -0.08, 0.13), "#3a2a22", rough=0.95, bevel=0.01)
+        k.box((1.56, 1.36, 0.08), (0, 0.0, 0.07), CARD_DK, rough=0.95, bevel=0.02)                  # 아래를 막음 (다리만 남아 책상처럼 보이지 않게)
+        k.box((1.40, 0.13, 0.29), (0, 0.765, 0.150), CARD, rough=0.95, bevel=0.025)                  # 창 아래 앞판
+        k.box((1.30, 0.16, 0.06), (0, 0.775, 0.315), CARD_DK, rough=0.95, bevel=0.025)               # 창 아래 테
     return n in _BAKED
 
 

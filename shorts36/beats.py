@@ -55,11 +55,11 @@ PRESSD = {"arms.swing": (88, 88), "arms.raise": (4, 4), "torso.pitch": 12, "head
 CV = mk("cv", 0.0, 5.2, -0.2, 6.4, 6.2)                                                    # 클로즈업 소품 틀
 
 
-def br_at(x, y, z, name="bt", **kw):
+def br_at(x, y, z, name="bt", side=1, **kw):
     """입김: 볼 옆에서 작게 시작해 얼굴 바깥으로 흘러감 (눈과 입을 가리지 않게)."""
     s = 0.7 if z < 3.5 else 1.0                      # 보리는 몸이 작음
     kw["scale"] = 0.55 * (0.85 if s < 1 else 1.0)
-    return P("fk_breath", x + 0.5 * s, y + 0.62 * s, z - 0.2 * s, name=name, **kw)
+    return P("fk_breath" if side > 0 else "fk_breath_r", x + 0.5 * s * side, y + 0.62 * s, z - 0.2 * s, name=name, **kw)
 
 
 T8 = {"cp": [0.0, -0.8, 0], "dr": [3.2, -0.8, 0], "gr": [1.6, -0.8, 0], "cj": [-1.6, -0.8, 0], "pm": [-3.2, -0.8, 0]}
@@ -78,9 +78,9 @@ def table(*who, **extra):
 
 BEATS = [
     # 1 우리 대피소에선, 밤마다 한 명이, 가짜로 바뀐다.
-    B(HL, {"cp": [0.0, 3.8, 0], "gr": [2.2, 1.8, 0], "pm": [-2.2, 1.8, 0], "dr": [4.3, -0.2, 0], "sg": [-4.3, -0.2, 0]}, look=EVE, text="우리 대피소에선, 밤마다 한 명이,",
+    B(HL, {"cp": [2.0, 3.8, 0], "gr": [4.2, 1.8, 0], "pm": [-0.2, 1.8, 0], "dr": [6.3, -0.2, 0], "sg": [-2.3, -0.2, 0]}, look=EVE, text="우리 대피소에선, 밤마다 한 명이,",
       do=[*[pose(w, STIFF, 0, keep=True) for w in ("cp", "dr", "sg", "gr", "pm")], *fcs("neutral", "cp", "dr", "sg", "gr", "pm")],
-      props=[FULL(0.0, 2.0, 0.0, 10.0, 9.0)],
+      props=[FULL(2.0, 2.0, 0.0, 10.0, 9.0)],
       shots=[vshot(0, size=0.60, el=6, fov=54)],
       sfx=[["fk_drone", 0.0, 0.5], ["fk_wind", 0.0, 0.3]]),
     B(HL, {"dc": [0.0, 5.4, 0]}, look=EVE, text="가짜로 바뀐다.",
@@ -196,7 +196,7 @@ BEATS = [
     # 18 새봄: 보리야. 누나 손, 절대 놓지 마.
     B(HL, {"sb": [1.5, 4.6, 16], "br": [-2.0, 5.2, 344]}, look=NIGHTL,
       do=[fc("sb", "worried"), look("sb", 16, 12, 0.0), fc("br", "calm_sad"), look("br", -14, -14, 0.0), pose("sb", {"larm.swing": 12, "rarm.swing": 34, "rarm.raise": 22, "head.nod": 8}, 0, keep=True), pose("br", {"larm.swing": 40, "larm.raise": 30}, 0, keep=True)],
-      props=[br_at(1.5, 4.6, 4.2)],
+      props=[br_at(1.5, 4.6, 4.2, side=-1)],
       shots=[duo(0, ["sb", "br"], 0.36, 0, 4)],
       sfx=[["fk_stove", 0.0, 0.35], ["fk_heart", 0.0, 0.3]]),
     # 19 나는 동생 보리와, 손목을 끈으로 묶고, 잠들었다.
@@ -268,7 +268,7 @@ BEATS = [
     # 27 보리 인형: 누나, 문 열어 줘. / 시간이, 없어.
     B(ST, {"sb": [0.0, 5.8, 0]}, look=LOWD, text="누나, 문 열어 줘.",
       do=[fc("sb", "fear"), pose("sb", SCARED, 0, keep=True), look("sb", 40, 0, "w1")],
-      props=[br_at(0.0, 5.8, 4.2)],
+      props=[br_at(0.0, 5.8, 4.2, side=-1)],
       shots=[solo(0, "sb", 0.50, 4, 0)],
       sfx=[["fk_knock", 0.0, 0.6]]),
     B(HL, {"br": [1.7, 5.8, 0]}, look=EVE, text="시간이, 없어.",
@@ -343,7 +343,7 @@ BEATS = [
     # 37 새봄 인형: 놀라지 마. / 우린, 사람을 살리는, 흙인형이야.
     B(ST, {"sb": [2.2, 4.6, 22], "df": [-2.1, 4.6, 338]}, look=LOWL, text="놀라지 마.",
       do=[fc("sb", "shock"), look("sb", 14, 0, 0.0), pose("sb", SCARED, 0, keep=True), fc("df", "smile"), look("df", -12, 0, 0.0), pose("df", {"arms.swing": (44, 44), "arms.raise": (8, 8)}, 0, keep=True)],
-      props=[br_at(2.2, 4.6, 4.2)],
+      props=[br_at(2.2, 4.6, 4.2, side=-1)],
       shots=[duo(0, ["sb", "df"], 0.35, 0, 3)],
       sfx=[["fk_heart", 0.0, 0.35]]),
     B(ST, {"df": [0.0, 5.8, 0]}, look=LOWL, text="우린, 사람을 살리는, 흙인형이야.",
@@ -506,7 +506,7 @@ BEATS = [
     # 59 누가 가짜냐고? / 그런 사람은, 여기 없다.
     B(VL, {"ss": [2.15, 5.2, 8], "df": [-2.15, 5.2, 352]}, look=VMORN, text="누가 가짜냐고?",
       do=[fc("ss", "smile"), fc("df", "smile"), hold("ss", "fk_bowl", 0), hold("df", "fk_bowl", 0), pose("ss", CANH, 0, keep=True), pose("df", CANH, 0, keep=True), look("ss", 14, 0, "w1"), look("df", -14, 0, "w1")],
-      props=[br_at(2.15, 5.2, 4.2), br_at(-2.15, 5.2, 4.2, name="b2")],
+      props=[br_at(2.15, 5.2, 4.2, side=-1), br_at(-2.15, 5.2, 4.2, name="b2")],
       shots=[duo(0, ["ss", "df"], 0.44, 0, 2)],
       sfx=[["fk_spring", 0.0, 0.35], ["fk_breath", 0.1, 0.35]]),
     B(VL, {"bs": [1.5, 6.4, 4], "db": [-1.5, 6.4, 356], "ss": [2.1, 4.4, 6], "df": [-2.1, 4.4, 354], "cp": [4.2, 2.4, 0], "dc": [-4.2, 2.4, 0]}, look=VMORN, text="그런 사람은, 여기 없다.",

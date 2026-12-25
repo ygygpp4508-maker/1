@@ -10,9 +10,9 @@ mkdir -p "$P/render/claim" "$P/render/fix" /tmp/main36
 ORDER="${ORDER:-$(cat "$P/render/order.txt" 2>/dev/null)}"; ORDER="${ORDER:-$(seq 0 83)}"; export ORDER
 STAMP=$(cat "$P/render/stamp.txt" 2>/dev/null || echo 0); export STAMP
 worker() {
-  for i in $(for s in $(cat "$P/render/fix.txt" 2>/dev/null); do echo "f$s"; done) $ORDER; do
-    k=${i#f}; s=$(printf %02d $k); D="$P/render"; [ "$k" != "$i" ] && D="$P/render/fix"
-    [ -s "$D/seg_$s.mp4" ] && continue
+  for i in $(for s in $(cat "$P/render/fix.txt" 2>/dev/null); do case $s in n*) echo "$s";; *) echo "f$s";; esac; done) $ORDER; do
+    k=${i#[fn]}; s=$(printf %02d $k); D="$P/render"; N=seg; [ "$k" != "$i" ] && D="$P/render/fix"; [ "${i#n}" != "$i" ] && N=n
+    [ -s "$D/${N}_$s.mp4" ] && continue
     mkdir "$P/render/claim/$i.$STAMP" 2>/dev/null || continue
     cd $B/eng/bounce; rm -rf /tmp/main36/$i; ok=
     for try in 1 2 3; do
@@ -21,7 +21,7 @@ worker() {
       [ "$n" = "$g" ] && { ok=1; break; }
     done
     if [ -n "$ok" ]; then
-      ffmpeg -v error -y -framerate 24 -i /tmp/main36/$i/frames/%04d.png -c:v libx264 -crf 10 -preset slow -pix_fmt yuv444p /tmp/main36/seg_$i.mp4 && cp /tmp/main36/seg_$i.mp4 "$D/seg_$s.tmp" && mv "$D/seg_$s.tmp" "$D/seg_$s.mp4" && echo "main $i $n 장"
+      ffmpeg -v error -y -framerate 24 -i /tmp/main36/$i/frames/%04d.png -c:v libx264 -crf 10 -preset slow -pix_fmt yuv444p /tmp/main36/seg_$i.mp4 && cp /tmp/main36/seg_$i.mp4 "$D/${N}_$s.tmp" && mv "$D/${N}_$s.tmp" "$D/${N}_$s.mp4" && echo "main $i $n 장"
       rm -rf /tmp/main36/$i
     else rmdir "$P/render/claim/$i.$STAMP"; echo "FAIL $i ($g/$n)"; tail -3 /tmp/main36_$i.log; fi
   done

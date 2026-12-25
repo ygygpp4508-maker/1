@@ -291,9 +291,9 @@ BEATS = [
       shots=[solo(0, "ec", 0.44, 4, 0, amount=0.12)],
       sfx=[["rs_alarm", 0.0, 0.3]]),
     # 25 검사는 간단했다. / 기계 위에 서서, / 심장 소리가 나면 인간이다.
-    B(AU, {"pr": [-3.0, 1.6, 345]}, look=AUC, text="검사는 간단했다.",
+    B(AU, {"pr": [-2.8, 1.6, 345]}, look=AUC, text="검사는 간단했다.",
       do=[pose("pr", {"rarm.swing": 40, "rarm.raise": 40}, 0, keep=True)],
-      props=[P("rs_scan", 0.6, -1.0, 0.0, name="sc"), FULL(-0.6, 0.0, 0.0, 9.0, 9.2)],
+      props=[P("rs_scan", 0.6, -1.0, 0.0, name="sc"), FULL(-0.8, 0.0, 0.0, 10.0, 10.0)],
       shots=[vshot(0, size=0.60, el=4, fov=56)],
       sfx=[["rs_scan", 0.0, 0.4]]),
     B(AU, {}, look=AUC, text="기계 위에 서서,",
@@ -326,7 +326,7 @@ BEATS = [
       sfx=[["rs_hush", 0.0, 0.3]]),
     B(AU, {"nn": [2.25, 4.6, 12], "ec": [-2.25, 4.6, 348]}, look=AUC, text="내 손을 꼭 잡았다.",
       do=[fc("ec", "awe"), look("ec", -20, 10, 0.0), look("nn", 16, 8, 0.0), pose("nn", {"larm.swing": 22, "larm.raise": 20}, 0, keep=True), pose("ec", {"rarm.swing": 22, "rarm.raise": 20}, 0, keep=True)],
-      props=[FULL(0.0, 4.2, 0.0, 9.4, 8.4)],
+      props=[FULL(0.0, 4.2, 0.0, 10.4, 9.8)],
       shots=[vshot(0, size=0.60, el=3, fov=54)],
       sfx=[["rs_hand", 0.1, 0.5]]),
     # 29 소라의 손은, 따뜻했다. / 그리고, 덜덜 떨고 있었다.

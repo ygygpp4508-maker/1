@@ -27,6 +27,7 @@ if [ "$(cat $B/eng/.pack36 2>/dev/null)" != "$PACK" ]; then
   echo "$PACK" > $B/eng/.pack36
 fi
 mkdir -p /tmp/main36 /tmp/pv36r "$OUTD" "$PVD"
+[ "$MODE" = setup ] && exit 0
 N=$(nproc); J=$(( N / 2 )); [ $J -lt 1 ] && J=1
 pv_one() {
   i=$1; cd $B/eng/bounce; O=/tmp/pv36r/$i; mkdir -p $O

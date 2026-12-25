@@ -8,9 +8,9 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-SCENE = '''    B(HL, {"sb": [0.0, 5.4, 0], "cp": [2.3, 1.4, 0], "pm": [-2.3, 1.4, 0], "dr": [3.7, 2.8, 0], "sg": [-3.7, 2.8, 0], "br": [-1.9, 5.0, 0]}, look=EVE,
-      do=[fc("sb", "fear"), pose("sb", SCARED, 0.0, keep=True), *fcs("neutral", "cp", "pm", "dr", "sg"), fc("br", "smile"), *[pose(w, STIFF, 0.0, keep=True) for w in ("cp", "pm", "dr", "sg", "br")]],
-      props=[br_at(0.0, 5.4, 3.45), mk("view", 0.0, 3.6, -3.6, 7.0, 9.4)],
+SCENE = '''    B(HL, {"sb": [0.0, 5.4, 0], "cp": [2.6, 2.6, 0], "pm": [-2.6, 2.6, 0], "dr": [4.4, 0.4, 0], "sg": [-4.4, 0.4, 0], "gr": [0.0, 0.4, 0]}, look=EVE,
+      do=[fc("sb", "fear"), pose("sb", SCARED, 0.0, keep=True), *fcs("neutral", "cp", "pm", "dr", "sg", "gr"), *[pose(w, STIFF, 0.0, keep=True) for w in ("cp", "pm", "dr", "sg", "gr")]],
+      props=[br_at(0.0, 5.4, 4.2), mk("view", 0.0, 3.6, -3.6, 7.0, 9.4)],
       shots=[vshot(0, "view", size=0.66, el=3, fov=52)]),
 '''
 b = open(os.path.join(HERE, "beats.py"), encoding="utf8").read()

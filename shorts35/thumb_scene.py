@@ -8,9 +8,9 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-SCENE = '''    B(AL, {"jh": [1.5, 4.0, 344]}, look=AN,
-      do=[fc("jh", "shock"), pose("jh", {"larm.swing": 76, "larm.raise": 20, "rarm.swing": 30, "rarm.raise": 14}, 0.0, keep=True)],
-      props=[P("lg_btn_big", -1.5, 4.2, 2.6, name="lk", scale=0.55, yaw=8), mk("view", 0.0, 3.2, -4.4, 7.0, 9.4)],
+SCENE = '''    B(AL, {"jh": [1.45, 4.0, 350]}, look=AN,
+      do=[fc("jh", "shock"), pose("jh", {"larm.swing": 20, "larm.raise": 8, "rarm.swing": 58, "rarm.raise": -14, "head.tilt": 5}, 0.0, keep=True)],
+      props=[P("lg_btn_big", -1.35, 3.0, 4.5, name="lk", scale=0.62, yaw=6), mk("view", 0.0, 3.2, -4.4, 7.0, 9.4)],
       shots=[vshot(0, "view", size=0.66, el=3, fov=52)]),
 '''
 b = open(os.path.join(HERE, "beats.py"), encoding="utf8").read()

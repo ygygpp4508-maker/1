@@ -145,7 +145,7 @@ BEATS = [
       sfx=[["fk_low", "w1", 0.5]]),
     # 10 그다음 날은, 열 개. 또 그다음 날은, 열한 개.
     B(ST, {}, look=FULLS,
-      props=[P("fk_paper", 0.0, 5.0, 0.0, name="pp"), mk("cv", 0.0, 5.0, 0.0, 5.8, 7.5)],
+      props=[P("fk_paper", 0.0, 5.0, 0.0, name="pp"), mk("cv", 0.0, 5.0, -0.8, 5.8, 7.5)],
       shots=[vshot(0, size=0.62, el=2)],
       sfx=[["fk_chalk", "w2", 0.45], ["fk_chalk", "w6", 0.45], ["fk_low", "w6", 0.4]]),
     # 12 그날 아침, 나는, 더 무서운 걸 봤다.
@@ -277,16 +277,16 @@ BEATS = [
     # 28 그런데 상자가 줄어든 자리에, 글씨가, 더 있었다.
     B(ST, {"sb": [1.9, 2.6, 188]}, look=LOW,
       do=[look("sb", 0, -8, 0.0), pose("sb", {"arms.swing": (14, 14), "arms.raise": (16, 16)}, 0, keep=True)],
-      props=[FULL(0.0, -3.4, 0.0, 8.4, 9.0)],
+      props=[FULL(0.0, -3.4, -1.4, 8.4, 9.0)],
       shots=[vshot(0, size=0.62, el=2, fov=54)],
       sfx=[["fk_truth", "w3", 0.45], ["fk_wind", 0.0, 0.3]]),
     # 29 (벽) 무서워 말고, 따라가라. / 진짜는, 아래에 있다.
     B(ST, {}, look=LOW, text="무서워 말고, 따라가라.",
-      props=[mk("cv", 0.0, -6.0, 2.4, 7.3, 2.7)],
+      props=[mk("cv", 0.0, -6.0, 0.8, 7.3, 2.7)],
       shots=[vshot(0, size=0.20, el=0)],
       sfx=[["fk_chalk", 0.0, 0.4], ["fk_warm", 0.0, 0.35]]),
     B(ST, {}, look=LOW, text="진짜는, 아래에 있다.",
-      props=[mk("cv", 0.0, -6.0, 1.0, 7.3, 2.7)],
+      props=[mk("cv", 0.0, -6.0, 0.3, 7.3, 2.7)],
       shots=[vshot(0, size=0.22, el=0)],
       sfx=[["fk_truth", "w1", 0.5]]),
     # 31 나는, 통조림을, 다시 세어 봤다.
@@ -296,7 +296,7 @@ BEATS = [
       sfx=[["fk_count", "w1", 0.45], ["fk_count", "w2", 0.45], ["fk_count", "w3", 0.45]]),
     # 32 오늘 사라진 건, 열다섯 개. / 여기서 먹은 건, 여덟 개.
     B(ST, {}, look=LOW, text="오늘 사라진 건, 열다섯 개.",
-      props=[P("fk_count15", 0.0, 5.0, 0.0, name="ct", delay=9.0), mk("cv", 0.0, 5.0, 0.0, 6.3, 9.1)],
+      props=[P("fk_count15", 0.0, 5.0, 0.0, name="ct", delay=9.0), mk("cv", 0.0, 5.0, -1.3, 6.3, 9.1)],
       shots=[vshot(0, size=0.70, el=3)],
       sfx=[["fk_canrow", 0.0, 0.5]]),
     B(HL, {"cp": [0, 0, 0], "dr": [0, 0, 0], "pm": [0, 0, 0], "gr": [4.2, -3.2, 0], "cj": [0.0, -3.2, 0], "sg": [-4.2, -3.2, 0], "br": [3.1, 3.7, 16]}, talls=TT, look=EVE + "+table", text="여기서 먹은 건, 여덟 개.",
@@ -306,7 +306,7 @@ BEATS = [
       sfx=[["fk_feast", 0.0, 0.4], ["fk_count", "w3", 0.5]]),
     # 33 남는 건, 일곱 개. / 바뀐 사람도, 일곱 명!
     B(ST, {}, look=LOW, text="남는 건, 일곱 개.",
-      props=[P("fk_count15", 0.0, 5.0, 0.0, name="ct", delay="w1"), mk("cv", 0.0, 5.0, 0.0, 6.3, 9.1)],
+      props=[P("fk_count15", 0.0, 5.0, 0.0, name="ct", delay="w1"), mk("cv", 0.0, 5.0, -1.3, 6.3, 9.1)],
       shots=[vshot(0, size=0.70, el=3)],
       sfx=[["fk_canrow", "w1", 0.5], ["fk_glint", "w2", 0.4]]),
     B(ST, {"sb": [0.0, 5.8, 0]}, look=LOW, text="바뀐 사람도, 일곱 명.",

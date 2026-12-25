@@ -510,7 +510,7 @@ BEATS = [
 ]
 
 # 소리의 세기 봉우리가 늦게 오는 효과음은 그만큼 먼저 틀어 화면 동작과 맞춤 (README 의 충격 시점)
-SFX_LEAD = {}
+SFX_LEAD = {"fk_breath": 0.2, "fk_rope": 0.2, "fk_bow": 0.14, "fk_turn": 0.3, "fk_lock": 0.24, "fk_truth": 0.45, "fk_rumble": 0.55, "fk_page": 0.42, "fk_tear": 0.3, "fk_blow": 0.25, "fk_whoosh": 0.22}
 for _b in BEATS:
     for _s in _b["sfx"]:
         _d = SFX_LEAD.get(_s[0])

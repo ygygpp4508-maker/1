@@ -307,7 +307,7 @@ BEATS = [
     B(TR, {}, look=TRR, text="그런데 드론은, 쏘지 않고,",
       props=[P("lg_drone", 0.0, 4.6, 3.3, name="dn", scale=1.8), P("lg_drones", 0.0, -8.0, 0.0, name="dr"), mk("cv", 0.0, 4.6, 1.4, 5.4, 5.0)],
       shots=[vshot(0, size=0.56, el=0, fov=54)],
-      sfx=[["lg_drones", 0.0, 0.5], ["lg_train", 0.0, 0.3]]),
+      sfx=[["lg_drones", 0.0, 0.26], ["lg_train", 0.0, 0.15]]),
     # 27b 자꾸 선물을 줬다.
     B(TR, {"jh": [0.0, 5.4, 0]}, look=TRR, text="자꾸 선물을 줬다.",
       do=[fc("jh", "flustered"), look("jh", 16, -10, 0.0), look("jh", -16, -10, "w1"), pose("jh", {"arms.swing": (52, 52), "arms.raise": (18, 18)}, 0, keep=True)],
@@ -334,7 +334,7 @@ BEATS = [
     B(TR, {}, look=TS, text="밖에서는, 질 수도 있습니다.",
       props=[P("lg_zero_sad", 0.0, 4.6, 2.5, name="ze", scale=1.1), ZR],
       shots=[vshot(0, size=0.52, el=0, fov=54)],
-      sfx=[["lg_soft", 0.0, 0.4], ["lg_train", 0.0, 0.2]]),
+      sfx=[["lg_soft", 0.0, 0.2], ["lg_train", 0.0, 0.1]]),
     # 30b 아플 수도, 있습니다.
     B(TR, {"jh": [2.0, 4.6, 35]}, look=TS, text="아플 수도, 있습니다.",
       do=[fc("jh", "worried"), look("jh", 20, -8, 0.0)],
@@ -393,7 +393,7 @@ BEATS = [
     B(RM, {"jh": [2.3, 4.4, 35], "ru": [-2.1, 5.0, 325]}, look=RN,
       do=[fc("jh", "teary"), look("jh", 14, 14, 0.0), fc("ru", "shock"), fc("ru", "teary", "w1"), look("ru", -10, -16, 0.0)],
       shots=[duo(0, ["jh", "ru"], 0.36, 0, 4, amount=0.1)],
-      sfx=[["lg_heart", 0.0, 0.35]]),
+      sfx=[["lg_heart", 0.0, 0.16]]),
     # 37a 루아: 오빠.
     B(RM, {"ru": [0.0, 6.0, 0]}, look=RN, text="오빠.",
       do=[fc("ru", "teary"), fc("ru", "cry", 0.5)],

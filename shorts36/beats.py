@@ -418,7 +418,7 @@ BEATS = [
       shots=[solo(0, "sb", 0.46, -4, 0, fov=54)],
       sfx=[["fk_door", 0.0, 0.5], ["fk_lift", "w1", 0.45]]),
     B(LF, {"sb": [0.0, 5.8, 0]}, look=LIFTL, text="위에서, 무너지는 소리가 들렸다.",
-      do=[fc("sb", "fear"), look("sb", 0, -20, 0.0), fc("sb", "cry", "w2"), look("sb", 0, 8, "w3")],
+      do=[fc("sb", "fear"), look("sb", 0, -8, 0), fc("sb", "cry", "w2"), look("sb", 0, -6, "w3"), look("sb", 0, -4, "w3+0.12"), look("sb", 0, -2, "w3+0.24"), look("sb", 0, 0, "w3+0.36")],
       shots=[solo(0, "sb", 0.54, 4, 0, amount=0.12)],
       sfx=[["fk_rumble", 0.0, 0.65], ["fk_lift", 0.0, 0.35]]),
     # 48 문이 열리자, / 따뜻한 빛 속에, 모두가 있었다.
@@ -428,7 +428,7 @@ BEATS = [
       shots=[vshot(0, size=0.60, el=4, fov=54)],
       sfx=[["fk_ding", 0.0, 0.6], ["fk_door", 0.1, 0.35]]),
     B(DP, {"br": [0.0, 5.2, 0], "cp": [-2.2, 3.0, 0], "gr": [2.2, 3.0, 0], "dr": [4.3, 0.8, 0], "sg": [-4.3, 0.8, 0], "cj": [0.0, 0.8, 0], "pm": [2.2, -1.2, 0]}, look=WARM, text="따뜻한 불빛 속에, 모두가 있었다.",
-      do=[*fcs("smile", "cj", "pm", "gr"), *fcs("laugh", "cp", "dr", "sg"), fc("br", "cheer"), *ramp("br", {}, {"arms.swing": (14, 14), "arms.raise": (112, 112)}, "w1", 0.0), pose("cp", {"rarm.swing": 14, "rarm.raise": 104}, 0, keep=True)],
+      do=[*fcs("smile", "cj", "pm", "gr"), *fcs("laugh", "cp", "dr", "sg"), fc("br", "cheer"), *ramp("br", {}, {"arms.swing": (14, 14), "arms.raise": (112, 112)}, "w1", 0.0)],
       props=[FULL(0.0, 2.2, 0.0, 10.4, 9.2)],
       shots=[vshot(0, size=0.60, el=11, fov=54)],
       sfx=[["fk_warm", 0.0, 0.55], ["fk_truth", "w2", 0.3]]),
@@ -506,9 +506,8 @@ BEATS = [
     # 59 누가 가짜냐고? / 그런 사람은, 여기 없다.
     B(VL, {"ss": [2.15, 5.2, 8], "df": [-2.15, 5.2, 352]}, look=VMORN, text="누가 가짜냐고?",
       do=[fc("ss", "smile"), fc("df", "smile"), hold("ss", "fk_bowl", 0), hold("df", "fk_bowl", 0), pose("ss", CANH, 0, keep=True), pose("df", CANH, 0, keep=True), look("ss", 14, 0, "w1"), look("df", -14, 0, "w1")],
-      props=[br_at(2.15, 5.2, 4.2, side=-1), br_at(-2.15, 5.2, 4.2, name="b2")],
       shots=[duo(0, ["ss", "df"], 0.44, 0, 2)],
-      sfx=[["fk_spring", 0.0, 0.35], ["fk_breath", 0.1, 0.35]]),
+      sfx=[["fk_spring", 0.0, 0.35]]),
     B(VL, {"bs": [1.5, 6.4, 4], "db": [-1.5, 6.4, 356], "ss": [2.1, 4.4, 6], "df": [-2.1, 4.4, 354], "cp": [4.2, 2.4, 0], "dc": [-4.2, 2.4, 0]}, look=VMORN, text="그런 사람은, 여기 없다.",
       do=[*fcs("laugh", "ss", "df", "cp", "dc"), *fcs("joy", "bs", "db")],
       props=[P("fk_petals", 0.0, -1.0, 0.0, name="pe"), FULL(0.0, 4.4, 0.0, 10.0, 8.4)],

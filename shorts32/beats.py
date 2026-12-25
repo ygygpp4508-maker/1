@@ -411,7 +411,7 @@ BEATS = [
       shots=[cam("gs", 0.42, -4, 4)],
       sfx=[["mg_glasson", "w4", 0.5]]),
     # 38a 아무 말이 없었다.
-    B(GY, {"gs": [-1.9, -11.4, 344], "he": [1.9, -11.4, 16]}, look=GDAY, text="아무 말이 없었다.",
+    B(GY, {"gs": [-1.9, -11.4, 2], "he": [1.9, -11.4, 16]}, look=GDAY, text="아무 말이 없었다.",
       do=[*edge("gs", "awe", "edge_r"), hold("gs", "mg_lens", 0), kp("gs", EYE, -0.8), *edge("he", "worried", "edge_l"), kp("he", {"arms.swing": (24, 24)}, -0.8), look("he", 32, 0, 0.0)],
       props=[cv(0.0, -11.4, 0.0, 8.0, 7.4)],
       shots=[vshot(0, size=0.58, el=6, fov=50)],

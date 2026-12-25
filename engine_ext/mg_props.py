@@ -246,11 +246,11 @@ def mg_glass_broken_h(k):
 
 
 def mg_lens(k):
-    """동그란 안경알 하나 (손 소품, 지름 1.0, 얇은 호박색 테, 원점 = 아래 끝, 앞 +y)."""
+    """동그란 안경알 하나 (손 소품, 지름 0.62 = 깨진 안경의 알 하나 크기, 얇은 호박색 테, 원점 = 아래 끝, 앞 +y)."""
     def b(kk):
         _amber(kk.torus(1.16, 0.115, (0, 0, 0), AMBER, rot=(90, 0, 0), seg=72, ring=18, rough=0.28))
         _lens(kk, 1.12)
-    _pivot(k, "l", (0, 0, 0.5), b, scale=0.5 / 1.275)
+    _pivot(k, "l", (0, 0, 0.31), b, scale=0.31 / 1.275)
 
 
 # ================================================================== 공
@@ -452,7 +452,7 @@ _R90 = (-90.0, 0.0, 0.0)
 SIZES = {
     "mg_glass": dict(size=(1.3, 1.1, 0.65), hand=True, grip=(0.0, 0.47, -0.92), hold_rot=_R90),
     "mg_glass_broken_h": dict(size=(1.3, 1.1, 0.65), hand=True, grip=(0.0, 0.47, -0.92), hold_rot=_R90),
-    "mg_lens": dict(size=(1.0, 0.12, 1.0), hand=True, grip=(0.0, 0.40, -0.80), hold_rot=_R90),
+    "mg_lens": dict(size=(0.62, 0.08, 0.62), hand=True, grip=(0.0, 0.40, -0.86), hold_rot=_R90),
     "mg_glass_big": dict(size=(6.0, 5.2, 3.0)), "mg_glass_fall": dict(size=(2.4, 2.8, 4.6)), "mg_glass_broken": dict(size=(2.1, 2.6, 1.0)),
 }
 SIZES.update({

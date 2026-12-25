@@ -441,7 +441,7 @@ def secs(v, wt):
     return wt[min(int(m.group(1)), len(wt) - 1)] - wt[0] + (float(m.group(2).replace(" ", "")) if m.group(2) else 0.0)
 
 
-def add_talk(beats, times):
+def add_talk(beats, times, extra):
     """대사 장면에서 말하는 인물의 표정을 말하는 입으로 움직임 (내레이션에는 쓰지 않음)."""
     k = 0
     for i, b in enumerate(beats):
@@ -453,7 +453,8 @@ def add_talk(beats, times):
             continue
         base = 0.0 if i == 0 else tt[0][0]
         wt = [t[0] for t in tt]
-        end = tt[-1][1] - 0.40 - base                      # 줄 끝 0.35초 여유 동안은 입을 다묾
+        ex = extra.get(k, 0.0)                             # 다시 녹음해 길어진 줄은 그만큼 입도 더 움직임 (다음 장면 전까지)
+        end = min(tt[-1][1] + ex - 0.40, (times[k][0] if k < len(times) else TOTAL) - 0.05) - base                      # 줄 끝 0.35초 여유 동안은 입을 다묾
         ev = sorted((max(0.0, secs(d.get("at", 0), wt)), d["face"]) for d in b["do"] if d.get("do") == "face" and d["who"] == who)
         for j, (t, f) in enumerate(ev):
             t1 = min(end, ev[j + 1][0] if j + 1 < len(ev) else end)
@@ -505,10 +506,10 @@ def beat_texts():
     """장면마다 읽는 글: text 가 있는 장면들은 한 줄을 나눠 가짐 (합치면 그 줄과 같아야 함)."""
     out, k = [], 0
     for ln in LINES:
-        want, got = ln["tts"].split(), []
+        want, got = ln["key"].split(), []
         while len(got) < len(want):
             b = BEATS[k]
-            t = b.get("text", ln["tts"])
+            t = b.get("text", ln["key"])
             got += t.split()
             out.append(dict(b, text=t, spk=ln["spk"]))
             k += 1
@@ -525,6 +526,9 @@ def early(beats):
                 d["at"] = -1.0
             elif d.get("do") == "face" and d.get("at") == "w0":
                 d["at"] = -1.0
+
+
+SHIFT = {24: -0.30}          # 앞 줄에서 이어지는 줄은 조금 먼저 시작 (초)
 
 
 def main():
@@ -551,25 +555,33 @@ def main():
     scale = (TOTAL - speech - lead - tail) / sum(want)
     gaps = [w * scale for w in want]
     vo = np.zeros(int(TOTAL * SR), np.float32)
-    words, times, subs = [], [], []
+    words, times, subs, extra = [], [], [], {}
     t = lead
     for i, (L, w) in enumerate(zip(LINES, wavs)):
         if i:
             t += gaps[i - 1]
-        if PIN:                                             # 본 렌더 시작 뒤에는 줄 시작 시각을 고정 (장면 길이가 안 바뀌게)
+        if PIN:                                             # 본 렌더 시작 뒤에는 장면 시각을 고정 (줄이 길어지면 소리와 자막만 조금 밀림)
             t = PIN[i][0]
-        s = int(t * SR)
+            t0 = max(t + SHIFT.get(i + 1, 0.0), vend - 0.12) if i else t            # 줄 끝 0.35초는 여유라 앞 줄 말끝과 0.23초 이상 떨어짐
+            if t0 > t + 0.01:
+                print("줄 %d 밀림 +%.2f" % (i + 1, t0 - t))
+        else:
+            t0 = t
+        s = int(t0 * SR)
         vo[s:s + len(w)] += w[: len(vo) - s]
         d = len(w) / SR
         if L["spk"] == "sys":
             d -= 0.05                                       # 메아리 꼬리는 자막 길이에서 뺌
-        ws = L["tts"].split()
+        vend = t0 + len(w) / SR
+        ws = L["key"].split()
         lens = np.array([len(x) + 1.0 for x in ws])
         edges = np.concatenate([[0], np.cumsum(lens)]) / lens.sum() * (PIN[i][1] if PIN else d)          # 장면 길이는 처음 녹음 기준 그대로
         for k, x in enumerate(ws):
             words.append(x)
             times.append([round(t + edges[k], 3), round(t + edges[k + 1], 3)])
-        subs.append(dict(i=i, t0=round(t, 3), t1=round(t + d, 3), text=L.get("cap", L["tts"]), spk=L["spk"],
+        if PIN and L["key"] != L["tts"] and d - PIN[i][1] > 0.1:
+            extra[len(words)] = d - PIN[i][1]
+        subs.append(dict(i=i, t0=round(t0, 3), t1=round(t0 + d, 3), text=L.get("cap", L["tts"]), spk=L["spk"],
                          cctv=False))
         t += len(w) / SR
     sf.write(os.path.join(clip, "audio", "vo.wav"), vo, SR, subtype="PCM_16")
@@ -582,7 +594,7 @@ def main():
     early(beats)
     seat_legs(beats)
     map_faces(beats)
-    add_talk(beats, times)
+    add_talk(beats, times, extra)
     if os.environ.get("DRY"):                          # 아직 없는 인물·소품은 28편 것으로 대신하거나 빼고 구도만 봄
         sys.path.insert(0, os.path.join(eng, "bounce", "render"))
         src = "".join(open(os.path.join(eng, "bounce", "render", f), encoding="utf8").read() for f in os.listdir(os.path.join(eng, "bounce", "render")) if f.startswith("mg_") and f.endswith(".py"))

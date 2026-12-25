@@ -13,7 +13,8 @@ import overlay as O
 
 def make(src, out):
     im = Image.open(src).convert("RGB").resize((1080, 1920), Image.LANCZOS)
-    im = ImageEnhance.Contrast(ImageEnhance.Color(im).enhance(1.2)).enhance(1.08).convert("RGBA")
+    im = ImageEnhance.Contrast(ImageEnhance.Color(im).enhance(1.2)).enhance(1.06)
+    im = ImageEnhance.Brightness(im).enhance(1.22).convert("RGBA")
     # 글자 안전 구역 (코르소 규칙): 1080x1920 기준 세로 430~1500, 가운데 폭 880 안
     SAFE_Y0, SAFE_Y1, SAFE_W = 430, 1500, 880
     lines = [(1100, "사람 수는 그대로인데", 96, (255, 255, 255), 10), (1244, "밤마다 한 명이", 150, (255, 214, 90), 14), (1402, "가짜로 바뀐다", 160, (255, 214, 90), 16)]

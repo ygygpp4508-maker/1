@@ -32,7 +32,7 @@ except Exception as _e:
     print("lg_kitc:", _e)
 """)
 block(os.path.join(B, "core", "propinfo.py"), "# lg seats C begin", "# lg seats C end", """
-SEATS["lg_ward"] = {"bed": (0.0, 0.0, 0.0, 2.0), "chair": (-3.9, 1.4, -35.0, 1.5)}
+SEATS["lg_ward"] = {"bed": (0.0, 0.0, 0.0, 2.0), "chair": (-4.7, 1.8, -25.0, 1.5)}
 SURFACES["lg_ward"] = {"side": (2.75, -2.5, 4.45, -1.0, 2.5)}
 """)
 print("lg sets C installed ->", sys.argv[1])

@@ -601,7 +601,7 @@ def main():
         for b in beats:
             b["props"] = [p for p in b["props"] if p.get("color") == "none" or p.get("prop") in have]
             b["do"] = [d for d in b["do"] if d.get("do") != "hold" or d["item"] in have]
-        for k_, a_ in {**{k: "sv_on" for k in CAST_MAP}, "bk": "sv_drv", "by": "sv_drv", "sm": "sv_dad", "sy": "sv_dad", "jo": "sv_dad", "gr": "sv_gma", "kd": "sv_girl", "nw": "sv_girl", "gk": "sv_girl"}.items():
+        for k_, a_ in {**{k: "wl_jb" for k in CAST_MAP}, "ru": "wl_kd", "r2": "wl_kd", "nd": "wl_v0", "mo": "wl_v0", "jo": "wl_jo", "jr": "wl_jo", "c0": "wl_sm_y"}.items():
             if not os.path.isdir(os.path.join(eng, "assets", "avatars_classic", CAST_MAP[k_])):
                 CAST_MAP[k_] = a_
     used = {k for b in beats for k in b["place"]}

@@ -16,7 +16,7 @@ def make(src, out):
     im = ImageEnhance.Contrast(ImageEnhance.Color(im).enhance(1.2)).enhance(1.08).convert("RGBA")
     # 글자 안전 구역 (코르소 규칙): 1080x1920 기준 세로 430~1500, 가운데 폭 880 안
     SAFE_Y0, SAFE_Y1, SAFE_W = 430, 1500, 880
-    lines = [(1090, "백 년 동안 아무도 안 연", 92, (255, 255, 255), 10), (1236, "세상에서 제일", 150, (255, 214, 90), 14), (1396, "약한 자물쇠", 170, (255, 214, 90), 16)]
+    lines = [(1100, "버튼이 진짜 내 방 벽에?", 92, (255, 255, 255), 10), (1250, "접속을 끊을 수", 160, (120, 245, 255), 15), (1410, "없는 게임", 175, (255, 214, 90), 16)]
     for y, text, size, col, sw in lines:
         while True:
             t = O.outlined(text, size, col, sw)

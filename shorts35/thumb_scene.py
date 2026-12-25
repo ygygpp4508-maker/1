@@ -8,13 +8,13 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-SCENE = '''    B(DO, {"jb": [1.45, 4.0, 344]}, look=NAJAR,
-      do=[fc("jb", "shock"), pose("jb", {"larm.swing": 76, "larm.raise": 20, "rarm.swing": 30, "rarm.raise": 14}, 0.0, keep=True)],
-      props=[P("lg_lock_h", -1.5, 4.6, 1.2, name="lk", scale=2.3), mk("view", 0.0, 3.2, -4.4, 7.0, 9.4)],
+SCENE = '''    B(AL, {"jh": [1.5, 4.0, 344]}, look=AN,
+      do=[fc("jh", "shock"), pose("jh", {"larm.swing": 76, "larm.raise": 20, "rarm.swing": 30, "rarm.raise": 14}, 0.0, keep=True)],
+      props=[P("lg_btn_big", -1.5, 4.2, 2.6, name="lk", scale=0.55, yaw=8), mk("view", 0.0, 3.2, -4.4, 7.0, 9.4)],
       shots=[vshot(0, "view", size=0.66, el=3, fov=52)]),
 '''
 b = open(os.path.join(HERE, "beats.py"), encoding="utf8").read()
-i = b.index("    # 1 ", b.index("BEATS = ["))
+i = b.index("    # 1a ", b.index("BEATS = ["))
 b = b[:i] + SCENE + b[b.index("    # 2a ", i):]
 tmp = "/tmp/thumb_beats.py"
 open(tmp, "w", encoding="utf8").write(b)

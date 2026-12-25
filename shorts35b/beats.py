@@ -71,7 +71,7 @@ ITEM = {"ec": "rs_hbox", "nn": "rs_hnn", "pr": "rs_hpr", "c0": "rs_h0", "c1": "r
 
 def takeoff(a, b, at, f="smile", d=0.0):
     """로봇 머리 벗기: a(머리 씀)가 두 손으로 잡고, at 에 같은 자리의 b(벗음)로 바뀌며 머리를 옆으로 내려 듦."""
-    return [dict(who=b, do="hide", at=-1.0), pose(a, HEADH, 0, keep=True), pose(b, HEADH, 0, keep=True), hold(b, ITEM[a], 0), fc(b, f),
+    return [dict(who=b, do="hide", at=-1.0), pose(a, HEADH, 0, keep=True), hold(b, ITEM[a], 0), pose(b, HEADH, 0, keep=True), fc(b, f),
             dict(who=a, do="hide", at="%s%+.2f" % (at, d)), dict(who=b, do="show", at="%s%+.2f" % (at, d)), *ramp(b, HEADH, HEADDN, at, d + 0.05, n=7)]
 
 

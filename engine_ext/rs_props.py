@@ -263,7 +263,7 @@ def _bb(k, mode="idle"):
             K["a%d" % s] = _pivot(q, "arm", (s * 0.74, 0.05, 0.98 - z0), lambda e: arm(e, s), rot=(0, -s * 16, 0))
     K["b"] = _pivot(k, "body", (0, 0, 0.3), body)
     F = range(1, 50, 2)
-    turn = -720 if mode == "go" else -72
+    turn = -216 if mode == "go" else -72
     _keys(K["br"], "rotation_euler", [(1, (0, 0, 0)), (49, (0, 0, turn))], "LINEAR", cyc=True, deg=True)
     if mode == "achoo":
         R_, W, E_, A_ = [], [], [], []

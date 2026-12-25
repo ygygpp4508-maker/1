@@ -203,7 +203,7 @@ BEATS = [
     B(HL, dict(G8), look=EVE,
       do=[*fcs("neutral", "br", "cp", "gr", "sg", "dr", "cj", "pm"), fc("sb", "fear"), *still("cp", "gr", "sg", "dr", "cj", "pm", "br")],
       props=[FULL(0.0, 2.4, -1.8, 10.4, 9.4)],
-      shots=[vshot(0, size=0.66, el=8, fov=52)],
+      shots=[vshot(0, size=0.54, el=8, fov=52)],
       sfx=[["fk_stinger", "w1", 0.45], ["fk_drone", 0.0, 0.5]]),
     # 15 강 대장: 다들, 서로 눈을 떼지 마라.
     B(HL, {"cp": [0.0, 5.2, 0]}, look=EVE,
@@ -302,7 +302,7 @@ BEATS = [
       sfx=[["fk_wind", 0.0, 0.35]]),
     B(HL, {"sx": [0.0, 5.8, 0]}, look=DARKL, text="검사는, 내가 맡았다.",
       do=[fc("sx", "determined"), hold("sx", "fk_lantern", 0), pose("sx", LAMP, 0, keep=True)],
-      shots=[solo(0, "sx", 0.66, 0, 0, amount=0.12)],
+      shots=[solo(0, "sx", 0.61, -12, 0, amount=0.04)],
       sfx=[["fk_wind", 0.0, 0.3]]),
     # 27 대장님, 하얀 입김. / 의사 선생님도, 할머니도.
     B(HL, {"cp": [0.0, 5.2, 0]}, look=DARKL, text="대장님, 하얀 입김.",
@@ -375,12 +375,12 @@ BEATS = [
     B(HL, dict(G7), look=DARKL,
       do=[*fcs("neutral", *SEVEN), *still(*SEVEN), *[look(w, 40 if G7[w][0] < 0 else -40, 0, 0.0) for w in SEVEN], *[look(w, 0, 0, "w1") for w in SEVEN]],
       props=[FULL(0.0, 2.8, -1.4, 10.8, 8.0)],
-      shots=[vshot(0, size=0.62, el=3, fov=52)],
+      shots=[vshot(0, size=0.5, el=3, fov=52)],
       sfx=[["fk_turn", "w1", 0.65], ["fk_stinger", "w2", 0.5]]),
     # 35 나는 웃으면서, / 숨을, 내쉬었다.
     B(HL, {"sx": [0.0, 5.8, 0]}, look=DARKL,
       do=[fc("sx", "smile"), hold("sx", "fk_lantern", 0), pose("sx", LAMP, 0, keep=True)],
-      shots=[solo(0, "sx", 0.66, 0, 0, amount=0.16)],
+      shots=[solo(0, "sx", 0.61, -12, 0, amount=0.04)],
       sfx=[["fk_heart", 0.0, 0.5]]),
     # 36 새봄: 하아.
     B(HL, {"sx": [0.0, 6.0, 0]}, look=DARKL, mute=True,

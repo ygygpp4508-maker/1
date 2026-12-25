@@ -125,7 +125,7 @@ def jacket():
     """앞을 연 검은 반팔 후드 재킷: 앞섶과 아랫단, 소매 끝에 굵은 라임 줄."""
     ex = shell(BLACK) + MU.sleeves(BLACK, LIME, 0.12, 1.16, 0.22)
     ex += [("Torso", [(s * 0.5, 0.03, -0.6, 0.18, 2.1, 0.22)], LIME) for s in (-1, 1)]
-    ex += [("Torso", [(s * 0.78, -0.62, 0, 0.66, 0.24, 1.32)], LIME) for s in (-1, 1)] + [("Torso", [(0, -0.62, 0.35, 2.1, 0.2, 0.72)], LIME)]
+    ex += [("Torso", [(s * 0.78, -0.62, -0.03, 0.66, 0.24, 1.3)], LIME) for s in (-1, 1)] + [("Torso", [(0, -0.62, 0.35, 2.1, 0.2, 0.72)], LIME)]
     return ex, [("Torso", lambda: DR.hood_down(0.86, 0.74, 0.7), BLACK_L, "grass")]
 
 

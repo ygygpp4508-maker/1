@@ -17,7 +17,7 @@ import lg_kitc as K
 import sets as S
 
 G, M = K.K, K.M
-PER, FR = 96.0, 48                                                       # 48프레임에 96 (한 프레임 2)
+PER, FR = 72.0, 48                                                       # 48프레임에 72 (한 프레임 1.5)
 
 
 def build(rng, lk):
@@ -102,8 +102,8 @@ def rail(kind, sgn):
         B.box((s * 9.3, -70.0, -6.4), (0.9, 420.0, 2.6), md)
     B.build()
     P = K.SB("lg_v_post")
-    for k in range(6):
-        y = 8.0 + 16.0 * k
+    for k in range(4):
+        y = 9.0 + 18.0 * k
         for s in (-1, 1):
             K.capsule(P, (s * 9.3, y, -5.4), (s * 9.3, y, 1.0), 0.26, md, 16)
             K.ball(P, (s * 9.3, y, 1.5), 0.62, 0.62, 0.62, K.neon(k % 2 * 2, kind, 6), 26, 15)
@@ -112,7 +112,7 @@ def rail(kind, sgn):
     n = 20
     K.tube(P, [(11.4 * math.cos(math.pi * k / n), 0.0, 13.4 + 4.6 * math.sin(math.pi * k / n)) for k in range(n + 1)], 0.8, md, 20, 2)
     K.tube(P, [(10.3 * math.cos(math.pi * k / n), 0.35, 13.4 + 3.6 * math.sin(math.pi * k / n)) for k in range(n + 1)], 0.36, K.neon(1, kind, 5), 16, 2)
-    flow(P.build(shadows=False), sgn, range(-4, 2))
+    flow(P.build(shadows=False), sgn, range(-8, 2))
 
 
 def flow(obs, sgn, copies):
@@ -139,15 +139,15 @@ def tower_block(B, W, x, y, w, d, h, kind, i, rng, near):
     B.box((x, y, h + 0.3), (w + 0.9, d + 0.9, 0.9), m)
     g = i % 6
     a, off = K.neon(i, kind, g), M("lg_c_w0" + kind, {"red": "#6a3058", "soft": "#6a66a8", "off": "#3e4a88"}[kind], 0.7, spec=0.2)
-    pw, ph = 3.4, 2.6
+    pw, ph, pu = 5.0, 3.4, 8.4
     def face(n, u0, put):
-        c = max(1, int((u0 - 1.6) // 5.2))
+        c = max(1, int((u0 + 1.4) // pu))
         for j in range(20):
-            z = h - 3.4 - 5.0 * j
+            z = h - 4.0 - 7.2 * j
             if z < -24.0:
                 break
             for q in range(c):
-                u = (q - (c - 1) / 2) * 5.2
+                u = (q - (c - 1) / 2) * pu
                 put(u, z, a if rng.random() < 0.58 else off)
     face(0, d, lambda u, z, mm: W.box((x - s * w / 2, y + u, z), (0.3, pw, ph), mm))
     face(1, w, lambda u, z, mm: W.box((x + u, y + d / 2, z), (pw, 0.3, ph), mm))
@@ -162,22 +162,22 @@ def city(kind, rng, sgn):
     B, W, N = G.Batch("lg_c_near"), G.Batch("lg_c_win"), K.SB("lg_c_sign")
     i = 0
     for s in (-1, 1):
-        y = -46.0
-        for k, (d, h) in enumerate(((14.0, 3.0), (12.0, 8.5), (16.0, -1.5), (13.0, 10.5), (15.0, 5.0), (14.0, 0.5))):       # 가까운 줄: 길이 합 96
-            h2 = h if s > 0 else (6.0, -2.0, 11.0, 2.0, 7.5, 3.5)[k]
+        y = -36.0
+        for k, (d, h) in enumerate(((13.0, 3.0), (14.0, 8.5), (16.0, -1.5), (15.0, 9.5), (14.0, 4.5))):       # 가까운 줄: 길이 합 72
+            h2 = h if s > 0 else (6.0, -2.0, 9.0, 2.0, 7.0)[k]
             dd = d - 2.4
             w = 11.0 + 2.0 * (k % 2)
             tower_block(B, W, s * (15.2 + w / 2 + 1.2 * (k % 3)), y + d / 2 + 0.6, w, dd, h2, kind, i, rng, True)
             i += 1
-            y += d + 2.0
-        y = -47.0
-        for k, h in enumerate((24.0, 33.0, 19.0, 29.0)):                                                      # 뒷줄: 24 씩
+            y += d
+        y = -37.0
+        for k, h in enumerate((24.0, 33.0, 19.0, 29.0)):                                                      # 뒷줄: 18 씩
             h2 = h if s > 0 else (30.0, 21.0, 34.0, 25.0)[k]
-            tower_block(B, W, s * (42.0 + 3.0 * (k % 2)), y + 11.0, 18.0, 17.0, h2, kind, i + 2, rng, False)
+            tower_block(B, W, s * (42.0 + 3.0 * (k % 2)), y + 9.0, 18.0, 13.4, h2, kind, i + 2, rng, False)
             i += 1
-            y += 24.0
+            y += 18.0
     # 큼직한 네온 그림 (글자 없음): 별, 고리, 물방울, 마름모
-    for s, y, z, q, t in ((1, -22.0, 15.0, 3.8, 0), (-1, -4.0, 16.0, 3.6, 1), (1, 26.0, 13.0, 3.6, 2), (-1, 34.0, 10.0, 3.4, 0)):
+    for s, y, z, q, t in ((1, -28.0, 15.0, 3.8, 0), (-1, -10.0, 16.0, 3.6, 1), (1, 8.0, 13.0, 3.6, 2), (-1, 26.0, 14.0, 3.6, 0)):
         x = s * 31.4
         mm = K.neon((0, 1, 2, 3)[t] + (s > 0), kind, (2, 4, 3, 1)[t])
         K.capsule(N, (s * 34.0, y, z), (s * 31.8, y, z), 0.5, M("lg_c_arm", "#3a3f72", 0.8), 14)
@@ -190,7 +190,7 @@ def city(kind, rng, sgn):
             K.star_shape(N, (x, y, z), q, 0.9, mm, "x", n=4, q=0.62)
     G.bev(B.build(), 0.3)
     b = [o for o in bpy.data.objects if o.name.startswith("lg_c_near")]
-    flow(b + W.build(shadows=False) + N.build(shadows=False), sgn, range(-4, 2))
+    flow(b + W.build(shadows=False) + N.build(shadows=False), sgn, range(-8, 2))
     g = {"red": "#6e1c44", "soft": "#6c5c9c", "off": "#222c62"}[kind]
     B = G.Batch("lg_c_ground")
     B.box((0.0, -100.0, -41.0), (900.0, 900.0, 1.0), M("lg_c_gr" + kind, g, 0.95, spec=0.03))

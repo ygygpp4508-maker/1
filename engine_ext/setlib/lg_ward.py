@@ -184,14 +184,14 @@ def bed(lk, white, wood):
     # 이불
     bl, cr = M("lg_b_blue", "#a8d0ee", 0.95, spec=0.04), M("lg_b_cream", "#fff2d4", 0.95, spec=0.04)
 
-    def arch(y, rx, rz, z0=1.75):
-        return [(x, y, max(0.98, z)) for x, _, z in [(p[0], 0, p[1]) for p in [(o[0], o[1]) for o in K.oval(0.0, z0, 0.0, rx, rz, 56, 6.0)]]]
+    def arch(y, rx, rz, z0=1.75, lo=0.98):
+        return [(x, y, max(lo, z)) for x, _, z in [(p[0], 0, p[1]) for p in [(o[0], o[1]) for o in K.oval(0.0, z0, 0.0, rx, rz, 56, 6.0)]]]
     if lk.get("noblanket"):
         K.rbox("lg_b_fold", (0.0, 3.45, 2.3), (4.5, 1.3, 0.62), bl, bevel=0.26, seg=5)
         K.rbox("lg_b_fold2", (0.0, 3.4, 2.82), (4.4, 1.2, 0.5), cr, bevel=0.22, seg=5)
     else:
         K.loft(B, [arch(y, a, b) for y, a, b in ((1.3, 2.3, 1.2), (1.32, 2.52, 1.62), (2.6, 2.52, 1.62), (3.5, 2.5, 1.46), (3.9, 2.48, 1.16), (4.08, 2.4, 0.94), (4.16, 2.1, 0.6))], bl)
-        K.loft(B, [arch(y, a, b) for y, a, b in ((0.62, 2.3, 1.24), (0.68, 2.5, 1.46), (0.82, 2.6, 1.7), (1.36, 2.6, 1.7), (1.5, 2.56, 1.65), (1.54, 2.4, 1.3))], cr)
+        K.loft(B, [arch(y, a, b, lo=0.9) for y, a, b in ((0.62, 2.3, 1.24), (0.68, 2.5, 1.46), (0.82, 2.6, 1.7), (1.36, 2.6, 1.7), (1.5, 2.56, 1.65), (1.54, 2.4, 1.3))], cr)
     B.build()
 
 
@@ -252,7 +252,7 @@ def drawings(rng):
     yf = YB + 0.16
     pap = [M("lg_d_p%d" % i, c, 0.95, spec=0.03) for i, c in enumerate(("#fffdf6", "#fff6dc", "#f2faff"))]
     B = K.SB("lg_d_line")
-    for i, (cx, cz, w, h, rot, kind) in enumerate(((-1.95, 6.55, 1.9, 1.6, 5.0, "sun"), (-4.05, 6.75, 2.0, 1.6, -4.0, "pair"), (-6.0, 6.3, 1.5, 1.7, 6.0, "star"),
+    for i, (cx, cz, w, h, rot, kind) in enumerate(((-1.95, 6.55, 1.9, 1.6, 5.0, "sun"), (-4.05, 6.75, 2.0, 1.6, -4.0, "pair"), (-6.0, 6.45, 1.5, 1.7, 6.0, "star"),
                                                   (-2.0, 4.35, 1.9, 1.7, -5.0, "house"), (-4.2, 4.55, 1.9, 1.6, 4.0, "cat"), (-6.05, 4.1, 1.5, 1.6, -6.0, "bowl"))):
         a = math.radians(rot)
         K.rbox("lg_d_paper", (cx, yf - 0.05, cz), (w, 0.1, h), pap[i % 3], bevel=0.03, seg=2, rot=(0.0, a, 0.0))

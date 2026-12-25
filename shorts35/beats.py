@@ -56,7 +56,7 @@ TUG0 = {"rarm.swing": 40, "rarm.raise": 30}
 TUG1 = {"rarm.swing": 30, "rarm.raise": 66}
 ARMSUP = {"arms.swing": (14, 14), "arms.raise": (104, 104), "head.nod": -4}
 BTN = lambda p="lg_btn", **kw: P(p, 0.0, -5.86, BTNZ, name="bt", scale=1.5, **kw)
-BWALL = lambda w=6.4, h=7.2, z=0.0: FULL(0.0, -4.6, z, w, h)
+BWALL = lambda w=7.0, h=7.6, z=-0.1, x=0.6: FULL(x, -4.6, z, w, h)
 BIGB = mk("cv", 0.0, 5.0, 1.0, 5.6, 4.6)
 ZR = mk("cv", 0.0, 4.6, 1.4, 5.2, 4.8)
 
@@ -89,7 +89,7 @@ BEATS = [
       sfx=[["lg_comic", 0.0, 0.4]]),
     # 4 나는, 버튼을, 꾹 눌러 봤다.
     B(RM, {}, look=RN,
-      props=[P("lg_btn_press", 0.0, 5.0, 1.9, name="bp", scale=0.8, delay="w2"), BIGB],
+      props=[P("lg_btn_press", 0.0, 5.0, 1.9, name="bp", scale=0.72, delay="w2"), BIGB],
       shots=[vshot(0, size=0.58, el=0)],
       sfx=[["lg_press", "w2+0.2", 0.6], ["lg_hum", 0.0, 0.3]]),
     # 5a 제로: 접속을, 끊을 수 없습니다.
@@ -148,7 +148,7 @@ BEATS = [
     # 9b 똑같이 넘어졌다.
     B(AL, {"jh": [1.9, 3.4, 30]}, look=AN, text="똑같이 넘어졌다.",
       do=[fc("jh", "suspicious"), look("jh", 14, 14, 0.0), pose("jh", THINK, 0, keep=True)],
-      props=[P("lg_cat", -0.7, 4.6, 0.0, name="ct"), FULL(0.0, 4.0, 0.0, 6.6, 6.2)],
+      props=[P("lg_cat", -0.5, 4.6, 0.0, name="ct"), FULL(-0.1, 4.0, 0.0, 7.4, 7.0)],
       shots=[vshot(0, size=0.56, el=6, fov=54)],
       sfx=[["lg_trip", 0.6, 0.5], ["lg_comic", 1.0, 0.35]]),
     # 10a 국숫집 아주머니는,
@@ -168,8 +168,8 @@ BEATS = [
       shots=[solo(0, "nd", 0.52, 4, 0, amount=0.12)],
       sfx=[["lg_soft", 0.0, 0.35], ["lg_city", 0.0, 0.25]]),
     # 12a 그리고 이 도시의 비는,
-    B(AL, {"jh": [0.0, 2.6, 0], "c1": [3.4, -2.0, 20], "c2": [-1.8, -4.0, 0]}, look=AN, text="그리고 이 도시의 비는,",
-      do=[fc("jh", "awe"), look("jh", 0, -22, 0.0), stroll("c1", 3.0, 2.0, 0.5, 0.55, at=-0.5), stroll("c2", -2.0, 0.0, 0.5, 0.55, at=-0.5)],
+    B(AL, {"jh": [-0.7, 2.6, 0], "c1": [4.4, 1.7, 300], "c2": [1.0, -6.0, 0]}, look=AN, text="그리고 이 도시의 비는,",
+      do=[fc("jh", "awe"), look("jh", 0, -22, 0.0), stroll("c1", 3.0, 1.7, 0.5, 0.55, at=-0.5), stroll("c2", 0.8, -1.0, 0.5, 0.55, at=-0.5)],
       props=[P("lg_rain", 0.0, 4.0, 0.0, name="rn"), FULL(0.0, 2.0, 0.0, 7.4, 8.2)],
       shots=[vshot(0, size=0.60, el=4, fov=56)],
       sfx=[["lg_rain", 0.0, 0.5]]),
@@ -200,13 +200,13 @@ BEATS = [
       shots=[solo(0, "ru", 0.46, 4, 3, fov=54)],
       sfx=[["lg_ting", 0.0, 0.45]]),
     # 16a 맞아.
-    B(AL, {"jh": [2.2, 4.4, 25], "ru": [-1.6, 5.2, 335]}, look=AN, text="맞아.",
+    B(AL, {"jh": [2.4, 4.4, 25], "ru": [-1.9, 5.0, 335]}, look=AN, text="맞아.",
       do=[fc("jh", "flustered"), look("jh", 22, 12, 0.0), fc("ru", "calm_sad"), look("ru", -18, -14, 0.0), *ramp("ru", {}, {"head.nod": 10}, 0.1, 0.0)],
-      shots=[duo(0, ["jh", "ru"], 0.35, 0, 4)],
+      shots=[duo(0, ["jh", "ru"], 0.33, 0, 4)],
       sfx=[["lg_city", 0.0, 0.25]]),
     # 16b 네 방도,
     B(RM, {}, look=RN, text="네 방도,",
-      props=[BTN(), BWALL(7.4, 8.0, -0.2)],
+      props=[BTN(), BWALL(7.4, 8.0, -0.2, 0.0)],
       shots=[vshot(0, size=0.60, el=4, fov=56)],
       sfx=[["lg_flash", 0.0, 0.35]]),
     # 16c 저 하늘도, 전부 게임이야.
@@ -237,8 +237,8 @@ BEATS = [
       shots=[vshot(0, size=0.60, el=0, fov=54)],
       sfx=[["lg_flash", 0.0, 0.4], ["lg_deny", "w3", 0.4]]),
     # 19b 모두 나갔는데,
-    B(AL, {"jh": [0.0, 4.6, 0], "c1": [3.4, 1.4, 180], "c2": [-3.3, 1.8, 180], "c3": [1.2, -1.0, 180]}, look=AR, text="모두 나갔는데,",
-      do=[fc("jh", "worried"), look("jh", 20, 0, 0.0), stroll("c1", 2.6, -6.0, 0.55, 0.6, at=-0.5), stroll("c2", -2.4, -6.0, 0.55, 0.6, at=-0.5), stroll("c3", 0.8, -7.0, 0.55, 0.6, at=-0.5)],
+    B(AL, {"jh": [0.0, 4.6, 0], "c1": [2.3, 1.7, 90], "c2": [-2.3, 2.2, 270], "c3": [1.0, 0.0, 180]}, look=AR, text="모두 나갔는데,",
+      do=[fc("jh", "worried"), look("jh", 20, 0, 0.0), stroll("c1", 6.5, 2.9, 0.4, 0.5, at=0.1), stroll("c2", -6.5, 3.0, 0.4, 0.5, at=0.1), stroll("c3", 0.8, -7.0, 0.55, 0.6, at=-0.5)],
       props=[FULL(0.0, 2.0, 0.0, 8.0, 8.4)],
       shots=[vshot(0, size=0.60, el=5, fov=56)],
       sfx=[["lg_run", 0.0, 0.4]]),
@@ -253,9 +253,9 @@ BEATS = [
       shots=[solo(0, "jh", 0.52, -5, 0)],
       sfx=[["lg_city", 0.0, 0.25], ["lg_quest", "w1", 0.3]]),
     # 21a 루아: 그건, 네가 찾아야 해.
-    B(AL, {"jh": [2.2, 4.4, 25], "ru": [-1.6, 5.2, 335]}, look=AN, text="그건, 네가 찾아야 해.",
+    B(AL, {"jh": [2.4, 4.4, 25], "ru": [-1.9, 5.0, 335]}, look=AN, text="그건, 네가 찾아야 해.",
       do=[fc("jh", "worried"), look("jh", 22, 12, 0.0), fc("ru", "determined"), look("ru", -18, -14, 0.0), *ramp("ru", {}, {"larm.swing": 60, "larm.raise": 10}, "w1", 0.0)],
-      shots=[duo(0, ["jh", "ru"], 0.35, 0, 4)],
+      shots=[duo(0, ["jh", "ru"], 0.33, 0, 4)],
       sfx=[["lg_soft", 0.0, 0.3]]),
     # 21b 내가 말하면, 소용없어.
     B(AL, {"ru": [0.0, 6.0, 0]}, look=AN, text="내가 말하면, 소용없어.",
@@ -343,7 +343,7 @@ BEATS = [
       sfx=[["lg_train", 0.0, 0.2]]),
     # 31a 천 일 전, 당신이, 울었습니다.
     B(AL, {"jh": [0.0, 4.4, 0]}, look=AOFF, text="천 일 전, 당신이, 울었습니다.",
-      do=[fc("jh", "cry"), pose("jh", {"arms.swing": (54, 54), "arms.raise": (-30, -30), "torso.pitch": 10, "head.nod": 12}, 0, keep=True)],
+      do=[fc("jh", "cry"), pose("jh", {"arms.swing": (54, 54), "arms.raise": (-30, -30), "torso.pitch": 8, "head.nod": 2}, 0, keep=True)],
       props=[FULL(0.0, 3.4, 0.0, 7.0, 7.4)],
       shots=[vshot(0, size=0.58, el=6, fov=54)],
       sfx=[["lg_flash", 0.0, 0.45], ["lg_tear", "w3", 0.45]]),
@@ -376,7 +376,7 @@ BEATS = [
       sfx=[["lg_hum", 0.0, 0.4]]),
     # 34 삐뚤빼뚤한, 크레파스 글씨였다.
     B(RM, {}, look=RN,
-      props=[P("lg_btn_big", 0.0, 5.0, 1.9, name="bb", scale=0.8), BIGB],
+      props=[P("lg_btn_big", 0.0, 5.0, 1.9, name="bb", scale=0.7), BIGB],
       shots=[vshot(0, size=0.66, el=0)],
       sfx=[["lg_crayon", 0.1, 0.55], ["lg_truth", "w1", 0.3]]),
     # 35a 지한: 나, 이 글씨 알아.
@@ -426,7 +426,7 @@ BEATS = [
       sfx=[["lg_soft", 0.0, 0.4]]),
     # 39b 그건, 엄마가 매일, 내 귀에, 해 준 말이었다.
     B(WD, {"jr": [0.0, 0.0, 0], "mo": [-2.6, 1.0, 320]}, look=WDAWN, text="그건, 엄마가 매일, 내 귀에, 해 준 말이었다.",
-      do=[seat("jr", "bed"), fc("jr", "sleep"), fc("mo", "tearsmile"), look("mo", -16, 14, 0.0), pose("mo", {"torso.pitch": 14, "arms.swing": (54, 54), "arms.raise": (-6, -6)}, 0, keep=True)],
+      do=[seat("jr", "bed"), pose("jr", {"arms.swing": (34, 34), "arms.raise": (-14, -14)}, 0, keep=True), fc("jr", "sleep"), fc("mo", "tearsmile"), look("mo", -16, 14, 0.0), pose("mo", {"torso.pitch": 14, "arms.swing": (54, 54), "arms.raise": (-6, -6)}, 0, keep=True)],
       props=[FULL(-0.8, 0.8, 0.8, 6.6, 6.8)],
       shots=[vshot(0, size=0.60, el=6, fov=54)],
       sfx=[["lg_warm", 0.0, 0.45]]),
@@ -446,9 +446,9 @@ BEATS = [
       shots=[vshot(0, size=0.56, el=0, fov=54)],
       sfx=[["lg_soft", 0.0, 0.4]]),
     # 42b 안녕히, 가세요.
-    B(TR, {"jh": [2.1, 4.6, 30], "ru": [0.2, 5.4, 350]}, look=TS, text="안녕히, 가세요.",
+    B(TR, {"jh": [2.2, 4.4, 28], "ru": [-0.2, 1.0, 350]}, look=TS, text="안녕히, 가세요.",
       do=[fc("jh", "tearsmile"), look("jh", 14, -8, 0.0), pose("jh", WAVEH2, 0, keep=True), fc("ru", "smile"), look("ru", -20, -14, 0.0)],
-      props=[P("lg_zero_smile", -2.2, 3.4, 2.8, name="ze", yaw=342), FULL(0.0, 4.4, 0.0, 7.2, 7.4)],
+      props=[P("lg_zero_smile", -2.4, 3.2, 3.3, name="ze", yaw=342, scale=0.9), FULL(0.0, 4.0, 0.0, 8.2, 8.2)],
       shots=[vshot(0, size=0.60, el=2, fov=54)],
       sfx=[["lg_warm", 0.0, 0.45]]),
     # 43a 도시의 불이, 하나씩, 꺼졌다.
@@ -457,19 +457,19 @@ BEATS = [
       shots=[vshot(0, size=0.60, el=4, fov=58)],
       sfx=[["lg_shut", 0.0, 0.55]]),
     # 43b 나는, 버튼을 눌렀다.
-    B(RM, {"jh": [2.1, -2.9, 184]}, look=ROFF, text="나는, 버튼을 눌렀다.",
+    B(RM, {"jh": [2.7, -2.9, 184]}, look=ROFF, text="나는, 버튼을 눌렀다.",
       do=[pose("jh", HAND0, 0, keep=True), *ramp("jh", HAND0, PUSH, "w0", 0.2, n=8)],
       props=[BTN(), BWALL()],
       shots=[vshot(0, size=0.60, el=3, fov=54)],
       sfx=[["lg_press", "w2", 0.6], ["lg_wake", "w2+0.3", 0.5]]),
     # 44a 눈을 뜨자,
     B(WD, {"jr": [0.0, 0.0, 0]}, look=WDAWN, text="눈을 뜨자,",
-      do=[seat("jr", "bed"), fc("jr", "sleep"), fc("jr", "neutral", 0.5), fc("jr", "awe", 0.9)],
+      do=[seat("jr", "bed"), pose("jr", {"arms.swing": (34, 34), "arms.raise": (-14, -14)}, 0, keep=True), fc("jr", "sleep"), fc("jr", "neutral", 0.5), fc("jr", "awe", 0.9)],
       shots=[solo(0, "jr", 0.46, 0, 6, fov=52)],
       sfx=[["lg_wake", 0.2, 0.5]]),
     # 44b 엄마가, 내 손을, 꼭 잡고 있었다.
     B(WD, {"jr": [0.0, 0.0, 0], "mo": [-2.6, 1.0, 320]}, look=WDAWN, text="엄마가, 내 손을, 꼭 잡고 있었다.",
-      do=[seat("jr", "bed"), fc("jr", "teary"), look("jr", -30, 0, 0.0), fc("mo", "tearsmile"), look("mo", -16, 10, 0.0), pose("mo", {"torso.pitch": 10, "arms.swing": (58, 58), "arms.raise": (-6, -6)}, 0, keep=True)],
+      do=[seat("jr", "bed"), pose("jr", {"arms.swing": (34, 34), "arms.raise": (-14, -14)}, 0, keep=True), fc("jr", "teary"), look("jr", -30, 0, 0.0), fc("mo", "tearsmile"), look("mo", -16, 10, 0.0), pose("mo", {"torso.pitch": 10, "arms.swing": (58, 58), "arms.raise": (-6, -6)}, 0, keep=True)],
       props=[FULL(-0.8, 0.8, 0.8, 6.6, 6.8)],
       shots=[vshot(0, size=0.62, el=6, fov=54)],
       sfx=[["lg_warm", 0.0, 0.45]]),
@@ -516,7 +516,7 @@ BEATS = [
       shots=[vshot(0, size=0.60, el=3, fov=54)],
       sfx=[["lg_morning", 0.0, 0.4], ["lg_ting", "w4", 0.4]]),
     # 50 꾹 누르면, 소리가 난다.
-    B(RM, {"jo": [2.1, -2.9, 184]}, look=RREAL,
+    B(RM, {"jo": [2.7, -2.9, 184]}, look=RREAL,
       do=[pose("jo", HAND0, 0, keep=True), *ramp("jo", HAND0, PUSH, 0.1, 0.0, n=8)],
       props=[BTN("lg_btn_paper"), BWALL()],
       shots=[vshot(0, size=0.60, el=3, fov=54)],
@@ -532,9 +532,9 @@ BEATS = [
       shots=[solo(0, "jo", 0.54, 4, 0, amount=0.14)],
       sfx=[["lg_ting", 0.0, 0.35]]),
     # 52b 지금, 로그아웃!
-    B(RM, {"jo": [1.9, 4.0, 20], "r2": [-1.8, 4.4, 340]}, look=RREAL, text="지금, 로그아웃.",
-      do=[fc("jo", "laugh"), fc("r2", "laugh"), *ramp("jo", {}, ARMSUP, "w1", -0.1), *ramp("r2", {}, ARMSUP, "w1", 0.05)],
-      props=[BTN("lg_btn_paper"), FULL(0.0, 2.4, 0.0, 7.4, 7.8)],
+    B(RM, {"jo": [2.1, 4.0, 12], "r2": [-2.1, 4.2, 348]}, look=RREAL, text="지금, 로그아웃.",
+      do=[fc("jo", "laugh"), fc("r2", "laugh"), *ramp("jo", {}, {"rarm.swing": 14, "rarm.raise": 112, "head.nod": -4}, "w1", -0.1), *ramp("r2", {}, {"larm.swing": 14, "larm.raise": 112, "head.nod": -4}, "w1", 0.05)],
+      props=[BTN("lg_btn_paper"), FULL(0.0, 2.4, 0.0, 8.8, 8.8)],
       shots=[vshot(0, size=0.60, el=4, fov=54)],
       sfx=[["lg_warm", 0.0, 0.5], ["lg_morning", 0.0, 0.35]]),
 ]

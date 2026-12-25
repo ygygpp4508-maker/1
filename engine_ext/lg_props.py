@@ -913,9 +913,9 @@ def lg_crayon(k):
     """노란 크레파스 (손 소품, 길이 1.9, 원점 = 쥐는 자리, 심이 앞 위로 기울어짐)."""
     def c(kk):
         kk.cyl(0.17, 1.25, (0, 0, 0.0), YEL, sides=36, rough=0.7, bevel=0.03)
-        kk.cyl(0.185, 0.72, (0, 0, -0.1), "#ff9d2e", sides=36, rough=0.85, bevel=0.02)
+        kk.cyl(0.21, 0.72, (0, 0, -0.1), "#ff9d2e", sides=36, rough=0.85, bevel=0.02)
         for z in (0.2, -0.4):
-            kk.cyl(0.2, 0.07, (0, 0, z), NAVY, sides=36, rough=0.85, bevel=0.015)
+            kk.cyl(0.25, 0.09, (0, 0, z), NAVY, sides=36, rough=0.85, bevel=0.015)
         kk.cyl(0.15, 0.36, (0, 0, 0.79), YEL, r2=0.07, sides=32, rough=0.75, bevel=0.0)
         kk.sphere(0.072, (0, 0, 0.965), YEL, rough=0.75)
     _pivot(k, "c", (0, 0, 0), lambda kk: _pivot(kk, "cc", (0, 0, 0.25), c), rot=(-38, 0, 0))
@@ -934,12 +934,12 @@ def lg_ladle(k):
 
 
 def lg_trophy(k):
-    """작은 트로피 (손 소품, 폭 1.4, 높이 2.1, 원점 = 받침 아래)."""
+    """작은 트로피 (손 소품, 폭 1.4, 높이 2.4, 원점 = 받침 아래)."""
     k.cyl(0.42, 0.3, (0, 0, 0.15), "#3b2f6b", sides=44, rough=0.5, bevel=0.05)
-    _crisp(_lathe(k, [(0, 0.26), (0.3, 0.3), (0.13, 0.46), (0.1, 0.8), (0.12, 1.05), (0.34, 1.2), (0.5, 1.5), (0.56, 2.0), (0.6, 2.06), (0.5, 2.06), (0.44, 1.55), (0, 1.35)], GOLD, sides=56, rough=0.25), 40)
+    _crisp(_lathe(k, [(0, 0.26), (0.3, 0.3), (0.13, 0.46), (0.1, 0.8), (0.12, 1.34), (0.34, 1.48), (0.5, 1.78), (0.56, 2.28), (0.6, 2.34), (0.5, 2.34), (0.44, 1.83), (0, 1.63)], GOLD, sides=56, rough=0.25), 40)
     for s in (1, -1):
-        _stube(k, [(s * 0.5, 0, 1.9), (s * 0.78, 0, 1.86), (s * 0.76, 0, 1.52), (s * 0.44, 0, 1.38)], 0.06, GOLD_DK, sides=14, rough=0.3)
-    st = [((0.21 if i % 2 == 0 else 0.095) * math.sin(TAU * i / 10), 1.72 + (0.21 if i % 2 == 0 else 0.095) * math.cos(TAU * i / 10)) for i in range(10)]
+        _stube(k, [(s * 0.5, 0, 2.18), (s * 0.78, 0, 2.14), (s * 0.76, 0, 1.80), (s * 0.44, 0, 1.66)], 0.06, GOLD_DK, sides=14, rough=0.3)
+    st = [((0.21 if i % 2 == 0 else 0.095) * math.sin(TAU * i / 10), 2.00 + (0.21 if i % 2 == 0 else 0.095) * math.cos(TAU * i / 10)) for i in range(10)]
     _bevel(_prism(k, st, 0.14, "#fff6d6", "xz", 0.54, rough=0.4, emit=0.1), 0.02)
 
 
@@ -979,7 +979,7 @@ SIZES = {
     "lg_tear_drop": dict(size=(3.6, 2.7, 7.0)), "lg_tickets": dict(size=(3.0, 0.3, 5.2)), "lg_confetti": dict(size=(10.0, 4.0, 11.0)),
     "lg_headset": dict(size=(1.97, 0.84, 1.6), hand=True, grip=(0.0, 0.05, -0.85), hold_rot=_R90), "lg_crayon": dict(size=(0.4, 1.3, 1.6), hand=True, grip=(0.0, 0.0, -0.8), hold_rot=_R90),
     "lg_bowl_h": dict(size=(2.1, 2.1, 1.15), hand=True, grip=(-1.5, -0.5, -1.12), hold_rot=_R90), "lg_ladle": dict(size=(0.84, 0.9, 2.6), hand=True, grip=(0.0, -0.62, -0.78), hold_rot=_R90),
-    "lg_trophy": dict(size=(1.6, 1.2, 2.1), hand=True, grip=(0.0, -0.82, -0.78), hold_rot=_R90),
+    "lg_trophy": dict(size=(1.6, 1.2, 2.4), hand=True, grip=(0.0, -0.82, -0.78), hold_rot=_R90),
 }
 VIEW = {"lg_btn": (0, 0, None, (0.2, 0.16, 0.3), -2), "lg_btn_big": (0, 0), "lg_btn_press": (20, 5), "lg_btn_red": (0, 0, None, (0.2, 0.16, 0.3), -3), "lg_btn_paper": (0, 0, None, (0.4, 0.3, 0.25), -2),
         "lg_menu": (0, 0), "lg_quest": (0, 0), "lg_quest_ok": (0, 0), "lg_del": (0, 0), "lg_day": (0, 0), "lg_drones": (0, 0, ((-8, -1, 5), (8, 1, 18))), "lg_drone": (14, 4, None, None, -2),

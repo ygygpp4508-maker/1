@@ -108,6 +108,14 @@ def _nojump(S, U):
     return S
 
 
+def _wisps(k, spots):
+    """물결치며 오르는 가는 흰 김 줄기 (x, y, 아래 z, 시작 각). 나선을 돌려 위로 흐르게 보임, 48 반복, 높이 1.15."""
+    B = [(0.13 * math.cos(6.0 * u), 0.13 * math.sin(6.0 * u), 1.15 * u, 0.012 + 0.085 * math.sin(math.pi * min(1.0, 0.06 + 0.94 * u)) ** 0.8) for u in (n / 30 for n in range(31))]
+    for x, y, z0, a0 in spots:
+        w = _pivot(k, "smoke_w", (x, y, z0), lambda q: _blob(q, B, "#ffffff", voxel=0.02, smooth=3, rough=1.0, emit=0.45))
+        _keys(w, "rotation_euler", [(1, (0, 0, a0)), (49, (0, 0, a0 - 360))], "LINEAR", cyc=True, deg=True)
+
+
 def _puffs(k, name, spots, P0, path, cols, R, gate=(0.25, 0.4), vary=0.3):
     """불투명한 덩이가 path(i, q) 를 따라가며 커졌다 작아져 사라짐 (P0 반복). q = 0..1"""
     for i, ph in enumerate(spots):
@@ -467,7 +475,7 @@ def _dropline(R, n=40):
 def rs_oil(k):
     """기름 컵 클로즈업 (컵 폭 2.6, 빨대까지 폭 3.6, 높이 4.8, 원점 = 바닥, 김 48 반복). 앞 위 15~35도에서 까만 기름이 보임."""
     _cup(k, 1.3)
-    _puffs(k, "smoke", (0.0, 0.33, 0.67), 48, lambda i, q: (-0.35 + 0.3 * (i - 1) + 0.12 * math.sin(TAU * q + 2 * i), 0.1, 3.0 + 1.7 * q), SMOKE, 0.30)
+    _wisps(k, ((0.42, 0.15, 3.05, 0), (-0.42, 0.15, 3.05, 150)))
 
 
 def rs_growl(k):
@@ -772,10 +780,7 @@ def rs_lunch(k):
         _stube(q, P_, 0.032, "#e89a2c", sides=10, rough=0.7)
     for i in range(4):
         _pivot(k, "egg", (1.17 - 0.78 * i, 1.0, 0.36), egg, rot=(0, 0, 6 * math.sin(2 * i)))
-    for x, z0, a0 in ((1.42, 1.42, 0), (0.84, 1.46, 140), (-0.84, 1.18, 70), (-1.42, 1.14, 220)):   # 물결치며 오르는 가는 김 줄기 (나선을 돌려 위로 흐르게)
-        B = [(0.13 * math.cos(6.0 * u), 0.13 * math.sin(6.0 * u), 1.15 * u, 0.012 + 0.085 * math.sin(math.pi * min(1.0, 0.06 + 0.94 * u)) ** 0.8) for u in (n / 30 for n in range(31))]
-        w = _pivot(k, "smoke_w", (x, -0.46, z0), lambda q: _blob(q, B, "#ffffff", voxel=0.02, smooth=3, rough=1.0, emit=0.45))
-        _keys(w, "rotation_euler", [(1, (0, 0, a0)), (49, (0, 0, a0 - 360))], "LINEAR", cyc=True, deg=True)
+    _wisps(k, ((1.42, -0.46, 1.42, 0), (0.84, -0.46, 1.46, 140), (-0.84, -0.46, 1.18, 70), (-1.42, -0.46, 1.14, 220)))
 
 
 def rs_heads(k):

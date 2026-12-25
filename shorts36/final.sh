@@ -7,7 +7,7 @@ E=/home/user/eng/bounce; C=$E/clips/fake_shelter
 RES=${RES:-"/mnt/project-files/36편_밤마다_한_명이_가짜로_바뀌는_대피소/render"}
 for i in ${SEGLIST:-$(seq 0 ${LAST:-83})}; do
   d=$C/segs/$i; rm -rf $d; mkdir -p $d/frames
-  m="$RES/seg_$(printf %02d $i).mp4"
+  m="$RES/seg_$(printf %02d $i).mp4"; [ -s "$RES/fix/seg_$(printf %02d $i).mp4" ] && m="$RES/fix/seg_$(printf %02d $i).mp4"
   if [ -f /tmp/main36/$i/frames/0001.png ] && [ ! -f "$m" ] && grep -q DONE$i /tmp/main36/$i.log; then
     cp /tmp/main36/$i/frames/*.png $d/frames/
   else

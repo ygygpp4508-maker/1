@@ -219,6 +219,7 @@ CARRY_MOP = {"rarm.swing": 150, "rarm.raise": 16, "larm.swing": 4}      # 걸레
 STAND_MOP = {"rarm.swing": 60, "rarm.raise": 6, "larm.swing": 4, "head.nod": -4}
 CAST_ARMS = {"arms.swing": (105, 105), "arms.raise": (14, 14), "head.nod": -10, "torso.pitch": -2, "lleg.swing": 14, "rleg.swing": -12}
 
+KID = 0.7
 CAST_MAP = {"sb": "fk_sb", "ss": "fk_sb_s", "df": "fk_sb_d", "br": "fk_br", "bs": "fk_br_s", "db": "fk_br_d", "cp": "fk_cp", "dc": "fk_cp_d", "dr": "fk_dr", "dd": "fk_dr_d",
             "gr": "fk_gr", "dg": "fk_gr_d", "cj": "fk_cj", "dj": "fk_cj_d", "pm": "fk_pm", "dp": "fk_pm_d", "sg": "fk_sg", "ds": "fk_sg_d"}
 HL, ST, LF, OU, DG, VL, DP = "fk_hall", "fk_store", "fk_lift", "fk_out", "fk_dig", "fk_vill", "fk_deep"
@@ -606,6 +607,10 @@ def main():
             if not os.path.isdir(os.path.join(eng, "assets", "avatars_classic", CAST_MAP[k_])):
                 CAST_MAP[k_] = a_
     used = {k for b in beats for k in b["place"]}
+    for b in beats:                       # 보리는 일곱 살: 엔진이 avatar 의 height 를 쓰지 않으므로 몸 전체 크기를 직접 줄임
+        kid = {k: KID for k in ("br", "bs", "db") if k in b["place"]}
+        if kid:
+            b["talls"] = {**kid, **b.get("talls", {})}
     json.dump(dict(cast={k: v for k, v in CAST_MAP.items() if k in used}, belly=False, beats=beats), open(os.path.join(clip, "plan.json"), "w"), ensure_ascii=False, indent=1)
     story = os.path.join(clip, "story.py")
     open(story, "w").write("import os, sys\nsys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "

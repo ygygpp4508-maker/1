@@ -53,7 +53,7 @@ TAKEOFF = {"arms.swing": (150, 150), "arms.raise": (-10, -10), "head.nod": 6}
 RPS_A = {"rarm.swing": 112, "rarm.raise": 6, "larm.swing": 10}
 RPS_B = {"rarm.swing": 76, "rarm.raise": 2, "larm.swing": 10, "torso.pitch": 4}
 TUG0 = {"rarm.swing": 40, "rarm.raise": 30}
-TUG1 = {"rarm.swing": 30, "rarm.raise": 66}
+TUG1 = {"rarm.swing": 34, "rarm.raise": 44}
 ARMSUP = {"arms.swing": (14, 14), "arms.raise": (104, 104), "head.nod": -4}
 BTN = lambda p="lg_btn", **kw: P(p, 0.0, -5.86, BTNZ, name="bt", scale=1.5, **kw)
 BWALL = lambda w=7.0, h=7.6, z=-0.1, x=0.6: FULL(x, -4.6, z, w, h)
@@ -113,8 +113,8 @@ BEATS = [
       shots=[solo(0, "jh", 0.47, 5, -3, amount=0.12)],
       sfx=[["lg_city", 0.0, 0.35], ["lg_ting", "w2", 0.45]]),
     # 7b 달리기도,
-    B(AL, {"jh": [1.1, -2.6, 0], "c0": [-2.2, -4.6, 0]}, look=AN, text="달리기도,",
-      do=[run("jh", 1.2, 6.4, at=-0.6), run("c0", -2.2, 3.0, at=-0.6), fc("jh", "cheer"), fc("c0", "scream")],
+    B(AL, {"jh": [1.1, -2.6, 0], "c0": [0.3, -3.0, 0]}, look=AN, text="달리기도,",
+      do=[run("jh", 1.2, 6.4, at=-0.6), run("c0", -2.0, 3.4, at=-0.6), fc("jh", "cheer"), fc("c0", "scream")],
       props=[FULL(0.0, 5.0, 0.0, 7.0, 7.4)],
       shots=[vshot(0, size=0.60, el=4, fov=54)],
       sfx=[["lg_dash", 0.0, 0.5], ["lg_run", 0.0, 0.4]]),
@@ -190,7 +190,7 @@ BEATS = [
       shots=[solo(0, "ru", 0.46, -4, 3, fov=54, amount=0.12)],
       sfx=[["lg_sting", 0.0, 0.3], ["lg_ting", "w1", 0.45]]),
     # 14b 내 소매를 잡았다.
-    B(AL, {"jh": [1.35, 4.6, 15], "ru": [-1.25, 5.2, 340]}, look=AN, text="내 소매를 잡았다.",
+    B(AL, {"jh": [1.75, 4.6, 15], "ru": [-1.5, 5.0, 340]}, look=AN, text="내 소매를 잡았다.",
       do=[fc("jh", "shock"), look("jh", 24, 16, 0.0), fc("ru", "smile"), look("ru", -20, -14, 0.0), pose("ru", TUG0, 0, keep=True), *ramp("ru", TUG0, TUG1, "w0", 0.0)],
       shots=[duo(0, ["jh", "ru"], 0.37, 0, 4)],
       sfx=[["lg_tug", 0.2, 0.55]]),
@@ -299,7 +299,7 @@ BEATS = [
       shots=[vshot(0, size=0.60, el=7, fov=58)],
       sfx=[["lg_train", 0.0, 0.5], ["lg_run", 0.0, 0.45]]),
     # 26b 뛰어올랐다.
-    B(TR, {"jh": [1.4, 5.0, 10], "ru": [-1.7, 5.6, 348]}, look=TRR, text="뛰어올랐다.",
+    B(TR, {"jh": [2.0, 5.0, 10], "ru": [-2.0, 5.4, 348]}, look=TRR, text="뛰어올랐다.",
       do=[fc("jh", "cheer"), fc("ru", "excited"), pose("jh", {"arms.swing": (24, 24), "arms.raise": (74, 74), "lleg.swing": 24, "rleg.swing": -14}, 0, keep=True), pose("ru", {"arms.swing": (24, 24), "arms.raise": (80, 80), "lleg.swing": -14, "rleg.swing": 24}, 0, keep=True)],
       shots=[duo(0, ["jh", "ru"], 0.35, 0, 3, amount=0.1)],
       sfx=[["lg_jump", 0.0, 0.55], ["lg_train", 0.0, 0.4]]),
@@ -315,9 +315,9 @@ BEATS = [
       shots=[solo(0, "jh", 0.36, 0, 1, fov=56)],
       sfx=[["lg_gift", 0.0, 0.5], ["lg_gift", "w1", 0.5]]),
     # 28a 제로: 왕관도, 케이크도 드립니다.
-    B(TR, {"jh": [2.0, 4.4, 8], "ru": [-1.8, 5.2, 352]}, look=TRR, text="왕관도, 케이크도 드립니다.",
+    B(TR, {"jh": [2.3, 4.4, 8], "ru": [-2.1, 5.0, 352]}, look=TRR, text="왕관도, 케이크도 드립니다.",
       do=[fc("jh", "flustered"), fc("ru", "pout"), look("jh", 0, -14, 0.0), look("ru", 0, -14, 0.0)],
-      props=[P("lg_drone_crown", 2.0, 4.2, 5.4, name="d1"), P("lg_drone_cake", -1.9, 2.6, 4.2, name="d2"), FULL(0.0, 4.0, 0.0, 7.2, 8.2)],
+      props=[P("lg_drone_crown", 2.3, 4.2, 5.4, name="d1"), P("lg_drone_cake", -2.2, 2.6, 4.2, name="d2"), FULL(0.0, 4.0, 0.0, 8.0, 8.4)],
       shots=[vshot(0, size=0.60, el=3, fov=56)],
       sfx=[["lg_gift", 0.0, 0.5], ["lg_gift", "w1", 0.5], ["lg_train", 0.0, 0.3]]),
     # 28b 그러니, 가지 마세요.
@@ -427,7 +427,7 @@ BEATS = [
     # 39b 그건, 엄마가 매일, 내 귀에, 해 준 말이었다.
     B(WD, {"jr": [0.0, 0.0, 0], "mo": [-2.6, 1.0, 320]}, look=WDAWN, text="그건, 엄마가 매일, 내 귀에, 해 준 말이었다.",
       do=[seat("jr", "bed"), pose("jr", {"arms.swing": (34, 34), "arms.raise": (-14, -14)}, 0, keep=True), fc("jr", "sleep"), fc("mo", "tearsmile"), look("mo", -16, 14, 0.0), pose("mo", {"torso.pitch": 14, "arms.swing": (54, 54), "arms.raise": (-6, -6)}, 0, keep=True)],
-      props=[FULL(-0.8, 0.8, 0.8, 6.6, 6.8)],
+      props=[FULL(-1.1, 0.8, 0.8, 7.2, 7.2)],
       shots=[vshot(0, size=0.60, el=6, fov=54)],
       sfx=[["lg_warm", 0.0, 0.45]]),
     # 40 지한: 나, 집에, 가고 싶어.
@@ -470,7 +470,7 @@ BEATS = [
     # 44b 엄마가, 내 손을, 꼭 잡고 있었다.
     B(WD, {"jr": [0.0, 0.0, 0], "mo": [-2.6, 1.0, 320]}, look=WDAWN, text="엄마가, 내 손을, 꼭 잡고 있었다.",
       do=[seat("jr", "bed"), pose("jr", {"arms.swing": (34, 34), "arms.raise": (-14, -14)}, 0, keep=True), fc("jr", "teary"), look("jr", -30, 0, 0.0), fc("mo", "tearsmile"), look("mo", -16, 10, 0.0), pose("mo", {"torso.pitch": 10, "arms.swing": (58, 58), "arms.raise": (-6, -6)}, 0, keep=True)],
-      props=[FULL(-0.8, 0.8, 0.8, 6.6, 6.8)],
+      props=[FULL(-1.1, 0.8, 0.8, 7.2, 7.2)],
       shots=[vshot(0, size=0.62, el=6, fov=54)],
       sfx=[["lg_warm", 0.0, 0.45]]),
     # 45 엄마: 지한아. 밥은, 먹었니?

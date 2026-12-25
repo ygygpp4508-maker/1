@@ -68,7 +68,7 @@ BEATS = [
       sfx=[["lg_city", 0.0, 0.4], ["lg_menu", "w2", 0.5]]),
     # 1b 그런데 로그아웃 버튼이, 없었다.
     B(AL, {}, look=AN, text="그런데 로그아웃 버튼이, 없었다.",
-      props=[P("lg_menu", 0.0, 5.0, 1.5, name="mn", scale=0.92), mk("cv", 0.0, 5.0, 0.4, 5.8, 6.2)],
+      props=[P("lg_menu", 0.0, 5.0, 2.9, name="mn", scale=0.92), mk("cv", 0.0, 5.0, 0.4, 5.8, 6.2)],
       shots=[vshot(0, size=0.60, el=0)],
       sfx=[["lg_city", 0.0, 0.3], ["lg_deny", "w3", 0.5]]),
     # 2a 헤드셋을 벗고 보니,
@@ -89,7 +89,7 @@ BEATS = [
       sfx=[["lg_comic", 0.0, 0.4]]),
     # 4 나는, 버튼을, 꾹 눌러 봤다.
     B(RM, {}, look=RN,
-      props=[P("lg_btn_press", 0.0, 5.0, 1.9, name="bp", scale=0.72, delay="w2"), BIGB],
+      props=[P("lg_btn_press", 0.0, 5.0, 3.4, name="bp", scale=0.72, delay="w2"), BIGB],
       shots=[vshot(0, size=0.58, el=0)],
       sfx=[["lg_press", "w2+0.2", 0.6], ["lg_hum", 0.0, 0.3]]),
     # 5a 제로: 접속을, 끊을 수 없습니다.
@@ -99,7 +99,7 @@ BEATS = [
       sfx=[["lg_deny", 0.0, 0.5]]),
     # 5b 남은 퀘스트, 하나.
     B(RM, {}, look=RN, text="남은 퀘스트는, 하나.",
-      props=[P("lg_quest", 0.0, 5.0, 2.7, name="qs", scale=0.78), BIGB],
+      props=[P("lg_quest", 0.0, 5.0, 3.7, name="qs", scale=0.78), BIGB],
       shots=[vshot(0, size=0.56, el=0)],
       sfx=[["lg_quest", 0.0, 0.5]]),
     # 6 지한: 무슨 소리야. 나, 벌써 게임 껐는데?
@@ -233,7 +233,7 @@ BEATS = [
       sfx=[["lg_flash", 0.0, 0.45]]),
     # 19a 천 일 전, 게임이 고장 났다.
     B(AL, {}, look=AR, text="천 일 전, 게임이 고장 났다.",
-      props=[P("lg_day", 0.0, 5.0, 3.0, name="dy"), mk("cv", 0.0, 4.6, 0.6, 6.0, 6.0)],
+      props=[P("lg_day", 0.0, 5.0, 3.9, name="dy"), mk("cv", 0.0, 4.6, 0.6, 6.0, 6.0)],
       shots=[vshot(0, size=0.60, el=0, fov=54)],
       sfx=[["lg_flash", 0.0, 0.4], ["lg_deny", "w3", 0.4]]),
     # 19b 모두 나갔는데,
@@ -274,7 +274,7 @@ BEATS = [
       sfx=[["lg_alarm", 0.0, 0.5]]),
     # 23a 제로: 잘못된 버튼 발견.
     B(RM, {}, look=RR, text="잘못된 버튼 발견.",
-      props=[BTN("lg_btn_red"), FULL(0.0, -4.6, 0.6, 6.4, 6.8)],
+      props=[BTN("lg_btn_red"), FULL(0.0, -4.6, -1.0, 6.4, 6.8)],
       shots=[vshot(0, size=0.60, el=0, fov=54)],
       sfx=[["lg_alarm", 0.0, 0.45]]),
     # 23b 잠시 뒤, 삭제합니다.
@@ -293,8 +293,8 @@ BEATS = [
       shots=[solo(0, "ru", 0.48, 4, 3, fov=54, amount=0.14)],
       sfx=[["lg_whoosh", 0.0, 0.5]]),
     # 26a 우리는, 달리는 열차 위로,
-    B(TR, {"jh": [1.5, -9.0, 0], "ru": [-1.6, -9.0, 0]}, look=TRR, text="우리는, 달리는 열차 위로,",
-      do=[run("jh", 1.5, 4.6, at=-0.6), run("ru", -1.6, 3.8, at=-0.6), fc("jh", "grit"), fc("ru", "determined")],
+    B(TR, {"jh": [1.9, -9.0, 0], "ru": [-2.0, -9.0, 0]}, look=TRR, text="우리는, 달리는 열차 위로,",
+      do=[run("jh", 1.9, 4.2, at=-0.6), run("ru", -2.0, 3.6, at=-0.6), fc("jh", "grit"), fc("ru", "determined")],
       props=[P("lg_drones", 0.0, -8.0, 0.0, name="dr"), FULL(0.0, 2.0, 0.0, 8.0, 8.6)],
       shots=[vshot(0, size=0.60, el=7, fov=58)],
       sfx=[["lg_train", 0.0, 0.5], ["lg_run", 0.0, 0.45]]),
@@ -376,7 +376,7 @@ BEATS = [
       sfx=[["lg_hum", 0.0, 0.4]]),
     # 34 삐뚤빼뚤한, 크레파스 글씨였다.
     B(RM, {}, look=RN,
-      props=[P("lg_btn_big", 0.0, 5.0, 1.9, name="bb", scale=0.7), BIGB],
+      props=[P("lg_btn_big", 0.0, 5.0, 3.4, name="bb", scale=0.7), BIGB],
       shots=[vshot(0, size=0.66, el=0)],
       sfx=[["lg_crayon", 0.1, 0.55], ["lg_truth", "w1", 0.3]]),
     # 35a 지한: 나, 이 글씨 알아.
@@ -437,7 +437,7 @@ BEATS = [
       sfx=[["lg_heart", 0.0, 0.35], ["lg_tear", "w1", 0.35]]),
     # 41 제로: 마지막 퀘스트, 집에 가고 싶다고 말하기. 완료.
     B(RM, {}, look=RN,
-      props=[P("lg_quest_ok", 0.0, 5.0, 2.6, name="qk", scale=0.78), P("lg_sparks", 0.0, 3.0, 0.8, name="sp"), BIGB],
+      props=[P("lg_quest_ok", 0.0, 5.0, 3.8, name="qk", scale=0.78), P("lg_sparks", 0.0, 3.0, 0.8, name="sp"), BIGB],
       shots=[vshot(0, size=0.56, el=0)],
       sfx=[["lg_quest", 0.0, 0.4], ["lg_done", "w6", 0.55]]),
     # 42a 이제, 울지 않는군요.

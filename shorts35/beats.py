@@ -218,7 +218,7 @@ BEATS = [
     # 17 지한: 말도 안 돼! 난 매일, 게임을 껐어!
     B(AL, {"jh": [0.0, 5.8, 0]}, look=AN,
       do=[fc("jh", "scream"), pose("jh", {"arms.swing": (48, 48), "arms.raise": (30, 30)}, 0, keep=True), fc("jh", "grit", "w3"), fc("jh", "scream", "w4")],
-      shots=[solo(0, "jh", 0.49, -4, 0, amount=0.12)],
+      shots=[solo(0, "jh", 0.45, -4, 0, amount=0.09)],
       sfx=[["lg_heart", 0.0, 0.4]]),
     # 18a 루아: 끈 게 아니야.
     B(AL, {"ru": [0.0, 6.0, 0]}, look=AN, text="나온 게 아니야.",
@@ -328,7 +328,7 @@ BEATS = [
     # 29 지한: 왜, 나를, 못 가게 해?
     B(TR, {"jh": [0.0, 5.8, 0]}, look=TS,
       do=[fc("jh", "angry"), pose("jh", FIST, 0, keep=True), fc("jh", "scream", "w2")],
-      shots=[solo(0, "jh", 0.49, -4, 0, amount=0.12)],
+      shots=[solo(0, "jh", 0.45, -4, 0, amount=0.09)],
       sfx=[["lg_train", 0.0, 0.3], ["lg_heart", 0.0, 0.35]]),
     # 30a 제로: 밖에서는, 질 수도 있습니다.
     B(TR, {}, look=TS, text="밖에서는, 질 수도 있습니다.",

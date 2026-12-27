@@ -68,12 +68,14 @@ def still(*who):
     return [pose(w, STILL, 0, keep=True) for w in who]
 
 
-CZ = {"jj_c_stop": -1.2, "jj_c_beat": -1.2, "jj_c_ear": -1.6, "jj_c_pud1": -2.8, "jj_c_label": -1.9, "jj_c_onion": -2.6, "jj_c_shoes": -3.2, "jj_c_shoeL": -3.2, "jj_c_shoeR": -3.2, "jj_c_tear": 0.6}      # 자막 위로 올림
+CZ = {"jj_c_stop": -1.2, "jj_c_beat": -1.2, "jj_c_ear": 0.6, "jj_c_pud1": -2.8, "jj_c_label": -1.9, "jj_c_onion": -2.6, "jj_c_shoes": -3.2, "jj_c_shoeL": -3.2, "jj_c_shoeR": -3.2, "jj_c_tear": 0.6}      # 자막 위로 올림
 
 
 def close(prop, name="cl", w=6.9, h=6.0, z=0.0, size=0.56, el=2, delay=None, **kw):
     """클로즈업 소품 하나와 카메라."""
     z = CZ.get(prop, z)
+    if prop.startswith("jj_c_shoe"):
+        size = 0.45                # 빨간 구두 앞코가 화면 밖으로 나가지 않게
     return dict(props=[P(prop, 0.0, 5.0, 0.0, name=name, **({} if delay is None else {"delay": delay})), mk("cv", 0.0, 5.0, z, w, h)], shots=[vshot(0, size=size, el=el, **kw)])
 
 
@@ -139,7 +141,7 @@ BEATS = [
       sfx=[["jj_fanfare", 0.0, 0.5], ["jj_wind", 0.0, 0.3]]),
     B(FI, {"g3": [1.5, 4.2, 330]}, look=FDAY, text="누구는 불,",
       do=[fc("g3", "determined"), pose("g3", CASTL, 0, keep=True)],
-      props=[P("jj_fire", -1.5, 5.6, 2.6, name="fi"), FULL(0.0, 4.6, 0.6, 6.6, 6.0)],
+      props=[P("jj_fire", -0.45, 5.6, 2.8, name="fi", scale=0.6), FULL(0.0, 4.6, 0.6, 6.6, 6.0)],
       shots=[vshot(0, size=0.62, el=1, fov=52)],
       sfx=[["jj_fire", 0.0, 0.6]]),
     B(FI, {"mr": [1.6, 4.0, 340]}, look=FDAY, text="누구는 번개.",

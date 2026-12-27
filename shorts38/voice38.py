@@ -9,12 +9,13 @@ from story import LINES
 import tts as T
 import revoice2 as R
 
-T.VOICE.update({"narr": 6, "dj": 6, "hj": 2, "mr": 7, "gs": 8, "tr": 3})
+T.VOICE.update({**{"narr": 6, "dj": 6, "hj": 2, "mr": 7, "gs": 8, "tr": 3}, **({"mr": int(os.environ["MR"])} if "MR" in os.environ else {})})
 UP = {"hj": 0.90, "gs": 0.92, "tr": 1.15}          # 할머니 협회장, 덩치 곰솥, 아홉 살 토리
 SPEEDF = {}
 SPEED = 1.1
 TAIL, FADE = 0.35, 0.18
 SAY = {
+    14: "단잠아. 니 푸딩, 내가 먹었다.",
 }          # 읽기 전용 문장 (씹히는 줄 고칠 때, 자막은 그대로)
 
 

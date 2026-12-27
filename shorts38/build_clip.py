@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""엔진 클립 만들기 (38편): "한 명이 가짜인 대피소".
+"""엔진 클립 만들기 (38편): "죽은 척만 하는 최강 헌터".
 
 usage: python build_clip.py <engine_root> <voice_dir> [clip_name]
 writes <engine>/bounce/clips/<clip>/{plan.json, timings.json, captions.json, subs.json, audio/vo.wav, audio/music.wav}
@@ -219,15 +219,11 @@ CARRY_MOP = {"rarm.swing": 150, "rarm.raise": 16, "larm.swing": 4}      # 걸레
 STAND_MOP = {"rarm.swing": 60, "rarm.raise": 6, "larm.swing": 4, "head.nod": -4}
 CAST_ARMS = {"arms.swing": (105, 105), "arms.raise": (14, 14), "head.nod": -10, "torso.pitch": -2, "lleg.swing": 14, "rleg.swing": -12}
 
-KID = 0.7
-CAST_MAP = {"sb": "jj_sb", "s2": "jj_sb", "sx": "jj_sb_b", "nk": "jj_nk", **{"n%d" % i: "jj_n%d" % i for i in range(1, 7)}, "ss": "jj_sb_s", "df": "jj_sb_d", "br": "jj_br", "bs": "jj_br_s", "db": "jj_br_d", "cp": "jj_cp", "dc": "jj_cp_d", "dr": "jj_dr", "dd": "jj_dr_d",
-            "gr": "jj_gr", "dg": "jj_gr_d", "cj": "jj_cj", "dj": "jj_cj_d", "pm": "jj_pm", "dp": "jj_pm_d", "sg": "jj_sg", "ds": "jj_sg_d"}
-DARKL, REDL, DAWNL, FARL = "jj_hall_dark", "jj_hall_red", "jj_out_dawn", "jj_out_far"
-HL, ST, LF, OU, DG, VL, DP = "jj_hall", "jj_store", "jj_lift", "jj_out", "jj_dig", "jj_vill", "jj_deep"
-DAY, EVE, NIGHTL = "jj_hall_day", "jj_hall_eve", "jj_hall_night"
-FULLS, LOW, LOWD, LOWL, BROK = "jj_store_full", "jj_store_low", "jj_store_low+dark", "jj_store_low+lift", "jj_store_low+lift+broken"
-LIFTL, STORM, DIG, VDAY, VMORN = "jj_lift_go", "jj_out_storm", "jj_dig_spring", "jj_vill_day", "jj_vill_morn"
-WARM, WARMO = "jj_deep_warm", "jj_deep_warm+open"
+TALLS = {"tr": 0.7, "gs": 1.18, "mr": 1.04}
+CAST_MAP = {k: "jj_" + k for k in ("dj", "hj", "mr", "gs", "tr", "g1", "g2", "g3", "g4")}
+HA, FI, OF, TR = "jj_hall", "jj_field", "jj_office", "jj_trick"
+DAY, NIGHT, FIGHT, DAWN, STAR = "jj_hall_day", "jj_hall_night", "jj_hall_fight", "jj_hall_dawn", "jj_hall_star"
+FDAY, FEVE, OEVE, TBLUE, TRED = "jj_field_day", "jj_field_eve", "jj_office_eve", "jj_trick_blue", "jj_trick_red"
 W = dict(world_az=True, drift=0.12)      # 카메라가 계속 다가가는 속도 (%/프레임)
 
 HUG = {"arms.swing": (88, 88), "arms.raise": (-16, -16), "head.nod": 6}
@@ -377,22 +373,13 @@ exec(compile(open(os.path.join(HERE, "beats.py"), encoding="utf8").read(), "beat
 
 # ------------------------------------------------------------------ 음악·목소리
 MUSIC_DIR = "/mnt/project-files/38편_죽은_척만_하는_최강_헌터/music/"
-MUSIC = [(0, "1_", 0.0, 0.0), (7, "n2_", 0.0, 0.0), (14, "2_", 0.0, 0.0), (24, "n4_", 0.0, 0.0), (33, None, 0.0, 0.0), (37, "n5_", 0.0, 0.0), (46, "4_", 0.0, 0.0)]
-MUSIC = [(a, p and next((f for f in sorted(os.listdir(MUSIC_DIR)) if f.startswith(p) and f.endswith(".wav"))), o, g) for a, p, o, g in MUSIC]
+MUSIC = [(0, "1_", 0.0, 0.0), (12, "2_", 0.0, 0.0), (19, "3_", 0.0, 0.0), (27, "4_", 0.0, 0.0), (37, "5_", 0.0, 0.0), (50, "6_", 0.0, 0.0)]
+MUSIC = [(a, p and next((f for f in sorted(os.listdir(MUSIC_DIR)) if f.startswith(p) and f.endswith(".wav")), None), o, g) for a, p, o, g in MUSIC]
 CUT = 0.75          # 34번: 일곱 명이 고개를 돌리는 순간 음악이 뚝 끊김 (줄 시작 뒤 초)
 
 
 def fx_voice(x, spk):
-    """무전기 목소리(rd, rs): 좁은 소리 폭 + 살짝 거친 울림 (말은 또렷하게)."""
-    if spk not in ("rd", "rs"):
-        return x
-    n = len(x)
-    f = np.fft.rfftfreq(n, 1 / SR)
-    w = 1 / (1 + (330 / np.maximum(f, 1)) ** 6) / (1 + (f / 3600) ** 8)
-    y = np.fft.irfft(np.fft.rfft(x) * w, n).astype(np.float32)
-    y = y / (np.abs(y).max() + 1e-6)
-    y = np.tanh(2.2 * y)
-    return (y / (np.abs(y).max() + 1e-6) * 0.72).astype(np.float32)
+    return x
 
 
 def music_bed(subs, total, out):
@@ -437,8 +424,8 @@ def music_bed(subs, total, out):
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "engine_ext"))
 from make_faces_rb import talk  # noqa: E402
 
-WHO = {k: "sb" for k in ("sb", "s2", "sx")}
-SPK = {"sb": ("sb", "sx"), "br": ("br",), "cp": ("cp",), "dr": ("dr",), "nk": ("nk",)}
+WHO = {"dj": "dj"}
+SPK = {k: (k,) for k in ("dj", "hj", "mr", "gs", "tr")}
 TALK = True          # 말하는 입 움직임 끄기: False
 
 
@@ -600,21 +587,11 @@ def main():
     seat_legs(beats)
     map_faces(beats)
     add_talk(beats, times)
-    if not os.path.exists(os.path.join(eng, "bounce", "render", "jj_props.py")):     # 새 소품이 아직 없으면 빼고 구도만 봄
-        new = ("jj_radio", "jj_left1", "jj_fstep", "jj_lantern", "jj_mat", "jj_bed2", "jj_tally", "jj_doorgap")
-        for b in beats:
-            b["props"] = [p for p in b["props"] if not p.get("prop", "").startswith(new)]
-            b["do"] = [d for d in b["do"] if d.get("do") != "hold" or not d["item"].startswith(new)]
-        print("새 소품 없이")
-    for k_, a_ in {"sx": "jj_sb", "nk": "jj_br_s", "n1": "jj_cp_d", "n2": "jj_gr_d", "n3": "jj_sg_d", "n4": "jj_dr_d", "n5": "jj_cj_d", "n6": "jj_pm_d"}.items():
-        if not os.path.isdir(os.path.join(eng, "assets", "avatars_classic", CAST_MAP[k_])):
-            print("임시 인물", k_)
-            CAST_MAP[k_] = a_
     used = {k for b in beats for k in b["place"]}
-    for b in beats:                       # 보리는 일곱 살: 엔진이 avatar 의 height 를 쓰지 않으므로 몸 전체 크기를 직접 줄임
-        kid = {k: KID for k in ("br", "nk") if k in b["place"]}
-        if kid:
-            b["talls"] = {**kid, **b.get("talls", {})}
+    for b in beats:                       # 엔진이 avatar 의 height 를 쓰지 않으므로 몸 전체 크기를 직접 맞춤
+        t_ = {k: TALLS[k] for k in b["place"] if k in TALLS}
+        if t_:
+            b["talls"] = {**t_, **b.get("talls", {})}
     json.dump(dict(cast={k: v for k, v in CAST_MAP.items() if k in used}, belly=False, beats=beats), open(os.path.join(clip, "plan.json"), "w"), ensure_ascii=False, indent=1)
     story = os.path.join(clip, "story.py")
     open(story, "w").write("import os, sys\nsys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "

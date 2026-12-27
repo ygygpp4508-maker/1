@@ -8,10 +8,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-SCENE = '''    B(HL, {"sb": [0.0, 5.2, 0], "cp": [2.7, 2.4, 0], "pm": [-2.7, 2.4, 0], "dr": [4.6, 0.2, 0], "sg": [-4.6, 0.2, 0]}, look=REDL,
-      do=[fc("sb", "fear"), pose("sb", SCARED, 0.0, keep=True), *fcs("neutral", "cp", "pm", "dr", "sg"), *still("cp", "pm", "dr", "sg")],
-      props=[P("jj_fstep", 0.0, 12.9, 0.0, name="fs"), FULL(0.0, 3.6, -3.0, 7.4, 9.0)],
-      shots=[vshot(0, size=0.66, el=9, fov=54)]),
+SCENE = '''    BB(HA, inside(f="wink", size=0.50, props=[P("jj_petals", 0.0, 7.0, 0.0, name="pt")]), look=DAY),
 '''
 b = open(os.path.join(HERE, "beats.py"), encoding="utf8").read()
 i = b.index("    # 1 ", b.index("BEATS = ["))

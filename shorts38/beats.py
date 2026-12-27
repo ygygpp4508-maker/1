@@ -237,9 +237,9 @@ BEATS = [
       shots=[vshot(0, size=0.64, el=5, fov=52)],
       sfx=[["kk_chop", 0.3, 0.55], ["kk_night", 0.0, 0.3]]),
     # 19 사부: 바우야. 밥은, 먹었니?
-    B(RO, {"hp": [0.0, 5.0, 0]}, look=RW,
+    B(RO, {"hp": [-0.4, 5.0, 0]}, look=RW,
       do=[fc("hp", "smile"), hold("hp", "kk_hbowl", 0), ps("hp", OFFER)],
-      shots=[solo(0, "hp", 0.54, -4, 0)],
+      shots=[solo(0, "hp", 0.46, -4, 0)],
       sfx=[["kk_warm", 0.0, 0.45]]),
     # 20 같이 밥을 먹다 보니, / 사흘이, / 삼 년이 됐다.
     B(RO, {"hp": [2.0, 1.8, 345, 0.8], "sl": [-1.9, 2.2, 15, -0.2]}, look=RW, text="같이 밥을 먹다 보니,",

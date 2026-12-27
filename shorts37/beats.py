@@ -54,7 +54,7 @@ NOTE = {"arms.swing": (66, 66), "arms.raise": (-16, -16), "head.nod": 12}
 PRESSD = {"arms.swing": (88, 88), "arms.raise": (4, 4), "torso.pitch": 12, "head.nod": 8}  # 문을 두 손으로 막기
 
 STILL = {"arms.swing": (3, 3), "arms.raise": (5, 5)}
-CARRYM = {"arms.swing": (62, 62), "arms.raise": (-14, -14), "head.nod": 2}                # 작은 측정기를 두 손으로 안기
+CARRYM = {"arms.swing": (64, 64), "arms.raise": (-28, -28), "head.nod": 2}                # 작은 측정기를 두 손으로 안기
 CARRYP = {"arms.swing": (64, 64), "arms.raise": (-30, -30), "head.nod": 2}                # 꼬마 허기를 두 손으로 감싸 안기
 CANDLE = {"rarm.swing": 78, "rarm.raise": 4, "larm.swing": 8, "head.nod": 4}               # 촛불을 옆으로 들기
 PALM = {"rarm.swing": 92, "rarm.raise": 16, "larm.swing": 6, "head.nod": -2}               # 손 얹기

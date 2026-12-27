@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""엔진 클립 만들기 (36편): "한 명이 가짜인 대피소".
+"""엔진 클립 만들기 (37편): "측정기가 고장 난 줄 알았다".
 
 usage: python build_clip.py <engine_root> <voice_dir> [clip_name]
 writes <engine>/bounce/clips/<clip>/{plan.json, timings.json, captions.json, subs.json, audio/vo.wav, audio/music.wav}
@@ -7,7 +7,7 @@ writes <engine>/bounce/clips/<clip>/{plan.json, timings.json, captions.json, sub
 - 내레이션: tts.py 줄별 wav 를 감정 태그(쉼/음량)로 이어 붙여 TOTAL 초(2분 45초)로 맞춤
 - 게임 시스템 음성(sys): 살짝 겹친 맑은 울림
 - 자막: 엔진 자막은 끄고 subs.json 으로 overlay.py 에서 아래 자막 하나 (3편 스타일 테두리)
-- 인물: 직접 만든 fk_ 캐릭터 (머릿결 헤어 + 현실감 표정), 넘어짐/눕기 바닥 효과 없음
+- 인물: 직접 만든 zr_ 캐릭터 (머릿결 헤어 + 현실감 표정), 넘어짐/눕기 바닥 효과 없음
 - 음악: 10편부터 장면마다 곡을 바꿈 (CC0 곡 6개, 줄 번호에서 1.5초 겹치며 넘어감)
 """
 import json
@@ -219,15 +219,12 @@ CARRY_MOP = {"rarm.swing": 150, "rarm.raise": 16, "larm.swing": 4}      # 걸레
 STAND_MOP = {"rarm.swing": 60, "rarm.raise": 6, "larm.swing": 4, "head.nod": -4}
 CAST_ARMS = {"arms.swing": (105, 105), "arms.raise": (14, 14), "head.nod": -10, "torso.pitch": -2, "lleg.swing": 14, "rleg.swing": -12}
 
-KID = 0.7
-CAST_MAP = {"sb": "fk_sb", "s2": "fk_sb", "sx": "fk_sb_b", "nk": "fk_nk", **{"n%d" % i: "fk_n%d" % i for i in range(1, 7)}, "ss": "fk_sb_s", "df": "fk_sb_d", "br": "fk_br", "bs": "fk_br_s", "db": "fk_br_d", "cp": "fk_cp", "dc": "fk_cp_d", "dr": "fk_dr", "dd": "fk_dr_d",
-            "gr": "fk_gr", "dg": "fk_gr_d", "cj": "fk_cj", "dj": "fk_cj_d", "pm": "fk_pm", "dp": "fk_pm_d", "sg": "fk_sg", "ds": "fk_sg_d"}
-DARKL, REDL, DAWNL, FARL = "fk_hall_dark", "fk_hall_red", "fk_out_dawn", "fk_out_far"
-HL, ST, LF, OU, DG, VL, DP = "fk_hall", "fk_store", "fk_lift", "fk_out", "fk_dig", "fk_vill", "fk_deep"
-DAY, EVE, NIGHTL = "fk_hall_day", "fk_hall_eve", "fk_hall_night"
-FULLS, LOW, LOWD, LOWL, BROK = "fk_store_full", "fk_store_low", "fk_store_low+dark", "fk_store_low+lift", "fk_store_low+lift+broken"
-LIFTL, STORM, DIG, VDAY, VMORN = "fk_lift_go", "fk_out_storm", "fk_dig_spring", "fk_vill_day", "fk_vill_morn"
-WARM, WARMO = "fk_deep_warm", "fk_deep_warm+open"
+CAST_MAP = {k: "zr_" + v for k, v in dict(yo="yo", ys="yo_s", lk="lk", pr="pr", sd="sd", s1="s1", s2="s2", s3="s3", s4="s4").items()}
+PZ, WL, LI, CL = "zr_plaza", "zr_wall", "zr_light", "zr_cliff"
+DAY, DARK, GOLD = "zr_plaza_day", "zr_plaza_dark", "zr_plaza_gold"
+WOFF, WZERO = "zr_wall_off", "zr_wall_zero"
+NIGHT, FLASH = "zr_light_night", "zr_light_flash"
+EVE, FOG, CLEAR, DARKC = "zr_cliff_eve", "zr_cliff_fog", "zr_cliff_clear", "zr_cliff_dark"
 W = dict(world_az=True, drift=0.12)      # 카메라가 계속 다가가는 속도 (%/프레임)
 
 HUG = {"arms.swing": (88, 88), "arms.raise": (-16, -16), "head.nod": 6}
@@ -376,23 +373,23 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 exec(compile(open(os.path.join(HERE, "beats.py"), encoding="utf8").read(), "beats.py", "exec"))      # BEATS
 
 # ------------------------------------------------------------------ 음악·목소리
-MUSIC_DIR = "/mnt/project-files/36편_밤마다_한_명이_가짜로_바뀌는_대피소/music/"
-MUSIC = [(0, "1_", 0.0, 0.0), (7, "n2_", 0.0, 0.0), (14, "2_", 0.0, 0.0), (24, "n4_", 0.0, 0.0), (33, None, 0.0, 0.0), (37, "n5_", 0.0, 0.0), (46, "4_", 0.0, 0.0)]
-MUSIC = [(a, p and next((f for f in sorted(os.listdir(MUSIC_DIR)) if f.startswith(p) and f.endswith(".wav"))), o, g) for a, p, o, g in MUSIC]
+MUSIC_DIR = "/mnt/project-files/37편_측정기가_고장_난_줄_알았다/music/"
+MUSIC = [(0, "1_", 0.0, 0.0), (12, "2_", 0.0, 0.0), (21, "3_", 0.0, 0.0), (30, "4_", 0.0, 0.0), (39, "5_", 0.0, 0.0), (47, "6_", 0.0, 0.0)]
+MUSIC = [(a, p and next((f for f in sorted(os.listdir(MUSIC_DIR)) if f.startswith(p) and f.endswith(".wav")), None), o, g) for a, p, o, g in MUSIC]
 CUT = 0.75          # 34번: 일곱 명이 고개를 돌리는 순간 음악이 뚝 끊김 (줄 시작 뒤 초)
 
 
 def fx_voice(x, spk):
-    """무전기 목소리(rd, rs): 좁은 소리 폭 + 살짝 거친 울림 (말은 또렷하게)."""
-    if spk not in ("rd", "rs"):
+    """허기 목소리(hg): 한 옥타브 아래 울림과 짧은 메아리를 조금 섞어 커다랗게 (말은 또렷하게)."""
+    if spk != "hg":
         return x
-    n = len(x)
-    f = np.fft.rfftfreq(n, 1 / SR)
-    w = 1 / (1 + (330 / np.maximum(f, 1)) ** 6) / (1 + (f / 3600) ** 8)
-    y = np.fft.irfft(np.fft.rfft(x) * w, n).astype(np.float32)
-    y = y / (np.abs(y).max() + 1e-6)
-    y = np.tanh(2.2 * y)
-    return (y / (np.abs(y).max() + 1e-6) * 0.72).astype(np.float32)
+    y = x.copy()
+    for d, g in ((0.045, 0.30), (0.09, 0.18)):
+        k = int(d * SR)
+        y[k:] += g * x[:-k]
+    f = np.fft.rfftfreq(len(y), 1 / SR)
+    y = np.fft.irfft(np.fft.rfft(y) * (1 + 0.9 / (1 + (f / 220) ** 4)), len(y)).astype(np.float32)
+    return y / (np.abs(y).max() + 1e-6) * 0.9
 
 
 def music_bed(subs, total, out):
@@ -433,20 +430,20 @@ def music_bed(subs, total, out):
 
 
 
-# ------------------------------------------------------------------ 표정: 새 표정 세트 rb_ (make_faces_rb.py) -> fk_<인물>_<표정>
+# ------------------------------------------------------------------ 표정: 새 표정 세트 rb_ (make_faces_rb.py) -> zr_<인물>_<표정>
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "engine_ext"))
 from make_faces_rb import talk  # noqa: E402
 
-WHO = {k: "sb" for k in ("sb", "s2", "sx")}
-SPK = {"sb": ("sb", "sx"), "br": ("br",), "cp": ("cp",), "dr": ("dr",), "nk": ("nk",)}
+WHO = {k: "yo" for k in ("yo", "ys")}
+SPK = {"yo": ("yo", "ys"), "lk": ("lk",), "pr": ("pr",), "sd": ("sd",)}
 TALK = True          # 말하는 입 움직임 끄기: False
 
 
 def map_faces(beats):
     for b in beats:
         for d in b["do"]:
-            if "face" in d and not d["face"].startswith("fk_"):
-                d["face"] = "fk_%s_%s" % (WHO.get(d["who"], "extra"), d["face"])
+            if "face" in d and not d["face"].startswith("zr_"):
+                d["face"] = "zr_%s_%s" % (WHO.get(d["who"], "extra"), d["face"])
 
 
 def secs(v, wt):
@@ -544,7 +541,7 @@ def early(beats):
 
 def main():
     eng, vdir = sys.argv[1], sys.argv[2]
-    name = sys.argv[3] if len(sys.argv) > 3 else "one_fake"
+    name = sys.argv[3] if len(sys.argv) > 3 else "zero_meter"
     clip = os.path.join(eng, "bounce", "clips", name)
     os.makedirs(os.path.join(clip, "audio"), exist_ok=True)
     wavs = []
@@ -600,21 +597,7 @@ def main():
     seat_legs(beats)
     map_faces(beats)
     add_talk(beats, times)
-    if not os.path.exists(os.path.join(eng, "bounce", "render", "fk2_props.py")):     # 새 소품이 아직 없으면 빼고 구도만 봄
-        new = ("fk_radio", "fk_left1", "fk_fstep", "fk_lantern", "fk_mat", "fk_bed2", "fk_tally", "fk_doorgap")
-        for b in beats:
-            b["props"] = [p for p in b["props"] if not p.get("prop", "").startswith(new)]
-            b["do"] = [d for d in b["do"] if d.get("do") != "hold" or not d["item"].startswith(new)]
-        print("새 소품 없이")
-    for k_, a_ in {"sx": "fk_sb", "nk": "fk_br_s", "n1": "fk_cp_d", "n2": "fk_gr_d", "n3": "fk_sg_d", "n4": "fk_dr_d", "n5": "fk_cj_d", "n6": "fk_pm_d"}.items():
-        if not os.path.isdir(os.path.join(eng, "assets", "avatars_classic", CAST_MAP[k_])):
-            print("임시 인물", k_)
-            CAST_MAP[k_] = a_
     used = {k for b in beats for k in b["place"]}
-    for b in beats:                       # 보리는 일곱 살: 엔진이 avatar 의 height 를 쓰지 않으므로 몸 전체 크기를 직접 줄임
-        kid = {k: KID for k in ("br", "nk") if k in b["place"]}
-        if kid:
-            b["talls"] = {**kid, **b.get("talls", {})}
     json.dump(dict(cast={k: v for k, v in CAST_MAP.items() if k in used}, belly=False, beats=beats), open(os.path.join(clip, "plan.json"), "w"), ensure_ascii=False, indent=1)
     story = os.path.join(clip, "story.py")
     open(story, "w").write("import os, sys\nsys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "

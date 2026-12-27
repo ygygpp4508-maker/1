@@ -175,8 +175,8 @@ BEATS = [
       shots=[vshot(0, size=0.60, el=4, fov=56)],
       sfx=[["zr_fail", "w2", 0.55]]),
     # 11 그렇게 쫓겨났다. / 고장 난 측정기를, 선물로 받고.
-    B(PZ, {"yo": [0.0, -1.0, 180]}, look=DAY, text="그렇게 쫓겨났다.",
-      do=[stroll("yo", 0.0, -6.0, pace=0.75), pose("yo", SAD, 0, keep=True)],
+    B(PZ, {"yo": [0.0, 1.6, 180]}, look=DAY, text="그렇게 쫓겨났다.",
+      do=[stroll("yo", 0.0, -3.8, pace=0.75), pose("yo", SAD, 0, keep=True)],
       props=[FULL(0.0, -3.0, 0.0, 9.0, 9.0)],
       shots=[vshot(0, size=0.60, el=6, fov=54)],
       sfx=[["zr_fail", 0.0, 0.45]]),

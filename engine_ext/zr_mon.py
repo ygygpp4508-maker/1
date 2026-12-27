@@ -537,8 +537,9 @@ def _build(k, kind, ful=0.0):
     ms = {j[1]: ob for j, ob in J.items() if j[0] == "mouth"}
     if len(ms) > 1:
         for v, ob in ms.items():
+            # 프레임마다 키를 둠: 띄엄띄엄 두면 두 키 사이에서 입이 사라짐
             sq = [(f, (1.0,) * 3 if v == x else (0.0,) * 3) for f, x in mo]
-            _keys(ob, "scale", [s for i, s in enumerate(sq) if i in (0, len(sq) - 1) or s[1] != sq[i - 1][1]], "CONSTANT", cyc=cyc)
+            _keys(ob, "scale", sq, "CONSTANT", cyc=cyc)
     if kind == "gulp":
         q = _pivot(k, "zr_glow", (0, 14, 6), _light)
         pts = [(f, _e((f - 1) / 9) ** 1.1) for f in range(1, 25)]

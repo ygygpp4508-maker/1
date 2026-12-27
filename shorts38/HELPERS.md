@@ -1,7 +1,7 @@
 # 38편 도우미 창 공통 규칙 (죽은 척만 하는 최강 헌터)
 
 - 받기 (전체 받기는 수 GB 라 금지. 새 폴더에 새로 받기):
-  `git clone -q --filter=blob:none --single-branch --no-checkout --depth 1 --branch claude/project-thread-tm082s https://github.com/ygygpp4508-maker/1 /home/user/r38 && cd /home/user/r38 && git sparse-checkout set --no-cone '/shorts36/' '/shorts38/' '/engine_ext/' '/render_pack/22/' '/render_pack/23/' '/render_pack/24/' '/render_pack/26/' '/render_pack/28/' '/render_pack/29/' '/render_pack/31/' '/render_pack/33/' '/render_pack/34/' '/render_pack/36/' '/render_pack/38/' && git checkout -q`
+  `git clone -q --filter=blob:none --single-branch --no-checkout --branch claude/project-thread-tm082s https://github.com/ygygpp4508-maker/1 /home/user/r38 && cd /home/user/r38 && git sparse-checkout set --no-cone '/shorts36/' '/shorts38/' '/engine_ext/' '/render_pack/22/' '/render_pack/23/' '/render_pack/24/' '/render_pack/26/' '/render_pack/28/' '/render_pack/29/' '/render_pack/31/' '/render_pack/33/' '/render_pack/34/' '/render_pack/36/' '/render_pack/38/' && git checkout -q`
 - 엔진 준비: `export BASEDIR=/home/user/e38; bash shorts38/remote_job.sh "" setup` (엔진은 /home/user/e38/eng. 앞편 엔진과 섞이지 않게). 파이썬은 /tmp/bvenv/bin/python. Blender 가 "Illegal instruction" 으로 꺼지면 MESA_SHADER_CACHE_DIR 을 새 폴더로.
 - **이야기를 먼저 읽기:** /mnt/project-files/38편_죽은_척만_하는_최강_헌터/대본.md
 - 접두어: **jj_** (engine_ext/jj_*.py, setlib/jj_*). 다른 접두어 파일과 다른 편 폴더의 파일은 절대 고치지 않기.

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""엔진 클립 만들기 (38편): "죽은 척만 하는 최강 헌터".
+"""엔진 클립 만들기 (38편): "사기꾼 사부의 진짜 제자".
 
 usage: python build_clip.py <engine_root> <voice_dir> [clip_name]
 writes <engine>/bounce/clips/<clip>/{plan.json, timings.json, captions.json, subs.json, audio/vo.wav, audio/music.wav}
@@ -7,7 +7,7 @@ writes <engine>/bounce/clips/<clip>/{plan.json, timings.json, captions.json, sub
 - 내레이션: tts.py 줄별 wav 를 감정 태그(쉼/음량)로 이어 붙여 TOTAL 초(2분 45초)로 맞춤
 - 게임 시스템 음성(sys): 살짝 겹친 맑은 울림
 - 자막: 엔진 자막은 끄고 subs.json 으로 overlay.py 에서 아래 자막 하나 (3편 스타일 테두리)
-- 인물: 직접 만든 jj_ 캐릭터 (머릿결 헤어 + 현실감 표정), 넘어짐/눕기 바닥 효과 없음
+- 인물: 직접 만든 kk_ 캐릭터 (머릿결 헤어 + 현실감 표정), 넘어짐/눕기 바닥 효과 없음
 - 음악: 10편부터 장면마다 곡을 바꿈 (CC0 곡 6개, 줄 번호에서 1.5초 겹치며 넘어감)
 """
 import json
@@ -222,11 +222,8 @@ CARRY_MOP = {"rarm.swing": 150, "rarm.raise": 16, "larm.swing": 4}      # 걸레
 STAND_MOP = {"rarm.swing": 60, "rarm.raise": 6, "larm.swing": 4, "head.nod": -4}
 CAST_ARMS = {"arms.swing": (105, 105), "arms.raise": (14, 14), "head.nod": -10, "torso.pitch": -2, "lleg.swing": 14, "rleg.swing": -12}
 
-TALLS = {"tr": 0.7, "gs": 1.18, "mr": 1.04}
-CAST_MAP = {k: "jj_" + k for k in ("dj", "hj", "mr", "gs", "tr", "g1", "g2", "g3", "g4")}
-HA, FI, OF, TR = "jj_hall", "jj_field", "jj_office", "jj_trick"
-DAY, NIGHT, FIGHT, DAWN, STAR = "jj_hall_day", "jj_hall_night", "jj_hall_fight", "jj_hall_dawn", "jj_hall_star"
-FDAY, FEVE, OEVE, TBLUE, TRED = "jj_field_day", "jj_field_eve", "jj_office_eve", "jj_trick_blue", "jj_trick_red"
+TALLS = {"hp": 1.05, "hp2": 1.05, "sl": 0.74, "sl3": 0.88, "hk": 1.32, "sj": 1.12, "s1": 1.10, "s2": 0.98, "s3": 0.80, "g1": 0.98, "g2": 0.94, "g3": 1.03, "g4": 0.7}
+CAST_MAP = {k: "kk_" + k for k in ("hp", "hp2", "sl", "sl3", "hk", "sj", "s1", "s2", "s3", "g1", "g2", "g3", "g4")}
 W = dict(world_az=True, drift=0.12)      # 카메라가 계속 다가가는 속도 (%/프레임)
 
 HUG = {"arms.swing": (88, 88), "arms.raise": (-16, -16), "head.nod": 6}
@@ -375,8 +372,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 exec(compile(open(os.path.join(HERE, "beats.py"), encoding="utf8").read(), "beats.py", "exec"))      # BEATS
 
 # ------------------------------------------------------------------ 음악·목소리
-MUSIC_DIR = "/mnt/project-files/38편_죽은_척만_하는_최강_헌터/music/"
-MUSIC = [(0, "1_", 0.0, 0.0), (12, "2_", 0.0, 0.0), (19, "3_", 0.0, 0.0), (27, "4_", 0.0, 0.0), (38, "5_", 0.0, 0.0), (50, "6_", 0.0, 0.0)]
+MUSIC_DIR = "/mnt/project-files/38편_사기꾼_사부의_진짜_제자/music/"
+MARK = ("나는, 천하제일의", "그러던 어느 날", "그날부터, 이상한", "그날 밤", "결투 날", "더는, 속일", "그날부터, 우리는")          # 곡이 바뀌는 줄
+MUSIC = [(next(i for i, x in enumerate(LINES) if x["cap"].startswith(m)), "%d_" % (k + 1), 0.0, 0.0) for k, m in enumerate(MARK)]
 MUSIC = [(a, p and next((f for f in sorted(os.listdir(MUSIC_DIR)) if f.startswith(p) and f.endswith(".wav")), None), o, g) for a, p, o, g in MUSIC]
 CUT = 0.75          # 34번: 일곱 명이 고개를 돌리는 순간 음악이 뚝 끊김 (줄 시작 뒤 초)
 
@@ -423,20 +421,20 @@ def music_bed(subs, total, out):
 
 
 
-# ------------------------------------------------------------------ 표정: 새 표정 세트 rb_ (make_faces_rb.py) -> jj_<인물>_<표정>
+# ------------------------------------------------------------------ 표정: 새 표정 세트 rb_ (make_faces_rb.py) -> kk_<인물>_<표정>
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "engine_ext"))
 from make_faces_rb import talk  # noqa: E402
 
-WHO = {"dj": "dj"}
-SPK = {k: (k,) for k in ("dj", "hj", "mr", "gs", "tr")}
+WHO = {"hp": "hp", "hp2": "hp", "sl": "sl", "sl3": "sl"}
+SPK = {"sb": ("hp", "hp2"), "sl": ("sl", "sl3"), "sj": ("sj",), "hk": ("hk",), "aj": ("g1",)}
 TALK = True          # 말하는 입 움직임 끄기: False
 
 
 def map_faces(beats):
     for b in beats:
         for d in b["do"]:
-            if "face" in d and not d["face"].startswith("jj_"):
-                d["face"] = "jj_%s_%s" % (WHO.get(d["who"], "extra"), d["face"])
+            if "face" in d and not d["face"].startswith("kk_"):
+                d["face"] = "kk_%s_%s" % (WHO.get(d["who"], "extra"), d["face"])
 
 
 def secs(v, wt):
@@ -534,7 +532,7 @@ def early(beats):
 
 def main():
     eng, vdir = sys.argv[1], sys.argv[2]
-    name = sys.argv[3] if len(sys.argv) > 3 else "play_dead"
+    name = sys.argv[3] if len(sys.argv) > 3 else "fake_master"
     clip = os.path.join(eng, "bounce", "clips", name)
     os.makedirs(os.path.join(clip, "audio"), exist_ok=True)
     wavs = []

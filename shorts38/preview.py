@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""100프레임 미리보기: 장면마다 몇 장씩 렌더한 프레임(/tmp/pv/<seg>/frames)에 자막을 얹고,
+"""100프레임 미리보기: 장면마다 몇 장씩 렌더한 프레임(/tmp/pvb/<seg>/frames)에 자막을 얹고,
 실제 시간 순서대로 이어 붙인 미리보기 영상(내레이션 + 음악) + 대표 장면 jpg 를 만든다.
 
 usage: python preview.py <engine_root> <clip_name> <pv_dir> <fonts_dir> <out_dir>

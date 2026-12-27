@@ -55,6 +55,7 @@ PRESSD = {"arms.swing": (88, 88), "arms.raise": (4, 4), "torso.pitch": 12, "head
 
 STILL = {"arms.swing": (3, 3), "arms.raise": (5, 5)}
 CARRYM = {"arms.swing": (62, 62), "arms.raise": (-14, -14), "head.nod": 2}                # 작은 측정기를 두 손으로 안기
+CARRYP = {"arms.swing": (64, 64), "arms.raise": (-30, -30), "head.nod": 2}                # 꼬마 허기를 두 손으로 감싸 안기
 CANDLE = {"rarm.swing": 78, "rarm.raise": 4, "larm.swing": 8, "head.nod": 4}               # 촛불을 옆으로 들기
 PALM = {"rarm.swing": 92, "rarm.raise": 16, "larm.swing": 6, "head.nod": -2}               # 손 얹기
 EFFORT = {"arms.swing": (84, 84), "arms.raise": (12, 12), "torso.pitch": 8, "head.nod": 6}  # 있는 힘껏
@@ -102,7 +103,7 @@ BEATS = [
       shots=[solo(0, "yo", 0.46, 4, 0)],
       sfx=[["zr_tok", "w1", 0.45]]),
     # 3 마법 학교 입학식. / 손을 얹으면, / 네 칸에 숫자가 뜬다.
-    B(PZ, {"s1": [3.6, 1.4, 160], "s2": [1.3, 3.0, 175], "s3": [-3.6, 1.4, 200], "s4": [-1.3, 3.0, 185]}, look=DAY, text="마법 학교 입학식.",
+    B(PZ, {"s1": [4.9, 0.8, 160], "s2": [1.9, 2.8, 174], "s3": [-4.9, 0.8, 200], "s4": [-1.9, 2.8, 186]}, look=DAY, text="마법 학교 입학식.",
       do=[*still(*CR)],
       props=[M("blank"), P("zr_confetti", 0.0, 2.0, 0.0, name="cf"), FULL(0.0, -4.0, 0.0, 14.0, 13.0)],
       shots=[vshot(0, size=0.62, el=7, fov=56)],
@@ -157,7 +158,7 @@ BEATS = [
       do=[fc("lk", "laugh"), *wob("lk", LAUGH, {**LAUGH, "torso.pitch": -5}, 0.0, 5, 0.2)],
       shots=[solo(0, "lk", 0.56, 4, -2)],
       sfx=[["zr_comic", 0.0, 0.18]]),
-    B(PZ, {"lk": [2.0, 3.0, 12], "s2": [-2.0, 3.0, 348]}, look=DAY, text="완전히 고장 났네.",
+    B(PZ, {"lk": [2.5, 3.0, 8], "s2": [-2.5, 3.0, 352]}, look=DAY, text="완전히 고장 났네.",
       do=[*fcs("laugh", "lk", "s2"), *wob("lk", LAUGH, {**LAUGH, "torso.pitch": -5}, 0.0, 7, 0.2), *wob("s2", {**LAUGH, "torso.pitch": -5}, LAUGH, 0.0, 7, 0.2)],
       props=[M("9999", -3.0, scale=1.35), FULL(0.0, 1.0, 0.0, 9.6, 8.6)],
       shots=[vshot(0, size=0.60, el=4, fov=54)],
@@ -462,8 +463,8 @@ BEATS = [
       shots=[solo(0, "lk", 0.54, 4, 0)],
       sfx=[["zr_warm", 0.0, 0.35]]),
     # 45 영: 괜찮아. / 나도, 고장인 줄 알았어.
-    B(PZ, {"yo": [1.9, 4.6, 14], "lk": [-1.9, 4.4, 346]}, look=GOLD,
-      do=[fc("yo", "smile"), fc("lk", "tearsmile"), hold("yo", "zr_hpup", 0), pose("yo", CARRYM, 0, keep=True), pose("lk", STILL, 0, keep=True)],
+    B(PZ, {"yo": [2.3, 4.6, 6], "lk": [-2.4, 4.4, 352]}, look=GOLD,
+      do=[fc("yo", "smile"), fc("lk", "tearsmile"), hold("yo", "zr_hpup", 0), pose("yo", CARRYP, 0, keep=True), pose("lk", STILL, 0, keep=True)],
       shots=[duo(0, ["yo", "lk"], 0.52, 0, 3)],
       sfx=[["zr_pup", "w2", 0.45]]),
     # 46 학교는, 성벽을 통째로, 측정기로 만들었다. / 칸이, 만 개.
@@ -503,7 +504,7 @@ BEATS = [
       sfx=[["zr_ding", "w2", 0.45]]),
     # 51 그래서 내 공식 기록은, 아직도. / 마력, 영.
     B(WL, {"ys": [0.0, 5.0, 0], "lk": [2.6, 2.0, 10], "pr": [-2.6, 2.0, 350]}, look=WZERO, text="그래서 내 공식 기록은, 아직도.",
-      do=[*fcs("smile", "ys", "lk", "pr"), hold("ys", "zr_hpup", 0), pose("ys", CARRYM, 0, keep=True), *still("lk", "pr")],
+      do=[*fcs("smile", "ys", "lk", "pr"), hold("ys", "zr_hpup", 0), pose("ys", CARRYP, 0, keep=True), *still("lk", "pr")],
       props=[P("zr_confetti", 0.0, 1.0, 0.0, name="cf"), FULL(0.0, 2.4, 0.0, 8.8, 8.0)],
       shots=[vshot(0, size=0.62, el=3, fov=54)],
       sfx=[["zr_warm", 0.0, 0.45]]),

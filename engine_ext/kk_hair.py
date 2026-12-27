@@ -32,7 +32,7 @@ def _gather(H, rng, line, bd, lays, loose=0.05, clump=5, end=0.97):
     for lay, (n, dy, puff, w) in enumerate(lays):
         for k in range(n):
             a = 2 * math.pi * (k + 0.31 * lay + rng.uniform(-0.12, 0.12)) / n - math.pi
-            y0 = line(a) + dy + 0.016 * math.cos(2 * math.pi * k / 6.0)
+            y0 = line(a) + dy 
             d0 = _unit(_at(a, math.sqrt(max(0.05, 1 - (y0 / 0.75) ** 2)) * 0.62, y0))
             om = math.acos(max(-1, min(1, float(np.dot(d0, bd)))))
             g = loose * math.sin(2 * math.pi * k / clump + lay)
@@ -42,7 +42,7 @@ def _gather(H, rng, line, bd, lays, loose=0.05, clump=5, end=0.97):
             for s in np.linspace(0, end, 30):
                 q = (math.sin((1 - s) * om) * d0 + math.sin(s * om) * bd) / math.sin(om)
                 q = q + sw * g * math.sin(math.pi * s)
-                lift = (OFF + 0.008 * lay) * (0.35 + 0.65 * _ss(s, 0.0, 0.14)) + puff * math.sin(math.pi * min(1.0, s * 1.1)) ** 0.7 + \
+                lift = -0.022 + (OFF + 0.022 + 0.008 * lay) * _ss(s, -0.03, 0.08) + puff * math.sin(math.pi * min(1.0, s * 1.1)) ** 0.7 + \
                     0.014 * math.sin(2 * math.pi * k / clump) * math.sin(math.pi * s)
                 P.append(on_surface(q, lift))
             H.add(P, w * rng.uniform(0.92, 1.08), 0.055, _outward, taper=0.3)
@@ -80,9 +80,9 @@ def _sangtu(H, rng):
     def line(a):
         d = abs(a)
         return 0.4 + 0.02 * math.cos(3 * a) - 0.36 * _ss(d, R(38), R(68)) - 0.16 * _ss(d, R(66), R(95)) - 0.28 * _ss(d, R(105), R(165))
-    _gather(H, rng, line, KD, ((92, 0.0, 0.02, 0.12), (78, 0.015, 0.045, 0.12), (64, 0.05, 0.075, 0.125), (40, 0.2, 0.07, 0.13)), loose=0.075)
+    _gather(H, rng, line, KD, ((124, 0.0, 0.02, 0.105), (96, 0.012, 0.045, 0.11), (64, 0.05, 0.075, 0.125), (40, 0.2, 0.07, 0.13)), loose=0.075)
     u, v = _frame(KAX)
-    c0 = KNOT + KAX * 0.27                                       # 통통한 상투 몸통: 비스듬히 감은 결
+    c0 = KNOT + KAX * 0.3                                       # 통통한 상투 몸통: 비스듬히 감은 결
     N = lambda p: _unit(p - c0)
     for lay in range(2):
         n = 24 - 3 * lay
@@ -110,7 +110,7 @@ def _sangtu(H, rng):
     for sx, L in ((1, ((55, 58, -0.2, 0.05), (70, 74, -0.36, 0.045))), (-1, ((58, 62, -0.32, 0.05), (74, 79, -0.24, 0.045)))):
         for i, (a0, a1, ye, off) in enumerate(L):
             P = [_at(R(sx * a0), 0.5, 0.52)] + [_at(R(sx * (a0 + (a1 - a0) * t + 4 * math.sin(5 * t + i))), 0.665 + off + 0.035 * math.sin(math.pi * t) + 0.05 * _ss(t, 0.75, 1), 0.36 + (ye - 0.36) * t) for t in np.linspace(0, 1, 7)]
-            _wisp(H, rng, P, n=4, w=0.08, spread=0.05, off=off)
+            _wisp(H, rng, P, n=5, w=0.1, spread=0.055, off=off, taper=0.84)
     for k, a in enumerate((150, 172, 196, 214)):
         P = [_at(R(a), 0.64, -0.2), _at(R(a + 2), 0.69, -0.32), _at(R(a + (6 if k % 2 else -5)), 0.73, -0.46 - 0.03 * (k % 2))]
         _wisp(H, rng, P, n=3, w=0.07, spread=0.04, off=0.02)
@@ -119,7 +119,7 @@ def _sangtu(H, rng):
 def knot_ring():
     """상투 밑동의 끈 자리: (중심, 두 방향)"""
     u, v = _frame(KAX)
-    return KNOT + KAX * 0.075, u, v
+    return KNOT + KAX * 0.105, u, v
 
 
 @functools.lru_cache(None)
@@ -133,7 +133,7 @@ def beard(seed=1):
             P = []
             for t in np.linspace(0, 1, 16):
                 x = s * (0.012 + 0.29 * t)
-                y = -0.058 - 0.05 * math.sin(math.pi * min(1, t * 1.25) * 0.8) + 0.075 * _ss(t, 0.62, 1.0) + 0.013 * u * (1 - t) * _ss(t, -0.2, 0.3)
+                y = -0.058 - 0.05 * math.sin(math.pi * min(1, t * 1.25) * 0.8) + 0.058 * _ss(t, 0.62, 1.0) + 0.013 * u * (1 - t) * _ss(t, -0.2, 0.3)
                 P.append(np.array([x, y, -math.sqrt(0.645 ** 2 - x * x) - 0.014 * math.sin(math.pi * t) - 0.02 * _ss(t, 0.6, 1)]))
             H.add(P, 0.05, 0.055, _outward, taper=0.75)
     for q in range(11):                                           # 염소수염: 턱에서 모여 한 끝으로
@@ -141,9 +141,9 @@ def beard(seed=1):
         for d in (0, 1):
             if d and q % 2:
                 continue
-            P = [np.array([0.105 * u, -0.415 - 0.02 * abs(u), -0.585 + 0.03 * abs(u)]), np.array([0.115 * u, -0.48, -0.655 - 0.03 * d + 0.03 * abs(u)]),
-                 np.array([0.08 * u, -0.575, -0.72 - 0.035 * d]), np.array([0.022 * u + 0.012, -0.69 + 0.05 * abs(u), -0.79 - 0.015 * d])]
-            H.add([p - [0, 50, 0] for p in curve([p + [0, 50, 0] for p in P], 20, 0.0)], 0.062, 0.055, lambda c: np.array([0, 0.1, -1.0]) / math.hypot(0.1, 1), taper=0.7)
+            P = [np.array([0.1 * u, -0.4 - 0.02 * abs(u), -0.545 + 0.03 * abs(u)]), np.array([0.115 * u, -0.445, -0.7 - 0.03 * d + 0.03 * abs(u)]),
+                 np.array([0.08 * u, -0.56, -0.81 - 0.035 * d]), np.array([0.022 * u + 0.012, -0.69 + 0.05 * abs(u), -0.875 - 0.015 * d])]
+            H.add([p - [0, 50, 0] for p in curve([p + [0, 50, 0] for p in P], 20, 0.0)], 0.076, 0.055, lambda c: np.array([0, 0.1, -1.0]) / math.hypot(0.1, 1), taper=0.7)
     return H.mesh()
 
 
@@ -158,19 +158,19 @@ def _breeze(H, rng):
     def line(a):
         d = abs(a)
         return 0.4 - 0.36 * _ss(d, R(40), R(70)) - 0.2 * _ss(d, R(66), R(95)) - 0.2 * _ss(d, R(105), R(165))
-    _gather(H, rng, line, BD, ((92, 0.0, 0.02, 0.12), (80, 0.015, 0.05, 0.12), (66, 0.05, 0.08, 0.125), (44, 0.2, 0.09, 0.13)), loose=0.06)
+    _gather(H, rng, line, BD, ((124, 0.0, 0.02, 0.105), (96, 0.012, 0.05, 0.11), (66, 0.05, 0.08, 0.125), (44, 0.2, 0.09, 0.13)), loose=0.06)
     # 폭신한 앞머리: 정수리에서 솟아 +x 쪽으로 날림. 다발 끝이 가볍게 들림
     #        끝 방위, 끝 높이, 이마 높이, 뜨는 정도, 끝이 들리는 정도
     locks = [(-52, 0.2, 0.43, 0.0, 0.02), (-38, 0.28, 0.44, 0.008, 0.02), (-24, 0.31, 0.44, 0.014, 0.03), (-9, 0.3, 0.44, 0.02, 0.03), (6, 0.305, 0.44, 0.026, 0.04), (21, 0.3, 0.44, 0.03, 0.045), (36, 0.24, 0.44, 0.032, 0.05), (51, 0.13, 0.43, 0.034, 0.055), (64, 0.0, 0.42, 0.034, 0.06),
-             (-34, 0.33, 0.5, 0.055, 0.03), (-15, 0.335, 0.5, 0.065, 0.04), (5, 0.34, 0.5, 0.072, 0.055), (25, 0.33, 0.5, 0.08, 0.07), (44, 0.24, 0.49, 0.084, 0.08), (62, 0.1, 0.47, 0.08, 0.085),
-             (-12, 0.4, 0.57, 0.115, 0.05), (12, 0.4, 0.57, 0.125, 0.07), (36, 0.34, 0.56, 0.13, 0.09), (58, 0.22, 0.54, 0.12, 0.1)]
+             (-36, 0.27, 0.5, 0.045, 0.03), (-17, 0.31, 0.5, 0.052, 0.045), (2, 0.318, 0.5, 0.056, 0.065), (24, 0.3, 0.5, 0.06, 0.085), (45, 0.19, 0.49, 0.064, 0.1), (64, 0.04, 0.47, 0.062, 0.105),
+             (-9, 0.335, 0.56, 0.08, 0.05), (13, 0.335, 0.56, 0.088, 0.075), (35, 0.27, 0.55, 0.094, 0.1), (56, 0.13, 0.54, 0.092, 0.12)]
     for i, (az, ye, ym, off, up) in enumerate(locks):
         for q in range(7):
             u = (q - 3) / 3
             b0 = -16 + 9 * u + 0.3 * (az + 16)
             e = az + 2.6 * u + 1.2 * math.sin(1.7 * i)
             dip = 0.03 + 0.25 * up
-            P = [(-0.05 + 0.0012 * az, 0.63 + 0.75 * off, -0.05 - 0.05 * u), _at(R(b0 - 3), 0.5 + off, 0.56 + 0.4 * off), _at(R(b0 + (e - b0) * 0.4), 0.655 + 1.1 * off, ym + 0.03),
+            P = [(-0.05 + 0.0012 * az, 0.63 + 0.75 * off, -0.05 - 0.05 * u), _at(R(b0 - 3), 0.43 + 0.8 * off, 0.59 + 0.35 * off), _at(R(b0 + (e - b0) * 0.36), 0.63 + 1.05 * off, ym + 0.045),
                  _at(R(b0 + (e - b0) * 0.75 + 2 * u), 0.68 + 1.05 * off, ye + dip * 0.2 + 0.35 * (ym - ye)), _at(R(e), 0.675 + 0.95 * off + 0.7 * up, ye + 0.02 * abs(u) + rng.uniform(-0.004, 0.004))]
             H.add(curve(P, 34, OFF + 0.01 + 0.7 * off), rng.uniform(0.1, 0.122), 0.055, _outward, taper=0.88)
     # 옆머리: 귀 앞에서 바깥으로 폭신하게 날리는 다발

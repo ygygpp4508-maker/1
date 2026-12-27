@@ -171,7 +171,7 @@ def kk_tub_big(k):
 
 
 # ================================================================== 빨랫줄
-def _hang(k, x, z, w, h, col, ph, trim=None, sway=0.30, nx=26, nz=22):
+def _hang(k, x, z, w, h, col, ph, trim=None, sway=0.42, nx=26, nz=22):
     """줄에 걸린 천 한 장: 줄 위로 접혀 넘어가고, 아래로 갈수록 크게 펄럭임 (원점 = 줄 가운데)."""
     def f(kk):
         P = []
@@ -195,8 +195,9 @@ def _hang(k, x, z, w, h, col, ph, trim=None, sway=0.30, nx=26, nz=22):
         def wave(x_, y_, z_):
             u = min(1.0, max(0.0, -z_ / h))
             A, p = sway * u ** 1.4, 2.6 * u - 0.9 * x_ / w * 2 + ph
-            lift = 0.10 * sway * u ** 2
-            return ((0.0, A * math.cos(p), lift * math.cos(p)), (0.0, A * math.sin(p), lift * math.sin(p)))
+            q = 2.4 * x_ / w * 2 + ph                         # 아랫단이 옆으로 물결치며 들썩임 (앞에서도 보이게)
+            sx, sz = 0.10 * u ** 1.6, 0.15 * u ** 2
+            return ((sx * math.cos(p), A * math.cos(p), sz * math.cos(q)), (sx * math.sin(p), A * math.sin(p), sz * math.sin(q)))
         _shape_wave(ob, wave)
     return _pivot(k, "cloth", (x, 0, z), f)
 
@@ -282,24 +283,24 @@ def kk_wood(k):
 
 
 # ================================================================== 장독
-JR = 2.58                                                     # 가장 넓은 반지름
+JR = 2.92                                                     # 가장 넓은 반지름
 
 
 def kk_jar(k):
-    """사람이 숨는 아주 큰 장독 (폭 5.2, 높이 3.3, 입구 지름 2.8. 안이 비어 키 1.05 인물을 (0, 0, -1.2)에 세우면 머리만 나옴)."""
-    out = _curve([(1.50, 0.0), (1.72, 0.18), (2.10, 0.90), (2.42, 1.70), (JR, 2.40), (2.57, 2.76), (2.42, 3.03), (1.74, 3.12)], 7)
-    inn = _curve([(1.60, 3.03), (2.33, 2.95), (2.48, 2.72), (2.49, 2.40), (2.33, 1.70), (2.00, 0.92), (1.60, 0.26)], 7)
-    P = [(0, 0)] + out + [(1.62, 3.12), (1.61, 3.14), (1.70, 3.18), (1.70, 3.25), (1.62, 3.29), (1.48, 3.29), (1.42, 3.24), (1.42, 3.10)] + inn + [(0, 0.20)]
+    """사람이 숨는 아주 큰 장독 (폭 5.9, 높이 3.3, 입구 지름 4.9. 안이 비어 키 1.05 인물을 (0, 0, -1.2)에 세우면 머리만 나오고, 위로 일어나도 소매가 안 닿음)."""
+    out = _curve([(1.80, 0.0), (2.02, 0.16), (2.46, 0.80), (2.80, 1.50), (JR, 2.10), (2.86, 2.60), (2.70, 2.96), (2.60, 3.06)], 7)
+    inn = _curve([(2.47, 3.00), (2.60, 2.90), (2.75, 2.58), (2.81, 2.10), (2.69, 1.52), (2.35, 0.84), (1.90, 0.26)], 7)
+    P = [(0, 0)] + out + [(2.62, 3.09), (2.70, 3.12), (2.75, 3.17), (2.75, 3.24), (2.68, 3.29), (2.53, 3.29), (2.46, 3.24), (2.46, 3.08)] + inn + [(0, 0.20)]
     ob = _crisp(_lathe(k, P, POT, sides=112, rough=0.28), 45)
 
     def col(x, y, z):
         r = math.hypot(x, y)
-        inside = z > 0.15 and r < 2.52 and (r < 1.46 or any(abs(r - a) < 0.008 and abs(z - b) < 0.008 for a, b in inn))
+        inside = z > 0.15 and r < 2.84 and (r < 1.7 or (r < 2.475 and z > 3.07) or any(abs(r - a) < 0.008 and abs(z - b) < 0.008 for a, b in inn))
         if inside:
             return _ramp([(0, "#1d110b"), (1, "#3a2115")], (z - 2.2) / 1.2)
         return _ramp([(0, POT_DK), (0.55, POT), (1, POT_HI)], 0.25 + 0.20 * z + 0.05 * math.sin(3 * math.atan2(y, x)))
     _paint(ob, col, rough=0.28)
-    for z, r in ((1.95, 2.50), (2.18, 2.555)):                # 손가락으로 그은 듯한 굵은 띠
+    for z, r in ((1.95, 2.90), (2.20, 2.915)):                # 손가락으로 그은 듯한 굵은 띠
         k.torus(r, 0.045, (0, 0, z), POT_DK, seg=112, ring=12, rough=0.35)
     # 앞면의 굵은 물결 무늬
     pts = []
@@ -312,7 +313,7 @@ def kk_jar(k):
 
 
 def kk_jarlid(k):
-    """장독 뚜껑 (지름 3.3, 높이 0.75, 원점 = 아래 가운데. 머리 위에 얹거나 kk_jar 의 z 3.25 에 놓음)."""
+    """장독 뚜껑 (지름 3.3, 높이 0.75, 원점 = 아래 가운데. 머리 위에 얹는 크기. 빈 kk_jar 를 덮을 때는 scale 1.7, z 3.2)."""
     ob = _crisp(_lathe(k, [(0, 0.10), (1.20, 0.10), (1.36, 0.0), (1.58, 0.0), (1.66, 0.06), (1.64, 0.15), (1.42, 0.24), (0.95, 0.36), (0.45, 0.44), (0.26, 0.46), (0.22, 0.54), (0.34, 0.62), (0.34, 0.70), (0.24, 0.76), (0, 0.77)], POT, sides=96, rough=0.28), 50)
     _paint(ob, lambda x, y, z: _ramp([(0, POT_DK), (0.5, POT), (1, POT_HI)], 0.30 + 0.75 * z), rough=0.28)
     k.torus(1.02, 0.045, (0, 0, 0.345), POT_DK, seg=88, ring=12, rough=0.35)
@@ -460,7 +461,7 @@ def kk_hcloth(k):
             top = sum(0.10 - 0.42 * (1 - min(1.0, abs(a + 0.05 * q) / 0.84) ** 2) - 0.30 * max(0.0, abs(a + 0.05 * q) - 0.84) / 0.16 for q in (-2, -1, 0, 1, 2)) / 5
             L = top + 2.12 + 0.12 * math.cos(3 * a) - 0.30 * (max(0.0, abs(a) - 0.78) / 0.22) ** 2
             y = 0.10 * math.sin(9.5 * a + 0.4) * (0.35 + 0.65 * u) + 0.05 * math.sin(17 * a) * u
-            row.append((x, y, top - L * u + 0.05 * math.sin(8 * a + 1) * u))
+            row.append((x, y + 0.08 + 0.22 * min(1.0, t * 1.4), top - L * u + 0.05 * math.sin(8 * a + 1) * u))
         P.append(row)
     ob = _sheet(k, P, 0.10, WHITE, rough=0.55)
     _paint(ob, lambda x, y, z: _ramp([(0, "#b9d8ea"), (0.55, "#e6f1f6"), (1, WHITE)], (z + 2.2) / 1.7 + 0.12 * math.sin(4 * x)), rough=0.55)
@@ -472,12 +473,12 @@ def _drips(k, spots, z0, h):
     for i, (x, ph) in enumerate(spots):
         def drop(kk):
             _crisp(_lathe(kk, [(0, -0.085)] + [(0.085 * math.sin(a), -0.085 * math.cos(a)) for a in (0.5, 1.0, 1.5, 2.0)] + [(0.035, 0.11), (0, 0.19)], WATER, sides=28, rough=0.15, emit=0.15), 80)
-        p = _pivot(k, "drop%d" % i, (x, 0.05, z0), drop)
+        p = _pivot(k, "drop%d" % i, (x, 0.26, z0), drop)
         L, S = [], []
         for j in range(49):
             u = (j % 48 / 48 + ph) % 1.0
             q = min(1.0, u / 0.55)
-            L.append((1 + j, (x, 0.05, z0 - 0.02 - h * max(0.0, (q - 0.45) / 0.55) ** 2)))
+            L.append((1 + j, (x, 0.26, z0 - 0.02 - h * max(0.0, (q - 0.45) / 0.55) ** 2)))
             s = _ease(q / 0.4) if u < 0.53 else 0.0
             S.append((1 + j, (0.0 if s < 0.1 else s,) * 3))
         _keys(p, "location", L, "LINEAR", cyc=True)
@@ -632,7 +633,7 @@ BUILDERS = {n: _build(n) for n in NAMES}
 _R90 = (-90.0, 0.0, 0.0)
 SIZES = {
     "kk_tub": dict(size=(2.5, 2.5, 1.5)), "kk_tub_big": dict(size=(3.4, 3.0, 4.0)), "kk_line": dict(size=(9.4, 1.0, 5.5)), "kk_stump": dict(size=(2.3, 2.3, 1.8)),
-    "kk_wood": dict(size=(4.4, 1.7, 1.6)), "kk_jar": dict(size=(5.2, 5.2, 3.3)), "kk_jarlid": dict(size=(3.4, 3.4, 0.8)), "kk_table": dict(size=(4.3, 2.4, 1.6)),
+    "kk_wood": dict(size=(4.4, 1.7, 1.6)), "kk_jar": dict(size=(5.9, 5.9, 3.3)), "kk_jarlid": dict(size=(3.4, 3.4, 0.8)), "kk_table": dict(size=(4.3, 2.4, 1.6)),
     "kk_drum": dict(size=(4.4, 2.2, 4.5)), "kk_bags": dict(size=(4.2, 2.2, 1.8)), "kk_bagback": dict(size=(2.2, 3.0, 4.5)),
     "kk_hcloth": dict(size=(3.7, 0.5, 2.4), hand=True, grip=(0.0, 0.42, -1.06), hold_rot=_R90),
     "kk_hclothspin": dict(size=(7.4, 7.4, 1.5), hand=True, grip=(0.0, 0.0, -1.0), hold_rot=(180.0, 0.0, 0.0)),

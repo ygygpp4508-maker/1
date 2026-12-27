@@ -42,8 +42,8 @@ def sash(col, dark, y=-0.72, h=0.13, rx=1.12, rz=0.72, x=0.34, tail=True):
 
 def vest(col, front=0.7, rz=0.74):
     """앞이 트인 도톰한 가죽 조끼: 앞판 둘과 등판 (모서리를 굴림)."""
-    ms = [("Torso", (lambda s=s: soft_box((s * 0.75, 0.0, -0.02), (0.39, 0.9, rz), 0.36, nu=56, nv=40)), col, "grass") for s in (-1, 1)]
-    return ms + [("Torso", lambda: soft_box((0, 0.0, 0.52), (0.98, 0.86, 0.3), 0.36, nu=64, nv=40), col, "grass")]
+    ms = [("Torso", (lambda s=s: soft_box((s * 0.67, 0.0, -0.02), (0.31, 0.9, rz), 0.36, nu=56, nv=40)), col, "grass") for s in (-1, 1)]
+    return ms + [("Torso", lambda: soft_box((0, 0.0, 0.52), (0.95, 0.86, 0.3), 0.36, nu=64, nv=40), col, "grass")]
 
 
 def belly(col, rx=0.94, ry=0.84, rz=0.5, cy=-0.16, cz=-0.42):
@@ -128,7 +128,7 @@ def grandpa():
     C, CD, K = "#A9CDE6", "#7FAACB", "#F5EDDC"
     ex, ms = jeogori(C, CD, "#FFFDF4", -0.3)
     ex += [("Torso", [(0, -0.66, 0, 2.08, 0.66, 1.14)], C)] + DR.skirt_tail(C, CD, 0.0) + DR.cuffs(LEGS, -0.6, 0.16, "#E2D6BC", 1.12)
-    return Q("#EBC29C", ("gen_tie", "#E6E8EC"), 3837, 0.94, ex, ms, ((-0.7, K), (-2, "#8A6A48")), 0.2, kind="hoodie", main=C, trim=C, inner=C, arm=C, sleeve=-0.62)
+    return Q("#EBC29C", ("gen_tie", "#E6E8EC"), 3837, 0.94, ex, ms, ((-0.3, C), (-0.7, K), (-2, "#8A6A48")), 0.2, kind="hoodie", main=C, trim=C, inner=C, arm=C, sleeve=-0.62)
 
 
 def lad():

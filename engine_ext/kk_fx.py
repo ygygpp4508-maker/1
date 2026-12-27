@@ -159,7 +159,7 @@ def _rise(k, name, fn, P0, ph, path, size, n=24, rot=None):
 
 def _bump(q, a=0.25, b=0.45):
     """0 -> 1 -> 0 (커지는 구간 a, 사라지는 구간 b)."""
-    return _cut0(_ease(min(1.0, q / a, (1 - q) / b)), 0.12)
+    return _cut0(_ease(min(1.0, q / a, (1 - q) / b)), 0.22)
 
 
 def _puff(k, R, col, seed=0):
@@ -168,8 +168,8 @@ def _puff(k, R, col, seed=0):
     b = [(0, 0, 0, R)]
     for j in range(5):
         a = TAU * j / 5 + r.uniform(-0.3, 0.3)
-        b.append((0.62 * R * math.cos(a), 0.45 * R * r.uniform(-1, 1), 0.52 * R * math.sin(a), R * r.uniform(0.52, 0.70)))
-    return _blob(k, b, col, voxel=max(0.03, 0.12 * R), smooth=4, rough=1.0, emit=0.12)
+        b.append((0.62 * R * math.cos(a), 0.45 * R * r.uniform(-1, 1), 0.50 * R * math.sin(a), R * r.uniform(0.62, 0.76)))
+    return _blob(k, b, col, voxel=max(0.03, 0.12 * R), smooth=10, rough=1.0, emit=0.22)
 
 
 def _puffs(k, items, n):
@@ -179,7 +179,7 @@ def _puffs(k, items, n):
         L, S = [], []
         for f in range(1, n + 1):
             t = min(1.0, max(0.0, (f - f0) / float(f1 - f0)))
-            s = _cut0(_ease(t / 0.28) * (1 - _ease((t - 0.45) / 0.55)))
+            s = _cut0(_ease(t / 0.28) * (1 - _ease((t - 0.45) / 0.55)), 0.22)
             L.append((f, path(t)))
             S.append((f, _s3(s if 0 < t < 1 else 0.0)))
         _keys(p, "location", L, "LINEAR")
@@ -329,13 +329,13 @@ def kk_flyers(k):
         p = _pivot(k, "fly", (0, 0, 0), lambda kk: _doll(kk, cl[i % 5], ("#4b4038", "#5a4a3a", "#3f4652")[i % 3], hd[(i * 2) % 5], "#d9b06a", i, stout=st))
         x1, z1 = -5.9 + 11.8 * i / 9.0, 9.6 + 3.6 * ((i * 0.618 + 0.35) % 1.0)
         f0, sp, tl = 1 + (i * 3) % 7, r.choice((-1, 1)) * r.uniform(330, 470), r.uniform(-60, 60)
-        x0, y0 = 2.6 * math.cos(a0), 0.4 + 1.6 * math.sin(a0)
+        x0, y0 = 0.58 * x1, (-1.9, 0.2, 2.3)[i % 3]                 # 세 줄로 서로 비켜 서서 안 부딪힘
         L, S, Q = [], [], []
         for f in range(1, 42):
             t = min(1.0, max(0.0, (f - f0) / (40.0 - f0 - 1.5 * (i % 3))))
             e = 1 - (1 - t) ** 1.55
-            sw = 1.5 * math.sin(math.pi * min(1.0, 1.2 * t)) * (1 - 0.4 * t)
-            L.append((f, (x0 + (x1 - x0) * (1 - (1 - t) ** 2.6) + sw * math.cos(a0 + 2.4 * TAU * e * 0.5), y0 * (1 - e) - 3.0 * e + 0.7 * sw * math.sin(a0 + 2.4 * TAU * e * 0.5), 1.45 + (z1 - 1.45) * e)))
+            sw = 0.55 * math.sin(math.pi * min(1.0, 1.2 * t)) * (1 - 0.4 * t)
+            L.append((f, (x0 + (x1 - x0) * e + sw * math.cos(a0 + 2.4 * TAU * e * 0.5), y0 * (1 - 0.25 * e) - 2.4 * e + 0.7 * sw * math.sin(a0 + 2.4 * TAU * e * 0.5), 1.45 + (z1 - 1.45) * e)))
             s = (1.0 - 0.45 * _ease(t)) * (1 - _ease((t - 0.84) / 0.16))
             S.append((f, _s3(_cut0(s, 0.10) if f < 41 else 0.0)))
             Q.append((f, (tl * t + 30 * math.sin(5 * t + i), sp * e, 40 * math.sin(4 * t + 2 * i))))
@@ -362,20 +362,20 @@ def kk_flyhk(k):
     c = Vec(at((fh - 1) / 39.0))
     r = random.Random(2)
     for i in range(15):                                         # 뚫리면 둥글게 벌어지는 구름
-        a = TAU * i / 9 if i < 9 else TAU * (i + 0.5) / 6
+        a = TAU * (i - 0.25) / 9 if i < 9 else TAU * i / 6      # 바로 위는 비워 인형이 안 가려짐
         q0 = 1.75 if i < 9 else 0.62
         R = r.uniform(0.95, 1.25) if i < 9 else r.uniform(0.85, 1.05)
         q = _pivot(k, "cloud", (0, 0, 0), lambda kk: _puff(kk, R, ("#ffffff", "#f3f8ff", "#e8f1fd")[i % 3], i))
         A, B = [], []
         for f in range(1, 97):
-            u = max(0.0, f - fh + 1.0)
-            e = 1 - math.exp(-u / 5.0)
-            d = q0 + (1.55 + 0.008 * u) * e
-            A.append((f, (c[0] + 1.45 * d * math.cos(a), c[1] - 0.6 * (i % 2) - 0.5 * e, c[2] + 0.62 * d * math.sin(a) + 0.05 * math.sin(TAU * f / 48 + i))))
+            u = max(0.0, f - fh + 3.5)
+            e = 1 - math.exp(-u / (3.2 if i < 9 else 2.6))
+            d = q0 + ((1.45 if i < 9 else 2.0) + 0.008 * u) * e
+            A.append((f, (c[0] + 1.45 * d * math.cos(a), c[1] - 0.6 * (i % 2) - 0.5 * e, c[2] + (0.62 + 0.30 * e) * d * math.sin(a) + 1.5 * e + 0.05 * math.sin(TAU * f / 48 + i))))
             B.append((f, _s3(1 + 0.12 * math.exp(-((u - 3) / 2.5) ** 2) * (u > 0) - 0.14 * e)))
         _keys(q, "location", A, "LINEAR")
         _keys(q, "scale", B, "LINEAR")
-    _puffs(k, [(0.55, "#ffffff", 2 + 2.6 * i, 14 + 2.6 * i, (lambda t, c0=at((1.5 + 2.6 * i) / 39.0), s=(-1) ** i: (c0[0] + 0.5 * s * t, c0[1] + 0.3, c0[2] - 0.8 - 0.6 * t))) for i in range(9)], 42)
+    _puffs(k, [(0.55, "#ffffff", 2 + 2.6 * i, 14 + 2.6 * i, (lambda t, c0=at((1.5 + 2.6 * i) / 39.0), s=(-1) ** i: (c0[0] + 0.5 * s * t, c0[1] + 0.3, c0[2] - 0.8 - 0.6 * t))) for i in range(6)], 42)
 
 
 def Vec(p):

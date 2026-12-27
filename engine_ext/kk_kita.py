@@ -39,7 +39,7 @@ _look("kk_yard_morn", kk="morn", exposure=0.04, haze=dict(color="#fbeedc", start
       sun=dict(energy=2.4, elev=34.0, az=-42.0, color="#ffeac4", angle=2.5), ambient=dict(color="#c4d4ea", strength=0.74),
       sky=[(-0.2, "#fff2dc"), (0.0, "#fdf0da"), (0.1, "#cfeaf2"), (0.35, "#86c8f2"), (1.0, "#5aa2e4")], clouds=[(0.6, "#f2ece4"), (0.85, "#fffaf0")])
 _look("kk_yard_eve", kk="eve", exposure=0.08, lift=(0.012, 0.003, 0.002), bloom=0.32, bloom_threshold=0.9,
-      haze=dict(color="#f59a78", start=55.0, scale=330.0, max=0.62), sun=dict(energy=2.3, elev=26.0, az=48.0, color="#ffa468", angle=3.0),
+      haze=dict(color="#f59a78", start=55.0, scale=330.0, max=0.62), sun=dict(energy=2.3, elev=26.0, az=48.0, color="#ffae78", angle=3.0),
       ambient=dict(color="#b48cb4", strength=0.74), sky=[(-0.2, "#ffc27c"), (0.0, "#ffb870"), (0.08, "#ff9560"), (0.22, "#ea6a5e"), (0.45, "#b0567c"), (1.0, "#64407e")],
       clouds=[(0.55, "#ee8070"), (0.8, "#ffb890")])
 _look("kk_yard_gold", kk="gold", exposure=0.08, lift=(0.012, 0.006, 0.0), bloom=0.36, bloom_threshold=0.9, bloom_size=0.6,

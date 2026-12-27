@@ -181,4 +181,15 @@ def build(rng, lk):
         K.front_fill("#ffdcbc", 1.15, 12.0)
     else:
         K.front_fill({"day": "#fff2e0", "morn": "#fff0dc", "eve": "#ffd0b0", "gold": "#ffe2b8"}[k], 0.55 if not warm else 0.8, 14.0)
+    if k == "eve":                                                                                 # 인물·소품에만 닿는 맑은 빛: 얼굴이 붉게 물들지 않게 (하늘·집·땅은 노을 그대로)
+        fls = [K.front_fill("#c4e2ff", 0.85, 14.0), A.S.sun(0.4, 14.0, 180.0, "#d8ecff", 20.0, False)]
+        col = bpy.data.collections.new("kk_eve_set")
+        for o in bpy.data.objects:
+            if o.type in ("MESH", "FONT", "CURVE"):
+                col.objects.link(o)
+        for fl in fls:
+            fl.data.specular_factor = 0.0
+            fl.light_linking.receiver_collection = col
+        for c in col.collection_objects:
+            c.light_linking.link_state = "EXCLUDE"
     A.S.sun(0.5 if not night else 0.7, 14.0, 180.0, {"day": "#e8f0f8", "morn": "#f8f0e4", "eve": "#f0b8a8", "gold": "#ffdcb0", "night": "#d8b8d0"}[k], 20.0, False).data.specular_factor = 0.0

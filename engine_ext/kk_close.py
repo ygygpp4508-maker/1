@@ -283,7 +283,7 @@ def _washing(k, skin, sleeve, hs, old=False):
                 def h(e, s=s):
                     _back_hand(e, -s, skin)
                     _pivot(e, "arm", (0, -1.42, 0.60), lambda z: (_sleeve(z, 3.1, sleeve, 0.98), old and _patch(z, (0.05 * s, -1.55, 0.80), (90, 0, 8 * s), 0.78, 0.68, "#c9a24c")), rot=(16, 0, 0))
-                _pivot(w, "hand", (s * 0.86, -0.42, 0.52), h, rot=(4, 0, 13 * s), scale=hs)
+                _pivot(w, "hand", (s * 0.96, -0.42, 0.52), h, rot=(4, 0, 13 * s), scale=hs)
             _foam(w, [(x, y, 0.55, r) for x, y, r in ((1.62, 0.55, 0.30), (1.30, 0.95, 0.34), (0.90, 1.32, 0.26), (-1.55, 0.35, 0.30), (-1.36, 0.85, 0.36), (-0.95, 1.25, 0.30), (0.05, 1.62, 0.32), (0.45, 1.75, 0.24), (-0.40, 1.60, 0.26))])
         p = _pivot(q, "work", (0, -0.55, 0.10), work)
         K = []
@@ -415,15 +415,15 @@ def kk_c_well(k):
             V = [(-0.262, 0.84, 0), (0.262, 0.84, 0), (0.262, 0.98, 0), (-0.262, 0.98, 0)]
             a = 360.0 * i / n
             _pivot(q, "st", (0, 0, 0), lambda w: _stave(w, 0.95, 1.18, 1.65, n, (WOOD, WOOD_HI)[i % 2]), rot=(0, 0, a))
-        _lathe(q, [(0, 0.10), (0.90, 0.10), (0.90, 0.0), (0, 0.0)], WOOD_DK, sides=36, rough=0.8)
+        _lathe(q, [(0, 0.16), (0.90, 0.16), (0.90, 0.06), (0, 0.06)], WOOD_DK, sides=36, rough=0.8)
         for z, r in ((0.35, 1.02), (1.25, 1.15)):
             q.torus(r, 0.085, (0, 0, z), "#d9b071", seg=64, ring=12, rough=0.8)
         A = [math.pi * i / 14 for i in range(15)]
         _stube(q, [(1.12 * math.cos(a), 0, 1.48 + 1.05 * math.sin(a)) for a in A], [0.085] * 15, "#d9b071", 3, sides=16, rough=0.8)
-        wt = _pivot(q, "water", (0, 0, 1.36), lambda w: _wavy(w, 1.02))
-        _keys(wt, "rotation_euler", [(f, (6 * math.exp(-f / 22.0) * math.sin(f * 0.75), 9 * math.exp(-f / 20.0) * math.sin(f * 0.62 + 1), 0)) for f in range(1, 27)] + [(28, (0, 0, 0))], "LINEAR", deg=True)
+        wt = _pivot(q, "water", (0, 0, 1.50), lambda w: _wavy(w, 1.02))
+        _keys(wt, "rotation_euler", [(f, (4 * math.exp(-f / 22.0) * math.sin(f * 0.75), 6 * math.exp(-f / 20.0) * math.sin(f * 0.62 + 1), 0)) for f in range(1, 27)] + [(28, (0, 0, 0))], "LINEAR", deg=True)
     p = _pivot(k, "bucket", (0, y, 0), bucket)
-    Z = [(f, -0.9 + 3.75 * _ease((f - 1) / 23.0) + (0.05 * math.sin(f * 1.05) if f < 23 else 0)) for f in range(1, 25)]
+    Z = [(f, -0.9 + 3.0 * _ease((f - 1) / 23.0) + (0.05 * math.sin(f * 1.05) if f < 23 else 0)) for f in range(1, 25)]
     _keys(p, "location", [(f, (0, y, z)) for f, z in Z], "LINEAR")
     _keys(p, "rotation_euler", [(f, (0, 3.5 * math.exp(-f / 18.0) * math.sin(f * 0.5), 0)) for f in range(1, 27)] + [(28, (0, 0, 0))], "LINEAR", deg=True)
     r = _pivot(k, "rope", (0, y, TOP), lambda q: _stube(q, [(0, 0, 0), (0, 0, -0.5), (0, 0, -1.0)], [0.10] * 3, "#e3c48d", 3, sides=18, rough=0.9))
@@ -533,6 +533,8 @@ def kk_c_letter(k):
     def bot(q):
         sheet(q, False)
         _paw(q, 0, -0.60 * h, 0.80, 0.08, INK)
+    for z in (z0 + h, z0 + 2 * h):                            # 접힌 자리의 둥근 심 (어느 각도에서도 틈으로 뒤가 비치지 않음)
+        _stube(k, [(-W / 2 + 0.03, 0, z), (0, 0, z), (W / 2 - 0.03, 0, z)], [0.044] * 3, PAPER, 2, sides=20, rough=0.9)
     t = _pivot(k, "top", (0, 0, z0 + 2 * h), top)
     b = _pivot(k, "bot", (0, 0, z0 + h), bot)
     A = [(1, 152, 158), (2, 144, 158), (3, 122, 150), (4, 90, 128), (5, 55, 95), (6, 24, 58), (7, 4, 26), (8, -4, 6), (9, -1, -3), (10, 0, 0), (11, 0, 0)]
@@ -700,7 +702,7 @@ def _robe(k, z0, z1):
 def kk_c_legs(k):
     """쑥색 도포 자락과 새 남색 신발, 두 다리가 덜덜 떨림 (48 반복, 여섯 프레임에 한 번씩), 발치에 작은 흙먼지. 폭 6, 높이 7."""
     r = _pivot(k, "robe", (0, 0, 0), lambda q: _robe(q, 3.35, 7.0))
-    K = [(f, (0.022 * math.sin(TAU * (f - 1) / 6 + 0.5), 0, 0)) for f in range(1, 50)]
+    K = [(f, (0.035 * math.sin(TAU * (f - 1) / 6 + 0.5), 0, 0)) for f in range(1, 50)]
     _keys(r, "location", K, "LINEAR", cyc=True)
     for s in (1, -1):
         def leg(q):
@@ -708,10 +710,10 @@ def kk_c_legs(k):
             _lathe(q, [(0.36, 1.06), (0.50, 1.08), (0.53, 1.18), (0.52, 1.36), (0.40, 1.42)], "#d9b04e", sides=44, rough=0.85)
         ph = 0 if s > 0 else math.pi * 0.9
         p = _pivot(k, "leg", (s * 0.98, -0.10, 0), leg)
-        _keys(p, "location", [(f, (s * 0.98 + 0.05 * math.sin(TAU * (f - 1) / 6 + ph), -0.10, 0.03 + 0.03 * math.sin(TAU * (f - 1) / 6 + ph + 1))) for f in range(1, 50)], "LINEAR", cyc=True)
-        _keys(p, "rotation_euler", [(f, (0, 2.6 * math.sin(TAU * (f - 1) / 6 + ph), 0)) for f in range(1, 50)], "LINEAR", cyc=True, deg=True)
+        _keys(p, "location", [(f, (s * 0.98 + 0.085 * math.sin(TAU * (f - 1) / 6 + ph), -0.10, 0.03 + 0.03 * math.sin(TAU * (f - 1) / 6 + ph + 1))) for f in range(1, 50)], "LINEAR", cyc=True)
+        _keys(p, "rotation_euler", [(f, (0, 3.2 * math.sin(TAU * (f - 1) / 6 + ph), 0)) for f in range(1, 50)], "LINEAR", cyc=True, deg=True)
         q = _pivot(k, "shoe", (s * 1.02, 0.62, 0), lambda w: _shoe(w), rot=(0, 0, -s * 13), scale=1.12)
-        _keys(q, "location", [(f, (s * 1.02 + 0.045 * math.sin(TAU * (f - 1) / 6 + ph), 0.62, 0.015 + 0.015 * math.sin(TAU * (f - 1) / 6 + ph + 1))) for f in range(1, 50)], "LINEAR", cyc=True)
+        _keys(q, "location", [(f, (s * 1.02 + 0.075 * math.sin(TAU * (f - 1) / 6 + ph), 0.62, 0.015 + 0.015 * math.sin(TAU * (f - 1) / 6 + ph + 1))) for f in range(1, 50)], "LINEAR", cyc=True)
         for j, (x, y, sc, u0) in enumerate(((2.15, 0.7, 0.58, 0.0), (1.95, 1.9, 0.46, 0.5), (2.35, -0.3, 0.44, 0.25))):
             d = _pivot(k, "dust%d%d" % (s, j), (s * x, y, 0.2), lambda w: _blob(w, [(0, 0, 0, 0.62), (0.52, 0, -0.10, 0.46), (-0.50, 0.05, -0.12, 0.44), (0.12, 0.05, 0.36, 0.40)], "#e6cda2", voxel=0.06, smooth=9, rough=0.95))
             KL, KS = [], []

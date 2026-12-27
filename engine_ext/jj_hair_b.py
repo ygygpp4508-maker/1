@@ -4,6 +4,7 @@
 
 - jj_high (마루): 뒤로 빗어 정수리 뒤 높은 곳에서 묶은 긴 꽁지 + 한쪽으로 흐르는 앞머리
 - jj_beard (곰솥): 짧게 넘긴 머리 + 둥근 턱수염.  jj_beard0: 수염 뺀 것 (검사용)
+- jj_wave (손님 여자): 채운 앞머리의 긴 머리.  wave_fall(): 어깨 앞과 등 뒤로 굽이치는 다발 (몸통에 붙음)
 - jj_curl (토리): 턱선까지 폭신하게 부푼 짧은 곱슬 단발 + 말린 앞머리
 """
 import math
@@ -12,7 +13,6 @@ import numpy as np
 
 import fk_hair_b as FB
 import gp_hair as GH
-import kw_hair_b as KB
 import pk_hair as PH
 import sv_hair as SH
 import tw_hair as TW
@@ -22,7 +22,7 @@ from dr_hair import back_fall  # noqa: F401  (dr_cast 가 찾는 이름)
 from ng_hair import Hair, on_surface, _outward
 
 OFF = WB.OFF
-STYLES = ("jj_high", "jj_beard", "jj_beard0", "jj_curl")
+STYLES = ("jj_high", "jj_beard", "jj_beard0", "jj_curl", "jj_wave")
 HIGH_DIR = np.array([0.0, 0.74, 0.67]) / np.linalg.norm([0.0, 0.74, 0.67])
 SH.ROWS["jj_beard"] = ((36, (0.39, 0.06, -0.33), 0.0, 0.0, 0.13), (32, (0.41, 0.1, -0.22), 0.026, 0.014, 0.14), (24, (0.45, 0.24, -0.02), 0.055, 0.032, 0.155), (15, (0.51, 0.4, 0.23), 0.09, 0.045, 0.16))
 
@@ -70,6 +70,23 @@ def _high(H, rng):
                 H.add(curve(P, 24, OFF + 0.03 + 0.012 * layer), rng.uniform(0.095, 0.115), 0.05, _outward, taper=0.85)
 
 
+def wave_fall(seed):
+    """몸통에 붙는 물결 머리: 등 뒤 다발(fk_hair_b.wave_back) + 어깨를 넘어 가슴 앞으로 내려온 다발 (몸통 좌표. 고개를 돌려도 팔에 닿지 않음)."""
+    H = Hair(seed + 7)
+    for s in (-1, 1):
+        for j, (x, y1, z, ph) in enumerate(((0.71, 0.0, -0.7, 0.0), (0.8, 0.22, -0.68, 1.6), (0.64, 0.3, -0.74, 3.0))):
+            P = [(s * (x - 0.1), 1.5, -0.1), (s * (x - 0.02), 1.3, -0.3), (s * x, 1.12, -0.56), (s * x, 0.82, z), (s * (x + 0.01), 0.45, z - 0.02), (s * (x - 0.05), y1, z)]
+            FB.lock(H, H.rng, P, 0.115, 0.045, 1.8, ph=ph + 0.7 * s, n=10, m=54)
+    b = FB.wave_back(seed)                                       # 뿌리가 뒤통수 밖으로 비치지 않게 안쪽으로
+    b["verts"] = [[x, y, z - 0.14 * float(_ss(y, 1.12, 1.45))] for x, y, z in b["verts"]]
+    return _join(H.mesh(), b)
+
+
+def _join(a, b):
+    n = len(a["verts"])
+    return dict({k: list(a[k]) + list(b[k]) for k in a if k != "faces"}, faces=list(a["faces"]) + [[q + n for q in f] for f in b["faces"]])
+
+
 def _round_beard(H, rng):
     """턱을 폭 감싸는 둥글고 도톰한 수염 (끝이 안으로 말려 공처럼 보임)."""
     WB.jaw_beard(H, rng)
@@ -114,6 +131,8 @@ def _curl(H, rng):
 def hair(style, seed=1):
     if style not in STYLES:
         return FB.hair(style, seed)
+    if style == "jj_wave":
+        return FB.hair("wave_long", seed)
     with WB.lite():
         H = Hair(seed)
         if style == "jj_high":

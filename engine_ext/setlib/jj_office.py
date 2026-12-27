@@ -106,7 +106,7 @@ def shelves(rng):
     yc = YB + d / 2
     B.box(((x0 + x1) / 2, YB + 0.1, 1.55), (x1 - x0 - 0.2, 0.3, 3.1), P("#5c3826", 0.8, 0.1))
     B.box(((x0 + x1) / 2, yc + 0.04, 3.3), (x1 - x0 + 0.3, d + 0.2, 0.26), w2)
-    B.box(((x0 + x1) / 2, yc, 0.14), (x1 - x0, d, 0.44), w1)
+    B.box(((x0 + x1) / 2, yc + 0.03, 0.14), (x1 - x0 + 0.12, d + 0.06, 0.44), w1)
     n = 3
     for i in range(n + 1):
         B.box((x0 + 0.12 + (x1 - x0 - 0.24) * i / n, yc, 1.72), (0.24, d - 0.06, 3.0), w1)
@@ -120,7 +120,7 @@ def shelves(rng):
     xc = X - d2 / 2
     B.box((X - 0.1, (y0 + y1) / 2, h / 2), (0.3, y1 - y0 - 0.2, h - 0.1), P("#5c3826", 0.8, 0.1))
     B.box((xc - 0.05, (y0 + y1) / 2, h + 0.1), (d2 + 0.3, y1 - y0 + 0.3, 0.32), w2)
-    B.box((xc, (y0 + y1) / 2, 0.14), (d2, y1 - y0, 0.44), w1)
+    B.box((xc - 0.04, (y0 + y1) / 2, 0.14), (d2 + 0.08, y1 - y0 + 0.12, 0.44), w1)
     for i in range(4):
         B.box((xc, y0 + 0.13 + (y1 - y0 - 0.26) * i / 3, h / 2 + 0.05), (d2 - 0.06, 0.26, h - 0.2), w1)
     for z in (2.05, 4.0, 5.95):
@@ -205,7 +205,7 @@ def picture(name, at, yaw, w, h, kind):
     if kind == "flag":
         W.tube(B, [(-w / 2 - 0.3, 0.2, h / 2), (w / 2 + 0.3, 0.2, h / 2)], 0.13, P(GOLD, 0.45, 0.45), 16, 2)
         for u, c, t in ((0.0, GOLD, 0.0), (0.16, "#2f6a62", 0.08)):
-            a, b, z = w / 2 - u, h / 2 - 0.02, 1.35 * u
+            a, b, z = w / 2 - u, h / 2 - 0.02 - 0.5 * u, 1.35 * u
             J.slab(B, [(-a, b), (a, b), (a, -h / 2 + 0.7 + z), (0.0, -h / 2 + z), (-a, -h / 2 + 0.7 + z)], 0.06, 0.2 + t, P(c, 0.9, 0.06))
         J.emblem(B, 0.0, 0.32, -0.1, 0.72, P(GOLD, 0.45, 0.45), P(CREAM, 0.6, 0.2))
         return A.done(B, 40, at, yaw)
@@ -213,7 +213,7 @@ def picture(name, at, yaw, w, h, kind):
     A.plate(B, (0, 0.1, 0), w, h, 0.26, P("#f2c992" if kind == "hills" else "#a9d4d2", 0.9, 0.05), 0.1, 0.03, "y+")
     e = lambda x: 0.16 * math.sin(4.2 * x / w + (0.5 if kind == "hills" else 2.0))                # noqa: E731
     for z, d, c in ((-0.12 * h, 0.44, "#c9805a" if kind == "hills" else "#7fb48c"), (-0.3 * h, 0.54, "#8a5a5c" if kind == "hills" else "#4f8a6a")):
-        q, lo = w / 2 - 0.12, -h / 2 + 0.12
+        q, lo = w / 2 - (0.2 if d < 0.5 else 0.12), -h / 2 + (0.2 if d < 0.5 else 0.12)
         J.slab(B, [(-q, lo), (q, lo)] + [(q - 2 * q * i / 16, z + e((q - 2 * q * i / 16) * (1 if d < 0.5 else -1))) for i in range(17)], 0.3, d, P(c, 0.9, 0.05))
     if kind == "hills":
         K.cyl(B, (0.2 * w, 0.3, 0.2 * h), (0, 1, 0), 0.13 * h, 0.12, P("#f6e6c8", 0.8, 0.08), sides=40)
@@ -303,8 +303,9 @@ def build(rng, lk):
             sconce("jj_b_sf%d" % i, (s * 4.4, YF, 6.3), 180.0)
             picture("jj_b_pf%d" % i, (s * 6.8, YF, 6.6), 180.0, 2.0, 4.0, "flag")
     # ---------------- 빛
-    K.area((0.0, 3.0, 10.6), "#ffdca8", 420.0, size=8.0).data.use_shadow = True
+    K.area((0.0, 3.0, 10.6), "#ffdca8", 300.0, size=8.0).data.use_shadow = True
     K.area((0.0, 16.0, 10.4), "#ffdca8", 420.0, size=9.0)
     K.light((WX, YB + 1.8, WZ), "#ffb070", 170.0, 1.2).data.use_shadow = False
-    K.front_fill("#fff0dc", 1.25)
+    K.front_fill("#fff0dc", 0.85)
     S.sun(0.45, 12.0, 180.0, "#ffd0a0", 20.0, False).data.specular_factor = 0.0
+    J.foot_key("#ffe2b8", 1.7)

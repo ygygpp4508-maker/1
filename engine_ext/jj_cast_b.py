@@ -15,7 +15,6 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import fk_cast_b as FK  # noqa: E402
-import fk_hair_b  # noqa: E402
 import jj_hair_b  # noqa: E402
 
 WL, KW, SV, PK, DR, MU, CV, GP = FK.WL, FK.KW, FK.SV, FK.PK, FK.DR, FK.MU, FK.CV, FK.GP
@@ -153,8 +152,8 @@ def guest2():
     """긴 물결 머리 여자."""
     C, CD, HAIR = "#3B3050", "#2A2239", "#C99A5B"
     ex = DR.skirt_tail(C, CD, -0.62) + DR.cuffs(ARMS, -0.54, 0.2, CD, 1.16) + [("Torso", [(0, -0.74, 0, 2.12, 0.2, 1.12)], CD)]
-    ms = [collar_ring("#E9E3D6", 0.12), ("Torso", lambda: fk_hair_b.wave_back(3822), HAIR, "hair")] + white_flower(-0.62, -0.3, 0.3)
-    return Q("#F6D3B8", ("fk_wave", HAIR), 3822, 0.96, ex, ms, ((-0.66, C), (-2, "#2A2028")), 0.35, kind="hoodie", main=C, trim=C, inner=C, arm=C, sleeve=-0.62)
+    ms = [collar_ring("#E9E3D6", 0.12), ("Torso", lambda: jj_hair_b.wave_fall(3822), HAIR, "hair")] + white_flower(-0.62, -0.28, 0.3)
+    return Q("#F6D3B8", ("jj_wave", HAIR), 3822, 0.96, ex, ms, ((-0.66, C), (-2, "#2A2028")), 0.35, kind="hoodie", main=C, trim=C, inner=C, arm=C, sleeve=-0.62)
 
 
 def guest3():

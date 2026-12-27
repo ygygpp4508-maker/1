@@ -12,8 +12,8 @@ import jj_kitb as J
 
 F, K, S = J.F, J.K, J.S
 CY, R0, RC = 4.0, 17.0, 8.0
-C = {"blue": dict(z=("#4fb8a4", "#4a86b4", "#4a4f9e", "#33307a"), flo="#3f8f94", mid="#74c8b4", hill=("#3f7fa4", "#48689e", "#4a5496"), key="#fff0dc", fill="#e8ecff"),
-     "red": dict(z=("#c4608a", "#96427e", "#642e6e", "#3a1e50"), flo="#8a3a68", mid="#c8688c", hill=("#8c3a72", "#76336c", "#602c64"), key="#ffe6dc", fill="#ffe2ea")}
+C = {"blue": dict(z=("#4fb8a4", "#4a86b4", "#4a4f9e", "#33307a"), flo="#357c88", mid="#58ab9e", hill=("#3f7fa4", "#48689e", "#4a5496"), key="#fff0dc", fill="#e8ecff"),
+     "red": dict(z=("#c4608a", "#96427e", "#642e6e", "#3a1e50"), flo="#6c2c56", mid="#9c4a74", hill=("#8c3a72", "#76336c", "#602c64"), key="#ffe6dc", fill="#ffe2ea")}
 
 
 def paint(nm, c):
@@ -59,7 +59,8 @@ def build(rng, lk):
             rows.append([((R + d) * math.sin(t), CY - (R + d) * math.cos(t), max(zz, -1.4)) for d, zz in ((0.35, -1.4), (0.35, z - 0.16), (0.2, z), (-0.2, z), (-0.35, z - 0.16), (-0.35, -1.4))])
         K.loft(B, rows, J.P(c["hill"][2 - i], 0.95, 0.03))
         J.A.done(B, 50, shadows=False)
-    K.area((0.0, 3.0, 13.0), c["key"], 620.0, size=7.0).data.use_shadow = True
+    K.area((0.0, 3.0, 13.0), c["key"], 380.0, size=7.0).data.use_shadow = True
     K.area((0.0, 15.0, 13.0), c["key"], 320.0, size=9.0)
-    K.front_fill(c["fill"], 1.5, 10.0)
+    K.front_fill(c["fill"], 1.05, 10.0)
     S.sun(0.5, 12.0, 180.0, c["fill"], 20.0, False).data.specular_factor = 0.0
+    J.foot_key(c["key"], 1.7)

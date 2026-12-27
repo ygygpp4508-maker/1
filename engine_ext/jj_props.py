@@ -358,7 +358,7 @@ def jj_c_label(k):
         O = [((2.88 + 0.055 * math.cos(24 * TAU * i / n)) * math.cos(TAU * i / n), (2.88 + 0.055 * math.cos(24 * TAU * i / n)) * math.sin(TAU * i / n)) for i in range(n)]
         _bevel(_prism(kk, O, 0.18, JADE, "xz", 0.0, rough=0.4), 0.05)
         _crisp(_lathe_y(kk, [(0, 0.0), (2.55, 0.0), (2.55, 0.15), (2.48, 0.20), (0, 0.20)], CREAM, 96, 0.6), 40)
-        _bevel(_plate(kk, 1.05, 0.95, 0.12, JADE_DK, 0, -0.02, 2.95, 0.42, 0.45), 0.04)              # 손잡이 꼬리
+        _bevel(_plate(kk, 1.05, 0.95, 0.08, JADE_DK, 0, 0.0, 2.95, 0.42, 0.45), 0.04)              # 손잡이 꼬리
     _pivot(k, "lid", (0, 0, c), d)
     _text(k, "유통기한", 0, 0.20, c + 1.30, 0.86, JADE_DK, 0.06)
     _text(k, "3년 전", 0, 0.20, c - 0.12, 1.85, RED, 0.08, tr=0.03)
@@ -674,7 +674,7 @@ def _page(k, txt, back=False):
     O = _round_rect(CW - 0.50, CH - 0.50, 0.28, 6, 0, -CH / 2 - 0.12)
     O = [(a[0] + (b[0] - a[0]) * i / 12, a[1] + (b[1] - a[1]) * i / 12) for a, b in zip(O, O[1:] + O[:1]) for i in range(12 if math.dist(a, b) > 1 else 1)]
     _frame(k, O, 0.05, 0.075, PLUM)
-    _text(k, txt, 0, 0.07, -CH / 2 - 0.12, 3.5, PLUM_DK, 0.07, tr=0.02)
+    _text(k, txt, 0, 0.07, -CH / 2 - 0.12, 3.25, PLUM_DK, 0.07, tr=0.02)
 
 
 def _card(k, base, flip=None):
@@ -685,10 +685,9 @@ def _card(k, base, flip=None):
     _pivot(k, "pg", (0, -0.20, zt), lambda kk: _page(kk, base))
     if flip:
         p = _pivot(k, "flip", (0, 0.05, zt), lambda kk: _page(kk, flip))
-        A = [(1, 0), (2, 4), (3, 14), (4, 34), (5, 62), (6, 96), (7, 130), (8, 156), (9, 172), (10, 176), (11, 176)]
+        A = [(1, 0), (2, 6), (3, 26), (4, 62), (5, 112), (6, 172), (7, 238), (8, 296), (9, 336), (10, 352), (11, 352)]        # 앞으로 들려 위로 넘어가 판 뒤에 걸림
         _keys(p, "rotation_euler", [(f, (a, 0, 0)) for f, a in A], "LINEAR", deg=True)
-        _keys(p, "location", [(f, (0, 0.05 - 0.95 * _ease((a - 60) / 110.0), zt + 0.10 * math.sin(math.radians(a)))) for f, a in A], "LINEAR")
-        _keys(p, "scale", [(1, (1, 1, 1)), (8, (1, 1, 1)), (9, (0.97, 1, 0.97)), (11, (0.97, 1, 0.97))], "LINEAR")
+        _keys(p, "location", [(f, (0, 0.05 - 1.0 * _ease((a - 60) / 150.0), zt + 0.12 * math.sin(math.radians(a / 2)))) for f, a in A], "LINEAR")
     for x in (1.5, -1.5):                                     # 굵은 고리
         _pivot(k, "rg", (x, -0.22, zt), lambda kk: kk.torus(0.36, 0.085, (0, 0, 0), BRASS, seg=48, ring=14, rough=0.3), rot=(0, 90, 0))
 
@@ -774,7 +773,7 @@ def jj_hbook(k):
                 u = j / n
                 h = 0.12 + 0.13 * math.sin(math.pi * min(1.0, 0.16 + 0.84 * u)) ** 0.8
                 for y in (-0.60, 0.60):
-                    V += [(0.02 + 0.90 * u, y, 0.05), (0.02 + 0.90 * u, y, h)]
+                    V += [(0.055 + 0.865 * u, y, 0.055), (0.055 + 0.865 * u, y, h)]
             for j in range(n):
                 a, b = 4 * j, 4 * j + 4
                 Fc += [(a + 1, a + 3, b + 3, b + 1), (a, b, b + 2, a + 2), (a, a + 1, b + 1, b), (a + 2, b + 2, b + 3, a + 3)]
@@ -876,8 +875,8 @@ SIZES = {
     "jj_puds": dict(size=(2.9, 2.9, 3.0)), "jj_onions": dict(size=(3.2, 2.4, 2.4)), "jj_petals": dict(size=(12.0, 7.0, 9.8)), "jj_stools": dict(size=(9.4, 1.5, 1.4)),
     "jj_hpud": dict(size=(1.56, 1.56, 0.9), hand=True, grip=(0.0, 0.50, -0.95), hold_rot=_R90),
     "jj_hbook": dict(size=(2.0, 1.4, 0.45), hand=True, grip=(0.0, 0.50, -0.95), hold_rot=_R90),
-    "jj_hflower": dict(size=(0.95, 0.4, 2.05), hand=True, grip=(0.0, -0.40, -0.95), hold_rot=_R90),
-    "jj_hladle": dict(size=(0.82, 0.7, 2.6), hand=True, grip=(0.0, -0.40, -0.95), hold_rot=_R90),
+    "jj_hflower": dict(size=(0.95, 0.4, 2.05), hand=True, grip=(0.0, -0.40, -1.08), hold_rot=_R90),
+    "jj_hladle": dict(size=(0.82, 0.7, 2.6), hand=True, grip=(0.0, -0.40, -1.15), hold_rot=_R90),
     "jj_hkerchief": dict(size=(1.2, 0.8, 1.7), hand=True, grip=(0.0, 0.10, -1.05), hold_rot=_R90),
     "jj_honion": dict(size=(0.92, 0.92, 1.05), hand=True, grip=(0.0, 0.50, -0.95), hold_rot=_R90),
 }

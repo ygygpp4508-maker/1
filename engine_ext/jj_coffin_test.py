@@ -96,7 +96,7 @@ def bbox(root):
     return lo, hi
 
 
-V.update({"jj_cof": (0, 25, None, COLD, 0), "jj_cof_sit": (0, 25, None, COLD, 0), "jj_cof_in": (0, 0, None, COLD, 0), "jj_cof_rim": (0, 0, None, COLD, 0), "jj_cof_up": (0, 15, None, COLD, 0), "jj_cof_shut": (20, 25, None, COLD, 0), "jj_cof_lid": (20, 20, None, COLD, 0), "jj_cofs": (0, 22, None, COLD, 0), "jj_wall46": (0, 0, None, COLD, 0)})
+V.update({"jj_cof": (0, 25, None, COLD, 0), "jj_cof_sit": (0, 25, None, COLD, 0), "jj_cof_in": (0, 0, None, COLD, 0), "jj_cof_rim": (0, 0, None, COLD, 0), "jj_cof_up": (0, 15, None, COLD, 0), "jj_cof_shut": (0, 70, None, COLD, 0), "jj_cof_lid": (20, 20, None, COLD, 0), "jj_cofs": (0, 22, None, COLD, 0), "jj_wall46": (0, 0, None, COLD, 0)})
 for it in argv[3:]:
     name, _, fs = it.partition(":")
     fs = [int(f) for f in fs.split(",")] if fs else [1]

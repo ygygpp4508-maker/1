@@ -73,6 +73,9 @@ def mk(name, x, y, z, w, h):
 def P(prop, x, y, z=0.0, **kw):
     d = dict(prop=prop, name=kw.pop("name", prop), pos=[x, y, z])
     d.update(kw)
+    dl = d.get("delay")
+    if dl is not None and "show" not in d and not (isinstance(dl, (int, float)) and dl <= 0):
+        d["show"] = dl            # 늦게 시작하는 효과는 그때까지 숨김 (납작한 첫 모양이 미리 보이지 않게)
     return d
 
 

@@ -8,7 +8,7 @@ import math
 
 import jj_kita as W
 
-S, K, PK, P = W.S, W.K, W.PK, W.P
+K, P = W.K, W.P
 PY = (-10.1, -4.0, 2.2, 8.4, 14.6, 20.8, 27.0)                      # 기둥 y
 
 
@@ -83,7 +83,7 @@ def build(rng, lk):
             W.candle(B, F, x, y, 5.26, 0.85, 0.22, k)
     W.done(B, 50)
     if star:
-        PK.heaven("legend", rng, moon=(-120.0, 330.0, 50.0), stars=230)
+        W.heaven(rng)
     else:
         for y in (1.0, 14.6):
             F += W.chandelier(0.0, y, 13.2, k)

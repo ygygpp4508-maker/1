@@ -31,14 +31,14 @@ def _look(name, **kw):
     S.LOOKS[name] = d
 
 
-_look("jj_hall_day", jj="day", ambient=dict(color="#d6d4dc", strength=0.62),
+_look("jj_hall_day", jj="day", ambient=dict(color="#ccd8d8", strength=0.64),
       sky=[(0.0, "#dcefe6"), (1.0, "#9fd0c4")], clouds=[(0.5, "#dcefe6"), (0.8, "#f0f6ee")])
 _look("jj_hall_night", jj="night", night=True, exposure=0.2, sat=1.08, lift=(0.002, 0.0, 0.012), bloom=0.42, bloom_threshold=0.86,
       ambient=dict(color="#6a62b4", strength=0.56), sky=[(0.0, "#3a3478"), (1.0, "#1c1a48")], clouds=[(0.5, "#3a3478"), (0.8, "#4a4490")])
 _look("jj_hall_fight", jj="fight", night=True, exposure=0.2, sat=1.12, contrast=0.08, lift=(0.0, 0.0, 0.012), bloom=0.42, bloom_threshold=0.86,
       ambient=dict(color="#5c58a8", strength=0.5), sky=[(0.0, "#342e70"), (1.0, "#181640")], clouds=[(0.5, "#342e70"), (0.8, "#443e88")])
 _look("jj_hall_dawn", jj="dawn", exposure=0.13, sat=1.07, lift=(0.008, 0.003, 0.002), bloom=0.4,
-      ambient=dict(color="#d8b8c4", strength=0.6), sky=[(0.0, "#ffdcb0"), (1.0, "#e8a4a8")], clouds=[(0.5, "#ffd0b4"), (0.8, "#ffe8cc")])
+      ambient=dict(color="#dcb0c0", strength=0.64), sky=[(0.0, "#ffdcb0"), (1.0, "#e8a4a8")], clouds=[(0.5, "#ffd0b4"), (0.8, "#ffe8cc")])
 _look("jj_hall_star", jj="star", night=True, exposure=0.2, sat=1.1, lift=(0.004, 0.0, 0.012), bloom=0.42, bloom_threshold=0.88,
       ambient=dict(color="#7a70b8", strength=0.58), sky=[(-0.2, "#6a5cb4"), (0.0, "#5c52aa"), (0.2, "#3c3a8c"), (0.5, "#232464"), (1.0, "#131440")],
       clouds=[(0.5, "#40408e"), (0.78, "#5650a4")])
@@ -97,7 +97,7 @@ def emblem(B, x, y, z, s, moon, eye, t=0.12):
     n = 28
     out = [(math.cos(math.pi - a + (math.pi + 2 * a) * i / n), math.sin(math.pi - a + (math.pi + 2 * a) * i / n)) for i in range(n + 1)]
     inn = [(r2 * math.cos(b - (math.pi + 2 * b) * i / n), d + r2 * math.sin(b - (math.pi + 2 * b) * i / n)) for i in range(1, n)]
-    shape(B, (x, y, z), [(s * u, s * (v - 0.12)) for u, v in out + inn], t, moon, e=0.03)
+    shape(B, (x, y, z), [(s * u, s * (v - 0.12)) for u, v in out + inn], t, moon, e=0.02 * s)
     pts = [(-0.52, 0.66), (-0.28, 0.5), (0.0, 0.44), (0.28, 0.5), (0.52, 0.66)]
     yy = y + t * 0.5
     tube(B, [(x + s * u, yy, z + s * v) for u, v in pts], 0.075 * s, eye, 14, 6)
@@ -340,6 +340,30 @@ def banner(B, x, c, c2):
     emblem(B, x, y + 0.24, 8.4, 0.52, P("#e2b75a", 0.6, 0.3), P(CREAM, 0.8), 0.1)
 
 
+# ------------------------------------------------------------------ 별하늘
+def heaven(rng, moon=(-150.0, 455.0, 46.0)):
+    """달 하나와 큼직한 별 가득 (뒤쪽 하늘에 가장 많이, 앞쪽에도)."""
+    g = PK.sky_glow
+    G = SB("jj_heaven")
+    mx, mz, mr = moon
+    ball(G, (mx, -900.0, mz), mr, 6.0, mr, g("jj_moon", "#fff2c4", 1.0), 64, 32)
+    for dx, dz, q in ((-17, 14, 11), (15, -5, 13), (-7, -22, 8)):
+        ball(G, (mx + dx, -892.0, mz + dz), q, 1.0, q, g("jj_moon2", "#f0dca6", 0.96), 32, 16)
+    st = [g("jj_star%d" % i, c, e) for i, (c, e) in enumerate((("#fff2c0", 1.6), ("#ffffff", 1.5), ("#cfe4ff", 1.4)))]
+    pts, tries = [], 0
+    while len(pts) < 330 and tries < 9000:
+        tries += 1
+        bk = len(pts) < 190
+        a = -math.pi / 2 + (rng.uniform(-0.62, 0.62) if bk else rng.uniform(-math.pi, math.pi))
+        e = math.radians(rng.uniform(9, 52) if bk else rng.uniform(9, 66))
+        p = (900 * math.cos(e) * math.cos(a), 900 * math.cos(e) * math.sin(a), 900 * math.sin(e))
+        if math.dist((p[0] / -p[1], p[2] / -p[1]) if p[1] < -1 else (9, 9), (mx / 900, mz / 900)) < 0.09 or any(math.dist(p, q) < 44 for q in pts):
+            continue
+        pts.append(p)
+        PK.D.C.star(G, p, rng.choice((5.5, 6.5, 8.0, 11.5)), st[len(pts) % 3], rot=rng.uniform(-0.3, 0.3))
+    G.build(shadows=False)
+
+
 # ------------------------------------------------------------------ 문과 빛
 def doors(B):
     """앞벽 가운데의 호두나무 큰 문 (반대로 볼 때). 앞벽 y = YF, 앞은 -y."""
@@ -376,24 +400,24 @@ def lights(k):
     if k == "day":
         top("#fff0d8", 620.0)
         K.area((0.0, 19.0, 13.0), "#fff0d8", 520.0, size=9.0)
-        spot((-2.5, -9.6, 10.5), (-2.6, 1.5, 0), "#7fe0c4", 1500.0, 44)
-        spot((2.5, -9.6, 10.5), (2.6, 1.5, 0), "#ffd27a", 1500.0, 44, shadow=False)
+        spot((-2.5, -9.6, 10.5), (-2.6, 1.5, 0), "#5fe0bc", 4200.0, 40)
+        spot((2.5, -9.6, 10.5), (2.6, 1.5, 0), "#ffc860", 4200.0, 40, shadow=False)
         K.front_fill("#fff4e4", 1.35)
-        back = ("#e8ecdc", 0.55)
+        back = ("#f4ecdc", 1.0)
     elif k == "dawn":
-        top("#ffd8c4", 560.0)
-        K.area((0.0, 19.0, 13.0), "#ffd4c0", 480.0, size=9.0)
-        spot((-1.8, -9.6, 10.5), (-2.0, 2.0, 0), "#ffa8a0", 1500.0, 46)
-        spot((2.4, -9.6, 10.5), (2.4, 2.0, 0), "#ffcf7a", 1900.0, 46, shadow=False)
+        top("#ffc6bc", 600.0)
+        K.area((0.0, 19.0, 13.0), "#ffb8b4", 540.0, size=9.0)
+        spot((-1.8, -9.6, 10.5), (-2.0, 2.0, 0), "#ff948c", 3600.0, 42)
+        spot((2.4, -9.6, 10.5), (2.4, 2.0, 0), "#ffc45c", 4200.0, 42, shadow=False)
         K.front_fill("#ffe6d4", 1.3)
-        back = ("#ffd8c4", 0.6)
+        back = ("#ffdccc", 1.0)
     elif k == "night":
         top("#8a80dc", 420.0)
         K.area((0.0, 19.0, 13.0), "#8a80dc", 380.0, size=9.0)
         for s in (-1, 1):
             K.light((s * 5.3, -7.0, 6.6), "#ffb45c", 230.0, 1.0).data.use_shadow = False
         K.front_fill("#ffe0c0", 1.5, 10.0)
-        back = ("#a89cdc", 0.45)
+        back = ("#f0cfc0", 1.35)
     elif k == "fight":
         top("#7c74d0", 340.0)
         K.area((0.0, 19.0, 13.0), "#7c74d0", 300.0, size=9.0)
@@ -402,7 +426,7 @@ def lights(k):
         K.light((7.6, -7.5, 5.0), "#ff8a2c", 420.0, 1.2).data.use_shadow = False
         K.light((-7.6, -7.5, 5.0), "#5cc4ff", 420.0, 1.2).data.use_shadow = False
         K.front_fill("#f0e4ee", 1.15, 10.0)
-        back = ("#a89cdc", 0.4)
+        back = ("#ecd0d0", 1.1)
     else:
         top("#a49ae8", 380.0)
         K.area((0.0, 19.0, 13.0), "#a49ae8", 340.0, size=9.0)
@@ -410,5 +434,5 @@ def lights(k):
             K.light((s * 5.3, -7.0, 6.6), "#ffb45c", 260.0, 1.0).data.use_shadow = False
             K.light((s * 7.0, 7.0, 6.0), "#ffb868", 220.0, 1.2).data.use_shadow = False
         K.front_fill("#ffdcb8", 1.6, 10.0)
-        back = ("#b8a8dc", 0.5)
+        back = ("#f0cfc0", 1.35)
     S.sun(back[1], 12.0, 180.0, back[0], 20.0, False).data.specular_factor = 0.0                 # 반대로 볼 때 채움

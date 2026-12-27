@@ -180,7 +180,7 @@ def _bunch(k, c, s, nrm=(0, 1, 0), up=(0, 0, 1), flip=1, big=True):
     def at(p, q, h):
         return tuple(c + x * (p * s) + u * (q * s) + n * (h * s))
     for p, q in ((-0.55, 0.30), (0.95, 0.42), (0.25, -0.55)) if big else ((-0.4, 0.25), (0.6, -0.3)):
-        _leaf(k, at(p * 0.5, q * 0.5, -0.02), tuple(x * p + u * q), 0.62 * s, tuple(n))
+        _leaf(k, at(p * 0.5, q * 0.5, -0.10), tuple(x * p + u * q), 0.62 * s, tuple(n))
     if big:
         _flower(k, at(0, 0, 0.12), 0.56 * s, WHITE, tuple(n + x * -0.15), 0.2)
         _flower(k, at(0.86, -0.12, 0.08), 0.44 * s, JADE, tuple(n + x * 0.35), 0.7, 5)
@@ -248,7 +248,7 @@ def jj_cof(k):
 
 
 def jj_cof_sit(k):
-    """jj_cof 와 같은 관. 다리 자리(-x 쪽)를 크림색 이불이 덮고, 윗몸을 일으킨 인물 자리(x 0.2 ~ 2.8)는 비어 있음."""
+    """jj_cof 와 같은 관. 다리 자리(-x 쪽)를 크림색 이불이 덮고, 윗몸을 일으킨 인물 자리(x -0.2 ~ 2.9)는 비어 있음."""
     _plinth(k)
     _hull(k)
     _wall(k, CREAM, -0.33, 2.80, -0.46, 1.52, 1, cell=0.92, amp=0.12, nv=16)
@@ -256,13 +256,13 @@ def jj_cof_sit(k):
     # 이불: 다리 두 개가 살짝 불룩한 도톰한 덩어리, 접힌 끝은 옥빛
     nx, ny = 60, 72
     V, F = [], []
-    x0, x1, hw = -2.95, 0.02, 2.02
+    x0, x1, hw = -2.95, -0.40, 2.02
 
     def H(x, y):
         t = (x - x0) / (x1 - x0)
         ex = min(1.0, max(0.0, t / 0.14)) ** 0.5 * min(1.0, max(0.0, (1 - t) / 0.05)) ** 0.5
         ey = max(0.0, 1 - abs(y / hw) ** 5) ** 0.5
-        leg = 0.62 + 0.10 * math.cos(y * 2.9) ** 2 + 0.16 * math.exp(-((x + 2.35) / 0.42) ** 2) * math.exp(-(y / 1.0) ** 4)
+        leg = 0.60 - 0.20 * (0.5 - 0.5 * math.cos(math.pi * min(1.0, max(0.0, (x + 2.1) / 0.9)))) + 0.10 * math.cos(y * 2.9) ** 2 + 0.16 * math.exp(-((x + 2.35) / 0.42) ** 2) * math.exp(-(y / 1.0) ** 4)
         return 1.60 + leg * ex * ey * (1 - 0.35 * abs(y / hw) ** 2) + 0.03 * math.sin(2.3 * x + 1.4 * y) * ex * ey
     for j in range(nx + 1):
         for i in range(ny + 1):
@@ -271,7 +271,7 @@ def jj_cof_sit(k):
     F = [(j * (ny + 1) + i, j * (ny + 1) + i + 1, (j + 1) * (ny + 1) + i + 1, (j + 1) * (ny + 1) + i) for j in range(nx) for i in range(ny)]
     _mesh(k, V, F, WHITE, 0.85)
     ys = [-1.90 + 3.80 * i / 14 for i in range(15)]
-    _stube(k, [(-0.04, y, H(-0.35, y) - 0.02) for y in ys], [0.10] + [0.17] * 13 + [0.10], JADE, 6)
+    _stube(k, [(-0.46, y, H(-0.75, y) - 0.03) for y in ys], [0.10] + [0.17] * 13 + [0.10], JADE, 6)
     _flowers(k)
 
 
@@ -288,7 +288,11 @@ def _lid(k):
     def dn(x, y, z):
         return (x, y, 6.92 - z)
     _bed(k, CREAM, -0.50, 3.52, amp=0.09, to=dn)
-    # 협회 문장: 초승달 위에 감은 눈 (도톰한 옥빛)
+    _pivot(k, "crest", (0, 0.05, 3.94), _crest, scale=1.45)
+
+
+def _crest(k):
+    """협회 문장: 초승달 위에 감은 눈 (도톰한 옥빛, 눕힌 판, 원점 = 가운데)."""
     out, inn = [], []
     for i in range(41):
         a = math.radians(198 + 144 * i / 40)
@@ -296,7 +300,7 @@ def _lid(k):
     for i in range(41):
         a = math.radians(338 - 136 * i / 40)
         inn.append((1.0 * math.cos(a) * 0.93, 0.52 + 1.02 * math.sin(a) * 0.96))
-    zt = 3.94
+    zt = 0.0
     _crisp(_prism(k, [(-x, 0.30 - y) for x, y in out + inn], 0.16, JADE, "xy", zt + 0.02, 0.45), 40)
     eye = [(-(0.62 * math.sin(t)), 0.10 - 0.02 - 0.26 * math.cos(t) + 0.14, zt + 0.05) for t in [math.radians(-68 + 136 * i / 8) for i in range(9)]]
     eye = [(x, -y - 0.05, z) for x, y, z in eye]

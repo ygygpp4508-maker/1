@@ -81,7 +81,7 @@ def _rise(k, name, fn, P0, ph, path, size, n=24):
 def _bump(q, a=0.25, b=0.45):
     """0 -> 1 -> 0 (올라오는 구간 a, 사라지는 구간 b). 아주 작으면 0."""
     s = _ease(min(1.0, q / a, (1 - q) / b))
-    return 0.0 if s < 0.06 else s
+    return 0.0 if s < 0.12 else s
 
 
 def jj_fire(k):
@@ -107,7 +107,8 @@ def jj_firewave(k):
         t = min(1.0, (f - 1) / 15.0)
         L.append((f, (0, 0.6 + 12.9 * (0.35 * t + 0.65 * t * t) + 0.12 * max(0, f - 16), 0)))
         g = _ease((f - 0.2) / 4.0) * (1 - _ease((f - 15.0) / 5.0))
-        S.append((f, (0.35 + 0.65 * g if g > 0.02 else 0, 0.35 + 0.65 * g if g > 0.02 else 0, g if g > 0.02 else 0)))
+        h = 0.22 + 0.78 * g
+        S.append((f, (h, h, 0.08 + 0.92 * g) if g > 0.02 else _s3(0.0)))
     S[-1] = (20, _s3(0.0))
     _keys(p, "location", L, "LINEAR")
     _keys(p, "scale", S, "LINEAR")
@@ -123,7 +124,7 @@ def jj_firewave(k):
             K = []
             for f in range(1, 21):
                 s = _ease((f - f0) / 2.5) * (1 - _ease((f - max(f0 + 3.0, 9.0)) / 6.0))
-                s = 0.0 if s < 0.05 or f == 20 else s
+                s = 0.0 if s < 0.14 or f == 20 else s
                 K.append((f, (s, s, s * (1 + 0.1 * math.sin(1.2 * f + i + j)))))
             _keys(q, "scale", K, "LINEAR")
 
@@ -170,7 +171,7 @@ def jj_bolt(k):
         _bolt_plate(kk, [(-0.55, 8.95), (-1.30, 7.95), (-0.85, 7.70), (-1.55, 6.45)], [0.48, 0.44, 0.36, 0], 0.26, "#6fcbf8", 0.6, b=0.05)
         _bolt_plate(kk, [(0.55, 5.20), (1.25, 4.35), (0.85, 4.05), (1.50, 2.95)], [0.44, 0.40, 0.32, 0], 0.26, "#6fcbf8", 0.6, b=0.05)
     top = _pivot(k, "bolt", (0, 0, 12.2), lambda kk: _pivot(kk, "b", (0, 0, -12.2), body))
-    _keys(top, "scale", [(1, (0.7, 0.8, 0.10)), (2, (0.85, 0.9, 0.42)), (3, (1.0, 1.0, 0.80)), (4, (1.10, 1.1, 1.0)), (6, (1.0, 1.0, 1.0)), (8, (0.94, 0.95, 1.0)), (10, (0.55, 0.6, 1.0)), (11, (0.28, 0.35, 1.0)), (12, _s3(0.0))], "LINEAR")
+    _keys(top, "scale", [(1, (0.7, 0.8, 0.10)), (2, (0.85, 0.9, 0.42)), (3, (1.0, 1.0, 0.80)), (4, (1.10, 1.1, 1.0)), (6, (1.0, 1.0, 1.0)), (8, (0.94, 0.95, 1.0)), (10, (0.55, 0.6, 1.0)), (11, (0.34, 0.40, 1.0)), (12, _s3(0.0))], "LINEAR")
     _keys(top, "location", [(1, (0, 0, 12.2)), (12, (0, 0, 12.2))], "LINEAR")
 
 
@@ -196,7 +197,7 @@ def jj_boltwave(k):
         for f in range(1, 13):
             g = 0.06 + 0.94 * _ease((f - f0) / 4.2)
             w = (0.55 + 0.45 * _ease(f / 4.0)) * (1 - _ease((f - 6.5 - 0.4 * i) / 5.0))
-            K.append((f, (w, g, w) if f < 12 and w > 0.05 else _s3(0.0)))
+            K.append((f, (w, g, w) if f < 12 and w > 0.20 else _s3(0.0)))
         _keys(p, "scale", K, "LINEAR")
 
 
@@ -223,7 +224,7 @@ def jj_hit(k):
     for f in range(1, 15):
         s = 0.25 + 0.75 * _ease((f - 1) / 3.0) + 0.10 * math.exp(-((f - 4.5) / 1.3) ** 2)
         s *= 1 - _ease((f - 7.0) / 7.0)
-        K.append((f, _s3(0.0 if f == 14 else s)))
+        K.append((f, _s3(0.0 if f == 14 or s < 0.12 else s)))
     _keys(p, "scale", K, "LINEAR")
     for i in range(8):                                          # 둘레로 톡톡 튀는 작은 별
         a = TAU * (i + 0.5) / 8
@@ -235,7 +236,7 @@ def jj_hit(k):
             e = 1 - (1 - t) ** 2.2
             L.append((f, ((0.9 + 2.0 * e) * math.cos(a), (0.9 + 2.0 * e) * math.sin(a), 0.35 + 4 * up * t * (1 - t) * 0.9 + 0.15 * (i % 3))))
             s = _ease(f / 4.0) * (1 - _ease((t - 0.45) / 0.52))
-            S.append((f, _s3(0.0 if s < 0.06 or f == 14 else s)))
+            S.append((f, _s3(0.0 if s < 0.16 or f == 14 else s)))
             W.append((f, (0, (1 if math.cos(a) > 0 else -1) * 95 * t + 20 * i, 0)))
         _keys(q, "location", L, "LINEAR")
         _keys(q, "scale", S, "LINEAR")
@@ -445,7 +446,7 @@ def jj_speed(k):
             t = min(1.0, max(0.0, (f - f0) / 9.0))
             L.append((f, (x, 4.0 - 8.5 * (0.6 * t + 0.4 * _ease(t)), z)))
             w = 0.0 if t <= 0 or t >= 1 or f == 15 else _ease(min(1.0, t / 0.35, (1 - t) / 0.45))
-            S.append((f, (w, 0.35 + 0.65 * w, w) if w > 0.04 else _s3(0.0)))
+            S.append((f, (w, 0.35 + 0.65 * w, w) if w > 0.28 else _s3(0.0)))
         _keys(p, "location", L, "LINEAR")
         _keys(p, "scale", S, "LINEAR")
 
@@ -461,19 +462,18 @@ def jj_ripple(k):
             on = 0 < t < 1 or (i == 0 and f == 1)
             s = 0.14 + (Rm - 0.14) * e
             S.append((f, (s, s, 0.62) if on else _s3(0.0)))
-            L.append((f, (0, 0, 0.14 - 0.24 * _ease((t - 0.45) / 0.55))))
+            L.append((f, (0, 0, 0.14 - 0.225 * max(0.0, (t - 0.25) / 0.75) ** 1.3)))
         _keys(p, "location", L, "LINEAR")
         _keys(p, "scale", S, "LINEAR")
 
 
 def jj_flash(k):
     """벌떡 일어날 때 뒤에 퍼지는 굵은 빛살판 (1 -> 10 에 활짝, 뒤로 버티며 아주 천천히 흔들. 폭 13, 바닥 위 높이 14, 판은 y -1.0~-1.5, 가운데 z 6)."""
-    r = random.Random(8)
-    for i, (y, q, m, col, em) in enumerate(((-1.42, 1.0, 14, "#ffd98c", 0.5), (-1.22, 0.80, 14, "#ffe9b8", 0.5), (-1.02, 0.58, 12, "#fff7e2", 0.5))):
-        O = []
+    for i, (y, q, m, col, em) in enumerate(((-1.42, 1.0, 14, "#ffd98c", 0.5), (-1.22, 0.76, 14, "#ffe9b8", 0.5), (-1.02, 0.50, 14, "#fff7e2", 0.5))):
+        r, O = random.Random(8), []                               # 세 겹이 같은 모양으로 안에 쏙 들어감
         for j in range(m):
             for d, w in ((0, 1.0), (0.5, 0.66)):
-                a = TAU * (j + d) / m + 0.13 * i + math.pi / 2
+                a = TAU * (j + d) / m + math.pi / 2
                 g = q * (w * (r.uniform(0.90, 1.0) if d == 0 else 1))
                 O.append((6.5 * g * math.cos(a), 8.0 * g * math.sin(a)))
         p = _pivot(k, "rays", (0, y, 6.0), lambda kk: _bevel(_prism(kk, O, 0.10, col, "xz", 0.0, 0.7, em), 0.03))
@@ -482,7 +482,7 @@ def jj_flash(k):
             t = min(1.0, max(0.0, (f - 1 - 0.8 * i) / 7.5))
             s = 0.05 + 0.95 * _ease(t) + 0.05 * math.sin(math.pi * min(1.0, max(0.0, (f - 5.5) / 5.0)))
             S.append((f, (s, 1, s)))
-            Q.append((f, (0, (1 if i % 2 else -1) * (8 * (1 - _ease(t)) + 1.6 * math.sin(TAU * max(0, f - 10) / 96.0)), 0)))
+            Q.append((f, (0, (8 * (1 - _ease(t)) + 1.6 * math.sin(TAU * max(0, f - 10) / 96.0)), 0)))
         _keys(p, "scale", S, "LINEAR")
         _keys(p, "rotation_euler", Q, "LINEAR", deg=True)
 

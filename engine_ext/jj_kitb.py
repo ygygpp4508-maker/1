@@ -39,7 +39,7 @@ S.LOOKS["jj_field_eve"] = dict(
     sky=[(-0.2, "#ffd9a4"), (0.0, "#ffd79c"), (0.08, "#ffb884"), (0.22, "#f09488"), (0.45, "#b47cae"), (1.0, "#6656a0")],
     clouds=[(0.55, "#f4a894"), (0.8, "#ffdcb8")])
 S.LOOKS["jj_office_eve"] = dict(
-    exposure=0.12, sat=1.07, contrast=0.05, lift=(0.008, 0.004, 0.0),
+    exposure=0.06, sat=1.07, contrast=0.05, lift=(0.008, 0.004, 0.0),
     bloom=0.32, bloom_threshold=0.92, bloom_size=0.55, haze=None, dof=_DOF, sun=dict(_NOSUN),
     ambient=dict(color="#e0c8bc", strength=0.62), jj="eve", no_stars=True,
     sky=[(-0.2, "#ffdca0"), (0.0, "#ffd694"), (0.1, "#ffbc82"), (0.3, "#f09a8c"), (1.0, "#a878ac")],
@@ -95,6 +95,20 @@ def bob(obs, dz, ph, dx=0.0):
         drive(o, "location", "%.3f+%.3f*sin(frame*2*pi/48+%.2f)" % (z, dz, ph), 2)
         if dx:
             drive(o, "location", "%.3f+%.3f*cos(frame*2*pi/48+%.2f)" % (x, dx, ph), 0)
+
+
+def foot_key(color, energy, elev=64.0, az=24.0, angle=7.0):
+    """실내에서 인물 발밑 그림자용 위쪽 빛: 이미 놓인 세트 물건은 가리지 않고 나중에 들어오는 인물과 소품만 그림자를 만든다. build() 끝에서 부를 것."""
+    ob = S.sun(energy, elev, az, color, angle, True)
+    ob.data.specular_factor = 0.0
+    col = bpy.data.collections.new("jj_noblock")
+    for o in list(bpy.context.scene.objects):
+        if o.type == "MESH":
+            col.objects.link(o)
+    for c in col.collection_objects:
+        c.light_linking.link_state = "EXCLUDE"
+    ob.light_linking.blocker_collection = col
+    return ob
 
 
 # ------------------------------------------------------------------ 비행선

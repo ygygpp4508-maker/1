@@ -8,7 +8,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-SCENE = '''    BB(HA, inside(f="wink", size=0.50, props=[P("jj_petals", 0.0, 7.0, 0.0, name="pt")]), look=DAY),
+SCENE = '''    BB(HA, inside(f="wink", size=0.72), look=DAY),
 '''
 b = open(os.path.join(HERE, "beats.py"), encoding="utf8").read()
 i = b.index("    # 1 ", b.index("BEATS = ["))

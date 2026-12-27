@@ -376,7 +376,7 @@ exec(compile(open(os.path.join(HERE, "beats.py"), encoding="utf8").read(), "beat
 
 # ------------------------------------------------------------------ 음악·목소리
 MUSIC_DIR = "/mnt/project-files/38편_죽은_척만_하는_최강_헌터/music/"
-MUSIC = [(0, "1_", 0.0, 0.0), (12, "2_", 0.0, 0.0), (19, "3_", 0.0, 0.0), (27, "4_", 0.0, 0.0), (37, "5_", 0.0, 0.0), (50, "6_", 0.0, 0.0)]
+MUSIC = [(0, "1_", 0.0, 0.0), (12, "2_", 0.0, 0.0), (19, "3_", 0.0, 0.0), (27, "4_", 0.0, 0.0), (38, "5_", 0.0, 0.0), (50, "6_", 0.0, 0.0)]
 MUSIC = [(a, p and next((f for f in sorted(os.listdir(MUSIC_DIR)) if f.startswith(p) and f.endswith(".wav")), None), o, g) for a, p, o, g in MUSIC]
 CUT = 0.75          # 34번: 일곱 명이 고개를 돌리는 순간 음악이 뚝 끊김 (줄 시작 뒤 초)
 

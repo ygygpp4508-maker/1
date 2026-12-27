@@ -90,7 +90,7 @@ def sash():
         b = min(v + 0.05 * math.sin(2 * math.pi * u), 0.99999) * 3
         b = max(0.0, b)
         return 0, 0.0, 2 * (b - int(b)) - 1
-    out = cloth("Torso", (SASH,), y0=-0.98, y1=-0.36, size=lambda v: (1.08, 0.61), n=9, cells=folds, puff=0.05, nv=40)
+    out = cloth("Torso", (SASH,), y0=-1.08, y1=-0.36, size=lambda v: (1.08, 0.61), n=9, cells=folds, puff=0.05, nv=40)
     k = (-0.52, -0.66, -0.71)
     out.append(("Torso", lambda: DR.ball(k, (0.17, 0.2, 0.13), 32, 20), SASH_D, "grass"))
     for dx, y, w in ((-0.1, -1.3, 0.11), (0.12, -1.18, 0.1)):
@@ -140,7 +140,7 @@ def shoes():
         s = _side(l)
         ex += [foot(l, -0.95, -0.52, 1.14, -0.6, 0.58, c, 0.44), foot(l, -1.03, -0.9, 1.24, -0.86, 0.64, d, 0.485)]
         ms.append((l, (lambda s=s: toe(s)), c, "grass"))
-        ms.append((l, (lambda s=s: tube([(s * 0.05 + x, y, -0.87) for x, y in ((-0.13, -0.73), (0.13, -0.73), (0.13, -0.55), (-0.13, -0.55))], 0.04, True, 12)), BRASS, "grass"))
+        ms.append((l, (lambda s=s: tube([(s * 0.05 + x, y, -0.87) for x, y in ((-0.13, -0.83), (0.13, -0.83), (0.13, -0.66), (-0.13, -0.66))], 0.04, True, 12)), BRASS, "grass"))
     return ex, ms
 
 
@@ -157,7 +157,7 @@ def toe(s):
 def coat():
     """자둣빛 긴 코트: 몸통 + 두 다리를 따라 움직이는 자락 + 넓은 소매단, 놋쇠 단추 두 줄, 크림색 목깃."""
     hem = lambda lim: (lambda u, v: (1 if v > lim else 0, 0.0, 0.0))
-    out = cloth("Torso", (PLUM,), y0=-1.0, y1=1.045, size=lambda v: (1.08 + 0.02 * math.cos(2 * math.pi * v), 0.65 + 0.04 * math.cos(2 * math.pi * v)), n=8, nv=50)
+    out = cloth("Torso", (PLUM,), y0=-1.14, y1=1.045, size=lambda v: (1.08 + 0.02 * math.cos(2 * math.pi * v), 0.65 + 0.04 * math.cos(2 * math.pi * v)), n=8, nv=50)
     for l, ph in zip(LEGS, (0.0, 1.1)):
         out += cloth(l, (PLUM, PLUM_D), y0=-0.44, y1=0.98, size=lambda v: (0.6 + 0.05 * v, 0.62 + 0.13 * v), n=5, fold=0.022, kf=8, cells=hem(0.9), phase=ph)
     for a, ph in zip(ARMS, (0.0, 1.7)):
@@ -187,7 +187,7 @@ def hj():
     ex, sh = shoes()
     ears = [("Head", (lambda s=s: DR.ball((s * 0.655, -0.2, -0.08), 0.06, 22, 14)), JADE_L, "grass") for s in (-1, 1)]
     ms = coat() + sh + [("Head", hairpin, JADE_L, "grass")] + ears
-    return Q(SKIN_H, ("jj_updo", SILVER), 3802, 1.0, ex, ms, ((-0.55, STOCK), (-2, "#2A2030")), 0.25, kind="hoodie", main=PLUM, trim=PLUM, inner=CREAM, arm=PLUM, sleeve=-0.6)
+    return Q(SKIN_H, ("jj_updo", SILVER), 3802, 1.0, ex, ms, ((0.1, PLUM_D), (-0.55, STOCK), (-2, "#2A2030")), 0.25, kind="hoodie", main=PLUM, trim=PLUM, inner=CREAM, arm=PLUM, sleeve=-0.6)
 
 
 JJ_CAST = {"jj_dj": dj(), "jj_hj": hj()}

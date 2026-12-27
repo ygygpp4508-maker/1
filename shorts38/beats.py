@@ -190,7 +190,7 @@ BEATS = [
     B(TR, {}, look=TBLUE, text="울어 줘야 한다.", **close("jj_c_tear"),
       sfx=[["jj_tear", 0.5, 0.65]]),
     # 9 그건 늘, / 협회장님이, 해 주셨다.
-    B(HA, {"dj": [*COFSIT], "hj": [-3.0, 2.4, 330]}, look=DAWN,
+    B(HA, {"dj": [*COFSIT], "hj": [-3.0, 3.5, 330]}, look=DAWN,
       do=[fc("dj", "smile"), pose("dj", OFFER, 0, keep=True), fc("hj", "tearsmile"), hold("hj", "jj_hkerchief", 0), pose("hj", {"rarm.swing": 70, "rarm.raise": -30, "larm.swing": 10, "head.nod": 6}, 0, keep=True)],
       props=[COF("_sit"), FULL(-0.8, 1.2, 0.0, 8.0, 7.4)],
       shots=[vshot(0, size=0.62, el=6, fov=52)],
@@ -323,7 +323,7 @@ BEATS = [
     BB(HA, inside(f="determined", size=0.84, amount=0.16), look=NIGHT, text="이제 나는, 죽은 척을, 못 한다.",
        sfx=[["jj_rise", 0.0, 0.55]]),
     # 31 단잠: 협회장님. / 다, 들었어요.
-    B(HA, {"dj": [*COFSIT], "hj": [-3.3, 2.9, 215]}, look=FIGHT, text="협회장님.",
+    B(HA, {"dj": [*COFSIT], "hj": [-3.3, 3.6, 215]}, look=FIGHT, text="협회장님.",
       do=[fc("dj", "determined"), pose("dj", {**POINT, "head.nod": 0, "rarm.raise": 30}, 0, keep=True), pose("hj", SPREAD, 0, keep=True)],
       props=[COF("_sit"), P("jj_flash", 0.0, -3.0, 0.0, name="fl"), FULL(-0.9, 0.8, -0.2, 9.8, 9.3)],
       shots=[vshot(0, size=0.62, el=5, fov=54)],
@@ -451,7 +451,7 @@ BEATS = [
     # 48 협회장: 바보같이. / 왜, 울어 줬니.
     BB(HA, inside(who="hj", size=0.66, f="teary"), look=DAWN, text="바보같이.",
        sfx=[["jj_beat", 0.0, 0.5]]),
-    B(HA, {"hj": [*COFSIT], "dj": [-3.0, 2.8, 330]}, look=DAWN, text="왜, 울어 줬니.",
+    B(HA, {"hj": [*COFSIT], "dj": [-3.0, 3.6, 330]}, look=DAWN, text="왜, 울어 줬니.",
       do=[fc("hj", "cry"), pose("hj", PRAY, 0, keep=True), fc("dj", "tearsmile"), pose("dj", OFFER, 0, keep=True)],
       props=[COF("_sit"), FULL(-0.8, 1.2, 0.0, 8.0, 7.4)],
       shots=[vshot(0, size=0.62, el=6, fov=52)],

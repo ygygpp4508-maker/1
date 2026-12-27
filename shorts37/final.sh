@@ -5,7 +5,7 @@
 set -e
 E=/home/user/eng/bounce; C=$E/clips/zero_meter
 RES=${RES:-"/mnt/project-files/37편_측정기가_고장_난_줄_알았다/render"}
-for i in ${SEGLIST:-$(seq 0 ${LAST:-88})}; do
+for i in ${SEGLIST:-$(seq 0 ${LAST:-92})}; do
   d=$C/segs/$i; rm -rf $d; mkdir -p $d/frames
   m="$RES/seg_$(printf %02d $i).mp4"; [ -s "$RES/fix/seg_$(printf %02d $i).mp4" ] && m="$RES/fix/seg_$(printf %02d $i).mp4"; [ -s "$RES/fix/n_$(printf %02d $i).mp4" ] && m="$RES/fix/n_$(printf %02d $i).mp4"
   if [ -f /tmp/main37/$i/frames/0001.png ] && [ ! -f "$m" ] && grep -q DONE$i /tmp/main37/$i.log; then

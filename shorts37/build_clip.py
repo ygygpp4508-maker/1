@@ -374,7 +374,7 @@ exec(compile(open(os.path.join(HERE, "beats.py"), encoding="utf8").read(), "beat
 
 # ------------------------------------------------------------------ 음악·목소리
 MUSIC_DIR = "/mnt/project-files/37편_측정기가_고장_난_줄_알았다/music/"
-MUSIC = [(0, "1_", 0.0, 0.0), (12, "2_", 0.0, 0.0), (21, "3_", 0.0, 0.0), (30, "4_", 0.0, 0.0), (39, "5_", 0.0, 0.0), (47, "6_", 0.0, 0.0)]
+MUSIC = [(0, "1_", 0.0, 0.0), (11, "2_", 0.0, 0.0), (20, "3_", 0.0, 0.0), (29, "4_", 4.0, 0.0), (37, "5_", 0.0, 0.0), (45, "6_", 0.0, 0.0)]
 MUSIC = [(a, p and next((f for f in sorted(os.listdir(MUSIC_DIR)) if f.startswith(p) and f.endswith(".wav")), None), o, g) for a, p, o, g in MUSIC]
 CUT = 0.75          # 34번: 일곱 명이 고개를 돌리는 순간 음악이 뚝 끊김 (줄 시작 뒤 초)
 

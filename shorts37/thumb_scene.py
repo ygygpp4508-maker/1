@@ -8,10 +8,10 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-SCENE = '''    B(HL, {"sb": [0.0, 5.2, 0], "cp": [2.7, 2.4, 0], "pm": [-2.7, 2.4, 0], "dr": [4.6, 0.2, 0], "sg": [-4.6, 0.2, 0]}, look=REDL,
-      do=[fc("sb", "fear"), pose("sb", SCARED, 0.0, keep=True), *fcs("neutral", "cp", "pm", "dr", "sg"), *still("cp", "pm", "dr", "sg")],
-      props=[P("zr_fstep", 0.0, 12.9, 0.0, name="fs"), FULL(0.0, 3.6, -3.0, 7.4, 9.0)],
-      shots=[vshot(0, size=0.66, el=9, fov=54)]),
+SCENE = '''    B(PZ, {"yo": [0.0, 4.6, 0], "lk": [2.9, 2.2, 12], "pr": [-2.9, 2.2, 348]}, look=GOLD,
+      do=[fc("yo", "flustered"), pose("yo", SHRUG_S, 0.0, keep=True), fc("lk", "shock"), fc("pr", "shock"), pose("lk", SPREAD, 0.0, keep=True), pose("pr", SPREAD, 0.0, keep=True)],
+      props=[P("zr_m_0000", 0.0, -3.4, 0.0, name="mt", scale=1.75), P("zr_zeros_pile", 0.0, 0.6, 0.0, name="zp"), FULL(0.0, 0.6, 0.0, 9.0, 11.0)],
+      shots=[vshot(0, size=0.70, el=4, fov=50)]),
 '''
 b = open(os.path.join(HERE, "beats.py"), encoding="utf8").read()
 i = b.index("    # 1 ", b.index("BEATS = ["))

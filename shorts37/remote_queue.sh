@@ -1,14 +1,14 @@
 #!/bin/bash
 # 37편 본 렌더 줄서기: 남은 장면을 앞에서부터 하나씩 집어 렌더 (다른 창과 겹치지 않게 render/claim/<장면>.<표식> 폴더로 자리 맡기).
 # usage: bash shorts37/remote_queue.sh [동시에 몇 장면, 기본 2]
-#   먼저 fix.txt (다시 그릴 장면) -> 그다음 0~88.  결과: render/seg_XX.mp4 (fix 는 render/fix/seg_XX.mp4)
+#   먼저 fix.txt (다시 그릴 장면) -> 그다음 0~92.  결과: render/seg_XX.mp4 (fix 는 render/fix/seg_XX.mp4)
 REPO=$(cd "$(dirname "$0")/.." && pwd); export REPO
 export MESA_SHADER_CACHE_DIR=${MESA_SHADER_CACHE_DIR:-/tmp/mesa_new}
 export P="/mnt/project-files/37편_측정기가_고장_난_줄_알았다" ; export BASEDIR=${BASEDIR:-/home/user/ep37}
 export B=$BASEDIR
 bash "$REPO/shorts37/remote_job.sh" "" setup || { echo "SETUP FAIL"; exit 1; }
 mkdir -p "$P/render/claim" "$P/render/fix" /tmp/main37
-ORDER="${ORDER:-$(cat "$P/render/order.txt" 2>/dev/null)}"; ORDER="${ORDER:-$(seq 0 88)}"; export ORDER
+ORDER="${ORDER:-$(cat "$P/render/order.txt" 2>/dev/null)}"; ORDER="${ORDER:-$(seq 0 92)}"; export ORDER
 STAMP=$(cat "$P/render/stamp.txt" 2>/dev/null || echo 0); export STAMP
 worker() {
   for i in $(for s in $(cat "$P/render/fix.txt" 2>/dev/null); do case $s in n*) echo "$s";; *) echo "f$s";; esac; done) $ORDER; do

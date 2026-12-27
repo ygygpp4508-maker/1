@@ -383,14 +383,14 @@ BEATS = [
       do=[fc("hk", "cold"), ps("hk", CROSS)],
       props=[FULL(0.0, 3.4, 0.0, 8.2, 8.6)],
       shots=[vshot(0, size=0.64, el=-5, fov=54)],
-      sfx=[["kk_drum", 0.0, 0.6], ["kk_wind", 0.0, 0.35]]),
+      sfx=[["kk_drum", 0.0, 0.33], ["kk_wind", 0.0, 0.35]]),
     # 37 호랑 대왕: 허풍. / 내일, 결투다.
     B(CL, {"hk": [0.0, 4.4, 0]}, look=CE, text="허풍.",
       do=[fc("hk", "angry"), ps("hk", CROSS)],
       shots=[solo(0, "hk", 0.62, -4, -2, amount=0.14)],
-      sfx=[["kk_stinger", 0.0, 0.45]]),
+      sfx=[["kk_stinger", 0.0, 0.25]]),
     B(YA, {}, look=EVE, text="내일, 결투다.", **close("kk_c_letter"),
-      sfx=[["kk_letter", 0.0, 0.5], ["kk_stamp", 0.4, 0.55]]),
+      sfx=[["kk_letter", 0.0, 0.28], ["kk_stamp", 0.4, 0.30]]),
     # 38 큰일 났다. / 허풍은, 내 이름이다.
     B(YA, {"hp": [0.0, 4.8, 0]}, look=DAY, text="큰일 났다.",
       do=[fc("hp", "scream"), ps("hp", {"arms.swing": (138, 138), "arms.raise": (22, 22), "head.nod": -4})],
@@ -458,7 +458,7 @@ BEATS = [
     B(AR, {"hk": [0.0, 4.2, 0]}, look=AK,
       do=[fc("hk", "rage"), *ramp("hk", CROSS, FIST, "w0", 0.0)],
       shots=[solo(0, "hk", 0.54, -5, -4, amount=0.14)],
-      sfx=[["kk_drum", 0.0, 0.6]]),
+      sfx=[["kk_drum", 0.0, 0.33]]),
     # 49 호랑 대왕이, 주먹을 날렸다. / 나는, 눈을 감았다.
     B(AR, {"hk": [0.7, 3.4, 350]}, look=AK, text="호랑 대왕이, 주먹을 날렸다.",
       do=[fc("hk", "rage"), *ramp("hk", FIST, {"rarm.swing": -46, "rarm.raise": 16, "larm.swing": 46, "torso.twist": 24, "lleg.swing": 16, "rleg.swing": -14}, "w0", 0.0), *ramp("hk", {"rarm.swing": -46, "rarm.raise": 16, "larm.swing": 46, "torso.twist": 24, "lleg.swing": 16, "rleg.swing": -14}, PUNCH, "w2", -0.05, n=4, step=0.05)],
@@ -513,7 +513,7 @@ BEATS = [
       do=[fc("hp2", "awe"), *st("hp2"), fc("sl3", "laugh"), *shake("sl3", SIDE_UP, {"arms.swing": (10, 10), "arms.raise": (128, 128), "head.nod": -4}, 0.0, 8, 0.32)],
       props=[P("kk_crowd", 0.0, -7.4, 0.0, name="cw"), P("kk_confetti", 0.0, 0.4, 0.0, name="cf"), FULL(0.4, 3.4, 0.0, 8.0, 8.5)],
       shots=[vshot(0, size=0.64, el=3, fov=54)],
-      sfx=[["kk_cheer", 0.0, 0.6], ["kk_drum", 0.0, 0.45]]),
+      sfx=[["kk_cheer", 0.0, 0.33], ["kk_drum", 0.0, 0.25]]),
     # 56 더는, 속일 수가 없었다.
     B(YA, {"hp2": [0.0, 4.6, 0]}, look=GOLD,
       do=[fc("hp2", "calm_sad"), ps("hp2", SAD)],

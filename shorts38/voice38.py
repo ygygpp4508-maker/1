@@ -9,7 +9,7 @@ from story import LINES
 import tts as T
 import revoice2 as R
 
-T.VOICE.update({**{"narr": 6, "dj": 6, "hj": 2, "mr": 7, "gs": 8, "tr": 3}, **({"mr": int(os.environ["MR"])} if "MR" in os.environ else {})})
+T.VOICE.update({**{"narr": 6, "dj": 6, "hj": 2, "mr": 5, "gs": 8, "tr": 3}, **({"mr": int(os.environ["MR"])} if "MR" in os.environ else {})})
 UP = {"hj": 0.90, "gs": 0.92, "tr": 1.15}          # 할머니 협회장, 덩치 곰솥, 아홉 살 토리
 SPEEDF = {}
 SPEED = 1.1

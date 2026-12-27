@@ -5,7 +5,7 @@
 set -e
 E=/home/user/e38/eng/bounce; C=$E/clips/play_dead
 RES=${RES:-"/mnt/project-files/38편_죽은_척만_하는_최강_헌터/render"}
-for i in ${SEGLIST:-$(seq 0 ${LAST:-88})}; do
+for i in ${SEGLIST:-$(seq 0 ${LAST:-96})}; do
   d=$C/segs/$i; rm -rf $d; mkdir -p $d/frames
   m="$RES/seg_$(printf %02d $i).mp4"; [ -s "$RES/fix/seg_$(printf %02d $i).mp4" ] && m="$RES/fix/seg_$(printf %02d $i).mp4"; [ -s "$RES/fix/n_$(printf %02d $i).mp4" ] && m="$RES/fix/n_$(printf %02d $i).mp4"
   if [ -f /tmp/main38/$i/frames/0001.png ] && [ ! -f "$m" ] && grep -q DONE$i /tmp/main38/$i.log; then

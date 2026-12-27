@@ -68,44 +68,49 @@ def still(*who):
     return [pose(w, STILL, 0, keep=True) for w in who]
 
 
-def close(prop, name="cl", w=6.0, h=6.0, z=0.0, size=0.56, el=2, **kw):
+CZ = {"jj_c_stop": -1.2, "jj_c_beat": -1.2, "jj_c_ear": -1.6, "jj_c_pud1": -2.8, "jj_c_label": -1.9, "jj_c_onion": -2.6, "jj_c_shoes": -3.2, "jj_c_shoeL": -3.2, "jj_c_shoeR": -3.2, "jj_c_tear": 0.6}      # 자막 위로 올림
+
+
+def close(prop, name="cl", w=6.9, h=6.0, z=0.0, size=0.56, el=2, delay=None, **kw):
     """클로즈업 소품 하나와 카메라."""
-    return dict(props=[P(prop, 0.0, 5.0, 0.0, name=name), mk("cv", 0.0, 5.0, z, w, h)], shots=[vshot(0, size=size, el=el, **kw)])
+    z = CZ.get(prop, z)
+    return dict(props=[P(prop, 0.0, 5.0, 0.0, name=name, **({} if delay is None else {"delay": delay})), mk("cv", 0.0, 5.0, z, w, h)], shots=[vshot(0, size=size, el=el, **kw)])
 
 
 
 # ---- 38편 자세와 자리
-DEADP = {"arms.swing": (62, 62), "arms.raise": (-34, -34)}                                 # 두 손을 가슴에 모음
+DEADP = {"arms.swing": (62, 62), "arms.raise": (-48, -48)}
+LIEP = {"arms.swing": (45, 45), "arms.raise": (-32, -32)}                                 # 두 손을 가슴에 모음
 LEANIN = {"torso.pitch": 12, "head.nod": 12, "arms.swing": (16, 16), "arms.raise": (8, 8)}  # 관을 들여다봄
 FLOWER = {"rarm.swing": 70, "rarm.raise": -12, "larm.swing": 8, "head.nod": 8}
 DODGEL = {"torso.roll": 16, "arms.swing": (36, 36), "arms.raise": (34, 34), "lleg.swing": 16, "rleg.swing": -12}
 DODGER = {"torso.roll": -16, "arms.swing": (36, 36), "arms.raise": (34, 34), "lleg.swing": -12, "rleg.swing": 16}
 CASTL = {"rarm.swing": 96, "rarm.raise": 10, "larm.swing": 30, "larm.raise": 20, "torso.pitch": 4}
 EMPTY = {"arms.swing": (34, 34), "arms.raise": (26, 26), "head.nod": 8}
-COFLIE = (-2.35, 0.0, 1.95, 90.0)         # 관에 눕는 자리 x, y, z, yaw (관 창 README)
-COFSIT = (0.4, -0.1, 0, 0.35)             # 관에서 일어나 앉은 자리 x, y, yaw, 내려가는 깊이
+COFLIE = (0.2, 0.0, 1.72, 90.0)         # 관에 눕는 자리 x, y, z, yaw (관 창 README)
+COFSIT = (1.2, 0.0, 0, -0.1)             # 관에서 일어나 앉은 자리 x, y, yaw, 내려가는 깊이
 COF = lambda k="", **kw: P("jj_cof" + k, 0.0, kw.pop("y", 0.0), 0.0, name=kw.pop("name", "cof"), **kw)
 G3 = {"mr": [2.9, 5.2, 0], "gs": [0.0, 3.6, 0], "tr": [-2.6, 5.6, 0]}
 G3B = {"mr": [4.4, -3.0, 0], "gs": [0.0, -4.0, 0], "tr": [-3.4, -2.8, 0, -1.6]}               # 관 뒤에 선 세 사람 (토리는 발판 위)
-WIDE = FULL(0.0, -1.0, 0.0, 10.6, 11.0)
-CIN = P("jj_cof_in", 0.0, 4.3, 0.0, name="ci")
+WIDE = FULL(0.0, -1.0, -3.4, 10.6, 11.0)
+CIN = P("jj_cof_in", 0.0, 3.9, 0.0, name="ci")
 
 
-def lying(who="dj", f="sleep"):
+def lying(who="dj", f="sleep", p=LIEP):
     x, y, z, yaw = COFLIE
-    return [dict(who=who, do="lie", x=x, y=y, z=z, yaw=yaw, at=-1.0), fc(who, f), pose(who, DEADP, 0, keep=True)]
+    return [dict(who=who, do="lie", x=x, y=y, z=z, yaw=yaw, at=-1.0), fc(who, f), pose(who, p, 0, keep=True)]
 
 
 def inside(f="sleep", size=0.60, az=0, amount=0.08, who="dj", **kw):
     """위에서 내려다본 관 속: 세운 배경판 앞에 두 손을 모으고 섬."""
-    return dict(place={who: [0.0, 5.2, 0]}, do=[fc(who, f), pose(who, DEADP, 0, keep=True)] + kw.pop("do", []),
+    return dict(place={who: [0.0, 5.2, 0, -1.3]}, do=[fc(who, f), pose(who, DEADP, 0, keep=True)] + kw.pop("do", []),
                 props=[CIN] + kw.pop("props", []), shots=[solo(0, who, size, az, 0, amount=amount)])
 
 
 def peek(who, f, p=LEANIN, up=-1.9, **kw):
     """관 속에서 올려다본 손님."""
     return dict(place={who: [0.0, 4.2, 0, up]}, do=[fc(who, f), pose(who, p, 0, keep=True)] + kw.pop("do", []),
-                props=[P("jj_cof_rim", 0.0, 6.6, 0.0, name="rim")] + kw.pop("props", []) + [FULL(0.0, 6.2, 0.6, 6.6, 12.2)],
+                props=[P("jj_cof_rim", 0.0, 6.6, 1.1, name="rim")] + kw.pop("props", []) + [FULL(0.0, 6.2, -0.7, 6.6, 10.8)],
                 shots=[vshot(0, size=0.92, el=0, fov=50)])
 
 
@@ -122,7 +127,7 @@ BEATS = [
     B(HA, {"dj": [0, 0, 0], "g1": [4.3, -3.2, 0], "g2": [1.5, -3.8, 0], "g4": [-1.5, -3.8, 0], "g3": [-4.3, -3.2, 0]}, look=DAY, text="내 장례식에, 누워 있다.",
       do=[*lying(), *fcs("calm_sad", "g1", "g2", "g3", "g4"), *[pose(w, SAD, 0, keep=True) for w in ("g1", "g2", "g3", "g4")]],
       props=[COF(), P("jj_petals", 0.0, 0.0, 0.0, name="pt"), WIDE],
-      shots=[vshot(0, size=0.62, el=16, fov=54)],
+      shots=[vshot(0, size=0.72, el=14, fov=56)],
       sfx=[["jj_hush", 0.0, 0.4]]),
     # 2 벌써, / 마흔일곱 번째다.
     B(HA, {}, look=DAY, **close("jj_c_47"), sfx=[["jj_comic", "w1", 0.4], ["jj_page", 0.0, 0.5]]),
@@ -174,7 +179,7 @@ BEATS = [
       shots=[vshot(0, size=0.62, el=7, fov=54)],
       sfx=[["jj_boom", 0.0, 0.5], ["jj_comic", 0.3, 0.4]]),
     B(TR, {}, look=TBLUE, text="범인을, 마흔여섯 명이나 잡았다.",
-      props=[P("jj_wall46", 0.0, 5.0, 0.0, name="wl"), mk("cv", 0.0, 5.0, 0.0, 6.8, 8.6)],
+      props=[P("jj_wall46", 0.0, 5.0, 0.0, name="wl"), mk("cv", 0.0, 5.0, -2.6, 6.8, 9.6)],
       shots=[vshot(0, size=0.66, el=0)],
       sfx=[["jj_stamps", 0.0, 0.6], ["jj_ding", "w3", 0.4]]),
     # 8 단, 깨어나는 방법은, 딱 하나. / 누군가, 진심으로, / 울어 줘야 한다.
@@ -203,7 +208,7 @@ BEATS = [
       shots=[solo(0, "hj", 0.62, -4, 0)],
       sfx=[["jj_low", 0.0, 0.45]]),
     B(TR, {}, look=TRED, text="능력을 훔칠 수 있지.",
-      props=[P("jj_orb", 0.0, 5.0, 2.0, name="ob", scale=3.2), mk("cv", 0.0, 5.0, 0.4, 5.6, 5.6)],
+      props=[P("jj_orb", 0.0, 5.0, 3.2, name="ob", scale=3.2), mk("cv", 0.0, 5.0, 0.4, 5.6, 5.6)],
       shots=[vshot(0, size=0.60, el=1)],
       sfx=[["jj_steal", 0.0, 0.5], ["jj_orb", 0.0, 0.4]]),
     # 12 단잠: 그럼, / 제 장례식에, 꼭 오겠네요.
@@ -232,7 +237,7 @@ BEATS = [
     # 16 곰솥: 그 푸딩, 사실, / 내가 먼저, 한입 먹었어.
     BB(HA, peek("gs", "flustered", up=-1.0), look=DAY, text="그 푸딩, 사실,",
        sfx=[["jj_low", 0.0, 0.35]]),
-    B(TR, {}, look=TBLUE, text="내가 먼저, 한입 먹었어.", **close("jj_c_pud1", h=5.2),
+    B(TR, {}, look=TBLUE, text="내가 먼저, 한입 먹었어.", **close("jj_c_pud1"),
       sfx=[["jj_eat", 0.0, 0.55], ["jj_pud", 0.4, 0.5], ["jj_comic", "w3", 0.35]]),
     # 17 세 번째. / 꼬마 기록원, 토리.
     B(HA, {"tr": [0.0, 5.8, 0]}, look=DAY,
@@ -242,7 +247,7 @@ BEATS = [
     # 18 토리: 그 푸딩, / 유통기한, 지난 거였어요.
     BB(HA, peek("tr", "worried", up=-3.2), look=DAY, text="그 푸딩,",
        sfx=[["jj_low", 0.0, 0.35]]),
-    B(TR, {}, look=TBLUE, text="유통기한, 지난 거였어요.", **close("jj_c_label", h=5.6),
+    B(TR, {}, look=TBLUE, text="유통기한, 지난 거였어요.", **close("jj_c_label"),
       sfx=[["jj_stinger", 0.0, 0.4], ["jj_comic", "w1", 0.45]]),
     # 19 범인은, 없었다. / 푸딩 도둑만, 있었다.
     BB(HA, inside(f="sulky", size=0.62), look=DAY, text="범인은, 없었다.",
@@ -255,10 +260,10 @@ BEATS = [
     # 20 그날 밤. / 또각, 또각. / 발소리가, 다가왔다.
     B(HA, {"dj": [0, 0, 0]}, look=NIGHT, text="그날 밤.",
       do=[*lying()], props=[COF(), WIDE],
-      shots=[vshot(0, size=0.62, el=14, fov=56)],
+      shots=[vshot(0, size=0.72, el=14, fov=56)],
       sfx=[["jj_night", 0.0, 0.4]]),
-    B(HA, {}, look=NIGHT, text="또각, 또각.", **close("jj_c_shoes", h=5.4),
-      sfx=[["jj_stepl", 0.05, 0.65], ["jj_stepr", 0.6, 0.65]]),
+    B(HA, {}, look=NIGHT, text="또각, 또각.", **close("jj_c_shoes"),
+      sfx=[["jj_stepl", 0.42, 0.65], ["jj_stepr", 1.42, 0.65]]),
     BB(HA, inside(size=0.66, do=[fc("dj", "sleep")]), look=NIGHT, text="발소리가, 다가왔다.",
        sfx=[["jj_step2", 0.0, 0.55], ["jj_drone", 0.0, 0.35]]),
     # 21 협회장님이다. / 드디어, 울어 주러, 오셨구나.
@@ -288,14 +293,14 @@ BEATS = [
     BB(HA, peek("hj", "neutral"), look=NIGHT, text="이번엔, 안 울 거야.",
        sfx=[["jj_drone", 0.0, 0.45]]),
     B(HA, {"dj": [0, 0, 0], "hj": [-3.0, -2.8, 0]}, look=NIGHT, text="푹, 자렴.",
-      do=[*lying(), fc("hj", "smile"), pose("hj", OFFER, 0, keep=True)],
+      do=[*lying(p={"arms.swing": (10, 10), "arms.raise": (0, 0)}), fc("hj", "smile"), pose("hj", OFFER, 0, keep=True)],
       props=[COF(), P("jj_cof_lid", 0.0, 0.0, 0.0, name="lid"), FULL(0.0, -0.4, 0.0, 9.4, 8.4)],
       shots=[vshot(0, size=0.62, el=12, fov=54)],
       sfx=[["jj_lid", 0.0, 0.65]]),
     # 26 협회장님이 안 울면, / 나는, 영원히, 못 일어난다.
     B(HA, {}, look=NIGHT, text="협회장님이 안 울면,",
       props=[COF("_shut"), WIDE],
-      shots=[vshot(0, size=0.62, el=12, fov=56)],
+      shots=[vshot(0, size=0.72, el=14, fov=56)],
       sfx=[["jj_hush", 0.0, 0.4]]),
     BB(HA, inside(f="calm_sad", size=0.72, amount=0.16), look=NIGHT, text="나는, 영원히, 못 일어난다.",
        sfx=[["jj_low", 0.0, 0.5], ["jj_drone", 0.0, 0.4]]),
@@ -305,13 +310,13 @@ BEATS = [
       shots=[solo(0, "hj", 0.54, -4, -3, amount=0.14)],
       sfx=[["jj_rise", 0.0, 0.5]]),
     # 28 내 능력이, 빠져나갔다. / 그런데, 그 순간.
-    BB(HA, inside(size=0.50, props=[P("jj_orb_out", 0.0, 6.0, 2.9, name="oo")]), look=NIGHT, text="내 능력이, 빠져나갔다.",
+    BB(HA, inside(size=0.50, props=[P("jj_orb_out", 0.0, 6.4, 3.9, name="oo")]), look=NIGHT, text="내 능력이, 빠져나갔다.",
        sfx=[["jj_steal", 0.0, 0.65]]),
-    B(TR, {}, look=TRED, text="그런데, 그 순간.", **close("jj_c_stop"),
+    B(TR, {}, look=TRED, text="그런데, 그 순간.", **close("jj_c_stop", delay=-1.5),
       sfx=[["jj_hush", 0.0, 0.4]]),
     # 29 쿵. / 심장이, 뛰었다.
     B(TR, {}, look=TBLUE, text="쿵. 심장이, 뛰었다.", **close("jj_c_beat"),
-      sfx=[["jj_beat", 0.15, 0.75], ["jj_heart", 1.1, 0.5]]),
+      sfx=[["jj_beat", 0.2, 0.75], ["jj_heart", 1.1, 0.5]]),
     # 30 능력을 뺏겼으니까. / 이제 나는, / 죽은 척을, 못 한다.
     BB(HA, inside(f="awe", size=0.70, amount=0.14), look=NIGHT, text="능력을 뺏겼으니까.",
        sfx=[["jj_truth", 0.0, 0.5]]),
@@ -352,16 +357,16 @@ BEATS = [
     BB(HA, inside(size=0.56), look=NIGHT, text="관 속에서, 늘 하던 대로.",
        sfx=[["jj_heart", 0.0, 0.4]]),
     # 35 또각. / 왼발이면, 불. / 또각. / 오른발이면, 번개.
-    B(HA, {}, look=FIGHT, text="또각.", **close("jj_c_shoeL", h=5.4), sfx=[["jj_stepl", 0.2, 0.75]]),
+    B(HA, {}, look=FIGHT, text="또각.", **close("jj_c_shoeL"), sfx=[["jj_stepl", 0.31, 0.75]]),
     B(HA, {"dj": [0.8, 5.0, 0]}, look=FIGHT, text="왼발이면, 불.",
       do=[fc("dj", "sleep"), *ramp("dj", STILL, DODGEL, "w0", 0.05), dict(who="dj", do="walk", to=[2.2, 5.0], at="w0+0.05", face_dir=False)],
       props=[P("jj_firewave", -1.9, -2.6, 0.0, name="fw", delay=0.1), FULL(0.0, 3.2, 0.0, 8.2, 7.6)],
       shots=[vshot(0, size=0.62, el=4, fov=54)],
       sfx=[["jj_firewave", 0.1, 0.6], ["jj_dodge", 0.15, 0.55]]),
-    B(HA, {}, look=FIGHT, text="또각.", **close("jj_c_shoeR", h=5.4), sfx=[["jj_stepr", 0.2, 0.75]]),
+    B(HA, {}, look=FIGHT, text="또각.", **close("jj_c_shoeR"), sfx=[["jj_stepr", 0.31, 0.75]]),
     B(HA, {"dj": [-0.8, 5.0, 0]}, look=FIGHT, text="오른발이면, 번개.",
       do=[fc("dj", "sleep"), *ramp("dj", STILL, DODGER, "w0", 0.05)],
-      props=[P("jj_bolt", 2.0, 3.4, 0.0, name="bo", delay=0.25), P("jj_hit", 2.0, 3.6, 0.1, name="ht", delay=0.55), FULL(0.0, 3.6, 0.0, 8.2, 7.6)],
+      props=[P("jj_bolt", 2.0, 3.4, 0.0, name="bo", delay=0.25), P("jj_hit", 2.0, 3.6, 0.1, name="ht", delay=0.38), FULL(0.0, 3.6, 0.0, 8.2, 7.6)],
       shots=[vshot(0, size=0.62, el=4, fov=54)],
       sfx=[["jj_bolt", 0.25, 0.6], ["jj_dodge", 0.1, 0.55], ["jj_hit", 0.55, 0.5]]),
     # 36 마흔일곱 번, 들어 온 발소리다. / 틀릴 리가, 없다.
@@ -411,7 +416,7 @@ BEATS = [
       shots=[duo(0, ["mr", "gs", "tr"], 0.42, 0, 3)],
       sfx=[["jj_fail", "w1", 0.45]]),
     # 42 곰솥: 양파를 썰어도, / 안 되네.
-    B(HA, {}, look=DAY, text="양파를 썰어도,", **close("jj_c_onion", h=5.4), sfx=[["jj_chop", 0.0, 0.6]]),
+    B(HA, {}, look=DAY, text="양파를 썰어도,", **close("jj_c_onion"), sfx=[["jj_chop", 0.0, 0.6]]),
     B(HA, {"gs": [0.0, 4.6, 0]}, look=DAY, text="안 되네.",
       do=[fc("gs", "cry"), hold("gs", "jj_honion", 0), pose("gs", {"rarm.swing": 74, "rarm.raise": 6, "larm.swing": 20, "larm.raise": 16}, 0, keep=True)],
       shots=[solo(0, "gs", 0.52, 4, 0)],
@@ -454,7 +459,7 @@ BEATS = [
     # 49 협회장: 떠난 아이들의 능력이, / 사라지는 게, 싫었단다.
     B(HA, {"hj": [0.0, 5.0, 0]}, look=DAWN, text="떠난 아이들의 능력이,",
       do=[fc("hj", "teary"), pose("hj", {"arms.swing": (66, 66), "arms.raise": (-4, -4), "head.nod": 8}, 0, keep=True)],
-      props=[P("jj_orb", 0.0, 6.6, 2.5, name="ob")],
+      props=[P("jj_orb", 0.0, 6.7, 3.0, name="ob")],
       shots=[solo(0, "hj", 0.48, 4, 0)],
       sfx=[["jj_orb", 0.0, 0.45]]),
     B(HA, {"hj": [0.0, 5.2, 0]}, look=DAWN, text="사라지는 게, 싫었단다.",
@@ -470,7 +475,7 @@ BEATS = [
     # 51 그리고 오늘. / 내, 마흔여덟 번째 장례식.
     B(HA, {}, look=DAY, text="그리고 오늘.",
       props=[COF("_shut"), WIDE],
-      shots=[vshot(0, size=0.62, el=12, fov=56)],
+      shots=[vshot(0, size=0.72, el=14, fov=56)],
       sfx=[["jj_bell", 0.0, 0.5], ["jj_birds", 0.0, 0.25]]),
     B(HA, {}, look=DAY, text="내, 마흔여덟 번째 장례식.", **close("jj_c_48"), sfx=[["jj_page", 0.0, 0.55], ["jj_ding", 0.4, 0.4]]),
     # 52 마루: 단잠아. 엉엉. / 죽지 마.

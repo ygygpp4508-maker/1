@@ -7,6 +7,7 @@ reads  <clip>/frames/NNNN.png (graded engine frames, no engine captions), <clip>
 """
 import json
 import os
+import re
 import subprocess
 import sys
 from multiprocessing import Pool
@@ -36,11 +37,19 @@ DANGLE = {"서", "속지", "걸어", "닥치는", "모든", "나를", "한", "�
 BOUND = ("명", "번", "쪽", "개", "살", "센티", "자리")
 
 
+DIGIT = 1.27                       # 이 글꼴의 숫자는 한글보다 낮아 0 이 'o' 처럼 보임 -> 숫자만 한글 높이로 키움
+
+
+def runs(text, size):
+    """[(글자 묶음, 글꼴)]: 숫자 묶음은 DIGIT 배 크기."""
+    return [(t, font("BlackHanSans-Regular.ttf", int(round(size * (DIGIT if t.isdigit() else 1))))) for t in re.findall(r"[0-9]+|[^0-9]+", text)]
+
+
 @lru_cache(maxsize=4096)
 def _px(line):
     """width in px of a subtitle line at full size (92 px Black Han Sans + outline)."""
     try:
-        return font("BlackHanSans-Regular.ttf", 92).getlength(line) + 2 * SUB_SW
+        return sum(f.getlength(t) for t, f in runs(line, 92)) + 2 * SUB_SW
     except Exception:
         return len(line) * 80
 
@@ -139,14 +148,22 @@ def outlined(text, size, fill, sw):
     import cv2
     import numpy as np
     S = 4
-    f = font("BlackHanSans-Regular.ttf", size * S)
-    l, t, r, b = f.getbbox(text)
+    rs = runs(text, size * S)
+    asc = max(g.getmetrics()[0] for _, g in rs)
+    xs, x = [], 0
+    for tx, g in rs:
+        xs.append(x)
+        x += g.getlength(tx)
+    bb = [g.getbbox(tx, anchor="ls") for tx, g in rs]
+    l, r = min(int(xx + q[0]) for xx, q in zip(xs, bb)), max(int(xx + q[2]) + 1 for xx, q in zip(xs, bb))
+    t, b = asc + min(q[1] for q in bb), asc + max(q[3] for q in bb)
     pad = (sw + 12) * S
     w, h = r - l + 2 * pad, b - t + 2 * pad
     w += (-w) % S
     h += (-h) % S
     m = Image.new("L", (w, h), 0)
-    ImageDraw.Draw(m).text((pad - l, pad - t), text, font=f, fill=255)
+    for (tx, g), xx in zip(rs, xs):
+        ImageDraw.Draw(m).text((pad - l + xx, pad - t + asc), tx, font=g, fill=255, anchor="ls")
     k = 2 * sw * S + 1
     o = Image.fromarray(cv2.dilate(np.asarray(m), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k))))
     m = m.resize((w // S, h // S), Image.LANCZOS)

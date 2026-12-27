@@ -611,7 +611,7 @@ def kk_star(k):
         _keys(o, "rotation_euler", Q, "LINEAR", deg=True)
 
 
-def kk_flash(k):
+def kk_flash(k, out=None):
     """벌떡 일어날 때 뒤에 퍼지는 굵은 빛살판 (1 -> 10 에 활짝, 뒤로 버티며 아주 천천히 흔들. 폭 13, 바닥 위 높이 14, 판은 y -1.0~-1.5, 가운데 z 6)."""
     for i, (y, q, m, col, em) in enumerate(((-1.42, 1.0, 14, "#ffd08a", 0.15), (-1.22, 0.76, 14, "#ffe6bd", 0.18), (-1.02, 0.50, 14, "#fff4df", 0.22))):
         r, O = random.Random(8), []                               # 세 겹이 같은 모양으로 안에 쏙 들어감
@@ -625,10 +625,17 @@ def kk_flash(k):
         for f in list(range(1, 13)) + list(range(14, 151, 2)):
             t = min(1.0, max(0.0, (f - 1 - 0.8 * i) / 7.5))
             s = 0.05 + 0.95 * _ease(t) + 0.05 * math.sin(math.pi * min(1.0, max(0.0, (f - 5.5) / 5.0)))
+            if out:                                                  # out 부터 여덟 프레임 동안 작아지며 사라짐
+                s *= max(0.001, 1.0 - _ease(min(1.0, max(0.0, (f - out) / 8.0))))
             S.append((f, (s, 1, s)))
             Q.append((f, (0, (8 * (1 - _ease(t)) + 1.6 * math.sin(TAU * max(0, f - 10) / 96.0)), 0)))
         _keys(p, "scale", S, "LINEAR")
         _keys(p, "rotation_euler", Q, "LINEAR", deg=True)
+
+
+def kk_flash2(k):
+    """kk_flash 와 같지만 번쩍 커졌다가 14 -> 22 에 사라짐."""
+    kk_flash(k, 14)
 
 
 def kk_speed(k):
@@ -694,7 +701,7 @@ def kk_confetti(k):
 
 
 # ------------------------------------------------------------------ 목록
-NAMES = ("kk_swirl kk_wave kk_flyers kk_slash kk_mount kk_mount0 kk_hit kk_ring kk_tremor kk_flash kk_star kk_flyhk kk_dust kk_aura kk_confetti kk_speed kk_bub").split()
+NAMES = ("kk_swirl kk_wave kk_flyers kk_slash kk_mount kk_mount0 kk_hit kk_ring kk_tremor kk_flash kk_flash2 kk_star kk_flyhk kk_dust kk_aura kk_confetti kk_speed kk_bub").split()
 _SHADOW = ("kk_mount", "kk_mount0")                              # 산은 스스로 그림자가 져야 입체로 보임
 
 
@@ -718,6 +725,6 @@ BUILDERS = {n: _build(n) for n in NAMES}
 SIZES = {
     "kk_swirl": dict(size=(7.4, 7.4, 8.2)), "kk_wave": dict(size=(15.5, 4.0, 4.6)), "kk_flyers": dict(size=(14.0, 6.0, 14.0)), "kk_slash": dict(size=(4.6, 0.8, 9.0)),
     "kk_mount": dict(size=(24.0, 14.0, 16.0)), "kk_mount0": dict(size=(18.0, 11.0, 16.0)), "kk_hit": dict(size=(5.6, 5.6, 2.8)), "kk_ring": dict(size=(6.8, 6.8, 1.2)),
-    "kk_tremor": dict(size=(6.2, 6.2, 0.2)), "kk_flash": dict(size=(13.0, 0.6, 14.0)), "kk_star": dict(size=(3.2, 0.7, 3.2)), "kk_flyhk": dict(size=(7.0, 22.0, 19.0)),
+    "kk_tremor": dict(size=(6.2, 6.2, 0.2)), "kk_flash": dict(size=(13.0, 0.6, 14.0)), "kk_flash2": dict(size=(13.0, 0.6, 14.0)), "kk_star": dict(size=(3.2, 0.7, 3.2)), "kk_flyhk": dict(size=(7.0, 22.0, 19.0)),
     "kk_dust": dict(size=(5.2, 3.0, 2.2)), "kk_aura": dict(size=(6.6, 4.0, 8.8)), "kk_confetti": dict(size=(13.5, 3.4, 12.0)), "kk_speed": dict(size=(6.0, 10.0, 6.0)), "kk_bub": dict(size=(5.0, 1.8, 5.2)),
 }

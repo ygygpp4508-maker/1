@@ -37,7 +37,7 @@ _GOLD = [(-0.2, "#fff0c8"), (0.0, "#ffe9b4"), (0.1, "#ffd896"), (0.35, "#f6c08c"
 _look("kk_arena_day", "day", exposure=0.0, haze=dict(color="#d6eaf2", start=60.0, scale=330.0, max=0.6),
       sun=dict(energy=2.7, elev=48.0, az=36.0, color="#fff0cc", angle=2.5), ambient=dict(color="#c0cce6", strength=0.7), sky=_DAY, clouds=_DAYC)
 _look("kk_arena_dark", "dark", exposure=0.12, sat=1.0, lift=(0.0, 0.002, 0.01), haze=dict(color="#7d86a4", start=40.0, scale=240.0, max=0.72), no_stars=True,
-      sun=dict(energy=1.35, elev=52.0, az=34.0, color="#e4e6fa", angle=8.0), ambient=dict(color="#98a2c6", strength=0.74),
+      sun=dict(energy=1.7, elev=40.0, az=30.0, color="#fff0dc", angle=8.0), ambient=dict(color="#b8b2bc", strength=0.74),
       sky=[(-0.2, "#8a92ae"), (0.0, "#7f88a6"), (0.12, "#666f92"), (0.4, "#4a5278"), (1.0, "#363c60")], clouds=[(0.45, "#565e82"), (0.75, "#7f88a8")])
 _look("kk_arena_gold", "gold", exposure=0.06, sat=1.06, lift=(0.012, 0.006, 0.0), bloom=0.32, bloom_threshold=0.9, bloom_size=0.6, no_stars=True,
       haze=dict(color="#ffdca4", start=50.0, scale=300.0, max=0.62), sun=dict(energy=2.5, elev=32.0, az=46.0, color="#ffd08a", angle=3.0),

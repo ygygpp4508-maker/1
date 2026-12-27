@@ -156,7 +156,7 @@ BEATS = [
       sfx=[["jj_pop", 0.0, 0.4], ["jj_birds", 0.0, 0.25]]),
     B(FI, {"dj": [0.0, 5.2, 0]}, look=FDAY, text="내 능력은,",
       do=[fc("dj", "determined"), *ramp("dj", TALKH, FIST, "w0", 0.0)],
-      props=[P("jj_flash", 0.0, 1.0, 0.0, name="fl")],
+      props=[P("jj_flash", 0.0, -1.0, 2.6, name="fl")],
       shots=[solo(0, "dj", 0.46, 4, -3, amount=0.14)],
       sfx=[["jj_rise", 0.0, 0.45]]),
     BB(HA, inside(size=0.62), look=DAY, text="완벽하게, 죽은 척하기.",

@@ -184,7 +184,7 @@ def _bunch(k, c, s, nrm=(0, 1, 0), up=(0, 0, 1), flip=1, big=True):
     if big:
         _flower(k, at(0, 0, 0.12), 0.56 * s, WHITE, tuple(n + x * -0.15), 0.2)
         _flower(k, at(0.86, -0.12, 0.08), 0.44 * s, JADE, tuple(n + x * 0.35), 0.7, 5)
-        _flower(k, at(-0.80, -0.22, 0.06), 0.40 * s, WHITE, tuple(n + x * -0.45), 1.1, 5)
+        _flower(k, at(-0.92, -0.24, 0.02), 0.40 * s, WHITE, tuple(n + x * -0.45), 1.1, 5)
     else:
         _flower(k, at(-0.28, 0.0, 0.10), 0.46 * s, WHITE, tuple(n + x * -0.2), 0.2)
         _flower(k, at(0.50, 0.05, 0.06), 0.36 * s, JADE, tuple(n + x * 0.3), 0.7, 5)
@@ -371,7 +371,15 @@ def jj_cof_rim(k):
     CZ = 6.7
     N = 26
     out, inn = _path(3.8, 6.7, 1.5), _path(2.72, 4.82, 1.25)
-    X0, Y0 = 2.0, 4.0                                         # 여기까지는 1 간격 곧은 누빔, 그 바깥 모서리는 큰 한 칸
+    X0, Y0 = 1.0, 3.0                                         # 여기까지는 1 간격 곧은 누빔, 그 바깥 모서리는 큰 한 칸
+
+    def even(P, a, b):                                        # 안팎 고리의 점 높이를 맞춰 누빔 골이 곧게 (골이 비스듬하면 거칠어 보임)
+        def f(v, end, lim):
+            u = abs(v) / end
+            return math.copysign(lim * u / 0.88 if u < 0.88 else lim + (end - lim) * (u - 0.88) / 0.12, v)
+        ex, ey = max(abs(x) for x, y in P if abs(y) > b - 1e-6), max(abs(y) for x, y in P if abs(x) > a - 1e-6)
+        return [(x, f(y, ey, 3.3)) if abs(x) > a - 1e-6 else ((f(x, ex, 1.25), y) if abs(y) > b - 1e-6 else (x, y)) for x, y in P]
+    out, inn = even(out, 3.8, 6.7), even(inn, 2.72, 4.82)
 
     def seam(c, lim):
         return math.sin(math.pi * min(0.5, abs(c) - lim)) if abs(c) > lim else abs(math.sin(math.pi * c))
@@ -399,17 +407,20 @@ def jj_cof_rim(k):
 
 # ================================================================== 줄줄이 놓인 작은 관
 def jj_cofs(k):
-    """똑같은 작은 닫힌 관이 두 줄로 다섯씩 (폭 11, 깊이 14, 가운데 길 폭 2.8)."""
-    s = 0.52
+    """똑같은 작은 닫힌 관이 두 줄로 다섯씩 (폭 9.6, 깊이 13.8, 가운데 길 폭 2.7)."""
+    import bpy
+    s = 0.44
     src = {}
 
     def one(kk):
         jj_cof_shut(kk)
     for i in range(5):
         for sx in (1, -1):
-            p = _pivot(k, "c%d%d" % (i, sx), (sx * 3.45, -5.5 + 2.75 * i, 0), one if not src else (lambda kk: None), scale=s)
+            p = _pivot(k, "c%d%d" % (i, sx), (sx * 3.05, -5.5 + 2.75 * i, 0), one if not src else (lambda kk: None), scale=s)
             if not src:
                 src["p"] = p
+                bpy.context.view_layer.update()
+                inv = p.matrix_world.inverted()
                 continue
             for o in list(src["p"].children_recursive):       # 같은 모양을 같이 씀 (빠르고 가벼움)
                 if o.type != "MESH":
@@ -417,7 +428,8 @@ def jj_cofs(k):
                 c = o.copy()
                 k.root.users_collection[0].objects.link(c)
                 c.parent = p
-                c.matrix_parent_inverse = o.matrix_parent_inverse.copy()
+                c.matrix_parent_inverse.identity()
+                c.matrix_basis = inv @ o.matrix_world          # 문장처럼 한 겹 더 들어간 부품도 제자리에
 
 
 # ================================================================== 범인 초상 카드 벽
@@ -468,5 +480,5 @@ BUILDERS = {n: G._clean(globals()[n]) for n in NAMES}
 SIZES = {
     "jj_cof": dict(size=(7.6, 5.9, 3.0)), "jj_cof_sit": dict(size=(7.6, 5.9, 3.0)), "jj_cof_in": dict(size=(6.0, 1.3, 9.6)),
     "jj_cof_rim": dict(size=(7.6, 1.1, 13.4)), "jj_cof_lid": dict(size=(7.6, 5.9, 4.1)), "jj_cof_up": dict(size=(7.6, 2.0, 8.7)),
-    "jj_cof_shut": dict(size=(7.6, 5.9, 4.1)), "jj_cofs": dict(size=(11.0, 14.0, 2.2)), "jj_wall46": dict(size=(7.0, 0.7, 8.6)),
+    "jj_cof_shut": dict(size=(7.6, 5.9, 4.1)), "jj_cofs": dict(size=(9.6, 13.8, 1.9)), "jj_wall46": dict(size=(7.0, 0.7, 8.6)),
 }

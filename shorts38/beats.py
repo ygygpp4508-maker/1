@@ -88,7 +88,7 @@ DODGER = {"torso.roll": -16, "arms.swing": (36, 36), "arms.raise": (34, 34), "ll
 CASTL = {"rarm.swing": 96, "rarm.raise": 10, "larm.swing": 30, "larm.raise": 20, "torso.pitch": 4}
 EMPTY = {"arms.swing": (34, 34), "arms.raise": (26, 26), "head.nod": 8}
 COFLIE = (0.2, 0.0, 1.72, 90.0)         # 관에 눕는 자리 x, y, z, yaw (관 창 README)
-COFSIT = (1.2, 0.0, 0, -0.1)             # 관에서 일어나 앉은 자리 x, y, yaw, 내려가는 깊이
+COFSIT = (0.9, 0.0, 0, -0.1)             # 관에서 일어나 앉은 자리 x, y, yaw, 내려가는 깊이
 COF = lambda k="", **kw: P("jj_cof" + k, 0.0, kw.pop("y", 0.0), 0.0, name=kw.pop("name", "cof"), **kw)
 G3 = {"mr": [2.9, 5.2, 0], "gs": [0.0, 3.6, 0], "tr": [-2.6, 5.6, 0]}
 G3B = {"mr": [4.4, -3.0, 0], "gs": [0.0, -4.0, 0], "tr": [-3.4, -2.8, 0, -1.6]}               # 관 뒤에 선 세 사람 (토리는 발판 위)

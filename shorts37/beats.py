@@ -186,7 +186,7 @@ BEATS = [
       sfx=[["zr_comic", "w3", 0.4]]),
     # 12 내가 간 곳은, 성벽 바깥, / 아무도 안 사는 등대였다.
     B(CL, {"yo": [1.2, 5.6, 200]}, look=EVE, text="내가 간 곳은, 성벽 바깥,",
-      do=[stroll("yo", 0.2, 0.8, pace=0.7), hold("yo", "zr_hmini", 0), pose("yo", CARRYM, 0, keep=True)],
+      do=[stroll("yo", 0.2, -1.6, pace=0.7)],
       props=[FULL(0.0, -1.0, 0.0, 11.0, 12.0)],
       shots=[vshot(0, size=0.62, el=4, fov=56)],
       sfx=[["zr_sea", 0.0, 0.5]]),

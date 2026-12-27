@@ -406,9 +406,9 @@ BEATS = [
     # 38 쩍. 측정기가 갈라지고, / 숨어 있던 영이, 쏟아져 나왔다.
     B(PZ, {}, look=DARK, text="쩍. 측정기가 갈라지고,", props=[P("zr_c_crack", 0.0, 5.0, 2.3, name="cl"), mk("cv", 1.6, 5.0, 1.7, 7.4, 7.0)], shots=[vshot(0, size=0.60, el=2)],
       sfx=[["zr_crack", 0.0, 0.75], ["zr_zeros", 0.7, 0.4]]),
-    B(PZ, {"yo": [0.0, 1.6, 0], "lk": [3.5, 0.2, 14], "pr": [-3.5, 0.2, 346]}, look=GOLD, text="숨어 있던 영이, 쏟아져 나왔다.",
+    B(PZ, {"yo": [0.0, 2.0, 0], "lk": [3.4, 0.9, 14], "pr": [-3.4, 0.9, 346]}, look=GOLD, text="숨어 있던 영이, 쏟아져 나왔다.",
       do=[*fcs("shock", "yo", "lk", "pr"), *[pose(w, SPREAD, 0, keep=True) for w in ("yo", "lk", "pr")]],
-      props=[P("zr_zeros_burst", 0.0, -2.6, 0.0, name="zb"), FULL(0.0, -0.6, 0.0, 12.0, 11.0)],
+      props=[P("zr_zeros_burst", 0.0, -4.8, 0.0, name="zb"), FULL(0.0, -0.6, 0.0, 12.0, 11.0)],
       shots=[vshot(0, size=0.62, el=5, fov=58)],
       sfx=[["zr_burst", 0.0, 0.7], ["zr_boom", 0.1, 0.55]]),
     # 39 영은 광장을 덮고, / 성벽을 넘어, / 등대까지 이어졌다.

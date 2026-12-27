@@ -200,7 +200,7 @@ BEATS = [
     # 10 협회장: 단잠아. / 이번 범인은, 능력 도둑이란다.
     B(OF, {"hj": [2.1, 3.8, 14], "dj": [-2.3, 4.6, 340]}, look=OEVE,
       do=[fc("hj", "determined"), fc("dj", "suspicious"), pose("hj", OFFER, 0, keep=True), *still("dj")],
-      shots=[duo(0, ["hj", "dj"], 0.40, 0, 3)],
+      shots=[duo(0, ["hj", "dj"], 0.38, 0, 3, amount=0.02)],
       sfx=[["jj_low", "w2", 0.45]]),
     # 11 협회장: 심장이 멈춘 헌터에게, / 죄를 말하면, / 능력을 훔칠 수 있지.
     B(TR, {}, look=TRED, text="심장이 멈춘 헌터에게,", **close("jj_c_stop"),
@@ -220,7 +220,7 @@ BEATS = [
       sfx=[["jj_ding", 0.0, 0.4]]),
     # 13 첫 번째 손님. / 번개 검객, 마루.
     B(HA, {"mr": [0.0, 1.0, 0]}, look=DAY, text="첫 번째 손님.",
-      do=[stroll("mr", 0.0, 4.6, pace=0.7), hold("mr", "jj_hflower", 0), fc("mr", "neutral")],
+      do=[stroll("mr", 0.0, 4.6, pace=0.7), fc("mr", "neutral")],
       props=[FULL(0.0, 1.0, 0.0, 9.0, 10.0)],
       shots=[vshot(0, size=0.62, el=3, fov=54)],
       sfx=[["jj_bell", 0.0, 0.45]]),

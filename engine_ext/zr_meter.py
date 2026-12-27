@@ -90,7 +90,7 @@ def _cells(k, vals, cyc=False, pop=None):
         seq = [v] if isinstance(v, (int, float)) else v
         for d in range(10):
             A = [((d - q + 5) % 10 - 5) * STEP for q in seq]
-            if min(abs(a) for a in A) > 84:
+            if min(abs(a) for a in A) > 71.5:
                 continue
             ob, new = mesh(d)
             rot = _pivot(k, "rotor", (x, DY, ZC), lambda kk: None)
@@ -106,7 +106,7 @@ def _cells(k, vals, cyc=False, pop=None):
                     _keys(ob, "scale", [(g, (s, 1, s)) if s else (g, (0, 0, 0)) for g, s in S], "LINEAR")
                 continue
             _keys(rot, "rotation_euler", [(i + 1, (a, 0, 0)) for i, a in enumerate(A)], "LINEAR", cyc=cyc, deg=True)
-            _keys(rot, "scale", [(i + 1, (1 - 0.15 * min(1.0, max(0.0, (abs(a) - 48) / 24)), 1, 1) if abs(a) <= 84 else (0, 0, 0)) for i, a in enumerate(A)], "LINEAR", cyc=cyc)
+            _keys(rot, "scale", [(i + 1, (1 - 0.15 * min(1.0, max(0.0, (abs(a) - 48) / 24)), 1, 1) if abs(a) <= 71.5 else (0, 0, 0)) for i, a in enumerate(A)], "LINEAR", cyc=cyc)
 
 
 def _go(v0, v1, f0, f1, n, over=0.10):

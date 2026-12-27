@@ -116,9 +116,9 @@ BEATS = [
     B(PZ, {}, look=DAY, text="네 칸에 숫자가 뜬다.", **close("zr_c_9000"),
       sfx=[["zr_tokrow", 0.0, 0.4], ["zr_ding", "w2", 0.45]]),
     # 4 루카는, 구천. / 역대 최고 기록이었다.
-    B(PZ, {"lk": [3.3, 1.2, 14], "s3": [-3.6, 0.2, 14]}, look=DAY, text="루카는, 구천.",
+    B(PZ, {"lk": [2.9, 1.2, 12], "s3": [-2.9, 0.2, 350]}, look=DAY, text="루카는, 구천.",
       do=[fc("lk", "smug"), fc("s3", "awe"), pose("lk", ARMS_X, 0, keep=True), *still("s3")],
-      props=[M("9000"), FULL(0.0, 0.0, 0.0, 11.4, 8.4)],
+      props=[M("9000"), FULL(0.0, 0.0, 0.0, 13.0, 9.0)],
       shots=[vshot(0, size=0.60, el=3, fov=54)],
       sfx=[["zr_ding", "w1", 0.55], ["zr_wow", "w1", 0.45]]),
     B(PZ, {"s1": [2.1, 4.6, 0], "s2": [-2.1, 4.6, 0], "s3": [0.0, 2.6, 0]}, look=DAY, text="역대 최고 기록이었다.",

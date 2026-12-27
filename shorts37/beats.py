@@ -70,7 +70,8 @@ def still(*who):
 
 def close(prop, name="cl", w=6.0, h=6.0, z=0.0, size=0.56, el=2, **kw):
     """클로즈업 소품 하나와 카메라."""
-    return dict(props=[P(prop, 0.0, 5.0, 0.0, name=name), mk("cv", 0.0, 5.0, z, w, h)], shots=[vshot(0, size=size, el=el, **kw)])
+    up = 2.3 if prop.startswith("zr_c_") else 0.0        # 측정기 클로즈업은 받침까지 보이게 올림 (숫자는 자막 위로)
+    return dict(props=[P(prop, 0.0, 5.0, up, name=name), mk("cv", 0.0, 5.0, z + up * 0.75, w, h)], shots=[vshot(0, size=size, el=el, **kw)])
 
 
 # 구경하는 학생들 (측정기 양옆)
@@ -155,7 +156,7 @@ BEATS = [
     B(PZ, {"lk": [0.0, 5.2, 0]}, look=DAY, text="푸하하.",
       do=[fc("lk", "laugh"), *wob("lk", LAUGH, {**LAUGH, "torso.pitch": -5}, 0.0, 5, 0.2)],
       shots=[solo(0, "lk", 0.56, 4, -2)],
-      sfx=[["zr_comic", 0.0, 0.4]]),
+      sfx=[["zr_comic", 0.0, 0.18]]),
     B(PZ, {"lk": [2.0, 3.0, 12], "s2": [-2.0, 3.0, 348]}, look=DAY, text="완전히 고장 났네.",
       do=[*fcs("laugh", "lk", "s2"), *wob("lk", LAUGH, {**LAUGH, "torso.pitch": -5}, 0.0, 7, 0.2), *wob("s2", {**LAUGH, "torso.pitch": -5}, LAUGH, 0.0, 7, 0.2)],
       props=[M("9999", -3.0, scale=1.35), FULL(0.0, 1.0, 0.0, 9.6, 8.6)],
@@ -225,7 +226,7 @@ BEATS = [
       do=[fc("yo", "grit"), *wob("yo", EFFORT, EFFORT2, 0.0, 10, 0.18)],
       props=[P("zr_blaze", 0.0, 4.6, 0.0, name="bz"), FULL(0.0, 2.8, 0.0, 7.4, 7.6)],
       shots=[vshot(0, size=0.60, el=3, fov=52)],
-      sfx=[["zr_blaze", 0.0, 0.6]]),
+      sfx=[["zr_blaze", 0.0, 0.3]]),
     # 16 숫자가 미친 듯이 돌더니, / 창밖이, 환해졌다.
     B(LI, {}, look=NIGHT, text="숫자가 미친 듯이 돌더니,", **close("zr_c_spin"),
       sfx=[["zr_spin", 0.0, 0.6]]),
@@ -313,9 +314,9 @@ BEATS = [
     B(PZ, {}, look=DARK, text="꿀꺽.",
       props=[HG("gulp"), FULL(0.0, -4.4, 1.0, 9.6, 10.0)],
       shots=[vshot(0, size=0.64, el=0, fov=52)],
-      sfx=[["zr_gulp", 0.0, 0.75]]),
+      sfx=[["zr_gulp", 0.45, 0.6]]),
     B(PZ, {}, look=DARK, text="루카의 숫자가,", **close("zr_c_9to0"),
-      sfx=[["zr_roll", 0.0, 0.6], ["zr_fail", 0.6, 0.45]]),
+      sfx=[["zr_roll", 0.0, 0.32], ["zr_fail", 0.75, 0.4]]),
     B(PZ, {"lk": [0.0, 5.2, 0]}, look=DARK, text="영이 됐다.",
       do=[fc("lk", "fear"), pose("lk", HANDS_LOOK, 0, keep=True)],
       shots=[solo(0, "lk", 0.58, 4, 0)],
@@ -331,7 +332,7 @@ BEATS = [
       shots=[solo(0, "yo", 0.48, 4, 0)],
       sfx=[["zr_run", 0.3, 0.45]]),
     B(CL, {"yo": [1.6, -3.0, 8]}, look=DARKC, text="성으로 달렸다.",
-      do=[dict(who="yo", do="run", to=[-0.6, 9.0], at=0.0, stop=False), fc("yo", "determined")],
+      do=[dict(who="yo", do="run", to=[-0.2, 3.2], at=0.0, stop=False), fc("yo", "determined")],
       props=[P("zr_speed", 0.0, -2.0, 0.0, name="sp"), FULL(0.4, 0.8, 0.0, 8.6, 8.6)],
       shots=[vshot(0, size=0.60, el=4, fov=56)],
       sfx=[["zr_run", 0.0, 0.6]]),
@@ -402,7 +403,7 @@ BEATS = [
       shots=[solo(0, "pr", 0.50, -4, -2, amount=0.18)],
       sfx=[["zr_realize", 0.0, 0.6], ["zr_rise", 0.0, 0.4]]),
     # 38 쩍. 측정기가 갈라지고, / 숨어 있던 영이, 쏟아져 나왔다.
-    B(PZ, {}, look=DARK, text="쩍. 측정기가 갈라지고,", props=[P("zr_c_crack", 0.0, 5.0, 0.0, name="cl"), mk("cv", 1.6, 5.0, 0.0, 7.4, 7.0)], shots=[vshot(0, size=0.60, el=2)],
+    B(PZ, {}, look=DARK, text="쩍. 측정기가 갈라지고,", props=[P("zr_c_crack", 0.0, 5.0, 2.3, name="cl"), mk("cv", 1.6, 5.0, 1.7, 7.4, 7.0)], shots=[vshot(0, size=0.60, el=2)],
       sfx=[["zr_crack", 0.0, 0.75], ["zr_zeros", 0.7, 0.4]]),
     B(PZ, {"yo": [0.0, 1.6, 0], "lk": [3.5, 0.2, 14], "pr": [-3.5, 0.2, 346]}, look=GOLD, text="숨어 있던 영이, 쏟아져 나왔다.",
       do=[*fcs("shock", "yo", "lk", "pr"), *[pose(w, SPREAD, 0, keep=True) for w in ("yo", "lk", "pr")]],
@@ -414,7 +415,7 @@ BEATS = [
       props=[P("zr_zeros_flow", 0.0, 0.0, 0.0, name="zf"), FULL(0.0, -2.0, 0.0, 11.0, 11.0)],
       shots=[vshot(0, size=0.62, el=14, fov=58)],
       sfx=[["zr_zeros", 0.0, 0.6]]),
-    B(PZ, {"s1": [3.4, 5.0, 10], "s2": [1.2, 5.6, 4], "s3": [-3.4, 5.0, 350], "s4": [-1.2, 5.6, 356]}, look=GOLD, text="성벽을 넘어,",
+    B(PZ, {"s1": [2.9, 3.0, 8], "s2": [1.2, 5.6, 4], "s3": [-2.9, 3.0, 352], "s4": [-1.2, 5.6, 356]}, look=GOLD, text="성벽을 넘어,",
       do=[*fcs("awe", *CR), *still(*CR), *[look(w, 0, -14, 0.0) for w in CR]],
       props=[P("zr_zeros_pile", 0.0, -1.4, 0.0, name="zp"), FULL(0.0, 1.6, 0.0, 9.6, 8.4)],
       shots=[vshot(0, size=0.62, el=4, fov=54)],
@@ -489,7 +490,7 @@ BEATS = [
       do=[*[pose(w, {**STILL, "head.nod": -16}, 0, keep=True) for w in ("ys", "pr", "lk")]],
       props=[FULL(0.0, -2.6, 0.0, 13.6, 13.0)],
       shots=[vshot(0, size=0.64, el=3, fov=58)],
-      sfx=[["zr_boom", 0.0, 0.5], ["zr_fail", "w2", 0.45]]),
+      sfx=[["zr_boom", 0.0, 0.3], ["zr_fail", "w2+0.5", 0.4]]),
     # 49 루카: 이거, 또 고장이야?
     B(WL, {"lk": [0.0, 5.2, 0]}, look=WZERO,
       do=[fc("lk", "suspicious"), pose("lk", SHRUG_S, 0, keep=True)],

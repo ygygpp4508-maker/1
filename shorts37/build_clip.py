@@ -582,7 +582,7 @@ def main():
             words.append(x)
             times.append([round(t + edges[k], 3), round(t + edges[k + 1], 3)])
         subs.append(dict(i=i, t0=round(t, 3), t1=round(t + d, 3), text=L.get("cap", L["tts"]), spk=L["spk"],
-                         cctv=False))
+                         cctv=False, wt=[q[0] for q in times[-len(ws):]]))        # wt: 단어마다 시작 시각 (자막을 장면 전환에 맞춤)
         t += len(w) / SR
         if i and subs[i - 1]["t1"] > subs[i]["t0"]:           # 자막이 다음 줄과 겹치지 않게
             subs[i - 1]["t1"] = subs[i]["t0"]
@@ -590,8 +590,9 @@ def main():
     json.dump(dict(words=words, times=times, duration=TOTAL), open(os.path.join(clip, "timings.json"), "w"),
               ensure_ascii=False)
     json.dump(dict(words=[], times=[]), open(os.path.join(clip, "captions.json"), "w"))
-    json.dump(dict(title=list(TITLE), subs=subs), open(os.path.join(clip, "subs.json"), "w"), ensure_ascii=False, indent=1)
     beats = beat_texts()
+    first = np.cumsum([0] + [len(b["text"].split()) for b in beats])
+    json.dump(dict(title=list(TITLE), subs=subs, beat_t=[times[k][0] for k in first[:-1]]), open(os.path.join(clip, "subs.json"), "w"), ensure_ascii=False, indent=1)
     solo_hide(beats)
     early(beats)
     seat_legs(beats)

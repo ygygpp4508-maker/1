@@ -23,7 +23,7 @@ SUB_SW = 10                        # 3편과 같은 둥근 검정 테두리 두�
 GREEN = (120, 255, 90)
 NOTE = {}                          # (이번 영상엔 수첩 카드 없음)
 PLUS = {}
-LOWER = ()     # 앞사람 얼굴이 자막 자리에 오는 단체 장면: 그 줄만 자막을 아래로
+LOWER = {19, 33, 45, 47, 60, 64, 66, 72, 74, 81, 83}     # 얼굴이 자막 자리에 오는 장면: 그 장면만 자막을 조금 아래로
 
 ctx = {}
 
@@ -127,13 +127,14 @@ def timeline(subs):
     ev = []
     for s in subs:
         cs = chunks(s["text"])
-        tot = sum(len(c) for c in cs)
-        t = s["t0"]
-        for k, c in enumerate(cs):
-            d = (s["t1"] - s["t0"]) * len(c) / tot
-            end = t + d if k < len(cs) - 1 else s["t1"] + 0.35
-            ev.append((t, end, c, s["i"]))
-            t += d
+        wt, k = s["wt"], 0
+        assert len(wt) == len(s["text"].split()), s["text"]
+        st = []
+        for c in cs:
+            st.append(wt[k])
+            k += len(c.split())
+        for j, c in enumerate(cs):
+            ev.append((st[j], st[j + 1] if j + 1 < len(cs) else s["t1"] + 0.35, c, s["i"]))
     # an end never runs into the next start
     for k in range(len(ev) - 1):
         if ev[k][1] > ev[k + 1][0]:
@@ -179,6 +180,12 @@ def outlined(text, size, fill, sw):
 def stroke_text(base, xy, text, size, fill, sw):
     im = outlined(text, size, tuple(fill), sw)
     base.alpha_composite(im, (int(xy[0] - im.width / 2), int(xy[1] - im.height / 2)))
+
+
+def sub_y(t):
+    """이 시각 장면의 자막 높이."""
+    b = sum(1 for q in ctx["beat_t"] if q <= t + 1e-6) - 1
+    return int(H * 0.835) if b in LOWER else SUB_Y
 
 
 def ease(x):
@@ -294,14 +301,13 @@ def frame(n):
         if t0 <= t < t1:
             pop = ease((t - t0) / 0.12)
             size = 92 if pop >= 1 else int(92 * (0.9 + 0.1 * pop)) // 2 * 2
-            low = txt in LOWER and any(q["t0"] <= t0 < q["t1"] and "그 문을 열었다." in q["text"] for q in ctx["subs"])
-            stroke_text(im, (W // 2, int(H * 0.80) if low else SUB_Y), txt, size, (255, 255, 255), SUB_SW)
+            stroke_text(im, (W // 2, sub_y(t)), txt, size, (255, 255, 255), SUB_SW)
             break
     return im.convert("RGB").tobytes()
 
 
-def init(clip, fonts, title, subs):
-    ctx.update(clip=clip, fonts=fonts, title=title, subs=subs, ev=timeline(subs))
+def init(clip, fonts, title, subs, beat_t):
+    ctx.update(beat_t=beat_t, clip=clip, fonts=fonts, title=title, subs=subs, ev=timeline(subs))
 
 
 def main():
@@ -315,7 +321,7 @@ def main():
            "-c:a", "aac", "-b:a", "192k", "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-shortest",
            "-movflags", "+faststart", out]
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
-    with Pool(jobs, initializer=init, initargs=(clip, fonts, meta["title"], meta["subs"])) as pool:
+    with Pool(jobs, initializer=init, initargs=(clip, fonts, meta["title"], meta["subs"], meta["beat_t"])) as pool:
         for k, buf in enumerate(pool.imap(frame, range(1, n + 1), chunksize=8)):
             p.stdin.write(buf)
             if k % 480 == 0:

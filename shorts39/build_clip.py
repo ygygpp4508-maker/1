@@ -373,7 +373,7 @@ exec(compile(open(os.path.join(HERE, "beats.py"), encoding="utf8").read(), "beat
 
 # ------------------------------------------------------------------ 음악·목소리
 MUSIC_DIR = "/mnt/project-files/39편_방패만_100개_든_기사/music/"
-MARK = ("이 기사는, 칼이", "하지만 나는, 포기할", "그날 밤, 나는", "콰앙! 그때", "로안. 내", "그때, 대포알이", "대장은 밤새")          # 곡이 바뀌는 줄
+MARK = ("이 기사는, 칼이", "하지만 나는, 포기할", "그날 밤, 나는", "쾅! 그때", "로안. 내", "그때, 대포알이", "대장은 밤새")          # 곡이 바뀌는 줄
 MUSIC = [(next(i for i, x in enumerate(LINES) if x["cap"].startswith(m)), "%d_" % (k + 1), 0.0, 0.0) for k, m in enumerate(MARK)]
 MUSIC = [(a, p and next((f for f in sorted(os.listdir(MUSIC_DIR)) if f.startswith(p) and f.endswith(".wav")), None), o, g) for a, p, o, g in MUSIC]
 CUT = 0.75          # 34번: 일곱 명이 고개를 돌리는 순간 음악이 뚝 끊김 (줄 시작 뒤 초)
@@ -603,7 +603,7 @@ def main():
             t = PIN[i][0]
         s = int(t * SR)
         vo[s:s + len(w)] += w[: len(vo) - s]
-        d = len(w) / SR
+        d = PIN[i][1][-1] if PIN else len(w) / SR            # 줄을 다시 녹음해도 장면 길이는 그대로
         if L["spk"] == "sys":
             d -= 0.05                                       # 메아리 꼬리는 자막 길이에서 뺌
         ws = L["tts"].split()

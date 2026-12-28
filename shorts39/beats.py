@@ -241,8 +241,8 @@ BEATS = [
       props=[P("sd_sweat", 0.0, 3.0, 5.4, name="sw"), FULL(0.0, 3.6, 0.0, 8.4, 7.4)], shots=V(0.64, 4, 53),
       sfx=[["sd_slump", 0.1, 0.45]]),
     B(BR, {"brp": [0.0, 4.4, 0]}, look=BE, text="항복한 거다.",
-      do=[fc("brp", "flustered"), hold("brp", "sd_hflag", 0), ps("brp", {**SHRUG_S, "rarm.swing": 70})],
-      shots=[solo(0, "brp", 0.46, -4, 0)],
+      do=[fc("brp", "flustered"), hold("brp", "sd_hflag", 0), ps("brp", {**SHRUG_S, "rarm.swing": 80, "rarm.raise": -8})],
+      shots=[solo(0, "brp", 0.40, -6, 0)],
       sfx=[["sd_comic", 0.0, 0.5]]),
     # 18 하지만 나는, / 포기할 수 없었다.
     B(BR, {"ro": [0.0, 4.8, 0]}, look=BE,
@@ -372,8 +372,8 @@ BEATS = [
       do=[fc("br", "teary"), ps("br", HEARTH)],
       shots=[solo(0, "br", 0.54, 4, 0, amount=0.16)],
       sfx=[["sd_heart", 0.4, 0.4]]),
-    # 38 콰앙! / 그때, 하늘이 번쩍했다.
-    B(BR, {}, look=BS, text="콰앙.",
+    # 38 쾅! / 그때, 하늘이 번쩍했다.
+    B(BR, {}, look=BS, text="쾅.",
       props=[P("sd_boom", 0.0, 0.6, 0.0, name="bm", scale=1.2), FULL(0.0, 0.6, 0.0, 9.0, 9.6)], shots=V(0.66, 3, 55),
       sfx=[["sd_boom", 0.0, 0.7]]),
     B(BR, {"br": [2.0, 3.6, 15], "ro": [-1.8, 4.4, 345]}, look=BS, text="그때, 하늘이 번쩍했다.",
@@ -513,7 +513,7 @@ BEATS = [
       sfx=[["sd_grab", 0.0, 0.6], ["sd_hero", 0.2, 0.4]]),
     B(BR, {"ro": [0.0, 4.2, 0]}, look=BW, text="방패를 들었다.",
       do=[fc("ro", "rage"), hold("ro", "sd_hsh_roan", 0), ps("ro", {**SHB, "rarm.swing": 94, "rarm.raise": -14})],
-      props=[P("sd_flash", 0.0, -1.0, 0.6, name="fl"), P("sd_ballback", 0.0, 5.8, 3.0, name="bb", delay=0.2), FULL(0.0, 4.0, 0.0, 7.2, 7.4)], shots=V(0.64, -2, 53),
+      props=[P("sd_flash", 0.0, -1.0, 0.6, name="fl"), P("sd_ballback", 1.5, 6.6, 2.7, name="bb", delay=0.2), FULL(0.0, 4.0, 0.0, 7.2, 7.4)], shots=V(0.64, -2, 53),
       sfx=[["sd_block", 0.2, 0.7], ["sd_bounce", 0.3, 0.55]]),
     # 57 병사들도, / 하나씩, 주워 들었다.
     B(BR, {"so": [2.4, 4.0, 10], "s2": [0.0, 2.8, 0], "s3": [-2.4, 4.0, 350]}, look=BW, text="병사들도,",

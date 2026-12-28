@@ -8,10 +8,10 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-SCENE = '''    B(YA, {"sl3": [-1.0, 5.4, 6], "hp": [1.7, 2.6, 352]}, look=DAY,
-      do=[fc("sl3", "laugh"), hold("sl3", "sd_hcloth", 0), ps("sl3", CLOTH), fc("hp", "shock"), ps("hp", {"arms.swing": (140, 140), "arms.raise": (30, 30), "head.nod": -2})],
-      props=[P("sd_flash", 0.1, -1.6, 0.0, name="fl"), FULL(0.1, 4.0, -2.0, 6.0, 7.0)],
-      shots=[vshot(0, size=0.60, el=7, fov=50)]),
+SCENE = '''    B(BR, {"br": [1.2, 4.0, 352], "so": [-1.7, 6.2, 14]}, look=BD,
+      do=[fc("br", "sleep"), ps("br", {**ARMS_X, "head.nod": 0}), fc("so", "scream"), hold("so", "sd_hswordbent", 0), ps("so", {"rarm.swing": 96, "rarm.raise": 20, "larm.swing": 120, "larm.raise": 34})],
+      props=[P("sd_wall", 0.0, -0.4, 0.0, name="wl"), FULL(0.0, 4.0, -2.4, 7.0, 7.6)],
+      shots=[vshot(0, size=0.60, el=4, fov=50)]),
 '''
 b = open(os.path.join(HERE, "beats.py"), encoding="utf8").read()
 i = b.index("    # 1 ", b.index("BEATS = ["))

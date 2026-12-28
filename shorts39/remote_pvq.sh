@@ -5,7 +5,7 @@ REPO=$(cd "$(dirname "$0")/.." && pwd)
 export MESA_SHADER_CACHE_DIR=${MESA_SHADER_CACHE_DIR:-/tmp/mesa_new}
 export P="/mnt/project-files/39편_방패만_100개_든_기사"; export BASEDIR=${BASEDIR:-/home/user/e39}; export B=$BASEDIR
 bash "$REPO/shorts39/remote_job.sh" "" setup || { echo "SETUP FAIL"; exit 1; }
-mkdir -p "$P/work/pv" "$P/work/pv_claim"; ORDER="${ORDER:-$(seq 0 99)}"; export ORDER
+mkdir -p "$P/work/pv" "$P/work/pv_claim"; ORDER="${ORDER:-$(seq 0 105)}"; export ORDER
 worker() {
   for i in $ORDER; do
     mkdir "$P/work/pv_claim/$i" 2>/dev/null || continue

@@ -62,7 +62,7 @@ LINES = [
     L("narr", "emotional", "마지막 하나로, 기사가, 나를 가렸다."),   # 48
     L("narr", "mysterious", "거기 적힌, 이름이 보였다."),   # 49
     L("narr", "pause emotional", "로안. 내 이름이었다."),   # 50
-    L("ro", "emotional", "아저씨. 저, 로안이에요."),   # 51
+    L("ro", "emotional", "아저씨. 제가, 로안이에요."),   # 51
     L("ro", "emotional", "저, 살아 있어요."),   # 52
     L("narr", "pause emotional", "한 번도 안 쓰러진 기사가, 무릎을 꿇었다."),   # 53
     L("kn", "emotional", "살아 있었구나. 늦어서, 미안하다."),   # 54

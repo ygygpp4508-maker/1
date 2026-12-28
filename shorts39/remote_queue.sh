@@ -8,7 +8,7 @@ export P="/mnt/project-files/39편_방패만_100개_든_기사" ; export BASEDIR
 export B=$BASEDIR
 bash "$REPO/shorts39/remote_job.sh" "" setup || { echo "SETUP FAIL"; exit 1; }
 mkdir -p "$P/render/claim" "$P/render/fix" /tmp/main39b
-ORDER="${ORDER:-$(cat "$P/render/order.txt" 2>/dev/null)}"; ORDER="${ORDER:-$(seq 0 99)}"; export ORDER
+ORDER="${ORDER:-$(cat "$P/render/order.txt" 2>/dev/null)}"; ORDER="${ORDER:-$(seq 0 105)}"; export ORDER
 STAMP=$(cat "$P/render/stamp.txt" 2>/dev/null || echo 0); export STAMP
 worker() {
   for i in $(for s in $(cat "$P/render/fix.txt" 2>/dev/null); do case $s in n*) echo "$s";; *) echo "f$s";; esac; done) $ORDER; do

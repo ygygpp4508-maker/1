@@ -5,7 +5,7 @@
 set -e
 E=/home/user/e39/eng/bounce; C=$E/clips/hundred_shields
 RES=${RES:-"/mnt/project-files/39편_방패만_100개_든_기사/render"}
-for i in ${SEGLIST:-$(seq 0 ${LAST:-99})}; do
+for i in ${SEGLIST:-$(seq 0 ${LAST:-105})}; do
   d=$C/segs/$i; rm -rf $d; mkdir -p $d/frames
   m="$RES/seg_$(printf %02d $i).mp4"; [ -s "$RES/fix/seg_$(printf %02d $i).mp4" ] && m="$RES/fix/seg_$(printf %02d $i).mp4"; [ -s "$RES/fix/n_$(printf %02d $i).mp4" ] && m="$RES/fix/n_$(printf %02d $i).mp4"
   if [ -f /tmp/main39b/$i/frames/0001.png ] && [ ! -f "$m" ] && grep -q DONE$i /tmp/main39b/$i.log; then

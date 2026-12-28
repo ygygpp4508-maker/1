@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""엔진 클립 만들기 (39편): "사기꾼 사부의 진짜 제자".
+"""엔진 클립 만들기 (39편): "방패만 100개 든 기사".
 
 usage: python build_clip.py <engine_root> <voice_dir> [clip_name]
 writes <engine>/bounce/clips/<clip>/{plan.json, timings.json, captions.json, subs.json, audio/vo.wav, audio/music.wav}
@@ -222,8 +222,8 @@ CARRY_MOP = {"rarm.swing": 150, "rarm.raise": 16, "larm.swing": 4}      # 걸레
 STAND_MOP = {"rarm.swing": 60, "rarm.raise": 6, "larm.swing": 4, "head.nod": -4}
 CAST_ARMS = {"arms.swing": (105, 105), "arms.raise": (14, 14), "head.nod": -10, "torso.pitch": -2, "lleg.swing": 14, "rleg.swing": -12}
 
-TALLS = {"hp": 1.05, "hp2": 1.05, "sl": 0.74, "sl3": 0.88, "hk": 1.32, "sj": 1.12, "s1": 1.10, "s2": 0.98, "s3": 0.80, "g1": 0.98, "g2": 0.94, "g3": 1.03, "g4": 0.7}
-CAST_MAP = {k: "sd_" + k for k in ("hp", "hp2", "sl", "sl3", "hk", "sj", "s1", "s2", "s3", "g1", "g2", "g3", "g4")}
+TALLS = {"br": 1.16, "brp": 1.16, "br0": 1.14, "ro": 0.96, "ro0": 0.62, "so": 0.98, "s2": 1.06, "s3": 0.95, "s4": 0.97, "ge": 1.26, "v1": 0.86, "v2": 1.02}
+CAST_MAP = {k: "sd_" + k for k in TALLS}
 W = dict(world_az=True, drift=0.12)      # 카메라가 계속 다가가는 속도 (%/프레임)
 
 HUG = {"arms.swing": (88, 88), "arms.raise": (-16, -16), "head.nod": 6}
@@ -373,10 +373,48 @@ exec(compile(open(os.path.join(HERE, "beats.py"), encoding="utf8").read(), "beat
 
 # ------------------------------------------------------------------ 음악·목소리
 MUSIC_DIR = "/mnt/project-files/39편_방패만_100개_든_기사/music/"
-MARK = ("나는, 천하제일의", "그러던 어느 날", "그날부터, 이상한", "그날 밤", "결투 날", "더는, 속일", "그날부터, 우리는")          # 곡이 바뀌는 줄
+MARK = ("이 기사는, 칼이", "하지만 나는, 포기할", "그날 밤, 나는", "콰앙! 그때", "로안. 내", "그때, 대포알이", "대장은 밤새")          # 곡이 바뀌는 줄
 MUSIC = [(next(i for i, x in enumerate(LINES) if x["cap"].startswith(m)), "%d_" % (k + 1), 0.0, 0.0) for k, m in enumerate(MARK)]
 MUSIC = [(a, p and next((f for f in sorted(os.listdir(MUSIC_DIR)) if f.startswith(p) and f.endswith(".wav")), None), o, g) for a, p, o, g in MUSIC]
 CUT = 0.75          # 34번: 일곱 명이 고개를 돌리는 순간 음악이 뚝 끊김 (줄 시작 뒤 초)
+
+
+PINS = []
+LEAD = {}
+
+
+def word_edges(w, ws, d):
+    """낱말 경계 시각: 글자 수로 나눈 뒤, 쉼표·마침표 자리는 실제 녹음의 쉼(조용한 틈)에 맞춤. 장면과 자막이 말과 같이 바뀌게."""
+    lens = np.array([len(re.sub(r"[^가-힣]", "", x)) + 0.4 + (1.2 if x[-1] in ".?!" else 0.5 if x[-1] == "," else 0) for x in ws])
+    end = max(0.3, d - 0.40)                                 # 말이 끝나는 곳 (뒤 0.35초는 여유)
+    edges = np.concatenate([[0], np.cumsum(lens)]) / lens.sum() * end
+    edges[-1] = d
+    n = int(0.01 * SR)
+    r = np.sqrt(np.mean(w[: len(w) // n * n].reshape(-1, n) ** 2, 1))
+    q = r < r.max() * 0.06
+    gaps, a = [], None
+    for k, v in enumerate(list(q) + [False]):
+        if v and a is None:
+            a = k
+        elif not v and a is not None:
+            if (k - a) >= 7 and a > 8 and k * 0.01 < end:
+                gaps.append(((a * 0.35 + k * 0.65) * 0.01, (k - a) * 0.01))
+            a = None
+    marks = [k for k, x in enumerate(ws[:-1]) if x[-1] in ",.?!"]
+    best = (1e9, ())
+    import itertools
+    m = min(len(marks), len(gaps))
+    for mk_ in itertools.combinations(marks, m):
+        for gp in itertools.combinations(gaps, m):
+            c = sum(abs(edges[j + 1] - g[0]) - 1.2 * g[1] - (0.15 if ws[j][-1] in ".?!" else 0) for j, g in zip(mk_, gp))
+            if c < best[0]:
+                best = (c, tuple(zip(mk_, gp)))
+    kx, vx = [0.0], [0.0]
+    for j, g in best[1]:
+        if abs(edges[j + 1] - g[0]) < 0.6:
+            kx.append(edges[j + 1]); vx.append(g[0])
+    kx.append(edges[-1]); vx.append(edges[-1])
+    return np.interp(edges, kx, vx)
 
 
 def fx_voice(x, spk):
@@ -425,8 +463,8 @@ def music_bed(subs, total, out):
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "engine_ext"))
 from make_faces_rb import talk  # noqa: E402
 
-WHO = {"hp": "hp", "hp2": "hp", "sl": "sl", "sl3": "sl"}
-SPK = {"sb": ("hp", "hp2"), "sl": ("sl", "sl3"), "sj": ("sj",), "hk": ("hk",), "aj": ("g1",)}
+WHO = {"br": "br", "brp": "br", "br0": "br", "ro": "ro", "ro0": "ro"}
+SPK = {"kn": ("brp", "br", "br0"), "ro": ("ro",), "so": ("so",), "ge": ("ge",)}
 TALK = True          # 말하는 입 움직임 끄기: False
 
 
@@ -457,10 +495,12 @@ def add_talk(beats, times):
             continue
         base = 0.0 if i == 0 else tt[0][0]
         wt = [t[0] for t in tt]
+        first = LEAD.get(b.get("line"), 0.0) if b.get("first") else 0.0
         end = tt[-1][1] - 0.40 - base                      # 줄 끝 0.35초 여유 동안은 입을 다묾
         ev = sorted((max(0.0, secs(d.get("at", 0), wt)), d["face"]) for d in b["do"] if d.get("do") == "face" and d["who"] == who)
         for j, (t, f) in enumerate(ev):
             t1 = min(end, ev[j + 1][0] if j + 1 < len(ev) else end)
+            t = max(t, first)                                  # 입은 말이 시작될 때부터
             if t1 - t > 0.2:
                 b["do"] += talk(who, f, t + 0.02, t1 - 0.02, seed=i * 10 + j)
 
@@ -507,13 +547,13 @@ def seat_legs(beats):
 def beat_texts():
     """장면마다 읽는 글: text 가 있는 장면들은 한 줄을 나눠 가짐 (합치면 그 줄과 같아야 함)."""
     out, k = [], 0
-    for ln in LINES:
+    for li, ln in enumerate(LINES):
         want, got = ln["tts"].split(), []
         while len(got) < len(want):
             b = BEATS[k]
             t = b.get("text", ln["tts"])
             got += t.split()
-            out.append(dict(b, text=t, spk=ln["spk"]))
+            out.append(dict(b, text=t, spk=ln["spk"], line=li, first=not got[: -len(t.split())]))
             k += 1
         assert got == want, (got, want)
     assert k == len(BEATS), (k, len(BEATS))
@@ -567,17 +607,21 @@ def main():
         if L["spk"] == "sys":
             d -= 0.05                                       # 메아리 꼬리는 자막 길이에서 뺌
         ws = L["tts"].split()
-        lens = np.array([len(x) + 1.0 for x in ws])
-        edges = np.concatenate([[0], np.cumsum(lens)]) / lens.sum() * (PIN[i][1] if PIN else d)          # 장면 길이는 처음 녹음 기준 그대로
+        edges = word_edges(w, ws, d) if not PIN else np.array(PIN[i][1])          # 본 렌더 뒤에는 처음 녹음의 낱말 시각 그대로
+        PINS.append([round(t, 4), [round(float(e), 4) for e in edges]])
         for k, x in enumerate(ws):
             words.append(x)
             times.append([round(t + edges[k], 3), round(t + edges[k + 1], 3)])
+        if i:                                                # 장면은 말보다 살짝 먼저 바뀜 (짧은 첫마디도 그림이 보이게)
+            LEAD[i] = round(min({1: 0.1, 15: 0.1, 40: 0.15, 56: 0.12, 47: 0.2, 50: 0.2}.get(i, 0.5), max(0.0, t - subs[-1]["t1"]) * 0.6 + 0.12), 3)
+            times[-len(ws)][0] = round(t - LEAD[i], 3)
         subs.append(dict(i=i, t0=round(t, 3), t1=round(t + d, 3), text=L.get("cap", L["tts"]), spk=L["spk"],
-                         cctv=False))
+                         we=[round(t + float(e), 3) for e in edges], cctv=False))
         t += len(w) / SR
         if i and subs[i - 1]["t1"] > subs[i]["t0"]:           # 자막이 다음 줄과 겹치지 않게
             subs[i - 1]["t1"] = subs[i]["t0"]
     sf.write(os.path.join(clip, "audio", "vo.wav"), vo, SR, subtype="PCM_16")
+    json.dump(PINS, open(os.path.join(clip, "t0_new.json"), "w"))
     json.dump(dict(words=words, times=times, duration=TOTAL), open(os.path.join(clip, "timings.json"), "w"),
               ensure_ascii=False)
     json.dump(dict(words=[], times=[]), open(os.path.join(clip, "captions.json"), "w"))

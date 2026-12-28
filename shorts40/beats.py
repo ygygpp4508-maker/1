@@ -161,7 +161,7 @@ BEATS = [
     V({}, DK, [crowd(), FULL(0.0, -4.0, 0.6, 9.6, 11.0)], text="이 문으로는,",
       shots=[vshot(0, size=0.70, el=6, fov=54)],
       sfx=[["vt_silence", 0.0, 0.5]]),
-    V({"dc": [3.1, 1.6, 10], "cs": [-3.1, 1.8, 350], "t1": [1.65, 4.6, 0], "t2": [-1.65, 4.6, 0]}, DK, [crowd(), FULL(0.0, 3.0, -0.2, 10.4, 9.0)], text="딱 한 명만, 나갈 수 있다.",
+    V({"dc": [3.6, 1.4, 10], "cs": [-3.6, 1.6, 350], "t1": [2.1, 4.6, 0], "t2": [-2.1, 4.6, 0]}, DK, [crowd(), FULL(0.0, 3.0, -0.2, 12.2, 9.4)], text="딱 한 명만, 나갈 수 있다.",
       do=[*fcs("shock", "dc", "t1", "t2"), fc("cs", "suspicious"), *[ps(w, {**STILL, "head.nod": -12}) for w in ("dc", "cs", "t1", "t2")]],
       shots=[vshot(0, size=0.64, el=4, fov=54)],
       sfx=[["vt_silence", 0.0, 0.4], ["vt_ex", "w1", 0.4]]),
@@ -210,11 +210,11 @@ BEATS = [
       sfx=[["vt_yank", 0.0, 0.5], ["vt_comic", 0.3, 0.35]]),
     C("vt_c_lock2", text="딸깍.", sfx=[["vt_click", 0.2, 0.75]]),
     # 12 쌍둥이가 돌리면, / 콧수염이 끌어냈다. / 딸깍.
-    V({"t1": [1.3, -5.2, 180], "t2": [-1.3, -5.2, 180]}, NI, [FULL(0.0, -5.4, 0.0, 8.0, 8.4)], door="vt_door_spin", text="쌍둥이가 돌리면,",
+    V({"t1": [2.0, -5.0, 180], "t2": [-2.0, -5.0, 180]}, NI, [FULL(0.0, -5.4, 0.0, 8.0, 8.4)], door="vt_door_spin", text="쌍둥이가 돌리면,",
       do=[*fcs("excited", "t1", "t2"), *shake("t1", TURNW, TURNW2, 0.0, 4, 0.36), *shake("t2", TURNW2, TURNW, 0.0, 4, 0.36)],
       shots=[vshot(0, size=0.64, el=5, fov=52)],
       sfx=[["vt_wheel", 0.0, 0.5]]),
-    V({"cs": [0.0, 1.6, 0], "t1": [2.0, 4.6, 20], "t2": [-2.0, 4.6, 340]}, NI, [FULL(0.0, 3.2, 0.0, 8.4, 8.4)], text="콧수염이 끌어냈다.",
+    V({"cs": [0.0, 1.6, 0], "t1": [2.9, 4.4, 20], "t2": [-2.9, 4.4, 340]}, NI, [FULL(0.0, 3.2, 0.0, 11.6, 8.8)], text="콧수염이 끌어냈다.",
       do=[fc("cs", "smug"), ps("cs", {**OPENW, "head.nod": -2}), *fcs("shock", "t1", "t2"), *shake("t1", FLINCH, SPREAD, 0.0, 4, 0.34), *shake("t2", FLINCH, SPREAD, 0.0, 4, 0.34)],
       shots=[vshot(0, size=0.64, el=4, fov=53)],
       sfx=[["vt_yank", 0.0, 0.5]]),
@@ -251,7 +251,7 @@ BEATS = [
       sfx=[["vt_pop", 0.0, 0.3], ["vt_click", "w2", 0.35]]),
     # 18 새벽이 되자, / 모두, 지쳐서 쓰러졌다.
     V({}, DN, [FULL(0.0, -7.0, 0.0, 9.0, 11.0)], text="새벽이 되자,",
-      shots=[vshot(0, size=0.66, el=2, fov=54)],
+      shots=[vshot(0, size=0.76, el=1, fov=54)],
       sfx=[["vt_morn", 0.0, 0.45]]),
     V({"bg": [2.3, 4.2, 10], "dc": [-2.5, 2.6, 345]}, DN, [crowd("vt_crowd_sleep"), FULL(-0.2, 2.8, -0.4, 10.4, 8.4)], text="모두, 지쳐서 쓰러졌다.",
       do=[sitf("bg", "dizzy"), ps("bg", TIRED), sitf("dc", "sleep"), ps("dc", TIRED)],
@@ -319,7 +319,7 @@ BEATS = [
       shots=[solo(0, "dc", 0.52, 4, -3, amount=0.14)],
       sfx=[["vt_stinger", 0.0, 0.35]]),
     # 31 또 싸움이 나려는데, / 콩이가, 고개를 갸웃했다.
-    V({"dc": [3.1, 1.6, 30], "cs": [-3.1, 1.8, 330], "t1": [1.65, 4.6, 0], "t2": [-1.65, 4.6, 0]}, DN, [crowd(), FULL(0.0, 3.0, 0.0, 10.4, 9.0)], door="vt_door_opened", text="또 싸움이 나려는데,",
+    V({"dc": [3.6, 1.4, 30], "cs": [-3.6, 1.6, 330], "t1": [2.1, 4.6, 0], "t2": [-2.1, 4.6, 0]}, DN, [crowd(), FULL(0.0, 3.0, 0.0, 12.2, 9.4)], door="vt_door_opened", text="또 싸움이 나려는데,",
       do=[*fcs("grit", "dc", "cs", "t1", "t2"), ps("dc", GUARD), ps("cs", FIST), ps("t1", FIST), ps("t2", FIST)],
       shots=[vshot(0, size=0.64, el=4, fov=54)],
       sfx=[["vt_steps", 0.0, 0.45]]),
@@ -333,7 +333,7 @@ BEATS = [
       shots=[solo(0, "kg", 0.52, 4, 0, amount=0.16)],
       sfx=[["vt_truth", 0.0, 0.45]]),
     # 33 조용해졌다. / 다들, 알고는 있었다.
-    V({"dc": [3.1, 1.6, 10], "cs": [-3.1, 1.8, 350], "t1": [1.65, 4.6, 0], "t2": [-1.65, 4.6, 0]}, DN, [crowd(), FULL(0.0, 3.0, 0.0, 10.4, 9.0)], door="vt_door_opened",
+    V({"dc": [3.6, 1.4, 10], "cs": [-3.6, 1.6, 350], "t1": [2.1, 4.6, 0], "t2": [-2.1, 4.6, 0]}, DN, [crowd(), FULL(0.0, 3.0, 0.0, 12.2, 9.4)], door="vt_door_opened",
       do=[*fcs("flustered", "dc", "t1", "t2"), fc("cs", "neutral"), *st("dc", "cs", "t1", "t2"), look("dc", 30, 10, 0.4), look("cs", -30, 10, 0.4), look("t1", 26, 6, 0.7), look("t2", -26, 6, 0.7)],
       shots=[vshot(0, size=0.64, el=4, fov=54)],
       sfx=[["vt_silence", 0.0, 0.5], ["vt_tick", 0.4, 0.3]]),
@@ -343,7 +343,7 @@ BEATS = [
       shots=[solo(0, "bg", 0.52, -4, 0, amount=0.14)],
       sfx=[["vt_silence", 0.0, 0.4]]),
     # 35 쌍둥이: 나가면, / 누가 돌아오겠어?
-    V({"t1": [1.6, 4.4, 12], "t2": [-1.6, 4.4, 348]}, DN, [FULL(0.0, 4.4, 0.0, 7.6, 7.2)], door="vt_door_opened",
+    V({"t1": [2.1, 4.2, 12], "t2": [-2.1, 4.2, 348]}, DN, [FULL(0.0, 4.2, 0.0, 9.0, 7.2)], door="vt_door_opened",
       do=[*fcs("sulky", "t1", "t2"), ps("t1", {"rarm.swing": 40, "rarm.raise": 46, "larm.swing": 4, "larm.raise": 0, "head.tilt": 8}), ps("t2", {"larm.swing": 40, "larm.raise": 46, "rarm.swing": 4, "rarm.raise": 0, "head.tilt": -8})],
       shots=[vshot(0, size=0.62, el=2, fov=52)],
       sfx=[["vt_fail", 0.2, 0.35]]),
@@ -459,7 +459,7 @@ BEATS = [
       sfx=[["vt_warm", 0.0, 0.45]]),
     # 50 도둑 아흔여덟 명이, 찐빵을 물고, / 엉엉 울었다.
     C("vt_c_buns", WM, door="vt_door_opened", text="도둑 아흔여덟 명이, 찐빵을 물고,", sfx=[["vt_steam", 0.0, 0.45], ["vt_munch", 0.6, 0.45], ["vt_munch", 1.2, 0.4]]),
-    V({"dc": [3.1, 1.6, 10], "cs": [-3.1, 1.8, 350], "t1": [1.65, 4.6, 0], "t2": [-1.65, 4.6, 0]}, WM, [crowd("vt_crowd_cry"), FULL(0.0, 3.0, 0.0, 10.4, 9.0)], door="vt_door_opened", text="엉엉 울었다.",
+    V({"dc": [3.6, 1.4, 10], "cs": [-3.6, 1.6, 350], "t1": [2.1, 4.6, 0], "t2": [-2.1, 4.6, 0]}, WM, [crowd("vt_crowd_cry"), FULL(0.0, 3.0, 0.0, 12.2, 9.4)], door="vt_door_opened", text="엉엉 울었다.",
       do=[*fcs("cry", "dc", "cs", "t1", "t2"), *[hold(w, "vt_hbun", 0) for w in ("dc", "cs", "t1", "t2")], *[ps(w, BUNH) for w in ("dc", "cs", "t1", "t2")]],
       shots=[vshot(0, size=0.64, el=4, fov=54)],
       sfx=[["vt_sob", 0.0, 0.5], ["vt_tear", 0.4, 0.4]]),

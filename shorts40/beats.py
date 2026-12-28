@@ -112,7 +112,7 @@ def C(prop, look=NI, door="vt_door", set_=VA, **kw):
     text = kw.pop("text", None)
     c = close(prop, **kw)
     d = dict(text=text) if text else {}
-    return B(set_, {}, look=look, props=[*([DOOR(door)] if set_ == VA else []), *c["props"]], shots=c["shots"], sfx=sfx, **d)
+    return B(set_, {}, look=look, props=[*([DOOR(door)] if set_ == VA else [P("vt_hdoor", 0.0, -6.0, 0.3, name="hd")] if prop == "vt_c_invite" else []), *c["props"]], shots=c["shots"], sfx=sfx, **d)
 
 
 def crowd(kind="vt_crowd", y=0.0, **kw):

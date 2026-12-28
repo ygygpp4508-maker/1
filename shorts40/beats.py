@@ -354,7 +354,7 @@ BEATS = [
       do=[fc("kg", "smile"), ps("kg", {"rarm.swing": 30, "rarm.raise": 58, "larm.swing": 8})],
       shots=[vshot(0, size=0.60, el=4, fov=52)],
       sfx=[["vt_pop", 0.0, 0.35]]),
-    V({"kg": [-1.9, 3.8, 340]}, DN, [P("vt_sack_open", 1.2, 4.0, 0.0, name="sk", delay=0.15), FULL(0.0, 3.8, -0.4, 7.0, 6.6)], door="vt_door_opened", text="커다란 자루를, 내려놓았다.",
+    V({"kg": [-1.9, 3.8, 340]}, DN, [P("vt_sack_open", 1.2, 4.0, 0.0, name="sk"), FULL(0.0, 3.8, -0.4, 7.0, 6.6)], door="vt_door_opened", text="커다란 자루를, 내려놓았다.",
       do=[fc("kg", "smile"), ps("kg", LOWOFFER)],
       shots=[vshot(0, size=0.62, el=6, fov=52)],
       sfx=[["vt_sack", 0.05, 0.6], ["vt_wallets", 0.35, 0.5]]),

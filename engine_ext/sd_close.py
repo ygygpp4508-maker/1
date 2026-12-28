@@ -355,6 +355,40 @@ def sd_c_break(k):
 
 
 # ================================================================== 물 따르기
+def _cuphand(k):
+    """컵 옆(+x)과 뒤를 받치고 네 손가락으로 앞을 감싼 손. 손가락 사이로 컵이 보임 (원점 = 컵 바닥 가운데)."""
+    def rad(z):
+        return 0.80 + 0.068 * z
+    B = []
+    for z, z1, end, w in ((1.36, 1.40, 112, 0.150), (0.985, 0.985, 128, 0.155), (0.61, 0.58, 122, 0.150), (0.25, 0.20, 100, 0.138)):
+        for j in range(34):
+            u = j / 33
+            a = math.radians(-6 + (end + 6) * u)
+            g = w * (1 + 0.07 * math.cos(TAU * 2.2 * u)) * (1 - 0.10 * u)          # 마디가 살짝 도톰, 끝은 둥글게
+            zz = z + (z1 - z) * u + 0.05 * (0.8 - z) * (1 - u) ** 2
+            R = rad(zz) + 0.115
+            B.append((R * math.cos(a), R * math.sin(a), zz, g))
+    for j in range(9):                                                            # 손바닥과 손등 (컵 옆에서 뒤로)
+        a = math.radians(-62 + 66 * j / 8)
+        for i in range(6):
+            z = 0.26 + 1.08 * i / 5
+            R = rad(z) + 0.18
+            B.append((R * math.cos(a), R * math.sin(a), z, 0.20))
+    for j in range(8):                                                            # 손목으로 모임
+        u = j / 7
+        for i in range(4):
+            B.append((1.05 + 0.62 * u, -0.22 + 0.08 * u, 0.80 - 0.32 * u + (i - 1.5) * (0.30 - 0.12 * u), 0.25 - 0.01 * u))
+    for j in range(12):                                                           # 엄지: 뒤에서 위로 받침
+        a = math.radians(-40 - 62 * j / 11)
+        B.append(((rad(1.4) + 0.13) * math.cos(a), (rad(1.4) + 0.13) * math.sin(a), 1.22 + 0.20 * j / 11, 0.165))
+    _blob(k, B, SKIN, voxel=0.032, smooth=3, rough=0.6)
+
+    def a(q):
+        _stube(q, [(-0.25, 0, 0), (0.1, 0, 0), (0.5, 0, 0)], [0.36, 0.37, 0.38], SKIN, 3, sides=28, rough=0.6)
+        _pivot(q, "sl", (0.30, 0, 0), lambda w: K._sleeve(w, 3.2 / 0.56, NAVY, 0.98, SASH), rot=(0, 0, 90), scale=0.56)
+    _pivot(k, "arm", (1.62, -0.14, 0.50), a, rot=(0, 32, 0))
+
+
 def sd_c_water(k):
     """기사가 물병에서 병사의 나무 컵으로 물을 쪼르르 (48 반복)."""
     CX, CT = 1.05, 2.72                                                           # 컵 가운데 x, 컵 위 z
@@ -365,7 +399,7 @@ def sd_c_water(k):
             q.torus(r, 0.075, (0, 0, z), "#d9b071", seg=64, ring=12, rough=0.6)
         w = _pivot(q, "wt", (0, 0, 1.42), lambda e: K._wavy(e, 0.765))
         _keys(w, "rotation_euler", [(f, (4 * math.sin(TAU * (f - 1) / 12), 5 * math.cos(TAU * (f - 1) / 12), 0)) for f in range(1, 50, 2)], "LINEAR", cyc=True, deg=True)
-        _pivot(q, "fist", (0, 0, 0.62), lambda e: _fist(e, SKIN, 0.80, L=3.2, arm=(0, 32, 0)))
+        _cuphand(q)
     c = _pivot(k, "cup", (CX, 0, CT - 1.74), cup)
     _keys(c, "location", [(f, (CX, 0, CT - 1.74 - 0.03 * math.sin(TAU * (f - 1) / 24))) for f in range(1, 50, 2)], "LINEAR", cyc=True)
     LX, LZ = 0.52, 4.98                                                           # 물병 주둥이

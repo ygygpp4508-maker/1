@@ -85,8 +85,8 @@ SHP2 = {**SHP, "rarm.swing": 74, "torso.pitch": 4}
 SHB = {"rarm.swing": 80, "rarm.raise": -10, "larm.swing": 20, "larm.raise": 14, "torso.pitch": 6, "lleg.swing": 16, "rleg.swing": -14}   # 버티기
 SWUP = {"rarm.swing": 150, "rarm.raise": 14, "larm.swing": 30, "larm.raise": 14, "torso.pitch": -4}
 SWDN = {"rarm.swing": 62, "rarm.raise": 2, "larm.swing": -10, "larm.raise": 10, "torso.pitch": 14, "lleg.swing": 18, "rleg.swing": -16}
-YAWN = {"rarm.swing": 14, "rarm.raise": 12, "larm.swing": 118, "larm.raise": -36, "head.nod": -10}
-TIRED = {"torso.pitch": 26, "head.nod": 2, "arms.swing": (34, 34), "arms.raise": (-4, -4)}
+YAWN = {"rarm.swing": 14, "rarm.raise": 12, "larm.swing": 14, "larm.raise": 12, "torso.pitch": -5, "head.nod": -14}
+TIRED = {"torso.pitch": 22, "head.nod": -14, "arms.swing": (34, 34), "arms.raise": (-4, -4)}
 TIRED2 = {**TIRED, "torso.pitch": 32}
 FISTS = {"arms.swing": (16, 16), "arms.raise": (12, 12), "head.nod": 4, "torso.pitch": 4}
 ORDERP = {"rarm.swing": 98, "rarm.raise": 6, "larm.swing": -14, "larm.raise": 28, "head.nod": -4}
@@ -152,8 +152,8 @@ BEATS = [
       shots=[solo(0, "ro", 0.50, -4, -2, amount=0.12)],
       sfx=[["sd_ding", 0.0, 0.4], ["sd_wind", 0.0, 0.25]]),
     B(FI, {"ro": [0.0, 4.0, 0], "so": [2.6, 1.8, 10], "s2": [-2.6, 1.8, 350]}, look=FD, text="저 기사를, 이기러 온 병사다.",
-      do=[fc("ro", "determined"), fc("so", "determined"), fc("s2", "cold"), hold("ro", "sd_hsword", 0), hold("so", "sd_hsword", 0), hold("s2", "sd_hspear", 0),
-          *[ps(w, {"rarm.swing": 40, "rarm.raise": 16, "larm.swing": 6}) for w in ("ro", "so", "s2")]],
+      do=[fc("ro", "determined"), fc("so", "determined"), fc("s2", "cold"), hold("ro", "sd_hsword", 0), hold("so", "sd_hsword", 0),
+          *[ps(w, {"rarm.swing": 40, "rarm.raise": 16, "larm.swing": 6}) for w in ("ro", "so")], ps("s2", FISTS)],
       props=[FULL(0.0, 2.8, 0.0, 8.8, 8.4)], shots=V(0.64, 3, 53),
       sfx=[["sd_steps", 0.0, 0.35]]),
     # 5 대장: 돌격! / 저 다리를, 뚫어라!
@@ -163,7 +163,7 @@ BEATS = [
       sfx=[["sd_horn", 0.0, 0.32]]),
     # 6 우리는 백 명. / 상대는, 딱 한 명.
     B(FI, {}, look=FD, text="우리는 백 명.",
-      props=[P("sd_crowd_run", 0.0, 2.6, 0.0, name="c1"), P("sd_crowd_run", 0.0, -3.6, 0.0, name="c2"), FULL(0.0, 1.0, 0.0, 9.0, 8.4)], shots=V(0.64, 9, 56),
+      props=[P("sd_crowd_run", 0.0, 0.6, 0.0, name="c1"), P("sd_crowd_run", 0.0, -7.0, 0.0, name="c2"), FULL(0.0, 1.0, -1.6, 9.0, 8.4)], shots=V(0.64, 9, 56),
       sfx=[["sd_charge", 0.0, 0.6]]),
     B(BR, {"brp": [0.0, 0.6, 0]}, look=BD, text="상대는, 딱 한 명.",
       do=[fc("brp", "neutral"), hold("brp", "sd_hshield", 0), ps("brp", SHP)],
@@ -225,15 +225,15 @@ BEATS = [
       sfx=[["sd_clang", 0.2, 0.45], ["sd_clang2", 1.0, 0.45]]),
     # 15 셋째 날, / 친구가, 칼을 던졌다.
     B(BR, {"so": [0.0, 4.6, 0]}, look=BE, text="셋째 날, 친구가,",
-      do=[fc("so", "sulky"), hold("so", "sd_hswordbent", 0), ps("so", {"rarm.swing": 60, "rarm.raise": 0, "head.nod": 12})],
-      shots=[solo(0, "so", 0.50, 4, 0)],
+      do=[fc("so", "sulky"), hold("so", "sd_hsword", 0), ps("so", {"rarm.swing": 74, "rarm.raise": -8, "head.nod": 4})],
+      shots=[solo(0, "so", 0.40, -4, 0)],
       sfx=[["sd_wind", 0.0, 0.35]]),
     B(BR, {}, look=BE, text="칼을 던졌다.", **close("sd_c_drop"),
       sfx=[["sd_drop", 0.35, 0.65]]),
     # 16 보리: 항복! / 팔이, 너무 아파!
     B(BR, {"so": [0.0, 4.4, 0]}, look=BE,
-      do=[fc("so", "cry"), fc("so", "pain", "w1"), hold("so", "sd_hflag", 0), *shake("so", {"rarm.swing": 150, "rarm.raise": 20, "larm.swing": 60}, {"rarm.swing": 150, "rarm.raise": 36, "larm.swing": 70}, 0.0, 10, 0.24)],
-      shots=[solo(0, "so", 0.44, -4, 0, amount=0.12)],
+      do=[fc("so", "cry"), fc("so", "pain", "w1"), hold("so", "sd_hflag", 0), *shake("so", {"rarm.swing": 104, "rarm.raise": -4, "larm.swing": 20}, {"rarm.swing": 104, "rarm.raise": 16, "larm.swing": 24}, 0.0, 10, 0.24)],
+      shots=[solo(0, "so", 0.38, -8, 0, amount=0.10)],
       sfx=[["sd_comic", 0.0, 0.28], ["sd_fail", "w1", 0.28]]),
     # 17 때리다가 지쳐서, / 항복한 거다.
     B(BR, {"so": [2.4, 4.4, 10], "s2": [0.0, 3.0, 0], "s3": [-2.4, 4.4, 350]}, look=BE, text="때리다가 지쳐서,",
@@ -306,7 +306,7 @@ BEATS = [
     B(BR, {}, look=BN, text="이건 마리 할머니.", **close("sd_c_mari"),
       sfx=[["sd_wood", 0.0, 0.45], ["sd_warm", 0.1, 0.3]]),
     B(VI, {"v1": [0.0, 4.6, 0]}, look=VD, text="빵을, 참 잘 구우셨지.",
-      do=[fc("v1", "laugh"), hold("v1", "sd_hbread", 0), ps("v1", HOLD2)],
+      do=[fc("v1", "laugh"), hold("v1", "sd_hbread", 0), ps("v1", {"arms.swing": (46, 46), "arms.raise": (-8, -8)})],
       shots=[solo(0, "v1", 0.48, 4, 0)],
       sfx=[["sd_ding", 0.0, 0.3], ["sd_birds", 0.0, 0.3]]),
     # 27 이건 토토 아저씨. / 노래를, 정말 못했어.
@@ -385,9 +385,9 @@ BEATS = [
       do=[fc("ge", "rage"), *shake("ge", FISTS, {**FISTS, "arms.swing": (30, 30)}, 0.0, 6, 0.3)],
       shots=[solo(0, "ge", 0.54, -4, -3, amount=0.14)],
       sfx=[["sd_stinger", 0.0, 0.25]]),
-    B(FI, {"ge": [2.3, 3.6, 0]}, look=FS, text="다 같이, 날려 버려.",
+    B(FI, {"ge": [1.8, 3.6, 0]}, look=FS, text="다 같이, 날려 버려.",
       do=[fc("ge", "rage"), ps("ge", ORDERP)],
-      props=[P("sd_cannon", -1.9, 3.0, 0.0, name="cn"), FULL(0.2, 3.2, 0.0, 8.6, 9.0)], shots=V(0.62, 1, 53),
+      props=[P("sd_cannon", -2.5, 3.0, 0.0, name="cn"), FULL(0.0, 3.2, 0.0, 9.8, 9.4)], shots=V(0.62, 1, 53),
       sfx=[["sd_rise", 0.0, 0.25]]),
     # 40 대장이, 우리한테, / 대포를 쐈다.
     B(FI, {}, look=FS, text="대장이, 우리한테,",
@@ -397,9 +397,9 @@ BEATS = [
       props=[P("sd_cannon", 0.0, -1.0, 0.0, name="cn", scale=1.4), P("sd_ball", 0.0, 1.4, 3.6, name="bl", delay=0.1), P("sd_smoke", 0.0, 1.6, 2.4, name="sm", delay=0.05), FULL(0.0, 0.0, 0.0, 8.0, 9.4)], shots=V(0.64, 1, 55),
       sfx=[["sd_boom", 0.0, 0.65], ["sd_ball", 0.2, 0.4]]),
     # 41 지친 병사들은, / 도망칠 힘도 없었다.
-    B(BR, {"so": [2.2, 4.2, 10, 0.0], "s3": [-2.2, 4.2, 350], "s4": [0.0, 2.4, 0]}, look=BS,
-      do=[sitf("so", "fear"), sitf("s3", "worried"), sitf("s4", "dizzy")],
-      props=[FULL(0.0, 3.2, -1.2, 8.4, 7.4)], shots=V(0.64, 8, 53),
+    B(BR, {"so": [2.5, 4.0, 28, 0.0], "s3": [-2.5, 4.0, 332], "s4": [0.0, 1.6, 0]}, look=BS,
+      do=[sitf("so", "fear"), sitf("s3", "worried"), sitf("s4", "dizzy"), *[ps(w, {"arms.swing": (10, 10), "arms.raise": (14, 14), "torso.pitch": -6, "head.nod": -12}) for w in ("so", "s3", "s4")]],
+      props=[FULL(0.0, 3.2, -0.6, 10.4, 7.8)], shots=V(0.64, 7, 53),
       sfx=[["sd_slump", 0.1, 0.5], ["sd_ball", 0.8, 0.4]]),
     # 42 그런데 기사가, / 우리 앞을, 막아섰다.
     B(BR, {"brp": [0.0, -2.0, 0]}, look=BS, text="그런데 기사가,",
@@ -439,7 +439,7 @@ BEATS = [
       sfx=[["sd_block", 0.0, 0.6]]),
     B(BR, {"br": [0.0, 3.0, 0]}, look=BS, text="스무 개.",
       do=[fc("br", "pain"), ps("br", SHB)],
-      props=[P("sd_flyshield", 0.0, 0.6, 0.0, name="fs"), FULL(0.0, 3.0, 0.0, 8.6, 8.8)], shots=V(0.64, 2, 54),
+      props=[P("sd_flyshield", 0.0, -1.4, 0.0, name="fs"), FULL(0.0, 3.0, 0.0, 8.6, 8.8)], shots=V(0.64, 2, 54),
       sfx=[["sd_fly", 0.0, 0.6], ["sd_boom2", 0.2, 0.5]]),
     B(BR, {"br": [0.0, 4.8, 0]}, look=BS, text="열 개.",
       do=[fc("br", "grit"), hold("br", "sd_hshield", 0), *shake("br", SHB, {**SHB, "torso.pitch": 12}, 0.0, 6, 0.16)],
@@ -496,7 +496,7 @@ BEATS = [
       sfx=[["sd_tear", 0.1, 0.5]]),
     B(BR, {"br": [1.7, 4.0, 40, 1.5], "ro": [-1.6, 4.0, 320]}, look=BW, text="늦어서, 미안하다.",
       do=[fc("br", "cry"), ps("br", {**KN, "head.nod": 4}), fc("ro", "tearsmile"), ps("ro", {"rarm.swing": 62, "rarm.raise": 6, "larm.swing": 40})],
-      props=[P("sd_petals", 0.0, 0.8, 0.0, name="pt"), mk("cv", 0.0, 4.0, 1.2, 7.0, 5.4)], shots=V(0.60, 3, 52),
+      props=[P("sd_petals", 0.0, 0.8, 0.0, name="pt"), mk("cv", 0.2, 4.0, 0.2, 8.4, 6.6)], shots=V(0.60, 3, 52),
       sfx=[["sd_warm", 0.0, 0.5]]),
     # 55 그때, / 대포알이, 또 날아왔다.
     B(BR, {"ro": [0.0, 4.8, 0]}, look=BW, text="그때,",
@@ -512,7 +512,7 @@ BEATS = [
       props=[FULL(0.3, 3.6, 0.0, 7.6, 7.4)], shots=V(0.64, 0, 53),
       sfx=[["sd_grab", 0.0, 0.6], ["sd_hero", 0.2, 0.4]]),
     B(BR, {"ro": [0.0, 4.2, 0]}, look=BW, text="방패를 들었다.",
-      do=[fc("ro", "rage"), hold("ro", "sd_hsh_roan", 0), ps("ro", SHB)],
+      do=[fc("ro", "rage"), hold("ro", "sd_hsh_roan", 0), ps("ro", {**SHB, "rarm.swing": 94, "rarm.raise": -14})],
       props=[P("sd_flash", 0.0, -1.0, 0.6, name="fl"), P("sd_ballback", 0.0, 5.8, 3.0, name="bb", delay=0.2), FULL(0.0, 4.0, 0.0, 7.2, 7.4)], shots=V(0.64, -2, 53),
       sfx=[["sd_block", 0.2, 0.7], ["sd_bounce", 0.3, 0.55]]),
     # 57 병사들도, / 하나씩, 주워 들었다.
@@ -524,11 +524,11 @@ BEATS = [
       do=[*fcs("determined", "so", "s2", "s3"), *[hold(w, "sd_hshield", 0) for w in ("so", "s2", "s3")],
           *[ps(w, {"rarm.swing": 16, "rarm.raise": 2, "torso.pitch": 24, "head.nod": 10}) for w in ("so", "s2", "s3")],
           *[x for i, w in enumerate(("so", "s2", "s3")) for x in ramp(w, {"rarm.swing": 16, "rarm.raise": 2, "torso.pitch": 24, "head.nod": 10}, SHP, "w0", 0.05 + 0.28 * i)]],
-      props=[P("sd_scatter", 0.0, -1.6, 0.0, name="sc"), FULL(0.0, 3.0, 0.0, 10.0, 8.6)], shots=V(0.64, 3, 53),
+      props=[FULL(0.0, 3.0, 0.0, 10.0, 8.6)], shots=V(0.64, 3, 53),
       sfx=[["sd_grab", 0.1, 0.55], ["sd_grab", 0.45, 0.5], ["sd_grab", 0.8, 0.5]]),
     # 58 방패 백 개에, / 우리도, 백 명이었다.
     B(BR, {"ro": [0.0, 5.0, 0], "so": [2.7, 3.2, 5], "s3": [-2.7, 3.2, 355]}, look=BW, text="방패 백 개에,",
-      do=[*fcs("determined", "ro", "so", "s3"), hold("ro", "sd_hsh_roan", 0), hold("so", "sd_hshield", 0), hold("s3", "sd_hshield", 0), *[ps(w, SHP) for w in ("ro", "so", "s3")]],
+      do=[*fcs("determined", "ro", "so", "s3"), hold("ro", "sd_hsh_roan", 0), hold("so", "sd_hshield", 0), hold("s3", "sd_hshield", 0), ps("ro", SHN), *[ps(w, SHP) for w in ("so", "s3")]],
       props=[FULL(0.0, 3.8, 0.0, 8.8, 7.8)], shots=V(0.64, 0, 53),
       sfx=[["sd_block", 0.0, 0.5], ["sd_hero", 0.0, 0.5]]),
     B(FI, {"ro": [0.0, 5.0, 0]}, look=FW, text="우리도, 백 명이었다.",
@@ -537,17 +537,17 @@ BEATS = [
       sfx=[["sd_hero", 0.0, 0.65], ["sd_cheer", 0.3, 0.35]]),
     # 59 대장은 밤새 쏘다가, / 털썩, 주저앉았다.
     B(FI, {"ge": [2.2, 3.8, 5]}, look=FS, text="대장은 밤새 쏘다가,",
-      do=[fc("ge", "dizzy"), *tired("ge")],
+      do=[fc("ge", "dizzy"), *shake("ge", {**TIRED, "torso.pitch": 12, "head.nod": -20}, {**TIRED, "torso.pitch": 18, "head.nod": -26}, 0.0, 6, 0.5)],
       props=[P("sd_cannon", -1.9, 3.0, 0.0, name="cn"), P("sd_smoke", -1.9, 4.8, 2.4, name="sm"), P("sd_sweat", 2.2, 3.8, 6.4, name="sw"), FULL(0.2, 3.2, 0.0, 8.6, 9.0)], shots=V(0.62, 2, 53),
       sfx=[["sd_boom2", 0.0, 0.5], ["sd_boom2", 0.7, 0.45], ["sd_boom2", 1.3, 0.35]]),
     B(FI, {"ge": [0.0, 3.6, 0]}, look=FM, text="털썩, 주저앉았다.",
-      do=[sitf("ge", "dizzy"), ps("ge", {"arms.swing": (20, 20), "arms.raise": (12, 12), "head.tilt": 10})],
+      do=[sitf("ge", "dizzy"), ps("ge", {"arms.swing": (20, 20), "arms.raise": (12, 12), "head.tilt": 8, "head.nod": -14})],
       props=[P("sd_puff", 0.0, 2.6, 0.0, name="pf"), P("sd_balls0", 3.0, 2.0, 0.0, name="b0"), FULL(0.0, 3.4, -1.4, 7.8, 7.2)], shots=V(0.64, 8, 53),
       sfx=[["sd_slump", 0.0, 0.65]]),
     # 60 대장: 항복! / 팔이, 너무 아파!
     B(FI, {"ge": [0.0, 4.4, 0]}, look=FM,
-      do=[fc("ge", "cry"), fc("ge", "pain", "w1"), hold("ge", "sd_hflag", 0), *shake("ge", {"rarm.swing": 150, "rarm.raise": 20, "larm.swing": 60}, {"rarm.swing": 150, "rarm.raise": 36, "larm.swing": 70}, 0.0, 10, 0.24)],
-      shots=[solo(0, "ge", 0.46, 4, 0, amount=0.12)],
+      do=[fc("ge", "cry"), fc("ge", "pain", "w1"), hold("ge", "sd_hflag", 0), *shake("ge", {"rarm.swing": 104, "rarm.raise": -4, "larm.swing": 20}, {"rarm.swing": 104, "rarm.raise": 16, "larm.swing": 24}, 0.0, 10, 0.24)],
+      shots=[solo(0, "ge", 0.38, -8, 0, amount=0.10)],
       sfx=[["sd_comic", 0.0, 0.28], ["sd_fail", "w1", 0.28]]),
     # 61 우리는 한 번도, / 공격하지 않았다.
     B(BR, {"br": [2.4, 3.0, 8], "ro": [0.0, 4.8, 0], "so": [-2.5, 3.4, 350]}, look=BM,
@@ -556,7 +556,7 @@ BEATS = [
       sfx=[["sd_birds", 0.0, 0.35], ["sd_ding", 0.0, 0.35]]),
     # 62 그리고 아무도, / 다치지 않았다.
     B(BR, {"so": [2.0, 4.0, 10], "ge": [-1.9, 3.0, 345]}, look=BM,
-      do=[fc("so", "smile"), hold("so", "sd_hcup", 0), ps("so", OFFER), fc("ge", "shy"), ps("ge", {**SAD, "torso.pitch": 2})],
+      do=[fc("so", "smile"), hold("so", "sd_hcup", 0), ps("so", OFFER), fc("ge", "shy"), ps("ge", {**SAD, "torso.pitch": 0, "head.nod": -4})],
       props=[FULL(0.0, 3.4, 0.0, 8.4, 9.0)], shots=V(0.64, 3, 53),
       sfx=[["sd_water", 0.0, 0.35], ["sd_warm", 0.2, 0.35]]),
     # 63 다음 날, / 나는, 방패를 하나 더 만들었다.
@@ -589,8 +589,8 @@ BEATS = [
       props=[P("sd_pile", 0.0, -1.6, 0.0, name="pl", scale=1.2), FULL(0.2, 3.4, 0.0, 8.4, 9.0)], shots=V(0.64, 3, 53),
       sfx=[["sd_comic", "w3", 0.45]]),
     # 68 기사: 사실, / 허리가, 너무 아파.
-    B(BR, {"br": [2.2, 3.6, 10], "ro": [-1.9, 4.0, 350]}, look=BM,
+    B(BR, {"br": [2.1, 3.6, 10], "ro": [-1.6, 4.0, 350]}, look=BM,
       do=[fc("br", "whisper"), fc("br", "pain", "w1"), ps("br", {"torso.pitch": 18, "head.nod": -6, "arms.swing": (-28, -28), "arms.raise": (-4, -4)}), fc("ro", "laugh"), ps("ro", {**LAUGH, "arms.swing": (30, 30)})],
-      props=[P("sd_pile", 0.0, -1.6, 0.0, name="pl", scale=1.2), FULL(0.2, 3.4, 0.0, 8.4, 8.8)], shots=V(0.64, 3, 53),
+      props=[P("sd_pile", 0.0, -1.6, 0.0, name="pl", scale=1.2), FULL(0.1, 3.4, 0.0, 9.0, 9.0)], shots=V(0.64, 3, 53),
       sfx=[["sd_comic", 0.0, 0.5], ["sd_hero", 0.8, 0.35]]),
 ]

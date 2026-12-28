@@ -47,7 +47,7 @@ def stache(k=1.0):
     """입 위에 얹힌 몽실한 콧수염 두 쪽 (끝이 아래로)."""
     out = []
     for s in (-1, 1):
-        P = [(s * 0.67 * math.sin(a), y, -0.67 * math.cos(a)) for a, y in ((0.02, -0.125), (0.16, -0.135), (0.32, -0.165), (0.46, -0.225), (0.55, -0.3))]
+        P = [(s * 0.67 * math.sin(a), y, -0.67 * math.cos(a)) for a, y in ((-0.05, -0.13), (0.16, -0.135), (0.32, -0.165), (0.46, -0.225), (0.55, -0.3))]
         t = np.linspace(0, 1, 26)
         out.append(loft(smooth(P, 26), list(k * np.interp(t, [0, 0.35, 0.75, 1], [0.045, 0.062, 0.058, 0.028]) * (1 + 0.06 * np.sin(17 * t))), 16))
     return DR.join(*out)
@@ -57,7 +57,7 @@ def curl_stache():
     """양 끝이 위로 동그랗게 말린 커다란 콧수염."""
     out = []
     for s in (-1, 1):
-        P = [(s * 0.68 * math.sin(a), y, -0.68 * math.cos(a)) for a, y in ((0.02, -0.115), (0.2, -0.13), (0.42, -0.18), (0.66, -0.19), (0.88, -0.12), (0.98, 0.0), (0.93, 0.1), (0.82, 0.1), (0.78, 0.02))]
+        P = [(s * 0.68 * math.sin(a), y, -0.68 * math.cos(a)) for a, y in ((-0.06, -0.12), (0.2, -0.13), (0.42, -0.18), (0.66, -0.19), (0.88, -0.12), (0.98, 0.0), (0.93, 0.1), (0.82, 0.1), (0.78, 0.02))]
         t = np.linspace(0, 1, 60)
         out.append(loft(smooth(P, 60), list(np.interp(t, [0, 0.22, 0.5, 0.75, 1], [0.042, 0.066, 0.064, 0.045, 0.026])), 18))
     return DR.join(*out)
@@ -128,6 +128,13 @@ def plume(root, col, tip):
     return [(DR.join(stem, *body), col), (DR.join(*end), tip)]
 
 
+def _along(edge, a):
+    """챙 끝선(방위 등간격 점들)을 방위 a 에서 부드럽게 이은 점."""
+    q = (a % (2 * math.pi)) / (2 * math.pi) * len(edge)
+    i = int(q) % len(edge)
+    return edge[i] + (edge[(i + 1) % len(edge)] - edge[i]) * (q - int(q))
+
+
 def flat_hat(off, col, dark, gold):
     """대장의 납작하고 커다란 모자: 낮은 몸통, 옆이 들린 넓은 챙, 굵은 금테, 옆에 꽂은 깃털."""
     rim = CV.rim_line(*CAP_RIM)
@@ -136,7 +143,7 @@ def flat_hat(off, col, dark, gold):
     b = CV.ring_band(CV.rim_line(*[q + 0.13 for q in CAP_RIM]), off + 0.06, h=0.2)   # 챙 윗면에서만 보이게
     CV._fix_winding_outward(b)
     x = 0.6 + off + 0.04
-    return [(PK._crown(rim, off, 0.2, 0.12), col), (br, col), (PK.tube(edge, 0.06, True, 14), gold), (PK._norm(b.mesh()), gold),
+    return [(PK._crown(rim, off, 0.2, 0.12), col), (br, col), (DR.ring_tube(lambda a: _along(edge, a), lambda a, b: (0.065, 0.065), 140, 18), gold), (PK._norm(b.mesh()), gold),
             (DR.ball((x * 0.76, 0.6, -x * 0.62), (0.13, 0.13, 0.13), 28, 18), dark)] + plume((x * 0.8, 0.62, -x * 0.52), "#F6EBD2", "#EE7A4E")
 
 
@@ -157,7 +164,7 @@ def uniform(fat=False):
 
 
 def soldier(skin, hair, seed, h, light, hat=False, fat=False, extra=()):
-    s = Q(skin, hair, seed, h, boots(BOOT, SOLE), uniform(fat) + list(extra), ((-0.5, "#55607A"), (-2, BOOT)), light, kind="hoodie", main=NAVY, trim=NAVY, inner=NAVY, arm=NAVY, sleeve=-0.6)
+    s = Q(skin, hair, seed, h, boots(BOOT, SOLE), uniform(fat) + list(extra), ((0.26, NAVY_D), (-0.5, "#55607A"), (-2, BOOT)), light, kind="hoodie", main=NAVY, trim=NAVY, inner=NAVY, arm=NAVY, sleeve=-0.6)
     return dict(s, pkhat=("sd_pot", IRON, IRON_D)) if hat else s
 
 
@@ -196,7 +203,7 @@ def general():
     rx, rz = 1.25, size((1.05 - y) / 2.19)[1] + 0.07
     ms += [("Torso", lambda: KW._barrel([(y - 0.15, rx - 0.2, rz - 0.2), (y - 0.15, rx, rz), (y + 0.15, rx, rz), (y + 0.15, rx - 0.2, rz - 0.2)]), "#2F2430", "grass"),
            ("Torso", lambda: DR.ball((0, y, -rz - 0.01), (0.25, 0.21, 0.1), 36, 20), GOLD, "grass"), ring(GOLD, 0.14, 1.0, 1.1, 0.72, 0.62), ("Head", curl_stache, "#23202A", "grass")]
-    return dict(Q("#E6A885", ("sv_crop", "#2A2631"), 3921, 1.26, boots("#2F2832", "#1D1820", -0.3), ms, ((-0.3, "#EFE3C6"), (-2, "#2F2832")), 0.45, kind="hoodie", main=PUR, trim=PUR, inner=PUR, arm=PUR, sleeve=-0.6), pkhat=("sd_flat", PUR, PUR_D, GOLD))
+    return dict(Q("#E6A885", ("sv_crop", "#2A2631"), 3921, 1.26, boots("#2F2832", "#1D1820", -0.3), ms, ((0.16, PUR), (-0.3, "#EFE3C6"), (-2, "#2F2832")), 0.45, kind="hoodie", main=PUR, trim=PUR, inner=PUR, arm=PUR, sleeve=-0.6), pkhat=("sd_flat", PUR, PUR_D, GOLD))
 
 
 # ------------------------------------------------------------------ 해바라기 마을 사람
@@ -212,7 +219,7 @@ def mari():
         ms += [(l, (lambda s=s: FK.soft_box((-s * 0.1, 0.32, -0.56), (0.37, 0.62, 0.32), 0.3, nu=52, nv=40)), AP, "grass"), (l, (lambda s=s: FK.soft_box((-s * 0.08, 0.36, -0.72), (0.22, 0.2, 0.24), 0.4, nu=40, nv=30)), APD, "grass")]
     ms += [("Torso", lambda: FK.soft_box((0, -0.28, -0.6), (0.7, 0.86, 0.26), 0.3, nu=64, nv=44), AP, "grass"),
            ("Torso", lambda: KW._barrel([(-0.24, 1.0, 0.76), (-0.24, 1.18, 0.93), (-0.06, 1.18, 0.93), (-0.06, 1.0, 0.76)]), APD, "grass"), ring("#FFF6E2", 0.13)]
-    return Q("#F1C8A4", ("sd_bun", "#F0F0EE"), 3922, 0.86, boots("#8A5A3E", "#5A3A28", -0.66), ms, ((-0.66, "#FFF6E2"), (-2, "#8A5A3E")), 0.2, kind="hoodie", main=D, trim=D, inner=D, arm=D, sleeve=-0.62)
+    return Q("#F1C8A4", ("sd_bun", "#F0F0EE"), 3922, 0.86, boots("#8A5A3E", "#5A3A28", -0.66), ms, ((-0.42, D), (-0.66, "#FFF6E2"), (-2, "#8A5A3E")), 0.2, kind="hoodie", main=D, trim=D, inner=D, arm=D, sleeve=-0.62)
 
 
 def toto():

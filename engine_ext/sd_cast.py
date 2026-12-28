@@ -60,7 +60,7 @@ def armor(c, d, l, pad, worn=True):
     ms = cloth("Torso", (c,), y0=-0.46, y1=1.045, size=chest, n=5.5, nv=44, dip=0.1)
     ms += cloth("Torso", (c, d), y0=-1.0, y1=-0.66, size=lambda v: (1.1 + 0.05 * v, 0.7 + 0.07 * v), n=6.5, nv=20, cells=hem(0.68))
     for g in LEGS:                                                # 허벅지판: 다리를 따라 움직임
-        ms += cloth(g, (c, d), y0=0.22, y1=0.93, size=lambda v: (0.6 + 0.045 * v, 0.63 + 0.07 * v), n=5, nv=26, cells=hem(0.82))
+        ms += cloth(g, (c, d), y0=0.22, y1=1.09, size=lambda v: (0.6 + 0.045 * v, 0.63 + 0.07 * v), n=5, nv=26, cells=hem(0.85))
         ms.append((g, lambda: DR.ball((0, -0.03, -0.5), (0.37, 0.27, 0.24), 36, 24), l, "grass"))
         ms += cloth(g, (c,), y0=-0.52, y1=-0.12, size=lambda v: (0.57 + 0.02 * v, 0.6 + 0.02 * v), n=5, nv=18)
         ms.append(KK.cuff(g, -0.55, 0.57, (0.085, 0.1), CHEST_L))
@@ -126,13 +126,14 @@ RS, TH = 1.3 / 1.16, 0.28 / 1.16                                   # 규격(지�
 #        (x, y) 다섯 겹. 같은 겹끼리는 서로 닿지 않고, 겹 사이는 0.45
 STACK = (((-1.32, 0.95), (1.32, 0.95), (0.0, 2.8)), ((0.0, 0.2), (-1.42, 1.95), (1.42, 1.95), (0.0, 3.72)), ((-1.2, 0.0), (1.2, 0.0), (-1.18, 2.9), (1.18, 2.9)),
          ((0.0, 1.0), (-1.75, -0.45), (1.75, -0.45), (0.0, 3.3), (-1.98, 1.95), (1.98, 1.95)), ((-1.16, 0.55), (1.16, 0.55), (0.0, 2.55)))
+COLS = ((0, 2, 3), (1, 3, 1, 0), (2, 0, 1, 2), (3, 1, 0, 2, 0, 3), (1, 2, 0))        # 이웃한 방패끼리 색이 다르게
 Z0, DZ = 1.42, 0.45
 
 
 def _discs():
     for j, L in enumerate(STACK):
         for i, (x, y) in enumerate(L):
-            yield x, y, Z0 + DZ * j, (1 if j == len(STACK) - 1 else -1), (2 * j + i + (i // 2)) % 4
+            yield x, y, Z0 + DZ * j, (1 if j == len(STACK) - 1 else -1), COLS[j][i]
 
 
 def _turn(prof, x, y, z, s, nu=56):
@@ -181,7 +182,7 @@ def uniform():
         return f
     ms = cloth("Torso", (NAVY,), y0=-0.62, y1=1.045, size=lambda v: (1.075, 0.635), n=7, nv=60, cells=quilt(14, 1), puff=0.045, dip=0.06, m=154)
     for g in LEGS:
-        ms += cloth(g, (NAVY,), y0=0.26, y1=0.96, size=lambda v: (0.58 + 0.07 * v, 0.6 + 0.08 * v), n=5, nv=34, cells=quilt(8, 1), puff=0.04, m=128)
+        ms += cloth(g, (NAVY,), y0=0.26, y1=1.09, size=lambda v: (0.58 + 0.07 * v, 0.6 + 0.08 * v), n=5, nv=34, cells=quilt(8, 1), puff=0.04, m=128)
         ms.append(KK.cuff(g, 0.25, 0.63, (0.06, 0.07), MUST))
         ms.append(KK.cuff(g, -0.5, 0.57, (0.09, 0.1), CHEST_L))
         ms.append(KK.sole(g, CHEST, out=0.57, front=0.6, y0=-0.96, y1=-0.5, heel=0.585))
@@ -221,7 +222,7 @@ def ro0():
         ms.append(("Torso", (lambda P=P: loft(smooth(P, 40), [0.085] * 40, 16)), DENIM_D, "grass"))
         ms.append(("Torso", (lambda s=s: DR.ball((s * 0.49, 0.3, -0.835), (0.11, 0.11, 0.07), 28, 18)), BRASS, "grass"))
     for g, ph in zip(LEGS, (0.0, 1.3)):
-        ms += cloth(g, (DENIM,), y0=-0.48, y1=0.97, size=lambda v: (0.575 + 0.03 * v, 0.585 + 0.04 * v), n=5, fold=0.012, kf=6, phase=ph)
+        ms += cloth(g, (DENIM,), y0=-0.48, y1=1.09, size=lambda v: (0.575 + 0.03 * v, 0.585 + 0.04 * v), n=5, fold=0.012, kf=6, phase=ph)
         ms.append(KK.cuff(g, -0.5, 0.6, (0.085, 0.1), "#A9C8E0"))
         ms.append(KK.sole(g, CHEST_L, out=0.56, front=0.6, y0=-0.96, y1=-0.6, heel=0.58))
         ms.append(KK.sole(g, CHEST_D, out=0.615, front=0.875))

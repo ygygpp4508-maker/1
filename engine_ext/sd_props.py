@@ -540,7 +540,28 @@ def _hsh(k, kind, name=None):
     if name:
         _bevel(_plate(k, 2.02, 0.92, 0.16, BOARD_DK, 0, 0.12, 0, 0.16, 0.8), 0.04)
         _bevel(_plate(k, 1.88, 0.78, 0.18, BOARD, 0, 0.18, 0, 0.12, 0.8), 0.04)
-        _text(k, name, (0, 0.275, -0.05), 0.80, NAMEC, emit=0.0, extrude=0.04)
+        _name(k, name, 0.80, (0, 0.27, -0.05))
+
+
+def _name(k, name, size, loc):
+    """나무판 위의 이름: 앞면은 짙은 밤색, 옆면은 판과 비슷한 밝은 색 (위에서 비스듬히 보아도 획 사이가 안 뭉침)."""
+    import bpy
+    import proplib
+    t = _text(k, name, loc, size, NAMEC, emit=0.0, extrude=0.045)
+    bpy.context.view_layer.update()
+    dg = bpy.context.evaluated_depsgraph_get()
+    me = bpy.data.meshes.new_from_object(t.evaluated_get(dg), depsgraph=dg)
+    ob = bpy.data.objects.new(k.name + "_name", me)
+    bpy.context.scene.collection.objects.link(ob)
+    ob.parent, ob.location, ob.rotation_euler = k.root, t.location, t.rotation_euler
+    bpy.data.objects.remove(t, do_unlink=True)
+    me.materials.clear()
+    me.materials.append(proplib._m(NAMEC, 0.7, 0.0))
+    me.materials.append(proplib._m("#d8b986", 0.8, 0.0))
+    for p in me.polygons:
+        p.use_smooth = False
+        p.material_index = 0 if abs(p.normal.z) > 0.7 else 1
+    return ob
 
 
 def sd_hshield(k):
@@ -623,7 +644,8 @@ def sd_hflag(k):
     """작은 흰 손수건 깃발 (막대 길이 2.4, 쥐는 자리 = 원점, 48 반복)."""
     _stube(k, [(0, 0, -0.45), (0, 0, 0.6), (0.02, 0, 1.95)], [0.075, 0.07, 0.06], WOOD, n=6, sides=20, rough=0.8)
     k.sphere(0.095, (0.02, 0, 1.97), WOOD_DK, rough=0.7)
-    _flag(k, -0.05, 1.86, 1.30, 0.86, 0.17, th=0.06, dr=0.06)
+    f = _flag(k, -0.05, 1.86, 1.30, 0.86, 0.17, th=0.06, dr=0.06)
+    f.rotation_euler[2] = math.pi                                 # 얼굴을 가리지 않게 바깥쪽(+x)으로 펄럭임
     for z in (1.78, 1.10):
         k.torus(0.075, 0.034, (0.012, 0, z), CORAL, seg=28, ring=10, rough=0.9)
 

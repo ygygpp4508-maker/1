@@ -34,6 +34,8 @@ V = {n: (0, 8, None, GRASS, 0) for n in M.BUILDERS}
 for _n in M.BUILDERS:
     if _n.startswith("sd_h"):
         V[_n] = (22, 10, None, COLD, -3)
+if __import__("os").environ.get("EL"):
+    V = {n: (15, float(__import__("os").environ["EL"]), None, COLD, -3) for n in M.BUILDERS}
 for _n in ("sd_wall", "sd_wall_open", "sd_wall_break"):
     V[_n] = (float(__import__("os").environ.get("AZ", "0")), 5, ((-7.5, -3, 0), (7.5, 0, 9)), GRASS, 0)
 for _n in ("sd_cannon", "sd_balls0", "sd_brokenw", "sd_logseat"):

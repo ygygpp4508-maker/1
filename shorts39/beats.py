@@ -172,7 +172,7 @@ BEATS = [
     # 7 금방, 끝날 줄 알았다.
     B(FI, {"ro": [1.6, 4.6, 10], "so": [-1.7, 4.4, 350]}, look=FD,
       do=[fc("ro", "smug"), hold("ro", "sd_hsword", 0), ps("ro", {"rarm.swing": 34, "rarm.raise": 16, "larm.swing": 4}), fc("so", "laugh"), *shake("so", FISTS, {**FISTS, "arms.swing": (28, 28)}, 0.0, 6, 0.3)],
-      shots=[duo(0, ["ro", "so"], 0.38, 0, 2)],
+      shots=[duo(0, ["ro", "so"], 0.46, 0, 2)],
       sfx=[["sd_ding", 0.0, 0.35]]),
     # 8 깡! / 칼이, 휘어졌다.
     B(BR, {"brp": [1.9, 2.4, 5], "so": [-1.9, 4.8, 205]}, look=BD, text="깡.",
@@ -522,6 +522,7 @@ BEATS = [
       sfx=[["sd_steps", 0.0, 0.4]]),
     B(BR, {"so": [2.4, 4.0, 8], "s2": [-2.4, 4.0, 352], "s3": [0.0, 1.8, 0]}, look=BW, text="하나씩, 주워 들었다.",
       do=[*fcs("determined", "so", "s2", "s3"), *[hold(w, "sd_hshield", 0) for w in ("so", "s2", "s3")],
+          *[ps(w, {"rarm.swing": 16, "rarm.raise": 2, "torso.pitch": 24, "head.nod": 10}) for w in ("so", "s2", "s3")],
           *[x for i, w in enumerate(("so", "s2", "s3")) for x in ramp(w, {"rarm.swing": 16, "rarm.raise": 2, "torso.pitch": 24, "head.nod": 10}, SHP, "w0", 0.05 + 0.28 * i)]],
       props=[P("sd_scatter", 0.0, -1.6, 0.0, name="sc"), FULL(0.0, 3.0, 0.0, 10.0, 8.6)], shots=V(0.64, 3, 53),
       sfx=[["sd_grab", 0.1, 0.55], ["sd_grab", 0.45, 0.5], ["sd_grab", 0.8, 0.5]]),

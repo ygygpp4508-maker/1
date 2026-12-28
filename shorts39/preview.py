@@ -5,6 +5,7 @@
 usage: python preview.py <engine_root> <clip_name> <pv_dir> <fonts_dir> <out_dir>
 """
 import glob
+import multiprocessing
 import os
 import subprocess
 import sys
@@ -32,9 +33,10 @@ for i, (nm, t0, t1, set_name, _) in enumerate(SEGS):
         k = int(os.path.basename(p)[:4])
         items.append((f0 + k, p, i))
 items.sort()
-lst = []
-for j, (n, p, i) in enumerate(items):
-    # overlay.frame reads <clip>/frames/%04d.png: point it at this preview frame
+
+
+def draw(a):
+    j, (n, p, _i) = a
     t = (n - 1) / FPS
     im = Image.open(p).convert("RGB").resize((O.W, O.H), Image.LANCZOS).convert("RGBA")
     info = O.cctv_span(t)
@@ -47,7 +49,11 @@ for j, (n, p, i) in enumerate(items):
             break
     q = os.path.join(fdir, "%03d.jpg" % j)
     im.convert("RGB").save(q, quality=88)
-    lst.append((t, q))
+    return t, q
+
+
+with multiprocessing.get_context("fork").Pool(4) as pool:           # 장면 그림은 서로 따로라 나눠 그림
+    lst = pool.map(draw, list(enumerate(items)), chunksize=4)
 with open(os.path.join(out, "list.txt"), "w") as f:
     for j, (t, q) in enumerate(lst):
         nxt = lst[j + 1][0] if j + 1 < len(lst) else t + 1.5

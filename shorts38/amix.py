@@ -1,7 +1,7 @@
 import sys,os,json,subprocess
 sys.path.insert(0,"/home/user/e38/eng/bounce/tools")
 import plan_story, foley, re
-clip="/home/user/e38/eng/bounce/clips/play_dead"
+clip="/home/user/e38/eng/bounce/clips/fake_master"
 src=open("/home/user/e38/eng/bounce/tools/story_render.py").read()
 db="21"
 FPS,SEGS,frames_of,_=plan_story.load(clip)

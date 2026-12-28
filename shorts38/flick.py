@@ -1,15 +1,13 @@
-"""장면 mp4 의 깜빡임 점검: 앞뒤 프레임은 같은데 가운데만 튄 화소가 되풀이되는 자리를 셈. usage: python flick.py <seg.mp4 ...>"""
-import sys, cv2, numpy as np
+# 렌더된 장면의 깜빡임 검사: 한 프레임만 튀었다 돌아오는 점을 셈.  usage: python flick.py seg_00.mp4 ...
+# 카메라나 인물이 움직여 가장자리가 지나가는 점은 빼려고, 둘레 9x9 점이 앞뒤 프레임에서 모두 같은 곳만 셈.
+import cv2, sys, subprocess, numpy as np
 for p in sys.argv[1:]:
-    c = cv2.VideoCapture(p); fr = []
-    while True:
-        ok, f = c.read()
-        if not ok: break
-        fr.append(cv2.cvtColor(cv2.resize(f, (360, 640), interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2GRAY))
-    cnt = np.zeros((640, 360), np.uint8)
-    for a, b, d in zip(fr, fr[1:], fr[2:]):
-        ab, bd, ad = cv2.absdiff(a, b), cv2.absdiff(b, d), cv2.absdiff(a, d)
-        cnt += ((ab > 28) & (bd > 28) & (ad < 9)).astype(np.uint8)
-    hot = cnt >= 3
-    ys, xs = np.nonzero(hot)
-    print(p.split("/")[-1], "n=%d" % len(fr), "hot=%d" % hot.sum(), ("box x%d-%d y%d-%d" % (xs.min(), xs.max(), ys.min(), ys.max())) if len(xs) else "")
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", p, "-vf", "scale=720:1280,format=gray", "-f", "rawvideo", "-"], capture_output=True).stdout
+    v = np.frombuffer(raw, np.uint8).reshape(-1, 1280, 720)
+    h = np.zeros((1280, 720), np.uint8); worst = 0
+    for a, b, c in zip(v, v[1:], v[2:]):
+        a, b, c = (x.astype(np.int16) for x in (a, b, c))
+        still = cv2.dilate(np.abs(a - c).astype(np.uint8), np.ones((9, 9), np.uint8)) < 12
+        m = still & (np.abs(2 * b - a - c) > 56); h += m; worst = max(worst, int(m.sum()))
+    ys, xs = np.where(h >= 2)
+    print(p.split("/")[-1], "프레임", len(v), "되풀이 점", len(ys), "한 프레임 최대", worst, (int(xs.mean()), int(ys.mean())) if len(ys) else "", flush=True)

@@ -4,9 +4,9 @@ import os
 
 from story import LINES
 
-N = dict(narr="단잠(내레이션)", dj="단잠", hj="협회장", mr="마루", gs="곰솥", tr="토리")
+N = dict(narr="허풍(내레이션)", sb="사부 허풍", sl="제자 바우", sj="산적 두목", hk="호랑 대왕", aj="구경꾼 아주머니")
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = "/mnt/project-files/38편_죽은_척만_하는_최강_헌터/"
+OUT = "/mnt/project-files/38편_사기꾼_사부의_진짜_제자/"
 os.makedirs(OUT, exist_ok=True)
 t = open(os.path.join(HERE, "대본_머리말.md"), encoding="utf8").read()
 t += "".join("| %d | %s | %s |\n" % (i + 1, N[ln["spk"]], ln["cap"]) for i, ln in enumerate(LINES))

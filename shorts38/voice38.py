@@ -9,12 +9,14 @@ from story import LINES
 import tts as T
 import revoice2 as R
 
-T.VOICE.update({"narr": 6, "dj": 6, "hj": 2, "mr": 7, "gs": 8, "tr": 3})
-UP = {"hj": 0.90, "gs": 0.92, "tr": 1.15}          # 할머니 협회장, 덩치 곰솥, 아홉 살 토리
+T.VOICE.update({**{"narr": 6, "sb": 6, "sl": 3, "sj": 5, "hk": 8, "aj": 2}, **({"mr": int(os.environ["MR"])} if "MR" in os.environ else {})})
+UP = {"sl": 1.12, "sj": 0.93, "hk": 0.9}          # 바우(열두 살), 산적 두목, 호랑 대왕
 SPEEDF = {}
 SPEED = 1.1
 TAIL, FADE = 0.35, 0.18
 SAY = {
+    1: "나는, 천하제일의 고수다.",
+    20: "같이 밥을 먹다 보니. 사흘이, 삼 년이 됐다.",
 }          # 읽기 전용 문장 (씹히는 줄 고칠 때, 자막은 그대로)
 
 

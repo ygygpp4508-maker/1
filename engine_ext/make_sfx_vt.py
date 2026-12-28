@@ -74,30 +74,33 @@ def wheel(d=0.7):
     return x * tail(t_(d), 0.08)
 
 
-def hinge(d, f0, bend, rate, k):
-    """경첩이 붙었다 미끄러지며 우는 소리: 음이 천천히 휘고 끊기듯 떨림"""
-    t = t_(d)
-    u = t / d
-    f = f0 * 2 ** (bend * np.sin(np.pi * u ** 0.8) + 0.05 * np.sin(2 * np.pi * 2.3 * t) + 0.02 * norm(lp(noise(t), 900)))
-    pulse = np.clip(np.sin(2 * np.pi * np.cumsum(rate * (1 + 0.7 * u)) / SR), 0, 1) ** 1.3
-    s = lp(soft_saw(f, t, 9), k) * (0.35 + 0.65 * pulse) + 0.3 * tone(2.02 * f, t) * pulse
-    s += norm(bp(noise(t), 18, 6)) * pulse * 0.1
-    return s * np.clip(t / 0.08, 0, 1) * np.sin(np.pi * np.clip(u * 0.93 + 0.05, 0, 1)) ** 0.7
+def hinge(d, r0, r1, modes, a_noise=0.25):
+    """경첩의 붙었다 미끄러짐: 낱낱의 '뜩'이 불규칙하게 이어지고(1초에 r0 -> 최고 r1 번), 그때마다 문의 정해진 울림(modes)이 울림"""
+    x = zeros(d + 0.15)
+    at, m = 0.02, sum(a for _, a, _ in modes)
+    while at < d - 0.12:
+        u = at / d
+        g = np.sin(np.pi * np.clip(u * 0.9 + 0.08, 0, 1)) ** 0.8 * rs.uniform(0.45, 1)
+        q = t_(0.09)
+        s = sum(a * tone(f * (1 + 0.1 * np.sin(np.pi * u) + rs.uniform(-0.012, 0.012)), q) * np.exp(-q * k) for f, a, k in modes) / m
+        s += norm(bp(noise(q), 12, 3)) * np.exp(-q * 260) * a_noise
+        put(x, s * g, at, 0.0006, 0.03)
+        rate = r0 + (r1 - r0) * np.sin(np.pi * u ** 0.8) ** 1.5
+        at += rs.uniform(0.72, 1.3) / rate
+    return x[:int(round(d * SR))]
 
 
 def creak(d=1.6):
-    """무거운 철문 끼이익: 처음부터 이어지고 0.8초쯤 가장 높음"""
+    """무거운 철문 끼이익: 드문드문 뜯기다 0.8초쯤 가장 촘촘해지고 다시 느려짐"""
     t = t_(d)
-    x = hinge(d, 330, 0.75, 24, 9) * 0.7 + norm(bp(noise(t), 80, 22)) * np.sin(np.pi * t / d) * 0.16
+    x = hinge(d, 12, 45, ((700, 0.4, 50), (1630, 1.0, 60), (2710, 0.8, 70), (4150, 0.6, 90)), 0.6)
+    x += norm(bp(noise(t), 90, 24)) * np.sin(np.pi * t / d) * 0.06
     return cave(x, VAULT, 0.24, 11) * tail(t, 0.3)
 
 
 def creak2(d=1.0):
     """친구 집 나무문 끼익: 더 높고 마르고 소박함"""
-    x = hinge(d, 470, 0.45, 31, 12) * 0.6
-    for at in (0.05, 0.13, 0.24, 0.4):
-        put(x, clack(t_(0.09), 560, 0.2), at, 0.001, 0.04)
-    return x * tail(t_(d), 0.22)
+    return hinge(d, 14, 50, ((900, 0.5, 110), (1750, 1.0, 130), (2900, 0.8, 160), (4300, 0.5, 200)), 0.6) * tail(t_(d), 0.22)
 
 
 def push(d=0.4):
@@ -291,14 +294,14 @@ def munch(d=0.7):
 
 
 def sob(d=0.8):
-    """훌쩍 느낌(목소리 없음): 작은 활이 0.03초·0.3초에 두 번 떨리며 올라가고 0.55초에 물방울"""
+    """훌쩍 느낌(목소리 없음): 0.03초·0.3초에 짧은 숨 같은 바람이 두 번 빨려 올라가고 0.55초에 물방울 톡"""
     x = zeros(d)
-    for at, f, L, a in ((0.03, 392.0, 0.2, 0.8), (0.3, 440.0, 0.24, 1.0)):
+    for at, L, a in ((0.03, 0.17, 0.75), (0.3, 0.2, 1.0)):
         q = t_(L)
         u = q / q[-1]
-        s = lp(soft_saw(f * 2 ** (0.32 * u ** 2) * (1 + 0.02 * np.sin(2 * np.pi * 13 * q)), q, 8), 11)
-        put(x, s * np.sin(np.pi * u ** 0.7) * (0.7 + 0.3 * np.sin(2 * np.pi * 13 * q)) * a * 0.6, at, 0.01, 0.06)
-    kk.plop(x, 0.55, 900, 0.35, 0.18)
+        s = sweep(q, 1300 * 2 ** (0.9 * u), 0.5) * u ** 0.8 * np.clip((1 - u) / 0.14, 0, 1) * (0.6 + 0.4 * np.sin(2 * np.pi * 27 * q))
+        put(x, s * a, at, 0.01, 0.03)
+    kk.plop(x, 0.55, 900, 0.6, 0.18)
     return x * tail(t_(d), 0.15)
 
 
@@ -332,7 +335,7 @@ def rock(d=2.0):
     """흔들의자 삐걱: 0.05초 앞으로 삐, 1.05초 뒤로 걱. 2초마다 놓으면 이어짐"""
     x = zeros(d)
     for at, f, bend in ((0.05, 400, 0.3), (1.05, 330, -0.25)):
-        s = hinge(0.55, f, bend, 27, 13) * 0.5
+        s = hinge(0.55, 14, 38, ((f * 2, 0.6, 90), (f * 4.1, 1.0, 110), (f * 7, 0.6, 140)), 0.5)
         place(x, s * tail(t_(0.55), 0.15), at)
         put(x, clack(t_(0.14), 300 if bend > 0 else 260, 0.35), at + 0.42, 0.0015, 0.07)
     return x
@@ -353,7 +356,7 @@ ITEMS = (
     ("vt_slam", slam, 0.65, 1.6, 0.03, "육중한 철문 쾅(4·42번 줄)"),
     ("vt_click", click, 0.6, 0.35, 0.105, "딸깍. 0.02초 '딸', 0.105초 '깍'. 이야기의 열쇠"),
     ("vt_wheel", wheel, 0.48, 0.7, 0.03, "자물쇠 바퀴 드르륵. 0.6초에 멈춤"),
-    ("vt_creak", creak, 0.52, 1.6, None, "철문 끼이익. 0.8초쯤 가장 높음"),
+    ("vt_creak", creak, 0.52, 1.6, None, "철문 끼이익. 뜩뜩 뜯기는 소리, 0.8초쯤 가장 촘촘"),
     ("vt_creak2", creak2, 0.48, 1.0, None, "친구 집 나무문 끼익(58번 줄)"),
     ("vt_push", push, 0.45, 0.4, 0.02, "손가락 하나로 밀기"),
     ("vt_steps", steps, 0.55, 1.6, 0.03, "여럿이 우르르. 1.3초쯤 멎음"),
@@ -377,7 +380,7 @@ ITEMS = (
     ("vt_night", jj.night, 0.4, 4.0, None, "밤 골목 풀벌레. " + LOOP),
     ("vt_steam", steam, 0.42, 0.8, 0.12, "찐빵 김"),
     ("vt_munch", munch, 0.45, 0.7, 0.03, "우물우물 세 번(목소리 아님)"),
-    ("vt_sob", sob, 0.45, 0.8, 0.3, "훌쩍 느낌(활 소리와 물방울, 목소리 아님)"),
+    ("vt_sob", sob, 0.45, 0.8, 0.3, "훌쩍 느낌(바람 소리와 물방울, 목소리 아님)"),
     ("vt_tear", lambda: jj.tear(0.6), 0.45, 0.6, 0.26, "눈물 톡. 0.26초에 닿음"),
     ("vt_warm", jj.warm, 0.48, 1.5, 0.1, "따뜻한 울림"),
     ("vt_comic", jj.comic, 0.45, 0.5, 0.01, "띠용"),

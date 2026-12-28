@@ -111,9 +111,10 @@ def moustache():
 def friend():
     B, BD, W_, A, AD, HAIR = "#B9553A", "#94402A", "#F4E6CC", "#FFF4DC", "#D9BF92", "#74452B"
     ex = FK.shell(B) + FK.long_sleeves(B, BD, -0.4, 1.28, 0.32) + [("Torso", [(0, -0.92, 0, 2.28, 0.3, 1.36)], BD)]
-    ex += [(l, [(-sx * 0.05, 0.36, -0.58, 0.9, 0.92, 0.14)], A) for l, sx in zip(LEGS, (-1, 1))]
-    ms = [ring(BD, 0.14, 0.9, 1.05, 0.72, 0.62), ("Torso", lambda: WL.sheet(WL.round_corner(0.6, -1.04, 0.16), -1.04, 0.5, lambda x, y: -0.8), A, "grass"),
-          ("Torso", lambda: WL.sheet(WL.round_corner(0.36, -0.56, 0.12), -0.56, -0.12, lambda x, y: -0.9), AD, "grass")] + WL.straps(AD, 0.48, -0.78)
+    ex += [(l, [(-sx * 0.07, 0.35, -0.6, 0.86, 1.26, 0.18)], A) for l, sx in zip(LEGS, (-1, 1))]                      # 다리를 따라 움직이는 치마 자락
+    wide = lambda y: 0.6 + 0.32 * float(np.clip((-0.02 - y) / 0.16, 0, 1))                                              # 가슴판에서 허리 아래로 넓어지는 한 장
+    ms = [ring(BD, 0.14, 0.9, 1.05, 0.72, 0.62), ("Torso", lambda: WL.sheet(wide, -1.12, 0.5, lambda x, y: -0.8), A, "grass"), hoop(-0.2, 0.1, 1.17, 0.86, "#F0DFB8"),
+          ("Torso", lambda: WL.sheet(WL.round_corner(0.32, 0.0, 0.1), 0.0, 0.3, lambda x, y: -0.9), AD, "grass")] + WL.straps(AD, 0.48, -0.78)
     return Q("#F0C6A0", ("vt_soft", HAIR), 4041, 1.02, ex, ms, ((-0.72, "#5F6B84"), (-2, "#6A4630")), 0.35, kind="cardi", main=B, inner=W_, waist=BD, arm=B, sleeve=-0.56)
 
 

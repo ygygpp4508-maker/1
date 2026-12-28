@@ -218,41 +218,76 @@ def sd_wall_open(k):
         _track(_shield(k, s["c"]), seq)
 
 
+def _over(a, b, lim=2.75):
+    """앞에서 볼 때 두 방패가 겹치는지."""
+    return math.hypot(a["p"].x - b["p"].x, a["p"].z - b["p"].z) < lim
+
+
 def _keep8(S):
-    """끝까지 남는 여덟 장: 가운데 아래에 서로 조금씩 기대어 모인 앞쪽 방패들."""
-    spots = [(-0.6, 1.4), (1.6, 1.5), (-2.4, 1.9), (0.5, 3.0), (-1.5, 3.5), (2.3, 3.4), (-0.4, 4.7), (1.3, 5.0)]
+    """끝까지 남는 여덟 장: 가운데의 맨 뒤쪽 방패들 (그 뒤에는 떠날 방패가 없어 나머지가 모두 앞으로 빠져나갈 수 있음)."""
     got = []
-    for x, z in spots:
-        b = min((s for s in S if s not in got), key=lambda s: math.hypot(s["p"].x - x, s["p"].z - z) + 0.16 * s["lay"])
-        got.append(b)
+    while len(got) < 8:
+        ok = [s for s in S if s not in got and all(b in got for b in S if b["lay"] > s["lay"] and _over(s, b))]
+        got.append(min(ok, key=lambda s: math.hypot(s["p"].x, 1.1 * (s["p"].z - 3.0))))
     return got
 
 
-def sd_wall_break(k):
-    """sd_wall 에서 한 장씩 바깥으로 튕겨 날아가 여덟 장만 남음 (1 -> 40, 방패는 깨지지 않음)."""
-    from mathutils import Quaternion, Vector
+ORD = 4                                                       # 떠나는 순서 번호
+# 날아가는 방패마다 고른 길 번호: 서로·남은 방패·바닥을 안 뚫는 길을 sd_wall_fly_search.py 로 미리 찾음
+FLY = [0, 0, 0, 0, 0, 1, 0, 0, 31, 0, 20, 0, 6, 31, 0, 19, 0, 5, 0, 19, 1, 20, 5, 0,
+       0, 45, 6, 1, 40, 0, 45, 6, 45, 31, 1, 5, 34, 0, 22, 55, 1, 24, 32, 184, 0, 31, 163, 38,
+       163, 44, 0, 31, 0, 19, 1, 31, 57, 328, 0, 1, 0, 309, 0, 45, 6, 35, 0, 0, 11, 45, 1, 1,
+       93, 0, 0, 0, 228, 31, 31, 6, 325, 6, 45, 0, 19, 24, 0, 26, 17, 4, 31, 190]
+
+
+def _fly_order():
+    """(남는 여덟 장, 떠나는 92장을 떠나는 순서대로). 앞을 막는 방패가 이미 떠난 것 가운데 바깥쪽부터."""
     S = _wall_spots()
     keep = _keep8(S)
-    fly = [s for s in S if s not in keep]
-    rnd = random.Random(7)
-    c = Vector((0, 0, 3.2))
-    fly.sort(key=lambda s: -math.hypot((s["p"].x) / 6, (s["p"].z - 3.2) / 4.4) + 0.05 * s["lay"] + rnd.uniform(-0.14, 0.14))
+    left = [s for s in S if s not in keep]
+    rnd = random.Random(ORD)
+    pr = {id(s): math.hypot(s["p"].x / 6, (s["p"].z - 3.2) / 4.4) + rnd.uniform(-0.3, 0.3) for s in left}
+    fly = []
+    while left:
+        s = max((s for s in left if not any(b["lay"] < s["lay"] and _over(s, b, 2.95) for b in left)), key=lambda s: pr[id(s)])
+        left.remove(s)
+        fly.append(s)
+    for n, s in enumerate(fly):
+        s["t0"] = 1 + round(27.0 * (n / (len(fly) - 1)) ** 0.92, 2)
+    return keep, fly
+
+
+def _fly_path(s, seed):
+    """길 번호 seed 의 [(프레임, 자리, 방향)]: 앞으로 쑥 빠져나온 뒤 빙글 돌며 바깥으로."""
+    from mathutils import Quaternion, Vector
+    rnd = random.Random(seed * 7919 + 13)
+    L, OUT, t0 = 12.0, rnd.uniform(3.4, 5.6), s["t0"]                           # 모두 나는 시간, 그 가운데 앞으로 빠지는 시간
+    w = 0.25 + 0.05 * min(seed, 24)
+    a = math.atan2(s["p"].z - 1.6, s["p"].x) + rnd.uniform(-w, w)
+    v = Vector((math.cos(a) * rnd.uniform(17, 24), rnd.uniform(-1.0, 3.0), max(2.5, math.sin(a) * rnd.uniform(16, 22))))
+    y1 = rnd.uniform(2.0, 5.0)                                # 벽 앞면(0.4)보다 반지름 넘게 앞으로
+    ax = Vector((rnd.uniform(-1, 1), rnd.uniform(-0.6, 0.6), rnd.uniform(-1, 1))).normalized()
+    turn = rnd.choice((-1, 1)) * rnd.uniform(200, 430)
+    f0 = int(math.floor(t0))
+    out = []
+    for f in range(f0, min(40, f0 + int(L) + 1) + 1):
+        e = min(1.0, max(0.0, (f - t0) / OUT))
+        t = min(1.0, max(0.0, (f - t0 - 0.80 * OUT) / (L - 0.80 * OUT)))
+        u = t * (0.35 + 0.65 * t)
+        y = s["p"].y + (y1 - s["p"].y) * (1 - (1 - e) ** 1.7) + v.y * u
+        out.append((f, Vector((s["p"].x + v.x * u, y, s["p"].z + v.z * u + 3.0 * t - 4.0 * t * t)), Quaternion(ax, math.radians(turn * u)) @ s["q"]))
+    return out
+
+
+def sd_wall_break(k):
+    """sd_wall 에서 한 장씩 앞으로 쑥 빠져나온 뒤 빙글 돌며 바깥으로 날아가 여덟 장만 남음 (1 -> 40, 방패는 깨지지 않음)."""
+    keep, fly = _fly_order()
     for s in keep:
         _set(_shield(k, s["c"]), s["p"], s["q"])
-    L = 12
     for n, s in enumerate(fly):
-        t0 = 1 + round(27.0 * (n / (len(fly) - 1)) ** 0.92, 2)
-        d = s["p"] - c
-        a = math.atan2(d.z + 1.6, d.x) + rnd.uniform(-0.2, 0.2)
-        v = Vector((math.cos(a) * 21, (6.0 if s["lay"] < 4 else -6.0) * rnd.uniform(0.6, 1.2), max(1.5, math.sin(a) * 19)))
-        ax = Vector((rnd.uniform(-1, 1), rnd.uniform(-0.3, 0.3), rnd.uniform(-1, 1))).normalized()
-        turn = rnd.choice((-1, 1)) * rnd.uniform(300, 520)
-        f0 = int(math.floor(t0))
-        seq = [(1, s["p"].copy(), s["q"], 1.0)] if f0 > 1 else []
-        for f in range(f0, min(40, f0 + L + 1) + 1):
-            t = min(1.0, max(0.0, (f - t0) / L))
-            p = s["p"] + v * t + Vector((0, 0, 5.0 * t - 8.0 * t * t))
-            seq.append((f, p, Quaternion(ax, math.radians(turn * t)) @ s["q"], 1.0))
+        path = _fly_path(s, FLY[n] if n < len(FLY) else 0)
+        seq = [(1, s["p"].copy(), s["q"], 1.0)] if path[0][0] > 1 else []
+        seq += [(f, p, q, 1.0) for f, p, q in path]
         f, p, q, _s = seq[-1]
         seq.append((f + 1, p, q, 0.0))
         _track(_shield(k, s["c"]), seq)

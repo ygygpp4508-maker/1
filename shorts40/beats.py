@@ -68,7 +68,7 @@ def still(*who):
     return [pose(w, STILL, 0, keep=True) for w in who]
 
 
-CZ = {}          # 클로즈업 소품별 카메라 높이 보정
+CZ = {"vt_c_note": -1.5, "vt_c_invite": -1.5, "vt_c_clock": -1.2}          # 클로즈업 소품별 카메라 높이 보정 (자막이 글자를 안 가리게)
 
 
 def close(prop, name="cl", w=6.9, h=6.0, z=0.0, size=0.56, el=2, delay=None, **kw):
@@ -92,6 +92,8 @@ HOLDB2 = {"arms.swing": (84, 84), "arms.raise": (0, 0), "head.nod": 2}          
 BUNH = {"rarm.swing": 78, "rarm.raise": -20, "larm.swing": 10, "head.nod": 2}                         # 찐빵 한 손
 KNIT1 = {"arms.swing": (85, 85), "arms.raise": (0, 0), "head.nod": 8, "lleg.swing": 90, "rleg.swing": 90}
 KNIT2 = {"arms.swing": (81, 89), "arms.raise": (0, 0), "head.nod": 8, "lleg.swing": 90, "rleg.swing": 90}
+YELL1 = {"arms.swing": (78, 52), "arms.raise": (14, 14), "torso.pitch": 4}                            # 얼굴을 안 가리게 주먹 흔들기
+YELL2 = {"arms.swing": (52, 78), "arms.raise": (14, 14), "torso.pitch": 6}
 VA, AL, RF = "vt_vault", "vt_alley", "vt_roof"
 NI, DK, DN, BL, WM = "vt_vault_night", "vt_vault_dark", "vt_vault_dawn", "vt_vault_blue", "vt_vault_warm"
 AE, AG_, RN = "vt_alley_eve", "vt_alley_gold", "vt_roof_night"
@@ -222,7 +224,7 @@ BEATS = [
     # 13 밤새도록, / 돌리고, 끌어내고, 또 돌렸다.
     C("vt_c_clock", text="밤새도록,", sfx=[["vt_tick", 0.0, 0.5]]),
     V({"e1": [3.0, 1.4, 30], "e2": [-3.0, 1.4, 330]}, NI, [P("vt_pile", 0.0, -3.4, 0.0, name="pl"), FULL(0.0, 0.0, 0.0, 9.4, 9.4)], text="돌리고, 끌어내고, 또 돌렸다.",
-      do=[*fcs("angry", "e1", "e2"), *shake("e1", CHEER_HAT, FIST, 0.0, 6, 0.32), *shake("e2", FIST, CHEER_HAT, 0.0, 6, 0.32)],
+      do=[*fcs("angry", "e1", "e2"), *shake("e1", YELL1, YELL2, 0.0, 6, 0.32), *shake("e2", YELL2, YELL1, 0.0, 6, 0.32)],
       shots=[vshot(0, size=0.64, el=5, fov=54)],
       sfx=[["vt_brawl", 0.0, 0.55], ["vt_click", 0.5, 0.45], ["vt_click", 1.1, 0.45], ["vt_click", 1.6, 0.45]]),
     # 14 그런데 딱 한 명, / 문을 안 보는 녀석이 있었다.
@@ -283,7 +285,7 @@ BEATS = [
       shots=[solo(0, "kg", 0.54, 4, 0, amount=0.14)],
       sfx=[["vt_truth", 0.0, 0.5]]),
     # 24 콩이가, 손가락 하나로, / 문을 밀었다.
-    V({"kg": [0.0, -5.4, 180], "bg": [3.1, -3.0, 200], "dc": [-3.4, -3.2, 160]}, DN, [FULL(0.0, -4.0, 0.0, 9.0, 9.4)], text="콩이가, 손가락 하나로,",
+    V({"kg": [0.0, -5.4, 180], "bg": [3.9, -3.0, 200], "dc": [-4.3, -3.2, 160]}, DN, [FULL(-0.1, -4.0, 0.0, 12.0, 9.4)], text="콩이가, 손가락 하나로,",
       do=[fc("kg", "smile"), *ramp("kg", STILL, PUSH1, "w0", 0.2), *st("bg", "dc")],
       shots=[vshot(0, size=0.64, el=5, fov=53)],
       sfx=[["vt_silence", 0.0, 0.35]]),

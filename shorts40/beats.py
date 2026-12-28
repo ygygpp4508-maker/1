@@ -85,6 +85,7 @@ GRAB2 = {"arms.swing": (62, 62), "arms.raise": (-6, -6), "torso.pitch": -6, "hea
 TURNW = {"arms.swing": (92, 92), "arms.raise": (26, 26), "torso.pitch": 6}                           # 큰 바퀴 잡기
 TURNW2 = {"arms.swing": (104, 78), "arms.raise": (20, 20), "torso.pitch": 6, "torso.twist": 10}
 PUSH1 = {"rarm.swing": 88, "rarm.raise": 2, "larm.swing": 6, "head.nod": -2}                          # 한 손가락으로 밀기
+LISTEN2 = {"rarm.swing": 100, "rarm.raise": 62, "larm.swing": 12, "head.tilt": 10}                     # 귀 옆에 손 (눈을 안 가리게)
 LISTEN = {"rarm.swing": 136, "rarm.raise": 30, "larm.swing": 12, "head.tilt": 10}                     # 귀에 손
 NOTEH = {"arms.swing": (60, 60), "arms.raise": (-22, -22), "head.nod": 14}                            # 공책에 적기
 TIRED = {"arms.swing": (18, 18), "arms.raise": (6, 6), "torso.pitch": 12, "head.nod": 16}
@@ -163,7 +164,7 @@ BEATS = [
     V({}, DK, [crowd(), FULL(0.0, -4.0, 0.6, 9.6, 11.0)], text="이 문으로는,",
       shots=[vshot(0, size=0.70, el=6, fov=54)],
       sfx=[["vt_silence", 0.0, 0.5]]),
-    V({"dc": [3.6, 1.4, 10], "cs": [-3.6, 1.6, 350], "t1": [2.1, 4.6, 0], "t2": [-2.1, 4.6, 0]}, DK, [crowd(), FULL(0.0, 3.0, -0.2, 12.2, 9.4)], text="딱 한 명만, 나갈 수 있다.",
+    V({"dc": [3.6, 1.4, 10], "cs": [-3.6, 1.6, 350], "t1": [2.1, 4.6, 0], "t2": [-2.1, 4.6, 0]}, DK, [crowd(), FULL(0.0, 3.0, -0.2, 13.2, 9.4)], text="딱 한 명만, 나갈 수 있다.",
       do=[*fcs("shock", "dc", "t1", "t2"), fc("cs", "suspicious"), *[ps(w, {**STILL, "head.nod": -12}) for w in ("dc", "cs", "t1", "t2")]],
       shots=[vshot(0, size=0.64, el=4, fov=54)],
       sfx=[["vt_silence", 0.0, 0.4], ["vt_ex", "w1", 0.4]]),
@@ -216,7 +217,7 @@ BEATS = [
       do=[*fcs("excited", "t1", "t2"), *shake("t1", TURNW, TURNW2, 0.0, 4, 0.36), *shake("t2", TURNW2, TURNW, 0.0, 4, 0.36)],
       shots=[vshot(0, size=0.64, el=5, fov=52)],
       sfx=[["vt_wheel", 0.0, 0.5]]),
-    V({"cs": [0.0, 1.6, 0], "t1": [2.9, 4.4, 20], "t2": [-2.9, 4.4, 340]}, NI, [FULL(0.0, 3.2, 0.0, 11.6, 8.8)], text="콧수염이 끌어냈다.",
+    V({"cs": [0.0, 1.6, 0], "t1": [2.75, 4.2, 20], "t2": [-2.75, 4.2, 340]}, NI, [FULL(0.0, 3.2, 0.0, 13.0, 8.8)], text="콧수염이 끌어냈다.",
       do=[fc("cs", "smug"), ps("cs", {**OPENW, "head.nod": -2}), *fcs("shock", "t1", "t2"), *shake("t1", FLINCH, SPREAD, 0.0, 4, 0.34), *shake("t2", FLINCH, SPREAD, 0.0, 4, 0.34)],
       shots=[vshot(0, size=0.64, el=4, fov=53)],
       sfx=[["vt_yank", 0.0, 0.5]]),
@@ -248,7 +249,7 @@ BEATS = [
       sfx=[["vt_pop", 0.0, 0.35]]),
     # 17 콩이: 쉿. / 지금, 세고 있어요.
     V({"kg": [0.0, 5.0, 0]}, NI,
-      do=[fc("kg", "whisper"), *ramp("kg", HUSH, LISTEN, "w1", 0.0)],
+      do=[fc("kg", "whisper"), *ramp("kg", HUSH, LISTEN2, "w1", 0.0)],
       shots=[solo(0, "kg", 0.56, -4, 0)],
       sfx=[["vt_pop", 0.0, 0.3], ["vt_click", "w2", 0.35]]),
     # 18 새벽이 되자, / 모두, 지쳐서 쓰러졌다.
@@ -311,7 +312,7 @@ BEATS = [
       shots=[vshot(0, size=0.62, el=2, fov=52)],
       sfx=[["vt_ex", 0.8, 0.5]]),
     # 29 아흔아홉 명이, 나를, / 노려봤다.
-    V({"bg": [0.0, 5.0, 0], "dc": [3.0, 2.0, 35], "cs": [-2.9, 2.0, 325]}, DN, [crowd("vt_crowd_look"), FULL(0.0, 3.2, 0.0, 9.0, 8.8)], door="vt_door_opened",
+    V({"bg": [0.0, 5.0, 0], "dc": [3.0, 2.0, 35], "cs": [-2.9, 2.0, 325]}, DN, [P("vt_crowd_look", 1.3, 0.0, 0.0, name="cw"), FULL(0.0, 3.2, 0.0, 9.0, 8.8)], door="vt_door_opened",
       do=[fc("bg", "flustered"), ps("bg", NOPE), *fcs("angry", "dc", "cs"), ps("dc", CROSS), ps("cs", CROSS)],
       shots=[vshot(0, size=0.64, el=4, fov=54)],
       sfx=[["vt_silence", 0.0, 0.5], ["vt_comic", 0.9, 0.4]]),
@@ -369,7 +370,7 @@ BEATS = [
       do=[fc("kg", "shy"), hold("kg", "vt_hwallet", 0), *shake("kg", {**TIPTOE, "torso.roll": 3}, {**TIPTOE, "torso.roll": -3}, 0.0, 6, 0.3)],
       shots=[vshot(0, size=0.62, el=5, fov=53)],
       sfx=[["vt_brawl", 0.0, 0.35], ["vt_pop", 0.4, 0.4]]),
-    V({"dc": [2.6, 3.0, 10], "cs": [-2.5, 3.0, 350], "bg": [0.0, 4.6, 0]}, DN, [crowd(), FULL(0.0, 3.2, 0.0, 8.8, 8.8)], door="vt_door_opened", text="전부, 훔친 거였다.",
+    V({"dc": [2.6, 3.0, 10], "cs": [-2.5, 3.0, 350], "bg": [0.0, 4.6, 0]}, DN, [P("vt_crowd", 1.3, 0.0, 0.0, name="cw"), FULL(0.0, 3.2, 0.0, 8.8, 8.8)], door="vt_door_opened", text="전부, 훔친 거였다.",
       do=[*fcs("shock", "dc", "cs", "bg"), *[ps(w, {"arms.swing": (24, 24), "arms.raise": (-14, -14), "head.nod": 16}) for w in ("dc", "cs", "bg")]],
       shots=[vshot(0, size=0.64, el=4, fov=54)],
       sfx=[["vt_comic", 0.0, 0.5]]),
@@ -397,7 +398,7 @@ BEATS = [
       shots=[vshot(0, size=0.70, el=3, fov=52)],
       sfx=[["vt_slam", 0.1, 0.65]]),
     C("vt_c_clock", BL, text="일 분. 십 분.", sfx=[["vt_tick", 0.0, 0.6]]),
-    V({"bg": [2.3, 4.2, 10], "dc": [-2.5, 2.6, 345]}, BL, [crowd("vt_crowd_sleep"), FULL(-0.2, 3.0, -0.6, 10.4, 8.2)], text="한 시간.",
+    V({"bg": [2.3, 4.2, 10], "dc": [-2.5, 2.6, 345]}, BL, [crowd("vt_crowd_sleep"), FULL(-0.1, 3.0, -0.6, 11.6, 8.2)], text="한 시간.",
       do=[sitf("bg", "worried"), ps("bg", TIRED), sitf("dc", "sulky"), ps("dc", TIRED)],
       shots=[vshot(0, size=0.64, el=9, fov=54)],
       sfx=[["vt_silence", 0.0, 0.4]]),

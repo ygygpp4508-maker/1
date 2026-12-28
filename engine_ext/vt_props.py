@@ -490,7 +490,7 @@ SIZES = {
     "vt_pedestal": dict(size=(2.0, 2.0, 2.4)), "vt_lamp": dict(size=(1.1, 1.1, 1.8)), "vt_chair": dict(size=(3.0, 3.8, 4.4)),
     "vt_hinvite": dict(size=(1.5, 0.3, 1.05), hand=True, grip=(0.0, 0.02, -1.13), hold_rot=_R90),
     "vt_hbun": dict(size=(1.0, 1.0, 0.75), hand=True, grip=(0.0, 0.50, -0.66), hold_rot=_R90),
-    "vt_hbunbag": dict(size=(2.0, 1.3, 2.5), hand=True, grip=(0.0, -0.72, -0.86), hold_rot=_R90),
+    "vt_hbunbag": dict(size=(2.0, 1.3, 2.5), hand=True, grip=(0.0, -1.22, -0.86), hold_rot=_R90),
     "vt_hnote": dict(size=(1.4, 0.3, 1.4), hand=True, grip=(0.0, -0.15, -1.12), hold_rot=_R90),
     "vt_hknit": dict(size=(3.6, 0.6, 1.4), hand=True, grip=(0.0, 0.20, -1.12), hold_rot=_R90),
     "vt_hwallet": dict(size=(1.0, 0.4, 0.8), hand=True, grip=(0.0, 0.05, -1.22), hold_rot=_R90),

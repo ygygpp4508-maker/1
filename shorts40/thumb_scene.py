@@ -9,8 +9,8 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 SCENE = '''    V({"kg": [-1.3, 5.6, 352], "bg": [1.4, 3.0, 8]}, NI, [crowd(), FULL(0.1, 4.0, -2.0, 6.0, 7.2)],
-      do=[fc("kg", "smile"), ps("kg", {"rarm.swing": 24, "rarm.raise": 20, "larm.swing": 10, "larm.raise": 12, "head.tilt": 6}), fc("bg", "shock"), ps("bg", {"arms.swing": (40, 40), "arms.raise": (62, 62), "head.nod": -2})],
-      shots=[vshot(0, size=0.60, el=7, fov=50)]),
+      do=[fc("kg", "smile"), ps("kg", {"rarm.swing": 24, "rarm.raise": 20, "larm.swing": 10, "larm.raise": 12, "head.tilt": 6}), fc("bg", "shock"), ps("bg", {"arms.swing": (70, 70), "arms.raise": (-4, -4), "head.nod": -2})],
+      shots=[vshot(0, size=0.66, el=6, fov=50)]),
 '''
 b = open(os.path.join(HERE, "beats.py"), encoding="utf8").read()
 i = b.index("    # 1 ", b.index("BEATS = ["))

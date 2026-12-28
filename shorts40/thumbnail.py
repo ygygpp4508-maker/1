@@ -17,7 +17,7 @@ def make(src, out):
     im = ImageEnhance.Brightness(im).enhance(1.0).convert("RGBA")
     # 글자 안전 구역 (코르소 규칙): 1080x1920 기준 세로 430~1500, 가운데 폭 880 안
     SAFE_Y0, SAFE_Y1, SAFE_W = 430, 1500, 880
-    lines = [(1200, "도둑 100명이", 150, (255, 255, 255), 16), (1366, "갇힌 금고", 200, (255, 214, 64), 21)]
+    lines = [(1225, "도둑 100명이", 150, (255, 255, 255), 16), (1391, "갇힌 금고", 200, (255, 214, 64), 21)]
     for y, text, size, col, sw in lines:
         while True:
             t = O.outlined(text, size, col, sw)

@@ -278,7 +278,7 @@ def lights(k):
         for s in (-1, 1):
             K.light((s * 6.4, YB + 1.9, 7.0), "#ffb04c", e, 0.9).data.use_shadow = False
     if k == "dawn":                                                                       # 둥근 창에서 비스듬히 드는 살구빛
-        spot((7.5, WINDOW[0] + 0.3, 11.2), (-2.6, 3.4, 0.0), "#ff8c54", 19000.0, 36, 0.45, 0.6)
+        spot((7.5, WINDOW[0] + 0.3, 11.2), (-2.6, 3.4, 0.0), "#ffc8a0", 11000.0, 36, 0.45, 0.6)
         K.light((7.4, WINDOW[0], 10.4), "#ffbc84", 260.0, 1.2).data.use_shadow = False
     elif k == "blue":
         spot((7.5, WINDOW[0] + 0.3, 11.2), (-2.6, 3.4, 0.0), "#b4ccf4", 2600.0, 34, 0.6, 0.6)

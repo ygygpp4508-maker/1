@@ -87,7 +87,7 @@ def _rise(k, name, fn, P0, ph, path, size, n=24, rot=None):
 
 def _bump(q, a=0.25, b=0.45):
     """0 -> 1 -> 0 (커지는 구간 a, 사라지는 구간 b)."""
-    return _cut0(_ease(min(1.0, q / a, (1 - q) / b)), 0.22)
+    return _cut0(_ease(min(1.0, q / a, (1 - q) / b)), 0.32)
 
 
 def _puff(k, R, col, seed=0):
@@ -311,7 +311,7 @@ def vt_glow(k):
             L = 3.05 if i % 2 == 0 else 2.65
             w0, w1 = 0.15, 0.31
             u, v = (math.cos(a), math.sin(a)), (-math.sin(a), math.cos(a))
-            pts = [(1.2, -w0), (L - 0.22, -w1), (L - 0.06, -0.62 * w1), (L, 0), (L - 0.06, 0.62 * w1), (L - 0.22, w1), (1.2, w0)]
+            pts = [(1.2, -w0)] + [(L - w1 + w1 * math.cos(b), w1 * math.sin(b)) for b in (math.pi * (j / 14.0 - 0.5) for j in range(15))] + [(1.2, w0)]     # 끝은 반달
             _bevel(_prism(kk, [(r * u[0] + s * v[0], r * u[1] + s * v[1]) for r, s in pts], 0.12, "#ffc648", "xz", -1.62, 0.7, 0.22), 0.04)
     p = _pivot(k, "rays", c, rays)
     _keys(p, "rotation_euler", [(1, (0, 0, 0)), (49, (0, 60, 0))], "LINEAR", cyc=True, deg=True)
@@ -504,9 +504,9 @@ def vt_clock(k):
     # 몸통: 가운데 창이 뚫린 틀
     bx((0.46, 1.16, 2.70), (0.82, 0, 2.44), WALNUT, 0.06)
     bx((0.46, 1.16, 2.70), (-0.82, 0, 2.44), WALNUT, 0.06)
-    bx((1.30, 0.24, 2.70), (0, -0.44, 2.44), "#24464c", 0.03, rough=0.9)
-    bx((1.30, 1.10, 0.34), (0, 0, 1.26), WALNUT, 0.05)
-    bx((1.30, 1.10, 0.34), (0, 0, 3.62), WALNUT, 0.05)
+    bx((1.30, 0.20, 2.56), (0, -0.36, 2.44), "#24464c", 0.03, rough=0.9)
+    bx((1.30, 1.04, 0.34), (0, 0, 1.26), WALNUT, 0.05)
+    bx((1.30, 1.04, 0.34), (0, 0, 3.62), WALNUT, 0.05)
     for s in (1, -1):                                          # 놋쇠 기둥 장식
         k.cyl(0.10, 2.34, (s * 0.82, 0.62, 2.44), BRASS, sides=32, rough=0.35)
         for z in (1.24, 3.64):
@@ -540,7 +540,7 @@ def vt_clock(k):
     _keys(h, "rotation_euler", [(1, (0, 60, 0)), (241, (0, 60 - 150, 0))], "LINEAR", deg=True)
     k.cyl(0.14, 0.32, (0, 0.95, zc), BRASS, rot=(90, 0, 0), sides=40, rough=0.3, bevel=0.03)
     # 어깨와 꼭대기 장식
-    bx((2.3, 1.20, 0.26), (0, 0, 3.72), WALNUT_DK, 0.07)
+    bx((2.3, 1.36, 0.26), (0, 0, 3.72), WALNUT_DK, 0.07)
     G._lathe(k, [(0, 6.60), (0.42, 6.60), (0.46, 6.66), (0.40, 6.76), (0.14, 6.80), (0.12, 6.86), (0.22, 6.96), (0.24, 7.08), (0.15, 7.22), (0, 7.28)], BRASS, sides=48, rough=0.35)
 
 
@@ -553,17 +553,24 @@ def _bun(k, R, loc, seed):
     ph = 1.7 * seed
     for q, w in C:
         q = max(0.004, q)
-        g = 0.055 * _ease((w - 0.45) / 0.5)
+        g = 0.075 * _ease((w - 0.40) / 0.45)
         for i in range(n):
             a = TAU * i / n
             rr = R * q * (1 + g * math.cos(8 * (a + 0.9 * w) + ph))
-            V.append((loc[0] + rr * math.cos(a), loc[1] + rr * math.sin(a), loc[2] + 0.86 * R * w))
+            V.append((loc[0] + rr * math.cos(a), loc[1] + rr * math.sin(a), loc[2] + 0.98 * R * w))
     m = len(C)
     for j in range(m - 1):
         F += [(j * n + i, j * n + (i + 1) % n, (j + 1) * n + (i + 1) % n, (j + 1) * n + i) for i in range(n)]
     F += [tuple(range(n))[::-1], tuple(range((m - 1) * n, m * n))]
     ob = _mesh(k, V, F, "#fff1da", 0.85, 0.06)
-    return _paint(ob, lambda x, y, z: _ramp([(0.0, "#dcae78"), (0.30, "#f3d6aa"), (0.60, "#fff0d6"), (0.95, "#fff6e6"), (1.03, "#f0cf9e")], (z - loc[2]) / (0.86 * R)), rough=0.85, emit=0.06)
+
+    def col(x, y, z):                                          # 아래는 노릇, 위는 하얗고 주름 골은 살짝 어둡게
+        w = (z - loc[2]) / (0.98 * R)
+        c = _ramp([(0.0, "#d9a76c"), (0.28, "#f0cf9f"), (0.62, "#ffedd0"), (1.0, "#fff4e2"), (1.2, "#f6dcb4")], w)
+        a = math.atan2(y - loc[1], x - loc[0])
+        d = 1 - 0.24 * _ease((w - 0.50) / 0.35) * (0.5 - 0.5 * math.cos(8 * (a + 0.9 * w) + ph)) ** 2
+        return (c[0] * (1 + d) / 2, c[1] * d, c[2] * d * d) + tuple(c[3:])
+    return _paint(ob, col, rough=0.85, emit=0.06)
 
 
 def _spoke_wheel(k, R, w):

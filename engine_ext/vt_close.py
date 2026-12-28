@@ -266,9 +266,9 @@ def _boltwork(k, move):
         KB.append((f, (t, -0.10, AZ)))
     if move:
         _keys(w, "rotation_euler", KW, "LINEAR", deg=True)
-        _keys(r, "location", KL, "LINEAR", cyc=True)
-        _keys(r, "rotation_euler", KR, "LINEAR", cyc=True, deg=True)
-        _keys(b, "location", KB, "LINEAR", cyc=True)
+        _keys(r, "location", KL, "LINEAR")
+        _keys(r, "rotation_euler", KR, "LINEAR", deg=True)
+        _keys(b, "location", KB, "LINEAR")
     else:
         w.rotation_euler = (0, 0, 0)
         r.location, b.location = KL[0][1], KB[0][1]
@@ -533,10 +533,54 @@ def _point(k, skin, sleeve, trim, s=1):
     _pivot(k, "arm", (0, 0, -2.62), lambda q: _sleeve(q, 4.5, sleeve, 0.80, trim, 1.1), rot=(90, 0, 0))
 
 
-def _beam(k, x, w, K):
-    """문틈에서 앞바닥으로 뻗는 빛 무늬 (K = [(프레임, 0~1)])."""
-    p = _pivot(k, "beam", (x, 0.12, 0.0), lambda q: _prism(q, [(-0.2, -3.0), (0.2, -3.0), (0.2, -0.6), (w, 0.0), (w + 0.75, 3.0), (w + 0.45, 3.25), (-w - 0.45, 3.25), (-w - 0.75, 3.0), (-w, 0.0), (-0.2, -0.6)], 0.05, LIGHT, "xy", 0.05, rough=0.9, emit=0.7))
-    _keys(p, "scale", [(f, (max(0.0, u) ** 0.6, max(0.0, u), 1.0 if u > 0 else 0.0)) for f, u in K], "LINEAR")
+def _beam(k, xf, side, W, A, far, post=0.8):
+    """열린 문틈에서 앞바닥으로 퍼지는 빛. xf = 문틀 모서리 x, side = 문이 있는 쪽 (+-1), W = 문 폭, A = [(프레임, 문 각도)], far = 먼 끝 색, post = 문틀 폭 안쪽.
+    문 뒤 바닥은 틈만큼만 환하고, 앞바닥의 빛은 문틈 선 (y = 0) 에서 끊김 없이 이어져 문이 열린 만큼 넓어진다."""
+    L, ny, nx = 3.1, 24, 8
+
+    def noshadow(ob):
+        ob.visible_shadow = False                             # 얇은 빛 판이 바닥에 테두리 그림자를 만들지 않게
+        return ob
+
+    def spread(q):                                            # 폭 1 (틈) 에서 시작하는 부채꼴
+        V, Fc = [], []
+        for j in range(ny + 1):
+            y = L * j / ny
+            a, b = side * (1.4 + 0.40 * y), -side * 0.30 * y
+            for i in range(nx + 1):
+                u = i / nx
+                V.append((a + (b - a) * u, y + 0.30 * math.sin(math.pi * u) * (j / ny) ** 3, 0.0))
+        for j in range(ny):
+            for i in range(nx):
+                c = (j * (nx + 1) + i, j * (nx + 1) + i + 1, (j + 1) * (nx + 1) + i + 1, (j + 1) * (nx + 1) + i)
+                Fc.append(c if side < 0 else c[::-1])
+        ob = noshadow(_mesh(q, V, Fc, LIGHT, 0.9, 0.8))
+        _paint(ob, lambda x, y, z: _ramp([(0, LIGHT), (0.25, LIGHT), (1, far)], y / (L + 0.3)), rough=0.9, emit=0.8)
+
+    def slab(q, x0, x1, y0, y1):
+        c = [(x0, y0, 0.0), (x1, y0, 0.0), (x1, y1, 0.0), (x0, y1, 0.0)]
+        noshadow(_mesh(q, c, [(0, 1, 2, 3)], LIGHT, 0.9, 0.9))
+    def wedge(q):                                             # 문 끝에서 문틈 선까지. 문 쪽으로 살짝 벌어짐
+        c = [(0, 0, 0), (0, -1, 0), (side, -1, 0), (side * 1.4, 0, 0)]
+        noshadow(_mesh(q, c, [(0, 1, 2, 3) if side > 0 else (3, 2, 1, 0)], LIGHT, 0.9, 0.9))
+    tip = _pivot(k, "glow1", (xf, 0.0, 0.089), wedge)
+    inner = _pivot(k, "glow", (xf, 0.0, 0.085), lambda q: slab(q, min(0, side), max(0, side), -3.25, 0.0))
+    beam = _pivot(k, "beam", (xf, 0.0, 0.085), spread)
+    _pivot(k, "glow2", (xf, 0.0, 0.085), lambda q: slab(q, min(0, -side * post), max(0, -side * post), -3.25, -0.6))   # 문틀 뒤
+    Ki, Kb, Kt = [], [], []
+    for f in range(int(A[0][0]), int(A[-1][0]) + 1):
+        t = 0.0
+        for (f0, a0), (f1, a1) in zip(A, A[1:]):
+            if f0 <= f <= f1:
+                t = math.radians(a0 + (a1 - a0) * (f - f0) / (f1 - f0))
+        u = t / math.radians(A[-1][1])
+        g = max(1e-3, W * (1 - math.cos(t)) + 0.065 * min(1.0, u * 6))      # 지금 보이는 틈
+        Ki.append((f, (g, 1.0, 1.0)))
+        Kt.append((f, (g, max(1e-3, W * math.sin(t)), 1.0)))
+        Kb.append((f, (g, max(1e-3, 1 - (1 - u) ** 2), 1.0)))
+    _keys(inner, "scale", Ki, "LINEAR")
+    _keys(tip, "scale", Kt, "LINEAR")
+    _keys(beam, "scale", Kb, "LINEAR")
 
 
 def vt_c_finger(k):
@@ -554,9 +598,9 @@ def vt_c_finger(k):
             for x in (0.6, 2.05, 3.5):
                 _rivet(q, x, 0.12, z, 0.17)
     d = _pivot(k, "door", (HX, 0, 0), door)
-    k.box((3.2, 0.1, 6.8), (0.45, -3.3, 3.5), LIGHT, rough=0.9, emit=1.0)
+    k.box((3.2, 0.1, 6.9), (0.45, -3.3, 3.45), LIGHT, rough=0.9, emit=1.0)
     A = [(1, 0), (4, 0), (6, 2.2), (8, 6.0), (11, 12.6), (14, 18.6), (18, 24.6), (22, 27.6), (24, 28.2), (25, 28.2)]
-    _beam(k, 1.02, 0.45, [(f, a / 28.2) for f, a in A])
+    _beam(k, 1.245, -1, W, A, "#8ea17c")
     _keys(d, "rotation_euler", [(f, (0, 0, -a)) for f, a in A], "LINEAR", deg=True)
     px, pz = 0.45, 4.45                                       # 닿는 자리
     h = _pivot(k, "hand", (px, 0.3, pz), lambda q: _pivot(q, "tilt", (0, 0, 0), lambda e: _point(e, KID, "#f6ecd2", "#8fb552"), rot=(24, 0, 0)), rot=(0, 48, 0))
@@ -725,7 +769,7 @@ def vt_c_hdoor(k):
     _bevel3(k, (0.62, 0.9, 7.0), (-2.72, -0.42, 3.5), WOOD_DK)
     k.box((2.4, 0.1, 6.8), (-1.75, -2.6, 3.5), "#ffd070", rough=0.9, emit=1.0)
     O = [(1, 0), (30, 0), (32, 2.2), (34, 6.6), (36, 12.0), (38, 16.8), (40, 19.2), (42, 19.8), (43, 19.8)]
-    _beam(k, -2.05, 0.32, [(f, a / 19.8) for f, a in O])
+    _beam(k, -2.41, 1, W, O, "#c79a92", 0.3)
     _keys(d, "rotation_euler", [(f, (0, 0, a)) for f, a in O], "LINEAR", deg=True)
     tx, tz = HX - 4.30, 3.76                                  # 자물쇠 바로 아래
     a = _pivot(k, "keyhand", (tx, 0.55, tz), lambda q: _pivot(q, "tilt", (0, 0, 0), _keyhand, rot=(20, 0, 0)), rot=(0, 44, 0))

@@ -552,7 +552,7 @@ BEATS = [
     # 61 우리는 한 번도, / 공격하지 않았다.
     B(BR, {"br": [2.4, 3.0, 8], "ro": [0.0, 4.8, 0], "so": [-2.5, 3.4, 350]}, look=BM,
       do=[fc("br", "smile"), fc("ro", "smile"), fc("so", "laugh"), hold("ro", "sd_hsh_roan", 0), ps("ro", SHN), hold("so", "sd_hshield", 0), ps("so", SHP), *st("br")],
-      props=[FULL(0.0, 3.6, 0.0, 9.0, 9.0)], shots=V(0.64, 3, 53),
+      props=[FULL(0.0, 3.6, 0.0, 10.4, 9.2)], shots=V(0.64, 3, 53),
       sfx=[["sd_birds", 0.0, 0.35], ["sd_ding", 0.0, 0.35]]),
     # 62 그리고 아무도, / 다치지 않았다.
     B(BR, {"so": [2.0, 4.0, 10], "ge": [-1.9, 3.0, 345]}, look=BM,
@@ -590,7 +590,7 @@ BEATS = [
       sfx=[["sd_comic", "w3", 0.45]]),
     # 68 기사: 사실, / 허리가, 너무 아파.
     B(BR, {"br": [2.1, 3.6, 10], "ro": [-1.6, 4.0, 350]}, look=BM,
-      do=[fc("br", "whisper"), fc("br", "pain", "w1"), ps("br", {"torso.pitch": 18, "head.nod": -6, "arms.swing": (-28, -28), "arms.raise": (-4, -4)}), fc("ro", "laugh"), ps("ro", {**LAUGH, "arms.swing": (30, 30)})],
-      props=[P("sd_pile", 0.0, -1.6, 0.0, name="pl", scale=1.2), FULL(0.1, 3.4, 0.0, 9.0, 9.0)], shots=V(0.64, 3, 53),
+      do=[fc("br", "whisper"), fc("br", "pain", "w1"), *shake("br", {"torso.pitch": 14, "head.nod": -4, "arms.swing": (-24, -24), "arms.raise": (-4, -4)}, {"torso.pitch": 22, "head.nod": -10, "arms.swing": (-32, -32), "arms.raise": (-4, -4)}, 0.0, 9, 0.5), fc("ro", "laugh"), *shake("ro", {**LAUGH, "arms.swing": (24, 24)}, {**LAUGH, "arms.swing": (38, 38), "head.nod": -12}, 0.15, 12, 0.36)],
+      props=[P("sd_pile", 0.0, -1.6, 0.0, name="pl", scale=1.2), FULL(0.5, 3.4, 0.0, 10.2, 9.2)], shots=V(0.64, 3, 53),
       sfx=[["sd_comic", 0.0, 0.5], ["sd_hero", 0.8, 0.35]]),
 ]

@@ -170,12 +170,12 @@ BEATS = [
       props=[FULL(0.0, 0.6, 0.0, 10.4, 11.0)], shots=V(0.66, 4, 56),
       sfx=[["sd_wind", 0.0, 0.5], ["sd_pop", "w2", 0.4]]),
     # 7 금방, 끝날 줄 알았다.
-    B(FI, {"ro": [1.6, 4.6, 10], "so": [-1.7, 4.4, 350]}, look=FD,
+    B(FI, {"ro": [1.95, 4.6, 10], "so": [-2.05, 4.4, 350]}, look=FD,
       do=[fc("ro", "smug"), hold("ro", "sd_hsword", 0), ps("ro", {"rarm.swing": 34, "rarm.raise": 16, "larm.swing": 4}), fc("so", "laugh"), *shake("so", FISTS, {**FISTS, "arms.swing": (28, 28)}, 0.0, 6, 0.3)],
-      shots=[duo(0, ["ro", "so"], 0.46, 0, 2)],
+      shots=[duo(0, ["ro", "so"], 0.42, 0, 2)],
       sfx=[["sd_ding", 0.0, 0.35]]),
     # 8 깡! / 칼이, 휘어졌다.
-    B(BR, {"brp": [1.9, 2.4, 5], "so": [-1.9, 4.8, 205]}, look=BD, text="깡.",
+    B(BR, {"brp": [1.9, 2.4, 5], "so": [-2.3, 4.2, 248]}, look=BD, text="깡.",
       do=[fc("brp", "neutral"), hold("brp", "sd_hshield", 0), ps("brp", SHB), *swing("so", "sd_hsword", "w0", -0.15)],
       props=[P("sd_clang", 0.5, 4.6, 2.9, name="cl", delay=0.1), FULL(0.0, 3.2, 0.0, 8.0, 8.8)], shots=V(0.64, 3, 53),
       sfx=[["sd_clang", 0.08, 0.6]]),
@@ -536,9 +536,9 @@ BEATS = [
       props=[P("sd_troops_sh", 0.0, 0.0, 0.0, name="tr"), FULL(0.0, 2.6, 0.0, 9.8, 9.6)], shots=V(0.66, 4, 56),
       sfx=[["sd_hero", 0.0, 0.65], ["sd_cheer", 0.3, 0.35]]),
     # 59 대장은 밤새 쏘다가, / 털썩, 주저앉았다.
-    B(FI, {"ge": [2.2, 3.8, 5]}, look=FS, text="대장은 밤새 쏘다가,",
+    B(FI, {"ge": [1.7, 3.8, 5]}, look=FS, text="대장은 밤새 쏘다가,",
       do=[fc("ge", "dizzy"), *shake("ge", {**TIRED, "torso.pitch": 12, "head.nod": -20}, {**TIRED, "torso.pitch": 18, "head.nod": -26}, 0.0, 6, 0.5)],
-      props=[P("sd_cannon", -1.9, 3.0, 0.0, name="cn"), P("sd_smoke", -1.9, 4.8, 2.4, name="sm"), P("sd_sweat", 2.2, 3.8, 6.4, name="sw"), FULL(0.2, 3.2, 0.0, 8.6, 9.0)], shots=V(0.62, 2, 53),
+      props=[P("sd_cannon", -2.4, 3.0, 0.0, name="cn"), P("sd_smoke", -2.4, 4.8, 2.4, name="sm"), P("sd_sweat", 1.7, 3.8, 6.4, name="sw"), FULL(-0.1, 3.2, 0.0, 9.4, 9.2)], shots=V(0.62, 2, 53),
       sfx=[["sd_boom2", 0.0, 0.5], ["sd_boom2", 0.7, 0.45], ["sd_boom2", 1.3, 0.35]]),
     B(FI, {"ge": [0.0, 3.6, 0]}, look=FM, text="털썩, 주저앉았다.",
       do=[sitf("ge", "dizzy"), ps("ge", {"arms.swing": (20, 20), "arms.raise": (12, 12), "head.tilt": 8, "head.nod": -14})],

@@ -163,9 +163,9 @@ def snow(y=-1.0):
 
 BEATS = [
     # 1 범인이, 탐정을 고용했다.
-    O({"dr": [1.9, 3.4, 25], "hs": [-1.9, 3.8, 335]}, props=[FULL(0.0, 3.6, 0.0, 8.4, 8.6)],
+    O({"dr": [2.35, 2.9, 25], "hs": [-2.35, 4.2, 335]}, props=[FULL(0.0, 3.6, 0.0, 8.4, 8.6)],
       do=[fc("dr", "teary"), *ramp("dr", STILL, WRISTS, "w0", 0.0), fc("hs", "flustered"), ps("hs", NOPE2)],
-      shots=[vshot(0, size=0.70, el=3, fov=52)],
+      shots=[vshot(0, size=0.66, el=3, fov=52)],
       sfx=[["yr_clue", 0.0, 0.5], ["yr_fire", 0.0, 0.2]]),
     # 2 두루: 제가 범인입니다. / 제발, 증명해 주세요!
     O({"dr": [0.0, 4.2, 0]}, text="제가 범인입니다.",
@@ -262,9 +262,9 @@ BEATS = [
       sfx=[["yr_comic", 0.0, 0.45]]),
     C("yr_c_hat", OM, OF, text="그냥, 그렇게 하시오.", sfx=[["yr_hat", 0.1, 0.5], ["yr_hat", 0.9, 0.45]]),
     # 15 우리는, / 깜깜한 박물관으로 갔다.
-    M({"hs": [-1.5, 4.0, 350], "dr": [1.7, 3.0, 10]}, DK, [FULL(0.0, 3.0, 0.0, 8.0, 8.8)],
+    M({"hs": [-2.2, 4.2, 350], "dr": [2.2, 2.7, 10]}, DK, [FULL(0.0, 3.0, 0.0, 8.0, 8.8)],
       do=[fc("hs", "determined"), hold("hs", "yr_hlamp", 0), ps("hs", LAMPH), fc("dr", "worried"), ps("dr", {**PRAY, "head.nod": 4})],
-      shots=[vshot(0, size=0.70, el=4, fov=53)],
+      shots=[vshot(0, size=0.66, el=4, fov=53)],
       sfx=[["yr_steps_wood", 0.0, 0.5], ["yr_night", 0.0, 0.35]]),
     # 16 두루: 보세요. / 제 장갑에, 유리 가루가 있죠?
     M({"dr": [0.0, 4.2, 0]}, NI, shards=True, text="보세요.",
@@ -295,7 +295,7 @@ BEATS = [
     C("yr_c_print1", NI, el=6, text="토끼 모양이었다.", sfx=[["yr_clue", 0.1, 0.55]]),
     # 22 두루: 토, 토끼가, / 들어왔나 봐요!
     M({"dr": [0.0, 4.2, 0]}, NI, [P("yr_sweat", 0.0, 4.2, 4.9, name="sw")], shards=True,
-      do=[fc("dr", "flustered"), *ramp("dr", STILL, BUNNY, "w1", -0.2)],
+      do=[fc("dr", "flustered"), *ramp("dr", STILL, {**BUNNY, "arms.raise": (112, 112)}, "w1", -0.2)],
       shots=[solo(0, "dr", 0.44, 4, 0)],
       sfx=[["yr_comic", 0.4, 0.5]]),
     # 23 아저씨는, 범인이 아니었다. / 그런데 자꾸, 주먹을 감췄다.
@@ -303,7 +303,7 @@ BEATS = [
       do=[fc("hs", "suspicious"), *ramp("hs", STILL, THINK, "w0", 0.0)],
       shots=[solo(0, "hs", 0.52, 4, 0, amount=0.14)],
       sfx=[["yr_clue", 0.2, 0.45]]),
-    M({"dr": [1.7, 3.2, 15], "hs": [-2.2, 4.2, 320]}, DK, [FULL(0.0, 3.6, 0.0, 8.2, 8.6)], text="그런데 자꾸, 주먹을 감췄다.",
+    M({"dr": [2.0, 3.0, 15], "hs": [-2.4, 4.3, 320]}, DK, [FULL(0.0, 3.6, 0.0, 8.2, 8.6)], text="그런데 자꾸, 주먹을 감췄다.",
       do=[fc("dr", "shy"), *ramp("dr", STILL, BEHIND, "w1", 0.0), fc("hs", "suspicious"), ps("hs", CROSS)],
       shots=[vshot(0, size=0.62, el=3, fov=52)],
       sfx=[["yr_whoosh", 0.4, 0.4]]),
@@ -324,18 +324,18 @@ BEATS = [
       do=[fc("hs", "worried"), *st("hs")],
       shots=[solo(0, "hs", 0.58, 4, 0)],
       sfx=[["yr_silence", 0.0, 0.35]]),
-    M({"hs": [-1.8, 4.0, 335], "dr": [1.8, 3.2, 20]}, DK, [FULL(0.0, 3.6, 0.0, 8.0, 8.4)], shards=True, text="지금, 누구를, 감싸는 거예요?",
+    M({"hs": [-2.2, 4.2, 335], "dr": [2.2, 3.0, 20]}, DK, [FULL(0.0, 3.6, 0.0, 8.0, 8.4)], shards=True, text="지금, 누구를, 감싸는 거예요?",
       do=[fc("hs", "worried"), ps("hs", CHAT), fc("dr", "calm_sad"), ps("dr", {**HEARTH, "head.nod": 8})],
-      shots=[vshot(0, size=0.70, el=3, fov=52)],
+      shots=[vshot(0, size=0.66, el=3, fov=52)],
       sfx=[["yr_silence", 0.0, 0.3]]),
     # 29 아저씨는 말없이, / 내 발을, 내려다봤다.
     M({"dr": [0.0, 4.2, 0]}, DK, shards=True, text="아저씨는 말없이,",
       do=[fc("dr", "calm_sad"), ps("dr", HEARTH)],
       shots=[solo(0, "dr", 0.58, -4, 0, amount=0.12)],
       sfx=[["yr_silence", 0.0, 0.45]]),
-    M({"dr": [1.8, 3.2, 25], "hs": [-1.8, 4.0, 345]}, DK, [FULL(0.0, 3.6, 0.0, 8.0, 8.4)], shards=True, text="내 발을, 내려다봤다.",
+    M({"dr": [2.2, 3.0, 25], "hs": [-2.2, 4.2, 345]}, DK, [FULL(0.0, 3.6, 0.0, 8.0, 8.4)], shards=True, text="내 발을, 내려다봤다.",
       do=[fc("dr", "calm_sad"), *ramp("dr", STILL, DOWNL, "w0", 0.0), fc("hs", "neutral"), *st("hs")],
-      shots=[vshot(0, size=0.70, el=3, fov=52)],
+      shots=[vshot(0, size=0.66, el=3, fov=52)],
       sfx=[["yr_heart", 0.2, 0.5]]),
     # 30 나도 천천히, / 아래를 봤다.
     M({"hs": [0.0, 5.0, 0]}, DK, shards=True,
@@ -371,9 +371,9 @@ BEATS = [
       do=[fc("hs", "teary"), *st("hs")],
       shots=[solo(0, "hs", 0.58, -4, 0)],
       sfx=[["yr_silence", 0.0, 0.3]]),
-    M({"hs": [-1.8, 4.0, 335], "dr": [1.8, 3.2, 20]}, DK, [FULL(0.0, 3.6, 0.0, 8.0, 8.4)], shards=True, text="대신 잡혀가려고 했어요?",
+    M({"hs": [-2.2, 4.2, 335], "dr": [2.2, 3.0, 20]}, DK, [FULL(0.0, 3.6, 0.0, 8.0, 8.4)], shards=True, text="대신 잡혀가려고 했어요?",
       do=[fc("hs", "teary"), *ramp("hs", STILL, HEARTH, "w0", 0.0), fc("dr", "calm_sad"), fc("dr", "smile", "w2"), *st("dr")],
-      shots=[vshot(0, size=0.70, el=3, fov=52)],
+      shots=[vshot(0, size=0.66, el=3, fov=52)],
       sfx=[["yr_heart", 0.2, 0.4]]),
     # 37 두루: 십오 년 전, / 다들 나를, 도둑이라고 했어요.
     M({"dr": [0.0, 4.4, 0]}, WM, shards=True, text="십오 년 전,",
@@ -417,9 +417,9 @@ BEATS = [
       shots=[solo(0, "dr", 0.56, 4, 0, amount=0.16)],
       sfx=[["yr_warm", 0.0, 0.4]]),
     # 42 한설: 고마워요. / 그래도 탐정은, 거짓말을 못 해요.
-    M({"hs": [-1.7, 4.2, 330], "dr": [1.7, 3.4, 25]}, WM, [FULL(0.0, 3.8, 0.0, 7.8, 8.2)], shards=True, text="고마워요.",
+    M({"hs": [-2.1, 4.4, 330], "dr": [2.1, 3.1, 25]}, WM, [FULL(0.0, 3.8, 0.0, 7.8, 8.2)], shards=True, text="고마워요.",
       do=[fc("hs", "tearsmile"), ps("hs", PRAY), fc("dr", "smile"), *st("dr")],
-      shots=[vshot(0, size=0.70, el=3, fov=52)],
+      shots=[vshot(0, size=0.66, el=3, fov=52)],
       sfx=[["yr_heart", 0.0, 0.4]]),
     M({"hs": [0.0, 4.9, 0]}, WM, shards=True, text="그래도 탐정은, 거짓말을 못 해요.",
       do=[fc("hs", "smile"), fc("hs", "determined", "w2"), *ramp("hs", STILL, FIST, "w2", 0.0)],
@@ -473,17 +473,17 @@ BEATS = [
       do=[fc("hs", "smug"), ps("hs", CROSS)],
       shots=[solo(0, "hs", 0.54, -4, 0)],
       sfx=[["yr_clue", 0.0, 0.45]]),
-    M({"hs": [-2.0, 4.4, 330], "mj": [1.9, 3.4, 20]}, PR, [crowd(y=-0.8), FULL(0.0, 3.6, 0.0, 8.6, 9.2)], stand=None, text="진짜 새는, 해가 뜨면, 노래하죠.",
+    M({"hs": [-2.4, 4.6, 335], "mj": [2.3, 2.9, 15]}, PR, [crowd(y=-0.8), FULL(0.0, 3.6, 0.0, 8.6, 9.2)], stand=None, text="진짜 새는, 해가 뜨면, 노래하죠.",
       do=[fc("hs", "determined"), *ramp("hs", STILL, POINT, "w2", 0.0), fc("mj", "flustered"), ps("mj", NOPE)],
-      shots=[vshot(0, size=0.70, el=2, fov=53)],
+      shots=[vshot(0, size=0.66, el=2, fov=53)],
       sfx=[["yr_truth", 0.5, 0.5]]),
     # 51 창문으로, / 첫 햇살이, 들어왔다.
     M({}, DN, [mk("cv", 0.0, -8.0, 1.2, 6.4, 9.4)], stand=None, text="창문으로,",
       shots=[vshot(0, size=0.86, el=2, fov=50)],
       sfx=[["yr_sun", 0.0, 0.55]]),
-    M({"hs": [1.6, 0.6, 180], "dr": [-1.8, 0.8, 180]}, DN, [FULL(0.0, -2.0, 0.0, 8.6, 9.8)], stand=None, text="첫 햇살이, 들어왔다.",
+    M({"hs": [2.3, 1.0, 180], "dr": [-2.4, 0.2, 180]}, DN, [FULL(0.0, -2.0, 0.0, 8.6, 9.8)], stand=None, text="첫 햇살이, 들어왔다.",
       do=[*st("hs", "dr")],
-      shots=[vshot(0, size=0.66, el=5, fov=54)],
+      shots=[vshot(0, size=0.56, el=5, fov=54)],
       sfx=[["yr_sun", 0.0, 0.5]]),
     # 52 그러자 시장님 모자가, / 노래를 불렀다.
     C("yr_c_hat", DN, text="그러자 시장님 모자가,", sfx=[["yr_hat", 0.0, 0.5], ["yr_hat", 0.7, 0.5]]),
@@ -498,9 +498,9 @@ BEATS = [
       sfx=[["yr_comic", 0.0, 0.45], ["yr_birdsong_in", 0.6, 0.45]]),
     # 54 진짜 범인은, / 그렇게 잡혔다.
     C("yr_c_hat_open", DN, text="진짜 범인은,", sfx=[["yr_pop", 0.35, 0.65], ["yr_birdsong", 0.55, 0.55]]),
-    S({"mj2": [0.0, 4.2, 0], "dr": [3.0, 2.8, 15], "hs": [-3.0, 3.6, 28]}, SD, [crowd(y=-1.6), FULL(0.0, 3.4, 0.0, 12.0, 9.6)], text="그렇게 잡혔다.",
+    S({"mj2": [0.0, 4.4, 0], "dr": [3.5, 2.4, 15], "hs": [-3.7, 2.7, 25]}, SD, [crowd(y=-1.6), FULL(0.0, 3.4, 0.0, 12.0, 9.6)], text="그렇게 잡혔다.",
       do=[fc("mj2", "sulky"), ps("mj2", SAD), fc("dr", "smile"), ps("dr", {**STILL, "rarm.swing": 34, "rarm.raise": -20}), fc("hs", "proud"), hold("hs", "yr_hbird", 0), ps("hs", {**BIRDH, "arms.swing": (58, 58)})],
-      shots=[vshot(0, size=0.70, el=3, fov=54)],
+      shots=[vshot(0, size=0.56, el=3, fov=54)],
       sfx=[["yr_grab", 0.0, 0.55], ["yr_huff", 0.5, 0.4]]),
     # 55 그날부터는 자고 일어나도, / 발이 따뜻하다.
     O({"hs": [0.0, 4.8, 0]}, OW, text="그날부터는 자고 일어나도,",

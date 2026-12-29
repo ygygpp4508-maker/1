@@ -36,7 +36,7 @@ worker() {
       for try in 1 2; do [ $MODE = pv ] && rm -rf $O; mkdir -p $O; render $s $O $MODE && { ok=1; break; }; done
       if [ -z "$ok" ]; then rmdir "$C"; echo "FAIL $i"; tail -4 $O.log | cut -c1-300; sleep 5; continue; fi
       if [ $MODE = pv ]; then mkdir -p "$P/work/pv/$s"; rm -f "$P/work/pv/$s"/*.png; for f in $O/frames/*.png; do cp $f "$P/work/pv/$s/"; done
-      else ss=$(printf %02d $s); ffmpeg -v error -y -framerate 24 -i $O/frames/%04d.png -c:v libx264 -crf 10 -preset slow -pix_fmt yuv444p $O.mp4 && cp $O.mp4 "$P/render/$ss.tmp$$" && mv "$P/render/$ss.tmp$$" "$P/render/seg_$ss.mp4"; fi
+      else ss=$(printf %02d $s); ffmpeg -v error -y -framerate 24 -i $O/frames/%04d.png -c:v libx264 -crf 10 -preset slow -pix_fmt yuv444p $O.mp4 && D="$P/render"; [ ${i#*.} != 1 ] && D="$P/render/fix"; cp $O.mp4 "$D/$ss.tmp$$" && mv "$D/$ss.tmp$$" "$D/seg_$ss.mp4"; fi
       rm -rf $O; echo "$MODE $i 끝 $(TZ=Asia/Seoul date +%H:%M)"; break
     done
     [ -z "$got" ] && return

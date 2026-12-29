@@ -13,4 +13,4 @@ tar czf /home/user/r41/render_pack/41/patch_c.tgz -T /tmp/pack_c.lst; wc -l < /t
 # 공유 폴더로 (바뀐 것만), 판 올리기: PUB=1
 if [ -n "$PUB" ]; then K="/mnt/project-files/41편_범인이_탐정을_고용했다/work/렌더팩"
   for p in /home/user/r41/render_pack/41/patch*.tgz; do cmp -s "$p" "$K/$(basename $p)" || { cp "$p" "$K/.tmp" && mv "$K/.tmp" "$K/$(basename $p)"; echo "올림 $(basename $p)"; }; done
-  cp /home/user/r41/shorts41/queue.sh "$K/"; echo $(( $(cat "$K/ver.txt") + 1 )) > "$K/ver.txt"; echo "판 $(cat "$K/ver.txt")"; fi
+  cp /home/user/r41/shorts41/queue.sh "$K/.q" && mv "$K/.q" "$K/queue.sh"; echo $(( $(cat "$K/ver.txt") + 1 )) > "$K/ver.txt"; echo "판 $(cat "$K/ver.txt")"; fi

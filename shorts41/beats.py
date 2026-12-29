@@ -234,7 +234,7 @@ BEATS = [
       shots=[vshot(0, size=0.70, el=3, fov=53)],
       sfx=[["yr_comic", 0.0, 0.35]]),
     # 11 그때 시장님이, / 높은 모자를 쓰고, 들이닥쳤다.
-    O({}, props=[P("yr_door_in", 0.0, 0.0, 0.0, name="dr"), P("vt_dust", 0.0, 1.6, 0.0, name="du", delay=0.35), mk("cv", 0.0, 0.0, 0.1, 3.9, 7.4)], text="그때 시장님이,",
+    O({}, props=[P("yr_door_in", 0.0, 0.0, 0.0, name="dr"), P("vt_dust", 0.0, 1.6, 0.0, name="du", delay=0.35), P("yr_snow", 0.0, 0.45, 0.2, name="sn", scale=0.27), P("yr_snow", 0.0, 0.45, 3.3, name="sn2", scale=0.25, delay=-0.7), mk("cv", 0.0, 0.0, 0.1, 3.9, 7.4)], text="그때 시장님이,",
       shots=[vshot(0, size=0.92, el=2, fov=50)],
       sfx=[["yr_door", 0.1, 0.65], ["yr_wind", 0.3, 0.35], ["yr_steps_wood", 0.5, 0.45]]),
     O({"mj": [1.0, 2.2, 10], "hs": [-2.3, 4.2, 325]}, props=[P("yr_door_in", 1.2, 0.0, 0.0, name="dr", delay=-1.5), FULL(-0.2, 3.4, 0.0, 8.8, 9.0)], text="높은 모자를 쓰고, 들이닥쳤다.",
@@ -274,7 +274,7 @@ BEATS = [
     C("yr_c_glove", NI, text="제 장갑에, 유리 가루가 있죠?", sfx=[["yr_glove", 0.0, 0.5], ["yr_tinkle", 0.45, 0.45]]),
     # 17 한설: 손바닥에만 있네요. / 깬 게 아니라, / 치운 거예요.
     M({"hs": [0.0, 4.8, 0]}, NI, shards=True, text="손바닥에만 있네요.",
-      do=[fc("hs", "suspicious"), hold("hs", "yr_hglass", 0), ps("hs", GLASS)],
+      do=[fc("hs", "suspicious"), hold("hs", "yr_hglass", 0), ps("hs", {**GLASS, "rarm.raise": 12})],
       shots=[solo(0, "hs", 0.50, -4, 0)],
       sfx=[["yr_clue", 0.1, 0.5]]),
     M({"dr": [1.3, 1.6, 350]}, DK, [P("yr_shards", -1.7, 3.0, 0.0, name="shards"), FULL(0.0, 1.8, 0.0, 7.2, 8.0)], text="깬 게 아니라, 치운 거예요.",
@@ -461,7 +461,7 @@ BEATS = [
       sfx=[["yr_steps_wood", 0.0, 0.4], ["yr_clue", 0.7, 0.4]]),
     # 49 시장: 그만! / 곧, 해가 뜬단 말이오!
     M({"mj": [0.0, 4.2, 0]}, PR, [crowd(y=-0.8)], stand=None, text="그만.",
-      do=[fc("mj", "rage"), *ramp("mj", STILL, SPREAD, "w0", 0.0)],
+      do=[fc("mj", "rage"), *ramp("mj", STILL, {"arms.swing": (16, 16), "arms.raise": (52, 52), "head.nod": -2}, "w0", 0.0)],
       shots=[solo(0, "mj", 0.50, -4, 0, amount=0.14)],
       sfx=[["yr_stomp", 0.0, 0.6]]),
     M({"mj": [0.0, 4.2, 0]}, PR, [crowd(y=-0.8), P("yr_sweat", 0.0, 4.2, 4.3, name="sw")], stand=None, text="곧, 해가 뜬단 말이오.",

@@ -25,8 +25,12 @@ render() {   # render <장면> <출력 폴더> <pv|main>
     FSTEP=$st SEG=$i /tmp/bvenv/bin/python run.py clips/zero_score/story.py --out $O --res 540x960 --samples 8 --quality final --frames $a-$n --sheet-only >> $O.log 2>&1
     [ $(ls $O/frames/*.png 2>/dev/null | wc -l) -ge 2 ]
   else
-    RESUME=1 CHUNK=12 SEG=$i /tmp/bvenv/bin/python run.py clips/zero_score/story.py --out $O --res 720x1280 --samples 8 --quality final ${r:+--frames $r} --sheet-only >> $O.log 2>&1
-    [ -n "$r" ] && { [ $(ls $O/frames/*.png 2>/dev/null | wc -l) = $(( ${r#*-} - ${r%-*} + 1 )) ]; return; }
+    if [ -n "$r" ]; then local x y z=${r#*-}; mkdir -p $O/frames      # 조각: 10장씩 새로 띄우고, 있는 장은 건너뜀 (한 번에 다 그리면 메모리 오류)
+      for x in $(seq ${r%-*} 10 $z); do y=$((x+9)); [ $y -gt $z ] && y=$z
+        while [ $x -le $y ] && [ -s $O/frames/$(printf %04d $x).png ]; do x=$((x+1)); done; [ $x -gt $y ] && continue
+        RESUME=1 SEG=$i /tmp/bvenv/bin/python run.py clips/zero_score/story.py --out $O --res 720x1280 --samples 8 --quality final --frames $x-$y --sheet-only >> $O.log 2>&1
+      done; [ $(ls $O/frames/*.png 2>/dev/null | wc -l) = $(( z - ${r%-*} + 1 )) ]; return; fi
+    RESUME=1 CHUNK=12 SEG=$i /tmp/bvenv/bin/python run.py clips/zero_score/story.py --out $O --res 720x1280 --samples 8 --quality final --sheet-only >> $O.log 2>&1
     n=$(/tmp/bvenv/bin/python -c "import json;print(len(json.load(open('$O/bake.json'))['frames']))"); [ "$n" = "$(ls $O/frames/*.png 2>/dev/null | wc -l)" ]
   fi
 }

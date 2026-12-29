@@ -212,7 +212,7 @@ BEATS = [
     C("yr_c_fall", DK, text="마을의 보물인, 유리새가 깨졌다.", sfx=[["yr_whoosh", 0.0, 0.3], ["yr_break", 0.45, 0.6]]),
     # 8 황금 심장을 품고, / 해가 뜨면, 노래하는 새다.
     C("yr_c_bird", DN, text="황금 심장을 품고,", sfx=[["yr_heart", 0.0, 0.55]]),
-    M({}, DN, [P("yr_beam", 0.0, -8.0, 0.0, name="bm"), P("yr_note", 0.0, -2.6, 4.2, name="nt"), FULL(0.0, -3.0, 0.0, 6.6, 8.6)], stand="yr_stand_bird", text="해가 뜨면, 노래하는 새다.",
+    M({}, DN, [P("yr_note", 0.0, -2.6, 4.2, name="nt"), FULL(0.0, -3.0, 0.0, 6.6, 8.6)], stand="yr_stand_bird", text="해가 뜨면, 노래하는 새다.",
       shots=[vshot(0, size=0.66, el=3, fov=52)],
       sfx=[["yr_birdsong", 0.0, 0.5]]),
     # 9 두루: 제가 깼다는데, / 아무도, 안 믿어 줘요!
@@ -303,9 +303,9 @@ BEATS = [
       do=[fc("hs", "suspicious"), *ramp("hs", STILL, THINK, "w0", 0.0)],
       shots=[solo(0, "hs", 0.52, 4, 0, amount=0.14)],
       sfx=[["yr_clue", 0.2, 0.45]]),
-    M({"dr": [1.7, 3.2, 15], "hs": [-2.2, 4.2, 320]}, DK, [FULL(0.0, 3.6, 0.0, 8.2, 8.6)], shards=True, text="그런데 자꾸, 주먹을 감췄다.",
+    M({"dr": [1.7, 3.2, 15], "hs": [-2.2, 4.2, 320]}, DK, [FULL(0.0, 3.6, 0.0, 8.2, 8.6)], text="그런데 자꾸, 주먹을 감췄다.",
       do=[fc("dr", "shy"), *ramp("dr", STILL, BEHIND, "w1", 0.0), fc("hs", "suspicious"), ps("hs", CROSS)],
-      shots=[vshot(0, size=0.70, el=3, fov=52)],
+      shots=[vshot(0, size=0.62, el=3, fov=52)],
       sfx=[["yr_whoosh", 0.4, 0.4]]),
     # 25 한설: 그 손, 펴 보세요.
     M({"hs": [0.0, 4.8, 0]}, DK, shards=True,
@@ -481,7 +481,7 @@ BEATS = [
     M({}, DN, [mk("cv", 0.0, -8.0, 1.2, 6.4, 9.4)], stand=None, text="창문으로,",
       shots=[vshot(0, size=0.86, el=2, fov=50)],
       sfx=[["yr_sun", 0.0, 0.55]]),
-    M({"hs": [1.6, 0.6, 180], "dr": [-1.8, 0.8, 180]}, DN, [P("yr_beam", 0.0, -8.0, 0.0, name="bm"), FULL(0.0, -2.0, 0.0, 8.6, 9.8)], stand=None, text="첫 햇살이, 들어왔다.",
+    M({"hs": [1.6, 0.6, 180], "dr": [-1.8, 0.8, 180]}, DN, [FULL(0.0, -2.0, 0.0, 8.6, 9.8)], stand=None, text="첫 햇살이, 들어왔다.",
       do=[*st("hs", "dr")],
       shots=[vshot(0, size=0.66, el=5, fov=54)],
       sfx=[["yr_sun", 0.0, 0.5]]),

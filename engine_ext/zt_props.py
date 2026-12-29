@@ -76,12 +76,23 @@ _BODY = [(2.70, 0.30), (3.02, 0.46), (3.36, 1.50), (3.60, 3.10), (3.56, 4.70), (
 _DZ, _DR, _SY = 2.98, 2.40, 0.82                              # 배 문 가운데 높이, 안쪽 반지름, 몸의 앞뒤 납작함
 
 
+def _spot(k, u0, v0, au, av, R, col, **m):
+    """눈알에 딱 붙는 타원 점 (각도 자리 u0, v0, 반지름 au, av). 가장자리만 눈알 속으로 파묻어 테두리가 또렷함."""
+    prof = [(t / 12, R) for t in range(12)] + [(0.96, R - 0.004), (0.985, R - 0.014), (1.0, 0.80)]
+    ob = _lathe(k, prof, col, sides=72, **m)
+    for v in ob.data.vertices:
+        u, w, r = u0 - au * v.co.x, v0 + av * v.co.y, v.co.z
+        v.co = (r * math.sin(u) * math.cos(w), r * math.cos(u) * math.cos(w), r * math.sin(w))
+    ob.data.update()
+    return ob
+
+
 def _eye(k, s, lids):
     """동그란 청록 눈 (원점 = 눈알 가운데). lids = [(프레임, 눈꺼풀 각도)] : 65 뜸, 5 반쯤, -72 감음."""
     e = k.sphere(0.82, (0, 0, 0), GLASS, rough=0.18)
     k.torus(0.97, 0.15, (0, 0.10, 0), GOLD, seg=72, ring=16, rot=(90, 0, 0), rough=0.3)
-    k.sphere(1.0, (-0.13 * s, 0.70, -0.02), "#173a3e", scale=(0.36, 0.13, 0.44), rough=0.25)
-    k.sphere(1.0, (-0.13 * s + 0.12, 0.80, 0.17), "#ffffff", scale=(0.11, 0.055, 0.13), rough=0.4, emit=0.4)
+    _spot(k, -0.13 * s, -0.02, 0.44, 0.54, 0.842, "#173a3e", rough=0.25)
+    _spot(k, -0.13 * s + 0.15, 0.20, 0.135, 0.16, 0.851, "#ffffff", rough=0.4, emit=0.4)
     n = 14
     prof = [(0.895 * math.sin(math.pi / 2 * i / n), 0.895 * math.cos(math.pi / 2 * i / n)) for i in range(n + 1)]
     prof += [(0.855 * math.cos(math.pi / 2 * i / n), 0.855 * math.sin(math.pi / 2 * i / n)) for i in range(n + 1)]

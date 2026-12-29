@@ -202,7 +202,7 @@ BEATS = [
       do=[fc("tj", "cheer"), *ramp("tj", STILL, OPENS, "w0", 0.0)],
       shots=[solo(0, "tj", 0.44, -4, 0, amount=0.12)], sfx=[["zt_fanfare", 0.0, 0.4]]),
     H({"tj": [2.4, 2.6, 15], "k2": [-2.3, 4.0, 345]}, HD, [FULL(0.0, 3.2, 0.0, 8.6, 8.8)], text="너는 이제, 천재의 나라로 간다.",
-      do=[fc("tj", "smile"), *ramp("tj", STILL, {**UPH, "rarm.raise": 84}, "w0", 0.0), fc("k2", "excited"), ps("k2", PRAY)],
+      do=[fc("tj", "smile"), *ramp("tj", STILL, {"rarm.swing": 72, "rarm.raise": 36, "larm.swing": 8, "head.nod": -4}, "w0", 0.0), fc("k2", "excited"), ps("k2", PRAY)],
       shots=V(0.68, 2), sfx=[["zt_star", 0.4, 0.4]]),
     # 6 모두, 박수를 쳤다. / 그런데 돌아온 아이는, 없었다.
     H({"bm": [0.0, 4.6, 0], "k5": [2.9, 2.6, 15], "k6": [-2.9, 2.6, 345]}, HD, [FULL(0.0, 3.6, 0.0, 8.6, 8.0)], text="모두, 박수를 쳤다.",
@@ -266,7 +266,7 @@ BEATS = [
     C("zt_c_letter5", RN, "zt_room", sfx=[["zt_pop1", 0.17, 0.6], ["zt_pop2", 0.54, 0.6], ["zt_pop3", 0.92, 0.6], ["zt_pop4", 1.29, 0.6], ["zt_pop5", 1.67, 0.65]]),
     # 17 그날부터 나는, / 백 문제를, 전부 틀렸다.
     H({"hs": [2.0, 7.0, 34]}, HD, lift=None, text="그날부터 나는,",
-      do=[fc("hs", "determined"), hold("hs", "zt_hpencil", 0), *ramp("hs", STILL, PENH, "w0", 0.0)],
+      do=[fc("hs", "determined"), hold("hs", "zt_hpencil", 0), ps("hs", PENH)],
       shots=[solo(0, "hs", 0.40, 48, 2, amount=0.10)], sfx=[["zt_truth", 0.0, 0.5]]),          # 뒤 벽에 "임금님 오시는 날" 벽보
     C("zt_c_rows", HD, text="백 문제를, 전부 틀렸다.", sfx=[["zt_slash", x, 0.45] for x in (0.02, 0.17, 0.38, 0.54, 0.75, 0.92, 1.13, 1.29)]),
     # 18 찍으면, 안 된다. / 찍으면, 스무 개는 맞는다.
@@ -299,7 +299,7 @@ BEATS = [
     H({"tj": [0.0, 4.4, 0]}, HK, text="영점이라고?",
       do=[fc("tj", "shock"), ps("tj", {**STILL, "torso.pitch": 6})],
       shots=[solo(0, "tj", 0.56, -4, 0, amount=0.14)], sfx=[["zt_alarm", 0.1, 0.45]]),
-    H({"tj": [2.5, 2.8, 25], "hs": [-2.5, 4.4, 345]}, HK, [P("vt_hit", 0.0, 0.6, 3.6, name="ht"), FULL(0.0, 3.4, 0.0, 8.6, 9.0)], text="너, 답을 전부 아는구나.",
+    H({"tj": [2.5, 2.8, 25], "hs": [-2.5, 4.4, 345]}, HK, [P("vt_hit", 0.0, -3.4, 4.6, name="ht"), FULL(0.0, 3.4, 0.0, 8.6, 9.0)], text="너, 답을 전부 아는구나.",
       do=[fc("tj", "rage"), *ramp("tj", STILL, POINT, "w0", 0.0), fc("hs", "shock"), ps("hs", {**FLINCH, "head.nod": 2})],
       shots=V(0.68, 2), sfx=[["zt_truth", 0.1, 0.6]]),
     # 23 들켰다. / 나는, 황금 엘리베이터에 태워졌다.
@@ -357,7 +357,7 @@ BEATS = [
       shots=V(0.68, 2), sfx=[["zt_stomp", 0.0, 0.5]]),
     # 31 온 나라 사람들이, / 기계 앞에 모였다.
     Z({"kg": [0.0, 3.8, 0], "v1": [3.2, 2.0, 15], "v2": [-3.2, 2.0, 345]}, PD, [crowd(y=-1.4), FULL(0.0, 2.8, 0.0, 9.4, 8.2)], mach=None, text="온 나라 사람들이,",
-      do=[fc("kg", "smile"), *shake("kg", WAVEH2, {**WAVEH2, "rarm.raise": 96}, 0.0, 6, 0.3), *fcs("happy", "v1", "v2"), *st("v1", "v2")],
+      do=[fc("kg", "smile"), *shake("kg", {"rarm.swing": 72, "rarm.raise": 30, "larm.swing": 8}, {"rarm.swing": 72, "rarm.raise": 50, "larm.swing": 8}, 0.0, 6, 0.3), *fcs("happy", "v1", "v2"), *st("v1", "v2")],
       shots=V(0.70, 4, 54), sfx=[["zt_fanfare", 0.0, 0.5], ["zt_clap", 0.3, 0.4]]),
     Z({}, PD, [P("zt_steam", 0.0, -5.0, 9.4, name="stm"), FULL(0.0, -5.0, 0.0, 9.6, 11.0)], text="기계 앞에 모였다.",
       shots=V(0.80, 2, 53), sfx=[["zt_machine", 0.0, 0.5], ["zt_steam", 0.2, 0.5]]),
@@ -383,7 +383,7 @@ BEATS = [
       shots=V(0.80, 2, 53), sfx=[["zt_horn", 0.0, 0.6], ["zt_sweet", 0.2, 0.6]]),
     # 36 임금님: 하늘은, 무슨 색이냐?
     Z({"kg": [0.0, 4.6, 0]}, PD, [crowd("zt_crowd_gasp", y=-1.0)], mach=None,
-      do=[fc("kg", "flustered"), *ramp("kg", STILL, {**UPH, "rarm.raise": 78, "head.nod": -4}, "w0", 0.0)],
+      do=[fc("kg", "flustered"), *ramp("kg", STILL, {"rarm.swing": 72, "rarm.raise": 36, "larm.swing": 8, "head.nod": -4}, "w0", 0.0)],
       shots=[solo(0, "kg", 0.44, -4, 0, amount=0.12)], sfx=[["zt_gasp", 0.0, 0.5], ["zt_ask", 0.6, 0.4]]),
     # 37 기계: 수박 맛이요.
     Z({}, PD, [P("zt_word_subak", 0.0, 0.0, 8.6, name="wd", scale=0.9), P("zt_melon", 0.0, 1.4, 3.5, name="sw", scale=0.9), FULL(0.0, -3.4, 0.0, 9.6, 11.4)], mach="zt_mach_talk",
@@ -469,7 +469,7 @@ BEATS = [
       do=[fc("bm", "teary"), ps("bm", PRAY)],
       shots=[solo(0, "bm", 0.54, 4, 0, amount=0.12)], sfx=[["zt_heart", 0.0, 0.45]]),
     H({"bm": [2.2, 3.8, 18], "hs": [-2.2, 4.4, 342]}, HW, [FULL(0.0, 4.0, 0.0, 7.6, 7.6)], text="그래서, 말린 거구나.",
-      do=[fc("bm", "tearsmile"), ps("bm", HEARTH), fc("hs", "smile"), *ramp("hs", STILL, WAVEH2, "w1", 0.0)],
+      do=[fc("bm", "tearsmile"), ps("bm", HEARTH), fc("hs", "smile"), *ramp("hs", STILL, {"rarm.swing": 60, "rarm.raise": 50}, "w1", 0.0)],
       shots=V(0.68, 3, 52), sfx=[["zt_warm", 0.0, 0.5]]),
     # 52 누나: 해솔아. 그런데 너, / 오십칠 번은, / 진짜 몰라서 틀렸지?
     H({"nu": [0.0, 4.8, 0]}, HW, text="해솔아. 그런데 너,",

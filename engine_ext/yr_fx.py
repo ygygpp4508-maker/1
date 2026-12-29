@@ -125,7 +125,7 @@ def _teardrop(kk, R, col="#8fd3f4", hi="#ffffff"):
 
 # ================================================================== 음표, 잠, 땀, 눈물, 반짝
 def yr_note(k):
-    """통통한 음표 셋이 살랑이며 떠오름 (48 반복, 폭 4, 높이 4.4, 원점 = 노래가 나오는 자리. 남색 테)."""
+    """통통한 음표 셋이 살랑이며 떠오름 (48 반복, 폭 5, 높이 4.6, 원점 = 노래가 나오는 자리. 남색 테)."""
     def note(kk, col, two):
         def part(grow, y, c, **kw):
             heads = ((0.0, 0.0), (-0.95, -0.12)) if two else ((0.0, 0.0),)
@@ -138,9 +138,9 @@ def yr_note(k):
                 _tube(kk, [(-0.27, 0, 1.18), (-0.46, 0, 1.00), (-0.74, 0, 0.80), (-0.76, 0, 0.48)], [0.10, 0.15, 0.12, 0.07], c, grow, y, **kw)
         part(0.10, -0.24, INK, rough=0.7)
         part(0.0, 0.0, col, rough=0.5, emit=0.25)
-    for i, (x0, col, two) in enumerate(((0.75, "#ffcf4a", False), (-0.35, "#7fd0f0", True), (-1.15, "#ff9aa8", False))):
+    for i, (x0, col, two) in enumerate(((1.25, "#ffcf4a", False), (0.12, "#7fd0f0", True), (-1.40, "#ff9aa8", False))):
         _rise(k, "note", lambda kk: note(kk, col, two), 48, i / 3.0,
-              lambda q: (x0 * (0.35 + 1.25 * q) + 0.24 * math.sin(TAU * q + 2 * i), 0.3 * i - 0.3, 0.2 + 3.3 * q),
+              lambda q: (x0 * (0.35 + 1.25 * q) + 0.24 * math.sin(TAU * q + 2 * i), 0.55 * (i - 1), 0.2 + 3.3 * q),
               lambda q: 0.95 * _bump(q, 0.22, 0.22), n=48, rot=lambda q: (0, 13 * math.sin(TAU * 2 * q + i), 0))
 
 
@@ -153,7 +153,7 @@ def _zed(kk, s, col):
 
 
 def yr_zzz(k):
-    """새근새근 자는 표시: 코끝에서 부풀었다 줄어드는 둥근 잠 방울 하나와 Z 셋이 화면 오른쪽 위로 떠오름 (48 반복, 폭 3.4, 높이 3.6, 원점 = 코끝)."""
+    """새근새근 자는 표시: 코끝에서 부풀었다 줄어드는 둥근 잠 방울 하나와 Z 셋이 화면 오른쪽 위로 떠오름 (48 반복, 폭 3.8, 높이 4.2, 원점 = 코끝)."""
     def bub(kk):
         R = 0.42
         kk_ob = _blob(kk, [(0, 0, 0, R)], "#bfe6fb", voxel=0.035, smooth=6, rough=0.3, emit=0.3)
@@ -165,13 +165,13 @@ def yr_zzz(k):
     _cyc(p, "location", lambda u: (-0.40 * f(u), 0.40 * f(u), -0.10 * f(u)), 48)
     for i in range(3):
         _rise(k, "zed", lambda kk: _zed(kk, 0.85, ("#dfe8ff", "#ffe39a", "#c9f0f6")[i]), 48, i / 3.0,
-              lambda q: (-0.65 - 1.75 * q - 0.16 * math.sin(TAU * 1.5 * q), -0.25, 0.55 + 2.5 * q),
-              lambda q: (0.55 + 0.55 * q) * _bump(q, 0.18, 0.16), n=48, rot=lambda q: (0, 10 + 9 * math.sin(TAU * q + 1), 0))
+              lambda q: (-0.65 - 2.2 * q - 0.14 * math.sin(TAU * 1.5 * q), -0.25, 0.55 + 3.1 * q),
+              lambda q: (0.52 + 0.44 * q) * _bump(q, 0.18, 0.16), n=48, rot=lambda q: (0, 10 + 9 * math.sin(TAU * q + 1), 0))
 
 
 def yr_sweat(k):
-    """머리 옆에서 톡톡 흐르는 땀방울 셋 (48 반복, 폭 3.2, 높이 1.9, 원점 = 머리 가운데. 얼굴 앞은 비움)."""
-    for i, (x, z, R, ph, dx) in enumerate(((-1.02, 0.62, 0.22, 0.0, -0.34), (1.02, 0.50, 0.19, 0.5, 0.34), (-1.30, 0.20, 0.16, 0.36, -0.28))):
+    """머리 옆에서 톡톡 흐르는 땀방울 셋 (48 반복, 폭 3.8, 높이 1.9, 원점 = 머리 가운데. 얼굴 앞은 비움)."""
+    for i, (x, z, R, ph, dx) in enumerate(((-1.02, 0.62, 0.22, 0.0, -0.34), (1.02, 0.50, 0.19, 0.5, 0.34), (-1.70, 0.14, 0.16, 0.45, -0.20))):
         _rise(k, "drop", lambda kk: _teardrop(kk, R), 48, ph,
               lambda q: (x + dx * q, 0.35, z + 0.25 * math.sin(math.pi * min(1.0, 1.6 * q)) - 0.95 * q * q), lambda q: _bump(q, 0.18, 0.18), n=48,
               rot=lambda q: (0, (-32 if x < 0 else 32) * (1 - 0.6 * q), 0))
@@ -222,7 +222,7 @@ def _snowfall(k, cols, ys, rr, seed, top=13.6, gap=4.6, loops=3):
     r = random.Random(seed)
     m = int(math.ceil(top / gap)) + 1
     for c, x0 in enumerate(cols):
-        y0, R, kind = r.uniform(*ys), r.uniform(*rr), (0, 1, 0)[c % 3]
+        y0, R, kind = r.uniform(*ys), r.uniform(*rr), (0, 1, 0, 0, 1, 0, 1, 0, 0, 0, 1, 0, 0, 1, 1, 0, 0)[c % 17]
         off, ph, sw, sp = (c * 0.7548777 + 0.1) % 1.0, r.uniform(0, TAU), r.uniform(0.25, 0.5), r.choice((-1, 1))
         for j in range(-loops, m):
             def st(u):
@@ -486,7 +486,7 @@ def _build(name):
 
 BUILDERS = {n: _build(n) for n in NAMES}
 SIZES = {
-    "yr_note": dict(size=(4.0, 1.0, 4.6)), "yr_snow": dict(size=(14.0, 3.6, 13.6)), "yr_snowf": dict(size=(12.6, 3.0, 13.6)), "yr_zzz": dict(size=(3.4, 1.0, 3.8)), "yr_beam": dict(size=(7.8, 13.9, 0.1)),
-    "yr_beam_on": dict(size=(7.8, 13.9, 0.1)), "yr_sweat": dict(size=(3.4, 0.6, 1.9)), "yr_shine": dict(size=(2.6, 0.4, 2.6)), "yr_tear": dict(size=(2.6, 0.4, 1.7)), "yr_stove": dict(size=(1.9, 1.9, 2.25)),
+    "yr_note": dict(size=(5.0, 1.8, 4.6)), "yr_snow": dict(size=(14.0, 3.6, 13.6)), "yr_snowf": dict(size=(12.6, 3.0, 13.6)), "yr_zzz": dict(size=(3.8, 1.0, 4.2)), "yr_beam": dict(size=(7.8, 13.9, 0.1)),
+    "yr_beam_on": dict(size=(7.8, 13.9, 0.1)), "yr_sweat": dict(size=(3.8, 0.6, 1.9)), "yr_shine": dict(size=(2.6, 0.4, 2.6)), "yr_tear": dict(size=(2.6, 0.4, 1.7)), "yr_stove": dict(size=(1.9, 1.9, 2.25)),
     "yr_snowman": dict(size=(3.2, 2.3, 3.75)), "yr_basin": dict(size=(3.6, 2.4, 2.6)), "yr_desk": dict(size=(4.2, 2.0, 3.5)),
 }

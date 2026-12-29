@@ -96,9 +96,22 @@ def bunny():
 
 
 # ------------------------------------------------------------------ 탐정 외투
+def _ss01(x):
+    x = np.clip(x, 0, 1)
+    return x * x * (3 - 2 * x)
+
+
 def coat():
     """캐러멜색 큰 외투: 앞이 활짝 열리고 자락이 다리 옆과 뒤를 따라 무릎까지. 큰 깃, 접은 소매, 뚜껑 주머니."""
     out = cloth("Torso", (COAT,), y0=-1.14, y1=1.075, size=lambda v: (1.13 + 0.05 * (2 * v - 1) ** 2, 0.76 + 0.05 * (2 * v - 1) ** 2), n=8, gap=lambda v: 0.4 - 0.04 * math.sin(math.pi * v), nv=50)
+    part, body, c, k = out[0]
+
+    def long_back():                                               # 뒤판만 조금 길게: 다리가 앞으로 나가도 허리 뒤로 잠옷이 안 보임
+        m = body()
+        V = np.array(m["verts"])
+        V[:, 1] -= 0.24 * _ss01((-0.7 - V[:, 1]) / 0.4) * _ss01((V[:, 2] - 0.25) / 0.3)
+        return DR._finish(V, m["faces"])
+    out[0] = (part, long_back, c, k)
     hem = lambda u, v: (1 if v > 0.9 else 0, 0.0, 0.0)
     for l, ph in zip(LEGS, (0.0, 1.1)):
         s = _side(l)
@@ -110,7 +123,9 @@ def coat():
                 f = z < 0.0
                 k_ = np.clip((0.28 - x) / 0.06, 0, 1) * f
                 V[:, 2] = z + (np.maximum(z, -0.4) - z) * k_
-                V[:, 0] = np.maximum(x, np.where(z > 0.3, -0.496, -0.44)) * s
+                V[:, 0] = np.maximum(x, np.where(z > 0.3, -0.496 if s > 0 else -0.57, -0.44)) * s
+                if s < 0:                                          # 뒤 가운데는 한쪽 자락이 다른 쪽 밑으로 겹쳐 틈이 안 보임
+                    V[:, 2] -= 0.07 * np.clip((-0.36 - x) / 0.1, 0, 1) * (z > 0.3)
                 return DR._finish(V, m["faces"])
             out.append((part, open_front, c, k))
     for s in (-1, 1):

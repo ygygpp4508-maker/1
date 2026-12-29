@@ -8,8 +8,8 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-SCENE = '''    O({"dr": [1.55, 3.6, 350], "hs": [-1.25, 5.6, 12]}, props=[FULL(0.1, 4.4, -1.6, 6.2, 7.4)],
-      do=[fc("dr", "teary"), ps("dr", {**WRISTS, "arms.raise": (-10, -10)}), fc("hs", "shock"), hold("hs", "yr_hglass", 0), ps("hs", {**GLASS, "rarm.raise": 40})],
+SCENE = '''    O({"dr": [1.5, 3.4, 10], "hs": [-1.25, 5.6, 12]}, props=[FULL(0.12, 4.4, -1.75, 6.5, 7.6)],
+      do=[fc("dr", "teary"), ps("dr", {**WRISTS, "arms.raise": (-10, -10)}), fc("hs", "shock"), hold("hs", "yr_hglass", 0), ps("hs", {**GLASS, "rarm.raise": 42, "head.nod": -2})],
       shots=[vshot(0, size=0.66, el=6, fov=50)]),
 '''
 b = open(os.path.join(HERE, "beats.py"), encoding="utf8").read()

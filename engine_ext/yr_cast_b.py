@@ -87,7 +87,7 @@ PK.HAT_FN["yrtall"] = (HAT_RIM, tall_hat)
 # ------------------------------------------------------------------ 두루
 def duru(young=False):
     M, D = ("#8A7458", "#6B5842") if young else (MOSS, MOSS_D)
-    HAIR, GREY = ("#4B3023", None) if young else ("#7B5E47", "#B5A797")
+    HAIR, GREY = ("#4B3023", None) if young else ("#7B5E47", "#9A8876")
     bz = WL.belly_z(1.0, 0.86, 0.54, -0.2, -0.42, 0.04, -0.76)
     ex = [(a, [(0, 0.27, 0, 1.24, 1.6, 1.24)], M) for a in ARMS]
     ms = [("Torso", lambda: WL.chest(1.14, 0.8), M, "grass"), paunch(M, 1.0, 0.86, 0.54), hoop(-0.94, 0.12, 1.19, 0.86, D)] + sad_brows("#3B261B" if young else "#6A4F3B")

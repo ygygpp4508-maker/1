@@ -20,8 +20,7 @@ def build(rng, lk):
     Y.window()
     # ---------------- 기둥, 돔 갈빗대, 등
     L = Y.LEN
-    cols = [4.75, 13.2, 21.4, 29.6, 38.0]
-    cols = [s for s in cols if s < L / 2 - 3.6]
+    cols = [4.75, 13.2, 21.4, 29.6, 37.9, L / 2 - 4.7]
     B, G = SB("yr_col"), SB("yr_lamp")
     lamps = []
     for s in cols:
@@ -29,10 +28,10 @@ def build(rng, lk):
             Y.column(B, t)
             Y.rib(B, t, Y.cr())
     for i, s in enumerate(cols):
-        if i in (0, 2, 4):
+        if i in (0, 2, 5):
             for t in (s, L - s):
                 p = Y.sconce(B, G, t, 6.7, on)
-                if i == 0:
+                if i in (0, 5):
                     lamps.append(p)
     for y in (2.4, 15.0):
         Y.chandelier(B, G, y, 11.6, on)
@@ -41,12 +40,12 @@ def build(rng, lk):
         o.visible_shadow = False
     # ---------------- 그림과 진열장 (기둥 사이마다)
     mids = [(a + b) / 2 for a, b in zip(cols, cols[1:])]
-    kinds = (("moon", "vase", "sun", "house"), ("hill", "sun", "moon", "vase"))
-    cs = (("vase", "bell", "crown", "clock"), ("crown", "clock", "vase", "bell"))
+    kinds = (("moon", "vase", "sun", "house", "hill"), ("hill", "sun", "moon", "vase", "sun"))
+    cs = (("vase", "bell", "crown", "clock", "bell"), ("crown", "clock", "vase", "bell", "vase"))
     for i, s in enumerate(mids):
         for j, t in enumerate((s, L - s)):
-            Y.painting(t, 5.6, 3.3, 4.0, kinds[j][i % 4])
-            Y.case(t, cs[j][i % 4])
+            Y.painting(t, 5.6, 3.3, 4.0, kinds[j][i])
+            Y.case(t, cs[j][i])
     Y.door()
     Y.outside(k, rng)
     Y.lights(k, lamps)

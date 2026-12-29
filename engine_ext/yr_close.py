@@ -28,6 +28,7 @@ SKIN, INK = "#f6cbab", "#2d2738"
 CARA, CARA_DK = "#c08a4e", "#94632f"
 WOOD, WOOD_HI, WOOD_DK = "#9a6a4a", "#a87858", "#6b442e"
 PLUM = "#5a3550"
+BERRY = "#a43a58"                                             # yr_props 의 전시 받침대 방석과 같은 붉은색
 
 
 # ================================================================== 도우미
@@ -85,7 +86,7 @@ def _star(k, r=1.0, T=0.17):
 
 
 # ------------------------------------------------------------------ 토끼 슬리퍼
-def _slipper(k, leg=True, L=4.4):
+def _slipper(k, leg=True, L=6.0):
     """토끼 슬리퍼 (바닥 z 0, 앞코 +y, 길이 3 + 귀). leg: 발목 잠옷이 뒤로 뻗음."""
     B = []
     for j in range(17):
@@ -117,7 +118,7 @@ def _slipper(k, leg=True, L=4.4):
     if leg:
         pr = [(0, -0.2), (0.52, -0.2), (0.66, 0.05), (0.80, 0.16), (0.86, 0.30), (0.80, 0.46), (0.74, 0.55), (0.80, 1.4), (0.90, L), (0, L)]
         k.sphere(1.0, (0, -0.60, 0.95), SKIN, scale=(0.52, 0.55, 0.50), rough=0.6)
-        _pivot(k, "leg", (0, -0.78, 1.18), lambda q: _paint(_crisp(_lathe(q, pr, PJ, sides=56, rough=0.95), 60), lambda x, y, z: _ramp([(0, PJ_DK), (0.6, PJ), (1, PJ_HI)], 0.55 + 0.35 * -y), rough=0.95), rot=(72, 0, 0))
+        _pivot(k, "leg", (0, -0.78, 1.18), lambda q: _paint(_crisp(_lathe(q, pr, PJ, sides=56, rough=0.95), 60), lambda x, y, z: _ramp([(0, PJ_DK), (0.6, PJ), (1, PJ_HI)], 0.55 + 0.35 * -y), rough=0.95), rot=(80, 0, 0))
 
 
 def yr_c_feet(k):
@@ -151,8 +152,8 @@ def _boot(k):
     _slab(k, _ell(0, 0.0, 1.46, 2.55, egg=0.12), 0.30, "#3c2a24", 0.0, 0.08)
     for y in (0.45, -0.15):                                   # 끈 둘
         _stube(k, [(1.34, y, 0.85), (0.8, y, 1.40), (0, y, 1.54), (-0.8, y, 1.40), (-1.34, y, 0.85)], [0.14] * 5, "#d9b98a", 5, sides=16, rough=0.8)
-    pr = [(0, 0), (0.90, 0), (1.05, 0.10), (1.12, 0.35), (1.05, 0.60), (0.94, 0.70), (1.0, 1.6), (1.12, 3.9), (0, 3.9)]
-    _pivot(k, "leg", (0, -1.20, 1.05), lambda q: _crisp(_lathe(q, pr, MOSS, sides=56, rough=0.95), 60), rot=(70, 0, 0))
+    pr = [(0, 0), (0.90, 0), (1.05, 0.10), (1.12, 0.35), (1.05, 0.60), (0.94, 0.70), (1.0, 1.6), (1.12, 3.9), (1.12, 6.0), (0, 6.0)]
+    _pivot(k, "leg", (0, -1.20, 1.05), lambda q: _crisp(_lathe(q, pr, MOSS, sides=56, rough=0.95), 60), rot=(80, 0, 0))
 
 
 def yr_c_print(k):
@@ -204,7 +205,7 @@ def yr_c_fist(k):
     """크림색 장갑 주먹이 천천히 펴지며 (1 -> 18) 손바닥 위의 별 단추가 보임. 뒤로 멈춤."""
     def b(q):
         J, th = _glove(q)
-        st = _pivot(q, "star", (0, 0.48, 0.14), lambda e: _star(e, 0.90), rot=(-90, 0, 180 + 12))
+        st = _pivot(q, "star", (0, 0.48, 0.14), lambda e: _star(e, 0.90), rot=(90, 0, 180 + 12))
         _keys(st, "scale", [(1, (0.45,) * 3), (5, (0.45,) * 3), (12, (1,) * 3), (19, (1,) * 3)], "LINEAR")
         T = [(1, 0), (3, 0.0), (5, 0.05), (7, 0.16), (9, 0.33), (11, 0.54), (13, 0.75), (15, 0.91), (17, 0.99), (18, 1.0), (19, 1.0)]
         for i, (p, p2, a) in enumerate(J):
@@ -410,7 +411,7 @@ def _sing(R, f0, n, cyc=False):
 
 def yr_c_bird(k):
     """진짜 유리새: 방석 위에서 금빛 심장이 뛰고 부리를 벌려 노래함 (48 반복)."""
-    _cushion(k, 2.35, 0.85)
+    _cushion(k, 2.35, 0.85, BERRY)
     R = {}
     b = _pivot(k, "bird", (0, 0, 0.72), lambda q: _pivot(q, "b", (0, 0, 1.36 * 1.46), lambda e: R.update(_bird(e)), rot=(0, 0, -20), scale=1.46))
     _sing(R, 1, 48, True)
@@ -431,8 +432,8 @@ def yr_c_fall(k):
     """가짜 유리새가 받침대에서 떨어져 (8 에 바닥에 닿음) 조각으로 흩어짐 (1 -> 14 뒤 멈춤)."""
     def b(k):
         X = 1.75
-        _crisp(_lathe(k, [(0, 0), (1.12, 0), (1.12, 0.35), (0.92, 0.50), (0.76, 0.62), (0.70, 2.7), (0.86, 2.86), (1.10, 2.98), (1.10, 3.30), (0, 3.30)], "#efe2c6", sides=64, rough=0.8), 40).location.x = X
-        _pivot(k, "cu", (X, 0, 3.26), lambda q: _cushion(q, 1.12, 0.42))
+        import yr_props                                       # 전시 받침대(yr_stand)와 똑같은 모양, 방석 윗면이 새 발밑에 오게 키움
+        _pivot(k, "stand", (X, 0, 0), yr_props._stand).scale = (1.20, 1.20, 1.50)
         p = _pivot(k, "bird", (X, 0, 4.92), lambda q: _bird(q, False), scale=0.95)
         A = [(1, X, 4.92, 0), (2, X - 0.15, 5.02, 8), (3, X - 0.50, 5.05, 22), (4, X - 1.0, 4.85, 42), (5, X - 1.55, 4.35, 66), (6, X - 2.05, 3.55, 92), (7, X - 2.5, 2.45, 118), (8, X - 2.9, 1.42, 140)]
         _keys(p, "location", [(f, (x, 0.1 * (f - 1), z)) for f, x, z, a in A], "LINEAR")
@@ -472,32 +473,39 @@ def yr_c_puzzle(k):
 
 # ------------------------------------------------------------------ 언 발
 def yr_c_ice(k):
-    """맨발 두 개가 푸르게 얼어 고드름이 달리고 덜덜 떪 (48 반복). 발바닥이 앞을 봄."""
+    """맨발 두 개가 푸르게 꽁꽁 얼어 발끝에 서리와 눈가루, 덜덜 떪 (48 반복). 발바닥이 앞을 봄."""
+    def icicle(q, x, y, z, r, L):
+        pr = [(0, -L), (0.16 * r, -0.96 * L), (0.55 * r, -0.62 * L), (0.88 * r, -0.25 * L), (r, 0), (0.7 * r, 0.12), (0, 0.16)]
+        _pivot(q, "ic", (x, y, z), lambda e: _lathe(e, pr, "#d8f1fb", sides=24, rough=0.15, emit=0.2))
     _bevel3(k, (5.8, 2.2, 0.75), (0, -0.2, 0.95), "#a8584e")
     for s in (1, -1):
         _box_b(k, (0.55, 0.9, 0.62), (s * 2.2, -0.2, 0.31), WOOD_DK, 0.08)
+    TOE = ((-0.78, 3.95, 0.45), (-0.11, 4.00, 0.335), (0.40, 3.86, 0.305), (0.82, 3.65, 0.28), (1.16, 3.38, 0.255))
     for s in (1, -1):
         def foot(q, s=s):
             B = []
-            for j in range(20):
-                u = j / 19.0
-                z = 0.62 + 2.55 * u
-                w = 0.50 - 0.10 * math.sin(math.pi * min(1, u * 1.6)) + 0.42 * _ease((u - 0.35) / 0.5)
-                B += [(s * 0.10 * math.sin(math.pi * u) + (-1 + 2 * i / 6) * w, -0.16 * math.sin(math.pi * u), z, 0.40, 0.46, 0.42) for i in range(7)]
-            for i, (x, z, r) in enumerate(((-0.86, 4.02, 0.43), (-0.20, 4.18, 0.31), (0.32, 4.08, 0.28), (0.77, 3.90, 0.26), (1.14, 3.64, 0.235))):
-                B += [(s * x, 0.02, z - 0.10 * j, r, r * 1.05, r) for j in range(6)]
-            ob = _blob(q, B, "#bcd8f0", voxel=0.06, smooth=4, rough=0.45)
-            _paint(ob, lambda x, y, z: _ramp([(0, "#f0c4b0"), (0.35, "#d3cfe0"), (0.7, "#9cc6ec"), (1, "#7fb4e6")], (z - 0.4) / 3.9), rough=0.45)
-            for x, z, r, L in ((-0.98, 3.55, 0.17, 0.85), (-0.52, 3.42, 0.20, 1.25), (0.02, 3.62, 0.16, 0.80), (0.52, 3.40, 0.19, 1.10), (1.05, 3.22, 0.15, 0.75)):     # 발가락 밑 고드름
-                pr = [(0, 0.16), (0.7 * r, 0.12), (r, 0), (0.80 * r, -0.30 * L), (0.42 * r, -0.70 * L), (0.10 * r, -0.97 * L), (0, -L)]
-                _pivot(q, "ic", (s * x, 0.50, z), lambda e: _paint(_lathe(e, pr[::-1], ICE_W, sides=24, rough=0.15, emit=0.2), lambda a, b, c: _ramp([(0, ICE), (1, ICE_W)], 1 + c / L), rough=0.15, emit=0.2))
-            _blob(q, [(s * (-0.90 + 0.30 * j), 0.0, 4.36 - 0.012 * j * j + (0.06 if j % 2 else 0), 0.26, 0.36, 0.13) for j in range(4)], "#f4fbff", voxel=0.05, smooth=4, rough=0.9)
-        p = _pivot(k, "foot", (s * 1.42, 0.1, 1.12), foot, rot=(0, 5 * s, 0), scale=1.13)
+            for j in range(40):
+                u = j / 39.0
+                z = 0.62 + 2.50 * u
+                w = 0.50 - 0.08 * math.sin(math.pi * min(1, u * 1.6)) + 0.40 * _ease((u - 0.35) / 0.5)
+                B += [(s * 0.10 * math.sin(math.pi * u) + (-1 + 2 * i / 10) * w, -0.16 * math.sin(math.pi * u), z, 0.40, 0.46, 0.42) for i in range(11)]
+            ob = _blob(q, B, "#bcd8f0", voxel=0.06, smooth=8, rough=0.5)
+            tint = lambda x, y, z: _ramp([(0, "#f3c6b2"), (0.35, "#d9cfe2"), (0.7, "#a9cdee"), (1, "#8fbfea")], (z - 0.4) / 3.9)   # noqa: E731
+            _paint(ob, tint, rough=0.5)
+            for i, (x, z, r) in enumerate(TOE):               # 동글동글한 발가락
+                ob = _blob(q, [(s * x, 0.10, z - 0.07 * j, r, r * 1.02, r) for j in range(5)], "#8fbfea", voxel=0.05, smooth=4, rough=0.5)
+                _paint(ob, tint, rough=0.5)
+                # 발끝에 얇게 얹힌 서리
+                a = 0.80 * r
+                _blob(q, [(s * x + a * math.sin(t) * math.cos(p), 0.10 + a * math.sin(t) * math.sin(p), z + a * math.cos(t) + 0.03, 0.27 * r + 0.045, 0.27 * r + 0.045, 0.27 * r + 0.03)
+                          for t, n in ((0, 1), (0.42, 8), (0.80 + 0.10 * (i % 2), 14)) for p in [TAU * m / n for m in range(n)]], "#f4fbff", voxel=0.045, smooth=5, rough=0.95)
+            for x, z, r in ((-0.55, 2.95, 0.10), (0.30, 3.02, 0.12), (0.72, 2.62, 0.09), (-0.20, 2.45, 0.08), (0.12, 1.75, 0.09)):   # 볼록한 눈가루
+                q.sphere(1.0, (s * x, 0.40 - 0.16 * math.sin(math.pi * (z - 0.62) / 2.5), z), "#f4fbff", scale=(r, 0.09, r), rough=0.95)
+        p = _pivot(k, "foot", (s * 1.36, 0.1, 1.17), foot, rot=(0, 5 * s, 0), scale=1.0)
         _keys(p, "rotation_euler", [(f, (0, 5 * s + (0, 2.6, 0, -2.6)[(f // 2 + (s > 0)) % 4] * (0.65 + 0.35 * math.cos(TAU * (f - 1) / 48)), 0)) for f in range(1, 50, 2)], "LINEAR", cyc=True, deg=True)
-        for i in range(3):                                    # 받침 앞의 고드름
-            r, L = 0.17 + 0.03 * (i % 2), 0.55 + 0.22 * ((i + (s > 0)) % 3)
-            pr = [(0, -L), (0.10 * r, -0.97 * L), (0.45 * r, -0.7 * L), (0.82 * r, -0.3 * L), (r, 0), (0.7 * r, 0.12), (0, 0.16)]
-            _pivot(k, "ic", (s * (0.55 + 0.85 * i), 0.92, 0.80), lambda e: _lathe(e, pr, "#d8f1fb", sides=24, rough=0.15, emit=0.2))
+        for i in range(2):                                    # 받침 앞의 작은 고드름
+            icicle(k, s * (0.75 + 1.35 * i), 0.92, 0.72, 0.15, 0.40 + 0.14 * ((i + (s > 0)) % 2))
+    _blob(k, [(x, 0.62, 1.32 + 0.03 * math.sin(3 * x), 0.30, 0.34, 0.10) for x in [-2.55 + 0.17 * i for i in range(31)]], "#f4fbff", voxel=0.06, smooth=6, rough=0.95)   # 받침 위 눈
 
 
 # ------------------------------------------------------------------ 잠옷과 별 단추
@@ -519,9 +527,12 @@ def yr_c_button(k):
         if i != 2:
             _pivot(k, "st", (0, 0.24, z), lambda q: _star(q, 0.58))
     z = Z[2]
-    for a, l in ((35, 0.42), (-25, 0.36), (160, 0.34)):       # 실밥
-        a = math.radians(a)
-        _stube(k, [(0, 0.06, z), (0.5 * l * math.sin(a), 0.20, z + 0.5 * l * math.cos(a)), (l * math.sin(a) + 0.05, 0.17, z + l * math.cos(a))], [0.05, 0.045, 0.04], "#e07a5a", 4, sides=10, rough=0.9)
+    def thread(q):                                            # 실밥
+        for a, l in ((35, 0.42), (-25, 0.36), (160, 0.34)):
+            a = math.radians(a)
+            _stube(q, [(0, 0, 0), (0.5 * l * math.sin(a), 0.14, 0.5 * l * math.cos(a)), (l * math.sin(a) + 0.05, 0.11, l * math.cos(a))], [0.05, 0.045, 0.04], "#e07a5a", 4, sides=10, rough=0.9)
+    t = _pivot(k, "thread", (0, 0.06, z), thread)
+    _keys(t, "scale", [(1, (1, 1, 1)), (10, (1, 1, 1)), (12, (0.45, 0.6, 0.45)), (15, (0.45, 0.6, 0.45))], "LINEAR")   # 단추 뒤로 눌려 숨음
 
     def hand(q):                                              # 원점 = 단추 가운데, 팔은 화면 오른쪽 아래로
         _star(q, 0.58)
@@ -555,7 +566,6 @@ def _hat(k, lid=True):
     ob = _crisp(_lathe(k, pr, HAT, sides=96, rough=0.75), 50)
     _paint(ob, lambda x, y, z: _ramp([(0, HAT_DK), (0.5, HAT), (1, HAT_HI)], (0.55 - 0.16 * x + 0.05 * y) if math.hypot(x, y) > 1.8 else 0.1), rough=0.75)
     _lathe(k, [(1.80, 0.62), (1.99, 0.66), (2.03, 1.02), (1.99, 1.40), (1.80, 1.44)], STAR, sides=96, rough=0.35)
-    _pivot(k, "bk", (0, 2.02, 1.03), lambda q: (_box_b(q, (1.05, 0.16, 1.05), (0, 0.02, 0), STAR_HI, 0.07), _box_b(q, (0.56, 0.12, 0.56), (0, 0.10, 0), HAT_DK, 0.05)))
 
 
 def _lid(k):
@@ -635,7 +645,7 @@ def yr_c_sun(k):
         k.box((11.98, 0.1, h0 * 0.9), (0, y - 0.08, h0 * 0.45), cols[0], rough=0.95)
     ridge(-1.9, ((-4.2, 3.0, 2.6), (-1.6, 2.2, 2.0), (1.9, 2.3, 2.1), (4.4, 3.4, 2.7)), 1.6, ("#7d86bd", "#e9dcec", "#fff0e2"), 0.10, 0.4)
     ridge(0.0, ((-5.4, 1.7, 2.4), (-2.6, 1.2, 2.0), (0.5, 0.9, 2.2), (3.2, 1.3, 2.0), (5.8, 1.9, 2.2)), 1.0, ("#93a0d2", "#e4e6f6", "#fdf4f2"), 0.08, 2.0, 1.5)
-    ob = _blob(k, [(x, 2.0, 0.15 + 0.20 * math.sin(0.9 * x + 1), 0.9, 1.1, 0.75) for x in [-5.1 + 0.6 * i for i in range(18)]], "#e8ecfa", voxel=0.12, smooth=8, rough=0.95)
+    ob = _blob(k, [(x, 2.0, 0.15 + 0.20 * math.sin(0.9 * x + 1), 0.9, 1.1, 0.75) for x in [-5.1 + 0.2 * i for i in range(52)]], "#e8ecfa", voxel=0.12, smooth=8, rough=0.95)
     for x, h in ((-4.6, 1.9), (-3.6, 1.4), (3.9, 1.5), (4.9, 2.1)):
         for j in range(3):
             _crisp(_lathe(k, [(0, 0), (0.62 - 0.15 * j, 0.0), (0.58 - 0.15 * j, 0.10), (0.06, 0.52 * h - 0.06 * j), (0, 0.54 * h - 0.06 * j)], ("#4d6a86", "#5d7c96", "#e8eefb")[j], sides=32, rough=0.95), 50).location = (x, 2.1, 0.62 + 0.30 * h * j)

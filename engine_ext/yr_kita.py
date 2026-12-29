@@ -180,6 +180,10 @@ def shell():
     a = arch(h, SILL, SPR)[1:-1]
     q(a, [(x, TOP + 0.1) for x, _ in a])
     K.smooth(B.build(), 40)
+    B = SB("yr_seal")                                                                      # 평평한 벽과 둥근 벽의 이음 뒤를 막아 빛이 새지 않게
+    for s in (-1, 1):
+        slab(B, (s * FLAT, YB - 0.6, TOP / 2), 1.3, TOP + 1.0, 0.35, P(PLUM2), 0.05, 0.02)
+    done(B)
     B = SB("yr_reveal")
     o = arch(h, SILL, SPR)
     o.append(o[0])
@@ -244,7 +248,7 @@ def window():
     tube(B, [(r2 * math.cos(math.pi * i / 16), y, SPR + r2 * math.sin(math.pi * i / 16)) for i in range(17)], r, m, 14, 2)
     for t in (36, 72, 108, 144):
         a = math.radians(t)
-        capsule(B, (r2 * math.cos(a), y, SPR + r2 * math.sin(a)), (h * math.cos(a), y, SPR + h * math.sin(a)), r, m, 14)
+        capsule(B, (r2 * math.cos(a), y, SPR + r2 * math.sin(a)), ((h + 0.14) * math.cos(a), y, SPR + (h + 0.14) * math.sin(a)), r, m, 14)
     done(B, 50)
 
 
@@ -394,11 +398,23 @@ OUT = {"night": ("#4a5c9c", "#b4c6ee", "#8ea4d8", "#33507a", 1.3), "dark": ("#38
        "dawn": ("#a06c8c", "#ffd8c4", "#ecc0c4", "#6f7a88", 0.0), "warm": ("#54609c", "#b4c0e6", "#98a6d8", "#3c5480", 1.4)}
 
 
+def mt_mat(k, i, rock, snow, x, h):
+    """둥근 동화풍 눈 산: 위쪽 절반은 눈, 경계는 크게 물결침 (재질 안의 색만)."""
+    def mk(nm):
+        n = K.Nodes(nm, 0.95, 0.03)
+        mm = n.math
+        w = mm("ADD", mm("MULTIPLY", mm("SINE", mm("MULTIPLY", n.x, 0.62)), 2.0), mm("MULTIPLY", mm("SINE", mm("ADD", mm("MULTIPLY", n.x, 0.27), float(i))), 2.6))
+        return n.done(n.mix(PK.D.ramp01(n, mm("ADD", n.z, w), h * 0.56, h * 0.56 + 0.7), rock, snow))
+    return K.cached("yr_mt_%s%d" % (k, i), mk)
+
+
 def outside(k, rng):
     """눈 산, 눈 언덕, 눈 덮인 집 셋, 전나무."""
     rock, snow, ground, leaf, win = OUT[k]
-    m = F.slope_mat("yr_mt_" + k, rock, snow, 0.66, 0.74)
-    obs = [F.mountain("yr_mt%d" % i, x, y, R, h, s, m, f, 7.0) for i, (x, y, R, h, s, f) in enumerate(((12, -132, 44, 36, 0.9, 6), (-16, -140, 50, 33, 2.4, 7), (46, -122, 46, 27, 4.0, 6), (-56, -122, 48, 30, 1.7, 6)))]
+    MB = SB("yr_mt")
+    for i, (x, y, r, h) in enumerate(((15, -130, 30, 35), (-13, -138, 34, 31), (3, -152, 26, 25), (42, -140, 34, 28), (-44, -136, 36, 33), (72, -132, 36, 26), (-76, -130, 38, 27))):
+        lathe(MB, x, y, curve([(r * 1.15, -8.0), (r * 0.8, h * 0.16), (r * 0.44, h * 0.5), (r * 0.17, h * 0.84), (r * 0.06, h * 0.97), (0.05, h)], 6), mt_mat(k, i, rock, snow, x, h), 56)
+    obs = done(MB, 60)
     B, G = SB("yr_out"), SB("yr_outs")
     gm, sm = P(ground, 0.95, 0.03), P(snow, 0.95, 0.03)
     rows = []
@@ -419,11 +435,15 @@ def outside(k, rng):
     for x, y, s in ((9.0, -24, 0.9), (-9.6, -26, 1.0), (12.0, -40, 1.2), (-13.0, -44, 1.2), (6.4, -62, 1.3), (-7.4, -66, 1.3)):
         F.fir(B, G, x, y, -2.4 - 0.03 * (-y - 9), s, wd, lf, sm, rng)
     obs += done(B, 60) + done(G, 60)
+    if k == "dawn":                                                                       # 산 사이로 막 떠오르는 해
+        T = SB("yr_sunb")
+        ball(T, (-1.0, -165, 27.0), 6.4, 0.6, 6.4, glow("#fff0c4", 1.5), 48, 28)
+        T.build(shadows=False)
     if k in ("night", "dark", "warm"):
         T = SB("yr_star")
-        ball(T, (7.2, -130, 29.0), 3.0, 0.5, 3.0, glow("#ffeebc", 1.15), 40, 24)
+        ball(T, (11.0, -192, 41.0), 4.3, 0.6, 4.3, glow("#ffeebc", 1.15), 40, 24)
         for x, z, r in ((-13.6, 38.0, 0.62), (-5.2, 33.5, 0.5), (0.8, 40.5, 0.6), (-9.8, 28.5, 0.46), (13.6, 37.0, 0.55), (2.6, 32.6, 0.42)):
-            ball(T, (x, -130, z), r, 0.3, r, glow("#fff2cc", 1.1), 18, 12)
+            ball(T, (x * 1.4, -192, 5 + (z - 5) * 1.4), r * 1.4, 0.3, r * 1.4, glow("#fff2cc", 1.1), 18, 12)
         T.build(shadows=False)
     return obs
 
@@ -447,7 +467,18 @@ def lights(k, lamps):
     e = {"night": 260.0, "warm": 300.0, "dark": 60.0}.get(k, 0.0)
     if e:
         for x, y in lamps:
-            K.light((x, y + 0.9, 6.9), "#ffb04c", e, 0.9).data.use_shadow = False
+            K.light((x, y + (0.9 if y < 0 else -0.9), 6.9), "#ffb04c", e, 0.9).data.use_shadow = False
     # 창에서 드는 빛: 창틀과 살의 그림자가 바닥에 부드럽게 떨어짐
     c, e, el = {"night": ("#8ca8f4", 0.9, 36.0), "dark": ("#7c98f0", 1.1, 34.0), "pre": ("#a498f0", 0.9, 30.0), "dawn": ("#ff9c5c", 4.6, 27.0), "warm": ("#a0acec", 0.5, 36.0)}[k]
     S.sun(e, el, 176.0, c, 1.6, True).data.specular_factor = 0.03
+    if k in ("dark", "pre"):                                                                     # 인물·소품에만 닿는 꿀빛: 방은 어둡게 두고 얼굴은 또렷하게
+        import bpy
+        fl = K.front_fill("#ffb870", {"dark": 0.8, "pre": 0.6}[k], 12.0)
+        fl.data.specular_factor = 0.0
+        col = bpy.data.collections.new("yr_dark_set")
+        for o in bpy.data.objects:
+            if o.type in ("MESH", "FONT", "CURVE"):
+                col.objects.link(o)
+        fl.light_linking.receiver_collection = col
+        for c in col.collection_objects:
+            c.light_linking.link_state = "EXCLUDE"

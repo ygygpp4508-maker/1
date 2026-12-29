@@ -17,7 +17,7 @@ fi
 mkdir -p /tmp/q42 "$P/render/claim" "$P/render/fix" "$P/work/pv_claim"
 echo "엔진 $B 판 $V"
 render() {   # render <장면> <출력 폴더> <pv|main>
-  local i=$1 O=$2 n a st; cd $B/eng/bounce
+  local i=$1 O=$2 r=$4 n a st; cd $B/eng/bounce
   if [ $3 = pv ]; then
     SEG=$i /tmp/bvenv/bin/python run.py clips/zero_score/story.py --out $O --curves > $O.log 2>&1 || return 1
     n=$(/tmp/bvenv/bin/python -c "import json;print(len(json.load(open('$O/bake.json'))['frames']))")
@@ -25,7 +25,8 @@ render() {   # render <장면> <출력 폴더> <pv|main>
     FSTEP=$st SEG=$i /tmp/bvenv/bin/python run.py clips/zero_score/story.py --out $O --res 540x960 --samples 8 --quality final --frames $a-$n --sheet-only >> $O.log 2>&1
     [ $(ls $O/frames/*.png 2>/dev/null | wc -l) -ge 2 ]
   else
-    RESUME=1 CHUNK=12 SEG=$i /tmp/bvenv/bin/python run.py clips/zero_score/story.py --out $O --res 720x1280 --samples 8 --quality final --sheet-only >> $O.log 2>&1
+    RESUME=1 CHUNK=12 SEG=$i /tmp/bvenv/bin/python run.py clips/zero_score/story.py --out $O --res 720x1280 --samples 8 --quality final ${r:+--frames $r} --sheet-only >> $O.log 2>&1
+    [ -n "$r" ] && { [ $(ls $O/frames/*.png 2>/dev/null | wc -l) = $(( ${r#*-} - ${r%-*} + 1 )) ]; return; }
     n=$(/tmp/bvenv/bin/python -c "import json;print(len(json.load(open('$O/bake.json'))['frames']))"); [ "$n" = "$(ls $O/frames/*.png 2>/dev/null | wc -l)" ]
   fi
 }
@@ -33,12 +34,12 @@ worker() {
   while :; do got=
     [ "$(cat "$P/work/렌더팩/ver.txt")" != "$V" ] && { echo "묶음이 새 판으로 바뀜: 같은 명령을 다시 돌려 주세요"; return; }
     for i in $(cat "$P/work/렌더팩/order_$MODE.txt"); do      # 장면번호.판번호
-      s=${i%.*}; C="$P/work/pv_claim/$MODE.$i"; mkdir "$C" 2>/dev/null || continue
+      s=${i%.*}; r=; case $s in *_*) r=${s#*_}; s=${s%_*};; esac; C="$P/work/pv_claim/$MODE.$i"; mkdir "$C" 2>/dev/null || continue
       got=1; O=/tmp/q42/$MODE.$i; ok=
-      for try in 1 2; do [ $MODE = pv ] && rm -rf $O; mkdir -p $O; render $s $O $MODE && { ok=1; break; }; done
+      for try in 1 2; do [ $MODE = pv ] && rm -rf $O; mkdir -p $O; render $s $O $MODE $r && { ok=1; break; }; done
       if [ -z "$ok" ]; then rmdir "$C"; echo "FAIL $i"; tail -4 $O.log | cut -c1-300; sleep 5; continue; fi
       if [ $MODE = pv ]; then mkdir -p "$P/work/pv/$s"; rm -f "$P/work/pv/$s"/*.png; for f in $O/frames/*.png; do cp $f "$P/work/pv/$s/"; done
-      else ss=$(printf %02d $s); ffmpeg -v error -y -framerate 24 -i $O/frames/%04d.png -c:v libx264 -crf 10 -preset slow -pix_fmt yuv444p $O.mp4 && D="$P/render"; [ ${i#*.} != 1 ] && D="$P/render/fix"; cp $O.mp4 "$D/$ss.tmp$$" && mv "$D/$ss.tmp$$" "$D/seg_$ss.mp4"; fi
+      else r1=${r%-*}; ss=$(printf %02d $s); ffmpeg -v error -y -framerate 24 -start_number ${r1:-1} -i $O/frames/%04d.png -c:v libx264 -crf 10 -preset slow -pix_fmt yuv444p $O.mp4 && D="$P/render"; [ ${i#*.} != 1 ] && D="$P/render/fix"; [ -n "$r" ] && { ss=${ss}_$r; mkdir -p "$P/render/part"; D="$P/render/part"; }; cp $O.mp4 "$D/$ss.tmp$$" && mv "$D/$ss.tmp$$" "$D/seg_$ss.mp4"; fi
       rm -rf $O; echo "$MODE $i 끝 $(TZ=Asia/Seoul date +%H:%M)"; break
     done
     [ -z "$got" ] && return

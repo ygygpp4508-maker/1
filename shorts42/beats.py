@@ -437,7 +437,7 @@ BEATS = [
       shots=[solo(0, "nu", 0.54, 4, 0, amount=0.14)], sfx=[["zt_warm", 0.0, 0.5]]),
     # 46 그래서 나는, 틀린 답으로, / 편지를 썼다.
     H({"hs": [0.0, 3.2, 0]}, HW, [desk(0.0, 3.2), FULL(0.0, 4.0, 0.0, 6.4, 6.4)], text="그래서 나는, 틀린 답으로,",
-      do=[fc("hs", "smug"), hold("hs", "zt_hpencil", 0), *shake("hs", {**WRITE, "head.nod": 0, "torso.pitch": 6}, {**WRITE, "rarm.raise": 2, "head.nod": 2, "torso.pitch": 6}, 0.0, 8, 0.28)],
+      do=[fc("hs", "smug"), hold("hs", "zt_hpencil", 0), *shake("hs", {**PENH, "larm.swing": 40, "head.nod": 0}, {**PENH, "larm.swing": 40, "rarm.swing": 72, "head.nod": 6}, 0.0, 8, 0.28)],
       shots=V(0.68, 4, 52), sfx=[["zt_pencil", 0.0, 0.6]]),
     H({"hs": [0.0, 4.8, 0]}, HW, [P("zt_stars", 0.0, 2.8, 1.0, name="ss")], text="편지를 썼다.",
       do=[fc("hs", "smile"), hold("hs", "zt_hsheet0", 0), ps("hs", SHEET)],

@@ -15,7 +15,7 @@ fi
 mkdir -p /tmp/q41 "$P/render/claim" "$P/render/fix" "$P/work/pv_claim"
 echo "엔진 $B 판 $V"
 render() {   # render <장면> <출력 폴더> <pv|main>
-  i=$1; O=$2; cd $B/eng/bounce
+  local i=$1 O=$2 n a st; cd $B/eng/bounce
   if [ $3 = pv ]; then
     SEG=$i /tmp/bvenv/bin/python run.py clips/client_culprit/story.py --out $O --curves > $O.log 2>&1 || return 1
     n=$(/tmp/bvenv/bin/python -c "import json;print(len(json.load(open('$O/bake.json'))['frames']))")

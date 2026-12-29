@@ -122,7 +122,7 @@ SITP = {"arms.swing": (34, 34), "arms.raise": (-6, -6), "head.nod": 4, "lleg.swi
 SWEEP1 = {"rarm.swing": 86, "rarm.raise": 2, "larm.swing": 66, "larm.raise": -20, "torso.twist": 9, "torso.pitch": 3, "head.nod": 12}
 SWEEP2 = {**SWEEP1, "torso.twist": -9}
 BUNNY = {"arms.swing": (20, 20), "arms.raise": (142, 142), "head.nod": -2}            # 손으로 토끼 귀
-STRETCH = {"arms.swing": (14, 14), "arms.raise": (128, 128), "head.nod": -8, "torso.pitch": -4}
+STRETCH = {"arms.swing": (10, 10), "arms.raise": (62, 62), "head.nod": -8, "torso.pitch": -4}
 BIRDH = {"arms.swing": (84, 84), "arms.raise": (0, 0), "head.nod": 2}             # 새를 두 손으로
 BIRDT = {"arms.swing": (72, 72), "arms.raise": (0, 0), "head.nod": 2, "head.turn": -18}
 PATS1 = {"arms.swing": (80, 60), "arms.raise": (-10, -10), "torso.pitch": 8, "head.nod": 8}
@@ -503,9 +503,9 @@ BEATS = [
       shots=[vshot(0, size=0.56, el=3, fov=54)],
       sfx=[["yr_grab", 0.0, 0.55], ["yr_huff", 0.5, 0.4]]),
     # 55 그날부터는 자고 일어나도, / 발이 따뜻하다.
-    O({"hs": [0.0, 4.8, 0]}, OW, text="그날부터는 자고 일어나도,",
-      do=[fc("hs", "relief"), *ramp("hs", STILL, STRETCH, "w0", 0.2)],
-      shots=[solo(0, "hs", 0.46, 4, 0)],
+    O({"hz": [0.0, 4.8, 0]}, OW, text="그날부터는 자고 일어나도,",
+      do=[fc("hz", "relief"), *ramp("hz", STILL, STRETCH, "w0", 0.2)],
+      shots=[solo(0, "hz", 0.46, 4, 0)],
       sfx=[["yr_fire", 0.0, 0.35]]),
     C("yr_c_feet", OW, OF, el=8, text="발이 따뜻하다.", sfx=[["yr_warm", 0.0, 0.5]]),
     # 56 밤마다 누가, / 내가 걷는 길에, / 난로를 켜 두니까.

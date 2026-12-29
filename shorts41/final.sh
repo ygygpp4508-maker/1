@@ -18,4 +18,4 @@ for i in ${SEGLIST:-$(seq 0 ${LAST:-90})}; do
 done
 [ -n "$SEGONLY" ] && exit 0
 cd $E && /tmp/bvenv/bin/python tools/story_render.py clips/client_culprit --only-post --grade ${GRADE:-none} 2>&1 | tail -3
-cd /home/user/r41/shorts41 && /tmp/bvenv/bin/python overlay.py $C /tmp/fonts/fonts /tmp/final41.mp4 ${JOBS:-4}
+cd /home/user/r41/shorts41 && /tmp/bvenv/bin/python overlay.py $C /home/user/e41/eng/assets/fonts /tmp/final41.mp4 ${JOBS:-4}

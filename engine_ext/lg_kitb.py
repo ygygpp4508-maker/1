@@ -109,15 +109,15 @@ def slab(B, secs, m, n=56, e=0.36, at=None):
     loft(B, [[at(hx * sp(math.cos(TAU * (k + 0.5) / n)), y0 + hy * sp(math.sin(TAU * (k + 0.5) / n)), z) for k in range(n)] for z, hx, hy, y0 in secs], m)
 
 
-def leaf(B, p, d, up, L, w, m, t=0.09):
+def leaf(B, p, d, up, L, w, m, t=0.09, n=24):
     """끝이 둥근 떡잎 한 장: p 에서 d 쪽으로 길이 L, 넓이 w. up 은 잎 윗면 쪽."""
     p, d = Vector(p), Vector(d).normalized()
     s = d.cross(Vector(up)).normalized()
-    n = s.cross(d)
+    nn = s.cross(d)
     sec = []
     for u, q in ((0.0, 0.16), (0.12, 0.34), (0.3, 0.72), (0.5, 0.97), (0.68, 1.0), (0.83, 0.82), (0.94, 0.5), (0.995, 0.12)):
-        c = p + d * (L * u) + n * (0.16 * L * math.sin(math.pi * u * 0.8))
-        sec.append([tuple(c + s * (w * q * math.cos(TAU * k / 24)) + n * (t * max(q, 0.35) * math.sin(TAU * k / 24) + 0.10 * w * q * math.cos(TAU * k / 24) ** 2)) for k in range(24)])
+        c = p + d * (L * u) + nn * (0.16 * L * math.sin(math.pi * u * 0.8))
+        sec.append([tuple(c + s * (w * q * math.cos(TAU * k / n)) + nn * (t * max(q, 0.35) * math.sin(TAU * k / n) + 0.10 * w * q * math.cos(TAU * k / n) ** 2)) for k in range(n)])
     loft(B, sec, m)
 
 
@@ -144,41 +144,76 @@ def rape_near(seed):
             h = rng.uniform(1.7, 2.35) if k else 2.45
             r = 0.52 if k else 0.05
             top = Vector((r * 1.25 * math.cos(a), r * 1.1 * math.sin(a), h))
-            tube(B, [(0.3 * r * math.cos(a), 0.3 * r * math.sin(a), -0.15), (0.75 * r * math.cos(a), 0.7 * r * math.sin(a), h * 0.5), tuple(top)], [0.09, 0.08, 0.07], gm, 14)
+            tube(B, [(0.3 * r * math.cos(a), 0.3 * r * math.sin(a), -0.15), (0.75 * r * math.cos(a), 0.7 * r * math.sin(a), h * 0.5), tuple(top)], [0.09, 0.08, 0.07], gm, 8)
             for j in range(2):
                 b = a + 2.2 * j + rng.uniform(-0.4, 0.4)
-                leaf(B, (0.6 * r * math.cos(a), 0.6 * r * math.sin(a), h * (0.12 + 0.24 * j)), (math.cos(b), math.sin(b), 0.75), (-math.cos(b), -math.sin(b), 1.2), 0.95 - 0.2 * j, 0.24, gl[(k + j) % 2], 0.06)
-            for j in range(11):                                                               # 둥근 꽃송이
-                zz = 1 - 1.35 * (j + 0.5) / 11
+                leaf(B, (0.6 * r * math.cos(a), 0.6 * r * math.sin(a), h * (0.12 + 0.24 * j)), (math.cos(b), math.sin(b), 0.75), (-math.cos(b), -math.sin(b), 1.2), 0.95 - 0.2 * j, 0.24, gl[(k + j) % 2], 0.06, 12)
+            for j in range(9):                                                                # 둥근 꽃송이
+                zz = 1 - 1.35 * (j + 0.5) / 9
                 q, b = math.sqrt(max(0.0, 1 - zz * zz)), j * 2.39996 + k
                 n = Vector((math.cos(b) * q, math.sin(b) * q, zz))
                 c = top + Vector((n.x * 0.32, n.y * 0.32, n.z * 0.3 + 0.12))
                 u = n.orthogonal().normalized()
                 v = n.cross(u)
-                for i in range(4):
-                    d = u * math.cos(TAU * i / 4 + j) + v * math.sin(TAU * i / 4 + j)
-                    ball(B, tuple(c + d * 0.095), 0.1, 0.1, 0.085, ym[(j + k) % 2], 12, 8)
-                ball(B, tuple(c + n * 0.075), 0.06, 0.06, 0.06, ym[2], 10, 6)
-            ball(B, tuple(top + Vector((0, 0, 0.1))), 0.28, 0.28, 0.26, ym[2], 20, 12)
+                sec = []                                                                      # 네 잎 꽃 한 송이: 네 갈래로 볼록한 단추 모양
+                for q2, h2 in ((0.8, -0.05), (1.0, 0.03), (0.72, 0.105), (0.26, 0.085)):
+                    sec.append([tuple(c + (u * math.cos(e) + v * math.sin(e)) * (0.185 * q2 * (1 + 0.2 * math.cos(4 * e))) + n * h2) for e in (TAU * i / 16 + 0.0 for i in range(16))])
+                loft(B, sec, ym[(j + k) % 2], False, True)
+                ball(B, tuple(c + n * 0.095), 0.055, 0.055, 0.05, ym[2], 8, 5)
+            ball(B, tuple(top + Vector((0, 0, 0.1))), 0.28, 0.28, 0.26, ym[2], 14, 8)
     return fn
 
 
-def rape_far(seed):
-    """먼 유채꽃 덤불 (폭 약 3.4, 높이 약 2.2): 초록 밑동 위로 노란 뭉치."""
+def rape_far(seed, lite=False):
+    """먼 유채꽃 덤불 (폭 약 3.4, 높이 약 2.2): 초록 밑동 위로 노란 뭉치. lite 는 더 멀리 있는 것."""
+    n, g, r2 = (7, 10, 6) if lite else (9, 14, 8)
     def fn(B):
         rng = random.Random(seed)
         ym = [P(c, 0.92, 0.05) for c in YEL]
-        ball(B, (0, 0, 0.45), 1.75, 1.15, 0.95, P("#78b044", 0.95, 0.04), 30, 16)
-        for j in range(11):
-            a, q = j * 2.39996, math.sqrt((j + 0.3) / 11)
-            r = rng.uniform(0.42, 0.58)
-            ball(B, (1.35 * q * math.cos(a), 0.85 * q * math.sin(a), 1.75 - 0.62 * q * q + rng.uniform(-0.1, 0.12)), r, r, r * 0.82, ym[j % 3 if j % 4 else 0], 20, 12)
+        ball(B, (0, 0, 0.45), 1.75, 1.15, 0.95, P("#78b044", 0.95, 0.04), *((14, 7) if lite else (20, 10)))
+        for j in range(n):
+            a, q = j * 2.39996, math.sqrt((j + 0.3) / n)
+            r = rng.uniform(0.47, 0.62) * (1.12 if lite else 1.0)
+            ball(B, (1.35 * q * math.cos(a), 0.85 * q * math.sin(a), 1.75 - 0.62 * q * q + rng.uniform(-0.1, 0.12)), r, r, r * 0.82, ym[j % 3 if j % 4 else 0], g, r2)
     return fn
 
 
-def scatter(st, spots, rng, s0=0.85, s1=1.15, sway=False):
-    for i, (x, y, z) in enumerate(spots):
-        st[i * 7 % len(st)].place(x, y, z, rng.uniform(s0, s1), rng.uniform(-0.6, 0.6), (2.2, 0.35 * x + 0.2 * y) if sway else None)
+def merged(name, st, places):
+    """본(Stamp)을 여러 자리에 복사해 한 덩이 메시로 합침 (물체 수를 줄여 빨리 그려지게). places [(본 번호, x, y, z, 크기, yaw)]."""
+    import numpy as np
+    src = []
+    for q in st:
+        vs, fs, mi, o = [], [], [], 0
+        for ob in q.obs:
+            me = ob.data
+            vs += [tuple(ob.matrix_basis @ v.co) for v in me.vertices]
+            fs += [tuple(i + o for i in p.vertices) for p in me.polygons]
+            mi += [me.materials[p.material_index] for p in me.polygons]
+            o += len(me.vertices)
+        src.append((np.array(vs), fs, mi))
+    mats = list(dict.fromkeys(m for _, _, mi in src for m in mi))
+    ix = {m: i for i, m in enumerate(mats)}
+    V2, F2, M2, o = [], [], [], 0
+    for k, x, y, z, s, a in places:
+        vs, fs, mi = src[k]
+        c, d = math.cos(a) * s, math.sin(a) * s
+        V2.append(np.stack([x + vs[:, 0] * c - vs[:, 1] * d, y + vs[:, 0] * d + vs[:, 1] * c, z + vs[:, 2] * s], 1))
+        F2 += [tuple(i + o for i in f) for f in fs]
+        M2 += [ix[m] for m in mi]
+        o += len(vs)
+    me = bpy.data.meshes.new(name)
+    me.from_pydata(np.concatenate(V2).tolist(), [], F2)
+    for m in mats:
+        me.materials.append(m)
+    me.polygons.foreach_set("material_index", M2)
+    me.polygons.foreach_set("use_smooth", [True] * len(F2))
+    me.update()
+    return S._link(bpy.data.objects.new(name, me))
+
+
+def scatter(name, st, spots, rng, s0=0.85, s1=1.15):
+    """자리마다 본을 번갈아 놓고 한 덩이로 합침. spots [(x, y, z[, 크기])]."""
+    return merged(name, st, [(i * 7 % len(st), p[0], p[1], p[2], (p[3] if len(p) > 3 else 1.0) * rng.uniform(s0, s1), rng.uniform(-0.6, 0.6)) for i, p in enumerate(spots)])
 
 
 # ------------------------------------------------------------------ 단순한 사람 (키 약 3.9, 발 원점, 앞 +y, 배는 평평한 판)

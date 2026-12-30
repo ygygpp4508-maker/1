@@ -61,15 +61,24 @@ def ground():
 def flowers(rng):
     near = [Z.Stamp("lg_rn%d" % i, Z.rape_near(40 + i)) for i in range(4)]
     far = [Z.Stamp("lg_rf%d" % i, Z.rape_far(60 + i)) for i in range(3)]
-    sp = []
-    for s in (-1, 1):                                                                        # 무대 양옆
-        for r in range(5):
+    lite = [Z.Stamp("lg_rl%d" % i, Z.rape_far(70 + i, True)) for i in range(3)]
+    one = [Z.merged("lg_rn_one%d" % i, [q], [(0, 0, 0, 0, 1.0, 0.0)]) for i, q in enumerate(near)]      # 살랑이는 포기는 한 물체로
+    back = []
+    for s in (-1, 1):                                                                        # 무대 양옆: 안쪽 두 줄은 자세한 꽃, 바깥은 덤불
+        for r in range(2):
             for k in range(20):
-                x, y = 11.9 + 1.75 * r + rng.uniform(-0.3, 0.3), -9.4 + 1.8 * k + 0.9 * (r % 2) + rng.uniform(-0.3, 0.3)
-                sp.append((s * x, y, 0.0))
-    Z.scatter(near, sp, rng, 0.85, 1.12, True)
+                x, y = 11.9 + 1.5 * r + rng.uniform(-0.25, 0.25), -9.4 + 1.8 * k + 0.9 * (r % 2) + rng.uniform(-0.3, 0.3)
+                ob = S._link(one[(k * 3 + r) % 4].copy())
+                ob.location, q = (s * x, y, 0.0), rng.uniform(0.88, 1.12)
+                ob.scale, ob.rotation_euler = (q, q, q), (0, 0, rng.uniform(-0.6, 0.6))
+                Z.drive(ob, "rotation_euler", "%.4f*sin(frame*2*pi/48+%.3f)" % (math.radians(2.2), 0.35 * s * x + 0.2 * y), 1)
+        for r in range(3):
+            for k in range(13):
+                back.append((s * (15.6 + 2.5 * r + rng.uniform(-0.3, 0.3)), -9.6 + 2.9 * k + 1.4 * (r % 2) + rng.uniform(-0.3, 0.3), 0.0))
+    for ob in one:
+        S.bpy.data.objects.remove(ob, do_unlink=True)
     sp = [(s * (3.3 + 0.27 * j + 0.72 * k + rng.uniform(-0.12, 0.12)), -8.1 - 0.75 * j + rng.uniform(-0.12, 0.12), 0.0) for s in (-1, 1) for j in range(3) for k in range(12)]
-    Z.scatter(near, sp, rng, 0.42, 0.52, True)
+    Z.scatter("lg_rn_band", near, sp, rng, 0.42, 0.52)
     sp, big = [], []
     for y, st in ((-52.5, 2.7), (-55.5, 2.8), (-59.5, 3.0), (-64.5, 3.2), (-71.0, 3.5), (-80.0, 4.0), (-92.0, 4.8), (-108.0, 6.0)):       # 뒤쪽 꽃밭 고랑
         w = 26 + 0.42 * (-y)
@@ -88,10 +97,11 @@ def flowers(rng):
             for k in range(int((w - 4.8) / st) + 1):
                 x = path_x(y) + s * (5.4 + st * k + rng.uniform(-0.3, 0.3))
                 big.append((x, y + rng.uniform(-0.5, 0.5), zf(x, y) - 0.1, st / 2.7))
-    Z.scatter(far, sp, rng, 0.95, 1.25)
-    for i, (x, y, z, s) in enumerate(big):
-        far[i * 7 % 3].place(x, y, z, s * rng.uniform(1.0, 1.25), rng.uniform(-0.5, 0.5))
-    for q in near + far:
+    fine = [q for q in big if -57.0 < q[1] < 37.0]                                           # 앞의 두세 줄만 매끈한 덤불
+    Z.scatter("lg_rf_near", far, fine, rng, 0.95, 1.25)
+    Z.scatter("lg_rf_far", lite, [q for q in big if q not in fine] + sp, rng, 0.95, 1.25)
+    Z.scatter("lg_rf_side", far, back, rng, 0.95, 1.25)
+    for q in near + far + lite:
         q.close()
 
 

@@ -2,6 +2,8 @@
 # 43편 줄서기 (시험 그림, 미리보기, 본 렌더). 40편이나 39편 엔진 위에 43편 묶음만 덮어써서 씀 (깃 필요 없음).
 # usage: bash "/mnt/project-files/43편_레벨_1만_뽑는_길드/work/렌더팩/queue.sh" <pv|main> [동시에 몇 장면, 기본 2]
 MODE=$1; J=${2:-2}
+sysctl -w vm.max_map_count=1048576 >/dev/null 2>&1      # 메모리 구역 한도 (모자라면 블렌더가 꺼짐)
+[ "$(cat /proc/sys/vm/max_map_count)" -gt 500000 ] && export STEP=${STEP:-30} || export STEP=${STEP:-6}
 export P="/mnt/project-files/43편_레벨_1만_뽑는_길드" MODE
 export MESA_SHADER_CACHE_DIR=${MESA_SHADER_CACHE_DIR:-/tmp/mesa_4300}
 for d in $BASEDIR /home/user/e43 /home/user/e42 /home/user/e41 /home/user/e40 /home/user/e39; do [ -f $d/eng/bounce/run.py ] && { B=$d; break; }; done
@@ -28,11 +30,11 @@ render() {   # render <장면> <출력 폴더> <pv|main>
     [ $(ls $O/frames/*.png 2>/dev/null | wc -l) -ge 2 ]
   else
     if [ -n "$r" ]; then local x y z=${r#*-}; mkdir -p $O/frames      # 조각: 10장씩 새로 띄우고, 있는 장은 건너뜀 (한 번에 다 그리면 메모리 오류)
-      for x in $(seq ${r%-*} 10 $z); do y=$((x+9)); [ $y -gt $z ] && y=$z
+      for x in $(seq ${r%-*} $STEP $z); do y=$((x+STEP-1)); [ $y -gt $z ] && y=$z
         while [ $x -le $y ] && [ -s $O/frames/$(printf %04d $x).png ]; do x=$((x+1)); done; [ $x -gt $y ] && continue
         RESUME=1 SEG=$i /tmp/bvenv/bin/python run.py clips/lv1_guild/story.py --out $O --res 720x1280 --samples 8 --quality final --frames $x-$y --sheet-only >> $O.log 2>&1
       done; [ $(ls $O/frames/*.png 2>/dev/null | wc -l) = $(( z - ${r%-*} + 1 )) ]; return; fi
-    RESUME=1 CHUNK=12 SEG=$i /tmp/bvenv/bin/python run.py clips/lv1_guild/story.py --out $O --res 720x1280 --samples 8 --quality final --sheet-only >> $O.log 2>&1
+    RESUME=1 CHUNK=$STEP SEG=$i /tmp/bvenv/bin/python run.py clips/lv1_guild/story.py --out $O --res 720x1280 --samples 8 --quality final --sheet-only >> $O.log 2>&1
     n=$(/tmp/bvenv/bin/python -c "import json;print(len(json.load(open('$O/bake.json'))['frames']))"); [ "$n" = "$(ls $O/frames/*.png 2>/dev/null | wc -l)" ]
   fi
 }

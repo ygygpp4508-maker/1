@@ -229,7 +229,7 @@ def _hand3(k, kind, s=1, col=SKIN):
         P = [T[max(0, i - 1)], T[i], T[i + 1], T[min(len(T) - 1, i + 2)]]
         c = [0.5 * (2 * P[1][m] + (P[2][m] - P[0][m]) * v + (2 * P[0][m] - 5 * P[1][m] + 4 * P[2][m] - P[3][m]) * v * v + (3 * P[1][m] - P[0][m] - 3 * P[2][m] + P[3][m]) * v ** 3) for m in range(3)]
         B.append((s * c[0], c[1], c[2], 0.25, 0.25, 0.25))
-    _blob(k, B, col, voxel=0.045, smooth=6, rough=0.6)
+    _blob(k, B, col, voxel=0.045, smooth=22, rough=0.6)
 
 
 def _armup(k, col, trim, L=3.4, r=0.72):
@@ -451,7 +451,7 @@ def lg_c_hand(k):
         for y, L in ((-0.72, 0.95), (-0.25, 1.22), (0.23, 1.16), (0.68, 0.86)):
             B += [(-0.28 - L * j / 14, y * (1 + 0.05 * j / 14), 0.02 + 0.34 * (j / 14.0) ** 2, 0.22, 0.215, 0.21) for j in range(15)]
         B += [(0.95 - 0.95 * j / 12, -0.62 - 0.40 * math.sin(math.pi * 0.6 * j / 12), 0.10 + 0.62 * _ease(j / 12.0), 0.23, 0.22, 0.22) for j in range(13)]
-        _blob(q, B, SKIN_OLD, voxel=0.045, smooth=6, rough=0.65)
+        _blob(q, B, SKIN_OLD, voxel=0.045, smooth=18, rough=0.65)
         _pivot(q, "w", (1.72, 0, 0), lambda e: _armup(e, "#9ccc5c", CREAM, 4.4, 0.66), rot=(0, -90, 0))
     Zc = 3.35
     a = _pivot(k, "gm", (0, 0, Zc), lambda q: _pivot(q, "t", (0, 0, 0), gm, rot=(20, 6, 0)), scale=1.25)

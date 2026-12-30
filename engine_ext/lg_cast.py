@@ -31,7 +31,7 @@ COAT, COAT_D, SKIRT = "#86BF4C", "#5A9038", "#F3E6C8"
 GOLD, GOLD_L, GOLD_D, CRIM, CRIM_D = "#E8B53A", "#F9DB78", "#BF8A22", "#B8283C", "#871C2C"
 APR, APR_D, APR_L = "#F6B48C", "#E58C63", "#FCD9BE"
 SKIN_C, SKIN_G, SKIN_D, SKIN_S = "#F5CFAC", "#F3CFB2", "#E9B78F", "#FBDCC6"
-HAIR = {"lg_cd": ("#2A1A15", "#3F2A22", "#8A5B3F", ("#DDD3C4", "#F4EFE6", "#FFFFFF")), "lg_gm": ("#A9AEB8", "#C9CDD4", "#F1F3F6", None),
+HAIR = {"lg_cd": ("#2A1A15", "#3F2A22", "#8A5B3F", ("#BFB09A", "#F1EADD", "#FFFFFF")), "lg_gm": ("#A9AEB8", "#C9CDD4", "#F1F3F6", None),
         "lg_gd": ("#7E3F1E", "#A9582B", "#E09A5A", None), "lg_su": ("#17151D", "#26232E", "#5D5870", None)}
 
 
@@ -94,12 +94,14 @@ def cd():
         q = [(0.03, 0.88), (0.14, 1.02), (0.46, 1.04), (0.5, 0.86), (0.34, 0.66)]
         ms.append(("Torso", (lambda s=s, q=q: prism([(s * x, y) for x, y in (q[::-1] if s > 0 else q)], -0.86, -0.7)), CREAM, "grass"))
     ms.append(("Torso", ring(0.66, 0.68, 0.98, 1.1, (0.11, 0.1)), CREAM, "grass"))
-    ms += sprout_parts("Torso", (-0.68, 0.2, -0.78), 0.95)         # 가슴 배지
+    b = [(-0.68 + 0.2 * (abs(math.cos(t)) ** 0.6) * np.sign(math.cos(t)), 0.36 + 0.215 * (abs(math.sin(t)) ** 0.6) * np.sign(math.sin(t))) for t in np.linspace(0, 2 * math.pi, 49)[:-1]]
+    ms.append(("Torso", lambda: prism(b, -0.785, -0.66), CREAM, "grass"))
+    ms += sprout_parts("Torso", (-0.68, 0.215, -0.83), 0.82)         # 가슴 배지
     ms += cloth("Torso", (BROWN_D,), y0=-1.18, y1=-0.86, size=lambda v: (1.12, 0.7), n=8, nv=14)
     for l, ph in zip(LEGS, (0.0, 1.2)):
         ms += cloth(l, (BROWN,), y0=-0.5, y1=0.97, size=lambda v: (0.585 + 0.012 * v, 0.6 + 0.012 * v), n=4.8, fold=0.016, kf=6, nv=34, phase=ph)
         ms += cloth(l, (BOOT,), y0=-0.92, y1=-0.36, size=lambda v: (0.565, 0.565), n=5, nv=18)
-        ms.append(cuff(l, -0.44, 0.6, (0.085, 0.11), BOOT_D))
+        ms += cloth(l, (BOOT_D,), y0=-0.58, y1=-0.38, size=lambda v: (0.655, 0.665), n=4.8, nv=12)
     ms += shoes(BOOT, BOOT_D, -0.62)
     ms.append(("Head", lambda: lg_hair.white(4301), "#FFFFFF", "hair"))
     return Q(SKIN_C, ("lg_wind", "#FFFFFF"), 4301, 0.90, [], ms, ((-0.5, BROWN), (-2, BOOT)), 0.4, kind="hoodie", main=CREAM, trim=CREAM, inner=CREAM, arm=CREAM, sleeve=-0.46)
@@ -142,9 +144,9 @@ def cape():
     for side in (1, 0):
         for v in V_:
             for u in U:
-                w = 0.98 + 0.42 * v
+                w = 0.72 + 0.62 * _ss(v, 0.2, 1.0)
                 y = 1.02 - 2.75 * v
-                z = 0.86 + 0.62 * v ** 1.2 + 0.06 * _ss(v, 0.08, 0.6) * math.cos(5 * math.pi * u) - 0.1 * u * u
+                z = 0.86 + 0.62 * v ** 1.2 + 0.085 * _ss(v, 0.08, 0.6) * math.cos(5 * math.pi * u) - 0.1 * u * u
                 out.append((w * u, y, z + (0.075 if side else 0.0)))
     V = np.array(out)
     F = []
@@ -176,7 +178,7 @@ def gd():
     g = [(0, 0.62), (0.17, 0.37), (0, 0.12), (-0.17, 0.37)]        # 가슴 가운데 진홍 마름모
     ms.append(("Torso", lambda: prism(g[::-1], -0.9, -0.7), CRIM, "grass"))
     ms += cloth("Torso", (CRIM,), y0=-1.0, y1=-0.66, size=lambda v: (1.1, 0.67), n=8, nv=14)
-    ms += cloth("Torso", (GOLD_D,), y0=-1.2, y1=-0.94, size=lambda v: (1.16, 0.74), n=8, nv=12)
+    ms += cloth("Torso", (GOLD_D,), y0=-1.2, y1=-0.94, size=lambda v: (1.17, 0.83), n=8, nv=12)
     ms.append(("Torso", ring(0.7, 0.68, 0.98, 1.12, (0.13, 0.13)), GOLD_D, "grass"))
     ms.append(("Torso", cape, CRIM, "grass"))
     for a, ph in zip(ARMS, (0.0, 1.5)):

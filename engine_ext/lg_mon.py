@@ -132,6 +132,8 @@ def _lid(k, sg):
         F += [(j * n + i, j * n + (i + 1) % n, (j + 1) * n + (i + 1) % n, (j + 1) * n + i) for i in range(n)]
     F.append(tuple(range(n)))
     _smooth(k, V, F, LID, 0.85)
+    if sg > 0:                                                            # 윗눈꺼풀 가장자리 짙은 선 (감았을 때 눈이 또렷함)
+        _tube(k, [(1.265 * math.cos(t), 1.265 * math.sin(t), -0.03) for t in np.linspace(-0.35, math.pi + 0.35, 60)], 0.075, RIM, 14, 0.7)
 
 
 def _shut(k, s):
@@ -283,7 +285,16 @@ def _head(k, up, L):
         if u[1] > 0 and u[2] < 0.55:
             return (u[0] * 1.6, -0.2, -0.55 if u[2] > -0.35 else -0.9)
         return (u[0] * 0.9, 0.8 * u[1], -0.55)
-    _clumps(k, _coat((0, 0, 0), HR * 0.985, 2.6 * L, 1.2, keep, seed=8, up=up, flow=flow, step=0.42), seed=9)
+    def clear(it):                                                        # 끝이 눈썹이나 눈꺼풀에 닿는 털은 뺌
+        P, N, D, l = np.array(it[0]), it[1], np.array(it[2], float), it[3]
+        D = D - N * float(D @ N)
+        D /= np.linalg.norm(D)
+        for q in (0.35, 0.7, 1.0):
+            e = P + D * l * q
+            if e[1] > 1.2 and 0.9 < abs(e[0]) < 5.6 and e[2] < 4.15 - 0.12 * abs(abs(e[0]) - 3) and (e[0] / 5.9) ** 2 + (e[2] / 5.6) ** 2 < 1:
+                return False
+        return True
+    _clumps(k, [i for i in _coat((0, 0, 0), HR * 0.985, 2.6 * L, 1.2, keep, seed=8, up=up, flow=flow, step=0.42) if clear(i)], seed=9)
     ch = []                                                               # 볼 옆 긴 털
     r = random.Random(4)
     for s in (-1, 1):
@@ -372,13 +383,13 @@ def _drop(k):
 # ------------------------------------------------------------------ 자세 값
 # lid = (위 각, 아래 각, 기울기(+ = 안쪽이 내려감)), look = (좌우, 위아래, 눈동자 크기), arm/leg 는 (옮김, 회전)
 STAND = dict(body=(0, 0, 0), brot=(0, 0, 0), bscl=(1, 1, 1), head=(0, 0, 0), hrot=(0, 0, 0), arm=(0, 0, 0), arot=(0, 0, 0), leg=(0, 0, 0), lrot=(0, 0, 0),
-             lid=(68, -74, 0), look=(0, 0, 1), brow=(0.25, -6), ear=(0, 0, 0), mo=(0,), cheek=(0.8,), tear=(0,), sp=(0, 0), tail=(0, 0), all=(1, 1, 1))
+             lid=(68, -104, 0), look=(0, 0, 1), brow=(0.25, -6), ear=(0, 0, 0), mo=(0,), cheek=(0.8,), tear=(0,), sp=(0, 0), tail=(0, 0), all=(1, 1, 1))
 HAPPY = dict(STAND, lid=(-30, -38, 0), brow=(0.7, -8), cheek=(0.98,), ear=(6, 0, 0))
 SAD = dict(STAND, head=(0, 0.3, -1.0), hrot=(-6, 0, 0), lid=(46, -50, -17), look=(0, 3, 1.14), brow=(0.35, -24), ear=(-8, 40, 0), tear=(1,), sp=(-14, 0), tail=(-30, 0))
 BIG = dict(STAND, head=(0, 0.7, -0.5), hrot=(-7, 0, 0), bscl=(1.05, 1, 1.07), lid=(27, -52, 17), look=(0, 0, 0.74), brow=(-0.35, 23), ear=(-16, -8, 0), arm=(0.5, 0.3, 0), tail=(14, 0), cheek=(0.7,))
 EAT = dict(STAND, body=(0, 0, -2.4), brot=(36, 0, 0), head=(0, -2.6, 0.7), hrot=(-3, 0, 0), lid=(50, -46, 0), look=(0, -9, 1.12), arm=(-0.4, 0.9, 0.3), arot=(80, 0, 14),
            leg=(1.5, 1.2, -1.5), lrot=(64, 0, -16), brow=(0.5, -8), tail=(-34, 0))            # 앉아서 두 앞발로 콩떡을 듦
-POP = dict(STAND, lid=(80, -80, 0), look=(0, 0, 0.7), brow=(0.9, -12), ear=(12, -12, 0), mo=(1,))
+POP = dict(STAND, lid=(80, -108, 0), look=(0, 0, 0.7), brow=(0.9, -12), ear=(12, -12, 0), mo=(1,))
 RUN = dict(HAPPY, mo=(0.8,))
 
 
@@ -395,18 +406,20 @@ def _breath(p, u, a=1.0):
 
 def _blink(p, f, f0):
     d = abs(f - f0)
-    if d < 4:
-        t = _e(1 - d / 4)
+    if d < 5:                                                             # 감은 채로 세 프레임 머묾
+        t = _e(min(1.0, 1.3 * (1 - d / 5)))
         a = p["lid"]
         p = dict(p, lid=(a[0] + (-13 - a[0]) * t, a[1] + (-21 - a[1]) * t, a[2] * (1 - 0.7 * t)))
     return p
 
 
-SYL = ((2, 0.75), (8, 1.0), (14, 0.55), (22, 0.95), (28, 0.7), (35, 1.0), (41, 0.6))    # (시작, 크기)
+SYL = (0.8, 1.0, 0.6, 0.95, 1.0, 0.7)                                       # 한 소리 8프레임, 부드럽게 열렸다 닫힘 (한 프레임만 툭 닫히지 않게)
 
 
 def _talk(f):
-    return max([a * math.sin(math.pi * (f - s) / 6) ** 1.0 for s, a in SYL if 0 <= f - s <= 6] + [0.0])
+    q = (f - 1) / 8.0
+    lo = 0.12
+    return lo + (SYL[int(q) % 6] - lo) * (0.5 - 0.5 * math.cos(TAU * q))
 
 
 def _boing(t):
@@ -424,14 +437,14 @@ def _pose(kind, f):
         p = _breath(STAND, u, 0.6)
         m = _talk(g)
         p["mo"], h = (m,), p["head"]
-        p["head"], p["hrot"] = (h[0], h[1], h[2] + 0.28 * m), (2.2 * m, 2.5 * math.sin(TAU * u), 0)
-        p["brow"] = (0.3 + 0.35 * m, -8)
+        p["head"], p["hrot"] = (h[0], h[1], h[2] + 0.13 * math.sin(TAU * 3 * u)), (1.4 * math.sin(TAU * 3 * u + 0.4), 2.5 * math.sin(TAU * u), 0)
+        p["brow"] = (0.45 + 0.12 * math.sin(TAU * 2 * u), -8)
         return _blink(p, g, 32)
     if kind == "sadtalk":
         p = _breath(SAD, u, 0.7)
         m = 0.62 * _talk(g)
         p["mo"], h = (m,), p["head"]
-        p["head"], p["hrot"] = (h[0], h[1], h[2] + 0.2 * m), (-5 + 2 * m, 1.5 * math.sin(TAU * u), 0)
+        p["hrot"] = (-5 + 1.0 * math.sin(TAU * 2 * u), 1.5 * math.sin(TAU * u), 0)
         p["tear"] = (0.95 + 0.07 * math.sin(TAU * u),)
         return _blink(p, g, 32)
     if kind == "sad":
@@ -486,7 +499,7 @@ def _pose(kind, f):
         for a, to in ((1, 0.8), (11, 0.6), (21, 0.4)):
             t = min(1.0, max(0.0, (f - a) / 7))
             s = prev + (to - prev) * _e(t)
-            sq += math.sin(math.pi * min(1, max(0, (f - a) / 9)))
+            sq += math.sin(math.pi * min(1, max(0, (f - a) / 9))) ** 2
             if f < a + 10:
                 break
             prev = to
@@ -528,6 +541,8 @@ def _build(k, kind):
                 _line(h, lambda x: MZ + 0.12 - 0.36 * x * x, 1.2)
             elif big:
                 _line(h, lambda x: MZ - 0.05 - 0.42 * x * x, 1.7)
+            elif kind == "shrink":                                        # 화난 눈에서 순한 눈으로 바뀌므로 입은 담담하게
+                _line(h, lambda x: MZ + 0.04 * x * x, 1.25)
             elif kind != "pop":
                 _line(h, lambda x: MZ + 0.34 * x * x, 1.75 if kind not in ("eat", "sadtalk") else 1.2)
             for s in (-1, 1):

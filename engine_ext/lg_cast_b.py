@@ -137,16 +137,23 @@ def heroes():
 
 
 # ------------------------------------------------------------------ 칠십 년 전 마을 어른 둘 (옛날 옷)
+def coat(col, dark, collar, y0=-0.12):
+    """짧은 저고리. 배 앞으로 튀어나오던 둥근 매듭과 끈을 납작한 판으로 바꿈."""
+    ex, ms = KK.jeogori(col, dark, collar, y0)
+    tie = [lambda: prism([(-0.24, 0.35), (0.06, 0.35), (0.06, 0.17), (-0.24, 0.17)], -0.86, -0.6), lambda: prism([(-0.21, 0.2), (-0.06, 0.2), (-0.08, -0.3), (-0.29, -0.3)], -0.76, -0.55), lambda: prism([(-0.02, 0.2), (0.03, 0.2), (0.17, -0.16), (0.0, -0.2)], -0.76, -0.55)]
+    return ex, ms[:3] + [("Torso", t, dark, "grass") for t in tie]
+
+
 def o1():
     C, CD = "#C99C6B", "#4F7480"
-    ex, ms = KK.jeogori(C, CD, "#F7EAD0", -0.4)
+    ex, ms = coat(C, CD, "#F7EAD0", -0.4)
     ex += FK.boots("#F1E4C8", "#CDB68C", -0.5)
     return dict(Q("#E2AE84", ("gen_tie", "#4A3B36"), 4351, 1.0, ex, ms, ((-0.5, "#8B7F70"), (-2, "#6F5238")), 0.4, kind="hoodie", main=C, trim=C, inner=C, arm=C, sleeve=-0.62), pkhat=("band", "#F3E8D2", "#D9C39A"))
 
 
 def o2():
     C, CD, K, KD = "#F3D7A6", "#A8506A", "#7B6FA6", "#5D5286"
-    ex, ms = KK.jeogori(C, CD, "#FFF8EA")
+    ex, ms = coat(C, CD, "#FFF8EA")
     return Q("#F1C8A6", ("maid_low", "#33262B"), 4352, 1.0, ex + KK.skirt(K, KD), ms, ((-0.66, K), (-2, "#EADFC8")), 0.45, kind="hoodie", main=C, trim=C, inner=C, arm=C, sleeve=-0.62)
 
 

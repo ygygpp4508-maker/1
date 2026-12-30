@@ -257,8 +257,8 @@ def _armup(k, col, trim, L=3.4, r=0.72):
 def _rps(k, a, b):
     for u, kind, s, col, trim, skin, win in ((-1.50, a, -1, "#fbf1dc", LEAF, SKIN, True), (1.50, b, 1, "#9ccc5c", CREAM, SKIN_OLD, False)):
         sc = 1.10 if kind == "rock" else 0.98
-        p = _pivot(k, "hand", (-u, 0, 2.75), lambda q: (_hand3(q, kind, s, skin), _armup(q, col, trim)), scale=sc)
-        H = [-4.6, -3.7, -2.3, -0.9, 0.05, 0.42, 0.25, 0.0, -0.05, 0.0, 0.0]
+        p = _pivot(k, "hand", (-u, 0, 2.75), lambda q: (_hand3(q, kind, s, skin), _armup(q, col, trim, 5.6)), scale=sc)
+        H = [-6.4, -4.6, -2.6, -0.9, 0.05, 0.42, 0.25, 0.0, -0.05, 0.0, 0.0]
         z1 = 2.75 + (0.10 if win else -0.12)
         _keys(p, "location", [(f + 1, (-u, 0.25 * win, z1 + h)) for f, h in enumerate(H)], "LINEAR")
         E = [1.0, 1.0, 1.0, 1.0, 1.0, 1.03, 1.07, 1.10, 1.08, 1.08, 1.08] if win else [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.97, 0.92, 0.90, 0.91, 0.91]
@@ -418,7 +418,7 @@ def lg_c_bag(k):
 # ================================================================== 떡잎 나란히
 def lg_c_leaf(k):
     """왼쪽 깃발의 떡잎과 오른쪽 몽실이 머리의 떡잎이 다가와 나란히 섬 (1 -> 16 뒤 멈춤, 12 에 둘 다 톡)."""
-    T = [1.0, 0.97, 0.88, 0.74, 0.57, 0.39, 0.23, 0.10, 0.02, -0.03, -0.02, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+    T = [0.80, 0.70, 0.59, 0.47, 0.35, 0.24, 0.14, 0.06, 0.01, -0.03, -0.02, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
     B = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1.0, 1.18, 1.52, 1.48, 1.38, 1.42, 1.42]
 
     def flag(q):
@@ -432,7 +432,7 @@ def lg_c_leaf(k):
     _keys(f, "location", [(i + 1, (1.70 + 4.2 * t, 0, 0)) for i, t in enumerate(T)], "LINEAR")
     SM = 2.45
     head = _pivot(k, "head", (-1.42, -0.9, 0), lambda q: _pivot(q, "m", (0, 0, 3.42 - 1.67 * SM), _mong, scale=SM))
-    _keys(head, "location", [(i + 1, (-1.52, -0.9, -6.2 * t)) for i, t in enumerate(T)], "LINEAR")
+    _keys(head, "location", [(i + 1, (-1.52 - 4.6 * t, -0.9, 0.55 * abs(math.sin(math.pi * 2.0 * max(0.0, t))))) for i, t in enumerate(T)], "LINEAR")   # 화면 오른쪽에서 통통 뛰어 들어옴
     sz = 0.1 * SM / 0.34                                     # 몽실이 떡잎과 같은 크기
     s = _pivot(k, "sp", (0, 0.24, 3.42), _sprout, scale=sz)
     s.parent = f
@@ -592,9 +592,9 @@ def lg_c_fall(k):
     def helm(q):                                              # 금빛 투구 (앞 = +y)
         _crisp(_lathe(q, [(0.80, 0), (0.86, 0.0), (0.88, 0.10), (0.84, 0.18), (0.82, 0.55), (0.70, 0.95), (0.42, 1.24), (0, 1.34)], GOLD, sides=56, rough=0.3), 50)
         _crisp(_lathe(q, [(0, 0.06), (0.80, 0.06), (0.80, 0.02), (0, 0.02)], "#5a3a1a", sides=56, rough=0.9), 40)
-        _pivot(q, "vz", (0, 0.72, 0.52), lambda e: _bevel(_plate(e, 1.05, 0.26, 0.24, "#4a2f18", 0, 0, 0, 0.12, 0.8), 0.04), rot=(-8, 0, 0))
+        _stube(q, [(0.83 * math.sin(a), 0.83 * math.cos(a), 0.52) for a in [math.radians(-42 + 7 * i) for i in range(13)]], [0.125] * 13, "#4a2f18", 4, sides=24, rough=0.8)   # 둥근 면을 따라 휜 눈구멍
         _stube(q, [(0, 0.45, 1.20), (0, 0.15, 1.62), (0, -0.45, 1.66), (0, -1.0, 1.20), (0, -1.15, 0.60)], [0.12, 0.22, 0.25, 0.20, 0.08], CRIM, 8, sides=22, rough=0.85)
-    p = _pivot(k, "helm", (1.72, 1.75, 0.10), helm, rot=(0, 14, 24))
+    p = _pivot(k, "helm", (1.62, 1.80, 0.10), helm, rot=(0, 14, 24))
     _keys(p, "rotation_euler", [(1 + 4 * i, (0, 14 + 4 * math.sin(TAU * i / 6), 24)) for i in range(13)], "LINEAR", cyc=True, deg=True)
 
 

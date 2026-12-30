@@ -260,8 +260,8 @@ BEATS = [
       do=[fc("gd", "determined"), hold("gd", "lg_hsword", 0), *ramp("gd", {**ONEH, "rarm.swing": 60}, {"rarm.swing": 92, "rarm.raise": 10, "larm.swing": 8, "head.turn": 20}, "w0", 0.0)],
       shots=V(0.74, -1, 50), sfx=[["lg_sword", 0.2, 0.6]]),
     # 16 그런데 그가 다가가자, / 괴물이, 집채만 해졌다.
-    F({"gd": [2.6, 4.6, 180]}, FS, [mong("big", -1.8, -3.4, 2.4), FULL(0.2, 0.0, -0.6, 11.0, 10.4)], text="그런데 그가 다가가자,",
-      do=[hold("gd", "lg_hsword", 0), stroll("gd", 2.4, 2.0, pace=0.5)],
+    F({"gd": [3.0, 4.6, 180]}, FS, [mong("big", -2.0, -3.4, 2.4), FULL(0.2, 0.0, -0.6, 11.0, 10.4)], text="그런데 그가 다가가자,",
+      do=[stroll("gd", 2.8, 1.4, pace=0.5)],
       shots=V(0.74, 4, 54), sfx=[["lg_step", 0.1, 0.45], ["lg_step", 0.6, 0.45]]),
     F({"gd": [1.6, 3.4, 180]}, FS, [mong("big", -0.4, -7.0, HOUSE, keys=[(0.0, -0.4, -7.0, 0, 2.0), (0.25, -0.4, -7.0, 0, 2.9), (0.4, -0.4, -7.0, 0, 2.8), (0.7, -0.4, -7.0, 0, 4.2), (0.85, -0.4, -7.0, 0, 4.0), (1.2, -0.4, -7.0, 0, 5.8), (1.4, -0.4, -7.0, 0, HOUSE)]), P("lg_ring", 0.0, -3.0, 0.1, name="rg"), FULL(0.0, -3.0, 0.0, 12.6, 13.6)], text="괴물이, 집채만 해졌다.",
       do=[ps("gd", {**FLINCH, "head.nod": -16})],
@@ -316,8 +316,8 @@ BEATS = [
       do=[fc("gd", "cry"), ps("gd", SAD)],
       shots=V(0.74, 13, 50), sfx=[["lg_stamp", 0.9, 0.7], ["lg_no", 1.0, 0.5]]),
     # 27 한 번 오른 레벨은, / 절대, 내려가지 않는다.
-    Y({"gd": [0.0, 2.6, 180]}, YD, [lv(99, 0.0, 2.6, 1.20), FULL(0.0, 2.0, -1.0, 7.4, 8.6)], text="한 번 오른 레벨은,",
-      do=[stroll("gd", 0.0, -0.4, pace=0.5)],
+    Y({"gd": [0.0, 3.6, 180]}, YD, [lv(99, 0.0, 3.6, 1.20, dz=0.95, path=[[0.0, 0.0, 3.6, 0, 6.95, 0, 1.0], [0.62, 0.0, 1.2, 0, 6.95, 0, 1.0]]), FULL(0.0, 2.0, -1.0, 7.4, 8.6)], text="한 번 오른 레벨은,",
+      do=[stroll("gd", 0.0, 1.2, pace=0.5)],
       shots=V(0.74, 13), sfx=[["lg_step", 0.1, 0.4], ["lg_step", 0.7, 0.4]]),
     Y({"h2": [0.0, 4.4, 0]}, YD, [lv(99, 0.0, 4.4, 1.08), FULL(0.0, 4.4, -1.0, 5.2, 7.4)], text="절대, 내려가지 않는다.",
       do=[fc("h2", "sad"), *ramp("h2", STILL, SHRUG_S, "w0", 0.0)],
@@ -429,7 +429,7 @@ BEATS = [
       shots=[solo(0, "gd", 0.48, 4, 0, amount=0.14)], sfx=[["lg_sad", 0.0, 0.5]]),
     # 47 그래서 황금 길드장은, / 아주 멀리서, 손만 흔든다.
     F({"gd": [0.0, 4.2, 0]}, FD, [FULL(-0.4, 4.2, 0.0, 8.4, 7.8)], text="그래서 황금 길드장은,",
-      do=[fc("gd", "joy"), hold("gd", "lg_hscope", 0), *shake("gd", {"rarm.swing": 96, "rarm.raise": 14, "larm.swing": 12, "larm.raise": 108}, {"rarm.swing": 96, "rarm.raise": 14, "larm.swing": 12, "larm.raise": 84}, 0.0, 6, 0.3)],
+      do=[fc("gd", "joy"), hold("gd", "lg_hscope", 0), *shake("gd", {"rarm.swing": 96, "rarm.raise": 14, "larm.swing": 12, "larm.raise": 78}, {"rarm.swing": 96, "rarm.raise": 14, "larm.swing": 12, "larm.raise": 56}, 0.0, 6, 0.3)],
       shots=V(0.72, 1, 50), sfx=[["lg_boing", 0.1, 0.4]]),
     C("lg_c_scope", FD, "lg_field", w=8.4, h=7.4, z=-1.6, text="아주 멀리서, 손만 흔든다.", sfx=[["lg_squeak", 0.4, 0.5]]),
     # 48 그날 밤, 잔치가 열렸다. / 나는 신나서, 할머니와 가위바위보를 했다.

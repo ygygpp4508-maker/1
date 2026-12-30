@@ -136,6 +136,22 @@ def _mong(k, name="lg_mong", blink=True):
     q.root.parent = k.root
 
 
+def _light(p, ratio):
+    """p 아래 무거운 털 물체의 면 수를 ratio 로 줄임 (작게 보이는 괴물용: 셋을 한 화면에 두면 렌더가 꺼짐)."""
+    import bpy
+    bpy.context.view_layer.update()
+    for ob in list(p.children_recursive):
+        if ob.type != "MESH" or len(ob.data.polygons) < 2500:
+            continue
+        md = ob.modifiers.new("dc", "DECIMATE")
+        md.ratio = ratio
+        me = bpy.data.meshes.new_from_object(ob.evaluated_get(bpy.context.evaluated_depsgraph_get()))
+        ob.modifiers.remove(md)
+        ob.data = me
+        for q in me.polygons:
+            q.use_smooth = True
+
+
 def _dim(p, f):
     """p 아래 남보랏빛 재질만 f 배로 어둡게 (그림자 괴물). 눈과 떡잎은 그대로."""
     import bpy
@@ -275,6 +291,7 @@ def lg_c_size(k):
         _pivot(k, "p3", (-u, y, 1.00), lambda q: _pawn(q, (GOLD, "#cf5a4a", "#5a8fd0")[i % 3], (GOLD_HI, "#f5a294", "#aed0f5")[i % 3], True), scale=0.66)
     for u, y, s, f, dk in ((-1.86, 0.42, 0.46, 2, 0.50), (-0.24, -0.35, 1.00, 13, 0.50), (0.82, -3.60, 2.52, 25, 0.85)):
         m = _pivot(k, "mon", (-u, y, 0.98), lambda q: _mong(q, "lg_mong_big", False), scale=s)
+        _light(m, 0.16 if s < 0.6 else 0.28 if s < 2 else 0.45)
         if dk:
             _dim(m, dk)
         K = [(1, 0.0)] + ([(f - 1, 0.0)] if f > 2 else []) + [(f, 0.12), (f + 2, 0.50), (f + 4, 0.88), (f + 6, 1.05), (f + 8, 0.98), (f + 10, 1.0), (37, 1.0)]
@@ -485,7 +502,7 @@ def lg_c_scope(k):
                 top.append((-u, Zc + t))
                 bot.append((-u, Zc - c))
         _extr(k, top + bot[::-1], y0, y1, col, 0.02, 0.95)
-    seg(lambda u: 0.35 + 0.50 * math.cos(1.1 * u + 1.0), -0.44, -0.32, "#a79fdb")
+    seg(lambda u: 0.35 + 0.50 * math.cos(1.1 * u + 1.0), -0.44, -0.32, "#cfcaf0")
     seg(lambda u: -0.45 + 0.22 * math.sin(1.5 * u), -0.26, -0.14, "#a9d66f")
     seg(lambda u: -1.25 + 0.12 * math.cos(1.7 * u + 0.5), -0.08, 0.04, "#8cc152")
     for u, z in ((-1.65, 1.35), (1.50, 1.62)):                # 구름

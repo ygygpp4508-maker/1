@@ -48,10 +48,18 @@ def pack_strap(col):
     return [("Torso", (lambda s=s: loft(smooth(P(s), 40), [0.085] * 40, 16)), col, "grass") for s in (-1, 1)]
 
 
+def back_panel(y0, y1, rx, rz, cz):
+    """조끼 등판: 어깨부터 허리까지 한 장. 모서리만 둥글려 어깨와 겨드랑이 선에 계단이 없음."""
+    g = KW._barrel([(y0, rx - 0.3, rz - 0.16), (y0, rx - 0.05, rz - 0.04), (y0 + 0.04, rx, rz), (y1 - 0.09, rx, rz), (y1 - 0.025, rx - 0.03, rz - 0.03), (y1, rx - 0.1, rz - 0.09), (y1, rx - 0.4, rz - 0.2)], p=11.0)
+    V = np.array(g["verts"])
+    V[:, 2] += cz
+    return DR._finish(V, g["faces"])
+
+
 def guild(shirt, roll, sleeve=-0.46, hem=LIME_D):
     """새싹 길드 옷: 앞을 연 연두 조끼(앞판 평평) + 셔츠 + 떡잎 배지. 배지 밑판은 크림색 네모."""
-    ex = FK.shell(LIME) + FK.long_sleeves(shirt, roll, sleeve, 1.13, 0.22) + [("Torso", [(sx * 0.77, -0.93, 0, 0.68, 0.2, 1.34)], hem) for sx in (-1, 1)] + [("Torso", [(0, -0.93, 0.3, 2.0, 0.28, 0.86)], hem)]
-    ms = [ring(shirt, 0.14, 0.99, 1.07)] + [("Torso", lambda: soft_box((0.74, 0.42, -0.65), (0.22, 0.2, 0.06), 0.3, nu=40, nv=26), CREAM, "grass")] + sprout(0.74, 0.44, -0.72, 0.95)
+    ex = [("Torso", [(sx * 0.77, -0.01, 0, 0.6, 2.1, 1.22)], LIME) for sx in (-1, 1)] + FK.long_sleeves(shirt, roll, sleeve, 1.13, 0.22) + [("Torso", [(sx * 0.77, -0.93, 0, 0.68, 0.2, 1.34)], hem) for sx in (-1, 1)]
+    ms = [ring(shirt, 0.14, 0.99, 1.07), ("Torso", lambda: back_panel(-1.0, 1.08, 1.13, 0.4, 0.36), LIME, "grass"), ("Torso", lambda: back_panel(-1.07, -0.82, 1.18, 0.46, 0.36), hem, "grass")] + [("Torso", lambda: soft_box((0.74, 0.42, -0.65), (0.22, 0.2, 0.06), 0.3, nu=40, nv=26), CREAM, "grass")] + sprout(0.74, 0.44, -0.72, 0.95)
     return ex, ms
 
 

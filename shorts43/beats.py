@@ -189,7 +189,7 @@ BEATS = [
     Y({"g1": [2.9, 3.4, 10], "g2": [0.3, 1.8, 0], "g3": [-2.9, 2.6, 350]}, YD, [FULL(0.0, 2.0, -2.6, 10.6, 10.4)], text="여기는 새싹 길드.",
       do=[*fcs("smile", "g1", "g2", "g3"), *shake("g1", WAVEH, WAVEH2, 0.0, 6, 0.3), *st("g2", "g3")],
       shots=V(0.80, 4, 54), sfx=[["lg_bird", 0.0, 0.5], ["lg_leaf", 0.3, 0.45]]),
-    C("lg_c_poster", YD, text="레벨 일만 뽑는, 꼴찌 길드다.", sfx=[["lg_boing", 0.9, 0.45]]),
+    C("lg_c_poster", YD, w=7.6, h=7.0, z=-2.2, text="레벨 일만 뽑는, 꼴찌 길드다.", sfx=[["lg_boing", 0.9, 0.45]]),
     # 5 모두 레벨 일로 태어나고, / 뭐든 이기면, 레벨이 오른다.
     Y({"g1": [0.0, 4.6, 0]}, YD, [lv(1, 0.0, 4.6, 0.76), FULL(0.0, 4.6, -1.0, 4.6, 6.2)], text="뭐든 이기면,",
       do=[fc("g1", "happy"), ps("g1", TALKH)],
@@ -287,7 +287,7 @@ BEATS = [
       do=[fc("cd", "awe"), *ramp("cd", STILL, THINK, "w0", 0.0)],
       shots=[solo(0, "cd", 0.48, -4, 0, amount=0.14)], sfx=[["lg_truth", 0.1, 0.5]]),
     # 20 괴물은, 앞에 선 사람의, 레벨만큼 커졌다.
-    C("lg_c_size", FD, "lg_field", w=7.8, h=7.4, z=-1.3, sfx=[["lg_num", 0.05, 0.5], ["lg_num", 0.5, 0.55], ["lg_grow", 1.0, 0.5]]),
+    C("lg_c_size", FD, "lg_field", w=7.8, h=7.4, z=-2.9, sfx=[["lg_num", 0.05, 0.5], ["lg_num", 0.5, 0.55], ["lg_grow", 1.0, 0.5]]),
     # 21 레벨 일인 우리가, 가야 했다. / 온 나라에, 우리뿐이었다.
     F({"cd": [0.0, 4.4, 0]}, FD, [lv(1, 0.0, 4.4, 0.90), P("vt_flash", 0.0, -1.0, 0.0, name="fl", scale=0.8), FULL(0.0, 4.4, -1.0, 4.8, 6.4)], text="레벨 일인 우리가, 가야 했다.",
       do=[fc("cd", "determined"), *ramp("cd", STILL, FIST, "w0", 0.0)],
@@ -355,7 +355,7 @@ BEATS = [
       do=[fc("cd", "shock"), ps("cd", {**HANDS_LOOK, "head.nod": 12})],
       shots=V(0.70, 6, 52), sfx=[["lg_poof", 0.0, 0.6], ["lg_squeak", 0.4, 0.55]]),
     # 33 몽실이: 콩떡이다.
-    F({}, FG, [mong("happy", 0.0, 5.0, 1.0), P("lg_word_tteok", 0.0, 4.6, 2.15, name="wd", scale=0.56), mk("cv", 0.0, 5.0, -1.5, 3.6, 4.4)],
+    F({}, FG, [mong("happy", 0.0, 5.0, 1.0), P("lg_word_tteok", 0.0, 4.6, 2.15, name="wd", scale=0.56), mk("cv", 0.0, 5.0, -2.2, 3.7, 4.5)],
       shots=V(0.74, 6, 48), sfx=[["lg_squeak", 0.0, 0.5], ["lg_boing", 0.2, 0.45]]),
     # 34 찬들: 너, 너, 말도 해?
     F({"cd": [0.0, 4.9, 0]}, FG,
@@ -419,7 +419,7 @@ BEATS = [
       shots=V(0.70, 5, 50), sfx=[["lg_warm", 0.0, 0.5]]),
     C("lg_c_hand", FG, "lg_field", text="온 거였다.", sfx=[["lg_heart", 0.5, 0.55]]),
     # 45 레벨 일만 뽑은 것도, / 몽실이 곁에 있어 줄, 친구를 모은 거였다.
-    C("lg_c_poster", YK, text="레벨 일만 뽑은 것도,", sfx=[["lg_think", 0.0, 0.45]]),
+    C("lg_c_poster", YK, w=7.6, h=7.0, z=-2.2, text="레벨 일만 뽑은 것도,", sfx=[["lg_think", 0.0, 0.45]]),
     F({"cd": [2.7, 3.2, 12], "g1": [-2.6, 3.6, 348], "g2": [-3.3, 0.2, 350], "gm": [0.3, 2.4, 0]}, FG, [mong("happy", 0.0, 5.2, 1.0), P("lg_hearts", 0.0, 1.0, 5.6, name="ht"), FULL(0.0, 3.0, -1.8, 10.8, 8.4)], text="몽실이 친구를, 모은 거였다.",
       do=[*fcs("joy", "cd", "g1", "g2"), fc("gm", "tearsmile"), ps("cd", HEARTH), ps("g1", STILL), ps("g2", STILL), ps("gm", CLAP)],
       shots=V(0.74, 5, 54), sfx=[["lg_warm", 0.2, 0.6]]),
@@ -431,7 +431,7 @@ BEATS = [
     F({"gd": [0.0, 4.2, 0]}, FD, [FULL(-0.4, 4.2, 0.0, 8.4, 7.8)], text="그래서 황금 길드장은,",
       do=[fc("gd", "joy"), hold("gd", "lg_hscope", 0), *shake("gd", {"rarm.swing": 96, "rarm.raise": 14, "larm.swing": 12, "larm.raise": 108}, {"rarm.swing": 96, "rarm.raise": 14, "larm.swing": 12, "larm.raise": 84}, 0.0, 6, 0.3)],
       shots=V(0.72, 1, 50), sfx=[["lg_boing", 0.1, 0.4]]),
-    C("lg_c_scope", FD, "lg_field", w=8.4, h=7.4, text="아주 멀리서, 손만 흔든다.", sfx=[["lg_squeak", 0.4, 0.5]]),
+    C("lg_c_scope", FD, "lg_field", w=8.4, h=7.4, z=-1.6, text="아주 멀리서, 손만 흔든다.", sfx=[["lg_squeak", 0.4, 0.5]]),
     # 48 그날 밤, 잔치가 열렸다. / 나는 신나서, 할머니와 가위바위보를 했다.
     Y({"g2": [2.8, 3.4, 15], "g1": [-2.8, 4.2, 345], "cd": [-3.6, 1.8, 345]}, YF, [P("lg_feast", 0.0, 0.6, 0.0, name="fe"), mong("happy", 0.2, 5.0, 1.0), P("lg_fire", 0.0, -14.0, 8.0, name="fw"), FULL(0.0, 2.8, -2.2, 10.0, 9.4)], text="그날 밤 잔치에서,",
       do=[*fcs("cheer", "g2", "g1", "cd"), ps("g2", SIDE_UP), ps("g1", CLAP), *shake("cd", CLAP, CLAP2, 0.0, 8, 0.2)],

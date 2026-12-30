@@ -6,7 +6,7 @@ F,S,f,_=plan_story.load(C); shutil.rmtree('/tmp/pvp',ignore_errors=True); tot=0;
 for i,s in enumerate(S):
     a,b=f(s[1],s[2]); n=b-a; d='/tmp/pvp/%d/frames'%i; os.makedirs(d)
     m=[p for p in (f'{P}/render/fix/seg_{i:02d}.mp4',f'{P}/render/seg_{i:02d}.mp4') if os.path.exists(p)]
-    if m:
+    if m and i not in (13,35,58,79):
         for k in ([n//5,n*6//10] if n>=60 else [n*6//10]): subprocess.run(['ffmpeg','-v','error','-y','-i',m[0],'-vf','select=eq(n\\,%d)'%k,'-frames:v','1','%s/%04d.png'%(d,k+1)],check=True); tot+=1
         src[i]='main'; continue
     l=sorted(glob.glob('/tmp/pv3/%d/frames/*.png'%i)); src[i]='pv3'

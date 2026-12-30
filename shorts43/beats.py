@@ -72,10 +72,10 @@ def still(*who):
 CZ = {}          # 클로즈업 소품별 카메라 높이 보정
 
 
-def close(prop, name="cl", w=6.9, h=6.0, z=0.0, size=0.56, el=2, delay=None, **kw):
+def close(prop, name="cl", w=6.9, h=6.0, z=0.0, size=0.56, el=2, delay=None, pz=0.0, **kw):
     """클로즈업 소품 하나와 카메라."""
-    z = CZ.get(prop, z)
-    return dict(props=[P(prop, 0.0, 5.0, 0.0, name=name, **({} if delay is None else {"delay": delay})), mk("cv", 0.0, 5.0, z, w, h)], shots=[vshot(0, size=size, el=el, **kw)])
+    z = CZ.get(prop, z) + pz
+    return dict(props=[P(prop, 0.0, 5.0, pz, name=name, **({} if delay is None else {"delay": delay})), mk("cv", 0.0, 5.0, z, w, h)], shots=[vshot(0, size=size, el=el, **kw)])
 
 
 # ---- 40편 자세와 자리
@@ -210,7 +210,7 @@ BEATS = [
       do=[*fcs("happy", "g3", "cd", "g1"), *[run(w, x, y, 0.0, pace=0.35, stop=False) for w, x, y in (("g3", 2.8, 3.0), ("cd", 0.0, 3.4), ("g1", -2.6, 3.4))]],
       shots=V(0.70, 3), sfx=[["lg_run", 0.0, 0.55]]),
     # 8 한 번이라도 이기면, / 바로 쫓겨난다.
-    C("lg_c_rps", YD, text="한 번이라도 이기면,", sfx=[["lg_whoosh", 0.0, 0.5], ["lg_ding", 0.4, 0.45]]),
+    C("lg_c_rps", YD, pz=2.1, text="한 번이라도 이기면,", sfx=[["lg_whoosh", 0.0, 0.5], ["lg_ding", 0.4, 0.45]]),
     Y({"g3": [0.0, 1.0, 180], "gm": [2.6, 4.4, 200]}, YD, [lv(2, 0.0, 1.0, 1.05), FULL(0.4, 1.8, -1.0, 7.8, 8.2)], text="바로 쫓겨난다.",
       do=[ps("g3", TIRED), fc("gm", "determined"), ps("gm", {**PTR, "head.nod": 0})],
       shots=V(0.70, 10), sfx=[["lg_no", 0.0, 0.5], ["lg_step", 0.3, 0.4], ["lg_step", 0.8, 0.4]]),
@@ -440,7 +440,7 @@ BEATS = [
       do=[fc("cd", "excited"), fc("gm", "smile"), *shake("cd", RPSA, RPSB, 0.0, 8, 0.3), *shake("gm", RPSA, RPSB, 0.0, 8, 0.3)],
       shots=V(0.70, 3, 52), sfx=[["lg_drum", 0.0, 0.45]]),
     # 49 찬들: 가위, 바위, 보.
-    C("lg_c_rps2", YF, sfx=[["lg_whoosh", 0.0, 0.5], ["lg_ex", 0.45, 0.45]]),
+    C("lg_c_rps2", YF, pz=2.1, sfx=[["lg_whoosh", 0.0, 0.5], ["lg_ex", 0.45, 0.45]]),
     # 50 이겼다.
     Y({"cd": [0.0, 5.0, 0]}, YF,
       do=[fc("cd", "joy"), fc("cd", "shock", 0.75), *ramp("cd", STILL, SIDE_UP, "w0", 0.0)],

@@ -261,7 +261,11 @@ def _stamp(k, word, col, dk, tilt):
     def f(q):
         _bevel(_plate(q, 5.0, 2.5, 0.26, col, 0, 0, 0, 0.42, 0.65), 0.08)
         _bevel(_plate(q, 4.46, 1.96, 0.20, CREAM, 0, 0.10, 0, 0.24, 0.75, 0.05), 0.05)
-        G._text(q, word, (0, 0.27, -0.02), 1.86, col, emit=0.0, extrude=0.07)
+        if word == "탈락":                                     # 획을 가늘게 해서 ㅌ, ㄹ 틈이 작은 화면에서도 보이게
+            import lg_close
+            lg_close._word(q, word, 0.0, 0.235, 0.0, 2.3, col, th=0.035, tr=0.08, maxw=4.1, emit=0.0, thin=0.029)
+        else:
+            G._text(q, word, (0, 0.27, -0.02), 1.86, col, emit=0.0, extrude=0.07)
     p = _pivot(k, "stamp", (0, 0, 0), f)
     S = [(1, 1.9), (2, 1.78), (3, 1.55), (4, 1.26), (5, 0.93), (6, 0.96), (7, 1.05), (8, 1.02), (9, 0.99), (10, 1.0)]
     _keys(p, "scale", [(f, (v, v, v)) for f, v in S], "LINEAR")

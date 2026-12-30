@@ -8,7 +8,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-SCENE = '''    F({"cd": [1.0, 5.0, 0], "gd": [-2.6, 1.2, 345]}, FD, [lv(1, 1.0, 5.0, 0.90), lv(99, -2.6, 1.2, 1.20), mong("big", 0.6, -11.0, 5.4), FULL(0.0, 3.6, -1.75, 9.45, 11.1)],
+SCENE = '''    F({"cd": [1.7, 3.6, 0], "gd": [-2.4, 1.6, 345]}, FD, [lv(1, 1.7, 3.6, 0.90, dz=0.85), lv(99, -2.4, 1.6, 1.20, dz=0.85), mong("big", 0.2, -10.0, 7.4), FULL(0.0, 3.6, -1.75, 9.45, 11.1)],
       do=[fc("cd", "smug"), ps("cd", ARMS_X), fc("gd", "cry"), ps("gd", PRAY)],
       shots=[vshot(0, size=0.66, el=4, fov=50)]),
 '''

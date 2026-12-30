@@ -275,12 +275,12 @@ def _hero(k, armor, dark, plume, kind):
     for s in (1, -1):
         def arm(kk):
             bx(kk, (0.36, 0.40, 0.62), (0, 0, 0.32), dark)
-            bx(kk, (0.31, 0.34, 0.28), (0, 0, 0.75), SKIN, b=0.07)
+            bx(kk, (0.29, 0.28, 0.28), (0, 0, 0.75), SKIN, b=0.07)
         _pivot(k, "arm", (s * 0.56, 0, 0.28), arm, rot=(0, s * 58, 0))
 
         def leg(kk):
             bx(kk, (0.40, 0.44, 0.60), (0, 0, -0.32), dark)
-            bx(kk, (0.46, 0.56, 0.26), (0, 0.05, -0.73), armor)
+            bx(kk, (0.50, 0.54, 0.26), (0, 0.11, -0.73), armor)
         _pivot(k, "leg", (s * 0.26, 0, -0.46), leg, rot=(0, -s * 26, 0))
         k.sphere(0.27, (s * 0.52, 0, 0.45), armor, scale=(1.0, 1.08, 0.7), rough=0.5)
     G._lathe(k, [(0, 0.52), (0.36, 0.52), (0.45, 0.58), (0.47, 0.70), (0.47, 1.12), (0.40, 1.24), (0, 1.26)], SKIN, sides=48, rough=0.7)
@@ -294,13 +294,13 @@ def _hero(k, armor, dark, plume, kind):
             _tube(k, [(s * 0.50, 0, 1.20), (s * 0.70, 0, 1.36), (s * 0.70, 0, 1.60)], [0.12, 0.12, 0.09], plume, n=5, sides=18, rough=0.7)
     for s in (1, -1):                                            # 놀란 동그란 눈
         k.sphere(0.115, (s * 0.175, 0.42, 0.86), "#ffffff", scale=(1, 0.5, 1.15), rough=0.5)
-        k.sphere(0.058, (s * 0.175, 0.475, 0.86), "#2a2233", scale=(1, 0.5, 1.1), rough=0.5)
+        k.sphere(0.06, (s * 0.175, 0.50, 0.86), "#2a2233", scale=(1, 0.5, 1.1), rough=0.5)
     k.sphere(0.10, (0, 0.45, 0.65), "#7a2b2b", scale=(1.1, 0.4, 0.9), rough=0.7)
 
 
 def lg_fly(k):
     """용사 셋이 빙글빙글 돌며 먼 하늘로 날아가고 끝에 별이 반짝 (1 -> 24, 25 부터 안 보임. 원점 = 바닥 가운데에서 떠올라 폭 9, 높이 13, y -11 까지 멀어짐)."""
-    for i, (x0, y0, x1, z1, y1, tw, f0, c) in enumerate(((0.0, 0.6, 0.6, 12.0, -11.0, 400, 1, ("#e8b53a", "#b98322", "#c8323c", 0)), (2.2, -0.2, 4.2, 9.8, -9.5, -360, 2, ("#6f93c8", "#47659a", "#f3e6c8", 1)), (-2.2, -0.2, -3.9, 10.6, -10.0, 420, 3, ("#d06a5a", "#97443c", "#f0c24a", 2)))):
+    for i, (x0, y0, x1, z1, y1, tw, f0, c) in enumerate(((0.0, 0.7, 0.6, 12.0, -11.0, 400, 1, ("#e8b53a", "#b98322", "#c8323c", 0)), (2.45, -0.2, 4.2, 9.8, -9.5, -360, 2, ("#6f93c8", "#47659a", "#f3e6c8", 1)), (-2.45, -0.2, -3.9, 10.6, -10.0, 420, 3, ("#d06a5a", "#97443c", "#f0c24a", 2)))):
         p = _pivot(k, "flyer", (0, 0, 0), lambda kk: _hero(kk, *c))
         L, S, Q = [], [], []
         for f in range(1, 26):
@@ -459,7 +459,7 @@ def _heart(kk, R, col="#f2607a", hi="#ffa3b0"):
 def lg_hearts(k):
     """작은 하트 넷이 살랑이며 떠오름 (48 반복, 폭 3.4, 높이 4, 앞뒤 0.8). 원점 = 떠오르기 시작하는 자리."""
     for i in range(4):
-        x0, R = (0.35, -1.0, 1.15, -0.25)[i], (0.44, 0.36, 0.38, 0.34)[i]
+        x0, R = (1.0, -1.0, 0.65, -0.65)[i], (0.44, 0.36, 0.38, 0.34)[i]
         _rise(k, "heart", lambda kk: _heart(kk, R, ("#f2607a", "#ff8a9c")[i % 2], ("#ffa3b0", "#ffc2ca")[i % 2]), 48, i / 4.0,
               lambda q: (x0 * (0.5 + 0.7 * q) + 0.20 * math.sin(TAU * q + 1.5 * i), 0.3 * (i % 2) - 0.15, 0.3 + 3.2 * q), lambda q: _bump(q, 0.2, 0.24), n=48,
               rot=lambda q: (0, 14 * math.sin(TAU * q + i), 0))
@@ -500,12 +500,12 @@ def _feather(kk, s, col, hi):
 
 
 def lg_tick(k):
-    """간질간질: 양옆에서 깃털 둘이 살살 흔들리고 구불한 줄 넷이 꼼지락 (48 반복, 폭 5.4, 높이 3.4, 앞뒤 0.6). 원점 = 간지럼 타는 몸 가운데. 가운데 폭 2.4 는 비움."""
+    """간질간질: 양옆에서 깃털 둘이 살살 흔들리고 구불한 줄 넷이 꼼지락 (48 반복, 폭 6.6, 높이 3.9, 앞뒤 0.6). 원점 = 간지럼 타는 몸 가운데. 가운데 폭 2 는 비움."""
     for s in (1, -1):
-        p = _pivot(k, "feather", (s * 2.35, 0.3, -0.75), lambda kk: _feather(kk, -s, ("#8fd0ea", "#ff9f5a")[s > 0], "#fff1d2"))
+        p = _pivot(k, "feather", (s * 2.95, 0.3, -0.75), lambda kk: _feather(kk, -s, ("#8fd0ea", "#ff9f5a")[s > 0], "#fff1d2"))
         _cyc(p, "rotation_euler", lambda u: (0, -s * (52 + 13 * math.sin(TAU * (4 * u) + s)), 0), 48, step=1, deg=True)
-        _cyc(p, "location", lambda u: (s * (2.35 + 0.10 * math.sin(TAU * 4 * u + 0.8)), 0.3, -0.75 + 0.10 * math.sin(TAU * 2 * u)), 48, step=1)
-        for j, (x, z, r) in enumerate(((1.75, 1.45, 24), (2.35, 0.70 + 0.75, 50))):
+        _cyc(p, "location", lambda u: (s * (2.95 + 0.10 * math.sin(TAU * 4 * u + 0.8)), 0.3, -0.75 + 0.10 * math.sin(TAU * 2 * u)), 48, step=1)
+        for j, (x, z, r) in enumerate(((1.80, 1.95, 24), (2.45, 1.90, 50))):
             q_ = _pivot(k, "wig", (s * x, 0.2, z), lambda kk: _tube(kk, [(0.13 * math.sin(TAU * 1.25 * v / 14.0), 0, -0.42 + 0.84 * v / 14.0) for v in range(15)], [0.05 + 0.03 * math.sin(math.pi * v / 14.0) for v in range(15)], "#ffd04a", n=3, sides=18, rough=0.6, emit=0.25), rot=(0, s * r, 0))
             _cyc(q_, "scale", lambda u: ((1 if math.sin(TAU * 0) == 0 else 1), 1, 0.90 + 0.16 * math.sin(TAU * (4 * u) + 1.6 * j)), 48, step=1)
             _cyc(q_, "rotation_euler", lambda u: (0, s * r + 11 * math.sin(TAU * (4 * u) + 1.6 * j), 0), 48, step=1, deg=True)
@@ -526,8 +526,9 @@ def lg_word_ha(k):
                 ob = G._text(kk, "하", (0, y, 0.92), 1.72, c, emit=0.75 if off == 0 else 0.55, extrude=ex)
                 ob.data.offset = off
         p = _pivot(k, "ha", (x, 0, 0), ch)
+        yy = 0.07 if i == 1 else 0.0
         h = lambda u: max(0.0, math.sin(TAU * (2 * u - i / 6.0))) ** 1.2
-        _cyc(p, "location", lambda u: (x, 0, 0.12 + 0.50 * h(u)), 48, step=1)
+        _cyc(p, "location", lambda u: (x, yy, 0.12 + 0.50 * h(u)), 48, step=1)
         _cyc(p, "scale", lambda u: (s * (1.05 - 0.09 * h(u)), s, s * (0.94 + 0.12 * h(u))), 48, step=1)
         _cyc(p, "rotation_euler", lambda u: (0, a + 4 * math.sin(TAU * (u - i / 3.0)), 0), 48, step=1, deg=True)
 
@@ -551,5 +552,5 @@ BUILDERS = {n: _build(n) for n in NAMES}
 SIZES = {
     "lg_petal": dict(size=(12.0, 3.0, 11.5)), "lg_petalf": dict(size=(10.0, 1.6, 10.0)), "lg_wind": dict(size=(13.0, 1.8, 9.0)), "lg_fly": dict(size=(9.0, 12.0, 13.0)), "lg_shadow": dict(size=(15.2, 19.2, 0.1)),
     "lg_ring": dict(size=(11.4, 11.4, 0.7)), "lg_poof": dict(size=(5.4, 2.2, 5.4)), "lg_ding": dict(size=(5.2, 3.0, 7.0)), "lg_hearts": dict(size=(3.4, 0.8, 4.0)), "lg_fire": dict(size=(16.0, 2.0, 17.0)),
-    "lg_tick": dict(size=(5.4, 0.6, 3.4)), "lg_word_tteok": dict(size=(4.6, 0.7, 3.3)), "lg_word_ha": dict(size=(5.8, 0.5, 2.6)),
+    "lg_tick": dict(size=(6.6, 0.6, 3.9)), "lg_word_tteok": dict(size=(4.6, 0.7, 3.3)), "lg_word_ha": dict(size=(5.8, 0.5, 2.6)),
 }

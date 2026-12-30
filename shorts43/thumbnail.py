@@ -12,12 +12,12 @@ from PIL import Image, ImageDraw, ImageEnhance
 import overlay as O
 
 def make(src, out):
-    im = Image.open(src).convert("RGB").crop((290, 955, 1370, 2875))            # 1620x2880 렌더에서 잘라 인물을 글자 위로 올림
+    im = Image.open(src).convert("RGB").crop((120, 300, 1500, 2753)).resize((1080, 1920), Image.LANCZOS)            # 1620x2880 렌더에서 잘라 인물을 글자 위로 올림
     im = ImageEnhance.Contrast(ImageEnhance.Color(im).enhance(1.2)).enhance(1.06)
     im = ImageEnhance.Brightness(im).enhance(1.0).convert("RGBA")
     # 글자 안전 구역 (코르소 규칙): 1080x1920 기준 세로 430~1500, 가운데 폭 880 안
     SAFE_Y0, SAFE_Y1, SAFE_W = 430, 1500, 880
-    lines = [(1225, "레벨 1만 뽑는", 150, (255, 255, 255), 16), (1391, "꼴찌 길드", 200, (255, 214, 64), 21)]
+    lines = [(1232, "레벨 1만 뽑는", 150, (255, 255, 255), 16), (1396, "꼴찌 길드", 200, (255, 214, 64), 21)]
     for y, text, size, col, sw in lines:
         while True:
             t = O.outlined(text, size, col, sw)

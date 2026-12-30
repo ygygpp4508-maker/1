@@ -317,56 +317,84 @@ def _duk(k, t=0):
     _pivot(k, "d", (0, 0, 0), M._tteok, rot=(0, t, 0), scale=0.35)
 
 
-def lg_c_bag(k):
-    """연두 보자기가 풀리며 (1 -> 14 뒤 멈춤) 콩떡 다섯이 보임."""
-    w0, L = 1.60, 3.05
+PINK, PINK_DK, PINK_HI = "#e8607a", "#cf4763", "#f58a9e"
 
-    def flap(q):                                              # 접힌 자리 = 원점, 위(+z)로 선 천 한 장, 겉 = +y
-        n, m = 22, 22
-        V, Fc = [], []
-        for sd in (0, 1):
-            for j in range(m + 1):
-                v = j / m
-                hw = w0 * (1 - v ** 1.7) * 1.02 + 0.10
-                for i in range(n + 1):
-                    a = -1 + 2 * i / n
-                    y = 0.62 * math.sin(math.pi * min(1.0, v * 1.05) * 0.62) * (1 - 0.35 * a * a) - 1.55 * v ** 2.0 + 0.05 * math.sin(3 * math.pi * a) * v
-                    V.append((a * hw, y - 0.07 * sd, L * v))
-        N = (n + 1) * (m + 1)
-        for sd in (0, 1):
-            for j in range(m):
-                for i in range(n):
-                    c = [sd * N + j * (n + 1) + i, sd * N + j * (n + 1) + i + 1, sd * N + (j + 1) * (n + 1) + i + 1, sd * N + (j + 1) * (n + 1) + i]
-                    Fc.append(tuple(c if sd else c[::-1]))
-        E = [i for i in range(n + 1)] + [j * (n + 1) + n for j in range(1, m + 1)] + [m * (n + 1) + i for i in range(n - 1, -1, -1)] + [j * (n + 1) for j in range(m - 1, 0, -1)]
-        for a, b in zip(E, E[1:] + E[:1]):
-            Fc.append((a, b, N + b, N + a))
-        ob = _mesh(q, V, Fc, LEAF, 0.9)
-        _paint(ob, lambda x, y, z: _ramp([(0, "#6fa82f"), (0.5, LEAF), (1, "#a9d962")], 0.35 + 0.16 * z + 0.25 * math.sin(2.3 * x + 0.8 * z)), rough=0.9)
-    _bevel3(k, (2 * w0, 2 * w0 * 0.9, 0.42), (0, 0, 0.30), "#7fb838")
-    _box_b(k, (2 * w0 - 0.20, 2.5, 0.20), (0, 0, 0.56), "#f5ead0", 0.08)
-    D = [(-1.02, 0.55, 1.08), (0.0, 0.70, 1.08), (1.02, 0.55, 1.08), (-0.52, 0.25, 1.86), (0.52, 0.25, 1.86)]
+
+def _cloth(k, w0, w1, h, dots):
+    """보자기 한 폭 (접힌 자리 = 원점, 위로 +z, 겉 = +y). 아래 반폭 w0, 위 반폭 w1. 하얀 물방울은 천 양쪽으로 0.045 도드라짐."""
+    n, m, t = 20, 16, 0.035
+
+    def fy(x, z):
+        w = w0 + (w1 - w0) * z / h
+        a = max(-1.0, min(1.0, x / max(0.05, w)))
+        return 0.10 * math.cos(math.pi * a / 2) * math.sin(math.pi * z / h)
+    V = []
+    for sd in (1, -1):
+        for j in range(m + 1):
+            z = h * j / m
+            w = w0 + (w1 - w0) * j / m
+            V += [((-1 + 2 * i / n) * w, fy((-1 + 2 * i / n) * w, z) + sd * t, z) for i in range(n + 1)]
+    N, Fc = (n + 1) * (m + 1), []
+    for sd in (0, 1):
+        for j in range(m):
+            for i in range(n):
+                c = [sd * N + j * (n + 1) + i, sd * N + j * (n + 1) + i + 1, sd * N + (j + 1) * (n + 1) + i + 1, sd * N + (j + 1) * (n + 1) + i]
+                Fc.append(tuple(c if sd else c[::-1]))
+    E = list(range(n + 1)) + [j * (n + 1) + n for j in range(1, m + 1)] + [m * (n + 1) + i for i in range(n - 1, -1, -1)] + [j * (n + 1) for j in range(m - 1, 0, -1)]
+    for a, b in zip(E, E[1:] + E[:1]):
+        Fc.append((a, b, N + b, N + a))
+    ob = _crisp(_mesh(k, V, Fc, PINK, 0.9), 50)
+    _paint(ob, lambda x, y, z: _ramp([(0, PINK_DK), (0.45, PINK), (1, PINK_HI)], 0.42 + 0.14 * math.sin(2.1 * x + 1.2 * z) + 1.2 * (y - 0.03)), rough=0.9)
+    for x, z in dots:
+        k.sphere(1.0, (x, fy(x, z), z), "#fffaf4", scale=(0.17, t + 0.045, 0.17), rough=0.85)
+    for a, b in (((-w0, 0.0), (-w1, h)), ((w0, 0.0), (w1, h)), ((-w0, 0.0), (w0, 0.0))):         # 도톰한 단
+        _stube(k, [(a[0], 0, a[1]), ((a[0] + b[0]) / 2, 0, (a[1] + b[1]) / 2), (b[0], 0, b[1])], [0.065] * 3, PINK_DK, 4, sides=14, rough=0.9)
+
+
+def lg_c_bag(k):
+    """네모난 도시락을 싼 분홍 물방울 보자기가 풀리며 (1 -> 14 뒤 멈춤) 콩떡 다섯이 보임."""
+    HX, HY, H = 1.72, 1.36, 2.15
+    _box_b(k, (2 * HX - 0.10, 2 * HY - 0.10, 0.20), (0, 0, 0.16), PINK_DK, 0.08)
+    # 나무 도시락 상자
+    _box_b(k, (2 * HX - 0.34, 2 * HY - 0.34, 0.50), (0, 0, 0.50), WOOD, 0.07)
+    _box_b(k, (2 * HX - 0.56, 2 * HY - 0.56, 0.20), (0, 0, 0.72), "#f7ecd2", 0.06)
+    for sx, sy, dx, dy in ((0, 1, 2 * HX - 0.30, 0.16), (0, -1, 2 * HX - 0.30, 0.16), (1, 0, 0.16, 2 * HY - 0.30), (-1, 0, 0.16, 2 * HY - 0.30)):
+        _box_b(k, (dx, dy, 0.30), (sx * (HX - 0.23), sy * (HY - 0.23), 0.80), WOOD_HI, 0.05)
+    D = [(-1.02, 0.52, 1.22), (0.0, 0.66, 1.22), (1.02, 0.52, 1.22), (-0.52, 0.22, 1.98), (0.52, 0.22, 1.98)]
     for i, (u, y, z) in enumerate(D):
         d = _pivot(k, "duk", (-u, y, z), lambda q: _duk(q, (0, 188, -8, 10, 172)[i]))
         _keys(d, "scale", [(1, (0.7,) * 3), (5, (0.7,) * 3), (8 + i % 3, (0.92,) * 3), (10 + i % 3, (1.09,) * 3), (12 + i % 3, (1.0,) * 3), (15, (1.0,) * 3)], "LINEAR")
-        _keys(d, "location", [(1, (-0.6 * u, 0.3 * y, 0.9 + 0.55 * (z - 1.08))), (5, (-0.6 * u, 0.3 * y, 0.9 + 0.55 * (z - 1.08))), (8 + i % 3, (-u, y, z)), (15, (-u, y, z))], "LINEAR")
-    for i, a in enumerate((0, 180, 90, 270)):                 # 앞, 뒤, 옆 둘
-        r = w0 * (0.86 if i < 2 else 0.98)
-        ho = _pivot(k, "fl", (-r * math.sin(math.radians(a)), r * math.cos(math.radians(a)), 0.36), lambda q: _pivot(q, "h", (0, 0, 0), flap), rot=(0, 0, a))
-        h = [c for c in ho.children][0]
-        # 앞자락은 앞으로 눕고 뒷자락은 비스듬히 섬
-        A = (84, 40, 82, 82)[i]
-        T = [0, 0, 0.04, 0.12, 0.26, 0.45, 0.66, 0.85, 0.98, 1.04, 1.03, 1.0, 0.99, 1.0, 1.0]
-        _keys(h, "rotation_euler", [(f + 1, (-A * t, 0, 0)) for f, t in enumerate(T)], "LINEAR", deg=True)
-        S = (0.86, 0.95, 0.60, 0.60)[i]
-        _keys(h, "scale", [(f + 1, (1, 1, 1 - (1 - S) * min(1, t))) for f, t in enumerate(T)], "LINEAR")
+        q0 = (-0.75 * u, 0.4 * y, 1.10 + 0.7 * (z - 1.22))
+        _keys(d, "location", [(1, q0), (5, q0), (8 + i % 3, (-u, y, z)), (15, (-u, y, z))], "LINEAR")
+    T = [0, 0, 0.04, 0.12, 0.26, 0.45, 0.66, 0.85, 0.98, 1.04, 1.03, 1.0, 0.99, 1.0, 1.0]
+    #      방향  반폭  깊이  위길이 처음 접힘  끝 아래각  끝 위각  끝 길이(아래, 위)
+    for a, w, r, L, c0, A, C1, s0, s1 in ((0, HX, HY, HY * 1.03, 80, 86, 8, 0.50, 0.95), (180, HX, HY, HY * 1.03, 80, 14, 4, 1.0, 1.0),
+                                          (90, HY, HX, HX * 1.03, 82, 80, 48, 0.42, 0.72), (270, HY, HX, HX * 1.03, 82, 80, 48, 0.42, 0.72)):
+        dl = [(x * w, z) for z, X in ((0.42, (-0.72, -0.24, 0.24, 0.72)), (1.06, (-0.48, 0.0, 0.48)), (1.70, (-0.72, -0.24, 0.24, 0.72))) for x in X]
+        du = [(x * w, z * L) for z, X in ((0.22, (-0.48, 0.0, 0.48)), (0.58, (-0.17, 0.17))) for x in X]
+        keep = []
+
+        def fold(q):
+            _cloth(q, w, w, H, dl)
+            keep.append(_pivot(q, "up", (0, 0, H), lambda e: _cloth(e, w, 0.06, L, du)))
+        R = math.radians(a)
+        ho = _pivot(k, "fl", (-r * math.sin(R), r * math.cos(R), 0.20), lambda q: keep.append(_pivot(q, "h", (0, 0, 0), fold)), rot=(0, 0, a))
+        up, lo = keep
+        _keys(lo, "rotation_euler", [(f + 1, (-A * t, 0, 0)) for f, t in enumerate(T)], "LINEAR", deg=True)
+        _keys(lo, "scale", [(f + 1, (1, 1, 1 - (1 - s0) * min(1, t))) for f, t in enumerate(T)], "LINEAR")
+        # 윗자락이 먼저 풀림
+        T2 = [0, 0.03, 0.14, 0.32, 0.54, 0.74, 0.90, 1.0, 1.05, 1.05, 1.02, 1.0, 0.99, 1.0, 1.0]
+        _keys(up, "rotation_euler", [(f + 1, (c0 + (C1 - c0) * t, 0, 0)) for f, t in enumerate(T2)], "LINEAR", deg=True)
+        _keys(up, "scale", [(f + 1, (1, 1, (1 - (1 - s1) * min(1, t)) / (1 - (1 - s0) * min(1, T[f])))) for f, t in enumerate(T2)], "LINEAR")
 
     def knot(q):
-        q.sphere(1.0, (0, 0, 0), "#7fb838", scale=(0.42, 0.36, 0.34), rough=0.9)
+        q.sphere(1.0, (0, 0, 0), PINK_DK, scale=(0.40, 0.36, 0.30), rough=0.9)
         for s in (1, -1):
             O = _closed([(s * 0.10, 0.0), (s * 0.55, 0.42), (s * 1.10, 0.62), (s * 1.28, 0.30), (s * 0.95, 0.0), (s * 0.45, -0.18)], 6)
-            _puffy(q, O, (s * 0.72, 0.18), 0.17, LEAF, 0.9)
-    kn = _pivot(k, "knot", (0, 0.05, 3.46), knot)
+            _puffy(q, O, (s * 0.72, 0.18), 0.17, PINK, 0.9)
+            for x, z in ((0.62, 0.16), (1.00, 0.34)):
+                q.sphere(1.0, (s * x, 0, z), "#fffaf4", scale=(0.12, 0.215 - 0.05 * (x > 0.8), 0.12), rough=0.85)
+    kn = _pivot(k, "knot", (0, 0, 2.78), knot)
     _keys(kn, "scale", [(1, (1, 1, 1)), (2, (1.18, 1.1, 0.92)), (3, (0.8, 0.9, 1.1)), (4, (0.35, 0.5, 0.6)), (5, (0, 0, 0)), (15, (0, 0, 0))], "LINEAR")
 
 

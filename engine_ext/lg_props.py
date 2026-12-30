@@ -28,7 +28,7 @@ INK, RED, OKG = "#26345e", "#dc2b2b", "#2f9a45"
 GOLD, GOLD_DK, GOLD_HI = "#e8b53a", "#b27f1f", "#fbdc86"
 CRIM, CRIM_DK = "#b3243c", "#7d1629"
 WOOD, WOOD_DK, WOOD_HI = "#a9774a", "#74492b", "#cf9f6c"
-BOJA, BOJA_DK, BOJA_HI = "#93c94a", "#5f9331", "#c3e58a"
+BOJA, BOJA_DK, BOJA_HI = "#e8607a", "#b83f58", "#f48a9c"
 HAY, HAY_DK, HAY_HI = "#e3b94e", "#b98a30", "#f6da82"
 RICE, BEAN = "#fbf4e6", "#2b2430"
 
@@ -138,6 +138,8 @@ def _leaf(k, L, W, loc, ang, th, col=LEAF, rough=0.55, bend=0.0, flat=0.0):
             Fc.append((i * m2 + j, i * m2 + (j + 1) % m2, (i + 1) * m2 + (j + 1) % m2, (i + 1) * m2 + j))
     Fc += [tuple(range(m2))[::-1], tuple((r - 1) * m2 + j for j in range(m2))]
     ob = _crisp(_mesh(k, V, Fc, col, rough), 60)
+    if col != LEAF:                                           # 보자기 자락 등은 부른 쪽에서 칠함
+        return ob
     dx, dz = -math.sin(a), math.cos(a)
     _paint(ob, lambda x, y, z: _mix(STEM, LEAF, 0.35 + 2.2 * ((x - loc[0]) * dx + (z - loc[2]) * dz) / L) if (x - loc[0]) * dx + (z - loc[2]) * dz < 0.3 * L else _mix(LEAF, LEAF_HI, 0.55 * (((x - loc[0]) * dx + (z - loc[2]) * dz) / L - 0.3)), rough=rough)
     return ob
@@ -347,7 +349,7 @@ def lg_table(k):
     _pivot(k, "fl", (1.72, -0.15, 0), lambda q: _flagcloth(q, 1.25, 0.82, -0.03, 3.62, amp=0.07, wl=1.0, th=0.04))
     _crisp(_lathe(k, [(0, 0), (0.44, 0), (0.47, 0.03), (0.47, 0.13), (0.43, 0.17), (0.38, 0.17), (0.36, 0.11), (0, 0.11)], GOLD_DK, center=(-1.72, 0.18, 1.95), sides=56, rough=0.5), 45)
     _ball(k, 1.0, (-1.72, 0.18, 2.06), RED, (0.355, 0.355, 0.06), rough=0.9, sides=44)
-    _hand_stamp(k, -1.68, -0.44, 1.95, 0.85)
+    _hand_stamp(k, -1.68, -0.58, 1.95, 0.80)
     for i, (x, w) in enumerate(((0.55, 0.0), (0.52, 4.0))):
         _pivot(k, "paper", (x, 0.12, 2.075 + 0.055 * i), lambda q: _bevel(q.box((0.92, 1.05, 0.05), (0, 0, 0), CREAM if i else CREAM_DK, rough=0.9, bevel=0.0), 0.015), rot=(0, 0, w))
     for j, w in enumerate((0.60, 0.60, 0.40)):
@@ -555,8 +557,8 @@ def lg_feast(k):
     for x, y in ((-2.62, 0.42), (-2.50, -0.05)):
         def melon(q):
             _bevel(_prism(q, W, 0.22, "#3f8f3c", "xz", 0, rough=0.5), 0.03)
-            _bevel(_prism(q, [(0.90 * a, 0.90 * b + 0.045) for a, b in W], 0.31, "#f0efc8", "xz", 0, rough=0.6), 0.02)
-            _bevel(_prism(q, [(0.80 * a, 0.80 * b + 0.085) for a, b in W], 0.40, "#ea4b4b", "xz", 0, rough=0.5), 0.02)
+            _bevel(_prism(q, [(0.87 * a, 0.87 * b + 0.045) for a, b in W], 0.31, "#f0efc8", "xz", 0, rough=0.6), 0.02)
+            _bevel(_prism(q, [(0.74 * a, 0.74 * b + 0.09) for a, b in W], 0.40, "#ea4b4b", "xz", 0, rough=0.5), 0.02)
             for u, w in ((-0.24, 0.24), (0, 0.38), (0.24, 0.24)):
                 _ball(q, 0.05, (u, 0.205, w), BEAN, (0.8, 0.6, 1.2), rough=0.4, sides=18)
         _pivot(k, "melon", (x, y, t + 0.02), melon, rot=(0, 0, 0))
@@ -576,40 +578,39 @@ def lg_feast(k):
 
 
 # ================================================================== 손 소품
-def _bojagi(k, W, H):
-    """연두 보자기 도시락 (원점 = 바닥 가운데, 폭 W, 높이 H + 매듭)."""
-    from mathutils import Vector
-    n = 40
-    V, Fc, idx = [], [], {}
-
-    def pt(x, y, z):                                          # 둥근 네모 (초타원), 위는 매듭으로 모임
-        d = Vector((x, y, z))
-        m = (abs(d.x) ** 4 + abs(d.y) ** 4 + abs(d.z) ** 4) ** 0.25
-        p = d / m
-        X, Y, Z = p.x * W / 2, p.y * 0.40 * W, (p.z + 1) / 2 * H
-        r = math.hypot(p.x, p.y)
-        if p.z > 0:
-            Z += 0.20 * H * max(0.0, 1 - r / 0.95) ** 1.3
-            a = math.atan2(p.y, p.x)
-            Z += 0.035 * math.cos(4 * a + 4 * r) * math.sin(math.pi * min(1.0, r)) * p.z
-        return (X, Y, Z)
-    ob = _ball(k, 1.0, (0, 0, 0), BOJA, rough=0.9, sides=112)
+def _bojagi(k, W, D, H):
+    """분홍 물방울 보자기로 싼 납작한 네모 도시락 (원점 = 바닥 가운데, 폭 W, 깊이 D, 높이 H + 매듭)."""
+    ob = _ball(k, 1.0, (0, 0, 0), BOJA, rough=0.9, sides=144)
+    e = 9.0
     for v in ob.data.vertices:
-        v.co = pt(*v.co)
+        x, y, z = v.co
+        m = (abs(x) ** e + abs(y) ** e + abs(z) ** e) ** (1 / e)
+        x, y, z = x / m, y / m, z / m
+        Z = (z + 1) / 2 * H
+        r = max(abs(x), abs(y))
+        if z > 0.5:                                            # 윗면은 네 귀에서 매듭으로 완만하게 모임
+            c = min(abs(x), abs(y)) / max(1e-6, r)
+            Z += (0.13 * (1 - r) ** 1.4 + 0.035 * c ** 3 * math.sin(math.pi * min(1.0, r))) * _ease((z - 0.5) / 0.5)
+        v.co = (x * W / 2, y * D / 2, Z)
     ob.data.update()
-    _paint(ob, lambda x, y, z: _mix(BOJA_DK, BOJA_HI, 0.34 + 0.30 * z / H + 0.13 * math.cos(4 * math.atan2(y / 0.4, x / 0.5) + 6 * math.hypot(x, y) / W) * _ease((z / H - 0.78) / 0.35)), rough=0.9)
-    z = 1.20 * H
-    _ball(k, 1.0, (0, 0, z + 0.04), BOJA, (0.21, 0.18, 0.17), rough=0.9, sides=44)
-    for s in (1, -1):                                         # 매듭의 두 귀
-        a = _leaf(k, 0.74, 0.27, (0.10 * s, 0.02, z), -58 * s, 0.13, BOJA, 0.9)
-        _paint(a, lambda x, y, zz: _mix(BOJA_DK, BOJA_HI, 0.35 + 0.7 * abs(x) / 0.8), rough=0.9)
-        b = _leaf(k, 0.50, 0.18, (0.06 * s, 0.10, z + 0.02), -112 * s, 0.09, BOJA, 0.9, bend=0.14)
-        _paint(b, lambda x, y, zz: _mix(BOJA_DK, BOJA, 0.3 + 1.2 * abs(x) / 0.6), rough=0.9)
+    _paint(ob, lambda x, y, z: _mix(BOJA_DK, BOJA, 0.55 + 0.6 * z / H), rough=0.9)
+    # 큼직한 하얀 물방울 (앞뒤 면과 윗면)
+    for x, z in ((-0.72, 0.24), (-0.36, 0.45), (0.0, 0.22), (0.36, 0.45), (0.72, 0.24)):
+        for s in (1, -1):
+            _bevel(_prism(k, [(x + 0.105 * math.cos(TAU * i / 32), z + 0.105 * math.sin(TAU * i / 32)) for i in range(32)], 0.08, "#fffaf0", "xz", s * (D / 2 + 0.005), rough=0.85), 0.018)
+    for x, y in ((-0.70, 0.0), (0.70, 0.0), (-0.40, 0.24), (0.40, 0.24), (-0.40, -0.24), (0.40, -0.24)):
+        _ball(k, 1.0, (x, y, H + 0.13 * (1 - max(abs(x) / (W / 2), abs(y) / (D / 2))) ** 1.4 + 0.005), "#fffaf0", (0.10, 0.10, 0.035), rough=0.85, sides=32)
+    z = H + 0.20
+    _ball(k, 1.0, (0, 0, z), BOJA, (0.15, 0.14, 0.12), rough=0.9, sides=44)
+    for s in (1, -1):                                         # 매듭의 두 귀 (끝이 뾰족한 천 자락)
+        for L, w, a, b, y in ((0.52, 0.17, -66, 0.0, 0.0), (0.36, 0.13, -112, 0.10, 0.07)):
+            o = _leaf(k, L, w, (0.06 * s, y, z + 0.01), a * s, 0.075, BOJA, 0.9, bend=b)
+            _paint(o, lambda px, py, pz: _mix(BOJA_DK, BOJA_HI, 0.30 + 1.0 * abs(px) / 0.6), rough=0.9)
 
 
 def lg_hbag(k):
-    """연두 보자기 도시락 (두 손 소품, 폭 2.05, 높이 1.75. 원점 = 오른손, 가운데 x -1.5)."""
-    _pivot(k, "bag", (-1.5, 0, 0), lambda q: _bojagi(q, 2.05, 1.12))
+    """분홍 물방울 보자기 도시락 (두 손 소품, 폭 2.02, 깊이 0.95, 높이 0.66 + 매듭. 원점 = 오른손, 가운데 x -1.5)."""
+    _pivot(k, "bag", (-1.5, 0, 0.10), lambda q: _bojagi(q, 2.02, 0.95, 0.66))
 
 
 def lg_hdduk(k):
@@ -714,7 +715,7 @@ SIZES = {
     "lg_out": dict(size=(5.2, 0.6, 3.1)), "lg_in": dict(size=(5.2, 0.6, 3.1)),
     "lg_table": dict(size=(4.4, 2.1, 3.9)), "lg_flag": dict(size=(4.2, 1.2, 7.4)), "lg_hay": dict(size=(4.8, 4.0, 2.7)), "lg_feast": dict(size=(7.3, 2.6, 7.0)),
     "lg_hill": dict(size=(6.0, 5.0, 4.0)), "lg_tree": dict(size=(12.4, 8.4, 13.8)),
-    "lg_hbag": dict(size=(2.1, 1.7, 1.8), hand=True, grip=(0.0, -0.42, -0.95), hold_rot=_R90),
+    "lg_hbag": dict(size=(2.1, 1.1, 1.1), hand=True, grip=(0.0, -0.42, -0.95), hold_rot=_R90),
     "lg_hdduk": dict(size=(1.0, 1.0, 0.8), hand=True, grip=(0.0, 0.46, -0.75), hold_rot=_R90),
     "lg_hsword": dict(size=(2.1, 0.5, 4.9), hand=True, grip=(0.0, 0.0, -1.10), hold_rot=_R90),
     "lg_hscope": dict(size=(0.7, 2.1, 0.7), hand=True, grip=(0.0, 0.48, -0.75), hold_rot=_R90),

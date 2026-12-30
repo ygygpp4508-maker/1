@@ -54,4 +54,6 @@ worker() {
   done
 }
 export -f worker render
-for w in $(seq $J); do worker & sleep 3; done; wait; echo "QUEUE DONE"
+for w in $(seq $J); do worker & sleep 3; done; wait
+[ "$(cat "$P/work/렌더팩/ver.txt")" != "$V" ] && { echo "새 판으로 이어서 돌림"; sleep $((RANDOM%5+3)); exec bash "$P/work/렌더팩/queue.sh" $MODE $J; }
+echo "QUEUE DONE"

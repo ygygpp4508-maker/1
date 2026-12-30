@@ -17,6 +17,14 @@ sys.path.insert(0, HERE)
 import yr_cast as YR  # noqa: E402
 import lg_hair  # noqa: E402
 
+
+def KNOT(k):
+    """옷고름 매듭: 둥근 공 대신 납작한 네모 판 (배 앞에 동그란 것이 안 보이게)."""
+    from cl_cast import prism
+    x, y, z = k
+    return prism([(x - 0.15, y + 0.03), (x + 0.11, y + 0.1), (x + 0.15, y - 0.03), (x - 0.11, y - 0.1)], z - 0.045, z + 0.09)
+
+
 KK, PK, DR, MU, GP = YR.KK, YR.PK, YR.DR, YR.MU, YR.GP
 Q, prism, tube, loft, smooth, cloth = YR.Q, YR.prism, YR.tube, YR.loft, YR.smooth, YR.cloth
 ARMS, LEGS, _ss = YR.ARMS, YR.LEGS, YR._ss
@@ -127,7 +135,7 @@ def gm():
     ms.append(KK.vneck(WHITE, -0.745))
     ms += KK.collar(CREAM, z=-0.73, low=0.1)
     k = (-0.44, 0.06, -0.9)                                        # 옷고름: 납작한 매듭 + 두 자락
-    ms.append(("Torso", lambda: DR.ball(k, (0.13, 0.1, 0.075), 30, 20), STEM, "grass"))
+    ms.append(("Torso", lambda: KNOT(k), STEM, "grass"))
     for dx, L, i in ((0.09, 0.78, 0), (-0.12, 0.6, 1)):
         P = [(k[0], k[1] - 0.03, k[2] + 0.02), (k[0] + 0.7 * dx, k[1] - 0.5 * L, k[2] + 0.06 - 0.06 * i), (k[0] + dx, k[1] - L, k[2] + 0.1 - 0.06 * i)]
         ms.append(("Torso", (lambda P=P: flat(P, [0.06, 0.09, 0.1], 0.4)), COAT_D if i else STEM, "grass"))
@@ -144,9 +152,9 @@ def cape():
     for side in (1, 0):
         for v in V_:
             for u in U:
-                w = 0.72 + 0.62 * _ss(v, 0.2, 1.0)
+                w = 0.7 + 0.6 * _ss(v, 0.4, 1.0)
                 y = 1.02 - 2.75 * v
-                z = 0.86 + 0.62 * v ** 1.2 + 0.085 * _ss(v, 0.08, 0.6) * math.cos(5 * math.pi * u) - 0.1 * u * u
+                z = 0.95 + 0.76 * v ** 1.05 + 0.085 * _ss(v, 0.08, 0.6) * math.cos(5 * math.pi * u) - 0.1 * u * u
                 out.append((w * u, y, z + (0.075 if side else 0.0)))
     V = np.array(out)
     F = []
@@ -190,7 +198,7 @@ def gd():
     for l in LEGS:
         s = _side(l)
         ms += cloth(l, (CRIM_D,), y0=-0.4, y1=0.97, size=lambda v: (0.57, 0.575), n=4.8, nv=26)
-        ms += cloth(l, (GOLD, GOLD_L), y0=0.24, y1=0.99, size=lambda v: (0.625 + 0.03 * v, 0.66 + 0.05 * v), n=4.8, nv=24, cells=two(-1, 0.82))    # 허벅지 판
+        ms += cloth(l, (GOLD, GOLD_L), y0=0.24, y1=0.62, size=lambda v: (0.625 + 0.03 * v, 0.66 + 0.05 * v), n=4.8, nv=16, cells=two(-1, 0.7))    # 허벅지 판
         ms += cloth(l, (GOLD,), y0=-0.94, y1=-0.12, size=lambda v: (0.585, 0.585), n=4.8, nv=24)
         ms.append(cuff(l, -0.14, 0.59, (0.085, 0.1), GOLD_L))
         ms += [sole(l, GOLD, out=0.6, front=0.6, y0=-0.96, y1=-0.6, heel=0.61), sole(l, GOLD_D, out=0.64, front=0.87), (l, (lambda s=s: toe(s)), GOLD, "grass")]
@@ -205,7 +213,7 @@ def su():
     ms.append(KK.vneck(WHITE, -0.755))
     ms += KK.collar(APR_L, z=-0.74, low=0.18, r=0.095)
     k = (-0.42, 0.16, -0.91)
-    ms.append(("Torso", lambda: DR.ball(k, (0.12, 0.1, 0.075), 30, 20), CRIM, "grass"))
+    ms.append(("Torso", lambda: KNOT(k), CRIM, "grass"))
     for dx, L, i in ((0.09, 0.62, 0), (-0.12, 0.48, 1)):
         P = [(k[0], k[1] - 0.03, k[2] + 0.02), (k[0] + 0.7 * dx, k[1] - 0.5 * L, k[2] + 0.05 - 0.06 * i), (k[0] + dx, k[1] - L, k[2] + 0.08 - 0.06 * i)]
         ms.append(("Torso", (lambda P=P: flat(P, [0.06, 0.09, 0.1], 0.4)), CRIM_D if i else CRIM, "grass"))

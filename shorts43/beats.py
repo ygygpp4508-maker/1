@@ -420,8 +420,8 @@ BEATS = [
     C("lg_c_hand", FG, "lg_field", text="온 거였다.", sfx=[["lg_heart", 0.5, 0.55]]),
     # 45 레벨 일만 뽑은 것도, / 몽실이 곁에 있어 줄, 친구를 모은 거였다.
     C("lg_c_poster", YK, text="레벨 일만 뽑은 것도,", sfx=[["lg_think", 0.0, 0.45]]),
-    F({"cd": [2.7, 3.2, 12], "g1": [-2.6, 3.6, 348], "g2": [-3.6, 0.0, 350], "gm": [0.0, 2.6, 0], "g3": [3.7, -0.4, 10]}, FG, [mong("happy", 0.0, 5.2, 1.0), P("lg_hearts", 0.0, 1.0, 5.6, name="ht"), FULL(0.0, 3.0, -1.8, 11.6, 8.8)], text="몽실이 친구를, 모은 거였다.",
-      do=[*fcs("joy", "cd", "g1", "g2", "g3"), fc("gm", "tearsmile"), ps("cd", HEARTH), ps("g1", STILL), ps("g2", STILL), ps("gm", OPENS), ps("g3", STILL)],
+    F({"cd": [2.7, 3.2, 12], "g1": [-2.6, 3.6, 348], "g2": [-3.3, 0.2, 350], "gm": [0.3, 2.4, 0]}, FG, [mong("happy", 0.0, 5.2, 1.0), P("lg_hearts", 0.0, 1.0, 5.6, name="ht"), FULL(0.0, 3.0, -1.8, 10.8, 8.4)], text="몽실이 친구를, 모은 거였다.",
+      do=[*fcs("joy", "cd", "g1", "g2"), fc("gm", "tearsmile"), ps("cd", HEARTH), ps("g1", STILL), ps("g2", STILL), ps("gm", CLAP)],
       shots=V(0.74, 5, 54), sfx=[["lg_warm", 0.2, 0.6]]),
     # 46 황금 길드장: 나도, 몽실이랑, 놀고 싶은데.
     F({"gd": [0.0, 4.4, 0]}, FG, [P("lg_petal", 0.0, 0.6, 0.0, name="pt")],
@@ -433,8 +433,8 @@ BEATS = [
       shots=V(0.72, 1, 50), sfx=[["lg_boing", 0.1, 0.4]]),
     C("lg_c_scope", FD, "lg_field", w=8.4, h=7.4, text="아주 멀리서, 손만 흔든다.", sfx=[["lg_squeak", 0.4, 0.5]]),
     # 48 그날 밤, 잔치가 열렸다. / 나는 신나서, 할머니와 가위바위보를 했다.
-    Y({"g2": [2.8, 3.4, 15], "g1": [-2.8, 4.2, 345], "g3": [-3.6, 1.8, 345]}, YF, [P("lg_feast", 0.0, 0.6, 0.0, name="fe"), mong("happy", 0.2, 5.0, 1.0), P("lg_fire", 0.0, -14.0, 8.0, name="fw"), FULL(0.0, 2.8, -2.2, 10.0, 9.4)], text="그날 밤 잔치에서,",
-      do=[*fcs("cheer", "g2", "g1", "g3"), ps("g2", SIDE_UP), ps("g1", CLAP), *shake("g3", CLAP, CLAP2, 0.0, 8, 0.2)],
+    Y({"g2": [2.8, 3.4, 15], "g1": [-2.8, 4.2, 345], "cd": [-3.6, 1.8, 345]}, YF, [P("lg_feast", 0.0, 0.6, 0.0, name="fe"), mong("happy", 0.2, 5.0, 1.0), P("lg_fire", 0.0, -14.0, 8.0, name="fw"), FULL(0.0, 2.8, -2.2, 10.0, 9.4)], text="그날 밤 잔치에서,",
+      do=[*fcs("cheer", "g2", "g1", "cd"), ps("g2", SIDE_UP), ps("g1", CLAP), *shake("cd", CLAP, CLAP2, 0.0, 8, 0.2)],
       shots=V(0.74, 5, 54), sfx=[["lg_drum", 0.0, 0.55], ["lg_firework", 0.2, 0.5]]),
     Y({"cd": [2.1, 4.4, 40], "gm": [-2.1, 4.4, 320]}, YF, [mong("", 0.0, 1.8, 1.0), FULL(0.0, 4.2, -0.6, 8.0, 7.2)], text="할머니와 가위바위보를 했다.",
       do=[fc("cd", "excited"), fc("gm", "smile"), *shake("cd", RPSA, RPSB, 0.0, 8, 0.3), *shake("gm", RPSA, RPSB, 0.0, 8, 0.3)],
